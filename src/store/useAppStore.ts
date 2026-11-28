@@ -191,6 +191,8 @@ function flushPendingPersist(): void {
   const pending = pendingWrite;
   if (!pending) return;
   pendingWrite = null;
+  // Queued before this hidden tab heard a newer save from another tab: that save wins, so load it instead.
+  if (otherTabSaved && isHidden()) { adoptOtherTabState(true); return; }
 
   if (typeof indexedDB === 'undefined') return;
   pendingWriteLastValue = pending.value;
