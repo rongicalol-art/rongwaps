@@ -44,10 +44,11 @@ for (const book of await readdir(resolve(root, 'dist/data/book-pages'), { withFi
     assert.ok(bytes <= 250_000, `Book page exceeds 250 kB: ${book.name}/${page} (${bytes})`);
   }
 }
-// Characters are drawn at 48 px (portraits) to 248 px (practice poses): a full-size original is never needed.
-for (const folder of ['portraits', 'practice']) {
-  for (const image of await readdir(resolve(root, 'src/assets/images/characters', folder))) {
-    const bytes = (await stat(resolve(root, 'src/assets/images/characters', folder, image))).size;
+// Character pictures are drawn at 48 px (portraits) to 300 px (Mr. Wang): a full-size original is never needed.
+const images = resolve(root, 'src/assets/images');
+for (const folder of ['characters/portraits', 'characters/practice', 'grammar-practice']) {
+  for (const image of (await readdir(resolve(images, folder))).filter((file) => file.endsWith('.webp'))) {
+    const bytes = (await stat(resolve(images, folder, image))).size;
     assert.ok(bytes <= 100_000, `Character picture exceeds 100 kB: ${folder}/${image} (${bytes})`);
   }
 }
