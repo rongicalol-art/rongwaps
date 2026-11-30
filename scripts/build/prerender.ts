@@ -9,6 +9,7 @@ import { access, mkdir, readFile, rm, writeFile } from 'fs/promises';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { build } from 'vite';
+import { DEFAULT_PREFERENCES } from '../../src/store/slices/practicePreferencesSlice';
 import type { PrerenderedPage } from './prerenderEntry';
 
 const ROOT = process.cwd();
@@ -73,7 +74,11 @@ function pageHtml(template: string, page: PrerenderedPage): string {
   }
   // A cached shell (service worker fallback) may serve this file for another path: show it only where it belongs.
   const guard = `<script>(function(){var p=document.getElementById('prerender');var here=location.pathname.replace(/\\/+$/,'')||'/';if(p&&p.getAttribute('data-path')!==here)document.documentElement.classList.remove('prerendered');})();</script>`;
-  return setTag(html, /<div id="root"><\/div>/, `<div id="prerender" data-path="${page.path}">${page.html}</div>${guard}<div id="root"></div>`);
+  // Runs before the page's text is laid out, so the browser never downloads a Chinese font the page then swaps out.
+  const studyFont = page.studyFont
+    ? `<script>if(document.documentElement.classList.contains('prerendered')&&(location.pathname.replace(/\\/+$/,'')||'/')==='${page.path}')document.documentElement.dataset.characterFont='${DEFAULT_PREFERENCES.characterFont}';</script>`
+    : '';
+  return setTag(html, /<div id="root"><\/div>/, `${studyFont}<div id="prerender" data-path="${page.path}">${page.html}</div>${guard}<div id="root"></div>`);
 }
 
 async function main() {

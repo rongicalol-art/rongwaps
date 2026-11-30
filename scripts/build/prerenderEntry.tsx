@@ -47,6 +47,8 @@ export interface PrerenderedPage {
   image?: { path: string; width: number; height: number; alt: string };
   /** Kept out of search results (a challenge link's preview page). */
   noindex?: boolean;
+  /** Its screen calls useCharacterFont, so the prerendered HTML starts in the default study font too. */
+  studyFont?: boolean;
 }
 
 const render = (path: string, page: ReactNode) => renderToString(<StaticRouter location={path}>{page}</StaticRouter>);
@@ -280,6 +282,7 @@ export function renderPages(): PrerenderedPage[] {
       ...LANDING_META,
       path: '/',
       html: render('/', <LandingPage />),
+      studyFont: true,
       jsonLd: landingJsonLd(),
     },
     ...guides.map((page) => {
@@ -296,6 +299,7 @@ export function renderPages(): PrerenderedPage[] {
       return {
         ...meta,
         html: render(meta.path, <LessonPageScreen {...ref} />),
+        studyFont: true,
         jsonLd: lessonJsonLd(ref, meta.title, meta.description, meta.path),
       };
     })),
@@ -316,6 +320,7 @@ export function renderPages(): PrerenderedPage[] {
       return {
         ...meta,
         html: render(meta.path, <GrammarPageScreen slug={link[0]} />),
+        studyFont: true,
         jsonLd: grammarPageJsonLd(link, meta.title, meta.description, meta.path),
       };
     }),
@@ -325,6 +330,7 @@ export function renderPages(): PrerenderedPage[] {
       return {
         ...meta,
         html: render(meta.path, <WordListScreen entry={entry} part={part} />),
+        studyFont: true,
         jsonLd: wordListJsonLd(entry, meta.title, meta.description, meta.path),
       };
     })),
