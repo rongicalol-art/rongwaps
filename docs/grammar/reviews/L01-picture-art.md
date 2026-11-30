@@ -5,7 +5,7 @@ Verdict: reviewed replacements ready; new Luna batch blocked by image generation
 ## Checked
 
 - `l1g5-p3`, book p.45: Mr. Wang imagines himself with Mrs. Wang and a heart. The reviewed illustration preserves love, the thinking cue, and accepted answer 他愛王太太。; no answer text appears in the artwork.
-- `src/assets/images/grammar-practice/wang-thinking.webp`: lossless conversion of the approved generated PNG, identical RGBA bytes. Source alpha and native proportions preserved.
+- `src/assets/images/grammar-practice/wang-thinking.webp`: lossless conversion of the approved generated PNG, identical RGBA bytes. Source alpha and native proportions preserved. Resized 2026-12-01 from 1254 px to 900 px (3x its largest display size); the original is in git history.
 - Book p.163 #1–3: USA → Taiwan, home → school, restaurant → library. Existing route renderer reused with an explicit visible arrow. Speaker-location instructions remain in the heading, so 來/去 is still determined by the authored context.
 - Book p.196 #2: existing countdown renderer reused with exact 11:50 and 12:00 hands, captions 現在 and 中午休息時間. No generated numerical details.
 - Other pictures keep their printed-book crop. No content, accepted answers, or generated packs changed.
