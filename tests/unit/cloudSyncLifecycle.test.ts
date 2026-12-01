@@ -499,3 +499,30 @@ test('a pull that is older than this device\'s own save does not move the starti
   assert.deepEqual(f.store.getState().favorites, ['old', 'mine']);
   assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['old', 'mine']);
 });
+
+test('a save answered after a newer pull does not move the starting point back', async t => {
+  const f = fixture(t);
+  const { useCloudSyncSave } = await loadHook<typeof import('../../src/hooks/useCloudSyncSave')>('useCloudSyncSave');
+  f.store.setState({ favorites: ['old', 'mine'], lastCloudUpdate: '2026-11-01T00:00:00Z', syncCheckpoint: checkpoint({ favorites: ['old'] }) });
+  const answer = deferred<string | null>();
+  f.service.syncSettings = () => answer.promise;
+  const r = refs();
+  r.lastSyncedSettingsRef.current = { favorites: ['old'] };
+  const hook = useCloudSyncSave({ currentUser: user('A'), ...r });
+  effects(f);
+  const saving = hook.requestSave();
+  await setImmediate();
+  // Another device saves on top of this one's upload, and a pull here sees that first.
+  f.service.getSyncState = async () => cloudWords(['old', 'mine', 'theirs'], '2026-11-03T00:00:00Z');
+  assert.equal(await pullAfter(f, 'A', r), true);
+  const seen: Array<string | null> = [];
+  const startingPoints: unknown[] = [];
+  f.store.subscribe(state => { seen.push(state.lastCloudUpdate); startingPoints.push(state.syncCheckpoint?.favorites); });
+  f.service.syncSettings = async () => '2026-11-04T00:00:00Z';
+  answer.resolve('2026-11-02T00:00:00Z');
+  await saving;
+  assert.deepEqual(f.store.getState().favorites, ['old', 'mine', 'theirs']);
+  assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['old', 'mine', 'theirs']);
+  assert.ok(startingPoints.length > 0 && startingPoints.every(words => (words as string[]).includes('theirs')), 'not even for a moment');
+  assert.ok(!seen.includes('2026-11-02T00:00:00Z'));
+});

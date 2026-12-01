@@ -87,6 +87,9 @@ export function useCloudSyncSave({
       }
       const serverUpdatedAt = await userService.syncSettings(userId, settings, authorization);
       if (!isCurrent()) return;
+      // A pull that ran while this answer was on its way already saw a newer copy: don't move back to this one.
+      const pulledAt = useAppStore.getState().lastCloudUpdate;
+      if (serverUpdatedAt && pulledAt && Date.parse(serverUpdatedAt) < Date.parse(pulledAt)) return;
       lastSyncedSettingsRef.current = settings;
       const synced = checkpointForUser(useAppStore.getState().syncCheckpoint, userId);
       if (synced) useAppStore.getState().setSyncCheckpoint({ ...synced, favorites: settings.favorites });
