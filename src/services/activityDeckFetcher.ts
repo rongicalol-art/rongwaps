@@ -6,7 +6,7 @@ import { fetchAllVocabularyPacks, getPackManifest, loadStudyCards } from './cont
 import { getDictionaryEntriesBatch } from './dictionaryService';
 import { useAppStore } from '../store/useAppStore';
 import { flashcardService } from './flashcardService';
-import { buildReviewSession, createDailyReviewPlan, dailyReviewGoal, REVIEW_SESSION_CAP, reviewDay } from '../utils/srs/reviewSession';
+import { buildReviewSession, createDailyReviewPlan, dailyReviewGoal, EXTRA_REVIEW_WORDS, reviewDay } from '../utils/srs/reviewSession';
 import type { SRSData } from '../utils/srs/srsEngine';
 import type { LessonPartSelectionMap } from '../types/models';
 import {
@@ -44,7 +44,7 @@ export async function loadReviewDeck(
   if ((useAppStore.getState().currentUser?.id ?? null) !== (store.currentUser?.id ?? null)) return { cards: [], knownIds: null };
   const plan = existingPlan ?? createDailyReviewPlan(pool, srsData, store.reviewEvents, null);
   const extraCards = extraReview
-    ? buildReviewSession(pool, srsData, REVIEW_SESSION_CAP)
+    ? buildReviewSession(pool, srsData, EXTRA_REVIEW_WORDS)
     : null;
   // Removed or inaccessible cards must not create a phantom empty session.
   const resolved = new Set(pool.map(card => card.id));
@@ -53,6 +53,9 @@ export async function loadReviewDeck(
     const updatedPlan = { ...plan, cardIds };
     if (updatedPlan.cardIds.length === 0 && Object.keys(updatedPlan.answers).length > 0) updatedPlan.completed = true;
     useAppStore.getState().setDailyReviewPlan(updatedPlan);
+  } else if (!existingPlan) {
+    // Today's review was finished on another device: keep its plan, so this round is known to be extra.
+    useAppStore.getState().setDailyReviewPlan(plan);
   }
   const order = new Map(cardIds.map((id, index) => [id, index]));
   return {

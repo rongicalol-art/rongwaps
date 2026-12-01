@@ -21,6 +21,7 @@ import { useActivityStudyParts, usePracticeScreenReady } from './hooks';
 import { usePracticeDataReady } from './hooks/usePracticeDataReady';
 import { useStudyMaterials } from './hooks/useStudyMaterials';
 import { useLessonNextStep } from './hooks/useLessonNextStep';
+import { useReviewNextStep } from './hooks/useReviewNextStep';
 import type { Flashcard } from '../../data/flashcards';
 
 interface ActivityModalsProps {
@@ -37,6 +38,8 @@ interface ActivityModalsProps {
   isShellOverlayOpen: boolean;
   onOpenGrammarPart?: (partId: string | string[], pageId?: string) => void;
   onOpenLessonReadings?: (lessonIds: number[]) => void;
+  /** Opens the next extra review round in this window; `types` are the quiz types the round before used ([] = Mixed). */
+  onReviewMore?: (types: QuizTypeId[] | null) => void;
   /** False when the lazy-load fallback window was already on screen, so the modal skips its own fade. */
   animateIn?: boolean;
 }
@@ -52,6 +55,7 @@ export function ActivityModals({
   isShellOverlayOpen,
   onOpenGrammarPart,
   onOpenLessonReadings,
+  onReviewMore,
   animateIn = true,
 }: ActivityModalsProps) {
   const activities = PRACTICE_ACTIVITIES;
@@ -198,7 +202,7 @@ export function ActivityModals({
   });
 
   // After a lesson quiz the end screen offers one fitting next step: Sentences, or another practice mode.
-  const nextStep = useLessonNextStep({
+  const lessonNextStep = useLessonNextStep({
     enabled: isLessonPartFocused && !race && Boolean(activeActivity),
     bookId: activeBookId,
     lessonId: selectedLessons[0] ?? null,
@@ -206,6 +210,10 @@ export function ActivityModals({
     cards: deckCards,
     onPractice: setActiveActivity,
   });
+  // After today's review: "Review 10 more", for the same quiz types as this round.
+  const pickedTypesRef = useRef<QuizTypeId[] | null>(null);
+  const reviewNextStep = useReviewNextStep(isReviewSession && Boolean(activeActivity), () => onReviewMore?.(quizTypes ?? pickedTypesRef.current));
+  const nextStep = reviewNextStep ?? lessonNextStep;
 
   const activityLabel = activeActivity === 'create-card'
     ? 'Create a card'
@@ -298,6 +306,7 @@ export function ActivityModals({
                   quizFirstId={deckCards[0]?.id}
                   sessionDeck={sessionDeckRef.current}
                   quizTypes={quizTypes}
+                  onPickQuizTypes={(types) => { pickedTypesRef.current = types; }}
                   sessionStats={race ? null : sessionStats}
                   onStartQuiz={(types, stats) => {
                     setQuizTypes(types);

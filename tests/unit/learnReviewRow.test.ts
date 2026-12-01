@@ -11,9 +11,9 @@ const row = (overview: Partial<ReviewOverview>) =>
   renderToStaticMarkup(createElement(DailyReviewRow, { overview: { ...base, ...overview }, onStart() {} }));
 
 test('Learn shows the daily review with its size while words are due', () => {
-  const html = row({ dailyCount: 12, dailyAnswered: 0 });
+  const html = row({ dailyCount: 8, dailyMinutes: 1, dailyAnswered: 0 });
   assert.match(html, /Daily review/);
-  assert.match(html, /12 words · 5 min/);
+  assert.match(html, /8 words · 1 min/);
 });
 
 test('a review stopped halfway says how many words are left', () => {

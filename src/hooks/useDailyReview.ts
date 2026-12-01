@@ -3,9 +3,24 @@ import type { Flashcard } from '../data/flashcards';
 import { fetchAllVocabularyPacks } from '../services/contentPacks';
 import { prepareVocabulary } from '../services/vocabularyService';
 import { useAppStore } from '../store/useAppStore';
-import { isExtraDailyReview } from '../utils/srs/reviewSession';
+import { SHARED_REVIEW_SESSION_KEY } from '../utils/lesson/lessonPartSelection';
+import { clearQuizSnapshot, getQuizResume } from '../utils/srs/resumeState';
+import { extraReviewIds, isExtraDailyReview } from '../utils/srs/reviewSession';
+import { dropCachedActivityDeck } from './useActivityDataLoader';
 
-/** Whether a review deck's answers count toward today's daily review (not the extra "Review more" pass). */
+/** Sets up an extra round ("Review 10 more"): the words still due, without the place or deck the round before left. */
+export function prepareExtraReview() {
+  const store = useAppStore.getState();
+  for (const key of getQuizResume(SHARED_REVIEW_SESSION_KEY, store)?.keys ?? []) {
+    store.clearSessionProgressIndex(key);
+    clearQuizSnapshot(key);
+  }
+  dropCachedActivityDeck(SHARED_REVIEW_SESSION_KEY);
+  store.setActiveReviewSessionCards(extraReviewIds(store.srsData, store.dailyReviewPlan));
+  store.setIsReviewMode(true);
+}
+
+/** Whether a review deck's answers count toward today's daily review (not an extra round). */
 export function useCountsAsDailyReview(isReviewDeck: boolean): boolean {
   const plan = useAppStore((state) => state.dailyReviewPlan);
   const pinned = useAppStore((state) => state.activeReviewSessionCards);

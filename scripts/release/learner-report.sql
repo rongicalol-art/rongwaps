@@ -102,6 +102,9 @@ select jsonb_build_object(
     'daily_learners', (select count(distinct user_id) from daily_days),
     'daily_days', (select count(*) from daily_days),
     'daily_finished', (select count(*) from daily_days where words >= coalesce(target, 1000) or ms >= 300000),
+    'daily_more', (select count(*) from daily_days where words > target),
+    'daily_median_minutes', (select round(percentile_cont(0.5) within group (order by ms / 60000.0)::numeric, 1) from daily_days),
+    'study_days', (select count(*) from (select distinct user_id, day from wk) d),
     'came_back', (select count(*) from came_back),
     'came_back_right_pct', (select round(100.0 * count(*) filter (where quality >= 3) / nullif(count(*), 0)) from came_back),
     'came_back_by_gap', (select coalesce(jsonb_agg(jsonb_build_object('gap', gap, 'answers', answers, 'right_pct', right_pct) order by ord), '[]'::jsonb)
