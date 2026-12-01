@@ -251,6 +251,18 @@ A report's `message` is what the reporter's app sent, so it can be invented: bef
 
 Daily limits per account (UTC day): 300 chat lines per chat, 200 cheers, 60 party invites, 3 @everyone lines, 20 reports. Display names with words on the list in `shared/nameFilter.ts` (after folding accents, look-alike letters, dots and spaces), links, emails and phone numbers are refused by the games Worker and the profile editor; chat lines have those words masked as ＊＊. Names that pose as the app ("Ron" on its own, "Admin", "Staff", 官方, 老師) are refused by the Worker except for `OWNER_EMAILS` (`games/wrangler*.jsonc`). New accounts that haven't answered the 18+ step can't join Study together. Extend the lists in that file. A banned account's open Study together connection ends when its sign-in does (within an hour; tickets last at most 15 minutes). To end it at once, use `SOCIAL_BANNED` below.
 
+### Cloud voice limits
+
+Only text nobody has asked for before counts; stored clips are free and unlimited. The free Azure month is 500,000 characters, where a Chinese character counts as two and reading markup counts too (a two-character word with its reading is about 50). Past a limit the app uses the device's voice until 00:00 UTC (08:00 Taiwan). No deploy needed (Supabase SQL editor):
+
+| To | Run |
+| --- | --- |
+| See each day's use | `select * from private.speech_days order by day desc limit 31;` |
+| See the limits | `select * from private.speech_settings;` |
+| Change the app's characters a day (`null` = no limit) | `update private.speech_settings set app_characters = <number>, updated_at = now();` |
+| Change one learner's characters a day (`null` = no limit) | `update private.speech_settings set learner_characters = <number>, updated_at = now();` |
+| Change one learner's new clips a day | `update private.speech_settings set learner_clips = 200, updated_at = now();` |
+
 ### Study together emergency
 
 | To | Do (Mac, `npx wrangler … --config games/wrangler.jsonc`) |

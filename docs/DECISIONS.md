@@ -10,6 +10,12 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-01 — The cloud voice's daily limit is counted in the database, and refuses when it can't count
+
+- Chosen: the server takes each new clip from `take_speech_allowance` before asking Azure, replacing a count in R2 that was read before and written after. No answer from the counter means no new clip (before: it let the clip through).
+- Reason: requests sent together all saw the same old count, so one account could use up the shared free month in an hour or so. A refusal costs the device's voice for a few minutes on new text; an empty month costs everyone the voice until it resets. A Durable Object would have been a hosting change. Failed clips stay counted, because a way to give one back would be open to learners too.
+- Affects: `server/speech.ts`, `supabase/migrations/20261201120000_speech_allowance.sql`, `tests/unit/speechServer.test.ts`, `tests/e2e/speech.spec.ts`, `supabase/tests/speech_allowance.sql`.
+
 ### 2026-11-21 — A word-build tile says the character itself
 
 - Chosen: a quiz word-build tile plays the character's own sound, not the tone changes that only happen inside the word: 你 nǐ in 你好, 一 yī, 不 bù, 西 xī in 東西, 服 fú in 衣服, 兒 ér in 一點兒; a particle that is only ever neutral (了 le) keeps it. The word decides only when the character has a different reading there (行 háng in 銀行, 長 zhǎng in 長大, 好 hào in 愛好). The book's recording of the character comes first, then the recorded syllable. Every tile of every course word (6,543 across Books 1–4) has a recording, so no tile needs a synthetic voice. A wrong-answer tile says the main reading of the character (中 zhōng, 長 cháng, 和 hé; the course reading first), so every tile in a word-build has a sound.

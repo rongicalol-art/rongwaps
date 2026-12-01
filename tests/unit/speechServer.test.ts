@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
 import { handle } from '../../server/app';
 import { resetAuthState } from '../../server/auth';
 import type { AudioStore, Context } from '../../server/env';
-import { MAX_NEW_CLIPS_A_DAY, parseSpeechRequest, speak, speechMarkup } from '../../server/speech';
+import { billedCharacters, parseSpeechRequest, speak as answer, speechMarkup } from '../../server/speech';
 import { speechKey } from '../../shared/speechKey';
 import { wordBopomofo } from '../../src/utils/pinyin/bopomofo';
 
@@ -16,7 +16,23 @@ function memoryStore(): AudioStore & { files: Map<string, ArrayBuffer> } {
     async put(key, value) { files.set(key, value); },
   };
 }
-const context = (env: Context['env'] = {}): Context => ({ env: { AZURE_SPEECH_KEY: 'fixture-key', AZURE_SPEECH_REGION: 'japaneast', ...env }, report: () => {} });
+const SUPABASE = 'https://database.test';
+const context = (env: Context['env'] = {}): Context => ({
+  env: { AZURE_SPEECH_KEY: 'fixture-key', AZURE_SPEECH_REGION: 'japaneast', SUPABASE_URL: SUPABASE, SUPABASE_ANON_KEY: 'fixture-anon', ...env }, report: () => {},
+});
+const speak = (where: Context, request: Request, token = 'learner-1') => answer(where, request, token);
+/** Azure is `azure`; the database's daily counter is `counter` (says yes unless a test says otherwise). */
+function network(t: TestContext, azure: (init?: RequestInit, url?: string) => Response, counter: (token: string, characters: number) => Response = () => Response.json(true)) {
+  t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.startsWith(AZURE)) return azure(init, url);
+    assert.equal(url, `${SUPABASE}/rest/v1/rpc/take_speech_allowance`);
+    const sent = JSON.parse(String(init?.body)) as { p_characters: number };
+    assert.deepEqual(Object.keys(sent), ['p_characters'], 'the database takes the account from the token, never from the request');
+    return counter(new Headers(init?.headers).get('authorization')!.slice('Bearer '.length), sent.p_characters);
+  });
+}
+const clip = () => new Response(new Uint8Array([1, 2, 3]), { headers: { 'Content-Type': 'audio/mpeg' } });
 const ask = (body: unknown) => new Request('https://app.test/api/speech', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 test('only short Chinese text, and only a reading that names every character, is spoken', () => {
@@ -41,10 +57,11 @@ test('the reading is spelled out for the voice and text can never become markup'
 test('a text is made once, kept, and served from storage ever after', async (t) => {
   const store = memoryStore();
   const sent: { url: string; body: string; key: string | null }[] = [];
-  t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
-    sent.push({ url: String(input), body: String(init?.body), key: new Headers(init?.headers).get('Ocp-Apim-Subscription-Key') });
-    return new Response(new Uint8Array([1, 2, 3]), { headers: { 'Content-Type': 'audio/mpeg' } });
-  });
+  let counted = 0;
+  network(t, (init, url) => {
+    sent.push({ url: String(url), body: String(init?.body), key: new Headers(init?.headers).get('Ocp-Apim-Subscription-Key') });
+    return clip();
+  }, () => { counted++; return Response.json(true); });
   const first = await speak(context({ SPEECH_AUDIO: store }), ask({ text: '銀行', reading: 'ㄧㄣˊ ㄏㄤˊ' }));
   assert.equal(first.status, 200);
   assert.equal(first.headers.get('content-type'), 'audio/mpeg');
@@ -61,6 +78,7 @@ test('a text is made once, kept, and served from storage ever after', async (t) 
   assert.equal(again.headers.get('x-speech-source'), 'stored');
   assert.deepEqual([...new Uint8Array(await again.arrayBuffer())], [1, 2, 3]);
   assert.equal(sent.length, 1, 'the stored file answers without asking Azure again');
+  assert.equal(counted, 1, 'a stored file is free: it is never counted');
   // Another reading or voice of the same word is a different file.
   assert.notEqual(await speechKey('銀行', 'female'), await speechKey('銀行', 'female', 'ㄧㄣˊ ㄏㄤˊ'));
   assert.notEqual(await speechKey('銀行', 'female'), await speechKey('銀行', 'male'));
@@ -71,7 +89,7 @@ test('a voice that is out, missing or broken never stores anything and answers w
   const store = memoryStore();
   let status = 429;
   let calls = 0;
-  t.mock.method(globalThis, 'fetch', async () => { calls++; if (!status) throw new Error('network'); return new Response(status === 200 ? '' : 'no', { status }); });
+  network(t, () => { calls++; if (!status) throw new Error('network'); return new Response(status === 200 ? '' : 'no', { status }); });
   assert.equal((await speak(context({ SPEECH_AUDIO: store }), ask({ text: '你好' }))).status, 503, 'allowance used up');
   status = 400;
   assert.equal((await speak(context({ SPEECH_AUDIO: store }), ask({ text: '你好' }))).status, 502);
@@ -108,16 +126,58 @@ test('pinyin becomes one Bopomofo syllable per character, or nothing at all', ()
   }
 });
 
-test('one learner can have only so many new clips made in a day; stored clips stay free', async (t) => {
+test('the characters counted are the ones Azure counts: Chinese twice, and the reading markup', () => {
+  assert.equal(billedCharacters({ text: '你好', voice: 'female' }), 4);
+  assert.equal(billedCharacters({ text: '我要2個。', voice: 'male' }), 8);
+  assert.equal(billedCharacters({ text: '銀行', voice: 'female', reading: 'ㄧㄣˊ ㄏㄤˊ' }),
+    '<phoneme alphabet="sapi" ph="ㄧㄣˊ ㄏㄤˊ"></phoneme>'.length + 4);
+  // The longest request the server takes stays inside what the database accepts (1-1000).
+  assert.ok(billedCharacters({ text: '雙'.repeat(80), voice: 'female', reading: Array(80).fill('ㄕㄨㄤˋ').join(' ') }) <= 1000);
+});
+
+test('every new clip is counted first, as the learner, and a refusal makes nothing', async (t) => {
   const store = memoryStore();
+  const left: Record<string, number> = { 'learner-1': 1, 'learner-2': 1 };
   let made = 0;
-  t.mock.method(globalThis, 'fetch', async () => { made++; return new Response(new Uint8Array([1, 2, 3]), { headers: { 'Content-Type': 'audio/mpeg' } }); });
-  const day = new Date().toISOString().slice(0, 10);
-  assert.equal((await speak(context({ SPEECH_AUDIO: store }), ask({ text: '你好' }), 'learner-1')).status, 200);
-  assert.equal(new TextDecoder().decode(store.files.get(`limits/${day}/learner-1`)), '1');
-  store.files.set(`limits/${day}/learner-1`, new TextEncoder().encode(String(MAX_NEW_CLIPS_A_DAY)).buffer as ArrayBuffer);
-  assert.equal((await speak(context({ SPEECH_AUDIO: store }), ask({ text: '再見' }), 'learner-1')).status, 503, 'past the daily limit nothing new is made');
+  network(t, () => { made++; return clip(); }, (token) => Response.json(left[token]-- > 0));
+  assert.equal((await speak(context({ SPEECH_AUDIO: store }), ask({ text: '你好' }))).status, 200);
+  assert.equal((await speak(context({ SPEECH_AUDIO: store }), ask({ text: '再見' }))).status, 503, 'past the daily limit nothing new is made');
   assert.equal(made, 1);
-  assert.equal((await speak(context({ SPEECH_AUDIO: store }), ask({ text: '你好' }), 'learner-1')).status, 200, 'a stored clip is still served');
+  assert.equal((await speak(context({ SPEECH_AUDIO: store }), ask({ text: '你好' }))).status, 200, 'a stored clip is still served');
   assert.equal((await speak(context({ SPEECH_AUDIO: store }), ask({ text: '再見' }), 'learner-2')).status, 200, 'another learner is not affected');
+  assert.equal(made, 2);
+  assert.ok([...store.files.keys()].every((key) => key.startsWith('speech/v1/')), 'the store keeps clips only, nothing about learners');
+});
+
+test('requests sent together never make more clips than the counter allows', async (t) => {
+  let left = 5;
+  let made = 0;
+  network(t, () => { made++; return clip(); }, () => Response.json(left-- > 0));
+  const texts = Array.from({ length: 40 }, (_, index) => `第${index}個`);
+  const answers = await Promise.all(texts.map((text) => speak(context({ SPEECH_AUDIO: memoryStore() }), ask({ text }))));
+  assert.equal(answers.filter(({ status }) => status === 200).length, 5);
+  assert.equal(made, 5);
+});
+
+test('no answer from the counter means no new clip, and stored clips still play', async (t) => {
+  const store = memoryStore();
+  const reported: string[] = [];
+  const where = { ...context({ SPEECH_AUDIO: store }), report: (error: unknown, operation: string) => { reported.push(`${operation}: ${(error as Error).message}`); } };
+  store.files.set(await speechKey('你好', 'female'), new Uint8Array([1]).buffer as ArrayBuffer);
+  let made = 0;
+  let counter = (): Response => { throw new Error('database down'); };
+  network(t, () => { made++; return clip(); }, () => counter());
+  assert.equal((await speak(where, ask({ text: '再見' }))).status, 503);
+  // A release without its migration: PostgREST doesn't know the function.
+  counter = () => Response.json({ code: 'PGRST202', message: 'Could not find the function' }, { status: 404 });
+  assert.equal((await speak(where, ask({ text: '再見' }))).status, 503);
+  counter = () => new Response('not json', { status: 200 });
+  assert.equal((await speak(where, ask({ text: '再見' }))).status, 503);
+  assert.deepEqual(reported, ['speech-count: database down', 'speech-count: Speech count answered 404 PGRST202']);
+  // An account that just lost access is refused quietly.
+  counter = () => Response.json({ code: '42501' }, { status: 403 });
+  assert.equal((await speak(where, ask({ text: '再見' }))).status, 503);
+  assert.equal(reported.length, 2);
+  assert.equal(made, 0);
+  assert.equal((await speak(where, ask({ text: '你好' }))).status, 200);
 });
