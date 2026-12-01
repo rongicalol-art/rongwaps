@@ -82,7 +82,6 @@
 | Widget | File | Purpose / notes |
 | --- | --- | --- |
 | ContextualChineseText | `ContextualChineseText.tsx` | Grammar/exercise text using SmartSentence; requires `onOpenWord`; authored tokens win; optional `wordClassName` selects the sentence face without changing study-font settings. |
-| ExpandableSearch | `ExpandableSearch.tsx` | Compact trigger expanding to search input; `label` = accessible name. |
 | ReferenceRow | `ReferenceRow.tsx` | Row for reference sheets: glyph, pinyin over meaning, meta, `loading`; `accentClassName` tints glyph. |
 | CharacterGlyph | `CharacterGlyph.tsx` | Character glyph with a puzzle-piece fallback when the active Chinese font cannot render it. |
 | LevelTag | `LevelTag.tsx` | Course `Bk1 · L3` or TOCFL fallback from `ResolvedLevel` (`resolveLevel`/`useLevel`, `src/utils/lesson/levels.ts`); `row` or `chip`. One scale everywhere: Novice, A1 … C2, Rare. Guessed levels (`estimate`) never render (`shownLevel`). `chip` with `onClick` is a button; `levelExplanation` is its one-line meaning. Lesson wins over TOCFL. |

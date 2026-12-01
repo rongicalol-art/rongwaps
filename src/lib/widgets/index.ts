@@ -49,7 +49,6 @@ export * from './StickyWorkspaceHeader';
 
 // Shared teaching and metric presentation
 export * from './ContextualChineseText';
-export * from './ExpandableSearch';
 export * from './PosBadge';
 export * from './ReferenceRow';
 export * from './LevelTag';
