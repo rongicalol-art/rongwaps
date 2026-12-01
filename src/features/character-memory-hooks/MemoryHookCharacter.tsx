@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { useChineseLang } from '../../hooks/useChineseLang';
 import { cn } from '../../utils/cn';
 import { CharacterHoverCard } from './CharacterHoverCard';
 import { useCharacterParts } from './useCharacterParts';
@@ -23,7 +24,7 @@ import { useMemoryHook } from './useMemoryHook';
  *   the body reserves two lines, so loading never makes it resize.
  * - The popover renders in a portal so it can never be clipped (e.g. by the
  *   flashcard's scrollable back face); click still opens the character
- *   breakdown and the accessible name is enriched with the hook once loaded.
+ *   breakdown and the accessible description is enriched with the hook once loaded.
  */
 export interface MemoryHookCharacterProps {
   char: string;
@@ -31,7 +32,7 @@ export interface MemoryHookCharacterProps {
   glyphClassName?: string;
   /** Extra classes for the button. */
   className?: string;
-  /** Accessible name prefix; the hook text is appended once loaded. */
+  /** Accessible description (the name is the character); the hook text is appended once loaded. */
   label?: string;
   /** Click action, e.g. opening the character breakdown. */
   onOpen?: (char: string) => void;
@@ -57,6 +58,7 @@ export function MemoryHookCharacter({
   magnetRadius = 90,
 }: MemoryHookCharacterProps) {
   const reduceMotion = useReducedMotion();
+  const lang = useChineseLang();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const openTimer = useRef<number | null>(null);
   const centerRef = useRef<{ x: number; y: number } | null>(null);
@@ -199,14 +201,14 @@ export function MemoryHookCharacter({
   }, [showTooltip, tooltipDisabled, updateAnchor]);
 
   const accessibleBase = label ?? `Open character breakdown for ${char}`;
-  const accessibleLabel =
+  const accessibleDescription =
     hookLoaded && hook ? `${accessibleBase}. Memory hook: ${hook.replace(/\*\*/g, '')}` : accessibleBase;
 
   return (
     <button
       ref={buttonRef}
       type="button"
-      aria-label={accessibleLabel}
+      aria-description={accessibleDescription}
       onPointerEnter={arm}
       onPointerLeave={disarm}
       onFocus={showTooltipNow}
@@ -221,6 +223,7 @@ export function MemoryHookCharacter({
       )}
     >
       <motion.span
+        lang={lang}
         style={{ x: springX, y: springY }}
         className={cn('block font-chinese', glyphClassName)}
       >

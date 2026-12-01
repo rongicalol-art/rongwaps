@@ -4,6 +4,7 @@ import type { Flashcard } from '../../../data/flashcards';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import { PracticeChoiceButton } from '../../../features/practice';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 import { useWordBuildAudio } from '../hooks/useWordBuildAudio';
 import { cn } from '../../../utils/cn';
 import { CARD_SURFACE_CLASS } from '../../flashcard';
@@ -28,6 +29,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
   card, tiles, isChecked, breakdownOpen, activeBook, onAnswer, onReadyChange, checkRef,
 }) => {
   const reduceMotion = useReducedMotion();
+  const chineseLang = useChineseLang();
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const answer = Array.from(card.front);
   /** Tile index in each slot (null = empty). */
@@ -130,7 +132,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
                       type="button"
                       onClick={() => clear(i)}
                       disabled={isChecked}
-                      aria-label={`Remove ${tiles[tile]}`}
+                      aria-label={isChecked ? `${tiles[tile]}, ${right ? 'correct' : 'wrong'}` : `Remove ${tiles[tile]}`}
                       className={cn(
                         'flex h-full w-full items-center justify-center rounded-control border-2 border-b-[length:var(--depth-md)] border-ui-border bg-ui-surface font-chinese text-4xl font-bold text-ui-ink-strong focus-ring',
                         isChecked && (right
@@ -160,7 +162,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
                 selectedEdgeColor={activeBook.accentHex}
                 className="w-17 sm:w-19"
               >
-                <span className="font-chinese text-3xl font-bold sm:text-4xl">{char}</span>
+                <span lang={chineseLang} className="font-chinese text-3xl font-bold sm:text-4xl">{char}</span>
               </PracticeChoiceButton>
             </motion.div>
           )))}

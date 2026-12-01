@@ -33,7 +33,7 @@ export function DictionaryRow({ glyph, pinyin, meaning, pos, trailing, action, o
         aria-label={ariaLabel}
         className="group grid min-w-0 flex-1 grid-cols-[minmax(3.5rem,auto)_minmax(0,1fr)] items-center gap-3 rounded-sm py-3.5 text-left focus-ring sm:grid-cols-[minmax(5rem,auto)_minmax(0,1fr)] sm:gap-3.5 sm:py-5"
       >
-        <span className="font-chinese text-3xl leading-none text-ui-ink-strong transition-colors group-hover:text-brand-primary-text">{glyph}</span>
+        <span lang="zh-Hant" className="font-chinese text-3xl leading-none text-ui-ink-strong transition-colors group-hover:text-brand-primary-text">{glyph}</span>
         <span className="min-w-0">
           <span className="flex min-w-0 items-baseline gap-2">
             <span className="truncate text-sm font-extrabold leading-tight text-brand-primary-text">{pinyin || ' '}</span>

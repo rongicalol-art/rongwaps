@@ -8,6 +8,7 @@ import { useAudioPending } from '../../../hooks/useAudioPending';
 import { audioService } from '../../../services/audioService';
 import { useAppStore } from '../../../store/useAppStore';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 import { cn } from '../../../utils/cn';
 import { CARD_SURFACE_CLASS } from '../../flashcard';
 import { QuizHanziPrompt } from '../QuizShell';
@@ -92,6 +93,7 @@ export const PickOne: React.FC<PickOneProps> = ({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const reduceMotion = useReducedMotion();
+  const chineseLang = useChineseLang();
   const gridRef = useRef<HTMLDivElement>(null);
   const promptRef = useRef<HTMLDivElement>(null);
   const landing = useQuizShuffle(handoff, gridRef, promptRef);
@@ -143,12 +145,13 @@ export const PickOne: React.FC<PickOneProps> = ({
               key={option.id}
               index={i}
               state={getPracticeChoiceState(selectedId === option.id, isChecked, option.id === card.id)}
+              aria-pressed={selectedId === option.id}
               disabled={isChecked}
               onClick={() => select(option)}
               selectedClassName={`${activeBook.bg} ${activeBook.accentBorder} ${activeBook.accent}`}
               selectedEdgeColor={activeBook.accentHex}
             >
-              <span className={choice === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
+              <span lang={choice === 'hanzi' ? chineseLang : undefined} className={choice === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
                 {choice === 'hanzi' ? option.front : ((simpleDefinitions && option.simple) ? option.simple : option.back)}
               </span>
             </PracticeChoiceButton>

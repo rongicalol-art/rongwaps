@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ActionButton, AppIcon, Avatar, Drawer, IconActionButton, PlayfulNavIcon, SegmentedControl, ToggleSwitch, WorkspaceWindow, type PlayfulNavIconName } from '../../../lib/widgets';
 import { LOCKED_BOOK_LESSON_TITLES, SAMPLE_LESSONS } from '../../../data/books';
 import { useAppStore } from '../../../store/useAppStore';
 import { partyUnread } from '../../../store/slices/socialSlice';
+import { useModalFocus } from '../../../hooks/useModalFocus';
 import { useProfileAvatar } from '../../../hooks/useProfileAvatar';
 import { RACE_BOOKS } from '../../../../shared/courseAccess';
 import { MAX_PLAYERS, RACE_TYPES, socialColor, type RacePlayer, type RaceSelection, type RaceSnapshot, type RaceType } from '../../../../shared/quizRace';
@@ -169,6 +170,19 @@ function Results({ race, me }: { race: RaceSnapshot; me: string | null }) {
 
 /** The quiz room: seats, then Words, Quiz type and Open room, then Start. Guests see it read-only. */
 export function RoomWindow({ race }: { race: RaceSnapshot }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Focus starts on the window itself: on Leave room, Enter or Space would leave it.
+  const modalFocus = useModalFocus({ containerRef: ref, initialFocusRef: ref, isActive: true, onEscape: leaveRace });
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // Escape while writing a message leaves the box; a second Escape leaves the room.
+    if (event.key === 'Escape' && event.target instanceof HTMLInputElement && !event.defaultPrevented && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      event.stopPropagation();
+      ref.current?.focus();
+      return;
+    }
+    modalFocus.onKeyDown(event);
+  };
   const me = useAppStore((state) => state.socialMe);
   const myPhoto = useProfileAvatar();
   const [sheet, setSheet] = useState<'words' | 'types' | null>(null);
@@ -200,7 +214,7 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
       ? <div className="grid gap-2.5">{isHost && race.prepareError !== 'content-mismatch' && <ActionButton fullWidth size="lg" onClick={() => raceSend({ type: 'rematch' })}>Play again</ActionButton>}<ActionButton fullWidth size="lg" variant="secondary" onClick={leaveRace}>Back to lesson</ActionButton></div>
       : null;
   return (
-    <WorkspaceWindow role="dialog" aria-modal="true" aria-label="Quiz room" layer="window" tone="practice">
+    <WorkspaceWindow ref={ref} role="dialog" aria-modal="true" aria-label="Quiz room" tabIndex={-1} onKeyDown={handleKeyDown} layer="window" tone="practice">
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="mx-auto flex min-h-0 w-full max-w-[35rem] flex-1 flex-col px-4 pb-6 pt-6 md:pt-14">
           <div className="flex items-center gap-3">

@@ -72,7 +72,7 @@ export function QuizDemo({ onResult }: { onResult?: (correct: boolean) => void }
       {(question.kind === 'meaning' || question.kind === 'hanzi') && (
         <div className="grid w-full max-w-md grid-cols-1 gap-2 sm:grid-cols-2">
           {question.options.map((option, i) => (
-            <PracticeChoiceButton key={option[0]} index={i} state={getPracticeChoiceState(picked[0] === i, result !== null, option === word)} onClick={() => answer(i)}>
+            <PracticeChoiceButton key={option[0]} index={i} aria-pressed={picked[0] === i} state={getPracticeChoiceState(picked[0] === i, result !== null, option === word)} onClick={() => answer(i)}>
               {question.kind === 'hanzi' ? <span className="font-chinese text-2xl font-semibold">{option[0]}</span> : option[2]}
             </PracticeChoiceButton>
           ))}
