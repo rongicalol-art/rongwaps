@@ -267,3 +267,16 @@ test('hydration retires the standalone Pinyin activity and keeps its quiz prompt
   assert.equal(restored?.typingPromptType, 'meaning');
   assert.equal(Object.hasOwn(restored ?? {}, 'activeQuizMode'), false);
 });
+
+test('losing the stored saved words also drops their sync starting point, so the next pull cannot read it as removals', () => {
+  const { merge } = useAppStore.persist.getOptions();
+  const syncCheckpoint = { userId: 'user-a', cursor: 'c', srs: {}, learned: ['x'], favorites: ['a', 'b'] };
+  const current = useAppStore.getState();
+  for (const broken of [{ favorites: null, syncCheckpoint }, { syncCheckpoint }]) {
+    const restored = merge?.(broken, current) as typeof current;
+    assert.equal(restored.syncCheckpoint?.favorites, undefined);
+    assert.deepEqual(restored.syncCheckpoint?.learned, ['x']);
+  }
+  const kept = merge?.({ favorites: ['a'], syncCheckpoint }, current) as typeof current;
+  assert.deepEqual(kept.syncCheckpoint?.favorites, ['a', 'b']);
+});
