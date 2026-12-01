@@ -50,3 +50,27 @@ export function grammarProgress(learner: Learner): { completedPageIds?: string[]
   const raw = sql(`SELECT coalesce(settings->'grammarProgress', '{}'::jsonb) FROM public.user_profiles WHERE id = '${learner.id}';`);
   return raw ? JSON.parse(raw) : {};
 }
+
+/** Leaves only 新 in Lesson 1 Part 1 on this device (the learner's own word selection), so a session is one word long. Leaves the app: open a page again after it. */
+export async function keepOneWord(page: Page): Promise<void> {
+  // The app saves its state a moment after a change, and again when it closes.
+  await page.waitForTimeout(2_500);
+  await page.goto('/robots.txt');
+  await page.evaluate(() => new Promise<void>((resolve, reject) => {
+    const open = indexedDB.open('keyval-store');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const transaction = db.transaction('keyval', 'readwrite');
+      const store = transaction.objectStore('keyval');
+      const read = store.get('rongwaps-storage');
+      read.onsuccess = () => {
+        const saved = read.result as { state: { deckExclusions: Record<string, string[]> } };
+        saved.state.deckExclusions['shared_deck_1_1:1'] = Array.from({ length: 18 }, (_, index) => `B1L01-1-${String(index + 2).padStart(2, '0')}`);
+        store.put(saved, 'rongwaps-storage');
+      };
+      transaction.oncomplete = () => { db.close(); resolve(); };
+      transaction.onabort = () => reject(transaction.error);
+    };
+  }));
+}

@@ -3,7 +3,7 @@ import { AnimatePresence } from 'motion/react';
 import { AnimatedActivityScreen } from './AnimatedActivityScreen';
 import { AddCardScreen } from '../../add-card';
 import type { ActivityType } from '../../../types/models';
-import { getPracticeScreen } from '../practiceScreens';
+import { getPracticeScreen, isPracticeScreenLoaded, practiceScreenKey } from '../practiceScreens';
 import { useAppStore } from '../../../store/useAppStore';
 import type { QuizTypeId } from '../../../utils/vocabulary/quizDirector';
 import type { SessionStats } from '../../../features/practice';
@@ -43,13 +43,13 @@ interface ActivityScreensProps {
 }
 
 /**
- * The practice screens, swapped by activity with slide transitions. The modal only mounts this
- * once every screen it needs is loaded (`usePracticeScreenReady`), so nothing here suspends.
+ * The practice screens, swapped by activity with slide transitions. The modal mounts this once the
+ * first screen is loaded (`usePracticeScreenReady`) and re-renders it when another one is, so nothing here suspends.
  * The first screen skips its entrance (it is part of the window's open motion). This is per screen,
  * not `AnimatePresence initial={false}`, which would also silence every motion inside the screens.
  */
 export function ActivityScreens({
-  activeActivity,
+  activeActivity: requestedActivity,
   activeBookId,
   selectedLessons,
   isReviewMode,
@@ -69,6 +69,12 @@ export function ActivityScreens({
   sessionStats = null,
   edgeInsetClassName,
 }: ActivityScreensProps) {
+  // A switch waits for the new screen's code and the old screen stays until then. Letting the old one leave
+  // first left AnimatePresence with no child for a moment, and it could then drop the new one: a blank window.
+  const requestedKey = practiceScreenKey(requestedActivity);
+  const [activeActivity, setShownActivity] = useState(requestedActivity);
+  if (activeActivity !== requestedActivity && (requestedKey === null || isPracticeScreenLoaded(requestedKey))) setShownActivity(requestedActivity);
+
   const FlashcardScreen = getPracticeScreen('flashcards');
   const ListeningScreen = getPracticeScreen('listening');
   const QuizScreen = getPracticeScreen('quiz');
