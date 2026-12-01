@@ -9,7 +9,7 @@ import {
 import { useAppStore } from '../../store/useAppStore';
 import { useAuth } from '../../hooks/useAuth';
 import { getSelectedLessonIds, reconcilePartSelectionsForBook } from '../../utils/lesson/lessonPartSelection';
-import type { ActivityType } from '../../types/models';
+import type { ActivityType, CourseLessonProgress } from '../../types/models';
 import { AppFooter } from '../../app/components/AppFooter';
 import { BookCarousel } from './BookCarousel';
 import { LessonItem } from './LessonItem';
@@ -48,6 +48,11 @@ interface CurriculumLibraryProps {
   onStartReview?: () => void;
   /** Mobile hamburger shown overlaid left in the sticky header (Books home). */
   menuToggle?: StickyWorkspaceHeaderMenuToggle;
+}
+
+/** Whether a lesson is finished; null while the book's completion isn't known. */
+function finishedNow({ lessons, isCompletionKnown }: { lessons: CourseLessonProgress[]; isCompletionKnown: boolean }, lessonId: number): boolean | null {
+  return isCompletionKnown ? lessons.some((lesson) => lesson.id === lessonId && lesson.isFullyCompleted) : null;
 }
 
 export const CurriculumLibrary = memo(function CurriculumLibrary({
@@ -117,22 +122,24 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
   const setLastOpenedLesson = useAppStore((state) => state.setLastOpenedLesson);
   // Read when the lesson window opens and closes: was this lesson finished in between?
   const latestRef = useRef({ lessons: progress.lessons, isCompletionKnown });
+  /** The open lesson; `wasFinished` is null until the book's completion is known. */
+  const openedRef = useRef<{ lessonId: number; wasFinished: boolean | null } | null>(null);
   useEffect(() => {
     latestRef.current = { lessons: progress.lessons, isCompletionKnown };
+    if (openedRef.current && openedRef.current.wasFinished === null) {
+      openedRef.current.wasFinished = finishedNow(latestRef.current, openedRef.current.lessonId);
+    }
   }, [isCompletionKnown, progress.lessons]);
-  const openedUnfinishedRef = useRef<number | null>(null);
   // Start opens the lesson window once it can draw complete (Start shows loading meanwhile).
-  const { pendingKey: isOpeningLesson, run: openWhenReady } = useReadyAction();
+  const { pendingKey: openingLessonId, run: openWhenReady } = useReadyAction<number>();
   const handleOpenLesson = useCallback((lessonId: number) => {
     const lesson = progress.lessons.find((item) => item.id === lessonId);
     void openWhenReady(() => (lesson ? prepareLessonWindow(activeBookId, lesson) : Promise.resolve()), () => {
       // The progress may have caught up while the window got ready, so look again.
-      const latest = latestRef.current;
-      openedUnfinishedRef.current = latest.isCompletionKnown
-        && latest.lessons.some((item) => item.id === lessonId && !item.isFullyCompleted) ? lessonId : null;
+      openedRef.current = { lessonId, wasFinished: finishedNow(latestRef.current, lessonId) };
       setLessonWindow({ lessonId, partIds: null });
       setLastOpenedLesson(activeBookId, lessonId);
-    });
+    }, lessonId);
   }, [activeBookId, openWhenReady, progress.lessons, setLastOpenedLesson]);
   // A public lesson page's Study button remembers its lesson; open it once the course has loaded.
   const pendingLessonRef = useRef<LessonPageRef | null>(null);
@@ -168,10 +175,10 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
     if (nextId !== null) pickLesson(nextId);
   }, [pickLesson, progress.lessons, selectedIds]);
   const handleCloseLesson = useCallback(() => {
-    const opened = openedUnfinishedRef.current;
-    openedUnfinishedRef.current = null;
+    const opened = openedRef.current;
+    openedRef.current = null;
     setLessonWindow(null);
-    if (opened !== null && progress.lessons.some((lesson) => lesson.id === opened && lesson.isFullyCompleted)) moveOnFrom(opened);
+    if (opened?.wasFinished === false && progress.lessons.some((lesson) => lesson.id === opened.lessonId && lesson.isFullyCompleted)) moveOnFrom(opened.lessonId);
   }, [moveOnFrom, progress.lessons]);
 
   const anchorLessonIdRef = useRef<number | null>(null);
@@ -233,6 +240,9 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
   useEffect(() => {
     if (pickedLesson) void prepareLessonWindow(activeBookId, pickedLesson).catch(() => {});
   }, [activeBookId, pickedLesson]);
+
+  // While a lesson opens, the button keeps its name even if another row is tapped meanwhile.
+  const namedLesson = progress.lessons.find((lesson) => lesson.id === openingLessonId) ?? pickedLesson;
 
   const handleStartSelection = useCallback(() => {
     const ids = selection.selectedIds;
@@ -360,11 +370,11 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
 
       <SelectionDock
         count={selection.selectedIds.length}
-        lesson={pickedLesson && { id: pickedLesson.id, verb: startVerb(pickedLesson) }}
+        lesson={namedLesson && { id: namedLesson.id, verb: startVerb(namedLesson) }}
         accentBgClassName={activeBook.accentBg}
         edgeHex={activeBook.edgeHex}
         disabled={isLoading}
-        loading={isOpeningLesson !== null}
+        loading={openingLessonId !== null}
         onStart={handleStartSelection}
         onCancel={selection.exit}
       />

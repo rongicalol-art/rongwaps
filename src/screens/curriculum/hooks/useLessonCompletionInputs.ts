@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchReadingsPack } from '../../../services/contentPacks';
+import { loadPack } from '../../../services/contentPacks';
 import { useAppStore } from '../../../store/useAppStore';
-import type { CourseLessonProgress } from '../../../types/models';
+import type { CourseLessonProgress, ReadingRecord } from '../../../types/models';
 import {
   isLessonTestPassed,
   lessonProgressKey,
@@ -10,13 +10,16 @@ import {
 } from '../../../utils/lesson/lessonCompletion';
 import { checkpointForUser } from '../../../utils/sync/cloudSyncQueue';
 
-/** Each lesson's reading ids, once the book's readings pack has loaded (null until then). */
+/**
+ * Each lesson's reading ids, once the book's readings pack has loaded (null until then). A failed load stays null,
+ * so an unread lesson never counts as read; a book with no readings pack has none.
+ */
 function useLessonReadingIds(bookId: number, enabled: boolean) {
   const [state, setState] = useState<{ bookId: number; byLesson: Map<number, string[]> } | null>(null);
   useEffect(() => {
     if (!enabled) return undefined;
     let current = true;
-    fetchReadingsPack(bookId).then((readings) => {
+    loadPack<ReadingRecord[]>('readings', bookId).then((readings) => {
       if (!current) return;
       const byLesson = new Map<number, string[]>();
       for (const reading of readings ?? []) byLesson.set(reading.lessonId, [...(byLesson.get(reading.lessonId) ?? []), reading.id]);
