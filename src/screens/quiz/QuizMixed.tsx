@@ -37,7 +37,7 @@ const PICK_SHAPE: Partial<Record<QuizFormat, { prompt: PickPrompt; choice: PickC
  */
 export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[] | null; seed?: string }> = ({ cards, sessionKey, types = null, seed, extraCards, ...shell }) => {
   const submitRef = useRef<(() => void) | null>(null);
-  const session = useQuizMixed(cards, sessionKey, types ?? undefined, seed, { daily: shell.daily, extraCards });
+  const session = useQuizMixed(cards, sessionKey, types ?? undefined, seed, { daily: shell.daily, logsAsDaily: shell.logsAsDaily, extraCards });
   const { beat, currentCard, status, followUp, isReviewPass } = session;
   const activeBeatId = `${sessionKey}|${session.beatKey}|${currentCard?.id ?? ''}|${session.resetNonce ?? 0}`;
   const [readyBeatId, setReadyBeatId] = useState<string | null>(null);

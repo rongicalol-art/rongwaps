@@ -24,6 +24,7 @@ export function PictureChoices({ question, order, selected, checked, onSelect }:
             key={original}
             compact
             state={getPracticeChoiceState(selected === original, checked, original === question.key)}
+            aria-pressed={selected === original}
             disabled={checked}
             aria-label={choice.alt}
             onClick={() => onSelect(original)}

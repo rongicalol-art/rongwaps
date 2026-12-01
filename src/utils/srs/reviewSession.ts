@@ -1,4 +1,5 @@
 import type { Flashcard } from '../../data/flashcards';
+import { isSrsDue } from './reviewOverview';
 import type { SRSData } from './srsEngine';
 
 /**
@@ -11,9 +12,9 @@ import type { SRSData } from './srsEngine';
  * due pool).
  *
  * Smart priority within the cap:
- *   1. Learning-phase cards (intraday steps in minutes) first — deferring
- *      them lets the intraday schedule lapse, so clear that backlog before
- *      anything else.
+ *   1. Learning-phase cards (intraday steps in minutes) first, but at most half
+ *      the session while other words wait: a word answered right only once is
+ *      still in this phase, so one new lesson could fill a short review alone.
  *   2. The rest is split between fresh words (last scheduled 1-3 days ahead:
  *      just learned, or just forgotten and relearned) and older words, about
  *      half each and alternating, so a big old backlog can't push this week's
@@ -23,7 +24,10 @@ import type { SRSData } from './srsEngine';
  *      ease factor) winning ties.
  */
 
-export const REVIEW_SESSION_CAP = 20;
+/** A day's review starts this short, so it is easy to start; the end screen offers more. */
+export const DAILY_REVIEW_WORDS = 8;
+/** "Review 10 more": one optional extra round after today's review. */
+export const EXTRA_REVIEW_WORDS = 10;
 
 /** A review word last scheduled this many days ahead or fewer counts as fresh. */
 export const FRESH_INTERVAL_DAYS = 3;
@@ -31,7 +35,7 @@ export const FRESH_INTERVAL_DAYS = 3;
 export function buildReviewSession(
   dueCards: Flashcard[],
   srsData: Record<string, SRSData>,
-  cap: number = REVIEW_SESSION_CAP,
+  cap: number = DAILY_REVIEW_WORDS,
 ): Flashcard[] {
   if (cap <= 0) return [];
   if (dueCards.length <= 1) return [...dueCards];
@@ -60,14 +64,15 @@ export function buildReviewSession(
   older.sort(byDueThenWeakness);
 
   // Alternate fresh and older words (fresh first), so the split holds even when
-  // the five minutes end before the list does; the longer group fills the tail.
+  // a review stops halfway; the longer group fills the tail.
   const mixed: Flashcard[] = [];
   for (let index = 0; index < Math.max(fresh.length, older.length); index += 1) {
     if (index < fresh.length) mixed.push(fresh[index]);
     if (index < older.length) mixed.push(older[index]);
   }
 
-  return [...learning, ...mixed].slice(0, cap);
+  const learningPlaces = Math.max(Math.ceil(cap / 2), cap - mixed.length);
+  return [...learning.slice(0, learningPlaces), ...mixed].slice(0, cap);
 }
 
 export const DAILY_REVIEW_MS = 5 * 60_000;
@@ -87,13 +92,25 @@ export function reviewDay(now = Date.now()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-export function dailyReviewCapacity(events: readonly import('./reviewEvents').ReviewEvent[]): number {
+/** Before a learner has any review answers: a little slower than most, so the first time shown isn't too short. */
+const DEFAULT_ANSWER_MS = 12_000;
+
+/** The learner's usual time per review answer. */
+function reviewPaceMs(events: readonly import('./reviewEvents').ReviewEvent[]): number {
   const durations = events.filter(e => e.source === 'daily' && e.durationMs >= 2_000 && e.durationMs <= 120_000)
     .slice(-50).map(e => e.durationMs).sort((a, b) => a - b);
-  const median = durations.length ? durations[Math.floor(durations.length / 2)] : 20_000;
-  // Leave a little space for feedback and a natural finish, rather than promising
-  // that a fixed word count always takes exactly five minutes.
-  return Math.max(1, Math.min(REVIEW_SESSION_CAP, Math.floor(DAILY_REVIEW_MS * 0.9 / Math.max(10_000, median))));
+  return durations.length ? durations[Math.floor(durations.length / 2)] : DEFAULT_ANSWER_MS;
+}
+
+/** Whole minutes a review of this many words takes at the learner's pace, with room for missed words coming back. */
+export function reviewMinutes(words: number, events: readonly import('./reviewEvents').ReviewEvent[]): number {
+  return Math.max(1, Math.ceil(words * reviewPaceMs(events) * 1.25 / 60_000));
+}
+
+export function dailyReviewCapacity(events: readonly import('./reviewEvents').ReviewEvent[]): number {
+  // A slow learner gets fewer words, so the review stays within five minutes. Leave a little
+  // space for feedback and a natural finish.
+  return Math.max(1, Math.min(DAILY_REVIEW_WORDS, Math.floor(DAILY_REVIEW_MS * 0.9 / Math.max(10_000, reviewPaceMs(events)))));
 }
 
 export function createDailyReviewPlan(
@@ -122,10 +139,17 @@ export function dailyReviewGoal(events: readonly import('./reviewEvents').Review
 }
 
 /**
- * "Review more" after today's review is done: the pinned words differ from today's plan. Such a pass is extra practice
- * and doesn't count toward the daily goal; any other review deck does.
+ * "Review 10 more" after today's review is done: the pinned words differ from today's plan. Such a pass is extra
+ * and doesn't count toward the daily goal (its answers are still logged as daily review); any other review deck does.
  */
 export function isExtraDailyReview(plan: DailyReviewPlan | null, pinnedIds: readonly string[] | null): boolean {
   return Boolean(plan?.completed && pinnedIds?.length
     && (pinnedIds.length !== plan.cardIds.length || pinnedIds.some((id, index) => id !== plan.cardIds[index])));
+}
+
+/** Due words an extra round can ask: not answered today, and not still waiting in today's own review. */
+export function extraReviewIds(srsData: Record<string, SRSData>, plan: DailyReviewPlan | null, now = Date.now()): string[] {
+  const today = plan?.day === reviewDay(now) ? plan : null;
+  const planned = new Set([...(today && !today.completed ? today.cardIds : []), ...Object.keys(today?.answers ?? {})]);
+  return Object.keys(srsData).filter(id => isSrsDue(srsData[id], now) && !planned.has(id));
 }

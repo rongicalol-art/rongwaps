@@ -351,6 +351,7 @@ const PERSISTED_RECORD_KEYS = [
   'deckExclusions',
   'progressResetSeen',
   'wordConfusions',
+  'sentencesRead',
   'lessonTests',
   'lessonTestLast',
   'lessonDoneMarks',
@@ -366,6 +367,10 @@ function sanitizePersistedState(state: Record<string, unknown>): Record<string, 
     cleaned.practiceContext = null;
   }
   if (cleaned.lastActivity === 'pinyin') cleaned.lastActivity = 'quiz';
+  // Without this device's saved words their sync starting point would read as "all removed here": drop it too.
+  if (!Array.isArray(cleaned.favorites) && cleaned.syncCheckpoint && typeof cleaned.syncCheckpoint === 'object') {
+    cleaned.syncCheckpoint = { ...cleaned.syncCheckpoint, favorites: undefined };
+  }
   for (const key of PERSISTED_ARRAY_KEYS) {
     if (key in cleaned && !Array.isArray(cleaned[key])) {
       debugLogger.warn('Sync', `Persisted "${key}" was not an array; using an empty list.`, cleaned[key]);

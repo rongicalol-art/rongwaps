@@ -350,7 +350,7 @@ test('a settings save pulls and merges first when another device saved settings 
   const r = refs();
   // This device last saw the server's settings with one saved word, then saved another here.
   r.lastSyncedSettingsRef.current = { favorites: ['old'] };
-  f.store.setState({ favorites: ['old', 'mine'], lastCloudUpdate: '2026-11-01T00:00:00Z' });
+  f.store.setState({ favorites: ['old', 'mine'], lastCloudUpdate: '2026-11-01T00:00:00Z', syncCheckpoint: { userId: 'A', cursor: null, srs: {}, favorites: ['old'] } });
   // Meanwhile another device saved a different word and removed nothing.
   f.service.getSettingsUpdatedAt = async () => '2026-11-02T00:00:00Z';
   f.service.getSyncState = async () => ({ ...cloud(), settings: { favorites: ['old', 'theirs'] }, lastUpdated: '2026-11-02T00:00:00Z' });
@@ -362,4 +362,167 @@ test('a settings save pulls and merges first when another device saved settings 
   await hook.requestSave();
   assert.deepEqual(f.store.getState().favorites, ['old', 'theirs', 'mine'], 'both devices\' words are kept');
   assert.deepEqual(uploaded, [['old', 'theirs', 'mine']], 'and the merged list is what gets uploaded');
+});
+
+/** The app closed and reopened: only what the store persists survives (no refs, no lastCloudUpdate). */
+function coldStart(f: ReturnType<typeof fixture>) {
+  f.store.setState({ lastCloudUpdate: null, syncStatus: 'idle' });
+  return refs();
+}
+const checkpoint = (extra: Partial<NonNullable<AppState['syncCheckpoint']>> = {}) => ({ userId: 'A', cursor: '2026-11-01T00:00:00Z', srs: {}, learned: [], ...extra });
+const cloudWords = (favorites: string[] | undefined, lastUpdated = '2026-11-02T00:00:00Z'): UserSyncState => ({
+  ...cloud(), settings: favorites ? { favorites } : {}, lastUpdated,
+});
+async function pullAfter(f: ReturnType<typeof fixture>, id = 'A', r = refs()) {
+  const { useCloudSyncFetch } = await loadHook<typeof import('../../src/hooks/useCloudSyncFetch')>('useCloudSyncFetch');
+  return useCloudSyncFetch({ currentUser: user(id), ...r }).fetchFromCloud();
+}
+
+test('words saved and removed offline survive a cold start, whether or not another device saved first', async t => {
+  for (const [name, theirs, expected] of [
+    ['another device added and removed words', ['keep', 'dropped-here', 'theirs'], ['keep', 'theirs', 'mine']],
+    ['no other device saved', ['keep', 'dropped-here', 'dropped-there'], ['keep', 'dropped-there', 'mine']],
+  ] as const) await t.test(name, async t => {
+    const f = fixture(t);
+    // Synced state on the server: keep, dropped-here, dropped-there. Offline, this device saved one word and removed one.
+    f.store.setState({ favorites: ['keep', 'dropped-there', 'mine'], syncCheckpoint: checkpoint({ favorites: ['keep', 'dropped-here', 'dropped-there'] }) });
+    const r = coldStart(f);
+    f.service.getSyncState = async () => cloudWords([...theirs]);
+    assert.equal(await pullAfter(f, 'A', r), true);
+    assert.deepEqual(f.store.getState().favorites, expected);
+    assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, theirs, 'the new starting point is the server list');
+  });
+});
+
+test('a whole offline visit uploads its words on reopening, and a second cold start keeps the result', async t => {
+  const f = fixture(t);
+  const { useCloudSync } = await loadHook<typeof import('../../src/hooks/useCloudSync')>('useCloudSync');
+  let server = { favorites: ['old', 'theirs'], at: '2026-11-02T00:00:00Z' };
+  f.service.getSyncState = async () => cloudWords(server.favorites, server.at);
+  f.service.getSettingsUpdatedAt = async () => server.at;
+  f.service.syncSettings = async (_id, settings) => {
+    server = { favorites: settings.favorites, at: '2026-11-03T00:00:00Z' };
+    return server.at;
+  };
+  f.store.setState({ favorites: ['old', 'mine'], lastActiveUserId: 'A', syncCheckpoint: checkpoint({ favorites: ['old'] }) });
+  coldStart(f);
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  useCloudSync();
+  const unmount = effects(f);
+  for (let i = 0; i < 5; i += 1) await setImmediate();
+  assert.deepEqual(server.favorites, ['old', 'theirs', 'mine']);
+  assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['old', 'theirs', 'mine']);
+  unmount();
+
+  // Another device removes a word everyone has synced: it goes here too, and nothing comes back.
+  server = { favorites: ['old', 'mine'], at: '2026-11-04T00:00:00Z' };
+  coldStart(f);
+  assert.equal(await pullAfter(f), true);
+  assert.deepEqual(f.store.getState().favorites, ['old', 'mine']);
+});
+
+test('a saved-words starting point never reaches another account', async t => {
+  const f = fixture(t);
+  f.store.setState({ lastActiveUserId: 'A', favorites: ['shared', 'a-only'], syncCheckpoint: checkpoint({ favorites: ['shared', 'a-only'] }) });
+  f.store.getState().setCurrentUser({ id: 'B' });
+  const r = { ...refs(), persistedOwnerRef: { current: 'A' as string | null } };
+  // A's last settings are still in memory, and the first pull for B fails.
+  r.lastSyncedSettingsRef.current = { favorites: ['shared', 'a-only'] };
+  f.store.setState({ resetAccountScopedState: () => f.store.setState({ ...SYNC_ACCOUNT_SWITCH_DEFAULTS, favorites: [], syncStatus: 'idle' }) });
+  let attempts = 0;
+  f.service.getSyncState = async () => { if (++attempts === 1) throw new Error('offline'); return cloudWords(['shared', 'b-only']); };
+  assert.equal(await pullAfter(f, 'B', r), false);
+  assert.equal(f.store.getState().syncCheckpoint, null);
+  assert.equal(await pullAfter(f, 'B', r), true);
+  assert.deepEqual(f.store.getState().favorites, ['shared', 'b-only'], 'B keeps every word of their own and gets none of A\'s');
+  assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['shared', 'b-only']);
+  assert.equal(f.store.getState().syncCheckpoint?.userId, 'B');
+});
+
+test('a checkpoint left by another account is ignored even when the switch goes unnoticed', async t => {
+  const f = fixture(t);
+  f.store.getState().setCurrentUser({ id: 'B' });
+  f.store.setState({ favorites: ['a-only'], syncCheckpoint: checkpoint({ favorites: ['shared', 'a-only'] }) });
+  f.service.getSyncState = async () => cloudWords(['shared', 'b-only']);
+  assert.equal(await pullAfter(f, 'B', { ...refs(), persistedOwnerRef: { current: null } }), true);
+  assert.deepEqual(f.store.getState().favorites, ['shared', 'b-only']);
+  assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['shared', 'b-only']);
+});
+
+test('a device with no stored starting point deletes nothing it or the server has', async t => {
+  await t.test('synced before the starting point was kept: both lists stay, once', async t => {
+    const f = fixture(t);
+    f.store.setState({ favorites: ['both', 'mine'], syncCheckpoint: checkpoint() });
+    f.service.getSyncState = async () => cloudWords(['both', 'theirs']);
+    assert.equal(await pullAfter(f, 'A', coldStart(f)), true);
+    assert.deepEqual(f.store.getState().favorites, ['both', 'theirs', 'mine']);
+    assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['both', 'theirs']);
+    // From now on a removal elsewhere is followed again.
+    f.service.getSyncState = async () => cloudWords(['both', 'mine'], '2026-11-05T00:00:00Z');
+    f.store.setState({ syncCheckpoint: checkpoint({ favorites: ['both', 'theirs', 'mine'] }) });
+    assert.equal(await pullAfter(f, 'A', coldStart(f)), true);
+    assert.deepEqual(f.store.getState().favorites, ['both', 'mine']);
+  });
+  for (const progressResetAt of [undefined, '2026-11-01T00:00:00Z']) {
+    await t.test(`new to the account${progressResetAt ? ' that once reset its progress' : ''}: follows the server`, async t => {
+      const f = fixture(t);
+      f.store.setState({ favorites: ['starter'] });
+      f.service.getSyncState = async () => ({ ...cloudWords(['theirs']), progressResetAt });
+      assert.equal(await pullAfter(f, 'A', coldStart(f)), true);
+      assert.deepEqual(f.store.getState().favorites, ['theirs']);
+      assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['theirs']);
+    });
+  }
+  await t.test('an account whose words were never saved keeps the ones here', async t => {
+    const f = fixture(t);
+    f.store.setState({ favorites: ['mine'], syncCheckpoint: checkpoint() });
+    f.service.getSyncState = async () => cloudWords(undefined);
+    assert.equal(await pullAfter(f, 'A', coldStart(f)), true);
+    assert.deepEqual(f.store.getState().favorites, ['mine']);
+    assert.equal(f.store.getState().syncCheckpoint?.favorites, undefined);
+  });
+});
+
+test('a progress reset on another device keeps words saved offline here', async t => {
+  const f = fixture(t);
+  f.store.setState({ favorites: ['old', 'mine'], syncCheckpoint: checkpoint({ favorites: ['old', 'dropped-here'] }) });
+  f.service.getSyncState = async () => ({ ...cloudWords(['old', 'dropped-here', 'theirs']), progressResetAt: '2026-11-02T00:00:00Z' });
+  assert.equal(await pullAfter(f, 'A', coldStart(f)), true);
+  assert.deepEqual(f.store.getState().favorites, ['old', 'theirs', 'mine']);
+});
+
+test('a pull that is older than this device\'s own save does not move the starting point back', async t => {
+  const f = fixture(t);
+  f.store.setState({ favorites: ['old', 'mine'], lastCloudUpdate: '2026-11-03T00:00:00Z', syncCheckpoint: checkpoint({ favorites: ['old', 'mine'] }) });
+  f.service.getSyncState = async () => cloudWords(['old'], '2026-11-02T00:00:00Z');
+  assert.equal(await pullAfter(f), true);
+  assert.deepEqual(f.store.getState().favorites, ['old', 'mine']);
+  assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['old', 'mine']);
+});
+
+test('a save answered after a newer pull does not move the starting point back', async t => {
+  const f = fixture(t);
+  const { useCloudSyncSave } = await loadHook<typeof import('../../src/hooks/useCloudSyncSave')>('useCloudSyncSave');
+  f.store.setState({ favorites: ['old', 'mine'], lastCloudUpdate: '2026-11-01T00:00:00Z', syncCheckpoint: checkpoint({ favorites: ['old'] }) });
+  const answer = deferred<string | null>();
+  f.service.syncSettings = () => answer.promise;
+  const r = refs();
+  r.lastSyncedSettingsRef.current = { favorites: ['old'] };
+  const hook = useCloudSyncSave({ currentUser: user('A'), ...r });
+  effects(f);
+  const saving = hook.requestSave();
+  await setImmediate();
+  // Another device saves on top of this one's upload, and a pull here sees that first.
+  f.service.getSyncState = async () => cloudWords(['old', 'mine', 'theirs'], '2026-11-03T00:00:00Z');
+  assert.equal(await pullAfter(f, 'A', r), true);
+  const seen: Array<string | null> = [];
+  const startingPoints: unknown[] = [];
+  f.store.subscribe(state => { seen.push(state.lastCloudUpdate); startingPoints.push(state.syncCheckpoint?.favorites); });
+  f.service.syncSettings = async () => '2026-11-04T00:00:00Z';
+  answer.resolve('2026-11-02T00:00:00Z');
+  await saving;
+  assert.deepEqual(f.store.getState().favorites, ['old', 'mine', 'theirs']);
+  assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['old', 'mine', 'theirs']);
+  assert.ok(startingPoints.length > 0 && startingPoints.every(words => (words as string[]).includes('theirs')), 'not even for a moment');
+  assert.ok(!seen.includes('2026-11-02T00:00:00Z'));
 });

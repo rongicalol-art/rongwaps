@@ -90,6 +90,7 @@ if (n(rv.learners_with_due) >= 3) {
 } else line('- Fewer than 3 learners have words waiting now.');
 if (n(rv.daily_learners) >= 3) {
   line(`- Daily review: ${n(rv.daily_learners)} learners used it on ${n(rv.daily_days)} learner-days and finished the day's goal on ${n(rv.daily_finished)} (${pct(rv.daily_finished, rv.daily_days)}).`);
+  if (n(rv.study_days)) line(`- Daily review started on ${pct(rv.daily_days, rv.study_days)} of ${n(rv.study_days)} study days; on ${n(rv.daily_more)} of those days they went on to extra words. Half took ${n(rv.daily_median_minutes)}+ minutes.`);
 } else line(`- Daily review: fewer than 3 learners used it this week.`);
 if (n(rv.came_back) >= 30) {
   const gaps = (rv.came_back_by_gap ?? []).filter((g) => n(g.answers) >= 10).map((g) => `${g.gap} ${g.right_pct}% (${g.answers})`);

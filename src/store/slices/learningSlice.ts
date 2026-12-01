@@ -45,6 +45,9 @@ export interface LearningState {
   /** Words the learner mixed up, both ways (card id -> up to 3 recent card ids): the quiz offers them as wrong choices. */
   wordConfusions: Record<string, string[]>;
   recordConfusion: (cardId: string, confusedWithId: string) => void;
+  /** When each lesson part's sentences were last read to the end (`sentencePartKey` -> ms). On this device only: Sentences is not recorded as study. */
+  sentencesRead: Record<string, number>;
+  markSentencesRead: (partKeys: string[]) => void;
 
   // Session Progress
   sessionProgress: SessionProgress;
@@ -95,6 +98,7 @@ interface LearningSetState {
   progressResetSeen: Record<string, string>;
   streakCelebratedDay: string | null;
   wordConfusions: Record<string, string[]>;
+  sentencesRead: Record<string, number>;
   learnedCards: string[];
   sessionProgress: SessionProgress;
   lastActivity: LearningState['lastActivity'];
@@ -185,6 +189,12 @@ export function createLearningSlice(set: SetState): LearningState {
       };
     }),
 
+    sentencesRead: {},
+    markSentencesRead: (partKeys) => set((s) => {
+      const now = Date.now();
+      return { sentencesRead: { ...s.sentencesRead, ...Object.fromEntries(partKeys.map((key) => [key, now])) } };
+    }),
+
     sessionProgress: createEmptySessionProgress(),
     startSession: () => set((s) => ({
       sessionProgress: { ...s.sessionProgress, startTime: Date.now() },
@@ -257,6 +267,7 @@ export function createLearningSlice(set: SetState): LearningState {
       ...createClearedReviewProgress(),
       learningBatches: {},
       wordConfusions: {},
+      sentencesRead: {},
       reviewEvents: [],
       pendingReviewEvents: [],
       reviewArchive: EMPTY_REVIEW_ARCHIVE,
@@ -284,6 +295,7 @@ export const LEARNING_PERSISTED_KEYS = [
   'progressResetSeen',
   'streakCelebratedDay',
   'wordConfusions',
+  'sentencesRead',
 ] as const;
 
 /** Keys this domain clears when the signed-in account changes. */
@@ -303,4 +315,5 @@ export const LEARNING_ACCOUNT_SWITCH_DEFAULTS = {
   deckExclusions: {},
   streakCelebratedDay: null,
   wordConfusions: {},
+  sentencesRead: {},
 };

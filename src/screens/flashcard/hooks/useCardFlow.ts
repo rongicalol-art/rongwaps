@@ -4,6 +4,7 @@ import type { PracticeFlowStatus } from '../../../types/models';
 import { audioService } from '../../../services/audioService';
 import { recordedOnly } from '../../../services/audio/recordingFile';
 import { playFlowSentence } from '../../../services/audio/sentenceAudio';
+import { unlockSpeech } from '../../../services/audio/speechEngine';
 import { fetchPackedFlashcardExtras } from '../../../services/contentPacks';
 import { useAppStore } from '../../../store/useAppStore';
 import { getCardMeaning } from '../../../utils/vocabulary/meaningChoices';
@@ -66,6 +67,7 @@ export function useCardFlow({
       setFlowStatus('paused');
       return;
     }
+    unlockSpeech();
     if (flowStatus === 'finished') {
       onReplayRef.current();
       setIsFlippedRef.current(false);

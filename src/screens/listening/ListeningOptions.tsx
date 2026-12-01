@@ -2,6 +2,7 @@ import { PracticeChoiceButton, type PracticeChoiceState } from '../../features/p
 import type { Flashcard } from '../../data/flashcards';
 import { SAMPLE_BOOKS } from '../../data/books';
 import { getCardChoiceTarget } from '../../utils/vocabulary/meaningChoices';
+import { useChineseLang } from '../../hooks/useChineseLang';
 import type { ListeningChoiceType } from '../../store/useAppStore';
 
 type CourseBook = (typeof SAMPLE_BOOKS)[number];
@@ -25,6 +26,7 @@ export function ListeningOptions({
   activeBook,
   choiceType = 'meaning',
 }: ListeningOptionsProps) {
+  const chineseLang = useChineseLang();
   const correctTarget = getCardChoiceTarget(currentCard, choiceType);
 
   return (
@@ -49,12 +51,13 @@ export function ListeningOptions({
             key={i}
             index={i}
             state={state}
+            aria-pressed={isSelected}
             disabled={isChecked}
             onClick={() => onSelect(opt)}
             selectedClassName={`${activeBook.bg} ${activeBook.accentBorder} ${activeBook.accent}`}
             selectedEdgeColor={activeBook.accentHex}
           >
-            <span className={choiceType === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
+            <span lang={choiceType === 'hanzi' ? chineseLang : undefined} className={choiceType === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
               {opt}
             </span>
           </PracticeChoiceButton>

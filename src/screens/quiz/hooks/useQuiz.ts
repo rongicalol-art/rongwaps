@@ -18,6 +18,8 @@ import { useAudioSessionLifecycle } from '../../../hooks/useSessionAudio';
 /** Review quizzes: count toward today's daily review, and draw wrong answers from more words than the few asked. */
 export interface QuizReviewOptions {
   daily?: boolean;
+  /** Logged as daily review: today's review and its extra rounds ("Review 10 more"). */
+  logsAsDaily?: boolean;
   extraCards?: readonly Flashcard[];
 }
 
@@ -38,7 +40,7 @@ export function useQuizChoices(cards: Flashcard[], sessionKey: string, review: Q
     setIsChecked(false);
   };
   const session = useCardSession(cards, sessionKey, {
-    requeueMissed: false, daily: review.daily, source: review.daily ? 'daily' : undefined,
+    requeueMissed: false, daily: review.daily, source: review.logsAsDaily ? 'daily' : undefined,
     onSessionReset: resetAnswer, onAnswerStateReset: resetAnswer,
   });
   const { extraCards } = review;

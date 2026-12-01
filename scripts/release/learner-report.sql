@@ -11,7 +11,9 @@ ev as (
          (e.reviewed_at at time zone 'Asia/Taipei') as local_at,
          (e.reviewed_at at time zone 'Asia/Taipei')::date as day,
          coalesce(e.payload->>'source', 'unknown') as source,
-         case when e.payload->>'quality' ~ '^[0-5]$' then (e.payload->>'quality')::int end as quality,
+         -- Tones grades the drawing and Writing always saves 5, so neither says whether the word was known.
+         case when e.payload->>'quality' ~ '^[0-5]$' and coalesce(e.payload->>'source', '') not in ('tones', 'writing')
+              then (e.payload->>'quality')::int end as quality,
          least(greatest(coalesce(case when e.payload->>'durationMs' ~ '^\d+(\.\d+)?$' then (e.payload->>'durationMs')::numeric end, 0), 0), 300000) as ms,
          e.payload->>'scheduled' = 'true' as scheduled,
          coalesce(e.payload->>'practiceOnly' = 'true', false) as practice_only,
@@ -53,7 +55,7 @@ piles as (
 cards as (
   select card_id, count(distinct user_id) as learners, count(*) as answers,
          round(100.0 * count(*) filter (where quality >= 3) / nullif(count(*) filter (where quality is not null), 0)) as right_pct
-  from ev group by card_id
+  from ev where quality is not null group by card_id
 )
 select jsonb_build_object(
   'generated_at', now(),
@@ -102,6 +104,9 @@ select jsonb_build_object(
     'daily_learners', (select count(distinct user_id) from daily_days),
     'daily_days', (select count(*) from daily_days),
     'daily_finished', (select count(*) from daily_days where words >= coalesce(target, 1000) or ms >= 300000),
+    'daily_more', (select count(*) from daily_days where words > target),
+    'daily_median_minutes', (select round(percentile_cont(0.5) within group (order by ms / 60000.0)::numeric, 1) from daily_days),
+    'study_days', (select count(*) from (select distinct user_id, day from wk) d),
     'came_back', (select count(*) from came_back),
     'came_back_right_pct', (select round(100.0 * count(*) filter (where quality >= 3) / nullif(count(*), 0)) from came_back),
     'came_back_by_gap', (select coalesce(jsonb_agg(jsonb_build_object('gap', gap, 'answers', answers, 'right_pct', right_pct) order by ord), '[]'::jsonb)

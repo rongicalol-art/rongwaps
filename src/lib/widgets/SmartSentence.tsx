@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState, useMemo, useRef, type ReactNode }
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '../../utils/cn';
+import { chineseLang } from '../../utils/characters/chineseLang';
 import { useSentenceSegments, useSentenceWordHover, sentenceLookupHandlers, type HoveredWordState } from './useSentenceLookup';
 import type { SentenceWordContext, SentenceWordLookupResult } from '../../types/sentenceLookup';
 export { registerSentenceLookupHandlers } from './useSentenceLookup';
@@ -66,7 +67,7 @@ function renderHighlightedText(text: string, startIndex: number, ranges: Highlig
     return reading ? (
       <ruby className="[ruby-align:center]">
         {glyphs}
-        <rt className="px-0.5 pb-0.5 font-sans text-[11px] font-semibold leading-none tracking-normal text-ui-muted-strong">{reading}</rt>
+        <rt aria-hidden="true" className="px-0.5 pb-0.5 font-sans text-[11px] font-semibold leading-none tracking-normal text-ui-muted-strong">{reading}</rt>
       </ruby>
     ) : glyphs;
   }
@@ -138,7 +139,8 @@ export function SmartSentence({
         <button
           key={wordKey}
           type="button"
-          aria-label={`Open ${seg.segment} in the dictionary`}
+          // Named by the word itself (not an English label), so it is read in the sentence's Chinese voice.
+          aria-description="Open in the dictionary"
           onPointerEnter={(e) => { if (e.pointerType !== 'touch' && enableHoverTooltip) enter(e.currentTarget, seg.segment, wordKey, contextFor(seg.segment)); }}
           onPointerLeave={leave}
           onFocus={(e) => { if (enableHoverTooltip) enter(e.currentTarget, seg.segment, wordKey, contextFor(seg.segment)); }}
@@ -189,7 +191,7 @@ export function SmartSentence({
   };
 
   return (
-    <span className={cn(exampleLayout ? 'block' : 'inline', className)}>
+    <span lang={chineseLang(characterPreference)} className={cn(exampleLayout ? 'block' : 'inline', className)}>
       {exampleLayout
         ? (turns ?? [{ speaker: null, start: 0, end: text.length }]).map((turn) => {
             const wideLabel = (turn.speaker?.length ?? 0) > 1;
@@ -302,7 +304,7 @@ export function SentenceWordTooltipPortal({
         <div className="flex items-start justify-between gap-2.5">
           {/* Word + Pinyin */}
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 pt-0.5">
-            <span className="font-chinese text-lg font-black leading-tight text-ui-on-inverse">
+            <span lang="zh-Hant" className="font-chinese text-lg font-black leading-tight text-ui-on-inverse">
               {data.word}
             </span>
             {pinyin && (
@@ -360,7 +362,7 @@ export function SentenceWordTooltipPortal({
             <div className="space-y-1">
               {fallbackParts.map((part, idx) => (
                 <div key={idx} className="flex min-w-0 items-baseline gap-1.5 text-xs">
-                  <span className="font-chinese font-black text-ui-on-inverse">{part.word}</span>
+                  <span lang="zh-Hant" className="font-chinese font-black text-ui-on-inverse">{part.word}</span>
                   {part.pinyin && (
                     <span className="font-sans font-bold text-ui-on-inverse/55">{part.pinyin}</span>
                   )}
