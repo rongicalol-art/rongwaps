@@ -315,7 +315,7 @@ export function SessionComplete({ headline: customHeadline, reviewLabel = 'Revie
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  if (showStreak && streakGain) return <StreakMoment streak={streakGain.streak} week={streakGain.week} todayIndex={streakGain.todayIndex} onContinue={() => afterStreakRef.current()} />;
+  if (showStreak && streakGain) return <StreakMoment streak={streakGain.streak} week={streakGain.week} rests={streakGain.rests} todayIndex={streakGain.todayIndex} onContinue={() => afterStreakRef.current()} />;
 
   return (
     <div

@@ -336,7 +336,7 @@ export function ActivityModals({
 
             {streakExit && (
               <div className="absolute inset-0 z-activity bg-ui-practice-canvas animate-in fade-in duration-200">
-                <StreakMoment streak={streakExit.streak} week={streakExit.week} todayIndex={streakExit.todayIndex} onContinue={handleClose} />
+                <StreakMoment streak={streakExit.streak} week={streakExit.week} rests={streakExit.rests} todayIndex={streakExit.todayIndex} onContinue={handleClose} />
               </div>
             )}
 

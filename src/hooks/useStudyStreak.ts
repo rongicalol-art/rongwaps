@@ -4,7 +4,7 @@ import { computeStreak } from '../utils/srs/profileStats';
 import { studyTimes } from '../utils/srs/reviewEvents';
 
 export interface StudyStreak {
-  /** Days in a row with study, counting today only once something was studied today. */
+  /** Days studied without a break (a rest day is not one), counting today only once something was studied today. */
   streak: number;
   studiedToday: boolean;
 }
