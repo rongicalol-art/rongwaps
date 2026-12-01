@@ -13,7 +13,7 @@ Record choices that should remain stable across tasks. Keep each entry short.
 ### 2026-12-01 — The cloud voice's daily limit is counted in the database, and refuses when it can't count
 
 - Chosen: the server takes each new clip from `take_speech_allowance` before asking Azure, replacing a count in R2 that was read before and written after. No answer from the counter means no new clip (before: it let the clip through).
-- Reason: requests sent together all saw the same old count, so one account could use up the shared free month in an hour or so. A refusal costs the device's voice for a few minutes on new text; an empty month costs everyone the voice until it resets. A Durable Object would have been a hosting change. Failed clips stay counted, because a way to give one back would be open to learners too.
+- Reason: requests sent together all saw the same old count, so one account could use up the shared free month in an hour or so. A refusal costs the device's voice for a few minutes on new text; an empty month costs everyone the voice until it resets. A Durable Object would have been a hosting change. Failed clips stay counted, because a way to give one back would be open to learners too. Limits (owner, 2026-12-01): 16,000 Azure characters a day for the app, so 31 full days stay under the free 500,000, and 5,000 a learner, so one account can't use up the day.
 - Affects: `server/speech.ts`, `supabase/migrations/20261201120000_speech_allowance.sql`, `tests/unit/speechServer.test.ts`, `tests/e2e/speech.spec.ts`, `supabase/tests/speech_allowance.sql`.
 
 ### 2026-11-21 — A word-build tile says the character itself

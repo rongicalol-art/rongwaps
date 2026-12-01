@@ -26,8 +26,8 @@ is used up, 502 any other failure. Nothing is stored on a failure.
 
 Daily limits (UTC day; `20261201120000_speech_allowance.sql`): before asking Azure, the server calls
 `take_speech_allowance(p_characters)` as the learner. It checks and counts in one database step, so requests sent
-together can't share a count: 200 new clips a learner, plus an optional character limit per learner and for the
-whole app (off until the owner sets them; `docs/RELEASING.md`). Characters are Azure's: a Chinese character is two,
+together can't share a count: 200 new clips and 5,000 characters a learner, 16,000 characters for the whole app (changed without
+a release: `docs/RELEASING.md`). Characters are Azure's: a Chinese character is two,
 and reading markup counts (`billedCharacters`). Stored clips are never counted. A clip that then fails stays
 counted. If the counter gives no answer within 3 seconds, or its migration isn't applied, no new clip is made and
 the app uses the device's voice.

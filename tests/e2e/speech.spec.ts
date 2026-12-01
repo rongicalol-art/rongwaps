@@ -23,7 +23,7 @@ test.beforeEach(() => {
 });
 test.afterEach(() => {
   globalThis.fetch = network;
-  sql('UPDATE private.speech_settings SET learner_clips = 200, learner_characters = NULL, app_characters = NULL;');
+  sql('UPDATE private.speech_settings SET learner_clips = 200, learner_characters = 5000, app_characters = 16000;');
 });
 
 const emptyStore: AudioStore = { get: async () => null, put: async () => undefined };

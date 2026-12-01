@@ -11,7 +11,8 @@
 --   signed token. Calling it directly, without the server, makes no clip and can only use up the caller's own share.
 --   Nothing gives a clip back, because a learner could call that too.
 -- private.speech_settings: the limits, one row, changed in the SQL editor without a release (docs/RELEASING.md).
---   learner_clips is today's limit. The two character limits are off (null) until the owner sets them.
+--   learner_clips is the limit from before. The character limits are the owner's pick (2026-12-01): 31 full days of
+--   16,000 stay under the free month of 500,000, and 5,000 a learner keeps one account from using up the day. Null: off.
 -- private.speech_learner_days: one learner's count for a day (UTC). Deleted after the following day
 --   (cron delete-old-speech-counts), and with the account.
 -- private.speech_days: the whole app's count for a day, with nothing about who.
@@ -21,8 +22,8 @@ begin;
 create table private.speech_settings (
   id boolean primary key default true check (id),
   learner_clips integer not null default 200 check (learner_clips >= 0),
-  learner_characters integer check (learner_characters >= 0),
-  app_characters integer check (app_characters >= 0),
+  learner_characters integer default 5000 check (learner_characters >= 0),
+  app_characters integer default 16000 check (app_characters >= 0),
   updated_at timestamptz not null default now()
 );
 insert into private.speech_settings default values;
