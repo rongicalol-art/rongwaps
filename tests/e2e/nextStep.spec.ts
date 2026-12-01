@@ -36,6 +36,29 @@ test('the next-step card opens its practice screen', async ({ browser }) => {
   await device.close();
 });
 
+test('a practice screen that cannot load offers a retry instead of a blank window', async ({ browser }) => {
+  const learner = await createLearner({ school: true });
+  const device = await deviceFor(browser, await signIn(learner), { serviceWorkers: 'block' });
+  const page = await device.newPage();
+  await openLessonOne(page);
+  await keepOneWord(page);
+  await openLessonOne(page);
+  await takeQuiz(page);
+  const card = page.getByRole('button', { name: /^Practice sentences/i });
+  await expect(card).toBeVisible();
+
+  // The app has already tried its one reload for a missing file (staleBuildRecovery), so the window itself must answer.
+  await page.evaluate(() => sessionStorage.setItem('rongwaps-stale-build-reload', String(Date.now())));
+  await page.route(/\/assets\/.*\.js/, (route) => route.abort());
+  await card.click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(page.getByText('Study couldn’t load')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Retry', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: /^Lesson 1:/ })).toBeVisible();
+  await device.close();
+});
+
 test('finished practice moves the next-step card on, and Tones counts as study without touching the word', async ({ browser }) => {
   const learner = await createLearner({ school: true });
   const device = await deviceFor(browser, await signIn(learner));
