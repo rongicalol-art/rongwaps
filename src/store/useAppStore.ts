@@ -162,19 +162,24 @@ let persistTimer: ReturnType<typeof setTimeout> | null = null;
  * Two tabs (or the installed app and a browser tab) each hold their own copy of this store and save it whole,
  * so without this the last one to save silently erased what the other had saved. Each save is announced; a tab
  * that hears another tab's save loads that saved state, unless it has an unsaved change of its own (then its
- * own save follows within a second and the other tab loads that).
+ * own save follows within a second and the other tab loads that). A hidden tab waits until it is shown, except
+ * when it is about to save: its copy is older than the save it heard (a sync pull in a background tab, say), so
+ * it loads that save instead of writing its old copy over the tab the learner is using.
  */
 const tabChannel = typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('rongwaps-storage') : null;
 (tabChannel as { unref?: () => void } | null)?.unref?.();
 let otherTabSaved = false;
 let adopting = false;
 
-function adoptOtherTabState(): void {
-  if (!otherTabSaved || adopting || (typeof document !== 'undefined' && document.visibilityState !== 'visible')) return;
+const isHidden = () => typeof document !== 'undefined' && document.visibilityState !== 'visible';
+
+function adoptOtherTabState(evenIfHidden = false): void {
+  if (!otherTabSaved || adopting || (!evenIfHidden && isHidden())) return;
   otherTabSaved = false;
   if (pendingWrite) return;
   adopting = true;
-  void Promise.resolve(useAppStore.persist.rehydrate()).catch(() => {}).finally(() => { adopting = false; });
+  // A save heard while loading is loaded next, so a shown tab never keeps an unloaded save behind its learner's changes.
+  void Promise.resolve(useAppStore.persist.rehydrate()).catch(() => {}).finally(() => { adopting = false; adoptOtherTabState(); });
 }
 if (tabChannel) tabChannel.onmessage = () => { otherTabSaved = true; adoptOtherTabState(); };
 
@@ -186,6 +191,8 @@ function flushPendingPersist(): void {
   const pending = pendingWrite;
   if (!pending) return;
   pendingWrite = null;
+  // Queued before this hidden tab heard a newer save from another tab: that save wins, so load it instead.
+  if (otherTabSaved && isHidden()) { adoptOtherTabState(true); return; }
 
   if (typeof indexedDB === 'undefined') return;
   pendingWriteLastValue = pending.value;
@@ -257,6 +264,7 @@ const idbStorage: PersistStorage<Partial<AppState>> = {
       type StoredVal = { state?: Record<string, unknown>; version?: number } | null | undefined;
       // State just loaded from another tab's save is already on disk: remember it, don't write it back.
       if (adopting) { pendingWriteLastValue = value; return; }
+      if (otherTabSaved && pendingWrite === null && isHidden()) { adoptOtherTabState(true); return; }
       if (isValueEqual(value, pendingWriteLastValue as StoredVal) && pendingWrite === null) return;
       if (isValueEqual(value, pendingWrite?.value as StoredVal)) return;
 
