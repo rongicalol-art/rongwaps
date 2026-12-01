@@ -37,7 +37,6 @@ export function ToneScreen({
     currentIndex: progressInfo.displayIndex,
     totalCount: progressInfo.totalCount,
     showLightbulb: false,
-    isRetry: progressInfo.isRetry,
     cleanupPhase: progressInfo.cleanupPhase,
     onShuffleClick: tones.toggleShuffle,
     onRestartClick: tones.restartRound,

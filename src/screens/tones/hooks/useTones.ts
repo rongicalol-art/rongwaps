@@ -10,7 +10,7 @@ import type { ToneTarget } from '../utils/toneTargets';
 
 /**
  * The tone-drawing session: the deck's words that can be drawn (clean pinyin, 1–4 characters),
- * one at a time. Practice only: results stay in the session and never touch SRS.
+ * one at a time. Each first answer is recorded as study (streak, history) but never schedules a word or marks it learned.
  */
 export function useTones(activeBookId: number, selectedLessons: number[], isLibraryDeck = false, isReviewDeck = false) {
   const libraryActiveFolder = useAppStore((state) => state.libraryActiveFolder);
@@ -36,8 +36,10 @@ export function useTones(activeBookId: number, selectedLessons: number[], isLibr
     onSessionReset: () => { audioService.stop(); resetAnswer(); },
     onAnswerStateReset: resetAnswer,
     requeueMissed: false,
+    source: 'tones',
+    observeOnly: true,
   });
-  const { currentCard, currentIndex, completed, moveTo } = session;
+  const { currentCard, currentIndex, completed, moveTo, recordAnswer } = session;
   const targets = useMemo(() => (currentCard ? toneTargets(currentCard) : null), [currentCard]);
 
   const playWord = useCallback(() => {
@@ -89,6 +91,7 @@ export function useTones(activeBookId: number, selectedLessons: number[], isLibr
     if (!currentCard) return;
     const ok = attempts.every((attempt) => attempt.ok);
     setStatus(ok ? 'correct' : 'wrong');
+    if (!(currentCard.id in results)) recordAnswer(currentCard, ok ? 4 : 2);
     setResults((current) => (currentCard.id in current ? current : { ...current, [currentCard.id]: ok }));
     // Move on once the word has been heard again (the "auto-advance" practice settings).
     const done = audioService.playCard(currentCard, pronunciationRate);
@@ -100,7 +103,7 @@ export function useTones(activeBookId: number, selectedLessons: number[], isLibr
         advanceTimerRef.current = window.setTimeout(next, ok ? 500 : 1800);
       });
     }
-  }, [autoAdvanceCorrect, autoAdvanceWrong, currentCard, next, pronunciationRate]);
+  }, [autoAdvanceCorrect, autoAdvanceWrong, currentCard, next, pronunciationRate, recordAnswer, results]);
 
   const restartRound = useCallback(() => {
     clearAdvance();

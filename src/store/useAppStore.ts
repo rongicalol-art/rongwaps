@@ -351,6 +351,7 @@ const PERSISTED_RECORD_KEYS = [
   'deckExclusions',
   'progressResetSeen',
   'wordConfusions',
+  'sentencesRead',
   'lessonTests',
   'lessonTestLast',
   'lessonDoneMarks',

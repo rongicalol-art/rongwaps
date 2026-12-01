@@ -5,6 +5,7 @@ import { audioService } from '../../../services/audioService';
 import { playFlowSentence, playSentence } from '../../../services/audio/sentenceAudio';
 import type { Flashcard } from '../../../data/flashcards';
 import type { PracticeFlowStatus } from '../../../types/models';
+import { sentencePartKey } from '../../../utils/lesson/sentencePartKey';
 import type { LessonSentence } from './useLessonSentences';
 
 /** The text shown for a sentence in the learner's script. */
@@ -21,13 +22,15 @@ function toCard({ record }: LessonSentence): Flashcard {
 
 /**
  * The sentence reader's session: position, shuffle and resume come from `useCardSession`; this adds
- * the open cards, Hard marks and Next-plays-it. Nothing is graded, so nothing reaches SRS.
+ * the open cards, Hard marks and Next-plays-it. Nothing is graded, so nothing reaches SRS or review history;
+ * reaching the last sentence only remembers the parts as read, for the after-quiz suggestion.
  */
 export function useSentenceSession(sentences: LessonSentence[], sessionKey: string) {
   const characterPreference = useAppStore((state) => state.characterPreference);
   const flowBackDelayMs = useAppStore((state) => state.flowBackDelayMs);
   const flowSpeakTranslation = useAppStore((state) => state.flowSpeakTranslation);
   const flowRepeatPause = useAppStore((state) => state.flowRepeatPause);
+  const markSentencesRead = useAppStore((state) => state.markSentencesRead);
   const cards = useMemo(() => sentences.map(toCard), [sentences]);
   const byId = useMemo(() => new Map(sentences.map((sentence) => [sentence.record.id, sentence])), [sentences]);
   /** Cards opened this round stay open, so moving on never changes the height of what's above. */
@@ -54,6 +57,12 @@ export function useSentenceSession(sentences: LessonSentence[], sessionKey: stri
     [byId, session.activeCards],
   );
   const current = deck[currentIndex];
+
+  // The last sentence, not only the end screen: Flow loops to the first and never gets there.
+  const reachedEnd = deck.length > 0 && currentIndex === deck.length - 1;
+  useEffect(() => {
+    if (reachedEnd) markSentencesRead([...new Set(deck.map(({ record }) => sentencePartKey(record.bookId, record.lessonId, record.partId)))]);
+  }, [deck, markSentencesRead, reachedEnd]);
 
   const play = useCallback((sentence: LessonSentence) => {
     const token = ++tokenRef.current;
