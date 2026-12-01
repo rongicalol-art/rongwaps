@@ -18,7 +18,7 @@ begin
   assert (select count(*) from pg_proc where proname = 'take_speech_allowance') = 1, 'no other version takes an account';
   assert exists (select 1 from cron.job where jobname = 'delete-old-speech-counts');
   -- The owner's limits (2026-12-01): 31 full days stay under the free Azure month of 500,000.
-  assert (select array_agg(column_default order by column_name) from information_schema.columns
+  assert (select array_agg(column_default::text order by column_name) from information_schema.columns
     where table_schema = 'private' and table_name = 'speech_settings' and column_name in ('app_characters', 'learner_characters', 'learner_clips'))
     = array['16000', '5000', '200'];
 end;
