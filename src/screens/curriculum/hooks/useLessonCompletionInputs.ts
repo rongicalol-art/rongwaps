@@ -29,7 +29,8 @@ function useLessonReadingIds(bookId: number, enabled: boolean) {
 
 /**
  * A book's lesson completion: `completionFor` gives one lesson's done state, activity bars and
- * test result from the learner's progress (readings count once the book's readings are known).
+ * test result from the learner's progress (readings count once the book's readings are known;
+ * `isCompletionKnown` is false until then).
  */
 export function useLessonCompletion(bookId: number, enabled: boolean) {
   const completedPageIds = useAppStore((state) => state.completedPageIds);
@@ -37,7 +38,7 @@ export function useLessonCompletion(bookId: number, enabled: boolean) {
   const lessonDoneMarks = useAppStore((state) => state.lessonDoneMarks);
   const lessonTests = useAppStore((state) => state.lessonTests);
   const readingIdsByLesson = useLessonReadingIds(bookId, enabled);
-  return useCallback((lessonId: number, words: ActivityProgress, grammarPageIds: string[]) => {
+  const completionFor = useCallback((lessonId: number, words: ActivityProgress, grammarPageIds: string[]) => {
     const key = lessonProgressKey(bookId, lessonId);
     const readingIds = readingIdsByLesson?.get(lessonId) ?? [];
     return {
@@ -52,6 +53,7 @@ export function useLessonCompletion(bookId: number, enabled: boolean) {
       isTestPassed: isLessonTestPassed(lessonTests[key]),
     };
   }, [bookId, completedPageIds, lessonDoneMarks, lessonTests, readReadingIds, readingIdsByLesson]);
+  return { completionFor, isCompletionKnown: readingIdsByLesson !== null };
 }
 
 /**

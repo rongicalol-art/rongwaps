@@ -36,7 +36,7 @@ export async function openHome(page: Page): Promise<void> {
 /** Opens the Lesson 1 window from home (Lesson 1 is selected by default). */
 export async function openLessonOne(page: Page): Promise<void> {
   await openHome(page);
-  await page.getByRole('button', { name: /^Start with/ }).click();
+  await page.getByRole('button', { name: /^(Start|Continue) lesson 1$/ }).click();
   await page.getByRole('dialog', { name: /^Lesson 1:/ }).waitFor();
 }
 
