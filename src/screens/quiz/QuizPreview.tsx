@@ -38,7 +38,7 @@ const WORDS = [
 const [TEACHER, STUDENT, PRETTY, FRIEND, BOOK, CHINA, TAIWAN, EVERYONE] = WORDS;
 const SESSION_WORDS = ['新', '同學', '她', '誰', '叫', '漂亮', '英國', '中國', '台灣', '什麼', '名字', '姓', '老師', '你好', '我', '你', '他', '是', '很'];
 
-type PreviewKey = 'challenge-won' | 'challenge-lost' | 'challenge-tied' | 'audio-loading' | 'audio-error' | 'quiz-review' | 'review-deal' | 'cards-done' | 'pick-meaning' | 'listen' | 'pick-hanzi' | 'type-pinyin' | 'pair-match' | 'sound-match' | 'word-build' | 'measure' | 'match-miss' | 'end-perfect' | 'end-missed' | 'streak-1' | 'streak-6' | 'streak-100' | 'resume-cards' | 'resume-review' | 'resume-quiz';
+type PreviewKey = 'challenge-won' | 'challenge-lost' | 'challenge-tied' | 'streak-rest' | 'audio-loading' | 'audio-error' | 'quiz-review' | 'review-deal' | 'cards-done' | 'pick-meaning' | 'listen' | 'pick-hanzi' | 'type-pinyin' | 'pair-match' | 'sound-match' | 'word-build' | 'measure' | 'match-miss' | 'end-perfect' | 'end-missed' | 'streak-1' | 'streak-6' | 'streak-100' | 'resume-cards' | 'resume-review' | 'resume-quiz';
 const PREVIEWS: Array<{ key: PreviewKey; label: string }> = [
   { key: 'audio-loading', label: 'Audio: downloading' },
   { key: 'audio-error', label: 'Audio: failed → retry' },
@@ -61,6 +61,7 @@ const PREVIEWS: Array<{ key: PreviewKey; label: string }> = [
   { key: 'challenge-tied', label: 'Challenge: tie' },
   { key: 'streak-1', label: 'Streak: first day' },
   { key: 'streak-6', label: 'Streak: 5 → 6' },
+  { key: 'streak-rest', label: 'Streak: after a rest day' },
   { key: 'streak-100', label: 'Streak: 99 → 100' },
   { key: 'resume-cards', label: 'Resume: cards' },
   { key: 'resume-review', label: 'Resume: review' },
@@ -97,6 +98,9 @@ const PreviewStage: React.FC<{ previewKey: PreviewKey }> = ({ previewKey }) => {
     return <ResumeDialog title={copy.title} detail={resumeDetail(state, 19)} continueLabel={copy.continueLabel} startOverLabel={state.mode === 'quiz' ? 'Restart quiz' : 'Study again'} icon={RESUME_ICON[state.kind]} tone={state.kind === 'review' ? 'review' : undefined} progress={resumeProgress(state, 19)} onContinue={noop} onStartOver={noop} onClose={noop} zIndexClassName="z-devtools" />;
   }
 
+  if (previewKey === 'streak-rest') {
+    return <StreakMoment streak={12} week={[true, true, false, true, false, false, false]} rests={[false, false, true, false, false, false, false]} todayIndex={3} onContinue={noop} />;
+  }
   if (previewKey.startsWith('streak-')) {
     const streak = Number(previewKey.slice(7));
     return <StreakMoment streak={streak} week={[0, 1, 2, 3, 4].map((day) => streak > 4 - day)} todayIndex={4} onContinue={noop} />;
