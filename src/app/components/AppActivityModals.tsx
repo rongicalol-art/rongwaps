@@ -29,11 +29,12 @@ export function AppActivityModals(props: ActivityModalsProps) {
         {...props}
         animateIn={!sawFallback.current && !continued}
         onReviewMore={(types) => {
-          prepareExtraReview();
+          if (!prepareExtraReview()) return false;
           stashQuizTypes(types);
           setContinued(true);
           setRound((value) => value + 1);
           props.setActiveActivity('quiz');
+          return true;
         }}
       />
     </Suspense>

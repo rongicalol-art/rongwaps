@@ -38,8 +38,8 @@ interface ActivityModalsProps {
   isShellOverlayOpen: boolean;
   onOpenGrammarPart?: (partId: string | string[], pageId?: string) => void;
   onOpenLessonReadings?: (lessonIds: number[]) => void;
-  /** Opens the next extra review round in this window; `types` are the quiz types the round before used ([] = Mixed). */
-  onReviewMore?: (types: QuizTypeId[] | null) => void;
+  /** Opens the next extra review round in this window (false: no words left for one); `types` are the quiz types the round before used ([] = Mixed). */
+  onReviewMore?: (types: QuizTypeId[] | null) => boolean;
   /** False when the lazy-load fallback window was already on screen, so the modal skips its own fade. */
   animateIn?: boolean;
 }
@@ -212,7 +212,9 @@ export function ActivityModals({
   });
   // After today's review: "Review 10 more", for the same quiz types as this round.
   const pickedTypesRef = useRef<QuizTypeId[] | null>(null);
-  const reviewNextStep = useReviewNextStep(isReviewSession && Boolean(activeActivity), () => onReviewMore?.(quizTypes ?? pickedTypesRef.current));
+  const reviewNextStep = useReviewNextStep(isReviewSession && Boolean(activeActivity), () => {
+    if (!onReviewMore?.(quizTypes ?? pickedTypesRef.current)) handleClose();
+  });
   const nextStep = reviewNextStep ?? lessonNextStep;
 
   const activityLabel = activeActivity === 'create-card'

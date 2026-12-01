@@ -1,23 +1,50 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Flashcard } from '../data/flashcards';
+import { resolveReviewCards } from '../services/activityDeckFetcher';
 import { fetchAllVocabularyPacks } from '../services/contentPacks';
 import { prepareVocabulary } from '../services/vocabularyService';
 import { useAppStore } from '../store/useAppStore';
 import { SHARED_REVIEW_SESSION_KEY } from '../utils/lesson/lessonPartSelection';
 import { clearQuizSnapshot, getQuizResume } from '../utils/srs/resumeState';
-import { extraReviewIds, isExtraDailyReview } from '../utils/srs/reviewSession';
+import { EXTRA_REVIEW_WORDS, extraReviewIds, isExtraDailyReview } from '../utils/srs/reviewSession';
 import { dropCachedActivityDeck } from './useActivityDataLoader';
 
-/** Sets up an extra round ("Review 10 more"): the words still due, without the place or deck the round before left. */
-export function prepareExtraReview() {
+/**
+ * Sets up an extra round ("Review 10 more"): the words still due, without the place or deck the round before left.
+ * False when none are left (another device may have reviewed them meanwhile).
+ */
+export function prepareExtraReview(): boolean {
   const store = useAppStore.getState();
+  const ids = extraReviewIds(store.srsData, store.dailyReviewPlan);
+  if (ids.length === 0) return false;
   for (const key of getQuizResume(SHARED_REVIEW_SESSION_KEY, store)?.keys ?? []) {
     store.clearSessionProgressIndex(key);
     clearQuizSnapshot(key);
   }
   dropCachedActivityDeck(SHARED_REVIEW_SESSION_KEY);
-  store.setActiveReviewSessionCards(extraReviewIds(store.srsData, store.dailyReviewPlan));
+  store.setActiveReviewSessionCards(ids);
   store.setIsReviewMode(true);
+  return true;
+}
+
+/** How many words the next extra round can ask (up to 10). 0 until the words' cards are found: some may be deleted. */
+export function useExtraReviewCount(enabled: boolean): number {
+  const srsData = useAppStore((state) => (enabled ? state.srsData : null));
+  const plan = useAppStore((state) => (enabled ? state.dailyReviewPlan : null));
+  const [available, setAvailable] = useState<ReadonlySet<string> | null>(null);
+  useEffect(() => {
+    if (!enabled) { setAvailable(null); return; }
+    let live = true;
+    const store = useAppStore.getState();
+    resolveReviewCards(extraReviewIds(store.srsData, store.dailyReviewPlan)).then(
+      ({ pool }) => { if (live) setAvailable(new Set(pool.map((card) => card.id))); },
+      () => { /* Their cards can't load (offline): no round to offer. */ },
+    );
+    return () => { live = false; };
+  }, [enabled]);
+  return useMemo(() => (srsData && available
+    ? Math.min(EXTRA_REVIEW_WORDS, extraReviewIds(srsData, plan).filter((id) => available.has(id)).length)
+    : 0), [available, plan, srsData]);
 }
 
 /** Whether a review deck's answers count toward today's daily review (not an extra round). */

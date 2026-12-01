@@ -61,8 +61,7 @@ export const TabScreens: React.FC<TabScreensProps> = memo(function TabScreens({
   }, [setActiveActivity]);
 
   const handleStartMoreReview = useCallback(() => {
-    prepareExtraReview();
-    setActiveActivity('quiz');
+    if (prepareExtraReview()) setActiveActivity('quiz');
   }, [setActiveActivity]);
 
   const handleAddCard = useCallback(() => {
