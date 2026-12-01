@@ -22,6 +22,8 @@ export interface StreakMomentProps {
   streak: number;
   /** Monday to Sunday: studied that day. Today is already true. */
   week: boolean[];
+  /** Monday to Sunday: a missed day the streak passed over. */
+  rests?: boolean[];
   /** 0 = Monday. */
   todayIndex: number;
   onContinue: () => void;
@@ -33,7 +35,7 @@ export interface StreakMomentProps {
  * rolls the number and makes the fire roar, then Continue rises (~3.3s). A tap skips to the end.
  * Laid out as a sibling of Session complete, so Continue does not move between the two.
  */
-export function StreakMoment({ streak, week, todayIndex, onContinue }: StreakMomentProps) {
+export function StreakMoment({ streak, week, rests, todayIndex, onContinue }: StreakMomentProps) {
   const reduceMotion = Boolean(useReducedMotion());
   const next = String(streak);
   const prev = String(streak - 1).padStart(next.length, ' ');
@@ -80,9 +82,10 @@ export function StreakMoment({ streak, week, todayIndex, onContinue }: StreakMom
       return anim;
     };
     const bit = (html: string, layer: HTMLElement = fx) => { const el = document.createElement('div'); el.className = BIT; el.innerHTML = html; layer.append(el); return el; };
-    /** A day circle fills from its centre, then its check pops. */
+    /** A day circle fills from its centre, then its check pops; a rest day's moon rises instead. */
     const fillDot = (day: Element, delay: number, big: boolean) => {
-      const fill = day.querySelector('[data-fill]'), check = day.querySelector('[data-check]');
+      const fill = day.querySelector('[data-fill]'), check = day.querySelector('[data-check]'), moon = day.querySelector('[data-moon]');
+      if (moon) A(moon, [{ opacity: 0, transform: 'translateY(5px) scale(.2)' }, { opacity: 1, transform: 'none' }], { delay, duration: 520, easing: SPRING });
       if (fill) A(fill, [{ transform: 'scale(0)' }, { transform: `scale(${big ? 1.3 : 1.18})`, offset: 0.55 }, { transform: 'scale(1)' }], { delay, duration: big ? 420 : 300, easing: 'ease-out' });
       if (check) A(check, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'none' }], { delay: delay + (big ? 130 : 90), duration: big ? 300 : 220, easing: SPRING });
     };
@@ -295,19 +298,21 @@ export function StreakMoment({ streak, week, todayIndex, onContinue }: StreakMom
           {DAYS.map((letter, i) => {
             const isToday = i === todayIndex;
             const studied = Boolean(week[i]) || isToday;
+            const rested = !studied && Boolean(rests?.[i]);
             // Before the entrance a studied day shows empty; reduced motion shows the finished week.
             const rest: CSSProperties | undefined = reduceMotion ? undefined : { transform: 'scale(0)' };
             return (
               <div
                 key={i}
                 data-today={isToday ? '' : undefined}
-                data-past={studied && !isToday ? '' : undefined}
-                aria-label={`${DAY_NAMES[i]}${studied ? ', studied' : ''}${isToday ? ', today' : ''}`}
+                data-past={(studied || rested) && !isToday ? '' : undefined}
+                aria-label={`${DAY_NAMES[i]}${studied ? ', studied' : rested ? ', rest day, streak kept' : ''}${isToday ? ', today' : ''}`}
                 className={`flex flex-col items-center gap-1.5 text-xs font-black leading-4 ${isToday ? 'text-streak-text' : 'text-ui-muted'}`}
               >
                 <span data-dot className={`relative grid place-items-center rounded-full bg-ui-hover ${isToday ? 'outline outline-2 outline-streak' : ''}`} style={{ width: 'calc(var(--bb) * .145)', height: 'calc(var(--bb) * .145)', outlineOffset: 3 }}>
                   {studied && <span data-fill className="absolute inset-0 rounded-full bg-streak" style={rest} />}
                   {studied && <span data-check className="relative grid place-items-center text-ui-on-solid" style={reduceMotion ? undefined : { opacity: 0 }}><AppIcon name="check" size={16} /></span>}
+                  {rested && <span data-moon className="relative grid place-items-center text-ui-muted-strong" style={reduceMotion ? undefined : { opacity: 0 }}><AppIcon name="moon" size={19} /></span>}
                   {isToday && <span data-pulse className="absolute rounded-full border-2 border-streak opacity-0" style={{ inset: -5 }} />}
                 </span>
                 {letter}

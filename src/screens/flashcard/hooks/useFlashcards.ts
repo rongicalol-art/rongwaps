@@ -51,7 +51,7 @@ export function useFlashcards(activeBookId: number, selectedLessons: number[], i
 
   const session = useCardSession(loadedCards, sessionKey, {
     daily: isReviewDeck && !isExtraReview,
-    source: isReviewDeck && !isExtraReview ? 'daily' : 'flashcards',
+    source: isReviewDeck ? 'daily' : 'flashcards',
     paused: Boolean(activeBreakdown || overlayOpen),
     onSessionReset: () => {
       setIsFlipped(false);

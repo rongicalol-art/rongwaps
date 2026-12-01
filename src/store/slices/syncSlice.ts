@@ -13,6 +13,12 @@ export interface SyncCheckpoint {
   srs: Record<string, SRSData>;
   /** Cards the server is known to hold as learned. Absent on checkpoints from older versions: the next save then sends every learned mark once. */
   learned?: string[];
+  /**
+   * The saved-words list last known to be on the server: the starting point for merging saved words (see
+   * `mergeFavorites`), kept so words saved or removed offline survive a cold start. Absent on checkpoints from
+   * older versions and for accounts whose settings were never saved.
+   */
+  favorites?: string[];
 }
 
 export interface SyncState {

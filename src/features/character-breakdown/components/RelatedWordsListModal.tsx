@@ -62,7 +62,7 @@ export function RelatedWordsListModal({ initialChar, relatedWords, activeBook, o
                     primary={numberToToneMarks(card.pinyin)}
                     secondary={card.back}
                     onClick={() => (onWordClick ? onWordClick(card.front) : setDictionaryWord(card.front))}
-                    ariaLabel={`Open ${card.front}`}
+                    actionLabel="Open in the dictionary"
                     trailing={isCourse
                       ? <LevelTag bookId={card.bookId} lessonId={card.lessonId} />
                       : <LevelTag level={resolveLevel(card.front, levels)} />}

@@ -187,7 +187,9 @@ export function useCardSession(
     if (plan.clearPendingCard) pendingSessionCardIdRef.current = null;
     if (daily) {
       const plan = useAppStore.getState().dailyReviewPlan;
-      setSessionResults(plan?.answers ?? {});
+      // Only this deck's words: today's answers also hold extra rounds and other devices' words, whose misses
+      // can't be asked here and would keep the session from ever finishing.
+      setSessionResults(Object.fromEntries(Object.entries(plan?.answers ?? {}).filter(([id]) => nextCards.some(card => card.id === id))));
       const firstUnanswered = nextCards.findIndex(card => !(card.id in (plan?.answers ?? {})));
       setCurrentIndex(Math.max(0, firstUnanswered));
     } else setCurrentIndex(restored || reviewCards
@@ -269,7 +271,7 @@ export function useCardSession(
     markCardReviewed(card.id, quality, {
       id: crypto.randomUUID(), sessionId: sessionIdRef.current, source, durationMs,
       practiceOnly: practiceOnlyRef.current || wasMissed || options.observeOnly === true,
-      ...(source === 'daily' ? { dailyTarget: useAppStore.getState().dailyReviewPlan?.cardIds.length } : {}),
+      ...(source === 'daily' ? { dailyTarget: useAppStore.getState().dailyReviewPlan?.cardIds.length || undefined } : {}),
     }, options.observeOnly ? { observeOnly: true } : undefined);
     if (practiceOnlyRef.current) {
       setSessionResults(previous => ({ ...previous, [card.id]: quality }));

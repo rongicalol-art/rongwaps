@@ -36,6 +36,8 @@ interface ActivityScreensProps {
   sessionDeck?: Flashcard[];
   /** Set when the quiz was opened from Cards done ([] = Mixed): the screen swap is instant and the quiz plans only these types. */
   quizTypes?: QuizTypeId[] | null;
+  /** The types picked for a quiz opened on its picker. */
+  onPickQuizTypes?: (types: QuizTypeId[]) => void;
   /** The flashcard round before the quiz; Session complete reports the whole session. */
   sessionStats?: SessionStats | null;
   /** Shrinks the screens so they clear a vertical practice dock. */
@@ -66,6 +68,7 @@ export function ActivityScreens({
   quizFirstId,
   sessionDeck,
   quizTypes = null,
+  onPickQuizTypes,
   sessionStats = null,
   edgeInsetClassName,
 }: ActivityScreensProps) {
@@ -118,6 +121,7 @@ export function ActivityScreens({
           <QuizScreen
             {...deck}
             quizTypes={quizTypes}
+            onPickTypes={onPickQuizTypes}
             sessionDeck={sessionDeck}
             sessionStats={sessionStats}
             onClose={onClose}

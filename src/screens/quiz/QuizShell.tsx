@@ -11,6 +11,7 @@ import type { QuizTypeId } from '../../utils/vocabulary/quizDirector';
 import { CHALLENGE_MAX_MS, CHALLENGE_MAX_WORDS } from '../../../shared/challenge';
 import { usePracticeAnswerAutomation } from '../../hooks/usePracticeAnswerAutomation';
 import { useReviewTone } from '../../hooks/useReviewTone';
+import { useChineseLang } from '../../hooks/useChineseLang';
 import { useCompleteDailyReview } from '../../hooks/useDailyReview';
 import { useAppStore } from '../../store/useAppStore';
 import { isHanziChar } from '../../utils/characters/hanzi';
@@ -31,6 +32,8 @@ export interface QuizModeProps {
   shareable?: boolean;
   /** Today's daily review: answers count toward the daily goal, and Session complete says so. */
   daily?: boolean;
+  /** Logged as daily review: today's review and its extra rounds. */
+  logsAsDaily?: boolean;
   /** More words to draw wrong-answer options from; they are never asked (a review can be one or two words). */
   extraCards?: readonly Flashcard[];
 }
@@ -73,6 +76,7 @@ export const QuizHanziPrompt: React.FC<{ front: string; onOpenBreakdown: (index:
   front, onOpenBreakdown, className,
 }) => {
   const size = getFrontFontSize(front.length || 1);
+  const chineseLang = useChineseLang();
   return (
     <div data-quiz-word className={`flex w-full flex-wrap items-center justify-center gap-x-1 px-4 ${className}`}>
       {Array.from(front).map((char, i) =>
@@ -80,13 +84,12 @@ export const QuizHanziPrompt: React.FC<{ front: string; onOpenBreakdown: (index:
           <MemoryHookCharacter
             key={i}
             char={char}
-            label={`Open character breakdown for ${char}`}
             onOpen={() => onOpenBreakdown(i)}
             glyphClassName={`${size} leading-tight text-ui-ink text-center`}
             className="px-1.5 py-1"
           />
         ) : (
-          <span key={i} className={`${size} font-chinese leading-tight text-ui-ink`}>
+          <span key={i} lang={chineseLang} className={`${size} font-chinese leading-tight text-ui-ink`}>
             {char}
           </span>
         ),
@@ -349,13 +352,13 @@ export const QuizShell: React.FC<QuizShellProps> = ({
       <SessionComplete
         words={words}
         headline={session.practiceOnly ? 'Practice complete' : daily ? 'Today’s review complete' : undefined}
-        reviewLabel="Review missed"
         pct={Math.round((first.correct / Math.max(1, first.total)) * 100)}
         pctLabel="Quiz"
         seconds={Math.max(1, Math.round((finishedAtRef.current - (sessionStats?.startedAt ?? startedAtRef.current)) / 1000))}
         onContinue={onContinue ?? onEnd}
         onReviewMissed={tricky.length > 0 ? () => practiceCards(tricky) : undefined}
-        missedCount={tricky.length}
+        missedCards={tricky}
+        hardOnly={first.missedCards.length === 0}
         nextStep={nextStep}
         onChallenge={selection ? () => void shareChallenge({ selection, correct: first.correct, total: first.total, run: [...run.marks] }) : undefined}
         celebrateStreak

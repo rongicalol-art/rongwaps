@@ -97,7 +97,7 @@ export function AddCardScreen({ onClose }: AddCardScreenProps) {
                   pinyin={s.pinyin_accented}
                   meaning={Array.isArray(s.definitions) ? s.definitions[0] : ''}
                   onOpen={() => handleSelectSuggestion(s)}
-                  ariaLabel={`Use ${word}`}
+                  actionLabel="Use this word"
                 />
               </li>
             );

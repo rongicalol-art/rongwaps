@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { cn } from '../../utils/cn';
 import type { CourseLessonProgress } from '../../types/models';
 import { LESSON_LANDSCAPE_ART } from '../../data/lessonLandscapeArt';
+import { lessonFraction } from '../../utils/lesson/continueLesson';
 import { getEnglishLessonTitle } from '../../utils/lesson/lessonTitle';
 import { AppIcon, ContextMenu, useMenuTrigger, type ContextMenuAction, type MenuPoint } from '../../lib/widgets';
 import { ActivityRing } from './lesson-window/ActivityRing';
@@ -35,13 +36,6 @@ function containerShape(isSelected: boolean, isPrev: boolean, isNext: boolean) {
   if (!isPrev) return 'mb-0 rounded-t-control border-b-0';
   if (isNext) return 'mb-0 border-y-0';
   return 'mb-3 rounded-b-control border-t-0 border-b-[length:var(--depth-lg)]';
-}
-
-/** How far the lesson is, 0–1: each activity (words, grammar, reading) counts equally; done is full. */
-function lessonFraction(lesson: CourseLessonProgress) {
-  if (lesson.isFullyCompleted) return 1;
-  const bars = lesson.activityBars;
-  return bars.length ? bars.reduce((sum, bar) => sum + bar.fraction, 0) / bars.length : 0;
 }
 
 function LessonItemBase({

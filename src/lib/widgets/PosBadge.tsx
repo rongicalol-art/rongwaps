@@ -213,7 +213,7 @@ export function PosBadge({
                   {label}
                 </span>
                 {zhTerm && (
-                  <span className="ml-auto font-chinese text-[13px] font-bold text-ui-muted">
+                  <span lang="zh-Hant" className="ml-auto font-chinese text-[13px] font-bold text-ui-muted">
                     {zhTerm}
                   </span>
                 )}

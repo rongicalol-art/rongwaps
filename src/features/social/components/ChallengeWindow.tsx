@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActionButton, AppIcon, IconActionButton, LoadingScreen, WorkspaceWindow } from '../../../lib/widgets';
+import { useModalFocus } from '../../../hooks/useModalFocus';
 import { loadChallenge } from '../../../services/challengeService';
 import { challengeLesson, type ChallengeLesson, type ChallengeLink } from '../../../../shared/challenge';
 import { ChallengeInvite, challengeLessonLine } from './ChallengeInvite';
@@ -30,11 +31,14 @@ export function ChallengeWindow({ code, lesson, onStart, onClose }: {
   onStart: (link: ChallengeLink) => void;
   onClose: () => void;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Focus starts on the window itself, not its Close button (as in the lesson test).
+  const modalFocus = useModalFocus({ containerRef: ref, initialFocusRef: ref, isActive: true, onEscape: onClose });
   const [load, retry] = useChallengeLink(code);
   const link = load.state === 'ready' ? load.link : null;
   const shown = (link && challengeLesson(link.selection)) ?? lesson;
   return (
-    <WorkspaceWindow role="dialog" aria-modal="true" aria-label="Challenge" layer="window">
+    <WorkspaceWindow ref={ref} role="dialog" aria-modal="true" aria-label="Challenge" tabIndex={-1} onKeyDown={modalFocus.onKeyDown} layer="window">
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="px-4 pt-6 sm:px-6 md:pt-8 lg:px-10">
           <IconActionButton size="lg" label="Close" onClick={onClose} icon={<AppIcon name="close" size={22} />} />
