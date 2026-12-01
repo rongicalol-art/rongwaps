@@ -355,6 +355,7 @@ export const QuizShell: React.FC<QuizShellProps> = ({
         onContinue={onContinue ?? onEnd}
         onReviewMissed={tricky.length > 0 ? () => practiceCards(tricky) : undefined}
         missedCards={tricky}
+        hardOnly={first.missedCards.length === 0}
         nextStep={nextStep}
         onChallenge={selection ? () => void shareChallenge({ selection, correct: first.correct, total: first.total, run: [...run.marks] }) : undefined}
         celebrateStreak

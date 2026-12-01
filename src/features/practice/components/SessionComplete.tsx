@@ -54,6 +54,8 @@ export interface SessionCompleteProps {
   onReviewMissed?: () => void;
   /** The words that replay asks: the end screen lists them first. */
   missedCards?: readonly Flashcard[];
+  /** Nothing was answered wrong: the list only holds words rated hard on the flashcards. */
+  hardOnly?: boolean;
   /** DEV previews sit above the drawer layer. */
   listZIndexClassName?: string;
   /** Start the complete deck again. */
@@ -96,7 +98,7 @@ export function StatTile({ label, icon, shown, format, frameClass, inkClass, bod
 }
 
 /** Shared session end screen with a clear Continue action and optional review/restart choices. */
-export function SessionComplete({ headline: customHeadline, words, pct, pctLabel, seconds, onContinue, onReviewMissed, missedCards = [], listZIndexClassName, onStudyAllAgain, celebrateStreak = false, nextStep = null, onChallenge }: SessionCompleteProps) {
+export function SessionComplete({ headline: customHeadline, words, pct, pctLabel, seconds, onContinue, onReviewMissed, missedCards = [], hardOnly = false, listZIndexClassName, onStudyAllAgain, celebrateStreak = false, nextStep = null, onChallenge }: SessionCompleteProps) {
   const reduceMotion = Boolean(useReducedMotion());
   const isPerfect = pct >= 100;
   const total = words.length;
@@ -128,8 +130,7 @@ export function SessionComplete({ headline: customHeadline, words, pct, pctLabel
   const [listOpen, setListOpen] = useState(false);
   const listOpenRef = useRef(listOpen);
   listOpenRef.current = listOpen;
-  // A perfect quiz can still leave words rated Again or Hard on the flashcards before it.
-  const missedLabel = isPerfect ? 'Hard words' : 'Missed words';
+  const missedLabel = hardOnly ? 'Hard words' : 'Missed words';
   const leavingRef = useRef(false);
   /** Where the streak moment goes once it is done: Continue, or the next step the learner picked. */
   const afterStreakRef = useRef(onContinue);

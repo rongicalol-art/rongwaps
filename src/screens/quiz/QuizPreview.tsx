@@ -123,6 +123,7 @@ const PreviewStage: React.FC<{ previewKey: PreviewKey }> = ({ previewKey }) => {
         onContinue={noop}
         onReviewMissed={missedCards.length > 0 ? noop : undefined}
         missedCards={missedCards}
+        hardOnly={perfect}
         listZIndexClassName="z-devtools"
         nextStep={perfect
           ? { icon: 'reading', title: 'Practice sentences', line: 'Hear and read the lesson’s sentences', onSelect: noop }
