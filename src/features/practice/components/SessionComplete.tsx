@@ -5,6 +5,8 @@ import { ActionButton, AppIcon, LottiePlayer, PlayfulNavIcon, type AppIconName }
 import { useAppStore } from '../../../store/useAppStore';
 import { localDay, streakMomentDue } from '../../../utils/srs/profileStats';
 import { studyTimes } from '../../../utils/srs/reviewEvents';
+import type { Flashcard } from '../../../data/flashcards';
+import { MissedWordsSheet } from './MissedWordsSheet';
 import { StreakMoment } from './StreakMoment';
 import type { SessionNextStep } from './SessionNextStep';
 
@@ -42,7 +44,6 @@ export interface SessionStats {
 
 export interface SessionCompleteProps {
   headline?: string;
-  reviewLabel?: string;
   words: string[];
   /** The accuracy tile's value: quiz result, or first-try result when no quiz ran. */
   pct: number;
@@ -51,7 +52,12 @@ export interface SessionCompleteProps {
   onContinue: () => void;
   /** Practice just the cards missed on the first pass. This replay does not change SRS progress. */
   onReviewMissed?: () => void;
-  missedCount?: number;
+  /** The words that replay asks: the end screen lists them first. */
+  missedCards?: readonly Flashcard[];
+  /** Nothing was answered wrong: the list only holds words rated hard on the flashcards. */
+  hardOnly?: boolean;
+  /** DEV previews sit above the drawer layer. */
+  listZIndexClassName?: string;
   /** Start the complete deck again. */
   onStudyAllAgain?: () => void;
   /** Real sessions only: Continue first plays the streak moment when today's study raised the streak (once a day). */
@@ -92,7 +98,7 @@ export function StatTile({ label, icon, shown, format, frameClass, inkClass, bod
 }
 
 /** Shared session end screen with a clear Continue action and optional review/restart choices. */
-export function SessionComplete({ headline: customHeadline, reviewLabel = 'Review missed', words, pct, pctLabel, seconds, onContinue, onReviewMissed, missedCount = 0, onStudyAllAgain, celebrateStreak = false, nextStep = null, onChallenge }: SessionCompleteProps) {
+export function SessionComplete({ headline: customHeadline, words, pct, pctLabel, seconds, onContinue, onReviewMissed, missedCards = [], hardOnly = false, listZIndexClassName, onStudyAllAgain, celebrateStreak = false, nextStep = null, onChallenge }: SessionCompleteProps) {
   const reduceMotion = Boolean(useReducedMotion());
   const isPerfect = pct >= 100;
   const total = words.length;
@@ -121,6 +127,10 @@ export function SessionComplete({ headline: customHeadline, reviewLabel = 'Revie
     return streakMomentDue(studyTimes(reviewEvents, reviewArchive), streakCelebratedDay, Date.now());
   });
   const [showStreak, setShowStreak] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
+  const listOpenRef = useRef(listOpen);
+  listOpenRef.current = listOpen;
+  const missedLabel = hardOnly ? 'Hard words' : 'Missed words';
   const leavingRef = useRef(false);
   /** Where the streak moment goes once it is done: Continue, or the next step the learner picked. */
   const afterStreakRef = useRef(onContinue);
@@ -308,6 +318,10 @@ export function SessionComplete({ headline: customHeadline, reviewLabel = 'Revie
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.key !== 'Enter' && event.key !== ' ') || event.repeat) return;
+      // The word list keeps its keys, and so does a focused button of this screen. The window's own close button
+      // holds focus from the start, so elsewhere the keys still mean Continue.
+      const target = event.target as HTMLElement;
+      if (listOpenRef.current || (rootRef.current?.contains(target) && target.closest('button'))) return;
       event.preventDefault();
       continueRef.current();
     };
@@ -318,6 +332,7 @@ export function SessionComplete({ headline: customHeadline, reviewLabel = 'Revie
   if (showStreak && streakGain) return <StreakMoment streak={streakGain.streak} week={streakGain.week} rests={streakGain.rests} todayIndex={streakGain.todayIndex} onContinue={() => afterStreakRef.current()} />;
 
   return (
+    <>
     <div
       ref={rootRef}
       onPointerDown={(event) => { if (!(event.target as HTMLElement).closest('button')) skipRef.current(); }}
@@ -399,9 +414,9 @@ export function SessionComplete({ headline: customHeadline, reviewLabel = 'Revie
           <span>Continue</span>
         </ActionButton>
         <div className="mt-2 flex w-full flex-col gap-1">
-          {onReviewMissed && (
-            <ActionButton variant="secondary" size="lg" fullWidth edgeColor="var(--color-ui-border)" className="!bg-ui-surface !text-ui-muted-strong hover:!bg-ui-hover uppercase tracking-normal" onClick={onReviewMissed}>
-              {reviewLabel} ({missedCount})
+          {onReviewMissed && missedCards.length > 0 && (
+            <ActionButton variant="secondary" size="lg" fullWidth edgeColor="var(--color-ui-border)" className="!bg-ui-surface !text-ui-muted-strong hover:!bg-ui-hover uppercase tracking-normal" onClick={() => setListOpen(true)}>
+              {missedLabel} ({missedCards.length})
             </ActionButton>
           )}
           {onStudyAllAgain && (
@@ -434,5 +449,16 @@ export function SessionComplete({ headline: customHeadline, reviewLabel = 'Revie
         </div>
       )}
     </div>
+    {onReviewMissed && (
+      <MissedWordsSheet
+        open={listOpen}
+        title={missedLabel}
+        cards={missedCards}
+        onClose={() => setListOpen(false)}
+        zIndexClassName={listZIndexClassName}
+        onReview={() => { setListOpen(false); onReviewMissed(); }}
+      />
+    )}
+    </>
   );
 }

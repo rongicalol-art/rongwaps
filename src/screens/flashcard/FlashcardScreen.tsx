@@ -334,13 +334,14 @@ export function FlashcardScreen({
       <SessionComplete
         words={stats.words}
         headline={practiceOnly ? 'Practice complete' : isReviewDeck ? 'Today’s review complete' : undefined}
-        reviewLabel="Review missed"
         pct={stats.firstTryPct}
         pctLabel="First try"
         seconds={Math.max(1, Math.round((Date.now() - stats.startedAt) / 1000))}
         onContinue={onContinue ?? onClose ?? (() => {})}
         onReviewMissed={tricky.length > 0 ? () => practiceCards(tricky) : undefined}
-        missedCount={tricky.length}
+        missedCards={tricky}
+        // Only the daily review counts Hard as right; its decks are too small for 100% to be a rounded miss.
+        hardOnly={isReviewDeck && !isExtraReview && stats.firstTryPct === 100}
         onStudyAllAgain={studyAllAgain}
         celebrateStreak
       />
