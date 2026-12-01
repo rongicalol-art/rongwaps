@@ -45,6 +45,12 @@ export function setCachedActivityDeck(key: string, entry: { cards: Flashcard[]; 
   while (activityDeckCache.size > 8) activityDeckCache.delete(activityDeckCache.keys().next().value!);
 }
 
+/** Forgets one deck, so the next open loads it instead of showing the old one first. */
+export function dropCachedActivityDeck(key: string) {
+  activityDeckCache.delete(key);
+  pendingDecks.delete(key);
+}
+
 export function clearActivityDeckCache() {
   activityDeckCache.clear();
   pendingDecks.clear();

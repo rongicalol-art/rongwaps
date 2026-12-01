@@ -68,7 +68,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   // eslint-disable-next-line react-hooks/exhaustive-deps -- types is keyed by typesKey
   const quizCards = useMemo(() => wordsForQuizTypes(orderedCards, types ?? []), [orderedCards, typesKey]);
   const session = useCardSession(quizCards, sessionKey, {
-    requeueMissed: false, daily: review.daily, source: review.daily ? 'daily' : undefined,
+    requeueMissed: false, daily: review.daily, source: review.logsAsDaily ? 'daily' : undefined,
     onSessionReset: () => {
       resetBeat();
       setPass(0);

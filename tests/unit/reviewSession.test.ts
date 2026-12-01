@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Flashcard } from '../../src/data/flashcards';
-import { buildReviewSession, createDailyReviewPlan, FRESH_INTERVAL_DAYS, isExtraDailyReview, REVIEW_SESSION_CAP } from '../../src/utils/srs/reviewSession';
+import { buildReviewSession, createDailyReviewPlan, FRESH_INTERVAL_DAYS, DAILY_REVIEW_WORDS, EXTRA_REVIEW_WORDS, extraReviewIds, isExtraDailyReview, reviewDay, reviewMinutes } from '../../src/utils/srs/reviewSession';
 import type { SRSData } from '../../src/utils/srs/srsEngine';
 
 function card(id: string): Flashcard {
@@ -36,8 +36,7 @@ test('review session is capped at the configured limit', () => {
   }
 
   const session = buildReviewSession(dueCards, srsData);
-  assert.equal(session.length, REVIEW_SESSION_CAP);
-  assert.ok(REVIEW_SESSION_CAP <= 100);
+  assert.equal(session.length, DAILY_REVIEW_WORDS);
 });
 
 test('learning-phase cards come first, then most-overdue reviews', () => {
@@ -159,4 +158,37 @@ test('only "Review more" after a finished day is extra; every other review deck 
   assert.equal(isExtraDailyReview(done, null), false);
   assert.equal(isExtraDailyReview(done, ['a', 'b']), false, 'reopening today\'s own words');
   assert.equal(isExtraDailyReview(done, ['c', 'd']), true);
+});
+
+test('a pile of learning-phase words leaves half of a short review to fresh and older words', () => {
+  const srsData: Record<string, SRSData> = {};
+  const learning = backlog('step', 60, 10, 0, srsData);
+  for (const c of learning) srsData[c.id] = { ...srsData[c.id], learningStep: 1 };
+  const rest = [...backlog('old', 60, 30, 0, srsData), ...backlog('new', 60, 2, 0, srsData)];
+  const kinds = (cap: number) => buildReviewSession([...learning, ...rest], srsData, cap).map(c => c.id.replace(/\d+/, ''));
+  assert.deepEqual(kinds(DAILY_REVIEW_WORDS), ['step', 'step', 'step', 'step', 'new', 'old', 'new', 'old']);
+  assert.equal(kinds(EXTRA_REVIEW_WORDS).filter(kind => kind === 'step').length, 5);
+  // With nothing else waiting, they fill the review.
+  assert.equal(buildReviewSession(learning, srsData).length, DAILY_REVIEW_WORDS);
+  assert.equal(buildReviewSession([...learning, ...rest.slice(0, 2)], srsData).length, DAILY_REVIEW_WORDS);
+});
+
+test('an extra round leaves out words answered today and words today\'s review still has to ask', () => {
+  const now = new Date(2026, 11, 1, 12).getTime();
+  const srsData = Object.fromEntries(['asked', 'planned', 'due'].map(id => [id, srs({ cardId: id, nextReviewDate: now - 1 })]));
+  srsData.later = srs({ cardId: 'later', nextReviewDate: now + 60_000 });
+  const plan = { day: reviewDay(now), cardIds: ['asked', 'planned'], answers: { asked: 4 }, activeMs: 0, completed: false };
+  assert.deepEqual(extraReviewIds(srsData, plan, now), ['due']);
+  assert.deepEqual(extraReviewIds(srsData, { ...plan, day: '2026-11-30' }, now), ['asked', 'planned', 'due']);
+  assert.deepEqual(extraReviewIds(srsData, null, now), ['asked', 'planned', 'due']);
+});
+
+test('the time shown follows the learner, and a new learner sees a safe 2 minutes', () => {
+  const answers = (ms: number) => Array.from({ length: 20 }, (_, i) => ({
+    id: `e${i}`, sessionId: 's', source: 'daily' as const, durationMs: ms, cardId: `c${i}`, quality: 4 as const, reviewedAt: 1, scheduled: true,
+  }));
+  assert.equal(reviewMinutes(DAILY_REVIEW_WORDS, []), 2);
+  assert.equal(reviewMinutes(DAILY_REVIEW_WORDS, answers(5_000)), 1);
+  assert.equal(reviewMinutes(DAILY_REVIEW_WORDS, answers(20_000)), 4);
+  assert.equal(reviewMinutes(1, answers(2_000)), 1);
 });

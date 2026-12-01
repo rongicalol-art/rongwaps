@@ -31,6 +31,8 @@ export interface QuizModeProps {
   shareable?: boolean;
   /** Today's daily review: answers count toward the daily goal, and Session complete says so. */
   daily?: boolean;
+  /** Logged as daily review: today's review and its extra rounds. */
+  logsAsDaily?: boolean;
   /** More words to draw wrong-answer options from; they are never asked (a review can be one or two words). */
   extraCards?: readonly Flashcard[];
 }

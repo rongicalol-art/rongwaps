@@ -1,4 +1,4 @@
-import { reviewDay, dailyReviewGoal } from '../utils/srs/reviewSession';
+import { reviewDay, dailyReviewGoal, reviewMinutes } from '../utils/srs/reviewSession';
 import { useMemo, useRef } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { computeReviewOverview, isSrsDue, type ReviewOverview } from '../utils/srs/reviewOverview';
@@ -36,10 +36,12 @@ export function useReviewOverview(): ReviewOverview {
     const extraDueCount = Object.entries(activeSrsData).filter(([id, srs]) => (
       isSrsDue(srs, now) && !reviewedToday.has(id)
     )).length;
+    const dailyCount = plan?.day === today ? plan.cardIds.filter(id => !(id in plan.answers)).length
+      : Math.min(base.dueCount, Math.max(0, goal.capacity - Object.keys(goal.answers).length));
     return { ...base,
       dailyCompleted: plan?.day === today ? plan.completed : goal.completed,
-      dailyCount: plan?.day === today ? plan.cardIds.filter(id => !(id in plan.answers)).length
-        : Math.min(base.dueCount, Math.max(0, goal.capacity - Object.keys(goal.answers).length)),
+      dailyCount,
+      dailyMinutes: reviewMinutes(dailyCount, events ?? []),
       dailyAnswered: reviewedToday.size,
       extraDueCount,
     };

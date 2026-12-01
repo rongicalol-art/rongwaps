@@ -8,7 +8,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { getDeckIdentityKey } from '../../utils/lesson/lessonPartSelection';
 import { quizSessionKey } from '../../utils/srs/resumeState';
 import type { SessionStats } from '../../features/practice';
-import type { QuizTypeId } from '../../utils/vocabulary/quizDirector';
+import { wordsForQuizTypes, type QuizTypeId } from '../../utils/vocabulary/quizDirector';
 import { QuizTypePicker, type QuizPickerEntrance } from '../flashcard';
 import type { Flashcard } from '../../data/flashcards';
 import { useChallengeQuiz, useRaceQuiz } from '../../features/social';
@@ -28,6 +28,8 @@ interface QuizScreenProps {
   sessionStats?: SessionStats | null;
   /** The review deck snapshot stays available after the daily review is marked complete. */
   sessionDeck?: Flashcard[];
+  /** Hears the types picked on this screen's own picker. */
+  onPickTypes?: (types: QuizTypeId[]) => void;
 }
 
 /** The picker is not a round yet: the header keeps only its close button instead of the flashcards' leftover count. */
@@ -47,6 +49,7 @@ export function QuizScreen({
   quizTypes = null,
   sessionStats = null,
   sessionDeck,
+  onPickTypes,
 }: QuizScreenProps) {
   // A race or a challenge link plays a shared quiz: its own deck, types and seed.
   const raceQuiz = useRaceQuiz();
@@ -60,7 +63,7 @@ export function QuizScreen({
   // Today's review: answers count toward the daily goal, and wrong answers come from more than the few due words.
   const daily = useCountsAsDailyReview(!race && isReviewDeck);
   const reviewOptions = useReviewDistractors(!race && isReviewDeck, cards);
-  const review = { daily, extraCards: reviewOptions ?? undefined };
+  const review = { daily, logsAsDaily: !race && isReviewDeck, extraCards: reviewOptions ?? undefined };
   const launchCleanup = useRef<number | undefined>(undefined);
   useEffect(() => {
     window.clearTimeout(launchCleanup.current);
@@ -71,7 +74,9 @@ export function QuizScreen({
   /** Picked on Cards done, or here: opened from the quiz button, the mixed quiz asks first. */
   const [chosen, setPicked] = useState<readonly QuizTypeId[] | null>(quizTypes);
   // A quiz race skips the picker: the room chose the types, and every player shares its seed.
-  const picked = race ? race.types : chosen;
+  // Types carried over from the review round before may fit none of these words: then the picker asks again.
+  const fits = useMemo(() => !isReviewDeck || !chosen || cards.length === 0 || wordsForQuizTypes(cards, chosen).length > 0, [cards, chosen, isReviewDeck]);
+  const picked = race ? race.types : fits ? chosen : null;
   // The picker appears plainly: no morph out of the dock button, no sliding tiles.
   const entrance: QuizPickerEntrance = { kind: 'none' };
 
@@ -119,7 +124,7 @@ export function QuizScreen({
                   entrance={entrance}
                   deck={cards}
                   summary={selectedLessons.length > 1 ? `${selectedLessons.length} lessons · ${cards.length} words` : undefined}
-                  onStart={setPicked}
+                  onStart={(types) => { setPicked(types); onPickTypes?.(types); }}
                 />
               </div>
             </div>

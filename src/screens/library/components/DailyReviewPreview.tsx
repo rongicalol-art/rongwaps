@@ -23,7 +23,8 @@ export function DailyReviewPreview() {
       <SessionComplete headline={practice ? 'Practice complete' : 'Today’s review complete'} words={WORDS.map(w => w.hanzi)} pct={Math.round(answers.filter(q => q >= 3).length / 3 * 100)} pctLabel="First try" seconds={80}
         onContinue={() => { setIndex(0); setAnswers([]); setPractice(false); }}
         onReviewMissed={!practice && tricky.length ? () => { setIndex(0); setPractice(true); } : undefined}
-        reviewLabel="Review missed" missedCount={tricky.length} />
+        reviewLabel="Review missed" missedCount={tricky.length}
+        nextStep={{ icon: 'dailyReview', title: 'Review 10 more', line: 'About 3 min', onSelect: () => { setIndex(0); setAnswers([]); setPractice(false); } }} />
     </div>
   );
   return (
