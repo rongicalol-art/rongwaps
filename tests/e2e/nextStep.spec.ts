@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { createLearner, deviceFor, keepOneWord, openLessonOne, signIn } from './support/learner.ts';
+import { createLearner, deviceFor, keepOneWord, openLessonOne, signIn, sql } from './support/learner.ts';
 
 // The next-step card after a lesson quiz: what it offers, and that it opens.
 
@@ -33,5 +33,45 @@ test('the next-step card opens its practice screen', async ({ browser }) => {
   // It must still be there once the quiz has finished sliding away.
   await page.waitForTimeout(1_500);
   await expect(sentences.getByText('她是誰？').first()).toBeVisible();
+  await device.close();
+});
+
+test('finished practice moves the next-step card on, and Tones counts as study without touching the word', async ({ browser }) => {
+  const learner = await createLearner({ school: true });
+  const device = await deviceFor(browser, await signIn(learner));
+  const page = await device.newPage();
+  await openLessonOne(page);
+  await keepOneWord(page);
+  await openLessonOne(page);
+  await takeQuiz(page);
+
+  // Sentences is offered; reading to the last one is remembered.
+  await page.getByRole('button', { name: /^Practice sentences/i }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  const sentences = page.getByRole('dialog', { name: 'Sentences practice' });
+  await expect(sentences.getByText(/^1 \/ \d+$/)).toBeVisible();
+  const done = sentences.getByRole('button', { name: 'Done', exact: true });
+  for (let step = 0; step < 40 && !(await done.isVisible()); step += 1) {
+    await page.keyboard.press('ArrowDown');
+    await page.waitForTimeout(150);
+  }
+  await done.click();
+
+  await takeQuiz(page);
+  await page.getByRole('button', { name: /^Practice tones/i }).click();
+  const tones = page.getByRole('dialog', { name: 'Tones practice' });
+  await expect(tones.getByText('Draw the tones')).toBeVisible();
+  const progress = () => sql(`SELECT next_review_date, reviewed_at, learned_at, scheduler_state FROM public.user_card_progress WHERE user_id = '${learner.id}';`);
+  await expect.poll(progress, { timeout: 30_000 }).not.toBe('');
+  const before = progress();
+  await page.keyboard.press('1');
+  const event = () => sql(`SELECT payload->>'quality', payload->>'scheduled' FROM public.user_review_events WHERE user_id = '${learner.id}' AND payload->>'source' = 'tones';`);
+  await expect.poll(event, { timeout: 30_000 }).toBe('4|false');
+  expect(progress()).toBe(before);
+  await tones.getByRole('button', { name: /^Close/i }).first().click();
+
+  await takeQuiz(page);
+  await expect(page.getByRole('button', { name: /^Practice writing/i })).toBeVisible();
+  expect(sql(`SELECT count(*) FROM public.user_review_events WHERE user_id = '${learner.id}' AND payload->>'source' NOT IN ('quiz', 'tones');`)).toBe('0');
   await device.close();
 });
