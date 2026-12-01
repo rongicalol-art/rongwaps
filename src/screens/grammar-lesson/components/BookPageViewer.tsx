@@ -250,8 +250,8 @@ export function BookPageViewer({
         )}
       </main>
 
-      <FloatingDock.Root position="absolute">
-        <FloatingDock.Pill maxWidth="sm" className="justify-between">
+      <FloatingDock.Root>
+        <FloatingDock.Pill className="justify-between">
           <IconActionButton
             onClick={() => zoomTo(getPreviousBookZoom(zoom))}
             disabled={isMinimumBookZoom(zoom)}
