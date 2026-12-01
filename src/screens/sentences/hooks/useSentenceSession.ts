@@ -3,6 +3,7 @@ import { useCardSession } from '../../../hooks/useCardSession';
 import { useAppStore } from '../../../store/useAppStore';
 import { audioService } from '../../../services/audioService';
 import { playFlowSentence, playSentence } from '../../../services/audio/sentenceAudio';
+import { unlockSpeech } from '../../../services/audio/speechEngine';
 import type { Flashcard } from '../../../data/flashcards';
 import type { PracticeFlowStatus } from '../../../types/models';
 import { sentencePartKey } from '../../../utils/lesson/sentencePartKey';
@@ -113,8 +114,9 @@ export function useSentenceSession(sentences: LessonSentence[], sessionKey: stri
   }, [stopAudio]);
 
   const toggleFlow = useCallback(() => {
-    if (flowRef.current === 'playing') pauseFlow();
-    else setFlowStatus('playing');
+    if (flowRef.current === 'playing') { pauseFlow(); return; }
+    unlockSpeech();
+    setFlowStatus('playing');
   }, [pauseFlow]);
 
   /** Flow (header menu): open the card, play it (English and repeat pause per settings), move on; after the last one it loops to the first. */
