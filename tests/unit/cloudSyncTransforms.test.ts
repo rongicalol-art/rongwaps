@@ -162,5 +162,6 @@ test('saved words merge three ways: local adds and removals survive a newer clou
   assert.deepEqual(mergeFavorites(['a', 'b'], ['a', 'b', 'mine'], ['a', 'b', 'theirs']), ['a', 'b', 'theirs', 'mine']);
   assert.deepEqual(mergeFavorites(['a', 'b'], ['a'], ['a', 'b', 'theirs']), ['a', 'theirs'], 'a word removed here stays removed');
   assert.deepEqual(mergeFavorites(['a', 'b'], ['a', 'b'], ['a']), ['a'], 'a word removed there is removed here');
+  assert.deepEqual(mergeFavorites([], ['both', 'mine'], ['both', 'theirs']), ['both', 'theirs', 'mine'], 'an empty starting point keeps both lists');
   assert.deepEqual(mergeFavorites(null, ['x'], ['a']), ['a'], 'with no common starting point the cloud list wins');
 });
