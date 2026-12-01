@@ -49,6 +49,7 @@ export type ContentPackKind =
   | 'dictionary-pos'
   | 'dictionary-examples'
   | 'dictionary-usage'
+  | 'strokes'
   | 'lesson-tests'
   | 'lesson-test';
 
@@ -439,6 +440,29 @@ export function isValidDictionaryUsagePack(pack: unknown, shard: number, expecte
       && (item.g === undefined || (Array.isArray(item.g) && item.g.every((row) => isStringCells(row, 7, [0, 1, 4, 5, 6]) && typeof row[2] === 'number' && typeof row[3] === 'number')))
       && (item.s === undefined || (Array.isArray(item.s) && item.s.every((row) => isStringCells(row, 4, [0, 1, 2]))))
       && (item.w === undefined || (Array.isArray(item.w) && item.w.every((row) => isStringCells(row, 2, [0, 1])))));
+}
+
+/**
+ * How a character is written, the Taiwan way (public/data/strokes/): outlines and centre lines in writing order,
+ * in hanzi-writer's format. Built by scripts/strokes/buildStrokePack.ts.
+ */
+export interface CharacterStrokes {
+  strokes: string[];
+  medians: number[][][];
+}
+
+export interface StrokePack {
+  schemaVersion: number;
+  shard: number;
+  count: number;
+  items: Record<string, CharacterStrokes>;
+}
+
+export function isValidStrokePack(pack: unknown, shard: number, expectedCount: number): pack is StrokePack {
+  return isShardRecordPack<CharacterStrokes | undefined>(pack, shard, expectedCount, (item) => (
+    Array.isArray(item?.strokes) && item.strokes.length > 0
+    && Array.isArray(item.medians) && item.medians.length === item.strokes.length
+  ));
 }
 
 export function pronunciationPackToIndex(pack: PronunciationPack): ReadingsIndex {
