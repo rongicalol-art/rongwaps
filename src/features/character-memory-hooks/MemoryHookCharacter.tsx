@@ -200,7 +200,7 @@ export function MemoryHookCharacter({
     };
   }, [showTooltip, tooltipDisabled, updateAnchor]);
 
-  const accessibleBase = label ?? `Open character breakdown for ${char}`;
+  const accessibleBase = label ?? 'Open character breakdown';
   const accessibleDescription =
     hookLoaded && hook ? `${accessibleBase}. Memory hook: ${hook.replace(/\*\*/g, '')}` : accessibleBase;
 

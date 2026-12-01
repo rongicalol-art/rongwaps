@@ -53,7 +53,7 @@ export const MeasureWordFollowUp: React.FC<MeasureWordFollowUpProps> = ({ noun, 
             selectedClassName={`${activeBook.bg} ${activeBook.accentBorder} ${activeBook.accent}`}
             selectedEdgeColor={activeBook.accentHex}
           >
-            <span className="font-chinese text-3xl font-bold">{choice.hanzi}</span>
+            <span lang={chineseLang} className="font-chinese text-3xl font-bold">{choice.hanzi}</span>
           </PracticeChoiceButton>
         ))}
       </div>

@@ -219,7 +219,6 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
               const glyph = isHanzi ? (
                 <MemoryHookCharacter
                   char={char}
-                  label={`Open character breakdown for ${char}`}
                   tooltipDisabled={isDragging}
                   onOpen={() => setActiveBreakdown(card.front, hanziIndex)}
                   glyphClassName={cn(

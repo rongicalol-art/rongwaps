@@ -171,11 +171,14 @@ function Results({ race, me }: { race: RaceSnapshot; me: string | null }) {
 /** The quiz room: seats, then Words, Quiz type and Open room, then Start. Guests see it read-only. */
 export function RoomWindow({ race }: { race: RaceSnapshot }) {
   const ref = useRef<HTMLDivElement>(null);
-  // Focus starts on the window itself: on Leave room, Enter or Space would leave it.
-  const modalFocus = useModalFocus({ containerRef: ref, initialFocusRef: ref, isActive: true, onEscape: leaveRace });
+  // Focus starts on the window itself: on Leave room, Enter or Space would leave it. Escape leaves before or after a
+  // race, never while the learner waits for the others to finish.
+  const modalFocus = useModalFocus({ containerRef: ref, initialFocusRef: ref, isActive: true, onEscape: race.phase === 'lobby' || race.phase === 'results' ? leaveRace : undefined });
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // Escape closes an open word tooltip first (its own listener does that).
+    if (event.key === 'Escape' && document.querySelector('[data-sentence-word-tooltip]')) return;
     // Escape while writing a message leaves the box; a second Escape leaves the room.
-    if (event.key === 'Escape' && event.target instanceof HTMLInputElement && !event.defaultPrevented && !event.nativeEvent.isComposing) {
+    if (event.key === 'Escape' && event.target instanceof HTMLInputElement && !event.defaultPrevented && !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) {
       event.preventDefault();
       event.stopPropagation();
       ref.current?.focus();

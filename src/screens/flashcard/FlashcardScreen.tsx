@@ -218,15 +218,16 @@ export function FlashcardScreen({
   // Keyboard focus inside the card (an example, the menu) would be lost when the answer hides or the card leaves:
   // it moves to Show answer, which stays. Tapped focus is left alone, so no ring appears after a tap.
   const showAnswerRef = useRef<HTMLButtonElement>(null);
-  const shownIndexRef = useRef(currentIndex);
+  const shownRef = useRef({ currentIndex, cardsDone });
   useEffect(() => watchTaps(), []);
   useLayoutEffect(() => {
     const focused = document.activeElement;
-    const cardChanged = shownIndexRef.current !== currentIndex;
-    shownIndexRef.current = currentIndex;
+    const cardChanged = shownRef.current.currentIndex !== currentIndex || shownRef.current.cardsDone !== cardsDone;
+    shownRef.current = { currentIndex, cardsDone };
     if (!focused?.closest('[data-fc-card]') || isTappedFocus(focused)) return;
-    if (cardChanged || focused.closest('[inert]')) showAnswerRef.current?.focus({ preventScroll: true });
-  }, [currentIndex, isFlipped]);
+    // tabindex -1: the answer's scroll area, which is no longer a stop on the question side.
+    if (cardChanged || focused.closest('[inert]') || focused.matches('[tabindex="-1"]')) showAnswerRef.current?.focus({ preventScroll: true });
+  }, [currentIndex, isFlipped, cardsDone]);
 
   const { extras, isLoading: isContentLoading } = useFlashcardExtras(currentCard);
   const handlePlayExample = useCallback(() => {
@@ -386,6 +387,7 @@ export function FlashcardScreen({
               type="button"
               aria-label={shownFlipped ? 'Hide answer' : 'Show answer'}
               aria-disabled={cardsDone || introActive}
+              tabIndex={cardsDone || introActive ? -1 : undefined}
               onClick={() => {
                 if (cardsDone || introActive) return;
                 pauseFlow();

@@ -19,7 +19,7 @@ export function ReferenceRow({
   loading = false,
   trailing,
   onClick,
-  ariaLabel,
+  actionLabel,
 }: {
   glyph: string;
   accentClassName?: string;
@@ -29,7 +29,7 @@ export function ReferenceRow({
   loading?: boolean;
   trailing?: ReactNode;
   onClick: () => void;
-  ariaLabel: string;
+  actionLabel: string;
 }) {
   const isSingleChar = Array.from(glyph).length <= 1;
   const defaultWidthClass = isSingleChar ? 'w-8 min-w-8' : 'min-w-[3.75rem]';
@@ -38,7 +38,7 @@ export function ReferenceRow({
     <button
       type="button"
       onClick={onClick}
-      aria-label={ariaLabel}
+      aria-description={actionLabel}
       className={`group flex min-h-[54px] w-full items-center gap-3 rounded-compact px-2 py-2 text-left transition-colors hover:bg-ui-hover focus-visible:z-10 focus-ring`}
     >
       <span

@@ -11,7 +11,7 @@ interface DictionaryRowProps {
   /** Far-right control, such as the save button. */
   action?: ReactNode;
   onOpen: () => void;
-  ariaLabel: string;
+  actionLabel: string;
 }
 
 /**
@@ -20,7 +20,7 @@ interface DictionaryRowProps {
  * controls. Phones keep only the lesson chip: audio and save live on the word
  * page, so the meaning gets the room. Type and book marks align down the list.
  */
-export function DictionaryRow({ glyph, pinyin, meaning, pos, trailing, action, onOpen, ariaLabel }: DictionaryRowProps) {
+export function DictionaryRow({ glyph, pinyin, meaning, pos, trailing, action, onOpen, actionLabel }: DictionaryRowProps) {
   const posLabel = formatPosLabel(pos, 2);
   return (
     <div
@@ -30,7 +30,7 @@ export function DictionaryRow({ glyph, pinyin, meaning, pos, trailing, action, o
       <button
         type="button"
         onClick={onOpen}
-        aria-label={ariaLabel}
+        aria-description={actionLabel}
         className="group grid min-w-0 flex-1 grid-cols-[minmax(3.5rem,auto)_minmax(0,1fr)] items-center gap-3 rounded-sm py-3.5 text-left focus-ring sm:grid-cols-[minmax(5rem,auto)_minmax(0,1fr)] sm:gap-3.5 sm:py-5"
       >
         <span lang="zh-Hant" className="font-chinese text-3xl leading-none text-ui-ink-strong transition-colors group-hover:text-brand-primary-text">{glyph}</span>

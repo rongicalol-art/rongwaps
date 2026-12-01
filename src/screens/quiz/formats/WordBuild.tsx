@@ -132,7 +132,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
                       type="button"
                       onClick={() => clear(i)}
                       disabled={isChecked}
-                      aria-label={isChecked ? `${tiles[tile]}, ${right ? 'correct' : 'wrong'}` : `Remove ${tiles[tile]}`}
+                      aria-description={isChecked ? undefined : 'Remove'}
                       className={cn(
                         'flex h-full w-full items-center justify-center rounded-control border-2 border-b-[length:var(--depth-md)] border-ui-border bg-ui-surface font-chinese text-4xl font-bold text-ui-ink-strong focus-ring',
                         isChecked && (right
@@ -140,7 +140,8 @@ export const WordBuild: React.FC<WordBuildProps> = ({
                           : 'border-feedback-danger bg-feedback-danger-surface'),
                       )}
                     >
-                      {tiles[tile]}
+                      <span lang={chineseLang}>{tiles[tile]}</span>
+                      {isChecked && <span className="sr-only">, {right ? 'correct' : 'wrong'}</span>}
                     </button>
                   </motion.div>
                 )}

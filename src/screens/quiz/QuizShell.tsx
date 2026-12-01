@@ -82,7 +82,6 @@ export const QuizHanziPrompt: React.FC<{ front: string; onOpenBreakdown: (index:
           <MemoryHookCharacter
             key={i}
             char={char}
-            label={`Open character breakdown for ${char}`}
             onOpen={() => onOpenBreakdown(i)}
             glyphClassName={`${size} leading-tight text-ui-ink text-center`}
             className="px-1.5 py-1"

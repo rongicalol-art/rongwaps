@@ -37,7 +37,7 @@ export function useModalFocus({
     if (!container) return;
     if (event.key === 'Escape') {
       // Something inside already used it (a mention list), or it cancels Chinese typing.
-      if (event.defaultPrevented || event.nativeEvent.isComposing) return;
+      if (event.defaultPrevented || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
       event.preventDefault();
       event.stopPropagation();
       escapeRef.current?.();
@@ -66,19 +66,18 @@ export function useModalFocus({
 
   useEffect(() => {
     if (!isActive) return;
-    let container = containerRef.current;
     const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const focusFrame = window.requestAnimationFrame(() => {
-      container = containerRef.current;
+      const container = containerRef.current;
       if (container) (initialFocusRef?.current ?? focusableElements(container)[0] ?? container).focus();
     });
     return () => {
       window.cancelAnimationFrame(focusFrame);
       if (!restoreFocus) return;
       if (previouslyFocused?.isConnected) previouslyFocused.focus();
-      // What had focus has closed too (a race quiz under its results): the window left on top takes it.
-      else Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]'))
-        .filter((dialog) => dialog !== container).at(-1)?.focus({ preventScroll: true });
+      // What had focus has closed too (a race quiz under its results): the window now on screen takes it.
+      else document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2)
+        ?.closest<HTMLElement>('[role="dialog"][aria-modal="true"]')?.focus({ preventScroll: true });
     };
   }, [containerRef, initialFocusRef, isActive, restoreFocus]);
 
