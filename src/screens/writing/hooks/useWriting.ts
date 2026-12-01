@@ -10,7 +10,7 @@ import { useCardSession } from '../../../hooks/useCardSession';
  *
  * Users trace each character of a vocabulary word on a canvas, one at a time.
  * When all characters in a word are completed, the card is automatically
- * marked as reviewed with quality 5 (perfect recall — writing from memory).
+ * marked as reviewed with quality 5 (perfect recall — writing from memory) and recorded as study (streak, history).
  *
  * The hook handles:
  *   - Character-by-character progression with auto-advance
@@ -20,7 +20,6 @@ import { useCardSession } from '../../../hooks/useCardSession';
  *   - Retry (reset current card) and navigation between cards
  */
 export function useWriting(activeBookId: number, selectedLessons: number[], onClose: () => void, isLibraryDeck: boolean = false, isReviewDeck: boolean = false) {
-  const markCardReviewed = useAppStore((state) => state.markCardReviewed);
   const libraryActiveFolder = useAppStore((state) => state.libraryActiveFolder);
   const selectedLessonParts = useAppStore((state) => state.selectedLessonParts);
   const pronunciationRate = useAppStore((state) => state.pronunciationRate);
@@ -66,8 +65,9 @@ export function useWriting(activeBookId: number, selectedLessons: number[], onCl
       resetCharState();
     },
     onAnswerStateReset: resetCharState,
+    source: 'writing',
   });
-  const { activeCards: cards, currentIndex, currentCard, completed } = session;
+  const { activeCards: cards, currentIndex, currentCard, completed, recordAnswer } = session;
   const screenState: 'playing' | 'complete' = completed ? 'complete' : 'playing';
 
   useEffect(() => {
@@ -132,11 +132,11 @@ export function useWriting(activeBookId: number, selectedLessons: number[], onCl
       if (status !== 'correct') {
         setStatus('correct');
         if (currentCard) {
-          markCardReviewed(currentCard.id, 5);
+          recordAnswer(currentCard, 5);
         }
       }
     }
-  }, [activeCharIndex, chars.length, currentCard, markCardReviewed, status]);
+  }, [activeCharIndex, chars.length, currentCard, recordAnswer, status]);
 
   const handleCharComplete = useCallback((index: number) => {
     clearCharCompletionTimer();

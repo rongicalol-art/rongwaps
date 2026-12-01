@@ -31,6 +31,7 @@ const EXPECTED_PERSISTED_KEYS = [
   'progressResetSeen',
   'streakCelebratedDay',
   'wordConfusions',
+  'sentencesRead',
   'syncCheckpoint',
   'activeTab',
   'activeActivity',
@@ -122,6 +123,7 @@ const ACCOUNT_SWITCH_RESET_KEYS = [
   'deckExclusions',
   'streakCelebratedDay',
   'wordConfusions',
+  'sentencesRead',
   'selectedLessonParts',
   'lastOpenedLessons',
   'selectedBooks',
@@ -179,6 +181,7 @@ test('resetAccountScopedState clears account-scoped state and nothing else', () 
     sessionProgressIndex: { key: 3 },
     deckExclusions: { 'vocab-1-2': ['card_x'] },
     streakCelebratedDay: '2026-10-15',
+    sentencesRead: { '1:2:1': 5 },
     selectedLessonParts: { '1:2': [1] },
     selectedBooks: [1],
     activeActivity: 'quiz',
@@ -219,6 +222,7 @@ test('resetAccountScopedState clears account-scoped state and nothing else', () 
   assert.deepEqual(state.sessionProgressIndex, {});
   assert.deepEqual(state.deckExclusions, {});
   assert.equal(state.streakCelebratedDay, null);
+  assert.deepEqual(state.sentencesRead, {});
   assert.deepEqual(state.selectedLessonParts, {});
   assert.deepEqual(state.selectedBooks, []);
   assert.equal(state.activeActivity, null);

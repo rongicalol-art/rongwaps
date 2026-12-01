@@ -51,6 +51,7 @@ export function useResetProgress({
       dailyReviewPlan: appState.dailyReviewPlan,
       learningBatches: appState.learningBatches,
       wordConfusions: appState.wordConfusions,
+      sentencesRead: appState.sentencesRead,
       srsData: appState.srsData,
       learnedCards: appState.learnedCards,
       sessionProgress: appState.sessionProgress,
