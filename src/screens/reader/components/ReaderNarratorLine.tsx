@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 import { cn } from '../../../utils/cn';
 import type { ReaderTextSize } from '../../../types/models';
 import { getDialogueTextClasses } from '../utils/readerTextStyles';
@@ -36,6 +37,7 @@ export function ReaderNarratorLine({
   onLineRef,
 }: ReaderNarratorLineProps) {
   const reduceMotion = useReducedMotion();
+  const chineseLang = useChineseLang();
   const { index, paragraph, sentences } = line;
 
   return (
@@ -62,6 +64,7 @@ export function ReaderNarratorLine({
         )}
       >
         <div
+          lang={chineseLang}
           className={cn(
             'font-chinese font-bold text-ui-ink-strong [line-break:strict]',
             getDialogueTextClasses(textSize, showPinyin),

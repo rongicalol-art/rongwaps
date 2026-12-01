@@ -196,6 +196,7 @@ export const ReaderChunk = memo(function ReaderChunk({
             >
               {item.char}
               <rt
+                aria-hidden="true"
                 className={cn(
                   'font-sans font-bold text-ui-muted-strong select-none leading-none pb-0.5 [ruby-position:over]',
                   isLongSyllable ? long[textSize] : standard[textSize],

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { useAppStore } from '../../../store/useAppStore';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 import { ActionButton, AppIcon, IconActionButton, KeyChip, type AppIconName } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import { isTappedFocus, watchTaps } from '../../../utils/browser/tappedFocus';
@@ -72,6 +73,7 @@ export function FeedbackBottomBar({
 }: FeedbackBottomBarProps) {
   
   const reduceMotion = useReducedMotion();
+  const chineseLang = useChineseLang();
   const isChecked = status !== 'idle';
   const isCorrect = status === 'correct';
   // WCAG 4.1.3: the checked feedback block mounts with the bar, which screen
@@ -226,7 +228,7 @@ export function FeedbackBottomBar({
                         layout !== 'stacked' && 'lg:mx-0 lg:mt-0 lg:min-w-0 lg:flex-1 lg:rounded-none lg:border-l-2 lg:border-ui-divider lg:py-0 lg:pl-5 lg:enabled:hover:bg-transparent',
                       )}
                     >
-                      <span className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong sm:text-4xl">{word.hanzi}</span>
+                      <span lang={chineseLang} className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong sm:text-4xl">{word.hanzi}</span>
                       <span className="flex min-w-0 flex-1 flex-col">
                         {word.pinyin && <span className="text-lg font-extrabold leading-tight text-ui-ink-strong">{numberToToneMarks(word.pinyin)}</span>}
                         <span className="text-base font-bold leading-snug text-ui-muted-strong">{word.simple ?? word.meaning}</span>

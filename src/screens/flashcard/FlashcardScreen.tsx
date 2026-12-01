@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import type { Flashcard } from '../../data/flashcards';
 import { EdgeNavButtons } from '../../lib/widgets';
@@ -14,7 +14,9 @@ import { CardsDone } from './components/CardsDone';
 import type { QuizTypeId } from '../../utils/vocabulary/quizDirector';
 import { ReviewDealIntro } from './components/ReviewDealIntro';
 import { cn } from '../../utils/cn';
+import { CARD_BOX_CLASS } from './flashcardMotion';
 import { useReviewTone } from '../../hooks/useReviewTone';
+import { isTappedFocus, watchTaps } from '../../utils/browser/tappedFocus';
 import { useCompleteDailyReview } from '../../hooks/useDailyReview';
 import { useAppStore } from '../../store/useAppStore';
 import { useFlashcardKeyboardShortcuts } from './hooks/useFlashcardKeyboardShortcuts';
@@ -213,6 +215,20 @@ export function FlashcardScreen({
     setIsFlipped((prev) => !prev);
   }, [autoPlayAudio, currentCard, isFlipped, setIsFlipped, triggerManualReveal]);
 
+  // Keyboard focus inside the card (an example, the menu) would be lost when the answer hides or the card leaves:
+  // it moves to Show answer, which stays. Tapped focus is left alone, so no ring appears after a tap.
+  const showAnswerRef = useRef<HTMLButtonElement>(null);
+  const shownRef = useRef({ currentIndex, cardsDone });
+  useEffect(() => watchTaps(), []);
+  useLayoutEffect(() => {
+    const focused = document.activeElement;
+    const cardChanged = shownRef.current.currentIndex !== currentIndex || shownRef.current.cardsDone !== cardsDone;
+    shownRef.current = { currentIndex, cardsDone };
+    if (!focused?.closest('[data-fc-card]') || isTappedFocus(focused)) return;
+    // tabindex -1: the answer's scroll area, which is no longer a stop on the question side.
+    if (cardChanged || focused.closest('[inert]') || focused.matches('[tabindex="-1"]')) showAnswerRef.current?.focus({ preventScroll: true });
+  }, [currentIndex, isFlipped, cardsDone]);
+
   const { extras, isLoading: isContentLoading } = useFlashcardExtras(currentCard);
   const handlePlayExample = useCallback(() => {
     const example = groupRankedExamples(extras.examples).flatMap(group => group.examples)[0];
@@ -364,6 +380,21 @@ export function FlashcardScreen({
           )}
         >
           <div className="pointer-events-none relative z-10 h-[min(clamp(26rem,62dvh,40rem),100%)] min-h-0 w-full shrink [container-type:size]">
+            {/* The card's own button, for the keyboard and screen readers only: taps and drags go to the card. It sits
+                outside the card so focus survives the flip and the next card. */}
+            <button
+              ref={showAnswerRef}
+              type="button"
+              aria-label={shownFlipped ? 'Hide answer' : 'Show answer'}
+              aria-disabled={cardsDone || introActive}
+              tabIndex={cardsDone || introActive ? -1 : undefined}
+              onClick={() => {
+                if (cardsDone || introActive) return;
+                pauseFlow();
+                handleCardTap();
+              }}
+              className={cn(CARD_BOX_CLASS, 'rounded-feature focus-ring')}
+            />
             {/* Not mode="wait": the next card must mount even if a quick tap interrupts the previous exit (a stalled exit left no live card). */}
             <AnimatePresence initial={false} custom={direction}>
               {currentCard && (

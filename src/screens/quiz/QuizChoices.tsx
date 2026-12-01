@@ -7,6 +7,7 @@ import { useQuizChoices } from './hooks/useQuiz';
 import { QuizHanziPrompt, QuizShell, type QuizModeProps } from './QuizShell';
 import { useAppStore, type QuizQuestionType, type QuizChoiceType } from '../../store/useAppStore';
 import { useNumberKeySelection } from '../../hooks/useNumberKeySelection';
+import { useChineseLang } from '../../hooks/useChineseLang';
 import { getCardChoiceTarget } from '../../utils/vocabulary/meaningChoices';
 import { useQuizShuffle, type QuizHandoff } from './quizShuffle';
 import { CARD_SURFACE_CLASS } from '../flashcard';
@@ -31,6 +32,7 @@ const QuizChoicesCard: React.FC<QuizChoicesCardProps> = ({
   currentCard, options, selectedOption, isChecked, handleSelect, activeBook, onOpenBreakdown, breakdownOpen, questionType, choiceType, handoff,
 }) => {
   const reduceMotion = useReducedMotion();
+  const chineseLang = useChineseLang();
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const gridRef = useRef<HTMLDivElement>(null);
   const promptRef = useRef<HTMLDivElement>(null);
@@ -84,12 +86,13 @@ const QuizChoicesCard: React.FC<QuizChoicesCardProps> = ({
               key={opt.id}
               index={i}
               state={state}
+              aria-pressed={isSelected}
               disabled={isChecked}
               onClick={() => handleSelect(optionValue)}
               selectedClassName={`${activeBook.bg} ${activeBook.accentBorder} ${activeBook.accent}`}
               selectedEdgeColor={activeBook.accentHex}
             >
-              <span className={choiceType === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
+              <span lang={choiceType === 'hanzi' ? chineseLang : undefined} className={choiceType === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
                 {optionValue}
               </span>
             </PracticeChoiceButton>
