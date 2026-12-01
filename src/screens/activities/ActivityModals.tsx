@@ -44,7 +44,7 @@ interface ActivityModalsProps {
 const NO_LESSONS: number[] = [];
 
 export function ActivityModals({
-  activeActivity,
+  activeActivity: requestedActivity,
   setActiveActivity,
   activeBookId: selectedBookId,
   selectedLessons: savedLessons,
@@ -55,6 +55,15 @@ export function ActivityModals({
   animateIn = true,
 }: ActivityModalsProps) {
   const activities = PRACTICE_ACTIVITIES;
+  // A switch inside a session waits for the new screen's code; until then the whole window (screen, header, stats)
+  // stays on the old activity. Letting the old screen leave first left AnimatePresence with no child for a moment,
+  // and it could then drop the new one: a blank window. A failed load switches too, to offer its retry.
+  const screen = usePracticeScreenReady(requestedActivity);
+  const [shownActivity, setShownActivity] = useState(requestedActivity);
+  const canSwitch = !shownActivity || !requestedActivity || screen.ready || Boolean(screen.error);
+  if (canSwitch && shownActivity !== requestedActivity) setShownActivity(requestedActivity);
+  const activeActivity = canSwitch ? requestedActivity : shownActivity;
+
   // A race or a challenge link brings its own quiz: book, lessons and parts.
   const race = useAppStore(state => state.racePlaying ? state.race?.selection : state.challengePlaying ? state.challenge?.selection : null);
   const activeBookId = race ? race.book ?? 1 : selectedBookId;
@@ -91,7 +100,6 @@ export function ActivityModals({
 
   // ONE readiness owner for opening a practice session: screen chunk + deck (+ future gates such
   // as fonts). Warm or fast opens go straight to content; slow ones show one loader only while waiting.
-  const screen = usePracticeScreenReady(resolvedActivity);
   const data = usePracticeDataReady(deckCards, isPracticeSession && !isLoadingDeck);
   // The first cards' characters: their font slices must be loaded so no glyph swaps after reveal.
   const firstCardsText = !isPracticeSession || isLoadingDeck ? '' : deckCards.slice(0, 6).map((card) => card.front).join('');
@@ -105,7 +113,7 @@ export function ActivityModals({
   const hadLoader = useRef(false);
   if (phase === 'loading') hadLoader.current = true;
   if (phase === 'ready') hasRevealed.current = true;
-  if (!activeActivity) { hasRevealed.current = false; hadLoader.current = false; }
+  if (!activeActivity || screen.error) { hasRevealed.current = false; hadLoader.current = false; }
   // Switching modes inside a session never falls back to a loader or a blank frame.
   const showContent = phase === 'ready' || hasRevealed.current;
   const isSessionLoading = isPracticeSession && !showContent;
@@ -152,10 +160,11 @@ export function ActivityModals({
     const resumed = peekQuizTypes();
     if (resumed) setQuizTypes(resumed);
   }
-  if (quizTypes && activeActivity !== 'quiz') setQuizTypes(null);
+  const leavesQuiz = activeActivity !== 'quiz' && requestedActivity !== 'quiz';
+  if (quizTypes && leavesQuiz) setQuizTypes(null);
   // The stash is for one launch: gone once the quiz took it (or the window closed).
   useEffect(() => { if (!activeActivity || quizTypes) stashQuizTypes(null); }, [activeActivity, quizTypes]);
-  if (sessionStats && activeActivity !== 'quiz') setSessionStats(null);
+  if (sessionStats && leavesQuiz) setSessionStats(null);
   const dockAutoHide = useAppStore(state => state.dockAutoHide);
   const dockLayout = usePracticeDockLayout(useAppStore(state => state.dockStyle));
 
