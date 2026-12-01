@@ -44,6 +44,14 @@ for (const book of await readdir(resolve(root, 'dist/data/book-pages'), { withFi
     assert.ok(bytes <= 250_000, `Book page exceeds 250 kB: ${book.name}/${page} (${bytes})`);
   }
 }
+// Character pictures are drawn at 48 px (portraits) to 300 px (Mr. Wang): a full-size original is never needed.
+const images = resolve(root, 'src/assets/images');
+for (const folder of ['characters/portraits', 'characters/practice', 'grammar-practice']) {
+  for (const image of (await readdir(resolve(images, folder))).filter((file) => file.endsWith('.webp'))) {
+    const bytes = (await stat(resolve(images, folder, image))).size;
+    assert.ok(bytes <= 100_000, `Character picture exceeds 100 kB: ${folder}/${image} (${bytes})`);
+  }
+}
 const sw = await readFile(resolve(root, 'dist/sw.js'), 'utf8');
 const precached = [...sw.matchAll(/\{url:"([^"]+)",revision:/g)].map((match) => match[1]);
 assert.ok(precached.length > 0, 'Service-worker precache must contain the shell');

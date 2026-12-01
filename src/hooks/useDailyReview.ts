@@ -36,7 +36,10 @@ export function useReviewDistractors(enabled: boolean, cards: readonly Flashcard
     if (!idsKey) return;
     let live = true;
     void fetchAllVocabularyPacks().then((rows) => {
-      if (!live || !rows) return;
+      if (!live) return;
+      // A book's words that can't load (offline, a network hiccup) resolve as null, not a rejection: the
+      // quiz still starts, with the due words as their own options, instead of waiting for them forever.
+      if (!rows) { setExtra({ key: idsKey, cards: [] }); return; }
       const asked = new Set(idsKey.split(','));
       const learned = new Set(useAppStore.getState().learnedCards);
       const lessons = new Set([...asked].map((id) => id.match(/^B\d+L\d+/)?.[0]).filter(Boolean));

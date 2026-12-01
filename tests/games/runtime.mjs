@@ -102,6 +102,19 @@ const sockets = [];
 let keepAlive;
 async function control(path) { const response = await mf.dispatchFetch('https://games.test' + path); assert.equal(response.status, 200, await response.text()); }
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+/**
+ * Daily limits count by UTC day, so a check that runs across midnight would get a fresh allowance. `needMs` is the check's longest
+ * possible run (each `until` gives up after 10 s); closer to midnight than that, wait it out, pinging so idle sockets stay open.
+ */
+async function clearOfMidnight(needMs) {
+  const left = 86_400_000 - Date.now() % 86_400_000;
+  if (left >= needMs) return;
+  const end = Date.now() + left + 1000;
+  while (Date.now() < end) {
+    for (const socket of sockets) try { socket.send('ping'); } catch { /* Already closed. */ }
+    await delay(Math.min(20_000, end - Date.now()));
+  }
+}
 async function until(condition) { const end = Date.now() + 10_000; while (!condition()) { assert.ok(Date.now() < end, 'Timed out'); await delay(20); } }
 async function post(path, user, extra = {}) {
   const response = await mf.dispatchFetch('https://games.test' + path, { method: 'POST', headers: { Origin: origin, Authorization: 'Bearer ' + await token(user), 'Content-Type': 'application/json' },
@@ -278,6 +291,7 @@ try {
   classChat = await reopenClassChat();
   assert.equal(classChat.r, tagged.id, 'the read spot only moves forward');
   // @everyone marks the line for every reader, a few times a day per account.
+  await clearOfMidnight(60_000); // 5 waits of up to 10 s and 3.3 s of pauses
   const herald = await open('/lobby/socket', 'lobby', (await post('/lobby', 'herald')).ticket);
   send(herald, { t: 'sub', online: false, chat: 0 });
   await until(() => last(herald, 'history')?.l === 0);
@@ -550,9 +564,10 @@ try {
   assert.equal((await blockRows.exec('SELECT count(*) AS n FROM blocks'))[0].n, 0, 'unblocking removes the pair');
 
   // Daily limits: chat lines past today's allowance are refused with their own message.
+  await clearOfMidnight(15_000); // 1 wait of up to 10 s
   const dailyRow = (await blockRows.exec('SELECT data FROM chat_rate WHERE uid=?', 'dave'))[0];
   const daily = JSON.parse(dailyRow.data);
-  await blockRows.exec('UPDATE chat_rate SET data=? WHERE uid=?', JSON.stringify({ ...daily, n: 300, at: 0, times: [] }), 'dave');
+  await blockRows.exec('UPDATE chat_rate SET data=? WHERE uid=?', JSON.stringify({ ...daily, d: Math.floor(Date.now() / 86_400_000), n: 300, at: 0, times: [] }), 'dave');
   send(dave, { t: 'say', l: 305, text: 'one too many' });
   await until(() => last(dave, 'error'));
   assert.match(last(dave, 'error').message, /today/);
