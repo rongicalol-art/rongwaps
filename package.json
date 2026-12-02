@@ -44,6 +44,7 @@
     "audio:book2:download": "node scripts/audio/downloadBook2Tracks.mjs",
     "audio:vocabulary-examples:align": "output/align-venv/bin/python scripts/audio/alignVocabularyExampleAudio.py",
     "audio:sync:r2": "tsx scripts/audio/syncAudioToR2.ts",
+    "strokes:pack": "tsx scripts/strokes/buildStrokePack.ts",
     "font:huninn:vendor": "tsx scripts/assets/vendorHuninn.ts",
     "font:vendor": "tsx scripts/assets/vendorFonts.ts",
     "course-examples:export": "tsx scripts/content/exportCourseExamples.ts",

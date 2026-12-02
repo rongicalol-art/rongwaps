@@ -24,7 +24,7 @@ import type { LessonPageRef } from '../../app/routes';
 import { takeLessonReturn } from '../../utils/browser/lessonReturn';
 import { useReadyAction } from '../../hooks/useReadyAction';
 import { preparePracticeLaunch } from '../activities';
-import { GlobalPresenceButton, LessonFaces, lessonKey } from '../../features/social';
+import { LessonFaces, lessonKey } from '../../features/social';
 import { nextLessonAfter, startVerb } from '../../utils/lesson/continueLesson';
 import { lessonProgressKey } from '../../utils/lesson/lessonCompletion';
 import { lessonThumbnail } from '../../data/lessonThumbnails';
@@ -302,7 +302,6 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
           title={activeBook.title}
           subtitle={studyStreak.streak > 0 ? <HeaderStreak {...studyStreak} /> : undefined}
           menuToggle={menuToggle}
-          rightContent={<GlobalPresenceButton />}
         />
 
         <BookCarousel

@@ -26,7 +26,7 @@ export interface SocialState {
   /** Whether classmates who visit see your cover and stats (otherwise only your name and photo). */
   showProfile: boolean;
   setShowProfile: (show: boolean) => void;
-  /** No cheer, invite or mention pop-ups and no new-message count (people and chat still update). */
+  /** No cheer, invite, mention or message pop-ups. Unread counts and bold chats still show (see `socialUnread`). */
   socialMuted: boolean;
   setSocialMuted: (muted: boolean) => void;
 
@@ -171,27 +171,33 @@ export function countedIn(state: Pick<SocialState, 'socialHere' | 'socialPeople'
 
 /** Friend requests waiting for my answer. */
 export const friendRequests = (state: Pick<SocialState, 'socialFriends'>) => (state.socialFriends ?? []).filter(person => person.addedMe && !person.iAdded);
-/** New private messages across mutual-friend conversations shown in Chats. */
-export function directUnread(state: Pick<SocialState, 'socialInbox' | 'socialFriends'>): number {
-  if (!state.socialFriends) return 0;
-  const mutual = new Set(state.socialFriends.filter(person => person.iAdded && person.addedMe).map(person => person.u));
-  return state.socialInbox.reduce((sum, row) => sum + (mutual.has(row.u) ? row.unread : 0), 0);
-}
+
+type UnreadState = Pick<SocialState, 'socialChatUnread' | 'socialInbox' | 'socialFriends' | 'race' | 'socialPartyChat'>;
+
+/** What hasn't been seen yet, by place. `chats`: what the Chats list shows; `total`: the one number every header badge shows. */
+export interface SocialUnread { everyone: number; direct: number; requests: number; party: number; chats: number; total: number }
 
 /**
- * The number on the faces' chat bubble: new class chat lines, new private messages and friend requests —
- * strictly what appears inside Chats (party chat has its own badge in the room); none while muted.
+ * The only unread rule in the app: every badge, bold row and tab count reads it, so they can't disagree. Mute is not
+ * part of it: muting stops pop-ups, never the count, or a muted learner would never know a message came.
+ * `direct` counts only mutual friends, the conversations Chats shows; `party` only the room you are in.
  */
-export function unreadTotal(state: Pick<SocialState, 'socialMuted' | 'socialChatUnread' | 'socialInbox' | 'socialFriends'>): number {
-  if (state.socialMuted) return 0;
-  return state.socialChatUnread + directUnread(state) + friendRequests(state).length;
+export function socialUnread(state: UnreadState): SocialUnread {
+  const mutual = state.socialFriends ? new Set(state.socialFriends.filter(person => person.iAdded && person.addedMe).map(person => person.u)) : null;
+  const direct = mutual ? state.socialInbox.reduce((sum, row) => sum + (mutual.has(row.u) ? row.unread : 0), 0) : 0;
+  const requests = friendRequests(state).length;
+  const party = state.race && state.socialPartyChat?.code === state.race.code ? state.socialPartyChat.unread : 0;
+  const everyone = state.socialChatUnread;
+  const chats = everyone + direct + requests;
+  return { everyone, direct, requests, party, chats, total: chats + party };
 }
 
-/** Unread party chat lines in the current room; none while muted. */
-export function partyUnread(state: Pick<SocialState, 'socialMuted' | 'race' | 'socialPartyChat'>): number {
-  if (state.socialMuted || !state.race || state.socialPartyChat?.code !== state.race.code) return 0;
-  return state.socialPartyChat.unread;
-}
+/** The header badge's number (a plain number, so it can be a store selector without a shallow compare). */
+export const unreadTotal = (state: UnreadState) => socialUnread(state).total;
+/** New lines, messages and requests inside Chats (the class chat and private conversations). */
+export const chatsUnread = (state: UnreadState) => socialUnread(state).chats;
+/** New lines in the party chat of the room you are in. */
+export const partyUnread = (state: UnreadState) => socialUnread(state).party;
 
 /** The lesson key the Lobby uses: book 1 lesson 4 → 104. */
 export const lessonKey = (bookId: number, lessonId: number) => bookId * 100 + lessonId;

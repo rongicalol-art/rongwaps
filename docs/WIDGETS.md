@@ -54,7 +54,7 @@
 | ContextMenu / useMenuTrigger | `ContextMenu.tsx` | Right-click or touch long-press menu at the pointer (Library folders and cards, Books lesson cards); `useMenuTrigger` swallows the click that ends a long press. |
 | SettingsPopover | `SettingsPopover.tsx` | Icon-button trigger with a small `popover-surface` settings panel (switches, segmented controls); outside click or Escape closes it. Children may take `close`. Use `DropdownMenu` for lists of menu items. |
 | ErrorBoundary | `ErrorBoundary.tsx` | Render fallback; `fallback`, `fallbackClassName`. Mounted in `main.tsx` and per tab screen. |
-| FloatingDock | `FloatingDock.tsx` | `.Root/.Pill/.Popover` bottom dock; width `sm`-`xl`, `sleepOnIdle` ghost mode. Practice dock placement: `getPracticeDockLayout` in `src/screens/activities/components/practiceDockLayout.ts`; mode controls portal into this dock, never a second one. |
+| FloatingDock | `FloatingDock.tsx` | `.Root/.Pill` bottom dock; the pill fades to a ghost when idle. Practice dock placement: `getPracticeDockLayout` in `src/screens/activities/components/practiceDockLayout.ts`; mode controls portal into this dock, never a second one. |
 
 ## Feedback, progress, loading
 
@@ -65,7 +65,7 @@
 | EmptyState | `EmptyState.tsx` | Icon badge + headline + copy + optional action; `compact` for drawers. |
 | LoadingScreen | `LoadingScreen.tsx` | Shared loader: `fullScreen`, `inline`, `tone` (`canvas`/`practice`) match the surface being prepared. Windows use `useOpenPhase` (150ms hold; ready content appears immediately). Shows large audio bars (the `ActionButton` loading look) in CSS on every device. |
 | AudioPreparation | `AudioPreparation.tsx` | "Getting audio ready" before the quiz's audio-led rounds (the lesson test waits on its part intro instead): `AudioBlocks` (a row of tactile blocks that fill in the book colour as recordings download, `progress` from `audioService.preload`), then on `error` "Audio couldn't load" with Retry; `onBack` cancels. |
-| LottiePlayer | `LottiePlayer.tsx` | Branded motion only. Prefer `loadAnimationData` (lazy import) over `animationData`; `src` for remote. Until loaded it is an empty box of its final size (no spinner); JSON + lottie-react are cached at module level (`preloadLottie`). Pauses outside the viewport or in a hidden tab, respects reduced motion, and renders authored frames without subframe interpolation. Course art plays once when selected; loading indicators may loop. |
+| LottiePlayer | `LottiePlayer.tsx` | Branded motion only. Takes `loadAnimationData`, a module-level lazy import. Until loaded it is an empty box of its final size (no spinner); JSON + lottie-react are cached at module level (`preloadLottie`). Pauses outside the viewport or in a hidden tab, respects reduced motion, and renders authored frames without subframe interpolation. Course art plays once when selected; loading indicators may loop. |
 | Skeleton | `Skeleton.tsx` | Generic placeholder. |
 
 ## Headers and shells
@@ -82,7 +82,6 @@
 | Widget | File | Purpose / notes |
 | --- | --- | --- |
 | ContextualChineseText | `ContextualChineseText.tsx` | Grammar/exercise text using SmartSentence; requires `onOpenWord`; authored tokens win; optional `wordClassName` selects the sentence face without changing study-font settings. |
-| ExpandableSearch | `ExpandableSearch.tsx` | Compact trigger expanding to search input; `label` = accessible name. |
 | ReferenceRow | `ReferenceRow.tsx` | Row for reference sheets: glyph, pinyin over meaning, meta, `loading`; `accentClassName` tints glyph. |
 | CharacterGlyph | `CharacterGlyph.tsx` | Character glyph with a puzzle-piece fallback when the active Chinese font cannot render it. |
 | LevelTag | `LevelTag.tsx` | Course `Bk1 · L3` or TOCFL fallback from `ResolvedLevel` (`resolveLevel`/`useLevel`, `src/utils/lesson/levels.ts`); `row` or `chip`. One scale everywhere: Novice, A1 … C2, Rare. Guessed levels (`estimate`) never render (`shownLevel`). `chip` with `onClick` is a button; `levelExplanation` is its one-line meaning. Lesson wins over TOCFL. |

@@ -2,8 +2,9 @@ import { useMemo } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ActionButton, AppIcon, Avatar, AvatarStack, PlayfulNavIcon } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
-import { countedIn, unreadTotal } from '../../../store/slices/socialSlice';
+import { countedIn, socialUnread, unreadTotal } from '../../../store/slices/socialSlice';
 import type { ChatMessage } from '../../../../shared/lobby';
+import { socialColor } from '../../../../shared/quizRace';
 import { isStudying } from '../presence';
 
 const NO_LINES: ChatMessage[] = [];
@@ -24,9 +25,47 @@ export function UnreadBadge({ count, edge, className = '' }: { count: number; ed
   );
 }
 
-/** Always the Chats list first (Everyone, Add friends, requests, conversations), even before any friends. */
-function openChats() {
-  useAppStore.getState().setSocial({ socialPanel: { kind: 'people', tab: 'chat' } });
+/**
+ * The header button goes to what's new: the party chat when it has new lines (or, in a party, when nothing else is
+ * new); otherwise the Chats list (Everyone, Add friends, requests, conversations), even before any friends.
+ */
+export function openSocial() {
+  const state = useAppStore.getState();
+  const unread = socialUnread(state);
+  const party = !!state.race && (unread.party > 0 || unread.chats === 0);
+  state.setSocial({ socialPanel: party ? { kind: 'partyChat' } : { kind: 'people', tab: 'chat' } });
+}
+
+/** The badge's outline is the colour behind the header: practice windows sit on their own canvas. */
+const BADGE_EDGE = 'var(--header-canvas, var(--color-ui-canvas))';
+
+/**
+ * Every header's study-together button (the shared headers place it; see `HeaderSocial`). One count, `unreadTotal`,
+ * on every screen: class chat, private messages, friend requests and, in a party, its chat.
+ */
+export function GlobalPresenceButton() {
+  const inParty = useAppStore(state => !!state.race);
+  return inParty ? <PartyButton /> : <PresenceButton />;
+}
+
+/** In a party the faces are the party's; the bubble still counts everything new. */
+function PartyButton() {
+  const me = useAppStore(state => state.socialMe);
+  const players = useAppStore(state => state.race?.players);
+  const unread = useAppStore(unreadTotal);
+  const party = (players ?? []).filter(player => !player.left && player.id !== me);
+  return (
+    <button type="button" aria-label={`${party.length ? `${party.length} in your party` : 'Party'}${unread > 0 ? `, ${unread} new ${unread === 1 ? 'message' : 'messages'}` : ''}. Open chat.`}
+      onClick={openSocial}
+      className={`relative mr-1 flex h-11 items-center rounded-control pl-1.5 outline-none transition-colors hover:bg-ui-hover focus-ring ${unread > 0 ? 'pr-3.5' : 'pr-1.5'}`}>
+      <span className="relative flex">
+        {party.length
+          ? <AvatarStack people={party.map(player => ({ name: player.name, color: socialColor(player.color), src: player.image }))} total={party.length} max={3} size="md" />
+          : <AppIcon name="party" size={22} className="text-ui-muted-strong" />}
+        {unread > 0 && <span className="absolute -right-3 -top-2.5 z-10 flex"><UnreadBadge count={unread} edge={BADGE_EDGE} /></span>}
+      </span>
+    </button>
+  );
 }
 
 /**
@@ -34,7 +73,7 @@ function openChats() {
  * chat bubble with the count on the faces' corner, and whoever wrote since you last looked moves to the front. While studying
  * the faces stay still.
  */
-export function GlobalPresenceButton() {
+function PresenceButton() {
   const samples = useAppStore(state => state.socialFaces);
   const me = useAppStore(state => state.socialMe);
   const total = useAppStore(state => Math.max(0, state.socialOnlineTotal - (state.showOnline && state.socialStatus === 'live' ? 1 : 0)));
@@ -52,7 +91,7 @@ export function GlobalPresenceButton() {
   }, [lines, read, me, samples, unread]);
   const label = unread > 0 ? `${unread} new ${unread === 1 ? 'message' : 'messages'}. Open chat.` : total === 0 ? 'Study together. Open chat.' : `${total} people online. Open chat.`;
   return <button type="button" aria-label={label}
-    onClick={openChats}
+    onClick={openSocial}
     className="flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-control px-1 text-ui-muted-strong outline-none transition-colors hover:bg-ui-hover focus-ring-inline">
     <span className="relative flex">
     {faces.length && (total > 0 || unread > 0) ? (
@@ -71,7 +110,7 @@ export function GlobalPresenceButton() {
     ) : <AppIcon name="family" size={22} />}
       {unread > 0 && (
         <motion.span key={unread} initial={animate ? { scale: 0.6 } : false} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 520, damping: 18, delay: animate ? 0.12 : 0 }} className="absolute -right-3 -top-2.5 z-10 flex">
-          <UnreadBadge count={unread} edge="var(--color-ui-canvas)" />
+          <UnreadBadge count={unread} edge={BADGE_EDGE} />
         </motion.span>
       )}
     </span>
