@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { IconActionButton } from './IconActionButton';
 import { AppIcon } from './AppIcon';
+import { useHeaderSocial } from './HeaderSocial';
 
 export interface StickyWorkspaceHeaderMenuToggle {
   onClick: () => void;
@@ -16,6 +17,8 @@ export interface StickyWorkspaceHeaderProps {
   leftSlot?: ReactNode;
   /** Optional content rendered on the right side of the header row (e.g. profile avatar). */
   rightContent?: ReactNode;
+  /** The study-together button, in the top-right corner: the app's by default; a node replaces it, `false` leaves it out. */
+  social?: ReactNode | false;
   /**
    * When provided, renders a quiet hamburger button overlaid on the left at all
    * breakpoints. Same slot as `onBack`; it centers with the title row so nav
@@ -39,11 +42,14 @@ export function StickyWorkspaceHeader({
   subtitle,
   leftSlot,
   rightContent,
+  social,
   menuToggle,
   onBack,
   backLabel = 'Back',
   className = '',
 }: StickyWorkspaceHeaderProps) {
+  const socialButton = useHeaderSocial(social, true);
+
   // Left controls (back button / menu toggle) are ~44px wide at left-3, so the
   // title row needs ~64px of horizontal padding at every breakpoint to avoid
   // overlapping them. Clear the padding zone whenever either control is present.
@@ -93,9 +99,10 @@ export function StickyWorkspaceHeader({
           </p>
         )}
 
-        {rightContent && (
+        {(socialButton || rightContent) && (
           <div className="absolute right-4 top-1/2 z-20 flex -translate-y-1/2 items-center justify-end gap-1 md:right-6">
             {rightContent}
+            {socialButton}
           </div>
         )}
       </div>

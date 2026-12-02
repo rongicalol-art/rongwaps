@@ -12,7 +12,6 @@ import {
   StickyWorkspaceHeader,
   type StickyWorkspaceHeaderMenuToggle,
 } from '../../lib/widgets';
-import { GlobalPresenceButton } from '../../features/social';
 import { FolderShareDrawer } from './components/FolderShareDrawer';
 import { useFolderCollaboration } from './hooks/useFolderCollaboration';
 import { isFolderOwner, canEditFolder, memberAvatarColor } from '../../utils/vocabulary/folderCollaboration';
@@ -160,7 +159,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
             <div className="flex items-center gap-2">
               {totalCount > 0 && (
                 <span
-                  className="whitespace-nowrap text-[11px] font-black uppercase tracking-widest text-ui-muted"
+                  className="whitespace-nowrap text-[11px] font-black uppercase tracking-widest text-ui-muted max-sm:hidden"
                   aria-label={`${totalCount} ${totalCount === 1 ? 'card' : 'cards'}`}
                 >
                   {totalCount} {totalCount === 1 ? 'card' : 'cards'}
@@ -175,9 +174,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
                 <IconActionButton variant="surface" label="Share" icon={<AppIcon name="share" size={20} />} onClick={() => collaboration.setShareFolderId(libraryActiveFolder)} />
               )}
             </div>
-          ) : (
-            <GlobalPresenceButton />
-          )
+          ) : undefined
         }
         onBack={
           activeView === 'folder'

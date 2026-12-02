@@ -1,7 +1,6 @@
 import { AppIcon, IconActionButton, ScreenHeader } from '../../../lib/widgets';
 import type { ReadingRecord } from '../../../types/models';
 import { ReaderSettingsPopover, type ReaderSettingsPopoverProps } from './ReaderSettingsPopover';
-import { GlobalPresenceButton } from '../../../features/social';
 
 /** Header props; the reading settings pass straight to the settings popover. */
 interface ReaderHeaderProps extends Omit<ReaderSettingsPopoverProps, 'size' | 'iconSize'> {
@@ -104,10 +103,7 @@ export function ReaderHeader({
         </>
       }
       rightAction={
-        <div className="flex items-center gap-1">
-          <GlobalPresenceButton />
-          <ReaderSettingsPopover size="lg" iconSize={25} {...settings} />
-        </div>
+        <ReaderSettingsPopover size="lg" iconSize={25} {...settings} />
       }
     />
   );
