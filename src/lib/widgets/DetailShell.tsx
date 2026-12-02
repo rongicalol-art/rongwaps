@@ -1,4 +1,4 @@
-import { forwardRef, useRef, type CSSProperties, type ReactNode, type Ref, type UIEventHandler } from 'react';
+import { forwardRef, useRef, type CSSProperties, type ReactNode, type Ref } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '../../utils/cn';
@@ -15,16 +15,13 @@ export interface DetailShellRootProps {
    *  body) instead of filling the nearest positioned host. */
   windowed?: boolean;
   zIndexClassName?: string;
-  className?: string;
   style?: CSSProperties;
   onEscape?: () => void;
-  portalTarget?: HTMLElement | null | false;
   children: ReactNode;
 }
 
 export interface DetailShellScrollerProps {
   ref?: Ref<HTMLDivElement>;
-  onScroll?: UIEventHandler<HTMLDivElement>;
   className?: string;
   children: ReactNode;
 }
@@ -40,10 +37,8 @@ export function DetailShellRoot({
   tone = 'practice',
   windowed = false,
   zIndexClassName = 'z-detail',
-  className,
   style,
   onEscape,
-  portalTarget = false,
   children,
 }: DetailShellRootProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -60,14 +55,14 @@ export function DetailShellRoot({
 
   if (windowed) {
     const windowOutput = (
-      <WorkspaceWindow {...dialogProps} layer="window-detail" tone={tone} style={style} className={className}>
+      <WorkspaceWindow {...dialogProps} layer="window-detail" tone={tone} style={style}>
         {children}
       </WorkspaceWindow>
     );
-    return typeof document !== 'undefined' ? createPortal(windowOutput, portalTarget || document.body) : windowOutput;
+    return typeof document !== 'undefined' ? createPortal(windowOutput, document.body) : windowOutput;
   }
 
-  const output = (
+  return (
     <motion.div
       {...dialogProps}
       initial={{ opacity: 0 }}
@@ -79,25 +74,18 @@ export function DetailShellRoot({
         'absolute inset-0 flex h-full w-full flex-col font-sans outline-none pointer-events-auto',
         tone === 'canvas' ? 'bg-ui-canvas' : 'bg-ui-practice-canvas',
         zIndexClassName,
-        className
       )}
     >
       {children}
     </motion.div>
   );
-
-  if (portalTarget && typeof document !== 'undefined') {
-    return createPortal(output, portalTarget);
-  }
-  return output;
 }
 
 export const DetailShellScroller = forwardRef<HTMLDivElement, DetailShellScrollerProps>(
-  function DetailShellScroller({ onScroll, className, children }, ref) {
+  function DetailShellScroller({ className, children }, ref) {
     return (
       <main
         ref={ref}
-        onScroll={onScroll}
         className={cn('custom-scrollbar relative z-10 min-h-0 flex-1 overflow-y-auto bg-transparent', className)}
       >
         {children}
@@ -135,29 +123,15 @@ export function DetailShellFloating({ className, children }: { className?: strin
 
 export interface DetailShellProps {
   ariaLabel: string;
-  title?: string;
-  centerContent?: ReactNode;
+  title: string;
   onClose?: () => void;
   onBack?: () => void;
-  rightAction?: ReactNode;
   zIndexClassName?: string;
-  className?: string;
   headerClassName?: string;
-  contentClassName?: string;
   contentInnerClassName?: string;
   maxWidthClassName?: string;
-  headerMaxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'none';
-  tone?: DetailShellTone;
-  windowed?: boolean;
-  style?: CSSProperties;
-  scrollRef?: Ref<HTMLElement>;
-  onScroll?: UIEventHandler<HTMLElement>;
-  disableInnerSlide?: boolean;
-  portalTarget?: HTMLElement | null | false;
-  floatingContent?: ReactNode;
   children: ReactNode;
 }
-
 
 /**
  * Unified DetailShell component:
@@ -167,64 +141,29 @@ export interface DetailShellProps {
 export function DetailShell({
   ariaLabel,
   title,
-  centerContent,
   onClose,
   onBack,
-  rightAction,
-  zIndexClassName = 'z-detail',
-  className,
+  zIndexClassName,
   headerClassName,
-  contentClassName,
   contentInnerClassName,
-  maxWidthClassName = 'max-w-[1100px]',
-  headerMaxWidth = 'none',
-  tone = 'practice',
-  windowed = false,
-  style,
-  scrollRef,
-  onScroll,
-  disableInnerSlide = false,
-  portalTarget = false,
-  floatingContent,
+  maxWidthClassName,
   children,
 }: DetailShellProps) {
   return (
-    <DetailShellRoot
-      ariaLabel={ariaLabel}
-      tone={tone}
-      windowed={windowed}
-      zIndexClassName={zIndexClassName}
-      className={className}
-      style={style}
-      onEscape={onBack ?? onClose}
-      portalTarget={portalTarget}
-    >
-      <DetailShellScroller
-        ref={scrollRef as Ref<HTMLDivElement>}
-        onScroll={onScroll as UIEventHandler<HTMLDivElement>}
-        className={contentClassName}
-      >
+    <DetailShellRoot ariaLabel={ariaLabel} zIndexClassName={zIndexClassName} onEscape={onBack ?? onClose}>
+      <DetailShellScroller>
         <ScreenHeader
           variant="panel"
-          tone={tone}
+          tone="practice"
           onClose={onClose}
           onBack={onBack}
           title={title}
-          centerContent={centerContent}
-          rightAction={rightAction}
-          maxWidth={headerMaxWidth}
           className={headerClassName}
         />
-
-        {disableInnerSlide ? (
-          children
-        ) : (
-          <DetailShellContent maxWidthClassName={maxWidthClassName} className={contentInnerClassName}>
-            {children}
-          </DetailShellContent>
-        )}
+        <DetailShellContent maxWidthClassName={maxWidthClassName} className={contentInnerClassName}>
+          {children}
+        </DetailShellContent>
       </DetailShellScroller>
-      {floatingContent && <DetailShellFloating>{floatingContent}</DetailShellFloating>}
     </DetailShellRoot>
   );
 }
