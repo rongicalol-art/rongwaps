@@ -42,6 +42,7 @@ export * from './LottiePlayer';
 export * from './Skeleton';
 
 // Generic headers and workspace shells
+export * from './HeaderSocial';
 export * from './ScreenHeader';
 export * from './ScreenLayout';
 export * from './SectionEyebrow';

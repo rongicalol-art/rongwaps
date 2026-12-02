@@ -63,13 +63,12 @@ function GroupFace({ lines }: { lines: ChatMessage[] }) {
  */
 export function ChatList() {
   const lines = useAppStore(state => state.socialChat?.lesson === GLOBAL_CHAT ? state.socialChat.messages : NO_LINES);
-  const classUnread = useAppStore(state => (state.socialMuted ? 0 : state.socialChatUnread));
+  const classUnread = useAppStore(state => state.socialChatUnread);
   const friends = useAppStore(state => state.socialFriends);
   const inbox = useAppStore(state => state.socialInbox);
   const saved = useAppStore(state => state.socialSaved);
   const requests = useAppStore(useShallow(friendRequests));
   const me = useAppStore(state => state.socialMe);
-  const muted = useAppStore(state => state.socialMuted);
   const onlineIds = useAppStore(useShallow(state => [...state.socialOnline, ...state.socialPeople, ...state.socialFaces].map(person => person.u)));
   const livePeople = useAppStore(state => state.socialOnline);
   const online = useMemo(() => new Set(onlineIds), [onlineIds]);
@@ -106,7 +105,7 @@ export function ChatList() {
       {(visibleInbox.length > 0 || quiet.length > 0) && <h3 className="pb-1 pt-4 text-xs font-black text-ui-muted-strong">Friends</h3>}
       {visibleInbox.map(row => {
         const person = people.get(row.u)!;
-        const unread = muted ? 0 : row.unread;
+        const unread = row.unread;
         return <Row key={row.u} onOpen={() => open(row.u)} fresh={unread > 0}
           face={face({ ...person, i: photo(row.u) }, online.has(row.u))} name={person.n}
           line={<span className="font-chinese">{row.lastFrom === row.u ? '' : 'You: '}{row.last}</span>}
