@@ -46,7 +46,7 @@ export function SourcesContent() {
 
       <LegalSection title="Textbook">
         <LegalParagraph>
-          Lessons follow <strong>時代華語 Modern Chinese</strong>, Books 1 to 4, edited by the Tamkang University
+          Lessons follow <strong>Modern Chinese</strong> (時代華語), Books 1 to 4, edited by the Tamkang University
           Chinese Language Center (淡江大學華語中心) and published by Cheng Chung Book Co. (正中書局). Lesson
           texts, vocabulary, grammar examples, page images and recordings from the book remain the property of
           their owners and are provided for study alongside your own copy of the book. Ron&apos;s Mandarin is not
@@ -114,7 +114,8 @@ export function SourcesContent() {
             </>,
             <>
               Stroke order animation: <Ext href="https://hanziwriter.org">Hanzi Writer</Ext> by David Chanin (MIT).
-              Its stroke data comes from Make Me a Hanzi and the Arphic PL fonts, under the{' '}
+              Its stroke data comes from <Ext href="https://github.com/parsimonhi/animCJK">AnimCJK</Ext> (the forms taught
+              in Taiwan; FM&amp;SH), Make Me a Hanzi and the Arphic PL fonts, under the{' '}
               <Ext href="https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT">Arphic Public License</Ext>.
             </>,
             <>

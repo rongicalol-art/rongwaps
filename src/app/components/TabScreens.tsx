@@ -6,7 +6,7 @@ import { useAppStore } from '../../store/useAppStore';
 import type { ActivityType } from '../../types/models';
 import type { TabRoute } from '../routes';
 import type { GrammarReadingTarget } from '../hooks/useAppShellActions';
-import { deriveLocalDueCardIds } from '../../utils/vocabulary/activityDataDerivations';
+import { prepareExtraReview } from '../../hooks/useDailyReview';
 
 const TAB_LOADING_MESSAGE: Record<string, string> = {
   path: 'Loading lessons…',
@@ -52,20 +52,16 @@ export const TabScreens: React.FC<TabScreensProps> = memo(function TabScreens({
     [onToggleNav],
   );
 
+  // The daily review opens as a quiz: it checks the answers, and asks by sound and meaning too. Flashcards stay one tap away in the dock.
   const handleStartReview = useCallback(() => {
     const store = useAppStore.getState();
     store.setIsReviewMode(true);
     store.setActiveReviewSessionCards(null);
-    setActiveActivity('flashcards-review');
+    setActiveActivity('quiz');
   }, [setActiveActivity]);
 
   const handleStartMoreReview = useCallback(() => {
-    const store = useAppStore.getState();
-    const answeredIds = new Set(Object.keys(store.dailyReviewPlan?.answers ?? {}));
-    const remainingDueIds = deriveLocalDueCardIds(store.srsData).filter(id => !answeredIds.has(id));
-    store.setActiveReviewSessionCards(remainingDueIds);
-    store.setIsReviewMode(true);
-    setActiveActivity('flashcards-review');
+    if (prepareExtraReview()) setActiveActivity('quiz');
   }, [setActiveActivity]);
 
   const handleAddCard = useCallback(() => {
@@ -95,6 +91,7 @@ export const TabScreens: React.FC<TabScreensProps> = memo(function TabScreens({
             onStartPathPractice={startPathPractice}
             onOpenGrammarPart={onOpenGrammarPart}
             onOpenReadingPart={onOpenReadingPart}
+            onStartReview={handleStartReview}
             menuToggle={menuToggle}
           />
         )}

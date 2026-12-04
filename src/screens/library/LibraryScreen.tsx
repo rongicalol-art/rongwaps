@@ -12,13 +12,13 @@ import {
   StickyWorkspaceHeader,
   type StickyWorkspaceHeaderMenuToggle,
 } from '../../lib/widgets';
-import { GlobalPresenceButton } from '../../features/social';
 import { FolderShareDrawer } from './components/FolderShareDrawer';
 import { useFolderCollaboration } from './hooks/useFolderCollaboration';
 import { isFolderOwner, canEditFolder, memberAvatarColor } from '../../utils/vocabulary/folderCollaboration';
 import { useLibrary } from './hooks/useLibrary';
+import { useWordListImport } from './hooks/useWordListImport';
 import { ReviewHubCard } from './components/ReviewHubCard';
-import { useReviewOverview } from './hooks/useReviewOverview';
+import { useReviewOverview } from '../../hooks/useReviewOverview';
 import { useTocflReadiness } from '../../hooks/useTocflReadiness';
 import { LibraryTocflProgressCard } from './components/LibraryTocflProgressCard';
 import { FolderModal } from './FolderModal';
@@ -45,6 +45,7 @@ interface LibraryScreenProps {
 }
 
 export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPath, onAddCard, onPlayFlashcards, menuToggle }: LibraryScreenProps) {
+  useWordListImport();
   const {
     toggleFavorite,
     setDictionaryWord,
@@ -158,7 +159,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
             <div className="flex items-center gap-2">
               {totalCount > 0 && (
                 <span
-                  className="whitespace-nowrap text-[11px] font-black uppercase tracking-widest text-ui-muted"
+                  className="whitespace-nowrap text-[11px] font-black uppercase tracking-widest text-ui-muted max-sm:hidden"
                   aria-label={`${totalCount} ${totalCount === 1 ? 'card' : 'cards'}`}
                 >
                   {totalCount} {totalCount === 1 ? 'card' : 'cards'}
@@ -173,9 +174,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
                 <IconActionButton variant="surface" label="Share" icon={<AppIcon name="share" size={20} />} onClick={() => collaboration.setShareFolderId(libraryActiveFolder)} />
               )}
             </div>
-          ) : (
-            <GlobalPresenceButton />
-          )
+          ) : undefined
         }
         onBack={
           activeView === 'folder'

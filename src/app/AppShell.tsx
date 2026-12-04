@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { LoadingScreen, preloadPlayfulNavIcons } from '../lib/widgets';
+import { HeaderSocialProvider, LoadingScreen, preloadPlayfulNavIcons } from '../lib/widgets';
 import { AppWorkspace } from './components/AppWorkspace';
 import { AppOverlays } from './components/AppOverlays';
 import { LegalUpdateNotice } from './components/LegalUpdateNotice';
@@ -15,6 +15,9 @@ registerShellServices();
 
 /** Study together loads in its own chunk after first idle; nothing social is in the boot bundle. */
 const SocialRoot = lazy(() => import('../features/social/SocialRoot'));
+/** The study-together button every header carries (`HeaderSocial`): provided once here, never per screen. */
+const HeaderSocialButton = lazy(() => import('../features/social').then((m) => ({ default: m.GlobalPresenceButton })));
+const headerSocial = <Suspense fallback={null}><HeaderSocialButton /></Suspense>;
 
 export default function AppShell() {
   useEffect(() => {
@@ -63,7 +66,7 @@ export default function AppShell() {
   }
 
   return (
-    <>
+    <HeaderSocialProvider value={headerSocial}>
       <AppWorkspace
         shell={{
           activeTab: nav.activeTab,
@@ -145,6 +148,6 @@ export default function AppShell() {
       <PwaUpdatePrompt />
       <LegalUpdateNotice />
       <LocalSaveNotice />
-    </>
+    </HeaderSocialProvider>
   );
 }

@@ -1,7 +1,8 @@
 import { DurableObject } from 'cloudflare:workers';
-import { CHAT_KEEP, CHAT_TTL_MS, DAILY_LIMITS, DAILY_LIMIT_ERROR, ROOM_LIST_CAP, ROSTER_GAP_MS, SOCIAL_FRAME_BYTES, chatDailyFull, nextChatRate, utcDay, parseLobbyMessage, type ChatRate, type ChatMessage, type LessonCount, type LobbyServerMessage, type Person, type Activity, type MentionNotice } from '../shared/lobby';
+import { LOBBY_FULL_ERROR, CHAT_KEEP, CHAT_TTL_MS, CLASS_CHAT_KEEP, CLASS_CHAT_MAX_AGE_MS, socialUpdateOpen, DAILY_LIMITS, DAILY_LIMIT_ERROR, EVERYONE_LIMIT_ERROR, GLOBAL_CHAT, ROOM_LIST_CAP, UNREAD_CAP, ROSTER_GAP_MS, SOCIAL_FRAME_BYTES, chatDailyFull, nextChatRate, utcDay, parseLobbyMessage, type ChatRate, type ChatMessage, type LessonCount, type LobbyServerMessage, type Person, type Activity, type MentionNotice } from '../shared/lobby';
 import { socialColor, socialImage, type RaceRoomSummary, type SocialColor } from '../shared/quizRace';
-import { SOCIAL_BANNED_ERROR, SOCIAL_PAUSED_ERROR, socialBanned, socialPaused } from './access';
+import { verifyAccessToken } from '../shared/accessToken';
+import { SOCIAL_BANNED_ERROR, SOCIAL_PAUSED_ERROR, socialBanned, socialPaused, socialRefusal } from './access';
 
 type Att = {
   u: string; n: string; c: SocialColor; i?: string; show: boolean; l: number | null; a: Activity | null;
@@ -12,14 +13,18 @@ type Att = {
   on: boolean; ch: number | null; cheer: number; inv: number[];
   activeAt: number; tokens: number; updatedAt: number;
   authUntil: number;
+  /** When this socket last asked to renew (rate limit). */
+  renewedAt?: number;
   /** Accepted at (ms): orders faces and lesson lists the same way after every wake. */
   j?: number;
   /** Set by the first `sub`: true streams open rooms only while the social panel is open; false (older clients) streams every listing change. */
   v2?: boolean;
   /** Subscribed with v: 3, so it knows the 'test' activity; older clients see it as 'lesson'. */
   v3?: boolean;
+  /** Subscribed with v: 4: face photos arrive in their own `photos` frame, not inside every `counts`. */
+  v4?: boolean;
 };
-type ChatRow = { id: number; lesson: number; uid: string; name: string; color: string; text: string; room: string | null; ts: number };
+type ChatRow = { id: number; lesson: number; uid: string; name: string; color: string; text: string; room: string | null; ts: number; w: number | null; a?: number | null };
 const FLUSH_MS = 2000;
 /** With sockets connected: stale sockets, expired rows and a safety flush; idle objects clean up hourly. */
 const MAINTENANCE_MS = 5 * 60_000;
@@ -39,7 +44,7 @@ const TICKET_REFILL_MS = 2000;
 export const TICKET_LIMIT_ERROR = 'Too many connection requests. Try again shortly.';
 
 /**
- * Presence, lesson and global chat, mentions, cheers and invites for everyone signed in. Hibernating; socket
+ * Presence, the class chat (and older apps' lesson chats), mentions, cheers and invites for everyone signed in. Hibernating; socket
  * attachments are the durable per-socket state, mirrored in memory (rebuilt on wake) so each event touches only
  * the sockets it concerns: a chat line reaches its channel's subscribers, a mention or cheer its recipients.
  * A flush (at most every 2 s, only after a change) sends lesson counts, each lesson's first people and, to open
@@ -77,6 +82,13 @@ export class Lobby extends DurableObject<Env> {
     if (!ticketColumns.includes('school')) sql.exec('ALTER TABLE tickets ADD COLUMN school INTEGER NOT NULL DEFAULT 1');
     sql.exec('CREATE TABLE IF NOT EXISTS chat (id INTEGER PRIMARY KEY AUTOINCREMENT, lesson INTEGER NOT NULL, uid TEXT NOT NULL, name TEXT NOT NULL, color TEXT NOT NULL, text TEXT NOT NULL, room TEXT, ts INTEGER NOT NULL)');
     sql.exec('CREATE INDEX IF NOT EXISTS chat_lesson ON chat (lesson, id)');
+    // The lesson the writer was in (class chat lines from people visible on Online).
+    const chatColumns = sql.exec<{ name: string }>('PRAGMA table_info(chat)').toArray().map(column => column.name);
+    if (!chatColumns.includes('w')) sql.exec('ALTER TABLE chat ADD COLUMN w INTEGER');
+    // 1 on an @everyone line.
+    if (!chatColumns.includes('a')) sql.exec('ALTER TABLE chat ADD COLUMN a INTEGER');
+    // Each account's class chat read spot (the last line it saw); kept no longer than the chat itself.
+    sql.exec('CREATE TABLE IF NOT EXISTS reads (uid TEXT PRIMARY KEY, last INTEGER NOT NULL, ts INTEGER NOT NULL)');
     sql.exec('CREATE TABLE IF NOT EXISTS chat_rate (uid TEXT PRIMARY KEY, data TEXT NOT NULL, updated INTEGER NOT NULL)');
     sql.exec('CREATE TABLE IF NOT EXISTS mentions (uid TEXT NOT NULL, key TEXT NOT NULL, data TEXT NOT NULL, ts INTEGER NOT NULL, read INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(uid,key))');
     sql.exec('CREATE INDEX IF NOT EXISTS mentions_uid ON mentions(uid,ts)');
@@ -93,6 +105,9 @@ export class Lobby extends DurableObject<Env> {
 
   async issue(uid: string, name: string, color: string, authUntil: number, google?: string, school = true): Promise<{ ticket: string }> {
     const now = Date.now();
+    // Refused before a ticket exists, with its own answer: the app then waits minutes. A refusal at the socket
+    // looks like a dropped connection, which the app retries every few seconds.
+    if (this.index().size >= this.capacity && !this.byUser.has(uid)) throw new Error(LOBBY_FULL_ERROR);
     const bucket = this.ticketBuckets.get(uid);
     const tokens = Math.min(TICKET_BURST, (bucket?.tokens ?? TICKET_BURST) + (now - (bucket?.at ?? now)) / TICKET_REFILL_MS);
     if (tokens < 1) throw new Error(TICKET_LIMIT_ERROR);
@@ -113,11 +128,16 @@ export class Lobby extends DurableObject<Env> {
     this.roomsCache = null;
     if (summary.open && summary.players.length && !this.ctx.storage.sql.exec('SELECT id FROM chat WHERE room=? LIMIT 1', summary.code).toArray().length) {
       const lesson = (summary.selection.book ?? 1) * 100 + Number(Object.keys(summary.selection.lessons)[0]);
-      this.post({ u: hostUid, n: summary.host, c: socialColor(summary.hostColor), i: summary.hostImage }, lesson, '', summary.code);
+      this.post({ u: hostUid, n: summary.host, c: socialColor(summary.hostColor), i: summary.hostImage }, GLOBAL_CHAT, '', summary.code, [], lesson);
     }
     this.scheduleFlush();
     await this.ensureAlarm();
   }
+
+  /** After the privacy update; the test harness overrides it. */
+  protected updateOpen(now: number) { return socialUpdateOpen(now); }
+  /** How long a channel keeps its lines: the class chat 180 days after the privacy update, everything else 24 hours. */
+  private chatTtl(lesson: number, now: number) { return lesson === GLOBAL_CHAT && this.updateOpen(now) ? CLASS_CHAT_MAX_AGE_MS : CHAT_TTL_MS; }
 
   /** Live sockets and their state; rebuilt from attachments after a wake (and by every maintenance alarm). */
   private index(): Map<WebSocket, Att> {
@@ -193,8 +213,8 @@ export class Lobby extends DurableObject<Env> {
     for (const a of ids) for (const b of ids) if (a !== b && this.apart(a, b)) pairs.push(`${a}|${b}`);
     return pairs;
   }
-  /** Counts one cheer or invite toward today's allowance; false once it is used up. */
-  private allowDaily(uid: string, kind: 'cheer' | 'invite', now: number): boolean {
+  /** Counts one cheer, invite, @everyone or private-message ping toward today's allowance; false once it is used up. */
+  private allowDaily(uid: string, kind: Exclude<keyof typeof DAILY_LIMITS, 'chat'>, now: number): boolean {
     const day = utcDay(now);
     const row = this.ctx.storage.sql.exec<{ day: number; n: number }>('SELECT day,n FROM daily WHERE uid=? AND kind=?', uid, kind).toArray()[0];
     const used = row?.day === day ? row.n : 0;
@@ -233,7 +253,7 @@ export class Lobby extends DurableObject<Env> {
     const live = this.index();
     const old = this.byUser.get(entry.uid);
     if (old) this.close(old, 4001, 'Opened in another tab.');
-    if (live.size >= this.capacity) return new Response('Study together is full. Try again shortly.', { status: 503 });
+    if (live.size >= this.capacity) return new Response(LOBBY_FULL_ERROR, { status: 503 });
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server);
     // Hidden until the client's privacy preference arrives; never briefly disclose hidden users.
@@ -247,11 +267,33 @@ export class Lobby extends DurableObject<Env> {
     return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': 'lobby' } });
   }
 
+  /** The same checks a new ticket gets (index.ts): a valid token for this same account, still allowed in. */
+  private async renew(socket: WebSocket, att: Att, raw: string) {
+    const now = Date.now();
+    // At most one check a minute per socket: verifying a signature is the costly part.
+    if (now - (att.renewedAt ?? 0) < 60_000) return;
+    att.renewedAt = now; socket.serializeAttachment(att);
+    let auth: Awaited<ReturnType<typeof verifyAccessToken>> = null;
+    try {
+      const message = parseLobbyMessage(JSON.parse(raw));
+      if (message.t === 'auth') auth = await verifyAccessToken(`Bearer ${message.jwt}`, this.env.SUPABASE_URL);
+    } catch { return; } // Keys unavailable or a malformed frame: the current time limit simply stands.
+    if (socket.readyState !== 1) return;
+    if (!auth || auth.userId !== att.u) { this.close(socket, 4002, 'Refresh your sign-in.'); return; }
+    const refusal = socialRefusal(this.env, att.u, auth.claims);
+    if (refusal) { this.close(socket, 4004, refusal); return; }
+    att.authUntil = Math.min(auth.expiresAt, now + 15 * 60_000);
+    socket.serializeAttachment(att);
+  }
+
   async webSocketMessage(socket: WebSocket, raw: string | ArrayBuffer) {
     if (socket.readyState !== 1) return;
     if (typeof raw !== 'string' || raw.length > SOCIAL_FRAME_BYTES || new TextEncoder().encode(raw).byteLength > SOCIAL_FRAME_BYTES) { this.close(socket, 1008, 'Invalid message.'); return; }
     let att = this.index().get(socket);
     if (!att) { att = socket.deserializeAttachment() as Att; this.track(socket, att); }
+    // The app renews its place with a fresh sign-in token before the time limit, instead of a new ticket and
+    // socket every 15 minutes (two server requests each, for every connected learner, out of a shared daily quota).
+    if (raw.startsWith('{"t":"auth"')) { await this.renew(socket, att, raw); return; }
     if ((att.authUntil ?? 0) <= Date.now()) { this.close(socket, 4002, 'Refresh your sign-in.'); return; }
     if (socialPaused(this.env) || socialBanned(this.env, att.u)) { this.close(socket, 4004, socialPaused(this.env) ? SOCIAL_PAUSED_ERROR : SOCIAL_BANNED_ERROR); return; }
     const now = Date.now();
@@ -272,11 +314,13 @@ export class Lobby extends DurableObject<Env> {
     } else if (message.t === 'sub') {
       const chatChanged = message.chat !== att.ch;
       const panelOpened = message.online && !att.on;
-      att.on = message.online; att.v2 = message.v === 2 || message.v === 3; att.v3 = message.v === 3;
+      att.on = message.online; const slimChanged = (message.v === 4) !== !!att.v4;
+      att.v4 = message.v === 4; att.v3 = message.v === 3 || att.v4; att.v2 = message.v === 2 || att.v3;
       this.moveChannel(socket, att, message.chat);
       socket.serializeAttachment(att);
-      if (chatChanged && att.ch !== null) this.send(socket, { t: 'history', l: att.ch, v: this.history(att.ch, now, att.u) });
+      if (chatChanged && att.ch !== null) this.send(socket, this.historyFrame(att.ch, now, att.u));
       if (panelOpened) this.sendRoster(socket, att, now);
+      if (slimChanged) this.scheduleFlush();
       // Open panels (and older clients, which always follow listings) get the current list at once; deduped.
       if (att.on || !att.v2) this.send(socket, this.roomsFrame(att.u), 'rooms');
     } else if (message.t === 'roster') {
@@ -290,6 +334,7 @@ export class Lobby extends DurableObject<Env> {
         this.send(socket, { t: 'error', message: chatDailyFull(previous, now) ? DAILY_LIMIT_ERROR : 'Please wait before sending another message.' });
         return;
       }
+      if (message.all && !this.allowDaily(att.u, 'everyone', now)) { this.send(socket, { t: 'error', message: EVERYONE_LIMIT_ERROR }); return; }
       this.ctx.storage.sql.exec('INSERT OR REPLACE INTO chat_rate VALUES (?,?,?)', att.u, JSON.stringify(rate), now);
       // Mentions reach people visibly online in this channel, or who wrote in it recently.
       const recipients = (message.mentions ?? []).filter(id => {
@@ -298,7 +343,7 @@ export class Lobby extends DurableObject<Env> {
         if (target && (message.l === 0 || target.att.l === message.l)) return true;
         return this.ctx.storage.sql.exec('SELECT 1 FROM chat WHERE lesson=? AND uid=? AND ts>=? LIMIT 1', message.l, id, now - CHAT_TTL_MS).toArray().length > 0;
       });
-      this.post(att, message.l, message.text, null, recipients);
+      this.post(att, message.l, message.text, null, recipients, message.l === GLOBAL_CHAT && att.show ? att.l : null, !!message.all);
       await this.ensureAlarm();
     } else if (message.t === 'cheer') {
       if (now - att.cheer < 3000) return;
@@ -331,6 +376,26 @@ export class Lobby extends DurableObject<Env> {
     } else if (message.t === 'mention-read') {
       this.ctx.storage.sql.exec('UPDATE mentions SET read=1 WHERE uid=? AND key=?', att.u, message.key);
       this.send(socket, { t: 'mention-read', key: message.key });
+    } else if (message.t === 'read') {
+      if (att.ch !== GLOBAL_CHAT) return;
+      // Never past the newest line, so a stray id can't hide future messages.
+      this.ctx.storage.sql.exec("INSERT INTO reads (uid,last,ts) VALUES (?, MIN(?, (SELECT COALESCE(MAX(id),0) FROM chat WHERE lesson=?)), ?) ON CONFLICT(uid) DO UPDATE SET last=MAX(last, excluded.last), ts=excluded.ts", att.u, message.id, GLOBAL_CHAT, now);
+      await this.ensureAlarm();
+    } else if (message.t === 'older') {
+      if (att.ch !== GLOBAL_CHAT || !this.updateOpen(now)) return;
+      const page = this.page(GLOBAL_CHAT, now, att.u, message.before);
+      this.send(socket, { t: 'older', v: page.v, more: page.more });
+    } else if (message.t === 'dm') {
+      // Only a nudge: the message itself is in the database, readable by the two friends only. The Lobby can't
+      // tell friends apart, so a daily allowance stops anyone from making a classmate's app reload all day.
+      if (!this.updateOpen(now) || message.to === att.u || this.apart(att.u, message.to) || !this.allowDaily(att.u, 'dm', now)) return;
+      this.index();
+      const target = this.byUser.get(message.to);
+      if (target) this.send(target, { t: 'dm', from: att.u });
+    } else if (message.t === 'forget') {
+      this.forgetAccount(att.u);
+      this.close(socket, 1000, 'Account deleted.');
+      this.scheduleFlush();
     } else if (message.t === 'report') {
       const row = this.ctx.storage.sql.exec<{ uid: string; text: string }>('SELECT uid,text FROM chat WHERE id=? AND lesson=?', message.id, att.ch ?? -1).toArray()[0];
       if (!row) return;
@@ -342,7 +407,7 @@ export class Lobby extends DurableObject<Env> {
     } else if (message.t === 'blocks') {
       if (this.saveBlocks(att.u, message.v)) {
         // Faces and lists refilter on the next flush; an open chat is resent without the hidden lines.
-        if (att.ch !== null) this.send(socket, { t: 'history', l: att.ch, v: this.history(att.ch, now, att.u) });
+        if (att.ch !== null) this.send(socket, this.historyFrame(att.ch, now, att.u));
         this.scheduleFlush();
       }
     } else if (message.t === 'card-ask' || message.t === 'card') {
@@ -370,13 +435,21 @@ export class Lobby extends DurableObject<Env> {
     this.send(socket, { t: 'online', v: people }, 'online');
   }
 
-  private post(att: Pick<Att, 'u' | 'n' | 'c' | 'i'>, lesson: number, text: string, room: string | null, recipients: string[] = []) {
+  /** `where`: the lesson tag shown beside the writer's name; `all`: an @everyone line (both class chat only). */
+  private post(att: Pick<Att, 'u' | 'n' | 'c' | 'i'>, lesson: number, text: string, room: string | null, recipients: string[] = [], where: number | null = null, all = false) {
     const now = Date.now();
+    const w = lesson === GLOBAL_CHAT ? where : null;
+    const a = lesson === GLOBAL_CHAT && all ? 1 : null;
     const { line, notices } = this.ctx.storage.transactionSync(() => {
-      const id = this.ctx.storage.sql.exec<{ id: number }>('INSERT INTO chat (lesson,uid,name,color,text,room,ts) VALUES (?,?,?,?,?,?,?) RETURNING id', lesson, att.u, att.n, att.c, text, room, now).one().id;
-      // IDs are global, so pruning is scoped to one channel.
-      this.ctx.storage.sql.exec('DELETE FROM chat WHERE lesson=? AND (ts<? OR id NOT IN (SELECT id FROM chat WHERE lesson=? ORDER BY id DESC LIMIT ?))', lesson, now - CHAT_TTL_MS, lesson, CHAT_KEEP);
-      const line = this.message({ id, lesson, uid: att.u, name: att.n, color: att.c, text, room, ts: now }, att.i);
+      const id = this.ctx.storage.sql.exec<{ id: number }>('INSERT INTO chat (lesson,uid,name,color,text,room,ts,w,a) VALUES (?,?,?,?,?,?,?,?,?) RETURNING id', lesson, att.u, att.n, att.c, text, room, now, w, a).one().id;
+      // IDs are global, so pruning is scoped to one channel. The long class chat is trimmed every 25 lines.
+      if (lesson === GLOBAL_CHAT && this.updateOpen(now)) {
+        if (id % 25 === 0) {
+          const oldest = this.ctx.storage.sql.exec<{ id: number }>('SELECT id FROM chat WHERE lesson=? ORDER BY id DESC LIMIT 1 OFFSET ?', lesson, CLASS_CHAT_KEEP - 1).toArray()[0]?.id ?? 0;
+          this.ctx.storage.sql.exec('DELETE FROM chat WHERE lesson=? AND (ts<? OR id<?)', lesson, now - CLASS_CHAT_MAX_AGE_MS, oldest);
+        }
+      } else this.ctx.storage.sql.exec('DELETE FROM chat WHERE lesson=? AND (ts<? OR id NOT IN (SELECT id FROM chat WHERE lesson=? ORDER BY id DESC LIMIT ?))', lesson, now - CHAT_TTL_MS, lesson, CHAT_KEEP);
+      const line = this.message({ id, lesson, uid: att.u, name: att.n, color: att.c, text, room, ts: now, w, a }, att.i);
       const notices = recipients.filter(uid => !this.apart(uid, att.u)).map(uid => ({ uid, notice: { key: `l:${id}`, channel: lesson, message: line, read: false } }));
       for (const { uid, notice } of notices) this.saveMention(uid, notice);
       return { line, notices };
@@ -424,7 +497,7 @@ export class Lobby extends DurableObject<Env> {
   }
 
   private message(row: ChatRow, image?: string): ChatMessage {
-    const base: ChatMessage = { id: row.id, l: row.lesson, u: row.uid, n: row.name, c: socialColor(row.color), t: row.text, ts: row.ts };
+    const base: ChatMessage = { id: row.id, l: row.lesson, u: row.uid, n: row.name, c: socialColor(row.color), t: row.text, ts: row.ts, ...(row.w !== null && row.w !== undefined ? { w: row.w } : {}), ...(row.a ? { a: 1 as const } : {}) };
     const avatar = socialImage(image, this.env.SUPABASE_URL);
     if (avatar) base.i = avatar;
     if (row.room) {
@@ -434,12 +507,43 @@ export class Lobby extends DurableObject<Env> {
     return base;
   }
 
-  private history(lesson: number, now: number, viewer: string) {
+  /** History for one channel; the class chat adds the viewer's read spot and how many lines from others came after it. */
+  private historyFrame(lesson: number, now: number, viewer: string): LobbyServerMessage {
+    const { v, more } = this.page(lesson, now, viewer);
+    if (lesson !== GLOBAL_CHAT) return { t: 'history', l: lesson, v };
+    const since = now - this.chatTtl(lesson, now);
+    const r = this.ctx.storage.sql.exec<{ last: number }>('SELECT last FROM reads WHERE uid=? AND ts>=?', viewer, since).toArray()[0]?.last ?? 0;
+    // Own lines and lines from a block pair are left out before counting, so they can't use up the cap.
+    const apart = this.hidden(viewer).size > 0;
+    const n = this.ctx.storage.sql.exec<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM (SELECT 1 FROM chat c WHERE lesson=? AND id>? AND ts>=? AND text!='' AND uid!=?${apart ? ' AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.uid=? AND b.other=c.uid) OR (b.uid=c.uid AND b.other=?))' : ''} LIMIT ?)`,
+      GLOBAL_CHAT, r, since, viewer, ...(apart ? [viewer, viewer] : []), UNREAD_CAP + 1).one().n;
+    return { t: 'history', l: lesson, v, r, n: Math.min(n, UNREAD_CAP), ...(more ? { more } : {}) };
+  }
+  /** The newest 50 lines of a channel (or the 50 before `before`), oldest first, and whether older ones exist. */
+  private page(lesson: number, now: number, viewer: string, before = Number.MAX_SAFE_INTEGER) {
     const live = this.index();
     const hide = this.hidden(viewer);
+    const since = now - this.chatTtl(lesson, now);
     const image = (uid: string) => { const socket = this.byUser.get(uid); return socket ? live.get(socket)?.i : undefined; };
-    return this.ctx.storage.sql.exec<ChatRow>('SELECT * FROM chat WHERE lesson=? AND ts>=? ORDER BY id DESC LIMIT ?', lesson, now - CHAT_TTL_MS, CHAT_KEEP)
-      .toArray().reverse().filter(row => !hide.has(row.uid)).map(row => this.message(row, image(row.uid))).filter(message => message.t || message.r);
+    const rows = this.ctx.storage.sql.exec<ChatRow>('SELECT * FROM chat WHERE lesson=? AND ts>=? AND id<? ORDER BY id DESC LIMIT ?', lesson, since, before, CHAT_KEEP).toArray();
+    const more = rows.length === CHAT_KEEP && this.ctx.storage.sql.exec('SELECT 1 FROM chat WHERE lesson=? AND ts>=? AND id<? LIMIT 1', lesson, since, rows[rows.length - 1].id).toArray().length > 0;
+    return { v: rows.reverse().filter(row => !hide.has(row.uid)).map(row => this.message(row, image(row.uid))).filter(message => message.t || message.r), more };
+  }
+  /**
+   * An account being deleted: its lines, its notices in others' inboxes, its read spot and the blocks it made.
+   * Anyone can send this, so it touches only the sender's own data: blocks others made on them stay, and the
+   * daily limits stay too (they are gone by tomorrow), so forgetting can't reset @everyone or the chat limit.
+   */
+  private forgetAccount(uid: string) {
+    this.ctx.storage.transactionSync(() => {
+      const sql = this.ctx.storage.sql;
+      sql.exec('DELETE FROM chat WHERE uid=?', uid);
+      sql.exec("DELETE FROM mentions WHERE uid=? OR json_extract(data,'$.message.u')=?", uid, uid);
+      sql.exec('DELETE FROM reads WHERE uid=?', uid);
+      sql.exec('DELETE FROM blocks WHERE uid=?', uid);
+    });
+    this.blockedAny = null; this.hiddenCache.clear();
   }
   /**
    * Open, joinable rooms, newest first; reused for 30 s unless a listing changes. Someone in a block pair gets
@@ -489,9 +593,23 @@ export class Lobby extends DurableObject<Env> {
     const byJoin = (a: Att, b: Att) => (a.j ?? 0) - (b.j ?? 0) || (a.u < b.u ? -1 : a.u > b.u ? 1 : 0);
     const shown = [...live.values()].filter(att => att.show);
     const total = shown.length;
-    const views = new Map<string, { visible: Att[]; byLesson: Map<number, Person[]>; countFrame: string; people: Map<number | null, string> }>();
-    const view = (school: boolean, legacy: boolean) => {
-      const key = `${school ? 'school' : 'all'}${legacy ? '-legacy' : ''}`;
+    type View = { visible: Att[]; byLesson: Map<number, Person[]>; countFrame: string; photoFrame: string | null; people: Map<number | null, string> };
+    const views = new Map<string, View>();
+    /** `slim` (v: 4): the faces in `counts` carry no photo address; those go in one `photos` frame that rarely changes. */
+    const countFrames = (byLesson: Map<number, Person[]>, faces: Person[], slim: boolean) => {
+      const photos: Record<string, string> = {};
+      const face = (person: Person): Person => {
+        if (!slim || !person.i) return person;
+        photos[person.u] = person.i;
+        const rest = { ...person };
+        delete rest.i;
+        return rest;
+      };
+      const counts: Record<string, LessonCount> = Object.fromEntries([...byLesson].map(([lesson, people]) => [lesson, { n: people.length, f: people.slice(0, 3).map(face) }]));
+      return { counts: { t: 'counts', v: counts, n: total, f: faces.map(face) } satisfies LobbyServerMessage, photos: slim ? { t: 'photos', v: photos } satisfies LobbyServerMessage : null };
+    };
+    const view = (school: boolean, legacy: boolean, slim: boolean) => {
+      const key = `${school ? 'school' : 'all'}${legacy ? '-legacy' : ''}${slim ? '-slim' : ''}`;
       let built = views.get(key);
       if (built) return built;
       const visible = [...shown].sort((a, b) => (school ? schoolFirst({ s: true }, a, b) : 0) || byJoin(a, b));
@@ -502,23 +620,28 @@ export class Lobby extends DurableObject<Env> {
         if (faces.length < 4) faces.push(person);
         if (att.l !== null) { const group = byLesson.get(att.l); if (group) group.push(person); else byLesson.set(att.l, [person]); }
       }
-      const counts: Record<string, LessonCount> = Object.fromEntries([...byLesson].map(([lesson, people]) => [lesson, { n: people.length, f: people.slice(0, 3) }]));
-      built = { visible, byLesson, countFrame: JSON.stringify({ t: 'counts', v: counts, n: total, f: faces } satisfies LobbyServerMessage), people: new Map() };
+      const frames = countFrames(byLesson, faces, slim);
+      built = { visible, byLesson, countFrame: JSON.stringify(frames.counts), photoFrame: frames.photos && JSON.stringify(frames.photos), people: new Map() };
       views.set(key, built);
       return built;
     };
     for (const [socket, att] of live) {
       if (att.on || att.v2 === false) this.send(socket, this.roomsFrame(att.u), 'rooms');
-      const { visible, byLesson, countFrame, people } = view(att.s !== false, !att.v3);
+      const { visible, byLesson, countFrame, photoFrame, people } = view(att.s !== false, !att.v3, !!att.v4);
       const hide = this.hidden(att.u);
       if (hide.size) {
         // Rare: someone in a block pair gets lists without the other person (counts stay exact).
         const keep = (person: Person) => !hide.has(person.u);
-        const own = Object.fromEntries([...byLesson].map(([lesson, group]) => [lesson, { n: group.length, f: group.filter(keep).slice(0, 3) }]));
-        this.send(socket, { t: 'counts', v: own, n: total, f: visible.map(other => this.person(other, !att.v3)).filter(keep).slice(0, 4) }, 'counts');
+        const own = new Map([...byLesson].map(([lesson, group]) => [lesson, group.filter(keep)]));
+        const frames = countFrames(own, visible.map(other => this.person(other, !att.v3)).filter(keep).slice(0, 4), !!att.v4);
+        for (const [lesson, group] of byLesson) frames.counts.v[lesson].n = group.length;
+        if (frames.photos) this.send(socket, frames.photos, 'photos');
+        this.send(socket, frames.counts, 'counts');
         this.send(socket, { t: 'people', l: att.l, v: att.l === null ? [] : (byLesson.get(att.l) ?? []).filter(keep).slice(0, PEOPLE_CAP) }, 'people');
         continue;
       }
+      // Photos first, so the faces that follow already have theirs.
+      if (photoFrame) this.send(socket, photoFrame, 'photos');
       this.send(socket, countFrame, 'counts');
       let frame = people.get(att.l);
       if (frame === undefined) {
@@ -536,9 +659,10 @@ export class Lobby extends DurableObject<Env> {
     this.live = null;
     this.ctx.storage.sql.exec('DELETE FROM tickets WHERE expires<=?', now);
     this.ctx.storage.sql.exec('DELETE FROM rooms WHERE updated<?', now - ROOM_TTL_MS);
-    this.ctx.storage.sql.exec('DELETE FROM chat WHERE ts<?', now - CHAT_TTL_MS);
+    this.ctx.storage.sql.exec('DELETE FROM chat WHERE ts<? AND (lesson!=? OR ts<?)', now - CHAT_TTL_MS, GLOBAL_CHAT, now - this.chatTtl(GLOBAL_CHAT, now));
     this.ctx.storage.sql.exec('DELETE FROM chat_rate WHERE updated<?', now - CHAT_TTL_MS);
     this.ctx.storage.sql.exec('DELETE FROM mentions WHERE ts<?', now - CHAT_TTL_MS);
+    this.ctx.storage.sql.exec('DELETE FROM reads WHERE ts<?', now - this.chatTtl(GLOBAL_CHAT, now));
     this.ctx.storage.sql.exec('DELETE FROM daily WHERE day<?', utcDay(now));
     this.ctx.storage.sql.exec('DELETE FROM reports WHERE ts<? OR id NOT IN (SELECT id FROM reports ORDER BY id DESC LIMIT 1000)', now - 30 * CHAT_TTL_MS);
     this.roomsCache = null;

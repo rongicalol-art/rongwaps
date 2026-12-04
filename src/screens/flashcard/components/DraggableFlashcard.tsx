@@ -171,6 +171,7 @@ export const DraggableFlashcard = React.memo(function DraggableFlashcard({
     };
     return (
       <div
+        inert={!isFlipped}
         className="rw-rise rw-rise-1 absolute right-3 top-3 z-20 transition-opacity duration-150 group-has-[[data-fc-word]:hover]/back:opacity-0 group-has-[[data-fc-word]:hover]/back:pointer-events-none"
         onPointerDown={(event) => event.stopPropagation()}
         onClick={(event) => event.stopPropagation()}
@@ -397,6 +398,7 @@ export const DraggableFlashcard = React.memo(function DraggableFlashcard({
               scrollRef={backScrollRef}
               showHook={isHookOpen}
               hook={cardHook}
+              answerHidden={!isFlipped}
               wordInk={!isFlipped}
             />
           </div>

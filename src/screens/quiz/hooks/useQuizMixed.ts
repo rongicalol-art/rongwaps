@@ -1,12 +1,14 @@
 import { useQuizAnswerAudio } from './useQuizAnswerAudio';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Flashcard } from '../../../data/flashcards';
+import { audioService } from '../../../services/audioService';
 import { useAppStore, type MatchPairType } from '../../../store/useAppStore';
 import { useCardSession } from '../../../hooks/useCardSession';
 import { useAudioSessionLifecycle } from '../../../hooks/useSessionAudio';
 import { quizSnapshotKey } from '../../../utils/srs/resumeState';
 import { parseMeasureWord, wordsForQuizTypes, type QuizBeat, type QuizTypeId } from '../../../utils/vocabulary/quizDirector';
 import { useQuizPlan } from './useQuizPlan';
+import type { QuizReviewOptions } from './useQuiz';
 
 type BeatStatus = 'idle' | 'correct' | 'wrong';
 export type FollowUpState = 'closed' | 'open' | 'done';
@@ -36,7 +38,7 @@ function clearSnapshot(sessionKey: string) {
  * `useCardSession` still counts words, so a beat's words advance together.
  */
 /** `seed` (a quiz race) replaces the per-device round seed, so every player gets the same plan. */
-export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: readonly QuizTypeId[], seed?: string) {
+export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: readonly QuizTypeId[], seed?: string, review: QuizReviewOptions = {}) {
   const matchPairType = useAppStore((state) => state.matchPairType);
 
   const [status, setStatus] = useState<BeatStatus>('idle');
@@ -66,7 +68,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   // eslint-disable-next-line react-hooks/exhaustive-deps -- types is keyed by typesKey
   const quizCards = useMemo(() => wordsForQuizTypes(orderedCards, types ?? []), [orderedCards, typesKey]);
   const session = useCardSession(quizCards, sessionKey, {
-    requeueMissed: false,
+    requeueMissed: false, daily: review.daily, source: review.logsAsDaily ? 'daily' : undefined,
     onSessionReset: () => {
       resetBeat();
       setPass(0);
@@ -86,7 +88,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   if (planConfigRef.current?.key !== planKey) planConfigRef.current = { key: planKey, matchPairType };
   const planning = useQuizPlan(activeCards, {
     seed: `${sessionKey}|${snapshotRef.current.value.nonce}|${pass}`,
-    reviewPass: isReviewPass, extraCards: orderedCards, confusions: seed ? {} : useAppStore.getState().wordConfusions,
+    reviewPass: isReviewPass, extraCards: review.extraCards?.length ? [...orderedCards, ...review.extraCards] : orderedCards, confusions: seed ? {} : useAppStore.getState().wordConfusions,
     types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType,
   }, planKey, !completed);
   const { beats } = planning;
@@ -101,7 +103,10 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   }, [beats]);
   const beatIndex = Math.max(0, starts.findIndex((start, i) => currentIndex >= start && currentIndex < start + beats[i].cards.length));
   const beat: QuizBeat | undefined = beats[beatIndex];
-  const audioBeats = useMemo(() => beats.slice(beatIndex, beatIndex + (seed ? 5 : 2)), [beats, beatIndex, seed]);
+  const audioBeats = useMemo(
+    () => beats.slice(beatIndex, beatIndex + (seed ? 5 : 2)).filter((question) => question.format !== 'type-pinyin'),
+    [beats, beatIndex, seed],
+  );
   // Typed like useCardSession's card (undefined only before the deck loads; the shell renders nothing then).
   const currentCard = beat?.cards[0] as Flashcard;
   const beatEnd = beat ? starts[beatIndex] + beat.cards.length : 0;
@@ -112,7 +117,12 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     const card = beat.cards[0];
     setStatus(correct ? 'correct' : 'wrong');
     if (!correct && confusedWithId) useAppStore.getState().recordConfusion(card.id, confusedWithId);
-    playWord(card);
+    if (beat.format === 'type-pinyin' && correct) {
+      // Overlap keeps the pronunciation audible as the next question opens.
+      void audioService.playCard(card, useAppStore.getState().pronunciationRate, { overlap: true });
+    } else {
+      playWord(card);
+    }
     session.recordAnswer(card, correct ? 4 : 2);
     if (correct && beat.format === 'pick-meaning' && !isReviewPass && !measureUsed.current && parseMeasureWord(card.back)) {
       measureUsed.current = true;

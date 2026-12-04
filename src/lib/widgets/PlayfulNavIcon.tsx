@@ -5,7 +5,7 @@ import { preloadImages } from '../../utils/browser/preloadAssets';
 export type PlayfulNavIconName =
   | 'learn' | 'dictionary' | 'library' | 'profile' | 'favorite' | 'practiceHub' | 'pinyinPractice'
   | 'flashcards' | 'quiz' | 'listening' | 'writing' | 'tones' | 'global' | 'curriculum' | 'grammar' | 'grammarBook' | 'studyBook' | 'hint' | 'reading' | 'reference' | 'reward' | 'review' | 'settings'
-  | 'meaning' | 'characters' | 'trueFalse' | 'build' | 'tonesPractice' | 'challenge';
+  | 'meaning' | 'characters' | 'build' | 'tonesPractice' | 'challenge' | 'dialogue' | 'dailyReview';
 
 interface PlayfulNavIconProps extends ImgHTMLAttributes<HTMLImageElement> {
   name: PlayfulNavIconName;
@@ -34,13 +34,14 @@ const navIconSrc: Record<PlayfulNavIconName, string> = {
   studyBook: new URL('../../assets/icons/flat/book-gold.svg?no-inline', import.meta.url).href,
   hint: new URL('../../assets/icons/flat/light-bulb.svg?no-inline', import.meta.url).href,
   reading: new URL('../../assets/icons/flat/post-it.svg?no-inline', import.meta.url).href,
+  dialogue: new URL('../../assets/icons/flat/bubbles-alt.svg?no-inline', import.meta.url).href,
   reference: new URL('../../assets/icons/flat/book.svg?no-inline', import.meta.url).href,
   reward: new URL('../../assets/icons/flat/star.svg?no-inline', import.meta.url).href,
   review: new URL('../../assets/icons/flat/dashboard.svg?no-inline', import.meta.url).href,
+  dailyReview: new URL('../../assets/icons/cube/schedule.svg?no-inline', import.meta.url).href,
   settings: new URL('../../assets/icons/flat/cog.svg?no-inline', import.meta.url).href,
   meaning: new URL('../../assets/icons/flat/tag.svg?no-inline', import.meta.url).href,
   characters: new URL('../../assets/icons/flat/profile-characters.svg?no-inline', import.meta.url).href,
-  trueFalse: new URL('../../assets/icons/flat/sign-check.svg?no-inline', import.meta.url).href,
   build: new URL('../../assets/icons/flat/brick.svg?no-inline', import.meta.url).href,
 };
 

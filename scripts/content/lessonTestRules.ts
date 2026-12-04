@@ -56,6 +56,19 @@ export function lessonGrammarIds(ctx: LessonTestContext, bookId: number, lessonI
 
 const LISTENING_KINDS = new Set(['hear-pick-picture', 'picture-hear', 'dialogue']);
 const PICTURE_CHOICE_KINDS = new Set(['hear-pick-picture', 'read-pick-picture']);
+
+/**
+ * How many choices an item's questions offer. TOCFL Band A has 3, but its last parts already print 4 (a printed
+ * dialogue, a reading text); a Band A notice card may keep 3 (看圖釋義). Band B has 4, except a picture with spoken
+ * answers, which keeps Band A's 3 (Book 2 Lessons 9–16 open with one).
+ */
+export function choiceCounts(band: LessonTestLesson['band'], item: LessonTestItem): number[] {
+  if (item.kind === 'picture-hear' || PICTURE_CHOICE_KINDS.has(item.kind)) return [3];
+  if (band === 'B' || item.kind === 'cloze') return [4];
+  if (item.kind === 'dialogue') return [item.printed ? 4 : 3];
+  if (item.kind === 'reading') return [3, 4];
+  return [3];
+}
 export const LESSON_TEST_PICTURES = 'src/assets/images/lesson-tests';
 
 const allItems = (lesson: LessonTestLesson) => lesson.slots.flatMap((slot) => slot.versions);
@@ -78,11 +91,14 @@ export function scopeProblems(lesson: LessonTestLesson, ctx: LessonTestContext):
 export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestContext): string[] {
   const problems: string[] = [];
   const ids = new Set<string>();
-  const choiceCount = lesson.band === 'A' ? 3 : 4;
   for (const slot of lesson.slots) {
     if (slot.versions.length < 2) problems.push(`${slot.id}: needs at least two versions for retakes`);
     const counts = new Set(slot.versions.map((item) => item.questions.length));
     if (counts.size > 1) problems.push(`${slot.id}: every version must ask the same number of questions`);
+    const kinds = new Set(slot.versions.map((item) => `${item.kind}${item.kind === 'dialogue' && item.printed ? ' printed' : ''}`));
+    if (kinds.size > 1) problems.push(`${slot.id}: every version is the same kind (${[...kinds].join(', ')})`);
+    const sizes = new Set(slot.versions.flatMap((item) => item.questions.map((question) => question.choices?.length ?? 0)));
+    if (sizes.size > 1) problems.push(`${slot.id}: every version offers the same number of choices`);
     for (const item of slot.versions) {
       if (ids.has(item.id)) problems.push(`${item.id}: duplicate id`);
       ids.add(item.id);
@@ -97,6 +113,8 @@ export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestConte
         if (!inRange(item.answerLine)) problems.push(`${item.id}: answerLine out of range`);
         if (lesson.band === 'B' && !item.printed) problems.push(`${item.id}: Band B prints its choices (printed: true)`);
         if (lesson.band === 'B' && item.plays !== 1) problems.push(`${item.id}: Band B plays each recording once (plays: 1)`);
+        // TOCFL Band A's last listening part already prints its 4 choices and plays once.
+        if (item.printed && item.plays !== 1) problems.push(`${item.id}: printed choices go with one play (plays: 1)`);
         if (item.questions.length > 1 && !item.intro) problems.push(`${item.id}: a recording with several questions opens with the narrator's intro`);
         if (item.intro && item.intro.speaker !== 'N') problems.push(`${item.id}: the intro is the narrator's (speaker N)`);
         for (const question of item.questions) {
@@ -104,6 +122,13 @@ export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestConte
           if (question.choices?.some((choice) => choice.speaker !== 'N')) problems.push(`${question.id}: the narrator reads every choice (speaker N)`);
           if (!question.prompt || question.prompt.speaker !== 'N') problems.push(`${question.id}: the narrator asks the question (prompt with speaker N)`);
         }
+      }
+      if (item.kind === 'picture-hear' && item.questions.some((question) => question.prompt && question.prompt.speaker !== 'N')) {
+        problems.push(`${item.id}: the narrator asks a picture question (prompt with speaker N)`);
+      }
+      // Read items are never voiced: a speaker on their question or choices would record clips nobody hears.
+      if (!LISTENING_KINDS.has(item.kind) && item.questions.some((question) => question.prompt?.speaker || question.choices?.some((choice) => choice.speaker))) {
+        problems.push(`${item.id}: a reading question is read, not heard (no speaker on its prompt or choices)`);
       }
       if (item.kind === 'reading' && item.format === 'table') {
         const widths = new Set(item.text.traditional.split('\n').map((row) => row.split('｜').length));
@@ -120,7 +145,8 @@ export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestConte
         ids.add(question.id);
         const size = question.choices?.length ?? (item.kind === 'paragraph-bank' ? item.bank.length : 0);
         if (question.key < 0 || question.key >= size) problems.push(`${question.id}: key out of range`);
-        if (question.choices && question.choices.length !== choiceCount) problems.push(`${question.id}: Band ${lesson.band} questions have ${choiceCount} choices`);
+        const allowed = choiceCounts(lesson.band, item);
+        if (question.choices && !allowed.includes(question.choices.length)) problems.push(`${question.id}: a Band ${lesson.band} ${item.kind} question has ${allowed.join(' or ')} choices`);
         const labels = question.choices?.map((choice) => choice.picture ?? choice.traditional) ?? [];
         if (new Set(labels).size !== labels.length) problems.push(`${question.id}: duplicate choices`);
         if (PICTURE_CHOICE_KINDS.has(item.kind) && question.choices?.some((choice) => !choice.picture)) problems.push(`${question.id}: picture questions choose between pictures`);
@@ -128,9 +154,9 @@ export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestConte
         if (item.kind === 'scene-gap' && !question.answer) problems.push(`${question.id}: a gap question shows its full answer sentence`);
         if (question.book !== undefined && question.book >= lesson.bookId) problems.push(`${question.id}: book is only for an earlier book's lesson`);
         if (question.book === undefined && question.lesson > lesson.lessonId) problems.push(`${question.id}: tests lesson ${question.lesson}, after this one`);
-        // SC-TOP's item-writing rule: Band B choices stay short (about 15 characters at most).
+        // SC-TOP's item-writing rule: 4 choices (Band B, and Band A's printed parts) stay short (about 15 characters at most).
         for (const choice of question.choices ?? []) {
-          if (lesson.band === 'B' && [...(choice.traditional ?? '').replace(/[，。、？！：；「」\s]/g, '')].length > 15) problems.push(`${question.id}: choice "${choice.traditional}" is longer than 15 characters`);
+          if ((lesson.band === 'B' || question.choices?.length === 4) && [...(choice.traditional ?? '').replace(/[，。、？！：；「」\s]/g, '')].length > 15) problems.push(`${question.id}: choice "${choice.traditional}" is longer than 15 characters`);
         }
         for (const id of question.wordIds) {
           if (!ctx.vocabIds.has(id)) problems.push(`${question.id}: unknown word id ${id}`);
@@ -147,7 +173,7 @@ export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestConte
 export function lessonPictureNames(lesson: LessonTestLesson): string[] {
   const names = new Set<string>();
   for (const item of allItems(lesson)) {
-    if ('picture' in item) names.add(typeof item.picture === 'string' ? item.picture : item.picture.picture);
+    if ('picture' in item && item.picture) names.add(typeof item.picture === 'string' ? item.picture : item.picture.picture);
     for (const question of item.questions) for (const choice of question.choices ?? []) if (choice.picture) names.add(choice.picture);
   }
   return [...names];
@@ -196,6 +222,43 @@ export function runProblems(lesson: LessonTestLesson, ctx: LessonTestContext): s
   return problems;
 }
 
+/** Share of the lesson's new words one version must show, and both versions together (Band B tests). */
+export const NEW_WORD_SHARE = { version: 0.7, together: 0.9 };
+
+/** How many of the lesson's new word cards appear in the first and the second version of the test, and in all versions together. */
+export function newWordCoverage(lesson: LessonTestLesson, ctx: LessonTestContext): { total: number; versions: number[]; together: number; unused: string[] } {
+  const words = ctx.vocab
+    .filter((item) => vocabBook(item.id) === lesson.bookId && Math.floor(vocabOrder(item.id) / 10) === lesson.lessonId)
+    .map((item) => ({ name: item.traditional, forms: vocabForms(item.traditional) }));
+  // A slot with one version gives that version to every run.
+  const text = (version: number) => lesson.slots.map((slot) => traditionalStrings(slot.versions[version] ?? slot.versions[0]).join('\n')).join('\n');
+  const versions = [text(0), text(1)];
+  const shown = (source: string) => words.filter((word) => word.forms.some((form) => source.includes(form)));
+  const together = shown(traditionalStrings(lesson.slots).join('\n'));
+  return {
+    total: words.length,
+    versions: versions.map((source) => shown(source).length),
+    together: together.length,
+    unused: words.filter((word) => !together.includes(word)).map((word) => word.name),
+  };
+}
+
+/** A Band B test is built around its lesson's new words: each version shows most of them, both together nearly all. */
+export function wordProblems(lesson: LessonTestLesson, ctx: LessonTestContext): string[] {
+  if (lesson.band !== 'B') return [];
+  const { total, versions, together, unused } = newWordCoverage(lesson, ctx);
+  if (total === 0) return [];
+  const percent = (share: number) => `${Math.round(share * 100)}%`;
+  const problems = versions
+    .map((count, index) => ({ count, index }))
+    .filter(({ count }) => count / total < NEW_WORD_SHARE.version)
+    .map(({ count, index }) => `${lesson.key}: version ${index + 1} shows ${count} of the lesson's ${total} new words (want ${percent(NEW_WORD_SHARE.version)})`);
+  if (together / total < NEW_WORD_SHARE.together) {
+    problems.push(`${lesson.key}: all versions together show ${together} of the lesson's ${total} new words (want ${percent(NEW_WORD_SHARE.together)}); unused: ${unused.join(' ')}`);
+  }
+  return problems;
+}
+
 /** All rules for one lesson; `pictures: false` skips the picture files (drafts whose pictures are not drawn yet). */
 export function checkLessonTest(lesson: LessonTestLesson, ctx: LessonTestContext, { pictures = true } = {}): string[] {
   return [
@@ -203,5 +266,6 @@ export function checkLessonTest(lesson: LessonTestLesson, ctx: LessonTestContext
     ...structureProblems(lesson, ctx),
     ...(pictures ? pictureProblems(lesson, ctx) : []),
     ...runProblems(lesson, ctx),
+    ...wordProblems(lesson, ctx),
   ];
 }

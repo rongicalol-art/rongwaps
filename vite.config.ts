@@ -19,13 +19,20 @@ function chineseFontStylesPlugin(): Plugin {
     enforce: 'pre',
     async load(id) {
       const [file, query] = id.split('?');
-      const family = new URLSearchParams(query).get('family');
+      const params = new URLSearchParams(query);
+      const family = params.get('family');
+      // `slices=core|rare`: the course's glyphs, or the rest (marked by scripts/fonts/split-chinese-fonts.py).
+      const slices = params.get('slices');
       if (!family || file !== path.resolve(__dirname, 'src/styles/fonts.generated.css')) return;
       if (!families.has(family)) throw new Error('Unknown Chinese font family');
+      if (slices !== null && slices !== 'core' && slices !== 'rare') throw new Error('Unknown font slice set');
       this.addWatchFile(file);
       const source = await readFile(file, 'utf8');
-      return [...source.matchAll(/@font-face\s*\{[^}]+\}/g)]
-        .map(([face]) => face).filter((face) => face.includes(`font-family: '${family}'`)).join('\n');
+      const faces = [...source.matchAll(/@font-face\s*\{[^}]+\}/g)]
+        .map(([face]) => face).filter((face) => face.includes(`font-family: '${family}'`))
+        .filter((face) => !slices || face.includes(`/* ${slices} */`));
+      if (slices && faces.length === 0) throw new Error(`No ${slices} slices for ${family}`);
+      return faces.join('\n');
     },
   };
 }
@@ -110,10 +117,9 @@ const pwaPlugin = VitePWA({
   workbox: {
     skipWaiting: true,
     clientsClaim: true,
-    // Precache only the app shell. Large authored data packs (public/data,
-    // public/videos) already load offline through IndexedDB
-    // (staticContentService) and the audio Cache Storage, and must not be
-    // precached here.
+    // Precache only the app shell. Lesson packs (public/data) are kept by the
+    // browser's own HTTP cache (the server marks versioned files as permanent)
+    // and recordings by the audio Cache Storage; neither is precached here.
     globPatterns: ['index.html', 'icons/*.{svg,png,ico}', 'assets/*.{js,css}'],
     manifestTransforms: [async (entries) => ({
       manifest: entries.filter((entry) => !/\.(js|css)$/.test(entry.url) || shellAssets.has(entry.url)),
@@ -131,14 +137,27 @@ const pwaPlugin = VitePWA({
       '**/workbox-*.js',
     ],
     navigateFallback: '/index.html',
-    navigateFallbackDenylist: [/^\/api\//],
+    // A PDF opened from a search result is a file, not a screen of the app.
+    navigateFallbackDenylist: [/^\/api\//, /^\/downloads\//],
     runtimeCaching: [
+      {
+        // Code for screens opened so far. A build has about 180 script and style files and old builds leave
+        // theirs behind, so this list must hold more than one build; pictures have their own list below,
+        // or browsing them would push out the screens a learner already opened (they then fail offline).
+        urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/assets\/.*\.(?:js|css|wasm)$/.test(url.pathname),
+        handler: 'CacheFirst',
+        options: {
+          cacheName: 'rongwaps-code',
+          expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 30 },
+          cacheableResponse: { statuses: [200] },
+        },
+      },
       {
         urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/assets/'),
         handler: 'CacheFirst',
         options: {
           cacheName: 'rongwaps-assets',
-          expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 30 },
+          expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
           cacheableResponse: { statuses: [200] },
         },
       },
@@ -162,17 +181,6 @@ const pwaPlugin = VitePWA({
           cacheName: 'rongwaps-stroke-data',
           expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 365 },
           cacheableResponse: { statuses: [200] },
-        },
-      },
-      {
-        // LXGW WenKai TC (Chinese fallback behind the local TW-EduKai) is the
-        // only remaining remote font. Cache it stale-while-revalidate.
-        urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\//,
-        handler: 'StaleWhileRevalidate',
-        options: {
-          cacheName: 'rongwaps-fonts',
-          expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 365 },
-          cacheableResponse: { statuses: [0, 200] },
         },
       },
     ],

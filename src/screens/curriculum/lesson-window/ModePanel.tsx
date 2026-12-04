@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActionButton, PlayfulNavIcon } from '../../../lib/widgets';
+import { ActionButton, AppIcon, PlayfulNavIcon } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import { ActivityRing } from './ActivityRing';
 import { ModeIcon } from './ModeIcon';
@@ -106,7 +106,7 @@ interface LessonActionsProps {
   className?: string;
 }
 
-/** Start the selected lesson mode. Quiz lives in Practice hub. */
+/** Start the selected lesson mode, with the Practice hub as a square logo button beside it. */
 export function LessonActions({
   onStart,
   label = 'Start',
@@ -149,6 +149,7 @@ export function LessonActions({
         onPointerDown={onStartIntent}
         onFocus={onStartIntent}
       >
+        <AppIcon name="play" size={20} />
         <span>{label}</span>
       </ActionButton>
     </div>

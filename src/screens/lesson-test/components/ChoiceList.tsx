@@ -4,6 +4,7 @@ import { SpeakerIcon } from '../../../lib/widgets';
 import type { LessonTestQuestion, TestChoice } from '../../../types/lessonTest';
 import { cn } from '../../../utils/cn';
 import { ChineseText } from './ChineseText';
+import { NoLookup } from './TestLookup';
 
 export type Script = 'traditional' | 'simplified';
 
@@ -59,13 +60,14 @@ export function ChoiceList({ question, order, selected, checked, spoken, mark, s
             badge="letter"
             state={state}
             pressed={spoken && mark === shown}
+            aria-pressed={say ? undefined : selected === original}
             disabled={checked && !say}
             aria-label={say ? `Play ${choiceText(choice, script)}` : reveal ? undefined : `Answer ${'ABCD'[shown]}`}
             onClick={() => (say ? onSay(original, shown) : onSelect(original))}
           >
             {reveal ? (
               <span className="flex items-center gap-3">
-                <span className="flex-1 text-pretty font-chinese text-xl font-normal leading-snug text-ui-ink-strong"><ChineseText text={choiceText(choice, script)} /></span>
+                <span className="flex-1 text-pretty font-chinese text-xl font-normal leading-snug text-ui-ink-strong"><NoLookup><ChineseText text={choiceText(choice, script)} /></NoLookup></span>
                 {say && <SpeakerIcon status={mark === shown ? 'playing' : null} size={20} className="shrink-0 text-ui-muted" />}
               </span>
             ) : (

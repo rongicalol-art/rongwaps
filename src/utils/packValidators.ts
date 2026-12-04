@@ -14,6 +14,8 @@ export interface GenericContentManifest {
   parts?: import('./vocabulary/studyPack').StudyPart[];
   books?: Array<{ bookId: number; count: number; path: string; sha256?: string; bytes?: number }>;
   shards?: Array<{ shard: number; count: number; path: string; sha256?: string; bytes?: number }>;
+  /** Lesson tests only: one file per lesson, so a lesson window loads its own test and not the whole book's. */
+  lessons?: Array<{ bookId: number; lessonId: number; path: string; sha256?: string; bytes?: number }>;
 }
 
 export type ContentPackKind =
@@ -34,7 +36,31 @@ export type ContentPackKind =
   | 'dictionary-pos'
   | 'dictionary-examples'
   | 'dictionary-usage'
-  | 'lesson-tests';
+  | 'strokes'
+  | 'lesson-tests'
+  | 'lesson-test';
+
+/** A book pack: schema 1, this book, `expectedCount` items, each one passing `isItem`. */
+function isBookItemsPack<T>(pack: unknown, bookId: number, expectedCount: number, isItem: (item: T) => boolean): boolean {
+  if (!pack || typeof pack !== 'object') return false;
+  const candidate = pack as { schemaVersion?: number; bookId?: number; count?: number; items?: T[] };
+  return candidate.schemaVersion === 1
+    && candidate.bookId === bookId
+    && candidate.count === expectedCount
+    && Array.isArray(candidate.items)
+    && candidate.items.length === expectedCount
+    && candidate.items.every(isItem);
+}
+
+/** A dictionary-shard pack: schema 1, this shard, `expectedCount` keyed items, each value passing `isValue`. */
+function isShardRecordPack<T>(pack: unknown, shard: number, expectedCount: number, isValue: (value: T) => boolean): boolean {
+  if (!pack || typeof pack !== 'object') return false;
+  const candidate = pack as { schemaVersion?: number; shard?: number; count?: number; items?: Record<string, T> };
+  if (candidate.schemaVersion !== 1 || candidate.shard !== shard || candidate.count !== expectedCount) return false;
+  if (typeof candidate.items !== 'object' || candidate.items === null) return false;
+  const values = Object.values(candidate.items);
+  return values.length === expectedCount && values.every(isValue);
+}
 
 export function isValidReadingRecord(item: unknown): item is ReadingRecord {
   if (!item || typeof item !== 'object') return false;
@@ -47,47 +73,46 @@ export function isValidReadingRecord(item: unknown): item is ReadingRecord {
 }
 
 export function isValidReadingsPack(pack: unknown, bookId: number, expectedCount: number): boolean {
-  if (!pack || typeof pack !== 'object') return false;
-  const candidate = pack as { schemaVersion?: number; bookId?: number; count?: number; items?: unknown[] };
-  return candidate.schemaVersion === 1
-    && candidate.bookId === bookId
-    && candidate.count === expectedCount
-    && Array.isArray(candidate.items)
-    && candidate.items.length === candidate.count
-    && candidate.items.every(isValidReadingRecord);
+  return isBookItemsPack(pack, bookId, expectedCount, isValidReadingRecord);
 }
 
 export function isValidGrammarPack(pack: unknown, bookId: number, expectedCount: number): boolean {
-  if (!pack || typeof pack !== 'object') return false;
-  const candidate = pack as { schemaVersion?: number; bookId?: number; count?: number; items?: InteractiveGrammarPart[] };
-  return candidate.schemaVersion === 1
-    && candidate.bookId === bookId
-    && candidate.count === expectedCount
-    && Array.isArray(candidate.items)
-    && candidate.items.length === candidate.count
-    && candidate.items.every((part) => (
-      typeof part?.id === 'string'
-      && part.bookId === bookId
-      && Array.isArray(part.grammarPages)
-    ));
+  return isBookItemsPack<InteractiveGrammarPart | undefined>(pack, bookId, expectedCount, (part) => (
+    typeof part?.id === 'string'
+    && part.bookId === bookId
+    && Array.isArray(part.grammarPages)
+  ));
 }
 
 /** A book's lesson tests: every lesson keyed and in this book, every slot with at least one version. */
 export function isValidLessonTestPack(pack: unknown, bookId: number, expectedCount: number): boolean {
-  if (!pack || typeof pack !== 'object') return false;
-  const candidate = pack as { schemaVersion?: number; bookId?: number; count?: number; sounds?: unknown; items?: Array<{ key?: unknown; bookId?: unknown; slots?: Array<{ versions?: unknown[] }> }> };
-  return candidate.schemaVersion === 1
-    && candidate.bookId === bookId
-    && candidate.count === expectedCount
-    && typeof candidate.sounds === 'object' && candidate.sounds !== null
-    && Array.isArray(candidate.items)
-    && candidate.items.length === candidate.count
-    && candidate.items.every((lesson) => (
+  type Lesson = { key?: unknown; bookId?: unknown; slots?: Array<{ versions?: unknown[] }> } | undefined;
+  const sounds = (pack as { sounds?: unknown } | null)?.sounds;
+  return typeof sounds === 'object' && sounds !== null
+    && isBookItemsPack<Lesson>(pack, bookId, expectedCount, (lesson) => (
       typeof lesson?.key === 'string'
       && lesson.bookId === bookId
       && Array.isArray(lesson.slots)
       && lesson.slots.every((slot) => Array.isArray(slot?.versions) && slot.versions.length > 0)
     ));
+}
+
+/** Part key of one lesson's test file (Book 3 Lesson 5 -> 305). */
+export const lessonTestPartKey = (bookId: number, lessonId: number) => bookId * 100 + lessonId;
+
+export function isValidLessonTestFile(pack: unknown, partKey: number): boolean {
+  if (!pack || typeof pack !== 'object') return false;
+  const candidate = pack as { schemaVersion?: number; bookId?: number; lessonId?: number; sounds?: unknown; lesson?: { key?: unknown; bookId?: unknown; lessonId?: unknown; slots?: Array<{ versions?: unknown[] }> } };
+  const lesson = candidate.lesson;
+  return candidate.schemaVersion === 1
+    && typeof candidate.bookId === 'number' && typeof candidate.lessonId === 'number'
+    && lessonTestPartKey(candidate.bookId, candidate.lessonId) === partKey
+    && typeof candidate.sounds === 'object' && candidate.sounds !== null
+    && typeof lesson?.key === 'string'
+    && lesson.bookId === candidate.bookId
+    && lesson.lessonId === candidate.lessonId
+    && Array.isArray(lesson.slots)
+    && lesson.slots.every((slot) => Array.isArray(slot?.versions) && slot.versions.length > 0);
 }
 
 export function isValidDialogueAlignmentPack(pack: unknown, bookId: number, expectedCount: number): boolean {
@@ -210,6 +235,13 @@ export const getBookParts = (m: GenericContentManifest): PackPart[] => (m.books 
   sha256: b.sha256,
 }));
 
+export const getLessonTestParts = (m: GenericContentManifest): PackPart[] => (m.lessons || []).map((l) => ({
+  key: lessonTestPartKey(l.bookId, l.lessonId),
+  path: l.path,
+  count: 1,
+  sha256: l.sha256,
+}));
+
 export const getShardParts = (m: GenericContentManifest): PackPart[] => (m.shards || []).map((s) => ({
   key: s.shard,
   path: s.path,
@@ -218,13 +250,11 @@ export const getShardParts = (m: GenericContentManifest): PackPart[] => (m.shard
 }));
 
 export interface PackConfig<TPack, TLoaded> {
-  persistManifest?: boolean;
   maxCachedParts?: number;
   namespace: string;
   manifestPath: string;
   manifestLabel: string;
   partPathPrefix: string;
-  partCacheKeyKind: string;
   partLabel: (key: number) => string;
   validateManifest: (manifest: GenericContentManifest) => boolean;
   getParts: (manifest: GenericContentManifest) => PackPart[];
@@ -309,14 +339,7 @@ export interface DictionaryPosPack {
 }
 
 export function isValidDictionaryPosPack(pack: unknown, shard: number, expectedCount: number): pack is DictionaryPosPack {
-  if (!pack || typeof pack !== 'object') return false;
-  const candidate = pack as Partial<DictionaryPosPack>;
-  return candidate.schemaVersion === 1
-    && candidate.shard === shard
-    && candidate.count === expectedCount
-    && typeof candidate.items === 'object' && candidate.items !== null
-    && Object.values(candidate.items).length === expectedCount
-    && Object.values(candidate.items).every((value) => typeof value === 'string');
+  return isShardRecordPack(pack, shard, expectedCount, (value) => typeof value === 'string');
 }
 
 /**
@@ -334,15 +357,8 @@ export interface DictionaryExamplesPack {
 }
 
 export function isValidDictionaryExamplesPack(pack: unknown, shard: number, expectedCount: number): pack is DictionaryExamplesPack {
-  if (!pack || typeof pack !== 'object') return false;
-  const candidate = pack as Partial<DictionaryExamplesPack>;
-  return candidate.schemaVersion === 1
-    && candidate.shard === shard
-    && candidate.count === expectedCount
-    && typeof candidate.items === 'object' && candidate.items !== null
-    && Object.values(candidate.items).length === expectedCount
-    && Object.values(candidate.items).every((rows) => Array.isArray(rows) && rows.every((row) => Array.isArray(row) && row.length === 6
-      && row.slice(0, 4).every((cell) => typeof cell === 'string')));
+  return isShardRecordPack<SenseExampleRow[]>(pack, shard, expectedCount, (rows) => Array.isArray(rows) && rows.every((row) => Array.isArray(row) && row.length === 6
+    && row.slice(0, 4).every((cell) => typeof cell === 'string')));
 }
 
 /** A grammar point a word is the key of: [part id, page id, book, lesson, title, simplified title or '', English title]. */
@@ -371,17 +387,33 @@ export interface DictionaryUsagePack {
 const isStringCells = (row: unknown, length: number, strings: number[]) => Array.isArray(row) && row.length === length && strings.every((index) => typeof row[index] === 'string');
 
 export function isValidDictionaryUsagePack(pack: unknown, shard: number, expectedCount: number): pack is DictionaryUsagePack {
-  if (!pack || typeof pack !== 'object') return false;
-  const candidate = pack as Partial<DictionaryUsagePack>;
-  return candidate.schemaVersion === 1
-    && candidate.shard === shard
-    && candidate.count === expectedCount
-    && typeof candidate.items === 'object' && candidate.items !== null
-    && Object.values(candidate.items).length === expectedCount
-    && Object.values(candidate.items).every((item) => Boolean(item) && typeof item === 'object'
+  return isShardRecordPack<WordUsage>(pack, shard, expectedCount, (item) => Boolean(item) && typeof item === 'object'
       && (item.g === undefined || (Array.isArray(item.g) && item.g.every((row) => isStringCells(row, 7, [0, 1, 4, 5, 6]) && typeof row[2] === 'number' && typeof row[3] === 'number')))
       && (item.s === undefined || (Array.isArray(item.s) && item.s.every((row) => isStringCells(row, 4, [0, 1, 2]))))
       && (item.w === undefined || (Array.isArray(item.w) && item.w.every((row) => isStringCells(row, 2, [0, 1])))));
+}
+
+/**
+ * How a character is written, the Taiwan way (public/data/strokes/): outlines and centre lines in writing order,
+ * in hanzi-writer's format. Built by scripts/strokes/buildStrokePack.ts.
+ */
+export interface CharacterStrokes {
+  strokes: string[];
+  medians: number[][][];
+}
+
+export interface StrokePack {
+  schemaVersion: number;
+  shard: number;
+  count: number;
+  items: Record<string, CharacterStrokes>;
+}
+
+export function isValidStrokePack(pack: unknown, shard: number, expectedCount: number): pack is StrokePack {
+  return isShardRecordPack<CharacterStrokes | undefined>(pack, shard, expectedCount, (item) => (
+    Array.isArray(item?.strokes) && item.strokes.length > 0
+    && Array.isArray(item.medians) && item.medians.length === item.strokes.length
+  ));
 }
 
 export function pronunciationPackToIndex(pack: PronunciationPack): ReadingsIndex {

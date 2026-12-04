@@ -21,12 +21,19 @@ const MIGRATIONS_DIR = resolve(process.cwd(), 'supabase', 'migrations');
 
 /** Tables the migrations leave in `public` (post-drops). Keep in sync with the migrations. */
 const EXPECTED_TABLES = [
+  'challenges',
+  'direct_messages',
+  'direct_reads',
   'folder_members',
+  'friend_adds',
+  'profile_cards',
+  'usernames',
   'user_blocks',
   'user_card_progress',
   'user_flashcards',
   'user_folders',
   'user_profiles',
+  'user_review_days',
   'user_review_events',
 ] as const;
 
@@ -39,13 +46,16 @@ const EXPECTED_FUNCTIONS = [
   'set_folder_member_role',
   'remove_folder_member', 'list_folder_members',
   'report_user', 'submit_report',
+  'friend_people', 'add_friend', 'remove_friend', 'direct_inbox', 'send_direct_message', 'mark_direct_read', 'save_profile_card',
+  'claim_username', 'set_username', 'set_findable', 'find_classmates',
+  'create_challenge', 'challenge_card', 'accept_challenge_friend', 'record_lesson_test_answers', 'take_speech_allowance',
   'append_review_events',
   'block_user',
   'confirm_age',
   'delete_my_account',
   'enforce_user_flashcard_cap',
   'export_my_data',
-  'get_sync_state',
+  'get_sync_state', 'get_sync_state_recent',
   'handle_new_user',
   'has_beta_access',
   'has_full_course_access',

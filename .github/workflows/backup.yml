@@ -88,13 +88,15 @@ jobs:
           s3() { aws s3 --endpoint-url "$R2_ENDPOINT" --only-show-errors "$@"; }
           s3 cp "$file" "s3://$BUCKET/$key" --metadata "sha256=$sum"
           s3 cp "$RUNNER_TEMP/evidence.json" "s3://$BUCKET/$key.evidence.json"
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%d)" = 01 ]; then
-            s3 cp "s3://$BUCKET/$key" "s3://$BUCKET/monthly/$stamp.tar.age"
-          fi
           s3 cp "s3://$BUCKET/$key" "$RUNNER_TEMP/check.tar.age"
           [ "$(sha256sum "$RUNNER_TEMP/check.tar.age" | cut -d' ' -f1)" = "$sum" ]
           head -c 64 "$RUNNER_TEMP/check.tar.age" | grep -q 'age-encryption.org/v1'
           printf '%s\n' "$key" | s3 cp - "s3://$BUCKET/LATEST"
+          # Uploaded again, not copied inside the bucket: the AWS CLI reads object tags to
+          # copy a multipart-size file, and R2 has no GetObjectTagging.
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [[ "$stamp" == ????-??-01T* ]]; then
+            s3 cp "$file" "s3://$BUCKET/monthly/$stamp.tar.age" --metadata "sha256=$sum"
+          fi
           {
             echo "### Backup stored"
             echo "- \`$key\` ($(du -h "$file" | cut -f1), sha256 \`${sum:0:12}…\`)"

@@ -47,9 +47,11 @@ export function useResetProgress({
     const appSnapshot = {
       reviewEvents: appState.reviewEvents,
       pendingReviewEvents: appState.pendingReviewEvents,
+      reviewArchive: appState.reviewArchive,
       dailyReviewPlan: appState.dailyReviewPlan,
       learningBatches: appState.learningBatches,
       wordConfusions: appState.wordConfusions,
+      sentencesRead: appState.sentencesRead,
       srsData: appState.srsData,
       learnedCards: appState.learnedCards,
       sessionProgress: appState.sessionProgress,
@@ -66,6 +68,7 @@ export function useResetProgress({
       lessonDoneMarks: appState.lessonDoneMarks,
       lessonTests: appState.lessonTests,
       lessonTestAttempt: appState.lessonTestAttempt,
+      lessonTestLast: appState.lessonTestLast,
     };
 
     appState.resetProgress();
@@ -80,6 +83,9 @@ export function useResetProgress({
         const resetAt = await userService.resetLearningProgress(currentUser.id);
         if (!isCurrent()) return;
         if (resetAt) useAppStore.getState().setProgressResetSeen(currentUser.id, resetAt);
+        // The server no longer holds any learned mark, so each word learned again must be sent again.
+        const checkpoint = useAppStore.getState().syncCheckpoint;
+        if (checkpoint?.userId === currentUser.id) useAppStore.getState().setSyncCheckpoint({ ...checkpoint, learned: [] });
       }
       onActivityCleared();
       onGrammarCleared();

@@ -5,13 +5,15 @@ import { debugLogger } from '../utils/debug/debugLogger';
 import type { DBDictionaryRow, DBCharacterBreakdown, DBVocabularyRow } from '../types/database';
 import type { Flashcard } from '../data/flashcards';
 import type { CourseExampleRecord, ReadingRecord, InteractiveGrammarPart, DialogueAlignment } from '../types/models';
-import type { LessonTestPack } from '../types/lessonTest';
+import type { LessonTestFile, LessonTestPack } from '../types/lessonTest';
 import { createPackLoader, type PackLoader } from './packLoader';
 import { fetchContent, fetchStaticJson } from './staticContentService';
 import {
   type ContentPackKind,
   type GenericContentManifest,
+  type CharacterStrokes,
   getBreakdownShard,
+  lessonTestPartKey,
   recordsToExampleCards,
   type LevelIndex,
   type SenseExampleRow,
@@ -358,6 +360,19 @@ export async function fetchLessonTestPack(bookId: number): Promise<LessonTestPac
   }
 }
 
+/** One lesson's test, without the rest of its book (null when the lesson has none yet or it can't load). */
+export async function fetchLessonTest(bookId: number, lessonId: number): Promise<LessonTestFile | null> {
+  const key = lessonTestPartKey(bookId, lessonId);
+  try {
+    const manifest = await getPackManifest('lesson-test');
+    if (!manifest.lessons?.some((entry) => lessonTestPartKey(entry.bookId, entry.lessonId) === key)) return null;
+    return await loadPack<LessonTestFile>('lesson-test', key);
+  } catch (error) {
+    debugLogger.warn('Cache', `Lesson test unavailable for book ${bookId} lesson ${lessonId}.`, error);
+    return null;
+  }
+}
+
 export async function fetchDialogueAlignmentPack(bookId: number): Promise<Record<string, DialogueAlignment> | null> {
   try {
     return await loadPack<Record<string, DialogueAlignment>>('dialogue-alignment', bookId);
@@ -367,3 +382,14 @@ export async function fetchDialogueAlignmentPack(bookId: number): Promise<Record
   }
 }
 
+/** How a character is written the Taiwan way; null when the pack does not have it or cannot be reached. */
+export async function lookupCharacterStrokes(character: string): Promise<CharacterStrokes | null> {
+  try {
+    const manifest = await getPackManifest('strokes');
+    const strokes = await loadPack<Map<string, CharacterStrokes>>('strokes', getBreakdownShard(character, manifest.shardCount!));
+    return strokes?.get(character) ?? null;
+  } catch (error) {
+    debugLogger.warn('Cache', `Stroke pack unavailable for ${character}.`, error);
+    return null;
+  }
+}

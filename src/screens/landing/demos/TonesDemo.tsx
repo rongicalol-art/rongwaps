@@ -41,6 +41,7 @@ export function TonesDemo() {
             key={option}
             compact
             aria-label={`Tone ${option}`}
+            aria-pressed={picked === option}
             state={getPracticeChoiceState(picked === option, picked !== null, option === tone)}
             onClick={() => answer(option)}
           >

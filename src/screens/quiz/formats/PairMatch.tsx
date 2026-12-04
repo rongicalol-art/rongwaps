@@ -5,6 +5,7 @@ import { SAMPLE_BOOKS } from '../../../data/books';
 import { PracticeChoiceButton, type PracticeChoiceState } from '../../../features/practice';
 import { AppIcon } from '../../../lib/widgets';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 import { audioService } from '../../../services/audioService';
 import { useAppStore } from '../../../store/useAppStore';
 import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
@@ -41,10 +42,11 @@ function waveHeights(id: string): number[] {
 
 /** Speaker badge plus a wave; once matched it becomes the word itself. */
 const SoundFace: React.FC<{ card: Flashcard; playing: boolean; matched: boolean }> = ({ card, playing, matched }) => {
+  const chineseLang = useChineseLang();
   if (matched) {
     return (
       <span className="flex items-center justify-center gap-2.5">
-        <span className="font-chinese text-2xl font-bold text-ui-ink-strong sm:text-3xl">{card.front}</span>
+        <span lang={chineseLang} className="font-chinese text-2xl font-bold text-ui-ink-strong sm:text-3xl">{card.front}</span>
         {card.pinyin && <span className="text-sm font-extrabold text-ui-muted-strong">{numberToToneMarks(card.pinyin)}</span>}
       </span>
     );
@@ -68,6 +70,7 @@ const SoundFace: React.FC<{ card: Flashcard; playing: boolean; matched: boolean 
 };
 
 export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, activeBook, onPair, onMismatch }) => {
+  const chineseLang = useChineseLang();
   const reduceMotion = useReducedMotion();
   const rate = useAppStore((state) => state.pronunciationRate);
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
@@ -154,19 +157,21 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
               state={stateOf('left', card.id)}
               disabled={matched.has(card.id)}
               onClick={() => tap('left', card)}
-              aria-label={variant === 'sound' && !matched.has(card.id) ? `Sound ${i + 1}` : card.front}
+              aria-label={variant === 'sound' && !matched.has(card.id) ? `Sound ${i + 1}` : undefined}
+              aria-pressed={matched.has(card.id) ? undefined : picked?.side === 'left' && picked.id === card.id}
               selectedClassName={selected}
               selectedEdgeColor={activeBook.accentHex}
               className="min-h-20"
             >
               {variant === 'sound'
                 ? <SoundFace card={card} playing={playingId === card.id} matched={matched.has(card.id)} />
-                : <span className="font-chinese text-2xl font-bold sm:text-3xl">{card.front}</span>}
+                : <span lang={chineseLang} className="font-chinese text-2xl font-bold sm:text-3xl">{card.front}</span>}
             </PracticeChoiceButton>
             {meaning && (
               <PracticeChoiceButton
                 compact
                 state={stateOf('right', meaning.id)}
+                aria-pressed={matched.has(meaning.id) ? undefined : picked?.side === 'right' && picked.id === meaning.id}
                 disabled={matched.has(meaning.id)}
                 onClick={() => tap('right', meaning)}
                 selectedClassName={selected}

@@ -16,7 +16,6 @@ export * from './BrandWordmark';
 export * from './CountryFlag';
 export * from './PlayfulNavIcon';
 export * from './RongWapsCharacterPortrait';
-export * from './UserAvatar';
 
 // Dialogs, drawers, docks, menus, and accessibility boundaries
 export * from './ActivityModalWrapper';
@@ -30,8 +29,6 @@ export * from './Drawer';
 export * from './DropdownMenu';
 export * from './ErrorBoundary';
 export * from './FloatingDock';
-export * from './StudyDrawer';
-export * from './StudySidePanel';
 
 // Feedback, empty, and alert presentation
 export * from './AlertBanner';
@@ -45,6 +42,7 @@ export * from './LottiePlayer';
 export * from './Skeleton';
 
 // Generic headers and workspace shells
+export * from './HeaderSocial';
 export * from './ScreenHeader';
 export * from './ScreenLayout';
 export * from './SectionEyebrow';
@@ -52,7 +50,6 @@ export * from './StickyWorkspaceHeader';
 
 // Shared teaching and metric presentation
 export * from './ContextualChineseText';
-export * from './ExpandableSearch';
 export * from './PosBadge';
 export * from './ReferenceRow';
 export * from './LevelTag';

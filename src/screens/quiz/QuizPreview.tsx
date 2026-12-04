@@ -3,13 +3,15 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { createPortal } from 'react-dom';
 import type { Flashcard } from '../../data/flashcards';
 import { SAMPLE_BOOKS } from '../../data/books';
-import { FeedbackBottomBar, SessionComplete } from '../../features/practice';
+import { FeedbackBottomBar, SessionComplete, StreakMoment } from '../../features/practice';
+import { ChallengeResult } from '../../features/social';
+import type { ChallengeLink } from '../../../shared/challenge';
 import { buildMeasureWordChoices, buildWordTiles, createQuizRng, parseMeasureWord } from '../../utils/vocabulary/quizDirector';
 import { cn } from '../../utils/cn';
 import { MeasureWordFollowUp } from './formats/MeasureWordFollowUp';
 import { PairMatch } from './formats/PairMatch';
 import { PickOne, type PickChoice, type PickPrompt } from './formats/PickOne';
-import { TrueFalseFlip } from './formats/TrueFalseFlip';
+import { PinyinType } from './formats/PinyinType';
 import { WordBuild } from './formats/WordBuild';
 import { CardsDone, ReviewDealIntro, CARD_SURFACE_CLASS } from '../flashcard';
 import { QuizShell } from './QuizShell';
@@ -30,13 +32,13 @@ const WORDS = [
   word('4', '朋友', 'péngyǒu', 'friend'),
   word('5', '書', 'shū', 'book (M: 本běn)'),
   word('6', '中國', 'Zhōngguó', 'China'),
-  word('7', '臺灣', 'Táiwān', 'Taiwan'),
+  word('7', '台灣', 'Táiwān', 'Taiwan'),
   word('8', '大家', 'dàjiā', 'everyone'),
 ];
 const [TEACHER, STUDENT, PRETTY, FRIEND, BOOK, CHINA, TAIWAN, EVERYONE] = WORDS;
-const SESSION_WORDS = ['新', '同學', '她', '誰', '叫', '漂亮', '英國', '中國', '臺灣', '什麼', '名字', '姓', '老師', '你好', '我', '你', '他', '是', '很'];
+const SESSION_WORDS = ['新', '同學', '她', '誰', '叫', '漂亮', '英國', '中國', '台灣', '什麼', '名字', '姓', '老師', '你好', '我', '你', '他', '是', '很'];
 
-type PreviewKey = 'audio-loading' | 'audio-error' | 'quiz-review' | 'review-deal' | 'cards-done' | 'pick-meaning' | 'listen' | 'pick-hanzi' | 'true-false' | 'pair-match' | 'sound-match' | 'word-build' | 'measure' | 'match-miss' | 'end-perfect' | 'end-missed' | 'resume-cards' | 'resume-review' | 'resume-quiz';
+type PreviewKey = 'challenge-won' | 'challenge-lost' | 'challenge-tied' | 'streak-rest' | 'audio-loading' | 'audio-error' | 'quiz-review' | 'review-deal' | 'cards-done' | 'pick-meaning' | 'listen' | 'pick-hanzi' | 'type-pinyin' | 'pair-match' | 'sound-match' | 'word-build' | 'measure' | 'match-miss' | 'end-perfect' | 'end-hard' | 'end-missed' | 'end-missed-one' | 'end-missed-many' | 'streak-1' | 'streak-6' | 'streak-100' | 'resume-cards' | 'resume-review' | 'resume-quiz';
 const PREVIEWS: Array<{ key: PreviewKey; label: string }> = [
   { key: 'audio-loading', label: 'Audio: downloading' },
   { key: 'audio-error', label: 'Audio: failed → retry' },
@@ -46,18 +48,34 @@ const PREVIEWS: Array<{ key: PreviewKey; label: string }> = [
   { key: 'pick-meaning', label: 'Pick the meaning' },
   { key: 'listen', label: 'Listen' },
   { key: 'pick-hanzi', label: 'Pick the character' },
-  { key: 'true-false', label: 'True or false' },
+  { key: 'type-pinyin', label: 'Type pinyin' },
   { key: 'pair-match', label: 'Pair match' },
   { key: 'sound-match', label: 'Sound match' },
   { key: 'word-build', label: 'Build the word' },
   { key: 'measure', label: 'Measure-word bonus' },
   { key: 'match-miss', label: 'Bar: match missed' },
   { key: 'end-perfect', label: 'End: perfect' },
-  { key: 'end-missed', label: 'End: 95%' },
+  { key: 'end-hard', label: 'End: perfect, hard words' },
+  { key: 'end-missed', label: 'End: 5 missed' },
+  { key: 'end-missed-one', label: 'End: 1 missed' },
+  { key: 'end-missed-many', label: 'End: 24 missed' },
+  { key: 'challenge-won', label: 'Challenge: won' },
+  { key: 'challenge-lost', label: 'Challenge: lost' },
+  { key: 'challenge-tied', label: 'Challenge: tie' },
+  { key: 'streak-1', label: 'Streak: first day' },
+  { key: 'streak-6', label: 'Streak: 5 → 6' },
+  { key: 'streak-rest', label: 'Streak: after a rest day' },
+  { key: 'streak-100', label: 'Streak: 99 → 100' },
   { key: 'resume-cards', label: 'Resume: cards' },
   { key: 'resume-review', label: 'Resume: review' },
   { key: 'resume-quiz', label: 'Resume: quiz' },
 ];
+const END_MISSED: Partial<Record<PreviewKey, Flashcard[]>> = {
+  'end-hard': WORDS.slice(0, 3),
+  'end-missed': WORDS.slice(0, 5),
+  'end-missed-one': WORDS.slice(0, 1),
+  'end-missed-many': Array.from({ length: 24 }, (_, i) => ({ ...WORDS[i % WORDS.length], id: `preview-many-${i}`, ...(i === 2 ? { front: '有（一）點（兒）', pinyin: 'yǒuyìdiǎnr', back: 'a little; somewhat; a bit too (for something you don’t like)' } : {}) })),
+};
 const PICK: Partial<Record<PreviewKey, { card: Flashcard; options: Flashcard[]; prompt: PickPrompt; choice: PickChoice }>> = {
   'pick-meaning': { card: PRETTY, options: [FRIEND, PRETTY, TEACHER], prompt: 'hanzi', choice: 'meaning' },
   listen: { card: STUDENT, options: [STUDENT, CHINA, FRIEND], prompt: 'audio', choice: 'meaning' },
@@ -89,22 +107,48 @@ const PreviewStage: React.FC<{ previewKey: PreviewKey }> = ({ previewKey }) => {
     return <ResumeDialog title={copy.title} detail={resumeDetail(state, 19)} continueLabel={copy.continueLabel} startOverLabel={state.mode === 'quiz' ? 'Restart quiz' : 'Study again'} icon={RESUME_ICON[state.kind]} tone={state.kind === 'review' ? 'review' : undefined} progress={resumeProgress(state, 19)} onContinue={noop} onStartOver={noop} onClose={noop} zIndexClassName="z-devtools" />;
   }
 
-  if (previewKey === 'end-perfect' || previewKey === 'end-missed') {
+  if (previewKey === 'streak-rest') {
+    return <StreakMoment streak={12} week={[true, true, false, true, false, false, false]} rests={[false, false, true, false, false, false, false]} todayIndex={3} onContinue={noop} />;
+  }
+  if (previewKey.startsWith('streak-')) {
+    const streak = Number(previewKey.slice(7));
+    return <StreakMoment streak={streak} week={[0, 1, 2, 3, 4].map((day) => streak > 4 - day)} todayIndex={4} onContinue={noop} />;
+  }
+
+  if (previewKey.startsWith('end-')) {
+    const perfect = previewKey === 'end-perfect' || previewKey === 'end-hard';
+    const missedCards = END_MISSED[previewKey] ?? [];
     return (
       <SessionComplete
         words={SESSION_WORDS}
-        pct={previewKey === 'end-perfect' ? 100 : 95}
+        pct={perfect ? 100 : 95}
         pctLabel="Quiz"
-        seconds={previewKey === 'end-perfect' ? 108 : 952}
+        seconds={perfect ? 108 : 952}
         onContinue={noop}
-        onReviewMissed={previewKey === 'end-missed' ? noop : undefined}
-        onStudyAllAgain={noop}
+        onReviewMissed={missedCards.length > 0 ? noop : undefined}
+        missedCards={missedCards}
+        hardOnly={perfect}
+        listZIndexClassName="z-devtools"
+        nextStep={perfect
+          ? { icon: 'reading', title: 'Practice sentences', line: 'Hear and read the lesson’s sentences', onSelect: noop }
+          : { icon: 'tonesPractice', title: 'Practice tones', line: 'Hear a word, draw its tones', onSelect: noop }}
+        onChallenge={noop}
       />
     );
   }
 
+  if (previewKey.startsWith('challenge-')) {
+    const link: ChallengeLink = {
+      code: 'MXSAMPLE', name: 'Mia', color: 'honey', selection: { book: 1, lessons: { 5: [1, 2, 3] }, types: [] },
+      correct: 17, total: 20, run: Array.from({ length: 20 }, (_, i) => (i + 1) * 9600), mine: false, friends: false,
+    };
+    const me = previewKey === 'challenge-won' ? { correct: 19, total: 20, ms: 168_000 }
+      : previewKey === 'challenge-lost' ? { correct: 14, total: 20, ms: 150_000 } : { correct: 17, total: 20, ms: 192_000 };
+    return <ChallengeResult link={link} me={me} onContinue={noop} onTryAgain={noop} onReviewMissed={me.correct < 20 ? noop : undefined} missedCount={20 - me.correct} />;
+  }
+
   const single = PICK[previewKey];
-  const card = single?.card ?? (previewKey === 'true-false' ? FRIEND : previewKey === 'word-build' ? EVERYONE : BOOK);
+  const card = single?.card ?? (previewKey === 'type-pinyin' ? FRIEND : previewKey === 'word-build' ? EVERYONE : BOOK);
   let body: React.ReactNode = null;
   if (single) {
     body = (
@@ -113,11 +157,11 @@ const PreviewStage: React.FC<{ previewKey: PreviewKey }> = ({ previewKey }) => {
         isChecked={isChecked} onAnswer={answer} onOpenBreakdown={noop} breakdownOpen={false} activeBook={book} handoff={null}
       />
     );
-  } else if (previewKey === 'true-false') {
+  } else if (previewKey === 'type-pinyin') {
     body = (
-      <TrueFalseFlip
-        card={FRIEND} shown={TEACHER} isChecked={isChecked} onAnswer={answer}
-        onOpenBreakdown={noop} breakdownOpen={false} activeBook={book} handoff={null}
+      <PinyinType
+        card={FRIEND} status={status} onAnswer={answer}
+        onOpenBreakdown={noop} breakdownOpen={false} onReadyChange={setBuildReady} checkRef={buildCheck}
       />
     );
   } else if (previewKey === 'pair-match' || previewKey === 'sound-match' || previewKey === 'match-miss') {
@@ -148,6 +192,7 @@ const PreviewStage: React.FC<{ previewKey: PreviewKey }> = ({ previewKey }) => {
     );
   }
 
+  const needsCheck = previewKey === 'word-build' || previewKey === 'type-pinyin';
   const isMatch = previewKey === 'pair-match' || previewKey === 'sound-match' || previewKey === 'match-miss';
   return (
     <div className="absolute inset-0 overflow-y-auto">
@@ -159,9 +204,9 @@ const PreviewStage: React.FC<{ previewKey: PreviewKey }> = ({ previewKey }) => {
         correctAnswer={isMatch ? `${PRETTY.front} ${PRETTY.back}  ·  ${FRIEND.front} ${FRIEND.back}` : ''}
         word={isMatch ? undefined : { hanzi: card.front, pinyin: card.pinyin, meaning: card.back, simple: card.simple }}
         onContinue={() => setStatus('idle')}
-        onCheck={previewKey === 'word-build' && !isChecked ? () => buildCheck.current?.() : undefined}
-        showCheck={previewKey === 'word-build'}
-        isCheckDisabled={previewKey === 'word-build' ? !buildReady : status === 'idle'}
+        onCheck={needsCheck && !isChecked ? () => buildCheck.current?.() : undefined}
+        showCheck={needsCheck}
+        isCheckDisabled={needsCheck ? !buildReady : status === 'idle'}
         showContinueOnWrong
         onBreakdown={isMatch ? undefined : noop}
         activeBook={book}

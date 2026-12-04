@@ -12,12 +12,16 @@ import type { QuizTypeId } from '../../utils/vocabulary/quizDirector';
 import { SAMPLE_BOOKS } from '../../data/books';
 import { PracticeModeDock, PRACTICE_ACTIVITIES } from './components/PracticeModeDock';
 import { ActivityPracticeHeader } from './components/ActivityPracticeHeader';
-import { PracticeDockSlotProvider, type SessionStats } from '../../features/practice';
+import { PracticeDockSlotProvider, SessionNextStepProvider, StreakMoment, type SessionStats } from '../../features/practice';
+import { localDay, streakMomentDue } from '../../utils/srs/profileStats';
+import { studyTimes } from '../../utils/srs/reviewEvents';
 import { ActivityScreens } from './components/ActivityScreens';
 import { usePracticeDockLayout } from './components/practiceDockLayout';
 import { useActivityStudyParts, usePracticeScreenReady } from './hooks';
 import { usePracticeDataReady } from './hooks/usePracticeDataReady';
 import { useStudyMaterials } from './hooks/useStudyMaterials';
+import { useLessonNextStep } from './hooks/useLessonNextStep';
+import { useReviewNextStep } from './hooks/useReviewNextStep';
 import type { Flashcard } from '../../data/flashcards';
 
 interface ActivityModalsProps {
@@ -34,6 +38,8 @@ interface ActivityModalsProps {
   isShellOverlayOpen: boolean;
   onOpenGrammarPart?: (partId: string | string[], pageId?: string) => void;
   onOpenLessonReadings?: (lessonIds: number[]) => void;
+  /** Opens the next extra review round in this window (false: no words left for one); `types` are the quiz types the round before used ([] = Mixed). */
+  onReviewMore?: (types: QuizTypeId[] | null) => boolean;
   /** False when the lazy-load fallback window was already on screen, so the modal skips its own fade. */
   animateIn?: boolean;
 }
@@ -41,7 +47,7 @@ interface ActivityModalsProps {
 const NO_LESSONS: number[] = [];
 
 export function ActivityModals({
-  activeActivity,
+  activeActivity: requestedActivity,
   setActiveActivity,
   activeBookId: selectedBookId,
   selectedLessons: savedLessons,
@@ -49,10 +55,21 @@ export function ActivityModals({
   isShellOverlayOpen,
   onOpenGrammarPart,
   onOpenLessonReadings,
+  onReviewMore,
   animateIn = true,
 }: ActivityModalsProps) {
   const activities = PRACTICE_ACTIVITIES;
-  const race = useAppStore(state => state.racePlaying ? state.race?.selection : null);
+  // A switch inside a session waits for the new screen's code; until then the whole window (screen, header, stats)
+  // stays on the old activity. Letting the old screen leave first left AnimatePresence with no child for a moment,
+  // and it could then drop the new one: a blank window. A failed load switches too, to offer its retry.
+  const screen = usePracticeScreenReady(requestedActivity);
+  const [shownActivity, setShownActivity] = useState(requestedActivity);
+  const canSwitch = !shownActivity || !requestedActivity || screen.ready || Boolean(screen.error);
+  if (canSwitch && shownActivity !== requestedActivity) setShownActivity(requestedActivity);
+  const activeActivity = canSwitch ? requestedActivity : shownActivity;
+
+  // A race or a challenge link brings its own quiz: book, lessons and parts.
+  const race = useAppStore(state => state.racePlaying ? state.race?.selection : state.challengePlaying ? state.challenge?.selection : null);
   const activeBookId = race ? race.book ?? 1 : selectedBookId;
   const raceSelection = race;
   const selectedLessons = useMemo(() => raceSelection ? Object.keys(raceSelection.lessons).map(Number) : savedLessons, [raceSelection, savedLessons]);
@@ -87,7 +104,6 @@ export function ActivityModals({
 
   // ONE readiness owner for opening a practice session: screen chunk + deck (+ future gates such
   // as fonts). Warm or fast opens go straight to content; slow ones show one loader only while waiting.
-  const screen = usePracticeScreenReady(resolvedActivity);
   const data = usePracticeDataReady(deckCards, isPracticeSession && !isLoadingDeck);
   // The first cards' characters: their font slices must be loaded so no glyph swaps after reveal.
   const firstCardsText = !isPracticeSession || isLoadingDeck ? '' : deckCards.slice(0, 6).map((card) => card.front).join('');
@@ -101,7 +117,7 @@ export function ActivityModals({
   const hadLoader = useRef(false);
   if (phase === 'loading') hadLoader.current = true;
   if (phase === 'ready') hasRevealed.current = true;
-  if (!activeActivity) { hasRevealed.current = false; hadLoader.current = false; }
+  if (!activeActivity || screen.error) { hasRevealed.current = false; hadLoader.current = false; }
   // Switching modes inside a session never falls back to a loader or a blank frame.
   const showContent = phase === 'ready' || hasRevealed.current;
   const isSessionLoading = isPracticeSession && !showContent;
@@ -141,19 +157,20 @@ export function ActivityModals({
   // Cards done's shuffled top card and the round's stats; live only while the quiz they lead into is the activity.
   const [quizTypes, setQuizTypes] = useState<QuizTypeId[] | null>(null);
   const [sessionStats, setSessionStats] = useState<SessionStats | null>(null);
+  /** Leaving early on the day study raised the streak: the streak moment plays first, then the window closes. */
+  const [streakExit, setStreakExit] = useState<ReturnType<typeof streakMomentDue>>(null);
   // Continue on a saved quiz arrives with the types it was left in (skips the picker).
   if (!quizTypes && activeActivity === 'quiz') {
     const resumed = peekQuizTypes();
     if (resumed) setQuizTypes(resumed);
   }
-  if (quizTypes && activeActivity !== 'quiz') setQuizTypes(null);
+  const leavesQuiz = activeActivity !== 'quiz' && requestedActivity !== 'quiz';
+  if (quizTypes && leavesQuiz) setQuizTypes(null);
   // The stash is for one launch: gone once the quiz took it (or the window closed).
   useEffect(() => { if (!activeActivity || quizTypes) stashQuizTypes(null); }, [activeActivity, quizTypes]);
-  if (sessionStats && activeActivity !== 'quiz') setSessionStats(null);
+  if (sessionStats && leavesQuiz) setSessionStats(null);
   const dockAutoHide = useAppStore(state => state.dockAutoHide);
   const dockLayout = usePracticeDockLayout(useAppStore(state => state.dockStyle));
-  const activeQuizMode = useAppStore(state => state.activeQuizMode);
-  const setActiveQuizMode = useAppStore(state => state.setActiveQuizMode);
 
   const insetClassName = hasDock ? dockLayout.insetClassName : '';
   // The bottom dock publishes its measured height as `--dock-inset` on this body; the screens sit above it, so they centre in the free area.
@@ -183,6 +200,7 @@ export function ActivityModals({
   const {
     onPartContinue,
     partContinueLabel,
+    selectedStudyPartIds,
   } = useActivityStudyParts({
     activeBookId,
     selectedLessons,
@@ -192,11 +210,35 @@ export function ActivityModals({
     onOpenGrammarPart,
   });
 
+  // After a lesson quiz the end screen offers one fitting next step: Sentences, or another practice mode.
+  const lessonNextStep = useLessonNextStep({
+    enabled: isLessonPartFocused && !race && Boolean(activeActivity),
+    bookId: activeBookId,
+    lessonId: selectedLessons[0] ?? null,
+    partIds: selectedStudyPartIds,
+    cards: deckCards,
+    onPractice: setActiveActivity,
+  });
+  // After today's review: "Review 10 more", for the same quiz types as this round.
+  const pickedTypesRef = useRef<QuizTypeId[] | null>(null);
+  const reviewNextStep = useReviewNextStep(isReviewSession && Boolean(activeActivity), () => {
+    if (!onReviewMore?.(quizTypes ?? pickedTypesRef.current)) handleClose();
+  });
+  const nextStep = reviewNextStep ?? lessonNextStep;
+
   const activityLabel = activeActivity === 'create-card'
     ? 'Create a card'
     : `${activities.find((activity) => activity.id === resolvedActivity)?.label ?? 'Study'} practice`;
 
   const handleClose = () => {
+    const store = useAppStore.getState();
+    const streak = streakExit || race ? null : streakMomentDue(studyTimes(store.reviewEvents, store.reviewArchive), store.streakCelebratedDay, Date.now());
+    if (streak) {
+      store.setStreakCelebratedDay(localDay(new Date()));
+      setStreakExit(streak);
+      return;
+    }
+    setStreakExit(null);
     previousActivityRef.current = null;
     setActiveActivity(null);
     if (isReviewMode) {
@@ -244,6 +286,7 @@ export function ActivityModals({
                 data-dock-bottom={reservesDock ? '' : undefined}
                 className={cn('relative flex flex-1 flex-col overflow-hidden', hadLoader.current && 'animate-in fade-in duration-200', insetClassName)}
               >
+              <SessionNextStepProvider value={nextStep}>
               <PracticeDockSlotProvider isVertical={dockLayout.isVertical} laneRef={reservesDock ? bodyRef : undefined}>
                 <ActivityPracticeHeader
                   resolvedActivity={resolvedActivity}
@@ -264,7 +307,6 @@ export function ActivityModals({
                   isReviewMode={isReviewSession}
                   isLibraryMode={effectiveLibraryMode}
                   isIndependentStudy={isIndependentStudy}
-                  activeQuizMode={race ? 'choices' : activeQuizMode}
                   direction={direction}
                   onClose={handleClose}
                   onWritingClose={handleWritingClose}
@@ -275,6 +317,7 @@ export function ActivityModals({
                   quizFirstId={deckCards[0]?.id}
                   sessionDeck={sessionDeckRef.current}
                   quizTypes={quizTypes}
+                  onPickQuizTypes={(types) => { pickedTypesRef.current = types; }}
                   sessionStats={race ? null : sessionStats}
                   onStartQuiz={(types, stats) => {
                     setQuizTypes(types);
@@ -290,15 +333,10 @@ export function ActivityModals({
                   {showDock && (
                     <PracticeModeDock
                       value={resolvedActivity as (typeof PRACTICE_ACTIVITIES)[number]['id']}
-                      quizMode={activeQuizMode}
                       layout={dockLayout}
                       insetRef={reservesDock ? bodyRef : undefined}
                       autoHide={dockAutoHide}
                       studyItems={studyItems}
-                      onSelectQuizMode={(mode) => {
-                        setActiveQuizMode(mode);
-                        setActiveActivity('quiz');
-                      }}
                       onChange={(nextActivity) => {
                         if (isReviewSession && nextActivity === 'flashcards') {
                           setActiveActivity('flashcards-review');
@@ -312,6 +350,13 @@ export function ActivityModals({
                   )}
                 </AnimatePresence>
               </PracticeDockSlotProvider>
+              </SessionNextStepProvider>
+              </div>
+            )}
+
+            {streakExit && (
+              <div className="absolute inset-0 z-activity bg-ui-practice-canvas animate-in fade-in duration-200">
+                <StreakMoment streak={streakExit.streak} week={streakExit.week} rests={streakExit.rests} todayIndex={streakExit.todayIndex} onContinue={handleClose} />
               </div>
             )}
 

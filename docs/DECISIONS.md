@@ -10,6 +10,30 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-01 — The cloud voice's daily limit is counted in the database, and refuses when it can't count
+
+- Chosen: the server takes each new clip from `take_speech_allowance` before asking Azure, replacing a count in R2 that was read before and written after. No answer from the counter means no new clip (before: it let the clip through).
+- Reason: requests sent together all saw the same old count, so one account could use up the shared free month in an hour or so. A refusal costs the device's voice for a few minutes on new text; an empty month costs everyone the voice until it resets. A Durable Object would have been a hosting change. Failed clips stay counted, because a way to give one back would be open to learners too. Limits (owner, 2026-12-01): 16,000 Azure characters a day for the app, so 31 full days stay under the free 500,000, and 5,000 a learner, so one account can't use up the day.
+- Affects: `server/speech.ts`, `supabase/migrations/20261201120000_speech_allowance.sql`, `tests/unit/speechServer.test.ts`, `tests/e2e/speech.spec.ts`, `supabase/tests/speech_allowance.sql`.
+
+### 2026-11-21 — A word-build tile says the character itself
+
+- Chosen: a quiz word-build tile plays the character's own sound, not the tone changes that only happen inside the word: 你 nǐ in 你好, 一 yī, 不 bù, 西 xī in 東西, 服 fú in 衣服, 兒 ér in 一點兒; a particle that is only ever neutral (了 le) keeps it. The word decides only when the character has a different reading there (行 háng in 銀行, 長 zhǎng in 長大, 好 hào in 愛好). The book's recording of the character comes first, then the recorded syllable. Every tile of every course word (6,543 across Books 1–4) has a recording, so no tile needs a synthetic voice. A wrong-answer tile says the main reading of the character (中 zhōng, 長 cháng, 和 hé; the course reading first), so every tile in a word-build has a sound.
+- Reason: owner, 2026-11-21: a tile is one character, so a changed tone on it is confusing; just say the character unless the pronunciation is different. 326 tiles were silent before because only a word-exact reading was allowed.
+- Affects: `src/screens/quiz/utils/wordBuildAudio.ts`, `tests/unit/wordBuildAudio.test.ts`.
+
+### 2026-11-16 — A cloud voice says Chinese that has no recording
+
+- Chosen: Chinese text without a recording is said by Azure Speech (Taiwan voices the owner picked by ear: HsiaoChen, and YunJhe as the male voice), through `POST /api/speech`. Each text is made once, on the first tap by any learner, stored, and served as a file after that; the device keeps what it played. The browser's own voice is now the fallback behind it, and still reads English. Dictionary words added to a folder, silent until now because a voice must not guess their reading, are said with the card's pinyin sent to the voice as Bopomofo; a word whose pinyin cannot be spelled that way stays silent. A recording always comes first, and a card that has a recording is still never swapped for a synthetic voice.
+- Reason: the owner only has audio for the books; device voices differ on every device and are poor on a Mac, and cards made from the dictionary had no sound. Generating files by hand for every word does not scale. The free tier (500,000 characters a month, which stops instead of billing) covers a course whose words are 2–4 characters, because nothing is ever made twice. The Edge endpoint removed on 2026-10-18 was the same voices through an unofficial door.
+- Affects: `server/speech.ts`, `shared/speechKey.ts`, `src/services/audio/cloudSpeech.ts`, `src/services/audioService.ts`, `src/utils/pinyin/bopomofo.ts`, `server/wrangler*.jsonc`, `docs/API_SPEC.md`, `tests/unit/{speechServer,cloudSpeechPlayback}.test.ts`.
+
+### 2026-11-16 — Every dictionary entry carries word types
+
+- Chosen: the word types cover all 116,509 readings, not only the learner words. No open dataset has Pleco-level word types (Pleco's are licensed), so open data does the easy part and AI the rest: proper names (capitalised pinyin) are tagged Name and words Wiktionary lists only as a noun are tagged N by rule, then a Sonnet helper scans those for exceptions; every other reading is tagged by Sonnet helpers from plain-text batches (`posBatches.ts --all`, answers checked by `tagPos.ts --answers`). `checkPos.ts` flags disagreements, Opus helpers review the flags plus a 2% sample (`reviewPos.ts --prepare` / `--answers`), and `collectPos.ts --merge` keeps the readings reviewed earlier. Four-character idioms are Ph whatever their role in a sentence; languages, weekdays, festivals, religions and currencies are N, not Name. Search rows read their word type from the search index (an eighth tuple element), so a search loads no word-type shards; only rows the index leaves out fall back to the pack. The phone's common-words slice drops that element to stay under its budget.
+- Reason: the owner wanted every word to show its word types, efficiently and at high quality. Against the owner's reviewed tags Sonnet matched about as often as Opus (about 95%) and the noun rule matched 96.5%; the review changed 0.6% of the random sample. With the pack six times larger, one shard per search row would have cost a phone's first searches about 2 MB.
+- Affects: `scripts/dictionary/{extractWiktionary,posBatches,tagPos,reviewPos,collectPos,buildSearchIndex}.ts`, `shared/dictionarySearch.ts`, `src/services/dictionaryEngine.ts`, `scripts/performance/studyPacks.ts`, `content/dictionary/posTags.json`, `public/data/{dictionary-pos,search}/`.
+
 ### 2026-11-14 — The site runs on Cloudflare Workers; the dictionary runs on the device
 
 - Chosen:

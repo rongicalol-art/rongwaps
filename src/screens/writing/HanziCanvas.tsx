@@ -2,6 +2,8 @@ import React, { useRef, useEffect, useCallback, useState } from 'react';
 import type HanziWriterType from 'hanzi-writer';
 import { DESIGN_TOKENS } from '../../data/designTokens';
 import { loadHanziCharacterData } from '../../services/contentAssetService';
+import { ActionButton } from '../../lib/widgets';
+import { debugLogger } from '../../utils/debug/debugLogger';
 import { resolveDesignTokenColor } from '../../utils/browser/resolveDesignTokenColor';
 
 type HanziWriterModule = typeof HanziWriterType;
@@ -32,6 +34,8 @@ export function HanziCanvas({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [writer, setWriter] = useState<HanziWriterInstance | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const isAnimatingRef = useRef(false);
 
   const onCompleteRef = useRef(onComplete);
@@ -48,6 +52,7 @@ export function HanziCanvas({
   useEffect(() => {
     if (!containerRef.current) return;
     let canceled = false;
+    setLoadFailed(false);
     const resolvedStrokeColor = resolveDesignTokenColor(accentHex, '#0284C7');
     const resolvedDangerColor = resolveDesignTokenColor(DESIGN_TOKENS.color.feedback.danger, '#FF4B4B');
     const resolvedOutlineColor = resolveDesignTokenColor(DESIGN_TOKENS.color.border, '#C3C8CC');
@@ -55,7 +60,7 @@ export function HanziCanvas({
     let currentWriter: HanziWriterInstance | null = null;
 
     // Load hanzi-writer on first use so it is code-split out of the main bundle.
-    import('hanzi-writer').then(({ default: HanziWriter }) => {
+    Promise.all([import('hanzi-writer'), loadHanziCharacterData(char)]).then(([{ default: HanziWriter }, strokes]) => {
       if (canceled || !containerRef.current) return;
       containerRef.current.innerHTML = '';
       const writerInstance = HanziWriter.create(containerRef.current, char, {
@@ -75,9 +80,7 @@ export function HanziCanvas({
         delayBetweenStrokes: 180,
         strokeFadeDuration: 250,
         leniency: 1.5,
-        charDataLoader: (requestedChar, onLoad, onError) => {
-          loadHanziCharacterData(requestedChar).then(onLoad).catch(onError);
-        },
+        charDataLoader: () => strokes,
       });
 
       currentWriter = writerInstance;
@@ -102,6 +105,9 @@ export function HanziCanvas({
       }
 
       setWriter(writerInstance);
+    }).catch((error) => {
+      debugLogger.error('App', `Writing strokes unavailable for ${char}`, error);
+      if (!canceled) setLoadFailed(true);
     });
 
     return () => {
@@ -111,7 +117,7 @@ export function HanziCanvas({
         currentWriter.cancelQuiz();
       }
     };
-  }, [accentHex, char, size]);
+  }, [accentHex, char, size, loadAttempt]);
 
   useEffect(() => {
     if (!writer) return;
@@ -203,10 +209,12 @@ export function HanziCanvas({
         className="absolute inset-0 overflow-hidden rounded-feature bg-ui-surface border-0 border-b-[length:var(--depth-lg)] border-b-ui-border shadow-ambient-sm"
       >
         {/* Background Grid Lines (Tiánzìgé format) */}
-        <div className="absolute inset-x-0 inset-y-0 pointer-events-none flex items-center justify-center opacity-30">
-          <div className="w-full h-[2px] border-t-2 border-dashed border-ui-muted" />
-          <div className="absolute h-full w-[2px] border-l-2 border-dashed border-ui-muted" />
-        </div>
+        {!loadFailed && (
+          <div className="absolute inset-x-0 inset-y-0 pointer-events-none flex items-center justify-center opacity-30">
+            <div className="w-full h-[2px] border-t-2 border-dashed border-ui-muted" />
+            <div className="absolute h-full w-[2px] border-l-2 border-dashed border-ui-muted" />
+          </div>
+        )}
       </div>
       <div 
         ref={containerRef} 
@@ -215,6 +223,15 @@ export function HanziCanvas({
         className="absolute inset-0 z-10"
         style={{ touchAction: 'none' }} // Prevents browser scroll while drawing
       />
+      {loadFailed && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3">
+          <span className="font-chinese leading-none text-ui-ink-strong" style={{ fontSize: size * 0.4 }}>{char}</span>
+          <p role="status" className="text-sm font-bold text-ui-muted">The strokes didn&apos;t load</p>
+          <ActionButton variant="secondary" size="sm" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
+            Try again
+          </ActionButton>
+        </div>
+      )}
     </div>
   );
 }

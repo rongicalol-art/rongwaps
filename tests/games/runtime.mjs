@@ -51,6 +51,10 @@ export class Lobby extends BaseLobby {
   runAlarm() { return this.alarm(); }
   async failListings(enabled) { await this.ctx.storage.put('fixture-listing-outage', enabled); }
   async failMentions(enabled) { await this.ctx.storage.put('fixture-mention-outage', enabled); }
+  /** Turns the privacy update on before its date (kept in SQLite so it survives a wake). */
+  async openSocialUpdate() { this.ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS fixture_social_open (x)'); this.fixtureOpenFlag = true; }
+  // The test decides when the privacy update starts, whatever today's date is.
+  updateOpen() { return (this.fixtureOpenFlag ??= this.ctx.storage.sql.exec("SELECT 1 FROM sqlite_master WHERE name='fixture_social_open'").toArray().length > 0); }
   async partyMention(uid, notice) {
     if (await this.ctx.storage.get('fixture-mention-outage')) throw new Error('Synthetic mention outage');
     return super.partyMention(uid, notice);
@@ -76,6 +80,7 @@ export default { async fetch(request, env, ctx) {
     else if (action === 'recover') await stub.failListings(false);
     else if (action === 'mentionfail') await stub.failMentions(true);
     else if (action === 'mentionrecover') await stub.failMentions(false);
+    else if (action === 'socialopen') await stub.openSocialUpdate();
     else await stub.runAlarm();
     return Response.json({ok:true});
   }
@@ -97,6 +102,19 @@ const sockets = [];
 let keepAlive;
 async function control(path) { const response = await mf.dispatchFetch('https://games.test' + path); assert.equal(response.status, 200, await response.text()); }
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+/**
+ * Daily limits count by UTC day, so a check that runs across midnight would get a fresh allowance. `needMs` is the check's longest
+ * possible run (each `until` gives up after 10 s); closer to midnight than that, wait it out, pinging so idle sockets stay open.
+ */
+async function clearOfMidnight(needMs) {
+  const left = 86_400_000 - Date.now() % 86_400_000;
+  if (left >= needMs) return;
+  const end = Date.now() + left + 1000;
+  while (Date.now() < end) {
+    for (const socket of sockets) try { socket.send('ping'); } catch { /* Already closed. */ }
+    await delay(Math.min(20_000, end - Date.now()));
+  }
+}
 async function until(condition) { const end = Date.now() + 10_000; while (!condition()) { assert.ok(Date.now() < end, 'Timed out'); await delay(20); } }
 async function post(path, user, extra = {}) {
   const response = await mf.dispatchFetch('https://games.test' + path, { method: 'POST', headers: { Origin: origin, Authorization: 'Bearer ' + await token(user), 'Content-Type': 'application/json' },
@@ -175,6 +193,22 @@ try {
   const alice = await open('/lobby/socket', 'lobby', (await post('/lobby', 'alice')).ticket);
   let bob = await open('/lobby/socket', 'lobby', (await post('/lobby', 'bob')).ticket);
   await until(() => last(alice, 'me') && last(bob, 'me'));
+  // Renewing the sign-in over the open socket: the account's own fresh token keeps it connected; another
+  // account's token (or a forged one) ends it, like a failed ticket request would.
+  {
+    const renewer = await open('/lobby/socket', 'lobby', (await post('/lobby', 'renewer')).ticket);
+    await until(() => last(renewer, 'me'));
+    send(renewer, { t: 'auth', jwt: await token('renewer') });
+    send(renewer, { t: 'here', l: 777, a: 'cards', show: true });
+    await until(() => last(renewer, 'counts')?.v['777']?.n === 1);
+    assert.equal(renewer.closed, null, 'a valid renewal keeps the connection');
+    const thief = await open('/lobby/socket', 'lobby', (await post('/lobby', 'thief')).ticket);
+    await until(() => last(thief, 'me'));
+    send(thief, { t: 'auth', jwt: await token('renewer') });
+    await until(() => thief.closed === 4002);
+    renewer.socket.close(1000, 'done');
+    await until(() => renewer.closed !== null);
+  }
   send(alice, { t: 'here', l: 101, a: 'cards', show: true });
   send(bob, { t: 'here', l: 101, a: 'lesson', show: true });
   await until(() => last(bob, 'counts')?.v['101']?.n === 2 && last(bob, 'people')?.v.length === 2);
@@ -228,6 +262,50 @@ try {
   send(alice, { t: 'sub', online: true, chat: 0 });
   await until(() => last(alice, 'history')?.l === 0);
   assert.ok(last(alice, 'history').v.some(line => line.t === 'Global hello'));
+
+  // Class chat: a visible writer's lines carry their lesson, a hidden writer's don't. History brings the reader's
+  // read spot and how many lines from others came after it; `read` moves it forward, never past the newest line.
+  assert.equal(last(alice, 'history').v.find(line => line.t === 'Global hello').w, undefined, 'hidden writers get no lesson tag');
+  await delay(1100);
+  send(alice, { t: 'say', l: 0, text: 'Tagged hello' });
+  await until(() => last(bob, 'msg')?.m.t === 'Tagged hello');
+  const tagged = last(bob, 'msg').m;
+  assert.equal(tagged.w, 101, 'a visible writer’s line carries their lesson');
+  const reopenClassChat = async () => {
+    bob = await open('/lobby/socket', 'lobby', (await post('/lobby', 'bob')).ticket);
+    send(bob, { t: 'sub', online: false, chat: 0 });
+    await until(() => last(bob, 'history')?.l === 0);
+    return last(bob, 'history');
+  };
+  let classChat = await reopenClassChat();
+  assert.equal(classChat.r, 0, 'no read spot yet');
+  assert.equal(classChat.n, classChat.v.filter(line => line.u !== 'bob' && line.t).length, 'unread counts only others’ lines');
+  assert.ok(classChat.n >= 1);
+  send(bob, { t: 'read', id: tagged.id + 1000 });
+  await delay(100);
+  classChat = await reopenClassChat();
+  assert.equal(classChat.r, tagged.id, 'the read spot stops at the newest line');
+  assert.equal(classChat.n, 0);
+  send(bob, { t: 'read', id: 1 });
+  await delay(100);
+  classChat = await reopenClassChat();
+  assert.equal(classChat.r, tagged.id, 'the read spot only moves forward');
+  // @everyone marks the line for every reader, a few times a day per account.
+  await clearOfMidnight(60_000); // 5 waits of up to 10 s and 3.3 s of pauses
+  const herald = await open('/lobby/socket', 'lobby', (await post('/lobby', 'herald')).ticket);
+  send(herald, { t: 'sub', online: false, chat: 0 });
+  await until(() => last(herald, 'history')?.l === 0);
+  for (const n of [1, 2, 3]) {
+    send(herald, { t: 'say', l: 0, text: `@everyone hello ${n}`, all: true });
+    await until(() => last(alice, 'msg')?.m.t === `@everyone hello ${n}`);
+    assert.equal(last(alice, 'msg').m.a, 1);
+    await delay(1100);
+  }
+  send(herald, { t: 'say', l: 0, text: '@everyone hello 4', all: true });
+  await until(() => last(herald, 'error')?.message.startsWith('@everyone works 3 times'));
+  await delay(150);
+  assert.notEqual(last(alice, 'msg').m.t, '@everyone hello 4', 'the fourth @everyone is refused');
+  herald.socket.close();
   send(alice, { t: 'sub', online: true, chat: 101 });
   send(bob, { t: 'sub', online: false, chat: 101 });
 
@@ -269,6 +347,20 @@ try {
   await until(() => last(modern, 'people')?.v.some(person => person.u === 'alice' && person.a === 'test'));
   await until(() => last(quiet, 'people')?.l === 101 && last(quiet, 'people').v.some(person => person.u === 'alice'));
   assert.equal(last(quiet, 'people').v.find(person => person.u === 'alice').a, 'lesson', 'an older client never gets an activity it cannot name');
+  // v: 4 clients get face photos in their own frame; count updates then carry none, and older clients keep theirs inline.
+  const slim = await open('/lobby/socket', 'lobby', (await post('/lobby', 'slim')).ticket);
+  send(slim, { t: 'sub', online: false, chat: null, v: 4 });
+  send(modern, { t: 'here', l: 101, a: 'lesson', show: true, i: 'https://lh3.googleusercontent.com/modern' });
+  await until(() => last(slim, 'photos')?.v.modern === 'https://lh3.googleusercontent.com/modern');
+  await until(() => last(slim, 'counts')?.v['101']?.f.some(person => person.u === 'modern'));
+  assert.ok(Object.values(last(slim, 'counts').v).every(entry => entry.f.every(person => !person.i)) && last(slim, 'counts').f.every(person => !person.i), 'slim count updates carry no photo address');
+  await until(() => last(modern, 'counts')?.v['101']?.f.find(person => person.u === 'modern')?.i === 'https://lh3.googleusercontent.com/modern');
+  assert.ok(!modern.frames.some(frame => frame.t === 'photos'), 'older clients get photos inside counts, as before');
+  const photoFrames = slim.frames.filter(frame => frame.t === 'photos').length;
+  send(slim, { t: 'here', l: 104, a: 'lesson', show: true });
+  await until(() => last(slim, 'counts')?.v['104']?.n === 1);
+  assert.equal(slim.frames.filter(frame => frame.t === 'photos').length, photoFrames, 'a count change does not resend the photos');
+  slim.socket.close(1000);
   modern.socket.close(1000);
   send(alice, { t: 'here', l: 101, a: 'cards', show: true });
   quiet.socket.close(1000);
@@ -280,8 +372,12 @@ try {
   await until(() => host.state);
   assert.deepEqual(host.state.selection, { book: 1, lessons: { 1: [1, 2] }, types: ['meaning'] });
   await until(() => last(bob, 'rooms')?.v.some(room => room.code === created.code));
+  // The announcement goes to the class chat, tagged with the room's lesson.
+  send(bob, { t: 'sub', online: false, chat: 0 });
+  const roomCard = () => bob.frames.flatMap(frame => frame.t === 'msg' ? [frame.m] : frame.t === 'history' && frame.l === 0 ? frame.v : []).find(line => line.r?.code === created.code);
+  await until(roomCard);
+  assert.equal(roomCard().w, 101);
   send(bob, { t: 'sub', online: false, chat: 101 });
-  await until(() => [...bob.frames].some(frame => frame.t === 'msg' && frame.m.r?.code === created.code));
   send(alice, { t: 'invite', to: ['bob'], code: created.code });
   await until(() => last(alice, 'error')?.message.includes('offline'));
   assert.ok(!last(bob, 'invite'), 'hidden users get no invites and look offline');
@@ -468,9 +564,10 @@ try {
   assert.equal((await blockRows.exec('SELECT count(*) AS n FROM blocks'))[0].n, 0, 'unblocking removes the pair');
 
   // Daily limits: chat lines past today's allowance are refused with their own message.
+  await clearOfMidnight(15_000); // 1 wait of up to 10 s
   const dailyRow = (await blockRows.exec('SELECT data FROM chat_rate WHERE uid=?', 'dave'))[0];
   const daily = JSON.parse(dailyRow.data);
-  await blockRows.exec('UPDATE chat_rate SET data=? WHERE uid=?', JSON.stringify({ ...daily, n: 300, at: 0, times: [] }), 'dave');
+  await blockRows.exec('UPDATE chat_rate SET data=? WHERE uid=?', JSON.stringify({ ...daily, d: Math.floor(Date.now() / 86_400_000), n: 300, at: 0, times: [] }), 'dave');
   send(dave, { t: 'say', l: 305, text: 'one too many' });
   await until(() => last(dave, 'error'));
   assert.match(last(dave, 'error').message, /today/);
@@ -578,6 +675,55 @@ try {
   const revision = otherHost.state.revision;
   otherHost.socket.send('ping'); await delay(100);
   assert.equal(otherHost.state.revision, revision);
+
+  // The privacy update: private-message pings, the long class chat loaded 50 at a time, and forgetting an account.
+  const fran = await open('/lobby/socket', 'lobby', (await post('/lobby', 'fran')).ticket);
+  let gus = await open('/lobby/socket', 'lobby', (await post('/lobby', 'gus')).ticket);
+  await until(() => last(fran, 'me') && last(gus, 'me'));
+  send(fran, { t: 'sub', online: false, chat: 0, v: 3 }); send(gus, { t: 'sub', online: false, chat: 0, v: 3 });
+  await until(() => last(fran, 'history')?.l === 0 && last(gus, 'history')?.l === 0);
+  send(fran, { t: 'dm', to: 'gus' }); send(gus, { t: 'older', before: 1e9 });
+  await delay(150);
+  assert.ok(!last(gus, 'dm') && !last(gus, 'older'), 'nothing new before the privacy update');
+  await control('/__test/lobby/main/socialopen');
+  send(fran, { t: 'dm', to: 'gus' });
+  await until(() => last(gus, 'dm')?.from === 'fran');
+  send(fran, { t: 'dm', to: 'fran' });
+  await delay(150);
+  assert.ok(!last(fran, 'dm'), 'no ping to yourself');
+  await lobbySql.exec("WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x<120) INSERT INTO chat(lesson,uid,name,color,text,ts) SELECT 0,'seed','Seed','blue','page ' || x,? FROM n", Date.now());
+  gus.socket.close(1000, 'reopen');
+  gus = await open('/lobby/socket', 'lobby', (await post('/lobby', 'gus')).ticket);
+  send(gus, { t: 'sub', online: false, chat: 0, v: 3 });
+  await until(() => last(gus, 'history')?.l === 0);
+  const newest = last(gus, 'history');
+  assert.equal(newest.v.length, 50); assert.equal(newest.more, true, 'the class chat keeps more than 50 lines');
+  send(gus, { t: 'older', before: newest.v[0].id });
+  await until(() => last(gus, 'older'));
+  assert.equal(last(gus, 'older').v.length, 50);
+  assert.ok(last(gus, 'older').v.at(-1).id < newest.v[0].id && last(gus, 'older').more);
+  // Lines from someone you blocked don't use up the unread count: 120 hidden lines, then 3 from a classmate.
+  send(gus, { t: 'read', id: (await lobbySql.exec("SELECT MIN(id) AS id FROM chat WHERE uid='seed'"))[0].id - 1 }); await delay(150);
+  send(gus, { t: 'blocks', v: ['seed'] });
+  await until(() => last(gus, 'history')?.v.length === 0);
+  await lobbySql.exec("WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x<3) INSERT INTO chat(lesson,uid,name,color,text,ts) SELECT 0,'kim','Kim','blue','hi ' || x,? FROM n", Date.now());
+  gus.socket.close(1000, 'reopen');
+  gus = await open('/lobby/socket', 'lobby', (await post('/lobby', 'gus')).ticket);
+  send(gus, { t: 'blocks', v: ['seed'] }); send(gus, { t: 'sub', online: false, chat: 0, v: 3 });
+  await until(() => last(gus, 'history')?.l === 0 && last(gus, 'history').v.length === 3);
+  assert.equal(last(gus, 'history').n, 3, 'blocked lines are skipped before the unread cap');
+  send(fran, { t: 'say', l: 0, text: 'remember me' });
+  await until(() => last(gus, 'msg')?.m.t === 'remember me');
+  // Forgetting removes only the sender's own data: a block someone made on them stays, and so do today's limits.
+  send(fran, { t: 'blocks', v: ['hal'] }); send(gus, { t: 'blocks', v: ['seed', 'fran'] });
+  for (let i = 0; i < 50 && (await lobbySql.exec("SELECT COUNT(*) AS n FROM blocks WHERE other='fran' OR uid='fran'"))[0].n < 2; i++) await delay(20);
+  send(fran, { t: 'forget' });
+  await until(() => fran.closed !== null);
+  assert.equal((await lobbySql.exec("SELECT COUNT(*) AS n FROM chat WHERE uid='fran'"))[0].n, 0, 'a deleted account’s lines are gone');
+  assert.equal((await lobbySql.exec("SELECT COUNT(*) AS n FROM blocks WHERE uid='fran'"))[0].n, 0, 'its own blocks are gone');
+  assert.equal((await lobbySql.exec("SELECT COUNT(*) AS n FROM blocks WHERE uid='gus' AND other='fran'"))[0].n, 1, 'a block on it stays');
+  assert.ok((await lobbySql.exec("SELECT COUNT(*) AS n FROM daily WHERE uid='fran'"))[0].n > 0, 'its limits for today stay');
+  gus.socket.close(1000, 'done');
 
   // Presence loss, expired auth leases, and data retention are cleaned without client cooperation.
   await control('/__test/lobby/main/age');
@@ -743,10 +889,11 @@ try {
   assert.ok(chatHistory.some(message => message.i && message.u.startsWith('load-')), `chat history decorates online senders with their profile photos: ${JSON.stringify(chatHistory.slice(0, 2))}`);
   assert.equal((await lobbySql.exec('SELECT COUNT(*) AS n FROM chat WHERE lesson=101'))[0].n, Math.min(50, previousChatRows + userCount));
   {
-    const overflow = await post('/lobby', 'overflow');
-    const rejected = await mf.dispatchFetch('https://games.test/lobby/socket', { headers: { Origin: origin, Upgrade: 'websocket', 'Sec-WebSocket-Protocol': `lobby, ticket.${overflow.ticket}` } });
-    assert.equal(rejected.status, 503, 'the connection past capacity is rejected without disturbing existing users');
-    await rejected.text();
+    const rejected = await mf.dispatchFetch('https://games.test/lobby', { method: 'POST', headers: { Origin: origin, Authorization: 'Bearer ' + await token('overflow'), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'overflow', color: 'jade' }) });
+    assert.equal(rejected.status, 503, 'a learner past capacity is refused before a ticket is made, without disturbing existing users');
+    assert.equal((await rejected.json()).error, 'Study together is full. Try again shortly.');
+    assert.ok((await post('/lobby', students[0].id)).ticket, 'a learner who is already connected can still reconnect');
     console.log(JSON.stringify({ stage: 'capacity', admitted: userCount, rejectedStatus: rejected.status }));
   }
   const reconnectAt = performance.now();

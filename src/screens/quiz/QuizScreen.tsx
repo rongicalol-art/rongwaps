@@ -1,19 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { useActivityDataLoader } from '../../hooks/useActivityDataLoader';
 import { QuizChoices } from './QuizChoices';
 import { cancelQuizLaunch } from './quizShuffle';
 import { QuizMixed } from './QuizMixed';
-import { QuizTyping } from './QuizTyping';
+import { useCountsAsDailyReview, useReviewDistractors } from '../../hooks/useDailyReview';
 import { useAppStore } from '../../store/useAppStore';
 import { getDeckIdentityKey } from '../../utils/lesson/lessonPartSelection';
 import { quizSessionKey } from '../../utils/srs/resumeState';
-import type { QuizMode } from '../../types/models';
 import type { SessionStats } from '../../features/practice';
-import type { QuizTypeId } from '../../utils/vocabulary/quizDirector';
+import { wordsForQuizTypes, type QuizTypeId } from '../../utils/vocabulary/quizDirector';
 import { QuizTypePicker, type QuizPickerEntrance } from '../flashcard';
 import type { Flashcard } from '../../data/flashcards';
-import { useRaceQuiz } from '../../features/social';
+import { useChallengeQuiz, useRaceQuiz } from '../../features/social';
 import { usePracticeHeaderRegistration } from '../../hooks/usePracticeHeaderRegistration';
 
 interface QuizScreenProps {
@@ -24,13 +22,14 @@ interface QuizScreenProps {
   onClose?: () => void;
   onContinue?: () => void;
   continueLabel?: string;
-  mode?: QuizMode;
   /** Picked on Cards done ([] = Mixed): the mixed quiz plans only these types. Null when opened another way. */
   quizTypes?: readonly QuizTypeId[] | null;
   /** The flashcard round this quiz follows; Session complete merges it with the quiz result. */
   sessionStats?: SessionStats | null;
   /** The review deck snapshot stays available after the daily review is marked complete. */
   sessionDeck?: Flashcard[];
+  /** Hears the types picked on this screen's own picker. */
+  onPickTypes?: (types: QuizTypeId[]) => void;
 }
 
 /** The picker is not a round yet: the header keeps only its close button instead of the flashcards' leftover count. */
@@ -47,17 +46,24 @@ export function QuizScreen({
   onClose,
   onContinue,
   continueLabel,
-  mode = 'choices',
   quizTypes = null,
   sessionStats = null,
   sessionDeck,
+  onPickTypes,
 }: QuizScreenProps) {
-  const race = useRaceQuiz();
+  // A race or a challenge link plays a shared quiz: its own deck, types and seed.
+  const raceQuiz = useRaceQuiz();
+  const challengeQuiz = useChallengeQuiz();
+  const race = raceQuiz ?? challengeQuiz;
   const raceSelection = race?.selection;
   const raceParts = useMemo(() => raceSelection ? Object.fromEntries(Object.entries(raceSelection.lessons).map(([lesson, parts]) => [`${raceSelection.book ?? 1}:${lesson}`, parts])) : undefined, [raceSelection]);
   const { cards: loadedCards, deckCards, isLoading } = useActivityDataLoader(activeBookId, selectedLessons, !race && isReviewDeck, !race && isLibraryDeck, true, raceParts);
   const cards = race ? deckCards : isReviewDeck && sessionDeck?.length ? sessionDeck : loadedCards;
   const libraryActiveFolder = useAppStore((state) => state.libraryActiveFolder);
+  // Today's review: answers count toward the daily goal, and wrong answers come from more than the few due words.
+  const daily = useCountsAsDailyReview(!race && isReviewDeck);
+  const reviewOptions = useReviewDistractors(!race && isReviewDeck, cards);
+  const review = { daily, logsAsDaily: !race && isReviewDeck, extraCards: reviewOptions ?? undefined };
   const launchCleanup = useRef<number | undefined>(undefined);
   useEffect(() => {
     window.clearTimeout(launchCleanup.current);
@@ -68,7 +74,9 @@ export function QuizScreen({
   /** Picked on Cards done, or here: opened from the quiz button, the mixed quiz asks first. */
   const [chosen, setPicked] = useState<readonly QuizTypeId[] | null>(quizTypes);
   // A quiz race skips the picker: the room chose the types, and every player shares its seed.
-  const picked = race ? race.types : chosen;
+  // Types carried over from the review round before may fit none of these words: then the picker asks again.
+  const fits = useMemo(() => !isReviewDeck || !chosen || cards.length === 0 || wordsForQuizTypes(cards, chosen).length > 0, [cards, chosen, isReviewDeck]);
+  const picked = race ? race.types : fits ? chosen : null;
   // The picker appears plainly: no morph out of the dock button, no sliding tiles.
   const entrance: QuizPickerEntrance = { kind: 'none' };
 
@@ -83,72 +91,56 @@ export function QuizScreen({
   // The quiz never shares the flashcards' saved place: its own key, and each pick keeps its own progress.
   const quizKey = quizSessionKey(sessionKey);
   const mixedKey = race ? race.sessionKey : picked?.length ? `${sessionKey}|types:${picked.join('+')}` : quizKey;
-  const mixed = mode === 'choices' && quizFormat === 'mixed';
+  const mixed = quizFormat === 'mixed';
 
 
-  if (isLoading) {
+  if (isLoading || reviewOptions === null) {
     return null;
   }
 
   return (
     <div className="absolute inset-0 z-content bg-transparent w-full flex flex-col overflow-hidden">
       <div className="flex-1 w-full mx-auto relative px-0 flex flex-col">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={mode}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.1 }}
-            className="absolute inset-0 z-content flex flex-col bg-transparent overflow-hidden"
-          >
-            {mode === 'choices' && picked ? (
-              <QuizMixed
-                activeBookId={activeBookId}
-                cards={cards}
-                sessionKey={mixedKey}
-                types={picked}
-                seed={race?.seed}
-                sessionStats={sessionStats}
-                onEnd={onClose || (() => {})}
-                onContinue={onContinue}
-                continueLabel={continueLabel}
-              />
-            ) : mixed ? (
-              <div className="absolute inset-0 pt-12">
-                <div className="relative h-full">
-                  <PickerHeader />
-                  <QuizTypePicker
-                    entrance={entrance}
-                    deck={cards}
-                    summary={selectedLessons.length > 1 ? `${selectedLessons.length} lessons · ${cards.length} words` : undefined}
-                    onStart={setPicked}
-                  />
-                </div>
+        <div className="absolute inset-0 z-content flex flex-col bg-transparent overflow-hidden">
+          {picked ? (
+            <QuizMixed
+              activeBookId={activeBookId}
+              cards={cards}
+              sessionKey={mixedKey}
+              types={picked}
+              seed={race?.seed}
+              shareable={!race && !isLibraryDeck && !isReviewDeck}
+              {...review}
+              sessionStats={sessionStats}
+              onEnd={onClose || (() => {})}
+              onContinue={onContinue}
+              continueLabel={continueLabel}
+            />
+          ) : mixed ? (
+            <div className="absolute inset-0 pt-12">
+              <div className="relative h-full">
+                <PickerHeader />
+                <QuizTypePicker
+                  entrance={entrance}
+                  deck={cards}
+                  summary={selectedLessons.length > 1 ? `${selectedLessons.length} lessons · ${cards.length} words` : undefined}
+                  onStart={(types) => { setPicked(types); onPickTypes?.(types); }}
+                />
               </div>
-            ) : mode === 'choices' ? (
-              <QuizChoices
-                activeBookId={activeBookId}
-                cards={cards}
-                sessionKey={quizKey}
-                sessionStats={sessionStats}
-                onEnd={onClose || (() => {})}
-                onContinue={onContinue}
-                continueLabel={continueLabel}
-              />
-            ) : (
-              <QuizTyping
-                activeBookId={activeBookId}
-                cards={cards}
-                sessionKey={`${sessionKey}:typing`}
-                sessionStats={sessionStats}
-                onEnd={onClose || (() => {})}
-                onContinue={onContinue}
-                continueLabel={continueLabel}
-              />
-            )}
-          </motion.div>
-        </AnimatePresence>
+            </div>
+          ) : (
+            <QuizChoices
+              activeBookId={activeBookId}
+              cards={cards}
+              {...review}
+              sessionKey={quizKey}
+              sessionStats={sessionStats}
+              onEnd={onClose || (() => {})}
+              onContinue={onContinue}
+              continueLabel={continueLabel}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

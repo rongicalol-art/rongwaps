@@ -92,7 +92,7 @@ async function pruneAudioCachePass(): Promise<void> {
       // Known entries need no MP3 reads. Previously each batch reread up to
       // 150 MB of recordings even when the cache was below its byte cap.
       let size = metadata[i]?.size;
-      if (!Number.isFinite(size) || size <= 0) {
+      if (typeof size !== 'number' || !Number.isFinite(size) || size <= 0) {
         const response = await cache.match(request);
         size = Number(response?.headers.get('Content-Length')) || (response ? (await response.blob()).size : 0);
         if (typeof indexedDB !== 'undefined') await set(metaKey(names[i]), { size, lastAccessed: metadata[i]?.lastAccessed ?? 0 });
@@ -167,7 +167,7 @@ export function publicAudioUrl(fileName: string): string | null {
 
   const env = (import.meta as ImportMeta & { env?: { DEV?: boolean; VITE_BOOK2_AUDIO_LOCAL?: string } }).env;
   if (env?.DEV === true && env.VITE_BOOK2_AUDIO_LOCAL === 'true'
-    && /^B2-(?:0[1-9]|1[0-6])-[12]-1\.mp3$/.test(fileName)) {
+    && /^B2-(?:0[1-9]|1[0-6])-[12]-[12]\.mp3$/.test(fileName)) {
     return resolveRequestUrl(`/audio/book2/${encodeURIComponent(fileName)}`);
   }
 
@@ -226,8 +226,24 @@ export async function readCachedAudioBlob(fileName: string, allowStale = true): 
   try { return await Promise.race([read, deadline]); } finally { clearTimeout(timer!); }
 }
 
+/** Keeps a downloaded recording for later sessions; best-effort, never awaited by playback. */
+export function storeAudioBlob(fileName: string, blob: Blob): void {
+  blobCachedAt.set(blob, Date.now());
+  void getAudioFileCache().then((cache) => {
+    if (!cache) return;
+    return cache.put(audioFileCacheRequest(fileName), new Response(blob, { headers: {
+      'Content-Type': blob.type || 'audio/mpeg', 'Content-Length': String(blob.size), 'X-Audio-Cached-At': String(Date.now()),
+    } })).then(() => touchAudioMeta(fileName, blob.size)).then(schedulePruneAudioCache);
+  }).catch(() => {});
+}
+
+/** Recordings found too large to keep in memory this session: asking again would only download their headers again. */
+const tooLargeToKeep = new Set<string>();
+const TOO_LARGE = 'Recording exceeds download limit';
+
 export async function fetchAudioBlob(fileName: string, signal?: AbortSignal): Promise<Blob> {
   if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+  if (tooLargeToKeep.has(fileName)) throw new Error(TOO_LARGE);
   let flight = inFlightBlobFetches.get(fileName);
   if (!flight) {
     const controller = new AbortController();
@@ -255,7 +271,11 @@ export async function fetchAudioBlob(fileName: string, signal?: AbortSignal): Pr
             continue;
           }
           if (!response.ok || response.status === 206) throw new Error(`Failed to fetch complete audio: ${response.status}`);
-          if (Number(response.headers.get('Content-Length')) > MAX_AUDIO_MEMORY_BYTES) throw new Error('Recording exceeds download limit');
+          if (Number(response.headers.get('Content-Length')) > MAX_AUDIO_MEMORY_BYTES) {
+            tooLargeToKeep.add(fileName);
+            void response.body?.cancel().catch(() => {});
+            throw new Error(TOO_LARGE);
+          }
           const blob = await response.blob();
           if (!isUsableAudioBlob(blob) || blob.size > MAX_AUDIO_MEMORY_BYTES) throw new Error('Invalid audio response');
           downloaded = blob;
@@ -267,13 +287,7 @@ export async function fetchAudioBlob(fileName: string, signal?: AbortSignal): Pr
       }
       if (!downloaded) throw new Error('Audio download failed');
       const blob = downloaded;
-      blobCachedAt.set(blob, Date.now());
-      void getAudioFileCache().then((cache) => {
-        if (!cache) return;
-        return cache.put(audioFileCacheRequest(fileName), new Response(blob, { headers: {
-          'Content-Type': blob.type || 'audio/mpeg', 'Content-Length': String(blob.size), 'X-Audio-Cached-At': String(Date.now()),
-        } })).then(() => touchAudioMeta(fileName, blob.size)).then(schedulePruneAudioCache);
-      }).catch(() => {});
+      storeAudioBlob(fileName, blob);
       return blob;
     })();
     const promise = Promise.race([work, aborted]);

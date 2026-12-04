@@ -25,6 +25,7 @@ import { debugLogger } from '../utils/debug/debugLogger';
 import { reportStorageFailure } from '../services/errorReporting';
 import { migrateLegacyLessonSelection } from '../utils/lesson/lessonPartSelection';
 import { migrateLegacyStores } from '../utils/sync/legacyStoreMigration';
+import { EMPTY_REVIEW_ARCHIVE, validReviewArchive } from '../utils/srs/reviewEvents';
 import {
   createAuthSlice,
   AUTH_PERSISTED_KEYS,
@@ -157,6 +158,31 @@ let pendingWrite: { name: string; value: unknown } | null = null;
 let pendingWriteLastValue: unknown | null = null;
 let persistTimer: ReturnType<typeof setTimeout> | null = null;
 
+/**
+ * Two tabs (or the installed app and a browser tab) each hold their own copy of this store and save it whole,
+ * so without this the last one to save silently erased what the other had saved. Each save is announced; a tab
+ * that hears another tab's save loads that saved state, unless it has an unsaved change of its own (then its
+ * own save follows within a second and the other tab loads that). A hidden tab waits until it is shown, except
+ * when it is about to save: its copy is older than the save it heard (a sync pull in a background tab, say), so
+ * it loads that save instead of writing its old copy over the tab the learner is using.
+ */
+const tabChannel = typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('rongwaps-storage') : null;
+(tabChannel as { unref?: () => void } | null)?.unref?.();
+let otherTabSaved = false;
+let adopting = false;
+
+const isHidden = () => typeof document !== 'undefined' && document.visibilityState !== 'visible';
+
+function adoptOtherTabState(evenIfHidden = false): void {
+  if (!otherTabSaved || adopting || (!evenIfHidden && isHidden())) return;
+  otherTabSaved = false;
+  if (pendingWrite) return;
+  adopting = true;
+  // A save heard while loading is loaded next, so a shown tab never keeps an unloaded save behind its learner's changes.
+  void Promise.resolve(useAppStore.persist.rehydrate()).catch(() => {}).finally(() => { adopting = false; adoptOtherTabState(); });
+}
+if (tabChannel) tabChannel.onmessage = () => { otherTabSaved = true; adoptOtherTabState(); };
+
 function flushPendingPersist(): void {
   if (persistTimer) {
     clearTimeout(persistTimer);
@@ -165,6 +191,8 @@ function flushPendingPersist(): void {
   const pending = pendingWrite;
   if (!pending) return;
   pendingWrite = null;
+  // Queued before this hidden tab heard a newer save from another tab: that save wins, so load it instead.
+  if (otherTabSaved && isHidden()) { adoptOtherTabState(true); return; }
 
   if (typeof indexedDB === 'undefined') return;
   pendingWriteLastValue = pending.value;
@@ -172,7 +200,7 @@ function flushPendingPersist(): void {
   // progress lives only in memory (localSaveFailed) until a write lands again.
   void Promise.resolve()
     .then(() => set(pending.name, pending.value))
-    .then(() => setLocalSaveFailed(false), (error: unknown) => {
+    .then(() => { tabChannel?.postMessage('saved'); setLocalSaveFailed(false); }, (error: unknown) => {
       // Forget the failed value so the next store change retries the write.
       if (pendingWriteLastValue === pending.value) pendingWriteLastValue = null;
       debugLogger.error('Sync', 'IndexedDB write failed; progress is only in memory', error);
@@ -191,6 +219,7 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') flushPendingPersist();
+      else adoptOtherTabState();
     });
   }
 }
@@ -233,6 +262,9 @@ const idbStorage: PersistStorage<Partial<AppState>> = {
       };
 
       type StoredVal = { state?: Record<string, unknown>; version?: number } | null | undefined;
+      // State just loaded from another tab's save is already on disk: remember it, don't write it back.
+      if (adopting) { pendingWriteLastValue = value; return; }
+      if (otherTabSaved && pendingWrite === null && isHidden()) { adoptOtherTabState(true); return; }
       if (isValueEqual(value, pendingWriteLastValue as StoredVal) && pendingWrite === null) return;
       if (isValueEqual(value, pendingWrite?.value as StoredVal)) return;
 
@@ -319,14 +351,26 @@ const PERSISTED_RECORD_KEYS = [
   'deckExclusions',
   'progressResetSeen',
   'wordConfusions',
+  'sentencesRead',
   'lessonTests',
+  'lessonTestLast',
   'lessonDoneMarks',
 ] as const;
 
 function sanitizePersistedState(state: Record<string, unknown>): Record<string, unknown> {
   const cleaned = { ...state };
-  // Retired social preference: discard saved blocks from older clients.
+  // Retired preferences and standalone Pinyin practice (now a quiz type): discard or redirect safely.
   delete cleaned.blockedUsers;
+  delete cleaned.activeQuizMode;
+  if (cleaned.activeActivity === 'pinyin') {
+    cleaned.activeActivity = null;
+    cleaned.practiceContext = null;
+  }
+  if (cleaned.lastActivity === 'pinyin') cleaned.lastActivity = 'quiz';
+  // Without this device's saved words their sync starting point would read as "all removed here": drop it too.
+  if (!Array.isArray(cleaned.favorites) && cleaned.syncCheckpoint && typeof cleaned.syncCheckpoint === 'object') {
+    cleaned.syncCheckpoint = { ...cleaned.syncCheckpoint, favorites: undefined };
+  }
   for (const key of PERSISTED_ARRAY_KEYS) {
     if (key in cleaned && !Array.isArray(cleaned[key])) {
       debugLogger.warn('Sync', `Persisted "${key}" was not an array; using an empty list.`, cleaned[key]);
@@ -340,10 +384,24 @@ function sanitizePersistedState(state: Record<string, unknown>): Record<string, 
       cleaned[key] = {};
     }
   }
+  if ('reviewArchive' in cleaned && !validReviewArchive(cleaned.reviewArchive)) {
+    debugLogger.warn('Sync', 'Persisted review archive was malformed; starting it empty.', cleaned.reviewArchive);
+    cleaned.reviewArchive = EMPTY_REVIEW_ARCHIVE;
+  }
   const attempt = cleaned.lessonTestAttempt as { plan?: { items?: unknown } } | null | undefined;
   if (attempt !== undefined && attempt !== null && !Array.isArray(attempt?.plan?.items)) {
     debugLogger.warn('Sync', 'Persisted lesson test attempt was malformed; dropping it.', attempt);
     cleaned.lessonTestAttempt = null;
+  }
+  // The last finished test per lesson: drop an entry that isn't a plan with items and its answers.
+  const last = cleaned.lessonTestLast as Record<string, { plan?: { items?: unknown }; answers?: unknown } | null> | undefined;
+  if (last && typeof last === 'object') {
+    for (const [key, entry] of Object.entries(last)) {
+      if (!entry || typeof entry !== 'object' || !Array.isArray(entry.plan?.items) || !entry.answers || typeof entry.answers !== 'object') {
+        debugLogger.warn('Sync', `Persisted last lesson test "${key}" was malformed; dropping it.`, entry);
+        cleaned.lessonTestLast = Object.fromEntries(Object.entries(cleaned.lessonTestLast as Record<string, unknown>).filter(([other]) => other !== key));
+      }
+    }
   }
   return cleaned;
 }

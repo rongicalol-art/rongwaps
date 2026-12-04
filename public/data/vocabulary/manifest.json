@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": "8a3e31f4e1d4b698",
-  "generatedAt": "2026-11-10T02:47:31.306Z",
-  "totalCount": 4064,
+  "version": "f309ef80f9990a8e",
+  "generatedAt": "2026-11-26T15:08:24.106Z",
+  "totalCount": 4067,
   "books": [
     {
       "bookId": 1,
@@ -15,15 +15,15 @@
       "bookId": 2,
       "count": 967,
       "path": "/data/vocabulary/book-2.json",
-      "sha256": "2cc62773f82622d44359ac107b41a6172d738b681867a985cc422996ac7bb217",
-      "bytes": 389866
+      "sha256": "f5182eb0d412237d883ee14e1b139ffe46f37d91dbe81d2f2d14d97dba0e16e6",
+      "bytes": 444496
     },
     {
       "bookId": 3,
-      "count": 1019,
+      "count": 1022,
       "path": "/data/vocabulary/book-3.json",
-      "sha256": "eae8d56e10280bf07fae6a919ca4ee825ee87715bf86579910a6c9e68439a8b7",
-      "bytes": 629806
+      "sha256": "345570967a101841ac1fe01b30f314aaaf811ba8ecacc135c0eb89e773c849bf",
+      "bytes": 631825
     },
     {
       "bookId": 4,

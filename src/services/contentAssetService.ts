@@ -1,4 +1,5 @@
 import type { CharacterJson } from 'hanzi-writer';
+import { lookupCharacterStrokes } from './contentPacks';
 
 const jsonCache = new Map<string, unknown>();
 const jsonRequests = new Map<string, Promise<unknown>>();
@@ -10,6 +11,8 @@ const HANZI_CDN_SOURCES = [
   'https://raw.githubusercontent.com/chanind/hanzi-writer-data/master/data',
 ] as const;
 
+const SOURCE_TIMEOUT_MS = 8_000;
+
 export async function loadJsonAsset<T>(url: string): Promise<T> {
   const cached = jsonCache.get(url);
   if (cached !== undefined) return cached as T;
@@ -17,7 +20,8 @@ export async function loadJsonAsset<T>(url: string): Promise<T> {
   const pending = jsonRequests.get(url);
   if (pending) return pending as Promise<T>;
 
-  const request = fetch(url).then(async (response) => {
+  // A source that never answers must not leave a blank square: give up and try the next one.
+  const request = fetch(url, { signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS) }).then(async (response) => {
     if (!response.ok) {
       throw new Error(`Asset request failed (${response.status})`);
     }
@@ -40,7 +44,11 @@ export function loadHanziCharacterData(character: string): Promise<CharacterJson
   if (existing) return existing;
 
   const request = (async () => {
-    // Public, versioned stroke data from open CDNs: edge-cached, kept by the browser, ~3 kB per character.
+    // Our own pack first: every course character, with the forms and stroke order taught in Taiwan.
+    const own = await lookupCharacterStrokes(character);
+    if (own) return own;
+
+    // Open CDNs (mainland forms) for rare dictionary characters, and when our pack cannot be reached.
     const encodedCharacter = encodeURIComponent(character);
     let lastError: unknown;
 

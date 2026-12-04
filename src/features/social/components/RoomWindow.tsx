@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ActionButton, AppIcon, Avatar, Drawer, IconActionButton, PlayfulNavIcon, SegmentedControl, ToggleSwitch, WorkspaceWindow, type PlayfulNavIconName } from '../../../lib/widgets';
 import { LOCKED_BOOK_LESSON_TITLES, SAMPLE_LESSONS } from '../../../data/books';
 import { useAppStore } from '../../../store/useAppStore';
+import { partyUnread } from '../../../store/slices/socialSlice';
+import { useModalFocus } from '../../../hooks/useModalFocus';
 import { useProfileAvatar } from '../../../hooks/useProfileAvatar';
 import { RACE_BOOKS } from '../../../../shared/courseAccess';
 import { MAX_PLAYERS, RACE_TYPES, socialColor, type RacePlayer, type RaceSelection, type RaceSnapshot, type RaceType } from '../../../../shared/quizRace';
@@ -168,16 +170,32 @@ function Results({ race, me }: { race: RaceSnapshot; me: string | null }) {
 
 /** The quiz room: seats, then Words, Quiz type and Open room, then Start. Guests see it read-only. */
 export function RoomWindow({ race }: { race: RaceSnapshot }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Focus starts on the window itself: on Leave room, Enter or Space would leave it. Escape leaves before or after a
+  // race, never while the learner waits for the others to finish.
+  const modalFocus = useModalFocus({ containerRef: ref, initialFocusRef: ref, isActive: true, onEscape: race.phase === 'lobby' || race.phase === 'results' ? leaveRace : undefined });
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // Escape closes an open word tooltip first (its own listener does that).
+    if (event.key === 'Escape' && document.querySelector('[data-sentence-word-tooltip]')) return;
+    // Escape while writing a message leaves the box; a second Escape leaves the room.
+    if (event.key === 'Escape' && event.target instanceof HTMLInputElement && !event.defaultPrevented && !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) {
+      event.preventDefault();
+      event.stopPropagation();
+      ref.current?.focus();
+      return;
+    }
+    modalFocus.onKeyDown(event);
+  };
   const me = useAppStore((state) => state.socialMe);
   const myPhoto = useProfileAvatar();
   const [sheet, setSheet] = useState<'words' | 'types' | null>(null);
   const [seat, setSeat] = useState<string | null>(null);
-  const [tab, setTab] = useState<'party' | 'chat'>('party');
-  useEffect(() => {
-    if (tab !== 'chat') return;
-    useAppStore.getState().setSocial({ socialReadingParty: race.code });
-    return () => { if (useAppStore.getState().socialReadingParty === race.code) useAppStore.getState().setSocial({ socialReadingParty: null }); };
-  }, [race.code, tab]);
+  const tab = useAppStore(state => state.socialReadingParty === race.code ? 'chat' : 'party');
+  const setTab = (next: 'party' | 'chat') => useAppStore.getState().setSocial({ socialReadingParty: next === 'chat' ? race.code : null });
+  const chatUnread = useAppStore(partyUnread);
+  useEffect(() => () => {
+    if (useAppStore.getState().socialReadingParty === race.code) useAppStore.getState().setSocial({ socialReadingParty: null });
+  }, [race.code]);
   const status = useAppStore(state => state.raceStatus);
   const live = status === 'live';
   const isHost = race.hostId === me;
@@ -199,7 +217,7 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
       ? <div className="grid gap-2.5">{isHost && race.prepareError !== 'content-mismatch' && <ActionButton fullWidth size="lg" onClick={() => raceSend({ type: 'rematch' })}>Play again</ActionButton>}<ActionButton fullWidth size="lg" variant="secondary" onClick={leaveRace}>Back to lesson</ActionButton></div>
       : null;
   return (
-    <WorkspaceWindow role="dialog" aria-modal="true" aria-label="Quiz room" layer="window" tone="practice">
+    <WorkspaceWindow ref={ref} role="dialog" aria-modal="true" aria-label="Quiz room" tabIndex={-1} onKeyDown={handleKeyDown} layer="window" tone="practice">
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="mx-auto flex min-h-0 w-full max-w-[35rem] flex-1 flex-col px-4 pb-6 pt-6 md:pt-14">
           <div className="flex items-center gap-3">
@@ -207,7 +225,7 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
             <h1 className="min-w-0 flex-1 truncate text-2xl font-black text-ui-ink-strong">{isHost ? 'Your room' : `${host?.name ?? 'Quiz'}’s room`}</h1>
             <ActionButton size="sm" variant="secondary" onClick={copy} aria-label="Copy invite link" className="gap-1.5 tracking-widest"><AppIcon name="link" size={16} />{race.code}</ActionButton>
           </div>
-          <div className="mt-4 shrink-0"><PanelTabs label="Party" value={tab} onChange={setTab} tabs={[{ id: 'party', label: 'Party' }, { id: 'chat', label: 'Chat' }]} /></div>
+          <div className="mt-4 shrink-0"><PanelTabs label="Party" value={tab} onChange={setTab} tabs={[{ id: 'party', label: 'Party' }, { id: 'chat', label: 'Chat', badge: tab !== 'chat' && chatUnread > 0 ? chatUnread : undefined }]} /></div>
           {tab === 'chat' ? <PartyChatThread /> : <div className="flex min-h-0 flex-1 flex-col overflow-y-auto custom-scrollbar">
           {race.phase === 'lobby' ? (
             <>

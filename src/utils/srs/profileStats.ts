@@ -1,7 +1,7 @@
 import type { DBVocabularyRow } from '../../types/database';
 import type { ReviewEvent } from './reviewEvents';
 
-function localDay(date: Date): string {
+export function localDay(date: Date): string {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }
 function shiftDay(date: Date, offset: number): Date {
@@ -24,23 +24,73 @@ for (const { from, to } of DOWNTIME) {
   for (let day = new Date(from[0], from[1] - 1, from[2]); day <= last; day = shiftDay(day, 1)) downDays.add(localDay(day));
 }
 
-/** Calendar arithmetic (rather than 24h offsets) also handles DST boundaries. */
+/**
+ * The first local day a rest day can cover: the day the rule went live, so streaks lost before it stay lost.
+ * Moving it later than the release would end streaks learners already saw kept.
+ */
+const REST_DAYS_FROM = new Date(2026, 11, 2, 12);
+
+/**
+ * The streak up to `today`, worked out from the study days alone (nothing is stored). Each Monday to Sunday week
+ * has one rest day: a missed day that keeps the streak without adding to it, used by itself on the first day the
+ * learner misses. Two missed days in a row end the streak. Walked forward, so a rest day never moves to a later day.
+ */
+function walkStreak(days: ReadonlySet<string>, first: number, today: Date): { streak: number; rests: ReadonlySet<string> } {
+  let streak = 0;
+  let rests = new Set<string>();
+  let restWeek = '';
+  let rested = false;
+  const end = localDay(today);
+  const start = new Date(first);
+  // Noon: never skipped or repeated by a clock change.
+  for (let day = new Date(start.getFullYear(), start.getMonth(), start.getDate(), 12); ; day = shiftDay(day, 1)) {
+    const key = localDay(day);
+    if (days.has(key)) { streak++; rested = false; }
+    else if (key !== end && !downDays.has(key)) {
+      const week = localDay(shiftDay(day, -((day.getDay() + 6) % 7)));
+      if (streak > 0 && !rested && week !== restWeek && day >= REST_DAYS_FROM) {
+        rests.add(key);
+        restWeek = week;
+        rested = true;
+      } else {
+        streak = 0;
+        rests = new Set();
+        rested = false;
+      }
+    }
+    if (key === end) return { streak, rests };
+  }
+}
+
+/**
+ * Calendar arithmetic (rather than 24h offsets) also handles DST boundaries.
+ * `rests` marks this week's missed days that kept the current streak (see `walkStreak`).
+ */
 export function computeStreak(events: Pick<ReviewEvent, 'reviewedAt'>[], now: number | Date) {
   const today = new Date(now);
-  const days = new Set(events.filter((e) => Number.isFinite(e.reviewedAt) && e.reviewedAt <= +today)
-    .map((e) => localDay(new Date(e.reviewedAt))));
-  const studiedToday = days.has(localDay(today));
-  let cursor = shiftDay(today, studiedToday ? 0 : -1);
-  let streak = 0;
-  for (;;) {
-    const day = localDay(cursor);
-    if (days.has(day)) streak++;
-    else if (!downDays.has(day)) break;
-    cursor = shiftDay(cursor, -1);
+  const days = new Set<string>();
+  let first = +today;
+  for (const { reviewedAt } of events) {
+    if (!Number.isFinite(reviewedAt) || reviewedAt > +today) continue;
+    days.add(localDay(new Date(reviewedAt)));
+    if (reviewedAt < first) first = reviewedAt;
   }
+  const studiedToday = days.has(localDay(today));
+  const { streak, rests } = walkStreak(days, first, today);
   const todayIndex = (today.getDay() + 6) % 7;
   const monday = shiftDay(today, -todayIndex);
-  return { streak, studiedToday, todayIndex, week: Array.from({ length: 7 }, (_, i) => days.has(localDay(shiftDay(monday, i)))) };
+  const weekDays = Array.from({ length: 7 }, (_, i) => localDay(shiftDay(monday, i)));
+  return { streak, studiedToday, todayIndex, week: weekDays.map((day) => days.has(day)), rests: weekDays.map((day) => rests.has(day)) };
+}
+
+/**
+ * The streak moment: today's first study raised the streak and the learner has not been shown it yet.
+ * `celebratedDay` is the `localDay` it was last shown on. Null when there is nothing to celebrate.
+ */
+export function streakMomentDue(events: Pick<ReviewEvent, 'reviewedAt'>[], celebratedDay: string | null, now: number | Date) {
+  const { streak, studiedToday, todayIndex, week, rests } = computeStreak(events, now);
+  if (!studiedToday || celebratedDay === localDay(new Date(now))) return null;
+  return { streak, todayIndex, week, rests };
 }
 
 /** The earliest review that already happened (ms), or null for a new learner. */
@@ -77,20 +127,4 @@ export function lessonProgress(vocabItems: Pick<DBVocabularyRow, 'id'>[], learne
     if (learned.has(id)) entry.known++;
   }
   return progress;
-}
-
-/** Records are ordered oldest first; each word's alternatives newest first. */
-export function topConfusionPairs(confusions: Record<string, string[]>, limit = 3): [string, string][] {
-  const seen = new Set<string>();
-  const pairs: [string, string][] = [];
-  for (const [a, others] of Object.entries(confusions).reverse()) {
-    for (const b of others) {
-      const key = JSON.stringify([a, b].sort());
-      if (a === b || seen.has(key)) continue;
-      seen.add(key);
-      pairs.push([a, b]);
-      if (pairs.length >= limit) return limit > 0 ? pairs : [];
-    }
-  }
-  return pairs;
 }

@@ -11,6 +11,10 @@
     "dev": "NODE_ENV=development tsx server/index.ts",
     "dev:book2-audio": "VITE_BOOK2_AUDIO_LOCAL=true npm run dev",
     "materials": "tsx scripts/dev/materials.ts",
+    "lesson-pages:export": "tsx scripts/content/exportLessonPages.ts",
+    "grammar-pages:export": "tsx scripts/content/exportGrammarPages.ts",
+    "word-lists:export": "tsx scripts/content/exportWordLists.ts",
+    "word-lists:pdf": "tsx scripts/content/exportWordListPdfs.ts",
     "fonts:split": "python3 scripts/fonts/split-chinese-fonts.py",
     "build:site-headers": "tsx scripts/build/siteHeaders.ts",
     "build:precompress": "tsx scripts/build/precompressData.ts",
@@ -26,6 +30,7 @@
     "typecheck": "node --stack-size=6000 node_modules/typescript/lib/tsc.js --noEmit",
     "lint": "eslint src shared tests server scripts games vite.config.ts playwright.config.ts --max-warnings=0",
     "test": "ACCEPTANCE_STRICT=true tsx --test tests/*.test.ts tests/unit/*.test.ts tests/content/*.test.ts tests/pipeline/*.test.ts",
+    "test:built": "BUILT_PAGES=1 tsx --test tests/unit/seoPrerender.test.ts tests/unit/lessonPages.test.ts tests/unit/grammarPages.test.ts tests/unit/wordLists.test.ts",
     "test:e2e": "playwright test",
     "gate": "scripts/release/gate.sh",
     "content:export": "tsx scripts/content/exportAuthoredContent.ts",
@@ -39,6 +44,7 @@
     "audio:book2:download": "node scripts/audio/downloadBook2Tracks.mjs",
     "audio:vocabulary-examples:align": "output/align-venv/bin/python scripts/audio/alignVocabularyExampleAudio.py",
     "audio:sync:r2": "tsx scripts/audio/syncAudioToR2.ts",
+    "strokes:pack": "tsx scripts/strokes/buildStrokePack.ts",
     "font:huninn:vendor": "tsx scripts/assets/vendorHuninn.ts",
     "font:vendor": "tsx scripts/assets/vendorFonts.ts",
     "course-examples:export": "tsx scripts/content/exportCourseExamples.ts",
@@ -111,7 +117,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "1.64.1",
+    "@playwright/test": "1.65.1",
     "@sentry/cli": "3.8.2",
     "@tailwindcss/vite": "^4.1.14",
     "@types/node": "^22.14.0",
@@ -130,6 +136,6 @@
     "typescript-eslint": "^8.65.0",
     "vite": "^6.2.3",
     "vite-plugin-pwa": "^1.3.0",
-    "wrangler": "4.152.0"
+    "wrangler": "4.169.0"
   }
 }

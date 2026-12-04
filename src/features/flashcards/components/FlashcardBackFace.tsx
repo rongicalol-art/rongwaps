@@ -17,6 +17,7 @@ import { TonePinyin, TONE_TEXT_CLASS } from "./TonePinyin";
 import { cn } from "../../../utils/cn";
 import { useFlashcardExtras, useMoreExamples } from "../content/flashcardContent";
 import { useAppStore } from "../../../store/useAppStore";
+import { useChineseLang } from "../../../hooks/useChineseLang";
 
 const PRIMARY_SENSE_COUNT = 2;
 
@@ -49,6 +50,8 @@ export interface FlashcardBackFaceProps {
   showHook?: boolean;
   /** The word's hook, or the character's when the word is one character. */
   hook?: { word: WordHook | null; char: TeachHook | null } | null;
+  /** Question side: everything but the word is out of reach of the keyboard and screen readers. */
+  answerHidden?: boolean;
   /** Word in plain ink; flipping it off eases the word into its tone colour. */
   wordInk?: boolean;
 }
@@ -67,8 +70,10 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
   scrollRef,
   showHook = false,
   hook,
+  answerHidden = false,
   wordInk = false,
 }: FlashcardBackFaceProps) {
+  const chineseLang = useChineseLang();
   const storeSimpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const isSimpleActive = (simpleDefinitions ?? storeSimpleDefinitions) && Boolean(card.simple);
 
@@ -156,8 +161,9 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
   return (
     <div
       ref={scrollRef}
-      tabIndex={0}
-      aria-label="Flashcard answer and example sentences"
+      tabIndex={answerHidden ? -1 : 0}
+      role="group"
+      aria-label={answerHidden ? undefined : 'Flashcard answer and example sentences'}
       onScroll={onScroll}
       className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto overscroll-contain touch-pan-y pt-2 focus-ring sm:pt-3"
     >
@@ -177,6 +183,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
         <div className="my-auto flex w-full flex-col items-center">
           {showPinyin && !stacked && (
             <span
+              inert={answerHidden}
               className={cn(
                 pinyinTextClass,
                 "rw-rise rw-rise-1 text-center",
@@ -209,7 +216,6 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
               const glyph = isHanzi ? (
                 <MemoryHookCharacter
                   char={char}
-                  label={`Open character breakdown for ${char}`}
                   tooltipDisabled={isDragging}
                   onOpen={() => setActiveBreakdown(card.front, hanziIndex)}
                   glyphClassName={cn(
@@ -221,6 +227,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
                 />
               ) : (
                 <span
+                  lang={chineseLang}
                   className={cn(
                     getBackFrontFontSize(frontLength),
                     "px-1 text-ui-muted leading-none font-chinese text-center mt-2",
@@ -235,6 +242,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
               return (
                 <div key={i} className="flex flex-col items-center">
                   <span
+                    inert={answerHidden}
                     className={cn(
                       pinyinTextClass,
                       "rw-rise rw-rise-1 whitespace-nowrap",
@@ -251,6 +259,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
           </div>
           {hasDefinition && (
             <div
+              inert={answerHidden}
               className={cn(
                 "rw-rise rw-rise-2 flex w-full flex-col items-center justify-center px-2",
                 showHook ? "mt-0.5 gap-1.5" : "mt-1 gap-2.5",
@@ -284,6 +293,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
           )}
           {hasDefinition && measureWords.length > 0 && (
             <div
+              inert={answerHidden}
               className={cn(
                 "rw-rise rw-rise-3 flex flex-wrap items-center justify-center gap-2",
                 showHook ? "mt-1.5" : "mt-2",
@@ -309,7 +319,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
                           ·
                         </span>
                       )}
-                      <span className="font-chinese text-ui-ink">
+                      <span lang={chineseLang} className="font-chinese text-ui-ink">
                         {mw.char}
                       </span>
                       <span>{mw.pinyin}</span>
@@ -321,6 +331,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
           )}
           {hasDefinition && moreSenses.length > 0 && !showHook && (
             <div
+              inert={answerHidden}
               className="rw-rise rw-rise-3 mt-3 flex w-full flex-col items-center gap-2"
               onPointerDown={(event) => event.stopPropagation()}
             >
@@ -348,13 +359,13 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
           )}
 
           {showHook && hook && (
-            <div className="rw-rise rw-rise-3 w-full max-w-md sm:max-w-lg pt-2 sm:pt-2.5 pb-0.5 flex flex-col items-center">
+            <div inert={answerHidden} className="rw-rise rw-rise-3 w-full max-w-md sm:max-w-lg pt-2 sm:pt-2.5 pb-0.5 flex flex-col items-center">
               {hook.word ? <WordHookCard hook={hook.word} compact /> : hook.char ? <TeachHookCard hook={hook.char} compact /> : null}
             </div>
           )}
           {(resolvedLoading || primaryExamples.length > 0) && (
             // Same text inset as the example list below (24px phone, 32px wider).
-            <div className={cn("rw-rise rw-rise-3 w-full shrink-0", showHook ? "px-4" : "px-2 sm:px-0")}>
+            <div inert={answerHidden} className={cn("rw-rise rw-rise-3 w-full shrink-0", showHook ? "px-4" : "px-2 sm:px-0")}>
               <FlashcardExamples
                 compact
                 searchTerms={searchTerms}
@@ -369,7 +380,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
       </div>
 
       {restExamples.length > 0 && (
-        <div className={cn("w-full shrink-0", primaryExamples.length > 0 && "border-t-2 border-ui-divider")}>
+        <div inert={answerHidden} className={cn("w-full shrink-0", primaryExamples.length > 0 && "border-t-2 border-ui-divider")}>
           <FlashcardExamples
             searchTerms={searchTerms}
             examples={restExamples}
@@ -380,7 +391,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
         </div>
       )}
       {canShowMore && (
-        <div className="flex w-full shrink-0 flex-col items-center gap-1 px-6 pb-8 pt-1">
+        <div inert={answerHidden} className="flex w-full shrink-0 flex-col items-center gap-1 px-6 pb-8 pt-1">
           <ActionButton variant="quiet" size="sm" loading={loadingMore} loadingLabel="Loading…" onClick={loadMore}>
             Show more examples
           </ActionButton>

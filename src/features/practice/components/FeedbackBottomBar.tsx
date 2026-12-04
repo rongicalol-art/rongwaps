@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { useAppStore } from '../../../store/useAppStore';
-import { ActionButton, AppIcon, IconActionButton, KeyChip } from '../../../lib/widgets';
+import { useChineseLang } from '../../../hooks/useChineseLang';
+import { ActionButton, AppIcon, IconActionButton, KeyChip, type AppIconName } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import { isTappedFocus, watchTaps } from '../../../utils/browser/tappedFocus';
 import { usePracticeDockSlot } from './PracticeDockSlot';
@@ -12,8 +13,9 @@ export interface FeedbackBottomBarProps {
   status: 'idle' | 'correct' | 'wrong';
   correctAnswer?: string;
   pinyin?: string;
-  /** Free-form result content (lesson tests: the sentence, its pinyin and English, and why), shown right or wrong. */
+  /** Free-form result content, shown right or wrong. */
   detail?: React.ReactNode;
+  showResultLabel?: boolean;
   /** The word just practised: shown on a tile after every answer, right or wrong (replaces `correctAnswer`). */
   word?: { hanzi: string; pinyin?: string; meaning: string; simple?: string };
   onContinue: () => void;
@@ -43,6 +45,8 @@ export interface FeedbackBottomBarProps {
   layout?: 'auto' | 'stacked' | 'wide';
   /** The bar's box, so a screen can keep its content clear of it (its height changes with the result). */
   barRef?: React.Ref<HTMLDivElement>;
+  /** A second action beside Continue once the answer shows (lesson tests: open the Script). */
+  secondaryAction?: { label: string; icon: AppIconName; onPress: () => void };
 }
 
 export function FeedbackBottomBar({ 
@@ -50,6 +54,7 @@ export function FeedbackBottomBar({
   correctAnswer, 
   pinyin,
   detail,
+  showResultLabel = true,
   word,
   onContinue, 
   continueLoading = false,
@@ -64,9 +69,11 @@ export function FeedbackBottomBar({
   onRetry,
   layout = 'auto',
   barRef,
+  secondaryAction,
 }: FeedbackBottomBarProps) {
   
   const reduceMotion = useReducedMotion();
+  const chineseLang = useChineseLang();
   const isChecked = status !== 'idle';
   const isCorrect = status === 'correct';
   // WCAG 4.1.3: the checked feedback block mounts with the bar, which screen
@@ -193,7 +200,7 @@ export function FeedbackBottomBar({
                     layout !== 'stacked' && 'lg:min-w-0 lg:flex-1 lg:flex-row lg:items-center lg:gap-5',
                   )}
                 >
-                  <div className={`flex shrink-0 items-center gap-2 text-[18px] font-extrabold sm:text-[20px] ${isCorrect ? 'text-feedback-success-text' : 'text-feedback-danger-text'}`}>
+                  {showResultLabel && <div className={`flex shrink-0 items-center gap-2 text-[18px] font-extrabold sm:text-[20px] ${isCorrect ? 'text-feedback-success-text' : 'text-feedback-danger-text'}`}>
                     <motion.span
                       initial={reduceMotion ? false : { scale: 0.4, rotate: isCorrect ? -12 : 12 }}
                       animate={{ scale: 1, rotate: 0 }}
@@ -203,9 +210,9 @@ export function FeedbackBottomBar({
                       <AppIcon name={isCorrect ? 'check' : 'close'} size={28} />
                     </motion.span>
                     {isCorrect ? 'Correct' : 'Not quite'}
-                  </div>
+                  </div>}
                   {detail ? (
-                    <div className={cn('mt-2 flex min-w-0 flex-col gap-0.5', layout !== 'stacked' && 'lg:mt-0 lg:flex-1 lg:border-l-2 lg:border-ui-divider lg:pl-5')}>
+                    <div className={cn('flex min-w-0 flex-col gap-0.5', showResultLabel && 'mt-2', layout !== 'stacked' && 'lg:mt-0 lg:flex-1', showResultLabel && layout !== 'stacked' && 'lg:border-l-2 lg:border-ui-divider lg:pl-5')}>
                       {detail}
                     </div>
                   ) : word ? (
@@ -221,7 +228,7 @@ export function FeedbackBottomBar({
                         layout !== 'stacked' && 'lg:mx-0 lg:mt-0 lg:min-w-0 lg:flex-1 lg:rounded-none lg:border-l-2 lg:border-ui-divider lg:py-0 lg:pl-5 lg:enabled:hover:bg-transparent',
                       )}
                     >
-                      <span className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong sm:text-4xl">{word.hanzi}</span>
+                      <span lang={chineseLang} className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong sm:text-4xl">{word.hanzi}</span>
                       <span className="flex min-w-0 flex-1 flex-col">
                         {word.pinyin && <span className="text-lg font-extrabold leading-tight text-ui-ink-strong">{numberToToneMarks(word.pinyin)}</span>}
                         <span className="text-base font-bold leading-snug text-ui-muted-strong">{word.simple ?? word.meaning}</span>
@@ -239,7 +246,20 @@ export function FeedbackBottomBar({
 
 
               {(showSkipAction || showContinueAction || showCheckAction || showRetryAction) && (
-                <div className={cn('flex w-full items-center gap-3', isChecked && layout !== 'stacked' && 'lg:w-72 lg:shrink-0')}>
+                <div className={cn('flex w-full items-center gap-3', isChecked && layout !== 'stacked' && (secondaryAction ? 'lg:w-auto lg:min-w-96 lg:shrink-0' : 'lg:w-72 lg:shrink-0'))}>
+                {isChecked && secondaryAction && (
+                  <ActionButton
+                    onClick={secondaryAction.onPress}
+                    variant="secondary"
+                    size="lg"
+                    className="shrink-0 uppercase tracking-wider text-base font-black btn-touch-primary md:text-[17px]"
+                  >
+                    <span className="flex items-center gap-2">
+                      <AppIcon name={secondaryAction.icon} size={20} />
+                      {secondaryAction.label}
+                    </span>
+                  </ActionButton>
+                )}
                 {showSkipAction ? (
                   <ActionButton
                     onClick={onSkip}
@@ -259,11 +279,11 @@ export function FeedbackBottomBar({
                     fullWidth
                     loading={continueLoading}
                     loadingLabel="Playing audio"
-                    className="uppercase tracking-wider text-base font-black btn-touch-primary md:text-[17px]"
+                    className="@container/shortcut uppercase tracking-wider text-base font-black btn-touch-primary md:text-[17px]"
                   >
                     <span className="relative">
                       {isCorrect ? 'Continue' : 'Got it'}
-                      <KeyChip className="border-ui-on-solid/40 text-ui-on-solid/80">Space</KeyChip>
+                      <KeyChip className="@max-[11.25rem]/shortcut:hidden! border-ui-on-solid/40 text-ui-on-solid/80">Space</KeyChip>
                     </span>
                   </ActionButton>
                 ) : showCheckAction ? (

@@ -7,7 +7,6 @@ import { AppIcon, StickyWorkspaceHeader, type StickyWorkspaceHeaderMenuToggle } 
 import { searchVocabulary } from '../../services/vocabularyService';
 import { useAppStore } from '../../store/useAppStore';
 import type { DictionaryListEntry } from '../../types/models';
-import { GlobalPresenceButton } from '../../features/social';
 import { DictionaryAside } from './components/DictionaryAside';
 import { DictionaryResults } from './components/DictionaryResults';
 import { DictionarySearchBar, type SearchMode } from './components/DictionarySearchBar';
@@ -29,7 +28,6 @@ function DictionaryStickyHeader({ menuToggle }: SearchScreenProps) {
     <StickyWorkspaceHeader
       title="Dictionary"
       menuToggle={menuToggle}
-      rightContent={<GlobalPresenceButton />}
     />
   );
 }
