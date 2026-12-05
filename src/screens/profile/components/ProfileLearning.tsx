@@ -42,7 +42,7 @@ export function ProfileStreak({ data }: { data: Data }) {
   return <section className="profile-card profile-streak" aria-label="Study streak">
     <div className="profile-streak-top"><img src={flameArt} alt="" /><b>{data.streak}</b><div><span>day streak</span><small>{data.studiedToday ? 'Kept today' : `Review today to make it ${data.streak + 1}`}</small></div></div>
     <div className="profile-week">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, i) =>
-      <div key={day} className={`profile-day ${data.week[i] ? 'studied' : ''} ${data.rests[i] ? 'rested' : ''} ${data.todayIndex === i ? 'today' : ''}`} aria-label={`${day}${data.week[i] ? ', studied' : data.rests[i] ? ', rest day, streak kept' : ''}${data.todayIndex === i ? ', today' : ''}`}>
+      <div key={day} className={`profile-day ${data.week[i] ? 'studied' : ''} ${data.rests[i] ? 'rested' : ''} ${data.todayIndex === i ? 'today' : ''}`} role="img" aria-label={`${day}${data.week[i] ? ', studied' : data.rests[i] ? ', rest day, streak kept' : ''}${data.todayIndex === i ? ', today' : ''}`}>
         <i>{data.week[i] ? <AppIcon name="check" size={16} /> : data.rests[i] && <AppIcon name="moon" size={17} />}</i>{day[0]}
       </div>)}</div>
   </section>;

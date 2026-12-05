@@ -1,5 +1,6 @@
 import type { Flashcard } from '../../../data/flashcards';
 import { useAudioPending } from '../../../hooks/useAudioPending';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 import { ActionButton, Drawer, SpeakerIcon } from '../../../lib/widgets';
 import { audioService } from '../../../services/audioService';
 import { useAppStore } from '../../../store/useAppStore';
@@ -20,6 +21,7 @@ export function MissedWordsSheet({ open, title, cards, onClose, onReview, zIndex
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const rate = useAppStore((state) => state.pronunciationRate);
   const speaker = useAudioPending();
+  const chineseLang = useChineseLang();
   const leave = (next: () => void) => {
     audioService.stop();
     next();
@@ -44,7 +46,7 @@ export function MissedWordsSheet({ open, title, cards, onClose, onReview, zIndex
               onClick={() => { speaker.claim(card.id); void audioService.playCard(card, rate).catch(() => undefined); }}
               className="flex min-h-15 w-full items-center gap-3 rounded-compact px-2 py-2 text-left transition-colors hover:bg-ui-hover focus-ring-inline"
             >
-              <span className={cn('w-28 shrink-0 font-chinese leading-tight text-ui-ink-strong', Array.from(card.front).length > 4 ? 'text-lg' : 'text-2xl')}>{card.front}</span>
+              <span lang={chineseLang} className={cn('w-28 shrink-0 font-chinese leading-tight text-ui-ink-strong', Array.from(card.front).length > 4 ? 'text-lg' : 'text-2xl')}>{card.front}</span>
               <span className="min-w-0 flex-1">
                 {card.pinyin && <span className="block text-sm font-bold leading-tight text-ui-muted-strong">{card.pinyin}</span>}
                 <span className="block text-sm font-bold leading-snug text-ui-ink">{getCardMeaning(card, simpleDefinitions)}</span>
