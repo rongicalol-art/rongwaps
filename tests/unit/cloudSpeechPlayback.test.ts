@@ -53,9 +53,9 @@ const { authService } = await import('../../src/services/authService');
 const { resetCloudSpeech } = await import('../../src/services/audio/cloudSpeech');
 const { canPlayCard } = await import('../../src/services/audio/recordingFile');
 
-/** Waits until the clip is playing (its blob is loaded and its end is listened for), not a fixed time: a busy test run is slower. */
+/** Waits until the clip is playing (its blob loaded, play() called, its end listened for), not a fixed time: a busy test run is slower. */
 async function playing(audio: FakeAudio) {
-  for (const end = Date.now() + 5_000; !(audio.src.startsWith('blob:') && audio.onended); ) {
+  for (const end = Date.now() + 5_000; !(audio.src.startsWith('blob:') && !audio.paused && audio.onended); ) {
     if (Date.now() > end) throw new Error('the clip never started');
     await new Promise((resolve) => setTimeout(resolve, 5));
   }
