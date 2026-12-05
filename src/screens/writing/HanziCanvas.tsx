@@ -222,6 +222,7 @@ export function HanziCanvas({
         ref={containerRef} 
         role="group"
         aria-label={`Draw the Chinese character ${char} using its stroke order`}
+        aria-hidden={loadFailed || undefined}
         className="absolute inset-0 z-10"
         style={{ touchAction: 'none' }} // Prevents browser scroll while drawing
       />
