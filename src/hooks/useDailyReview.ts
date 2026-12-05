@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Flashcard } from '../data/flashcards';
 import { resolveReviewCards } from '../services/activityDeckFetcher';
 import { fetchAllVocabularyPacks } from '../services/contentPacks';
@@ -27,24 +27,49 @@ export function prepareExtraReview(): boolean {
   return true;
 }
 
-/** How many words the next extra round can ask (up to 10). 0 until the words' cards are found: some may be deleted. */
+interface ExtraReviewCheck {
+  /** Words whose cards were looked up. */
+  checked: ReadonlySet<string>;
+  /** Those whose cards exist (the rest were deleted). */
+  found: ReadonlySet<string>;
+}
+
+const NOTHING_CHECKED: ExtraReviewCheck = { checked: new Set(), found: new Set() };
+
+/**
+ * How many words the next extra round can ask (up to 10). Words that fall due during the round count too, and only
+ * those are looked up, so an answer never sets off a new lookup. 0 until the words' cards are found: some may be deleted.
+ */
 export function useExtraReviewCount(enabled: boolean): number {
   const srsData = useAppStore((state) => (enabled ? state.srsData : null));
   const plan = useAppStore((state) => (enabled ? state.dailyReviewPlan : null));
-  const [available, setAvailable] = useState<ReadonlySet<string> | null>(null);
+  const [check, setCheck] = useState(NOTHING_CHECKED);
+  // Recomputed after each answer (srsData changes), so the end screen sees the words due by then.
+  const ids = useMemo(() => (srsData ? extraReviewIds(srsData, plan) : []), [plan, srsData]);
+  const uncheckedKey = useMemo(() => ids.filter((id) => !check.checked.has(id)).join(','), [check, ids]);
+  // A lookup still running when the round's words change (an answer) still counts, and isn't asked twice;
+  // one from before a reset doesn't count.
+  const resetsRef = useRef(0);
+  const pendingRef = useRef(new Set<string>());
   useEffect(() => {
-    if (!enabled) { setAvailable(null); return; }
-    let live = true;
-    const store = useAppStore.getState();
-    resolveReviewCards(extraReviewIds(store.srsData, store.dailyReviewPlan)).then(
-      ({ pool }) => { if (live) setAvailable(new Set(pool.map((card) => card.id))); },
-      () => { /* Their cards can't load (offline): no round to offer. */ },
-    );
-    return () => { live = false; };
-  }, [enabled]);
-  return useMemo(() => (srsData && available
-    ? Math.min(EXTRA_REVIEW_WORDS, extraReviewIds(srsData, plan).filter((id) => available.has(id)).length)
-    : 0), [available, plan, srsData]);
+    if (!enabled) { resetsRef.current += 1; pendingRef.current = new Set(); setCheck(NOTHING_CHECKED); return; }
+    const pending = pendingRef.current;
+    const unchecked = uncheckedKey ? uncheckedKey.split(',').filter((id) => !pending.has(id)) : [];
+    if (unchecked.length === 0) return;
+    const resets = resetsRef.current;
+    unchecked.forEach((id) => pending.add(id));
+    resolveReviewCards(unchecked).then(
+      ({ pool }) => {
+        if (resets !== resetsRef.current) return;
+        setCheck((previous) => ({
+          checked: new Set([...previous.checked, ...unchecked]),
+          found: new Set([...previous.found, ...pool.map((card) => card.id)]),
+        }));
+      },
+      () => { /* Their cards can't load (offline): tried again when the due words change. */ },
+    ).finally(() => unchecked.forEach((id) => pending.delete(id)));
+  }, [enabled, uncheckedKey]);
+  return useMemo(() => Math.min(EXTRA_REVIEW_WORDS, ids.filter((id) => check.found.has(id)).length), [check, ids]);
 }
 
 /** Whether a review deck's answers count toward today's daily review (not an extra round). */
