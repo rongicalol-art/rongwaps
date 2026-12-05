@@ -110,6 +110,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["他們","tāmen","they"], ["明天","míngtiān","tomorrow"], ["去","qù","to go"], ["學校","xuéxiào","school"], "。"],
       pinyin: "Tāmen míngtiān qù xuéxiào.", english: "They are going to school tomorrow." },
+    alsoRight: ["明天他們去學校"],
   },
   "you-meiyou-have-or-not": {
     slug: "you-meiyou-have-or-not", bookId: 1, lessonId: 2,
@@ -741,6 +742,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["明天","míngtiān","tomorrow"], ["我","wǒ","I"], ["會","huì","will",1], ["去","qù","to go"], ["醫院","yīyuàn","hospital"], "。"],
       pinyin: "Míngtiān wǒ huì qù yīyuàn.", english: "Tomorrow I will go to the hospital." },
+    alsoRight: ["我明天會去醫院"],
   },
   "ruguo-jiu-if-then": {
     slug: "ruguo-jiu-if-then", bookId: 1, lessonId: 10,
@@ -756,6 +758,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["要是","yàoshì","if",1], ["你","nǐ","you"], ["忙","máng","busy"], "，", ["就","jiù","then",1], ["不要","búyào","don't (do)"], ["來","lái","to come"], "。"],
       pinyin: "Yàoshì nǐ máng, jiù búyào lái.", english: "If you're busy, don't come." },
+    alsoRight: ["你要是忙就不要來"],
   },
   "le-completed-action": {
     slug: "le-completed-action", bookId: 1, lessonId: 11,
@@ -861,6 +864,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["我","wǒ","I"], ["以前","yǐqián","before",1], ["是","shì","to be"], ["老師","lǎoshī","teacher"], "。"],
       pinyin: "Wǒ yǐqián shì lǎoshī.", english: "I used to be a teacher." },
+    alsoRight: ["以前我是老師"],
   },
   "dui-toward-someone": {
     slug: "dui-toward-someone", bookId: 1, lessonId: 12,
@@ -966,6 +970,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["他","tā","he"], ["下","xià","next"], ["星期","xīngqí","week"], ["就要","jiùyào","will soon",1], ["結婚","jiéhūn","to get married"], ["了","le","completion particle",1], "。"],
       pinyin: "Tā xià xīngqí jiùyào jiéhūn le.", english: "He is getting married next week." },
+    alsoRight: ["下星期他就要結婚了"],
   },
   "how-long-an-action-lasts": {
     slug: "how-long-an-action-lasts", bookId: 1, lessonId: 13,
@@ -1086,6 +1091,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["夜市","yèshì","night market"], ["離","lí","away from",1], ["這裡","zhèlǐ","here"], ["不","bù","not"], ["遠","yuǎn","far",1], "。"],
       pinyin: "Yèshì lí zhèlǐ bù yuǎn.", english: "The night market isn't far from here." },
+    alsoRight: ["這裡離夜市不遠"],
   },
   "benlai-houlai-what-changed": {
     slug: "benlai-houlai-what-changed", bookId: 1, lessonId: 16,
