@@ -1,7 +1,10 @@
 name: Learner report
 
-# Anonymous, combined numbers about how learners use the app (scripts/release/learner-report.sql),
-# saved as the "learner-report" artifact and shown in the run's summary.
+# Anonymous, combined numbers about how learners use the app (scripts/release/learner-report.sql).
+# This repo is public, so a run's log, summary and artifacts are too: the report leaves the runner
+# only as learner-report.tar.age in the "learner-report" artifact, encrypted to the owner's
+# learner-report key. Only the public half is here (the LEARNER_REPORT_AGE_RECIPIENT variable):
+# GitHub can write reports but never read them. Without it the run stops before reading anything.
 # The 10:00 morning T3 thread starts this run itself and waits for it, because GitHub starts
 # scheduled runs hours late (docs/reference/AUTOMATIONS.md → Morning thread). The schedule is
 # only a fallback for days the morning thread doesn't run.
@@ -25,30 +28,54 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check the encryption key
+        env:
+          RECIPIENT: ${{ vars.LEARNER_REPORT_AGE_RECIPIENT }}
+        run: |
+          if [[ ! "$RECIPIENT" =~ ^age1[0-9a-z]{58}$ ]]; then
+            echo "::error title=No learner report key::The LEARNER_REPORT_AGE_RECIPIENT variable is missing or isn't an age public key (age1…), so no report was made. Owner steps: docs/reference/AUTOMATIONS.md → Owner steps."
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             scripts/release
             public/data/vocabulary
             public/data/lesson-tests
-      - name: Build the learner report (read-only)
+      - name: Install age
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq age > /dev/null
+      - name: Build and encrypt the learner report (read-only)
         env:
           DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+          RECIPIENT: ${{ vars.LEARNER_REPORT_AGE_RECIPIENT }}
         run: |
-          mkdir -p learner-report
-          psql "$DATABASE_URL" --no-psqlrc -q -v ON_ERROR_STOP=1 -At -c 'begin transaction read only' \
-            -f scripts/release/learner-report.sql -c 'commit' > learner-report/report.json
+          set -euo pipefail
+          umask 077
+          # Everything readable stays in here, outside the uploaded path.
+          plain="$RUNNER_TEMP/learner-report"
+          mkdir -p "$plain"
+          # The log is public: errors show only their code (sqlstate), never the row or value behind them.
+          q() { psql "$DATABASE_URL" --no-psqlrc -q -v ON_ERROR_STOP=1 -v VERBOSITY=sqlstate -At "$@"; }
+          q -c 'begin transaction read only' -f scripts/release/learner-report.sql -c 'commit' > "$plain/report.json"
           # Test question counts: only once the 20261124120000 migration is on this database (until then the
           # report says there is no data yet); any other failure fails the job. Kept out of the artifact.
           questions="$RUNNER_TEMP/test-questions.json"
-          if [ "$(psql "$DATABASE_URL" --no-psqlrc -q -At -c "select to_regclass('private.lesson_test_question_stats') is not null")" = t ]; then
-            psql "$DATABASE_URL" --no-psqlrc -q -v ON_ERROR_STOP=1 -At -c 'begin transaction read only' \
-              -f scripts/release/test-questions.sql -c 'commit' > "$questions"
+          if [ "$(q -c "select to_regclass('private.lesson_test_question_stats') is not null")" = t ]; then
+            q -c 'begin transaction read only' -f scripts/release/test-questions.sql -c 'commit' > "$questions"
           fi
-          node scripts/release/learnerReport.mjs learner-report/report.json "$questions" > learner-report/learner-report.md
-          cat learner-report/learner-report.md >> "$GITHUB_STEP_SUMMARY"
+          # A JSON error quotes the data, so Node's own message stays out of the log.
+          node scripts/release/learnerReport.mjs "$plain/report.json" "$questions" > "$plain/learner-report.md" 2> /dev/null ||
+            { echo "::error::learnerReport.mjs failed (its message is hidden because this log is public)."; exit 1; }
+          sealed="$RUNNER_TEMP/sealed/learner-report.tar.age"
+          mkdir -p "$RUNNER_TEMP/sealed"
+          tar -C "$plain" -cf - report.json learner-report.md | age -r "$RECIPIENT" > "$sealed"
+          rm -rf "$plain" "$questions"
+          head -c 64 "$sealed" | grep -q '^age-encryption.org/v1'
       - uses: actions/upload-artifact@v4
         with:
           name: learner-report
-          path: learner-report/
+          path: ${{ runner.temp }}/sealed/learner-report.tar.age
+          if-no-files-found: error
           retention-days: 35

@@ -69,8 +69,16 @@ One new thread a day. It reads:
 
 - this morning's learner report. GitHub starts scheduled runs hours late, so make a fresh one:
   1. `gh workflow run learner-report.yml`, typed exactly like that (the guard lets only that exact command through without asking). It prints the run's link; the number at the end is its id.
-  2. `gh run watch <id> --exit-status` (takes about a minute), then `gh run download <id> -n learner-report -D output/automations/learner-report-<date>`.
-  3. If the run fails, use the newest successful one (`gh run list --workflow learner-report.yml --status success --limit 1 --json databaseId,createdAt`) and say how old it is.
+  2. `gh run watch <id> --exit-status` (takes about a minute), then `gh run download <id> -n learner-report -D output/automations/learner-report-<date>` (in the main folder).
+  3. Open it. age reads the key file itself: never print, read, copy or move that file.
+     ```sh
+     cd output/automations/learner-report-<date> &&
+     age -d -i "$HOME/Library/Application Support/RonsMandarin/learner-report-key/identity.txt" -o report.tar learner-report.tar.age &&
+     tar -xf report.tar && rm report.tar
+     ```
+     That leaves `learner-report.md` (read this) and `report.json`. They stay in `output/`: no numbers from them in a PR, issue, commit or anything else on GitHub.
+  4. "no identity matched" or "no such file" means the Mac's key is missing or isn't the one GitHub encrypts to; a run failing with "No learner report key" means the GitHub variable is missing. Either way say so, point to *Owner steps*, and skip the Learners section. Don't make or replace a key.
+  5. If the run fails for another reason, use the newest successful one (`gh run list --workflow learner-report.yml --status success --limit 1 --json databaseId,createdAt`) and say how old it is.
 - `output/automations/` notes since yesterday
 - open PRs and their checks (`gh pr list`), the open "Health check" issue, the error watch thread
 
@@ -87,7 +95,9 @@ The owner replies "do 1 and 3": the lead opens one task thread per pick, intervi
 
 ## Learner report
 
-`scripts/release/learner-report.sql` (read-only, inside a read-only transaction) → `scripts/release/learnerReport.mjs` → the `learner-report` artifact and the run's summary (`.github/workflows/learner-report.yml`), made fresh by the morning thread at 10:00 Taiwan, with a daily schedule as a fallback. The run is read-only and posts nothing, so extra runs are harmless. It counts active learners (answered at least one card) by day, week and month; new accounts; who came back; study minutes and where (daily review, quizzes, flashcards…); busiest and quietest hours, so releases go out in the quietest hours; the most studied lessons; the hardest words; and Study together and friends activity.
+`scripts/release/learner-report.sql` (read-only, inside a read-only transaction) → `scripts/release/learnerReport.mjs` → the encrypted `learner-report` artifact (`.github/workflows/learner-report.yml`), made fresh by the morning thread at 10:00 Taiwan, with a daily schedule as a fallback. The run is read-only and posts nothing, so extra runs are harmless. It counts active learners (answered at least one card) by day, week and month; new accounts; who came back; study minutes and where (daily review, quizzes, flashcards…); busiest and quietest hours, so releases go out in the quietest hours; the most studied lessons; the hardest words; and Study together and friends activity.
+
+The repo is public, so everything a run shows is too. The report leaves the runner only as `learner-report.tar.age` (`report.json` and `learner-report.md`), encrypted with [age](https://age-encryption.org) to the owner's learner-report key; nothing goes into the run's summary, and the log shows only error codes. GitHub holds the public half (`LEARNER_REPORT_AGE_RECIPIENT`, a variable: it can only encrypt, so it needn't be secret). The private half is on the Mac only, and only `age` opens it (Morning thread, step 3). Without the variable the run stops before it reads the database and uploads nothing. This is its own key, not the backup key: a daily unattended run must not be able to open backups. If it is lost, only past reports are: make a new pair (*Owner steps*) and run the report again.
 
 A second read-only query, `scripts/release/test-questions.sql`, adds **Test questions to check**: lesson test questions with 30+ anonymous first-run answers to their current wording that few get right, where a wrong choice beats the key, or where strong runs miss more than weak ones (`scripts/release/testQuestionStats.mjs`). Until the `20261124120000` migration is on production the workflow skips that query and the section says there's no data yet.
 
@@ -96,5 +106,11 @@ The privacy policy allows "anonymous, combined statistics only", so the report n
 ## Owner steps
 
 - **Sentry read token** (for the error watch): sentry.io → Settings → Developer Settings → Personal Tokens → Create, scopes `project:read` and `event:read` only. Add it to the main folder's `.env` as `SENTRY_READ_TOKEN=...` yourself.
+- **Learner report key** (once, in Terminal on the Mac; the second command sends GitHub only the public half):
+  ```sh
+  mkdir -p -m 700 "$HOME/Library/Application Support/RonsMandarin/learner-report-key" && age-keygen -o "$HOME/Library/Application Support/RonsMandarin/learner-report-key/identity.txt"
+  age-keygen -y "$HOME/Library/Application Support/RonsMandarin/learner-report-key/identity.txt" | gh variable set LEARNER_REPORT_AGE_RECIPIENT -R rongicalol-art/rongwaps
+  ```
+  To check the two halves match: `age-keygen -y "<that file>"` and `gh variable get LEARNER_REPORT_AGE_RECIPIENT -R rongicalol-art/rongwaps` print the same `age1…` line.
 - **Keep the Mac awake at night**: System Settings → Battery → Options → "Prevent automatic sleeping on power adapter when the display is off", Mac on the charger, T3 open.
 - `CLOUDFLARE_ANALYTICS_TOKEN` (Health's Worker-request warning): GitHub secret with Account Analytics: Read, listed in `../RELEASING.md`.
