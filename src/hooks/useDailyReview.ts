@@ -46,7 +46,8 @@ export function useExtraReviewCount(enabled: boolean): number {
   const [check, setCheck] = useState(NOTHING_CHECKED);
   // Recomputed after each answer (srsData changes), so the end screen sees the words due by then.
   const ids = useMemo(() => (srsData ? extraReviewIds(srsData, plan) : []), [plan, srsData]);
-  const uncheckedKey = useMemo(() => ids.filter((id) => !check.checked.has(id)).join(','), [check, ids]);
+  // JSON, not a comma join: a saved word's id is the word itself.
+  const uncheckedKey = useMemo(() => JSON.stringify(ids.filter((id) => !check.checked.has(id))), [check, ids]);
   // A lookup still running when the round's words change (an answer) still counts, and isn't asked twice;
   // one from before a reset doesn't count.
   const resetsRef = useRef(0);
@@ -54,13 +55,14 @@ export function useExtraReviewCount(enabled: boolean): number {
   useEffect(() => {
     if (!enabled) { resetsRef.current += 1; pendingRef.current = new Set(); setCheck(NOTHING_CHECKED); return; }
     const pending = pendingRef.current;
-    const unchecked = uncheckedKey ? uncheckedKey.split(',').filter((id) => !pending.has(id)) : [];
+    const unchecked = (JSON.parse(uncheckedKey) as string[]).filter((id) => !pending.has(id));
     if (unchecked.length === 0) return;
     const resets = resetsRef.current;
     unchecked.forEach((id) => pending.add(id));
     resolveReviewCards(unchecked).then(
-      ({ pool }) => {
-        if (resets !== resetsRef.current) return;
+      ({ pool, knownIds }) => {
+        // No course words loaded (offline): nothing is known missing, so look again when the due words change.
+        if (resets !== resetsRef.current || knownIds === null) return;
         setCheck((previous) => ({
           checked: new Set([...previous.checked, ...unchecked]),
           found: new Set([...previous.found, ...pool.map((card) => card.id)]),
