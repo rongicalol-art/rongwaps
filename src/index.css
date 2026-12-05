@@ -132,6 +132,8 @@
   --portrait-glow: none;
   /* Toggle knobs: the light surface in both themes. */
   --color-ui-knob: var(--color-ui-surface);
+  /* Screen behind the landing page's app screenshots: the light canvas they were taken on, in both themes. */
+  --color-ui-shot-canvas: #f3f2f0;
 
   --color-brand-primary: #3a7ca5;
   --color-brand-primary-edge: #2c6385;
@@ -776,6 +778,7 @@ body {
   --color-ui-on-solid: #ffffff;
   --color-ui-scrim: #000000;
   --color-ui-knob: #e8e2db;
+  --color-ui-shot-canvas: #f3f2f0;
   --art-rest: grayscale(1) sepia(0.35);
   --portrait-glow: drop-shadow(0 0 5px rgb(245 241 236 / 0.2));
 
