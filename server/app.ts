@@ -4,6 +4,7 @@ import { serveSite } from './content';
 import { submitFeedback } from './feedback';
 import { gameConfiguration } from './games';
 import { submitReport } from './reports';
+import { deleteReminders, reminderKey, saveReminders } from './reminders/api';
 import { json, securityHeaders } from './respond';
 import { speak } from './speech';
 
@@ -31,6 +32,12 @@ async function route(context: Context, request: Request, url: URL): Promise<Resp
     if (pathname === '/api/speech' && request.method === 'POST') {
       const user = await requireUser(context, request, 'speech');
       return user instanceof Response ? user : speak(context, request, user.token);
+    }
+    if (pathname === '/api/reminders/key' && request.method === 'GET') return reminderKey(context);
+    if (pathname === '/api/reminders' && (request.method === 'POST' || request.method === 'DELETE')) {
+      const user = await requireUser(context, request, 'reminders');
+      if (user instanceof Response) return user;
+      return request.method === 'POST' ? saveReminders(context, request, user) : deleteReminders(context, request, user);
     }
     return json({ error: 'Not found' }, 404);
   }

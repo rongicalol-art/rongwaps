@@ -35,6 +35,27 @@ the app uses the device's voice.
 The app (`src/services/audio/cloudSpeech.ts`) asks only for Chinese text without a recording, keeps what it
 played in the device's audio cache under the same name, and stops asking for five minutes after a 503, 429 or 404.
 
+## Study reminders
+
+Evening Web Push reminders (`server/reminders/`). The learner's app writes the plan, because only it knows the due
+words, the streak and the time zone (`src/utils/srs/reminderPlan.ts`); the server keeps it and sends each message on
+time. Off until the Worker secret `VAPID_PRIVATE_KEY` is set (`npm run reminders:keys -- staging|production`).
+
+- `GET /api/reminders/key` answers `{ publicKey }`, the key browsers subscribe with (503 without the secret).
+- `POST /api/reminders` requires a verified session and accepts `{ device?, plan }`. `device` is the browser's
+  `PushSubscription.toJSON()`; only Apple, Google (FCM), Mozilla and Windows push addresses are accepted. `plan` is at
+  most 7 `{ at, title, body }` (title 80 characters, body 160); messages in the past, more than 8 days ahead or less
+  than 20 hours after the one before are dropped. With `device` the browser starts reminding the learner; without,
+  the plan replaces the learner's (it is ignored when no device reminds them). Answers `{ ok, devices }`.
+- `DELETE /api/reminders` requires a verified session and accepts `{ endpoint? }`: that browser, or every device of
+  the learner.
+
+The store is one Durable Object, `ReminderStore` (binding `REMINDERS`), that wakes itself with an alarm: at most 40
+messages a run, only the latest due message per learner and none more than 3 hours late, each encrypted for its
+device (RFC 8291) and signed (RFC 8292, subject `https://ronsmandarin.com`), 4-hour TTL. A device the push service
+answers 404/410 for is removed; a learner whose apps sent no plan for 30 days is forgotten; at most 5 devices a
+learner. Limits: 20 requests per learner per minute. Errors: 400 invalid, 401/403 session, 429 limit, 503 not set up.
+
 ## Feedback
 
 `POST /api/feedback` requires a verified school-beta session and accepts
@@ -78,6 +99,7 @@ Cloudflare rate limiting bindings (`server/wrangler.jsonc`), counted per Cloudfl
 | Request | Limiter | Window | Limit |
 | --- | --- | --- | --- |
 | Protected lesson content | cold-token `apiLimiter` + authenticated user limiter | 1 min | 300/IP for cold/unverified tokens, 1,200/user |
+| Study reminders (`POST`/`DELETE /api/reminders`) | `REMINDER_LIMIT` | 1 min | 20/user |
 
 ---
 

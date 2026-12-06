@@ -41,6 +41,7 @@ Rules that keep this safe: migrations follow expand → migrate → contract (th
 - Rollback restores code only. The database stays as it is, which is safe because migrations are backward compatible.
 - Cloudflare's rollback works even when GitHub Actions can't run. Cloudflare keeps the last 100 versions.
 - **After sign-up opened (6 Nov):** a build from before then has no age step and the old Terms. Roll back only to a release from 5 Nov (8c66d279) or later. If there is none, pause new sign-ups first (`public_cap = 0`, Public accounts below) and fix forward.
+- **Not past the reminder store (Dec 2026):** Cloudflare refuses a rollback across a release that adds or removes a Durable Object class. The `ReminderStore` class shipped on its own release first, so later releases roll back as usual; an earlier one can't be restored with the button. Fix forward instead.
 - **Study together only:** `npx wrangler rollback --config games/wrangler.jsonc` on the Mac restores the previous Worker version (it asks which); the app keeps working with either.
 - **A learner on an app version from before 14 Nov** (an open tab that never reloaded) has no dictionary search until they reload: that version asked the old server to search, and search now runs on the device. Lessons and saved progress are unaffected.
 - Then fix forward: branch → PR into `main` → staging → Release PR.
@@ -143,6 +144,7 @@ Figures from each provider's pricing page, checked 2026-11-05 (pre-launch review
 - [ ] Staging Google sign-in client; owner email in staging `private.beta_owner_emails`
 - [ ] First restore drill into a new project, timed
 - [ ] `scripts/release/backup/verify-key.sh` for the Mac and password-manager keys
+- [ ] Study reminders' key on each site: `npm run reminders:keys -- staging`, then `-- production` (Terminal on the Mac, after `npx wrangler login`). Without it reminders are simply not offered (no Settings row, no streak offer)
 - [ ] Optional GitHub secret `CLOUDFLARE_ANALYTICS_TOKEN` (Account Analytics: Read) for the Health usage check
 - [x] Repo Settings → General: "Automatically delete head branches" off (it deleted `production` once; turned off 2026-11-08)
 
@@ -175,7 +177,7 @@ Figures from each provider's pricing page, checked 2026-11-05 (pre-launch review
 
 Client (build-time, public): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`; optional `VITE_CONTENT_BASE_URL`, `VITE_AUDIO_BASE_URL`, `VITE_SENTRY_DSN`, `VITE_DECOMPOSITION_RUNTIME` (`legacy` rolls the breakdowns back; the published runtime pack is the default), `VITE_DECOMPOSITION_RUNTIME_PACK_BASE_PATH` (defaults to `/data/decomposition-runtime` in production builds).
 
-Server (`server/env.ts`): public values in `server/wrangler*.jsonc` (`APP_ENV`, `SUPABASE_URL`, `GAMES_SERVER_URL`); `COMMIT` and `SUPABASE_ANON_KEY` passed with each deploy; Worker secrets `RESEND_API_KEY`, `FEEDBACK_EMAIL_FROM`, `FEEDBACK_EMAIL_TO`, `SENTRY_DSN`, `AZURE_SPEECH_KEY` (the cloud voice; its region `AZURE_SPEECH_REGION` is a public value, and the R2 bucket binding `SPEECH_AUDIO` is where made audio is kept: `rongwaps-speech`, `rongwaps-speech-staging` on staging). `npm run dev` reads the same names from `.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` for the two Supabase values).
+Server (`server/env.ts`): public values in `server/wrangler*.jsonc` (`APP_ENV`, `SUPABASE_URL`, `GAMES_SERVER_URL`); `COMMIT` and `SUPABASE_ANON_KEY` passed with each deploy; Worker secrets `RESEND_API_KEY`, `FEEDBACK_EMAIL_FROM`, `FEEDBACK_EMAIL_TO`, `SENTRY_DSN`, `VAPID_PRIVATE_KEY` (study reminders' signing key, set with `npm run reminders:keys -- staging|production`; never typed by hand), `AZURE_SPEECH_KEY` (the cloud voice; its region `AZURE_SPEECH_REGION` is a public value, and the R2 bucket binding `SPEECH_AUDIO` is where made audio is kept: `rongwaps-speech`, `rongwaps-speech-staging` on staging). `npm run dev` reads the same names from `.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` for the two Supabase values).
 
 Error tracking: the server reports to the same Sentry project as the browser (`SENTRY_DSN`; never on staging), tagged with the release (the commit). Build-time secrets `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` (production only) upload hidden source maps for readable stack traces; `scripts/build/uploadSourceMaps.ts` then deletes every map from `dist`.
 
