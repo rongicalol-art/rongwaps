@@ -7,6 +7,7 @@ import type { ActivityType } from '../../types/models';
 import type { TabRoute } from '../routes';
 import type { GrammarReadingTarget } from '../hooks/useAppShellActions';
 import { prepareExtraReview } from '../../hooks/useDailyReview';
+import { useStudyReminders } from '../../hooks/useStudyReminders';
 
 const TAB_LOADING_MESSAGE: Record<string, string> = {
   path: 'Loading lessons…',
@@ -59,6 +60,8 @@ export const TabScreens: React.FC<TabScreensProps> = memo(function TabScreens({
     store.setActiveReviewSessionCards(null);
     setActiveActivity('quiz');
   }, [setActiveActivity]);
+  // Study reminders keep their plan current, and a tapped reminder opens this review.
+  useStudyReminders(handleStartReview);
 
   const handleStartMoreReview = useCallback(() => {
     if (prepareExtraReview()) setActiveActivity('quiz');

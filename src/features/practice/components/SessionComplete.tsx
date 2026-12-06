@@ -8,6 +8,7 @@ import { studyTimes } from '../../../utils/srs/reviewEvents';
 import type { Flashcard } from '../../../data/flashcards';
 import { MissedWordsSheet } from './MissedWordsSheet';
 import { StreakMoment } from './StreakMoment';
+import { streakReminderOffer } from './streakReminderOffer';
 import type { SessionNextStep } from './SessionNextStep';
 
 // Module-level so the player keeps one stable loader identity. Exported for other end screens (lesson test results).
@@ -126,6 +127,7 @@ export function SessionComplete({ headline: customHeadline, words, pct, pctLabel
     const { reviewEvents, reviewArchive, streakCelebratedDay } = useAppStore.getState();
     return streakMomentDue(studyTimes(reviewEvents, reviewArchive), streakCelebratedDay, Date.now());
   });
+  const [reminderOffer] = useState(() => (streakGain ? streakReminderOffer() : null));
   const [showStreak, setShowStreak] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const listOpenRef = useRef(listOpen);
@@ -329,7 +331,7 @@ export function SessionComplete({ headline: customHeadline, words, pct, pctLabel
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  if (showStreak && streakGain) return <StreakMoment streak={streakGain.streak} week={streakGain.week} rests={streakGain.rests} todayIndex={streakGain.todayIndex} onContinue={() => afterStreakRef.current()} />;
+  if (showStreak && streakGain) return <StreakMoment streak={streakGain.streak} week={streakGain.week} rests={streakGain.rests} todayIndex={streakGain.todayIndex} onContinue={() => afterStreakRef.current()} reminder={reminderOffer} />;
 
   return (
     <>
