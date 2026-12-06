@@ -4068,12 +4068,8 @@
       "partId": 1,
       "sourceCardId": "B1L05-1-15",
       "traditional": "你週末有空嗎？",
-      "audio": {
-        "voice": "book",
-        "file": "B1-05-1-2.mp3",
-        "start": 142.55,
-        "end": 147.51
-      },
+      "audio": null,
+      "issue": "the recording says other words: 你下午有空嗎？我沒有空。",
       "alignment": {
         "score": 0.766,
         "pinyinSource": "textbook",
