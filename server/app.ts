@@ -34,10 +34,10 @@ async function route(context: Context, request: Request, url: URL): Promise<Resp
       return user instanceof Response ? user : speak(context, request, user.token);
     }
     if (pathname === '/api/reminders/key' && request.method === 'GET') return reminderKey(context);
-    if (pathname === '/api/reminders' && (request.method === 'POST' || request.method === 'DELETE')) {
+    if ((pathname === '/api/reminders' || pathname === '/api/reminders/remove') && request.method === 'POST') {
       const user = await requireUser(context, request, 'reminders');
       if (user instanceof Response) return user;
-      return request.method === 'POST' ? saveReminders(context, request, user) : deleteReminders(context, request, user);
+      return pathname === '/api/reminders' ? saveReminders(context, request, user) : deleteReminders(context, request, user);
     }
     return json({ error: 'Not found' }, 404);
   }

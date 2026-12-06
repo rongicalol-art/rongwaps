@@ -41,20 +41,28 @@ Evening Web Push reminders (`server/reminders/`). The learner's app writes the p
 words, the streak and the time zone (`src/utils/srs/reminderPlan.ts`); the server keeps it and sends each message on
 time. Off until the Worker secret `VAPID_PRIVATE_KEY` is set (`npm run reminders:keys -- staging|production`).
 
-- `GET /api/reminders/key` answers `{ publicKey }`, the key browsers subscribe with (503 without the secret).
-- `POST /api/reminders` requires a verified session and accepts `{ device?, plan }`. `device` is the browser's
-  `PushSubscription.toJSON()`; only Apple, Google (FCM), Mozilla and Windows push addresses are accepted. `plan` is at
-  most 7 `{ at, title, body }` (title 80 characters, body 160); messages in the past, more than 8 days ahead or less
-  than 20 hours after the one before are dropped. With `device` the browser starts reminding the learner; without,
-  the plan replaces the learner's (it is ignored when no device reminds them). Answers `{ ok, devices }`.
-- `DELETE /api/reminders` requires a verified session and accepts `{ endpoint? }`: that browser, or every device of
-  the learner.
+- `GET /api/reminders/key` answers `{ publicKey }`, the key browsers subscribe with (`no-cache`, so a new key reaches
+  browsers at once; 503 without the secret).
+- `POST /api/reminders` requires a verified session and accepts `{ device?, plan, hour?, writtenAt?, endpoint? }`.
+  `device` is the browser's `PushSubscription.toJSON()`; only Apple, Google (FCM), Mozilla and Windows push addresses
+  with a real P-256 key are accepted. `plan` is at most 7 `{ at, title, body }` (`at` a number; title 80 characters,
+  body 160); messages in the past, more than 8 days ahead or less than 20 hours after the one before are dropped.
+  `hour` (0-23) is the evening hour the plan was written for, `writtenAt` when the app wrote it (ms, default now),
+  `endpoint` the sending browser's own device if it has one. With `device` the browser starts reminding the learner
+  and its `hour` becomes theirs. Without, the plan replaces the learner's unless it is older than the stored one, or
+  it comes from an app without reminders and was written for another hour. Answers `{ ok, devices, saved, hour? }`:
+  `hour` is the learner's when the plan was refused for being written for another, so that app writes it again.
+- `POST /api/reminders/remove` requires a verified session and accepts `{ endpoint }` (that browser, whichever account
+  it reminds: only that browser knows its address) or `{}` (every device of the learner). Anything else is a 400,
+  never read as "everything". Not `DELETE`: a DELETE request's body doesn't always reach the server.
 
 The store is one Durable Object, `ReminderStore` (binding `REMINDERS`), that wakes itself with an alarm: at most 40
 messages a run, only the latest due message per learner and none more than 3 hours late, each encrypted for its
-device (RFC 8291) and signed (RFC 8292, subject `https://ronsmandarin.com`), 4-hour TTL. A device the push service
-answers 404/410 for is removed; a learner whose apps sent no plan for 30 days is forgotten; at most 5 devices a
-learner. Limits: 20 requests per learner per minute. Errors: 400 invalid, 401/403 session, 429 limit, 503 not set up.
+device (RFC 8291) and signed (RFC 8292, subject `https://ronsmandarin.com`), 4-hour TTL. The devices are read again
+right before sending, so one turned off meanwhile gets nothing. A push service that fails for a moment gets one more
+try 10 minutes later; a device it answers 404/410 for (or whose key can't be used) is removed. A learner whose apps
+sent no plan for 30 days is forgotten; at most 5 devices a learner. Request bodies stop at 16 KB as they stream in.
+Limits: 20 requests per learner per minute. Errors: 400 invalid, 401/403 session, 429 limit, 503 not set up.
 
 ## Feedback
 
@@ -99,7 +107,7 @@ Cloudflare rate limiting bindings (`server/wrangler.jsonc`), counted per Cloudfl
 | Request | Limiter | Window | Limit |
 | --- | --- | --- | --- |
 | Protected lesson content | cold-token `apiLimiter` + authenticated user limiter | 1 min | 300/IP for cold/unverified tokens, 1,200/user |
-| Study reminders (`POST`/`DELETE /api/reminders`) | `REMINDER_LIMIT` | 1 min | 20/user |
+| Study reminders (`POST /api/reminders`, `/api/reminders/remove`) | `REMINDER_LIMIT` | 1 min | 20/user |
 
 ---
 
