@@ -98,6 +98,9 @@ const shellPrecachePlugin: Plugin = {
       }
     };
     for (const item of Object.values(bundle)) if (item.type === 'chunk' && item.isEntry) visit(item.fileName);
+    // The sign-in library loads right after the first screen (src/services/supabaseClient.ts), not with it.
+    // Keep it in the shell so an offline start still finds the saved session instead of showing sign-in.
+    for (const item of Object.values(bundle)) if (item.type === 'chunk' && item.name === 'supabase') visit(item.fileName);
   },
 };
 

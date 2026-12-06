@@ -18,6 +18,28 @@ test('a school learner signs in and reaches their books', async ({ browser }) =>
   await context.close();
 });
 
+test('a signed-in learner on a slow connection never sees the sign-in page while the sign-in library loads', async ({ browser }) => {
+  const session = await signIn(await createLearner({ school: true }));
+  const context = await deviceFor(browser, session);
+  // The sign-in library is not part of the first load; hold it back longer than the 3 s "no answer" safety net.
+  await context.route(/\/assets\/supabase-[^/]+\.js$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 4_000));
+    await route.continue();
+  });
+  await context.addInitScript(() => {
+    const seen = { signIn: false };
+    Object.assign(window, { __signInSeen: seen });
+    new MutationObserver(() => {
+      if (document.body?.innerText.includes('Sign in with Google')) seen.signIn = true;
+    }).observe(document, { childList: true, subtree: true, characterData: true });
+  });
+  const page = await context.newPage();
+  await openHome(page);
+  await expect(page.getByRole('heading', { name: 'Modern Chinese 1', level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { __signInSeen: { signIn: boolean } }).__signInSeen.signIn), 'no signed-out flash').toBe(false);
+  await context.close();
+});
+
 test('an account outside the school is signed straight back out', async ({ browser }) => {
   const session = await signIn(await createLearner({ school: false }));
   const context = await deviceFor(browser, session);

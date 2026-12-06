@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { supabase } from '../../src/services/supabaseClient';
+import { getSupabase } from '../../src/services/supabaseClient';
 import { flashcardService } from '../../src/services/flashcardService';
 import { debugLogger } from '../../src/utils/debug/debugLogger';
 import type { UserFlashcard } from '../../src/types/models';
@@ -10,6 +10,7 @@ const oldUrl = process.env.VITE_SUPABASE_URL;
 const oldKey = process.env.VITE_SUPABASE_ANON_KEY;
 process.env.VITE_SUPABASE_URL = 'https://account-isolation.invalid';
 process.env.VITE_SUPABASE_ANON_KEY = 'test-public-key';
+const supabase = await getSupabase();
 const originalFrom = supabase.from;
 if (oldUrl === undefined) delete process.env.VITE_SUPABASE_URL;
 else process.env.VITE_SUPABASE_URL = oldUrl;
@@ -31,6 +32,11 @@ function deferred() {
   return { promise, resolve };
 }
 const flush = () => new Promise<void>((resolve) => setImmediate(resolve));
+// The service asks for the database client first (it loads after the first screen), so a request is sent a tick later.
+async function take<T>(list: T[]): Promise<T> {
+  await flush();
+  return list.shift()!;
+}
 
 test('custom-card cache stays isolated across account changes, logout and delayed mutations', async (t) => {
   const reads: ReturnType<typeof deferred>[] = [];
@@ -67,7 +73,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
     return unsubscribe;
   };
   const completeRead = async (owner: string) => {
-    reads.shift()!.resolve({ data: rows(owner), error: null });
+    (await take(reads)).resolve({ data: rows(owner), error: null });
     await flush();
   };
 
@@ -76,7 +82,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
       const seenA: string[][] = [];
       const seenB: string[][] = [];
       const offA = subscribe('A', (cards) => seenA.push(cards.map((item) => item.userId)));
-      const lateA = reads.shift()!;
+      const lateA = (await take(reads));
       const offB = subscribe('B', (cards) => seenB.push(cards.map((item) => item.userId)));
       offA(); // A cleanup may run after B has subscribed.
       await completeRead('B');
@@ -92,7 +98,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
 
     await t.test('logout invalidates an old request even when the same account returns', async () => {
       const off = subscribe('A');
-      const beforeLogout = reads.shift()!;
+      const beforeLogout = (await take(reads));
       off();
       const offAgain = subscribe('A');
       await completeRead('A');
@@ -116,9 +122,9 @@ test('custom-card cache stays isolated across account changes, logout and delaye
     await t.test('shared cards retain their creator and pulls paginate past the API row limit', async () => {
       const off = subscribe('A');
       const page = Array.from({ length: 1000 }, (_, index) => ({ ...rows('B')[0], id: `other-creator-${index}` }));
-      reads.shift()!.resolve({ data: page, error: null });
+      (await take(reads)).resolve({ data: page, error: null });
       await flush();
-      reads.shift()!.resolve({ data: rows('A'), error: null });
+      (await take(reads)).resolve({ data: rows('A'), error: null });
       await flush();
       assert.equal(flashcardService.getCachedFlashcards('A')?.length, 1001);
       assert.equal(flashcardService.getCachedFlashcards('A')?.[0].userId, 'B');
@@ -133,7 +139,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
       await flush();
       assert.equal(reads.length, 1);
       assert.deepEqual(filters.pop(), ['folder_id', 'throttle-fixture']);
-      reads.shift()!.resolve({ data: [{ ...rows('B')[0], id: 'shared', folder_id: 'throttle-fixture' }], error: null });
+      (await take(reads)).resolve({ data: [{ ...rows('B')[0], id: 'shared', folder_id: 'throttle-fixture' }], error: null });
       await Promise.all([first, duplicate]);
       assert.deepEqual(flashcardService.getCachedFlashcards('A')?.map((item) => item.id), ['shared-fixture-id', 'shared']);
       await flashcardService.refetchFolderFlashcards('A', 'throttle-fixture');
@@ -141,7 +147,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
       // Losing access removes cached folder rows without dropping private cards.
       const removed = flashcardService.refetchFolderFlashcards('A', 'throttle-fixture', true);
       await flush();
-      reads.shift()!.resolve({ data: [], error: null });
+      (await take(reads)).resolve({ data: [], error: null });
       await removed;
       assert.deepEqual(flashcardService.getCachedFlashcards('A')?.map((item) => item.id), ['shared-fixture-id']);
       off();
@@ -152,7 +158,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
       await completeRead('A');
       const failed = flashcardService.refetchFolderFlashcards('A', 'fixture-folder');
       await flush();
-      reads.shift()!.resolve({ data: null, error: new Error('offline') });
+      (await take(reads)).resolve({ data: null, error: new Error('offline') });
       await failed;
       const retry = flashcardService.refetchFolderFlashcards('A', 'fixture-folder');
       await flush();
@@ -173,6 +179,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
     await t.test('same-account subscribers share the initial full pull', async () => {
       const offOne = subscribe('A');
       const offTwo = subscribe('A');
+      await flush();
       assert.equal(reads.length, 1);
       await completeRead('A');
       offOne(); offTwo();
@@ -185,8 +192,9 @@ test('custom-card cache stays isolated across account changes, logout and delaye
         { ...folder, id: 'viewer-folder', role: 'viewer', ownerId: 'B' },
         { ...folder, id: 'other-owner', ownerId: 'B' },
       ]);
+      await flush();
       assert.deepEqual(imported.pop(), [{ id: 'guest-folder', user_id: 'A', name: 'Guest', color: 'blue' }]);
-      writes.shift()!.resolve({ data: null, error: null });
+      (await take(writes)).resolve({ data: null, error: null });
       await upload;
       await flashcardService.importFolders('A', [{ ...folder, role: 'editor' }]);
       assert.equal(writes.length, 0);
@@ -199,7 +207,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
       off();
       const offAgain = subscribe('A');
       await completeRead('A');
-      writes.shift()!.resolve({ data: null, error: new Error('fixture failure') });
+      (await take(writes)).resolve({ data: null, error: new Error('fixture failure') });
       await failure;
       assert.equal(flashcardService.getCachedFlashcards('A')?.length, 1);
       offAgain();
@@ -210,7 +218,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
       await completeRead('A');
       const denied = assert.rejects(flashcardService.updateFlashcard('A', card('A').id, { translation: 'denied' }), /no rows/);
       assert.equal(flashcardService.getCachedFlashcards('A')?.[0].translation, 'denied');
-      writes.shift()!.resolve({ data: null, error: new Error('no rows') });
+      (await take(writes)).resolve({ data: null, error: new Error('no rows') });
       await flush();
       await completeRead('A');
       await denied;
@@ -234,7 +242,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
         const failure = assert.rejects(operation(), /fixture failure/);
         assert.deepEqual(flashcardService.getCachedFlashcards('B'), original);
         await flush();
-        writes.shift()!.resolve({ data: null, error: new Error('fixture failure') });
+        (await take(writes)).resolve({ data: null, error: new Error('fixture failure') });
         await failure;
         assert.deepEqual(flashcardService.getCachedFlashcards('B'), original);
         assert.equal(reads.length, 0);

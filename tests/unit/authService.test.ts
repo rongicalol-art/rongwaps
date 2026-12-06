@@ -8,7 +8,7 @@ import {
   SIGNUPS_FULL_MESSAGE,
   closedSignInMessage,
 } from '../../src/services/authService';
-import { supabase } from '../../src/services/supabaseClient';
+import { getSupabase } from '../../src/services/supabaseClient';
 import { SupabaseClient, type AuthChangeEvent, type Session, type User } from '@supabase/supabase-js';
 
 test('production Google sign-in returns to the canonical app domain', () => {
@@ -55,7 +55,7 @@ test('school access rejection explains the required account without provider int
 test('auth listener authorizes sessions and ignores a stale approval after sign-out', async (context) => {
   process.env.VITE_SUPABASE_URL = 'https://beta-fixture.supabase.co';
   process.env.VITE_SUPABASE_ANON_KEY = 'fixture-key';
-  const auth = supabase.auth;
+  const auth = (await getSupabase()).auth;
   let authEvent: ((event: AuthChangeEvent, session: Session | null) => void) | undefined;
   let resolveBetaAccess: ((value: { data: boolean; error: null; status: number }) => void) | undefined;
   let nextBetaAccess = Promise.resolve({ data: true, error: null, status: 200 });
@@ -108,7 +108,7 @@ test('auth listener authorizes sessions and ignores a stale approval after sign-
 test('a session whose token carries the school decision starts without any access RPC', async (context) => {
   process.env.VITE_SUPABASE_URL = 'https://beta-fixture.supabase.co';
   process.env.VITE_SUPABASE_ANON_KEY = 'fixture-key';
-  const auth = supabase.auth;
+  const auth = (await getSupabase()).auth;
   const claims = (value: object) => `e30.${Buffer.from(JSON.stringify(value)).toString('base64url')}.sig`;
   const stamped = { user: { id: 'stamped-student' }, access_token: claims({ sub: 'stamped-student', school_beta: true, full_course: false }) } as Session;
   const legacy = { user: { id: 'legacy-student' }, access_token: claims({ sub: 'legacy-student' }) } as Session;
@@ -187,7 +187,7 @@ test('unknown OAuth errors do not leak provider details to the sign-in screen', 
 test('a public account before the age step reaches the app as needing it; confirming refreshes the token', async (context) => {
   process.env.VITE_SUPABASE_URL = 'https://beta-fixture.supabase.co';
   process.env.VITE_SUPABASE_ANON_KEY = 'fixture-key';
-  const auth = supabase.auth;
+  const auth = (await getSupabase()).auth;
   const claims = (value: object) => `e30.${Buffer.from(JSON.stringify(value)).toString('base64url')}.sig`;
   const before = { user: { id: 'public-learner' }, access_token: claims({ sub: 'public-learner', school_beta: true, full_course: false, age_ok: false }) } as Session;
   const after = { user: { id: 'public-learner' }, access_token: claims({ sub: 'public-learner', school_beta: true, full_course: false, age_ok: true }) } as Session;

@@ -1,6 +1,6 @@
 import { isFolderOwner } from '../utils/vocabulary/folderCollaboration';
 import { debugLogger } from '../utils/debug/debugLogger';
-import { supabase } from "./supabaseClient";
+import { getSupabase } from "./supabaseClient";
 import type { Database } from '../types/database';
 import { UserFlashcard, UserFolder } from "../types/models";
 
@@ -82,6 +82,7 @@ class FlashcardService {
     const revision = folderId ? this.fetchRevision : ++this.fetchRevision;
     const rows: FlashcardRow[] = [];
     const pageSize = 1000;
+    const supabase = await getSupabase();
     for (let offset = 0; ; offset += pageSize) {
       let query = supabase.from('user_flashcards').select('*');
       if (folderId) query = query.eq('folder_id', folderId);
@@ -119,6 +120,7 @@ class FlashcardService {
   async getReviewCards(userId: string, ids: string[]): Promise<UserFlashcard[]> {
     const cached = this.getCachedFlashcards(userId);
     if (cached) return cached.filter(card => ids.includes(card.id));
+    const supabase = await getSupabase();
     const { data, error } = await supabase.from('user_flashcards').select('*').in('id', ids);
     if (error) throw error;
     return (data ?? []).map(toFlashcard);
@@ -133,6 +135,7 @@ class FlashcardService {
         this.notifyFlashcards();
       }
 
+      const supabase = await getSupabase();
       const { error } = await supabase.from("user_flashcards").insert([
         {
           id: card.id,
@@ -169,6 +172,7 @@ class FlashcardService {
     if (cards.length === 0) return;
     const userId = cards[0].userId;
     if (cards.some((card) => card.userId !== userId)) throw new Error('All cards in a batch must belong to one user.');
+    const supabase = await getSupabase();
     const { error } = await supabase.from('user_flashcards').insert(cards.map((card) => ({
       id: card.id,
       user_id: card.userId,
@@ -202,6 +206,7 @@ class FlashcardService {
         this.notifyFlashcards();
       }
 
+      const supabase = await getSupabase();
       const { error } = await supabase
         .from("user_flashcards")
         .update({
@@ -233,6 +238,7 @@ class FlashcardService {
         this.notifyFlashcards();
       }
 
+      const supabase = await getSupabase();
       const { error } = await supabase
         .from("user_flashcards")
         .delete()
@@ -258,6 +264,7 @@ class FlashcardService {
         this.notifyFlashcards();
       }
 
+      const supabase = await getSupabase();
       const { data, error } = await supabase
         .from("user_flashcards")
         .update({ folder_id: folderId === "custom" ? null : folderId })
@@ -306,6 +313,7 @@ class FlashcardService {
   }
 
   async createFolder(userId: string, folder: UserFolder) {
+    const supabase = await getSupabase();
     const { error } = await supabase.from("user_folders").insert([
       {
         id: folder.id,
@@ -328,6 +336,7 @@ class FlashcardService {
   async importFolders(userId: string, folders: UserFolder[]) {
     folders = folders.filter((folder) => isFolderOwner(folder) && (!folder.ownerId || folder.ownerId === userId));
     if (folders.length === 0) return;
+    const supabase = await getSupabase();
     const { error } = await supabase.from("user_folders").upsert(
       folders.map((folder) => ({
         id: folder.id,
@@ -344,6 +353,7 @@ class FlashcardService {
   }
 
   async updateFolder(userId: string, folderId: string, patch: { name: string; color: string }) {
+    const supabase = await getSupabase();
     const { error } = await supabase
       .from("user_folders")
       .update({ name: patch.name, color: patch.color })
@@ -361,6 +371,7 @@ class FlashcardService {
       this.notifyFlashcards();
     }
 
+    const supabase = await getSupabase();
     const { error } = await supabase
       .from("user_folders")
       .delete()
