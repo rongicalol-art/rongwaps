@@ -181,3 +181,13 @@ test('next-day check leaves review words and relearned words alone', () => {
   const relearned = calculateNextReview(forgot, 'card-1', 4, passed.nextReviewDate + 15 * MINUTE);
   assert.equal(relearned.interval, relearned.fsrs?.scheduledDays);
 });
+
+test('next-day check skips pre-FSRS learning records (new learning and relearning look alike)', () => {
+  const legacyLearning = srs({ learningStep: 1, interval: 10, lastReviewedAt: NOW - 15 * MINUTE });
+  const withCheck = calculateNextReview(calculateNextReview(undefined, 'card-1', 4, NOW - 15 * MINUTE), 'card-1', 4, NOW);
+  assert.equal(withCheck.interval, 1);
+  const graduated = calculateNextReview(legacyLearning, 'card-1', 4, NOW);
+  assert.equal(graduated.learningStep, undefined);
+  assert.equal(graduated.interval, graduated.fsrs?.scheduledDays);
+  assert.ok(graduated.interval >= 1);
+});

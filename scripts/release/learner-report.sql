@@ -31,22 +31,29 @@ lessons as (
          count(distinct user_id) as learners, count(*) as answers
   from wk where card_id ~ '^B\dL\d+' group by 1, 2
 ),
--- Review health. "Came back": a scheduled answer to a word the same learner last answered 20+ hours
--- earlier (within the 32 days), i.e. the word was due. FSRS aims for 90% of these to be right.
--- "New word": first answered in the last 30 days (2 days inside the window, so older words aren't mistaken for new).
-seen as (select ev.*, lag(local_at) over (partition by user_id, card_id order by local_at) as prev_at,
-                min(local_at) over (partition by user_id, card_id) as first_at from ev),
+-- Review health. "Came back": a scheduled answer to a word the same learner last answered on an earlier
+-- study day (days roll over at 04:00, like the app's due dates), i.e. the word was due. FSRS aims for 90%
+-- of these to be right. "First return": a word's first came-back answer, for words first learned (first
+-- scheduled answer, whole history) in the last 30 days, so their whole history is inside the 32-day window.
+seen as (select ev.*, lag(local_at) over (partition by user_id, card_id order by local_at) as prev_at from ev),
 returns as (
-  select s.user_id, s.card_id, s.local_at, s.day, s.quality, s.first_at,
+  select s.user_id, s.card_id, s.local_at, s.day, s.quality,
          extract(epoch from (s.local_at - s.prev_at)) / 86400.0 as gap_days
   from seen s
   where s.prev_at is not null and s.scheduled and not s.practice_only and s.quality is not null
-    and s.local_at - s.prev_at >= interval '20 hours'
+    and (s.local_at - interval '4 hours')::date > (s.prev_at - interval '4 hours')::date
+),
+learned as (
+  select e.user_id, e.card_id, min(e.reviewed_at) as learned_at
+  from public.user_review_events e
+  where (e.user_id, e.card_id) in (select user_id, card_id from returns)
+    and e.payload->>'scheduled' = 'true' and coalesce(e.payload->>'practiceOnly', '') <> 'true'
+  group by 1, 2
 ),
 came_back as (
   select r.*, row_number() over (partition by r.user_id, r.card_id order by r.local_at) = 1
-                and r.first_at >= (now() - interval '30 days') at time zone 'Asia/Taipei' as first_return
-  from returns r
+                and l.learned_at >= now() - interval '30 days' as first_return
+  from returns r join learned l using (user_id, card_id)
 ),
 came_back_week as (select c.* from came_back c, t where c.day >= t.today - 7 and c.day < t.today),
 -- One row per learner and day the daily review was used; finished = the day's goal (its word count, or 5 minutes).
@@ -120,12 +127,12 @@ select jsonb_build_object(
     'came_back_right_pct', (select round(100.0 * count(*) filter (where quality >= 3) / nullif(count(*), 0)) from came_back_week),
     'came_back_by_gap', (select coalesce(jsonb_agg(jsonb_build_object('gap', gap, 'answers', answers, 'right_pct', right_pct) order by ord), '[]'::jsonb)
       from (select case when gap_days < 4 then 1 when gap_days < 15 then 2 else 3 end as ord,
-                   case when gap_days < 4 then '1-3 days' when gap_days < 15 then '4-14 days' else '15+ days' end as gap,
+                   case when gap_days < 4 then 'under 4 days' when gap_days < 15 then '4-14 days' else '15+ days' end as gap,
                    count(*) as answers, round(100.0 * count(*) filter (where quality >= 3) / count(*)) as right_pct
             from came_back_week group by 1, 2) g),
-    -- A new word's first return (the next-day check from 2026-12) vs every later return.
-    'came_back_by_kind', (select coalesce(jsonb_agg(jsonb_build_object('kind', kind, 'answers', answers, 'right_pct', right_pct) order by kind), '[]'::jsonb)
-      from (select case when first_return then 'first' else 'later' end as kind, count(*) as answers,
+    -- A new word's first return vs every later return (the next-day check from 2026-12 targets the first).
+    'came_back_by_kind', (select coalesce(jsonb_agg(jsonb_build_object('kind', kind, 'learners', learners, 'answers', answers, 'right_pct', right_pct) order by kind), '[]'::jsonb)
+      from (select case when first_return then 'first' else 'later' end as kind, count(distinct user_id) as learners, count(*) as answers,
                    round(100.0 * count(*) filter (where quality >= 3) / count(*)) as right_pct
             from came_back_week group by 1) k)),
   'social', jsonb_build_object(
