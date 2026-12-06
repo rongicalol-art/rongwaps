@@ -5,6 +5,10 @@ import { validateTrim } from '../../scripts/audio/publishTrimmedVocabulary';
 
 test('trimmed vocabulary references have exact-source receipts and preserved speech', async () => {
   const audit = JSON.parse(await readFile('content/audio/vocabulary_trim.json', 'utf8'));
+  const wordFixesManifest = JSON.parse(await readFile('content/audio/vocabulary_word_fixes.json', 'utf8')) as {
+    recordings: Array<{ id: string; audio: string }>;
+  };
+  const wordFixes = new Map(wordFixesManifest.recordings.map((entry) => [entry.id, entry.audio]));
   assert.equal(audit.schemaVersion, 1);
   assert.equal(audit.method, 'MP3 frame copy; no synthesis or re-encoding');
   assert.equal(audit.thresholdDb, -55);
@@ -25,7 +29,9 @@ test('trimmed vocabulary references have exact-source receipts and preserved spe
       assert.equal(entry.word, row.traditional || row.simplified);
       assert.equal(entry.pinyin, row.pinyin);
       assert.equal(entry.source, `modernchinese-${row.id}.mp3`);
-      if (entry.status === 'trimmed') {
+      if (wordFixes.has(row.id)) {
+        assert.equal(row.audio, wordFixes.get(row.id), `Superseded trim mismatch for ${row.id}`);
+      } else if (entry.status === 'trimmed') {
         validateTrim(entry as unknown as Parameters<typeof validateTrim>[0]);
         assert.equal(row.audio, entry.audio);
       } else {
