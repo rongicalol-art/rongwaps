@@ -5,7 +5,7 @@
   "lessonId": 10,
   "band": "B",
   "allowWords": [
-    "臺北",
+    "台北",
     "小東",
     "晚餐",
     "午餐",
@@ -327,7 +327,7 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "你不是今天去臺北參加中文測驗嗎？怎麼這麼早就回來了？",
+              "traditional": "你不是今天去台北參加中文測驗嗎？怎麼這麼早就回來了？",
               "simplified": "你不是今天去台北参加中文测验吗？怎么这么早就回来了？",
               "pinyin": "Nǐ bú shì jīntiān qù Táiběi cānjiā Zhōngwén cèyàn ma? Zěnme zhème zǎo jiù huílái le?",
               "english": "Weren't you going to Taipei for a Chinese test today? Why are you back so early?"
@@ -391,7 +391,7 @@
                 },
                 {
                   "speaker": "N",
-                  "traditional": "他在臺北走錯了地方",
+                  "traditional": "他在台北走錯了地方",
                   "simplified": "他在台北走错了地方",
                   "pinyin": "Tā zài Táiběi zǒu cuò le dìfāng.",
                   "english": "He went to the wrong place in Taipei."

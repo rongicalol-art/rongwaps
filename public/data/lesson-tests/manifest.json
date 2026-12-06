@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "6c4ea2f7b120507a",
+  "version": "04ccccd7d6d8597a",
   "totalCount": 48,
   "books": [
     {
@@ -21,7 +21,7 @@
       "bookId": 3,
       "count": 16,
       "path": "/data/lesson-tests/book-3.json",
-      "sha256": "8fe5d045650ca7c41833da8e9b637992bcba88e9bed0b3aa971d2ffa36f569ec",
+      "sha256": "5a36989199826b189917a66332a7adeb2e6b775b68a8f712dd2808ee02b4be40",
       "bytes": 1955165
     }
   ],
@@ -254,7 +254,7 @@
       "bookId": 3,
       "lessonId": 1,
       "path": "/data/lesson-tests/book-3/lesson01.json",
-      "sha256": "d8cde697c9eaa57a73ccd2bf5fa04c837a423f01f9fee119e9bb00012ef9b4d3",
+      "sha256": "e0838828a9e8eaa20e5227b6ce5712885787c4a8a317d0069ce829af3e426675",
       "bytes": 129404
     },
     {
@@ -275,35 +275,35 @@
       "bookId": 3,
       "lessonId": 4,
       "path": "/data/lesson-tests/book-3/lesson04.json",
-      "sha256": "234fcdfda40bc66c5d436679528ef9ed946318e361d49b2a2c67e220de30fb76",
+      "sha256": "7cc736b99418b71292486e8e5bbd2c1adc59de076fa9c6f85ab74f39baec30cf",
       "bytes": 117858
     },
     {
       "bookId": 3,
       "lessonId": 5,
       "path": "/data/lesson-tests/book-3/lesson05.json",
-      "sha256": "305c13df6be5cbd3e1f85093105a532dafd01485a4cfc8ca8c9a2906f0f1e5b7",
+      "sha256": "219305b605709dc8fa1055880d027943bb6f22597bade286372cadfbd05f11bf",
       "bytes": 117719
     },
     {
       "bookId": 3,
       "lessonId": 6,
       "path": "/data/lesson-tests/book-3/lesson06.json",
-      "sha256": "9eaae4ee1466f7fe531b52b12522df38b7092dea6a9ab768a5799a230a31ffbd",
+      "sha256": "5a1782c3530ab897b9bdf2b5756cd2b52c4dcdf714ef4aae1ebacc1efc6b66f7",
       "bytes": 115005
     },
     {
       "bookId": 3,
       "lessonId": 7,
       "path": "/data/lesson-tests/book-3/lesson07.json",
-      "sha256": "a2b8b4f2e36dc538cffa5951b0a7be388a1ba1600130fd5e06f1c65f235c0d01",
+      "sha256": "0ee96bacd0c14aaca4f47a89bef498ee5afdf486a38fd04e4f913879eccab6db",
       "bytes": 117865
     },
     {
       "bookId": 3,
       "lessonId": 8,
       "path": "/data/lesson-tests/book-3/lesson08.json",
-      "sha256": "7364affba0be6dcdf3fba99c7290ca9012d20be6e8ee4a37b9323d1ac2d4a2ce",
+      "sha256": "004d2858546dd7dfbcda62af7c92203ac6bbd0cf2659bb00cb324640c8c4fe48",
       "bytes": 118525
     },
     {
@@ -317,42 +317,42 @@
       "bookId": 3,
       "lessonId": 10,
       "path": "/data/lesson-tests/book-3/lesson10.json",
-      "sha256": "a0e00440c7cf4ea27e35252833b64ce6744bcda90ff3be3e57b401788c4345ef",
+      "sha256": "fda1d0b488721487d27f4fa0e78a65672e483215b8dd5d88f75b0903416fb2e0",
       "bytes": 123934
     },
     {
       "bookId": 3,
       "lessonId": 11,
       "path": "/data/lesson-tests/book-3/lesson11.json",
-      "sha256": "f5bdb57913819d5df5499d109e5542da7ca7bad59537f511f6eb1b906737490c",
+      "sha256": "ae1f758fbb1da28d0d813b354570aec6ea8f46ac57ab105ee98d568a57f757ae",
       "bytes": 122753
     },
     {
       "bookId": 3,
       "lessonId": 12,
       "path": "/data/lesson-tests/book-3/lesson12.json",
-      "sha256": "1e7612f27ee5d184132ac8a3625a4408886e259c8746b4d10c50c09dc60c0d86",
+      "sha256": "2caefb78438a650e6789d42dbc7f6bac681e01715f223d8ff25720ebd7938186",
       "bytes": 130179
     },
     {
       "bookId": 3,
       "lessonId": 13,
       "path": "/data/lesson-tests/book-3/lesson13.json",
-      "sha256": "4298a010b97b3c4b4c89dd26cf889c8a0c7c28963ed65d9ed78b44d902e52bb5",
+      "sha256": "ae799ffacaf823b5d581d9f13fa90571b2ef9932960ec439fb78fb879c5c5724",
       "bytes": 125781
     },
     {
       "bookId": 3,
       "lessonId": 14,
       "path": "/data/lesson-tests/book-3/lesson14.json",
-      "sha256": "21fe974cbebea6bbd99e72522e398c695a11d6897e1a44ea9ca3bf5137b30ce6",
+      "sha256": "ec173962a32d43205f15b551c92336aec55a8c21db58c38fe1903ed0e19e0145",
       "bytes": 125326
     },
     {
       "bookId": 3,
       "lessonId": 15,
       "path": "/data/lesson-tests/book-3/lesson15.json",
-      "sha256": "d97f8b7adba524fc8501a4f7c1f45c10eee7fdf5b04e943366264e56874be301",
+      "sha256": "5f29d826c73e012ffd50fc6505b7a2bb621f8a179671fcd4da7163b133209b9c",
       "bytes": 120999
     },
     {

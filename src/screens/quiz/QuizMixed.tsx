@@ -45,6 +45,9 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
   const onReadyChange = useCallback((ready: boolean) => {
     setReadyBeatId(ready ? activeBeatId : null);
   }, [activeBeatId]);
+  // What the learner answered on this question, sent with a Report this word.
+  const [given, setGiven] = useState<{ beatId: string; text: string } | null>(null);
+  const answerGiven = given?.beatId === activeBeatId ? given.text : undefined;
   const race = useRaceQuiz();
   const audio = useQuizAudioPreparation(session.audioBeats, session.audioPreparationKey, session.completed, race?.phase === 'preparing');
   const racePlanSource = useMemo(() => {
@@ -119,6 +122,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
       correctAnswer={missedFeedback ? session.missedLabel : isPinyin ? numberToToneMarks(currentCard?.pinyin || '') : currentCard ? `${currentCard.front}  ${currentCard.back}` : ''}
       pinyin={!missedFeedback && !isPinyin && showPinyin ? currentCard?.pinyin : undefined}
       word={single && currentCard ? { hanzi: currentCard.front, pinyin: currentCard.pinyin, meaning: currentCard.back, simple: simpleDefinitions ? currentCard.simple : undefined } : undefined}
+      answerGiven={answerGiven}
       isCheckDisabled={needsSubmit ? !submitReady : status === 'idle'}
       onCheck={needsSubmit && status === 'idle' ? () => submitRef.current?.() : undefined}
       rise={Boolean(types)}
@@ -153,7 +157,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
               isChecked={isChecked}
               breakdownOpen={breakdownOpen}
               activeBook={activeBook}
-              onAnswer={session.resolveSingle}
+              onAnswer={(correct, built) => { setGiven({ beatId: activeBeatId, text: built }); session.resolveSingle(correct); }}
               onReadyChange={onReadyChange}
               checkRef={submitRef}
             />
@@ -164,7 +168,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
             <PinyinType
               card={currentCard}
               status={status}
-              onAnswer={session.resolveSingle}
+              onAnswer={(correct, typed) => { setGiven({ beatId: activeBeatId, text: typed }); session.resolveSingle(correct); }}
               onOpenBreakdown={openBreakdown}
               breakdownOpen={breakdownOpen}
               onReadyChange={onReadyChange}
@@ -180,7 +184,11 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
             prompt={shape.prompt}
             choice={shape.choice}
             isChecked={isChecked}
-            onAnswer={session.resolveSingle}
+            onAnswer={(correct, pickedId) => {
+              const picked = beat.options?.find((option) => option.id === pickedId);
+              setGiven({ beatId: activeBeatId, text: picked ? `${picked.front} (${picked.back})` : pickedId });
+              session.resolveSingle(correct, pickedId);
+            }}
             onOpenBreakdown={openBreakdown}
             breakdownOpen={breakdownOpen}
             activeBook={activeBook}

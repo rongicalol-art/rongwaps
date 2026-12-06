@@ -47,6 +47,8 @@ export interface FeedbackBottomBarProps {
   barRef?: React.Ref<HTMLDivElement>;
   /** A second action beside Continue once the answer shows (lesson tests: open the Script). */
   secondaryAction?: { label: string; icon: AppIconName; onPress: () => void };
+  /** Report this word: a quiet flag once the answer shows (beside the result on phones, before the buttons on desktop). */
+  onReport?: () => void;
 }
 
 export function FeedbackBottomBar({ 
@@ -70,6 +72,7 @@ export function FeedbackBottomBar({
   layout = 'auto',
   barRef,
   secondaryAction,
+  onReport,
 }: FeedbackBottomBarProps) {
   
   const reduceMotion = useReducedMotion();
@@ -156,6 +159,19 @@ export function FeedbackBottomBar({
     showSkipAction,
   ]);
 
+  const reportButton = (className: string) => onReport && (
+    <IconActionButton
+      onClick={onReport}
+      size="md"
+      variant="quiet"
+      icon={<AppIcon name="report" size={20} />}
+      label="Report this word"
+      title="Report this word"
+      className={cn('text-ui-muted hover:text-ui-ink', className)}
+    />
+  );
+  const wideRow = layout !== 'stacked';
+
   return (
     <>
       <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
@@ -210,6 +226,7 @@ export function FeedbackBottomBar({
                       <AppIcon name={isCorrect ? 'check' : 'close'} size={28} />
                     </motion.span>
                     {isCorrect ? 'Correct' : 'Not quite'}
+                    {reportButton(cn('-my-2 ml-auto', wideRow && 'lg:hidden'))}
                   </div>}
                   {detail ? (
                     <div className={cn('flex min-w-0 flex-col gap-0.5', showResultLabel && 'mt-2', layout !== 'stacked' && 'lg:mt-0 lg:flex-1', showResultLabel && layout !== 'stacked' && 'lg:border-l-2 lg:border-ui-divider lg:pl-5')}>
@@ -247,6 +264,8 @@ export function FeedbackBottomBar({
 
               {(showSkipAction || showContinueAction || showCheckAction || showRetryAction) && (
                 <div className={cn('flex w-full items-center gap-3', isChecked && layout !== 'stacked' && (secondaryAction ? 'lg:w-auto lg:min-w-96 lg:shrink-0' : 'lg:w-72 lg:shrink-0'))}>
+                {/* Desktop: the flag leads the buttons, so the word keeps the row's full width. */}
+                {isChecked && reportButton(showResultLabel ? cn('hidden', wideRow && 'lg:inline-flex') : '')}
                 {isChecked && secondaryAction && (
                   <ActionButton
                     onClick={secondaryAction.onPress}

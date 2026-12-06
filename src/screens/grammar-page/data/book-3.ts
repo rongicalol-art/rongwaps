@@ -186,6 +186,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["經過","jīngguò","to go through",1], ["討論","tǎolùn","to discuss"], "，", ["我們","wǒmen","we"], ["決定","juédìng","to decide"], ["了","le","completion particle"], "。"],
       pinyin: "Jīngguò tǎolùn, wǒmen juédìng le.", english: "After talking it over, we made a decision." },
+    alsoRight: ["我們經過討論決定了"],
   },
   "yong-lai-use-to-do": {
     slug: "yong-lai-use-to-do", bookId: 3, lessonId: 2,
@@ -412,6 +413,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["萬一","wànyī","in case",1], ["他","tā","he"], ["不","bù","not"], ["來","lái","to come"], ["呢","ne","\"how about\" particle"], "？"],
       pinyin: "Wànyī tā bù lái ne?", english: "What if he doesn't come?" },
+    alsoRight: ["他萬一不來呢"],
   },
   "yilian-in-a-row": {
     slug: "yilian-in-a-row", bookId: 3, lessonId: 5,
@@ -787,6 +789,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["畢竟","bìjìng","after all",1], ["他","tā","he"], ["是","shì","to be"], ["新","xīn","new"], ["人","rén","person"], "。"],
       pinyin: "Bìjìng tā shì xīn rén.", english: "After all, he's new here." },
+    alsoRight: ["他畢竟是新人"],
   },
   "guolai-come-round": {
     slug: "guolai-come-round", bookId: 3, lessonId: 9,
@@ -907,6 +910,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["他","tā","he"], ["直到","zhídào","until",1], ["半夜","bànyè","midnight"], ["才","cái","only (才)",1], ["回","huí","to return"], ["家","jiā","home"], "。"],
       pinyin: "Tā zhídào bànyè cái huí jiā.", english: "He didn't get home until midnight." },
+    alsoRight: ["直到半夜他才回家"],
   },
   "zhibuguo-its-just-that": {
     slug: "zhibuguo-its-just-that", bookId: 3, lessonId: 10,
@@ -1448,6 +1452,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["由於","yóuyú","due to",1], ["生病","shēngbìng","to get sick"], "，", ["他","tā","he"], ["沒","méi","did not"], ["來","lái","to come"], "。"],
       pinyin: "Yóuyú shēngbìng, tā méi lái.", english: "He didn't come because he was sick." },
+    alsoRight: ["他由於生病沒來"],
   },
   "shide-to-cause": {
     slug: "shide-to-cause", bookId: 3, lessonId: 16,
