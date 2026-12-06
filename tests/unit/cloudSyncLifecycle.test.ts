@@ -57,7 +57,7 @@ async function loadHook<T>(name: string): Promise<T> {
     react: 'export const useCallback=f=>f; export const useRef=v=>({current:v}); export const useEffect=f=>globalThis.__syncFixture.effects.push(f);',
     '../store/useAppStore': 'export const useAppStore=globalThis.__syncFixture.store;',
     '../services/userService': 'export const userService=globalThis.__syncFixture.service;',
-    './supabaseClient': 'export const supabase=globalThis.__syncFixture.supabase;',
+    './supabaseClient': 'export const getSupabase=async()=>globalThis.__syncFixture.supabase;',
     '../services/flashcardService': 'export const flashcardService={importFolders:async()=>{}};',
     '../utils/debug/debugLogger': 'export const debugLogger={error(){}};',
     './useAuth': 'export const useAuth=()=>({currentUser:globalThis.__syncFixture.user});',
