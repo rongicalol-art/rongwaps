@@ -47,7 +47,7 @@ export function useFlashcards(activeBookId: number, selectedLessons: number[], i
   // on it so a fresh review run cannot skip ahead of what was shown.
   const [maxVisitedIndex, setMaxVisitedIndex] = useState(0);
 
-  const overlayOpen = useAppStore(state => state.dictionaryWord !== null || state.saveWordTarget !== null);
+  const overlayOpen = useAppStore(state => state.dictionaryWord !== null || state.saveWordTarget !== null || state.reportWordTarget !== null);
 
   const session = useCardSession(loadedCards, sessionKey, {
     daily: isReviewDeck && !isExtraReview,

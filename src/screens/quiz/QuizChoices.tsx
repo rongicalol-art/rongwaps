@@ -129,6 +129,7 @@ export const QuizChoices: React.FC<QuizModeProps> = ({ cards, sessionKey, extraC
       correctAnswer={currentCard ? getCardChoiceTarget(currentCard, quizChoiceType, simpleDefinitions) : ''}
       pinyin={showPinyin ? currentCard?.pinyin : undefined}
       word={currentCard ? { hanzi: currentCard.front, pinyin: currentCard.pinyin, meaning: currentCard.back, simple: simpleDefinitions ? currentCard.simple : undefined } : undefined}
+      answerGiven={selectedOption ?? undefined}
       isCheckDisabled={!selectedOption}
       landsReviewGhost
     >
