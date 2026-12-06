@@ -18,6 +18,6 @@ paths:
 - Spelling (owner, 2026-11-26): 表示 is biǎoshì. What we write ourselves (examples, tests, explanations, pages) says 台灣; text copied from the textbook keeps its printed form (the books print both 台灣 and 臺灣), and official names and dictionary headwords keep theirs. A recording is keyed by its sentence's characters, so a respelling moves the key in `content/audio/` too.
 - Lessons aim to be creative, interactive and easier than the book while faithful to it; beginners first; varied per lesson, not one repeated template.
 - Audio and karaoke: `docs/reference/OFFICIAL_AUDIO_SOURCES.md`.
-- Mnemonics use pre-cached static and database data; learner-facing generation is disabled (`docs/DATABASE_SCHEMA.md`, `src/services/mnemonicCache.ts`).
+- Memory hooks are authored in `content/memory-hooks/` (`characters/` and `words/`, one file per book) and built into packs with `npm run hooks:packs`, which checks every character entry against the stroke data. Nothing is generated for learners at run time. The hook rules (history first, a drawing stays one drawing, a made-up link is labelled a memory trick, words add up or are explained plainly) are the owner's: `scripts/memory-hooks/README.md`.
 - Scripts read secrets from env and config files and never print them.
 - Simple definitions (`content/vocabulary/simpleDefinitions.json`) have their own rules: `.claude/rules/simple-definitions.md`.
