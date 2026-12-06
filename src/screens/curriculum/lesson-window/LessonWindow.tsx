@@ -9,7 +9,7 @@ import type { ActivityType, CourseLessonProgress } from '../../../types/models';
 import { getEnglishLessonTitle } from '../../../utils/lesson/lessonTitle';
 import { PRACTICE_MODE_ORDER, PRACTICE_MODES, preloadPracticeChunks, prefetchPractice, preparePracticeLaunch, type PracticeIntent, type PracticeModeId } from '../../activities';
 import { formatPartSelection, getLessonSelectionKey, normalizePartSelection } from '../../../utils/lesson/lessonPartSelection';
-import { LessonActions, ModeButtons } from './ModePanel';
+import { LessonActions, ModeButtons, vocabWayStartLabel, type VocabWay } from './ModePanel';
 import { LessonPicture } from './LessonPicture';
 import { TestPictureFan } from './TestPictureFan';
 import { PartTabs } from './PartTabs';
@@ -63,6 +63,9 @@ type BodyProps = Omit<LessonWindowProps, 'lesson' | 'isHidden'> & {
   /** Mode picked per part; lives above the body so it survives a practice round. */
   modes: Record<number, PartModeKey>;
   onModeChange: (partId: number, mode: PartModeKey) => void;
+  /** How Start studies the words (Vocabulary's tabs); lives above the body for the same reason. */
+  vocabWay: VocabWay;
+  onVocabWayChange: (way: VocabWay) => void;
 };
 
 function LessonTitle({
@@ -176,6 +179,8 @@ function LessonBody({
   isDesktop,
   modes,
   onModeChange,
+  vocabWay,
+  onVocabWayChange,
   onPartChange,
   onClose,
   onStartPractice,
@@ -261,8 +266,8 @@ function LessonBody({
   });
   const handleStart = () => {
     if (mode === 'vocab') {
-      openNow(preparePracticeLaunch(practiceIntent('flashcards')),
-        () => onStartPractice(lesson.id, practiceTarget, 'flashcards'));
+      openNow(preparePracticeLaunch(practiceIntent(vocabWay)),
+        () => onStartPractice(lesson.id, practiceTarget, vocabWay));
     } else if (mode === 'grammar' && activePart.grammar) {
       const grammarIds = selectedParts.length > 1
         ? selectedParts.flatMap((part) => part.grammar ? [part.grammar.manifestId] : [])
@@ -300,7 +305,14 @@ function LessonBody({
       onSelect={(next) => setPickedTestMode({ lessonId: lesson.id, mode: next })}
     />
   ) : (
-    <ModeButtons part={activePart} selected={mode} large={isDesktop} onSelect={(next) => onModeChange(activePart.id, next)} />
+    <ModeButtons
+      part={activePart}
+      selected={mode}
+      large={isDesktop}
+      onSelect={(next) => onModeChange(activePart.id, next)}
+      vocabWay={vocabWay}
+      onVocabWayChange={onVocabWayChange}
+    />
   );
   const partTabs = (className: string) => (
     <PartTabs
@@ -339,9 +351,10 @@ function LessonBody({
     </div>
   ) : (
     <LessonActions
+      label={mode === 'vocab' ? vocabWayStartLabel(vocabWay) : undefined}
       onStart={handleStart}
       onStartIntent={() => {
-        if (mode === 'vocab') void prefetchPractice(practiceIntent('flashcards'));
+        if (mode === 'vocab') void prefetchPractice(practiceIntent(vocabWay));
       }}
       onOpenPracticeHub={() => setIsPracticeHubOpen(true)}
       isPracticeHubOpen={isPracticeHubOpen}
@@ -470,6 +483,9 @@ export function LessonWindow({ lesson, isHidden, onClose, ...bodyProps }: Lesson
     byPart: { ...modes, [partId]: mode },
   });
 
+  // Kept across parts and lessons while the window lives: a learner who picks Quiz usually wants it again.
+  const [vocabWay, setVocabWay] = useState<VocabWay>('flashcards');
+
   const [testLesson, setTestLesson] = useState<{ lessonId: number; mode: LessonTestMode } | null>(null);
   /** The test window opens on Scripts & answers instead of a new test. */
   const [testReview, setTestReview] = useState(false);
@@ -486,6 +502,8 @@ export function LessonWindow({ lesson, isHidden, onClose, ...bodyProps }: Lesson
       isDesktop={isDesktop}
       modes={modes}
       onModeChange={onModeChange}
+      vocabWay={vocabWay}
+      onVocabWayChange={setVocabWay}
       onClose={onClose}
       onOpenTest={(nextMode) => { setTestReview(false); setTestLesson({ lessonId: lesson.id, mode: nextMode }); }}
       onOpenTestReview={() => { setTestReview(true); setTestLesson({ lessonId: lesson.id, mode: 'both' }); }}
