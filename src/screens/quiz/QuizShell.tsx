@@ -15,6 +15,7 @@ import { useChineseLang } from '../../hooks/useChineseLang';
 import { useCompleteDailyReview } from '../../hooks/useDailyReview';
 import { useAppStore } from '../../store/useAppStore';
 import { isHanziChar } from '../../utils/characters/hanzi';
+import { isReportableCard } from '../../utils/vocabulary/activityDataDerivations';
 import { ReviewDealIntro } from '../flashcard';
 import { QuizWordPop } from './QuizWordPop';
 import { fadeOutGhost, landQuizLaunch, riseIn, type QuizHandoff } from './quizShuffle';
@@ -111,6 +112,8 @@ interface QuizShellProps extends Omit<QuizModeProps, 'cards' | 'sessionKey'> {
   pinyin?: string;
   /** The answered word shown with feedback so its replay stays visually attached to it. */
   word?: { hanzi: string; pinyin?: string; meaning: string; simple?: string };
+  /** What the learner answered (the picked choice, typed pinyin, built word), sent with a Report this word. */
+  answerGiven?: string;
   isCheckDisabled: boolean;
   /** The question needs an explicit Check (build the word): the bar shows it once `isCheckDisabled` clears. */
   onCheck?: () => void;
@@ -138,7 +141,7 @@ interface QuizShellProps extends Omit<QuizModeProps, 'cards' | 'sessionKey'> {
 
 /** Shared quiz chrome: header registration, completion, title, feedback bar and breakdown overlay. */
 export const QuizShell: React.FC<QuizShellProps> = ({
-  session, mode, title, wide, preparation, status, correctAnswer, pinyin, word, isCheckDisabled, onCheck, rise, hideBreakdown, isMatchPair = false, holdAutoAdvance, landsReviewGhost, children,
+  session, mode, title, wide, preparation, status, correctAnswer, pinyin, word, answerGiven, isCheckDisabled, onCheck, rise, hideBreakdown, isMatchPair = false, holdAutoAdvance, landsReviewGhost, children,
   activeBookId, onEnd, onContinue, sessionStats, daily = false, challengeTypes = null,
 }) => {
   const [activeBreakdown, setActiveBreakdown] = useState<string | null>(null);
@@ -151,6 +154,7 @@ export const QuizShell: React.FC<QuizShellProps> = ({
   const autoAdvanceCorrect = useAppStore((state) => state.autoAdvanceCorrect);
   const replayAudioAfterAnswer = useAppStore((state) => state.replayAudioAfterAnswer);
   const quizFormat = useAppStore((state) => state.quizFormat);
+  const reportOpen = useAppStore((state) => state.reportWordTarget !== null);
   const advance = useCallback((explicit = false) => {
     if (preparation) return;
     // An explicit Continue interrupts audio, including a recording still loading.
@@ -171,7 +175,7 @@ export const QuizShell: React.FC<QuizShellProps> = ({
     status,
     onAdvance: () => advance(false),
     advanceWrong: false,
-    blocked: Boolean(preparation) || Boolean(activeBreakdown) || Boolean(holdAutoAdvance) || mode === 'quiz-typing' || answerAudioPlaying,
+    blocked: Boolean(preparation) || Boolean(activeBreakdown) || Boolean(holdAutoAdvance) || mode === 'quiz-typing' || answerAudioPlaying || reportOpen,
   });
   // Missed words come back together as a review round after the pass (the intro between), until a pass has no misses.
   const [reviewPass, setReviewPass] = useState(0);
@@ -422,8 +426,15 @@ export const QuizShell: React.FC<QuizShellProps> = ({
         isCheckDisabled={isCheckDisabled}
         hideWhenAutoAdvance={autoAdvance}
         showContinueOnWrong
-        keyboardShortcutDisabled={Boolean(activeBreakdown)}
+        keyboardShortcutDisabled={Boolean(activeBreakdown) || reportOpen}
         onBreakdown={hideBreakdown ? undefined : () => openBreakdown(0)}
+        onReport={word && currentCard && status !== 'idle' && isReportableCard(currentCard) ? () => useAppStore.getState().setReportWordTarget({
+          card: { id: currentCard.id, bookId: currentCard.bookId, lessonId: currentCard.lessonId, partId: currentCard.partId, front: currentCard.front, pinyin: currentCard.pinyin, back: currentCard.back },
+          where: 'quiz',
+          question: title,
+          correct: status === 'correct',
+          given: answerGiven,
+        }) : undefined}
         activeBook={activeBook}
       />}
 

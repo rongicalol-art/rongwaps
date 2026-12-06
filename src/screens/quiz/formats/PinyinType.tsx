@@ -13,7 +13,8 @@ const ignoreNumberSelection = () => {};
 interface PinyinTypeProps {
   card: Flashcard;
   status: 'idle' | 'correct' | 'wrong';
-  onAnswer: (correct: boolean) => void;
+  /** `typed`: what the learner typed. */
+  onAnswer: (correct: boolean, typed: string) => void;
   onOpenBreakdown: (index: number) => void;
   breakdownOpen: boolean;
   onReadyChange: (ready: boolean) => void;
@@ -33,7 +34,7 @@ export const PinyinType: React.FC<PinyinTypeProps> = ({
 
   const submit = useCallback((value = input) => {
     if (isChecked || breakdownOpen || !value.trim()) return;
-    onAnswer(isPinyinAnswerAccepted(value, card.pinyin));
+    onAnswer(isPinyinAnswerAccepted(value, card.pinyin), value.trim());
   }, [breakdownOpen, card.pinyin, input, isChecked, onAnswer]);
 
   useEffect(() => {

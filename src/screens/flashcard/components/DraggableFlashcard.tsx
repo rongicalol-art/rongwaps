@@ -9,6 +9,7 @@ import { isHanziChar } from '../../../utils/characters/hanzi';
 import { FlashcardBackFace, useFlashcardExtras } from '../../../features/flashcards';
 import { useIsWordSaved } from '../../../features/library';
 import { useAppStore } from '../../../store/useAppStore';
+import { isReportableCard } from '../../../utils/vocabulary/activityDataDerivations';
 import { useCardSwipe } from '../hooks/useCardSwipe';
 import { CARD_BOX_CLASS, CARD_SURFACE_CLASS, SETTLE_EASE, SETTLE_MS, questionWordPx } from '../flashcardMotion';
 
@@ -230,6 +231,17 @@ export const DraggableFlashcard = React.memo(function DraggableFlashcard({
           >
             {isSaved ? 'Saved' : 'Save'}
           </DropdownMenuItem>
+          {isReportableCard(card) && (
+            <DropdownMenuItem
+              icon={<AppIcon name="report" size={19} />}
+              onClick={run(() => useAppStore.getState().setReportWordTarget({
+                card: { id: card.id, bookId: card.bookId, lessonId: card.lessonId, partId: card.partId, front: card.front, pinyin: card.pinyin, back: card.back },
+                where: 'flashcards',
+              }))}
+            >
+              Report
+            </DropdownMenuItem>
+          )}
         </DropdownMenu>
       </div>
     );
