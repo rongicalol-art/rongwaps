@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { ActionButton, AppIcon, PlayfulNavIcon } from '../../../lib/widgets';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useReducedMotion } from 'motion/react';
+import { ActionButton, AppIcon, PlayfulNavIcon, type PlayfulNavIconName } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import { ActivityRing } from './ActivityRing';
 import { ModeIcon } from './ModeIcon';
@@ -12,6 +13,34 @@ const MODES: Array<{ key: PartModeKey; name: string }> = [
 ];
 
 const DIVIDER_EDGE = 'var(--color-ui-divider)';
+
+/** How Start studies the part's words: the selected Vocabulary card offers these as tabs. */
+export type VocabWay = 'flashcards' | 'quiz' | 'writing';
+
+const VOCAB_WAYS: Array<{ key: VocabWay; label: string; icon: PlayfulNavIconName }> = [
+  { key: 'flashcards', label: 'Flashcards', icon: 'flashcards' },
+  { key: 'quiz', label: 'Quiz', icon: 'quiz' },
+  { key: 'writing', label: 'Writing', icon: 'writing' },
+];
+
+/** Start's label for a way: plain "Start" for flashcards, as before. */
+export function vocabWayStartLabel(way: VocabWay): string {
+  return way === 'flashcards' ? 'Start' : `Start ${way}`;
+}
+
+/** Opens its content downward when `animate` is set at mount (selecting Vocabulary), so the cards below slide down. */
+function Unfold({ animate, children }: { animate: boolean; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!animate || reduce || !el) return;
+    el.animate([{ height: '0px' }, { height: `${el.scrollHeight}px` }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' /* EASE_OUT */ });
+  // Only on mount: later re-renders must not replay it.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return <div ref={ref} className="overflow-hidden">{children}</div>;
+}
 
 /** How far the part's activity is, 0–1 (reading counts once it was read to the end). */
 function getModeFraction(part: LessonWindowPart, mode: PartModeKey): number {
@@ -35,11 +64,14 @@ interface ModeButtonsProps {
   onSelect: (mode: PartModeKey) => void;
   /** Desktop sizing: 48px icon, 18px name. */
   large?: boolean;
+  /** The selected Vocabulary card's tabs: how Start studies the words. */
+  vocabWay: VocabWay;
+  onVocabWayChange: (way: VocabWay) => void;
   className?: string;
 }
 
 /** Vocab / Grammar / Reading: pick what "Start" launches. */
-export function ModeButtons({ part, selected, onSelect, large = false, className }: ModeButtonsProps) {
+export function ModeButtons({ part, selected, onSelect, large = false, vocabWay, onVocabWayChange, className }: ModeButtonsProps) {
   // Each icon plays on entrance (staggered), then again on hover or selection; never while it is still playing.
   const [plays, setPlays] = useState<Record<string, number>>({});
   const lastPlay = useRef<Record<string, number>>({});
@@ -48,6 +80,9 @@ export function ModeButtons({ part, selected, onSelect, large = false, className
     const timer = window.setTimeout(() => setEntered(true), 1500);
     return () => window.clearTimeout(timer);
   }, []);
+  // The Vocabulary tabs unfold when Vocabulary gets picked, not when the window opens on it.
+  const mounted = useRef(false);
+  useEffect(() => { mounted.current = true; }, []);
   const replay = (key: string) => {
     const now = Date.now();
     if (now - (lastPlay.current[key] ?? 0) < 900) return;
@@ -59,6 +94,68 @@ export function ModeButtons({ part, selected, onSelect, large = false, className
       {MODES.filter(({ key }) => isModeAvailable(part, key)).map(({ key, name }, index) => {
         const isSelected = key === selected;
         const status = isSelected ? getModeStatus(part, key) : '';
+        const icon = (
+          <ModeIcon mode={key} playKey={plays[key] ?? 0} motion={isSelected ? 'loop' : plays[key] || !entered ? 'once' : 'none'} delay={plays[key] ? 0 : 0.12 + index * 0.07} className={large ? 'h-12 w-12' : 'h-9 w-9'} />
+        );
+        const text = (
+          <span className="flex min-w-0 flex-1 flex-col justify-center">
+            <span className={cn('font-black text-ui-ink-strong leading-tight', large ? 'text-lg' : 'text-[17px]')}>
+              {name}
+            </span>
+            {status ? (
+              <span className="truncate text-xs font-bold text-ui-muted mt-0.5">
+                {status}
+              </span>
+            ) : null}
+          </span>
+        );
+        if (isSelected && key === 'vocab') {
+          // The selected card holds its tabs, so it is a card with a button in it rather than one big button.
+          return (
+            <div key={key} className="relative rounded-control pb-[length:var(--depth-lg)]">
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 top-[length:var(--depth-lg)] rounded-[inherit] bg-brand-primary" />
+              <div className="relative rounded-[inherit] border-2 border-brand-primary bg-brand-primary-soft">
+                <button
+                  type="button"
+                  aria-pressed
+                  onClick={() => replay(key)}
+                  onPointerEnter={() => replay(key)}
+                  className={cn(
+                    'flex w-full items-center gap-3 rounded-t-[inherit] px-3 pb-1 pt-2.5 text-left outline-none focus-ring',
+                    large && 'gap-3.5 px-4 pt-3.5',
+                  )}
+                >
+                  {icon}
+                  {text}
+                  <ActivityRing fraction={getModeFraction(part, key)} label={name} />
+                </button>
+                <Unfold animate={mounted.current}>
+                  <div role="tablist" aria-label="How to study the words" className="flex px-1.5">
+                    {VOCAB_WAYS.map((way) => {
+                      const isWay = way.key === vocabWay;
+                      return (
+                        <button
+                          key={way.key}
+                          type="button"
+                          role="tab"
+                          aria-selected={isWay}
+                          onClick={() => onVocabWayChange(way.key)}
+                          className={cn(
+                            'flex flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap border-b-[3px] pb-2 pt-2 text-[15px] font-black outline-none select-none focus-ring-inline',
+                            isWay ? 'border-brand-primary text-ui-ink-strong' : 'border-transparent text-ui-muted-strong hover:text-ui-ink-strong',
+                          )}
+                        >
+                          <PlayfulNavIcon name={way.icon} className="h-[18px] w-[18px] shrink-0" />
+                          {way.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </Unfold>
+              </div>
+            </div>
+          );
+        }
         return (
           <ActionButton
             key={key}
@@ -77,17 +174,8 @@ export function ModeButtons({ part, selected, onSelect, large = false, className
                 : '!border-ui-divider',
             )}
           >
-            <ModeIcon mode={key} playKey={plays[key] ?? 0} motion={isSelected ? 'loop' : plays[key] || !entered ? 'once' : 'none'} delay={plays[key] ? 0 : 0.12 + index * 0.07} className={large ? 'h-12 w-12' : 'h-9 w-9'} />
-            <span className="flex min-w-0 flex-1 flex-col justify-center">
-              <span className={cn('font-black text-ui-ink-strong leading-tight', large ? 'text-lg' : 'text-[17px]')}>
-                {name}
-              </span>
-              {status ? (
-                <span className="truncate text-xs font-bold text-ui-muted mt-0.5">
-                  {status}
-                </span>
-              ) : null}
-            </span>
+            {icon}
+            {text}
             <ActivityRing fraction={getModeFraction(part, key)} label={name} />
           </ActionButton>
         );
