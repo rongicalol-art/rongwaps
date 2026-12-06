@@ -21,7 +21,9 @@ export function WordReportDrawer() {
   return (
     <Drawer isOpen={Boolean(target)} onClose={close} title="Report this word"
       tone="canvas" size="full" mdPlacement="side" phoneSheet heightClassName="max-h-[88dvh] md:max-h-full">
-      {shown && <WordReportForm key={shown.opening} target={shown.target} active={Boolean(target)} onSent={close} />}
+      {shown && <WordReportForm key={shown.opening} target={shown.target} active={Boolean(target)}
+        // A send that finishes after the learner opened another word's report leaves that one open.
+        onSent={() => { if (useAppStore.getState().reportWordTarget === shown.target) close(); }} />}
     </Drawer>
   );
 }
