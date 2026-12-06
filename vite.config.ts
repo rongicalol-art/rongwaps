@@ -201,55 +201,42 @@ export default defineConfig(() => {
       emptyOutDir: true,
       // Maps only when they will be uploaded to Sentry; scripts/build/uploadSourceMaps.ts
       // deletes them from dist afterwards, so source code is never served.
-      sourcemap: process.env.SENTRY_AUTH_TOKEN ? 'hidden' : false,
+      sourcemap: process.env.SENTRY_AUTH_TOKEN ? ('hidden' as const) : false,
       // scripts/build/prerender.ts maps source asset paths to their hashed files with it.
       manifest: true,
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks(id) {
-            if (id.includes('node_modules')) {
-              if (
-                id.includes('node_modules/react/') ||
-                id.includes('node_modules/react-dom/') ||
-                id.includes('node_modules/scheduler/')
-              ) {
-                return 'vendor-react';
-              }
-              if (id.includes('motion')) {
-                return 'vendor-motion';
-              }
-              if (id.includes('@supabase')) {
-                return 'supabase';
-              }
-              if (id.includes('hanzi-writer')) {
-                return 'hanzi-writer';
-              }
-              if (id.includes('lottie-web') || id.includes('lottie-react')) {
-                return 'vendor-lottie';
-              }
-              if (id.includes('react-router')) {
-                return 'vendor-router';
-              }
-            }
-            // The part-id manifest (~10 KB) is the only grammar module the
-            // curriculum dashboard, the activity wrapper and the dictionary
-            // screens import — they just need to know which parts exist. Keep
-            // it OUT of the authored-lesson chunk: while the two were grouped
-            // together, every one of those statically-imported screens pulled
-            // the whole ~2.4 MB lesson corpus (7 MB of raw JSON) onto its
-            // critical path. The lesson corpus must stay reachable only
-            // through dynamic import().
-            if (id.includes('src/data/interactiveGrammarManifest')) {
-              return 'data-grammar-manifest';
-            }
-          }
-        }
-      }
+          // Higher priority wins when a module matches two groups (lottie-react and
+          // react-router import React, which must stay in vendor-react).
+          codeSplitting: {
+            groups: [
+              { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 70 },
+              { name: 'vendor-motion', test: /node_modules[\\/][^\\/]*motion/, priority: 60 },
+              { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/, priority: 50 },
+              { name: 'hanzi-writer', test: /node_modules[\\/]hanzi-writer[\\/]/, priority: 40 },
+              { name: 'vendor-lottie', test: /node_modules[\\/](lottie-web|lottie-react)[\\/]/, priority: 30 },
+              { name: 'vendor-router', test: /node_modules[\\/]react-router/, priority: 20 },
+              // The part-id manifest (~10 KB) is the only grammar module the
+              // curriculum dashboard, the activity wrapper and the dictionary
+              // screens import — they just need to know which parts exist. Keep
+              // it OUT of the authored-lesson chunk: while the two were grouped
+              // together, every one of those statically-imported screens pulled
+              // the whole ~2.4 MB lesson corpus (7 MB of raw JSON) onto its
+              // critical path. The lesson corpus must stay reachable only
+              // through dynamic import().
+              { name: 'data-grammar-manifest', test: /src[\\/]data[\\/]interactiveGrammarManifest/, priority: 10 },
+            ],
+          },
+        },
+      },
     },
     resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
+      alias: [
+        { find: '@', replacement: path.resolve(__dirname, '.') },
+        // lottie-react's `browser` field points at a UMD file, whose default export Vite 8 hands
+        // over as the whole module object (React error 130). Its ES build exports the component.
+        { find: /^lottie-react$/, replacement: 'lottie-react/build/index.es.js' },
+      ],
     },
     // Pre-bundle from the app entry only: by default Vite scans every .html in the
     // repo, including gitignored prototypes in output/ that import stale code.
