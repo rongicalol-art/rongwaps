@@ -349,9 +349,9 @@ try {
     const device = { endpoint, keys: { p256dh: b64(await webcrypto.subtle.exportKey('raw', browser.publicKey)), auth: b64(webcrypto.getRandomValues(new Uint8Array(16))) } };
     const plan = [{ at: Date.now() + 1500, title: 'What does 便宜 mean?', body: 'Your 8 review words are ready.' }];
     assert.equal((await post({ device, plan }, {})).status, 401);
-    const saved = await post({ device, plan });
+    const saved = await post({ device, plan, hour: 20 });
     assert.equal(saved.status, 200);
-    assert.deepEqual(await saved.json(), { ok: true, devices: 1 });
+    assert.deepEqual(await saved.json(), { ok: true, devices: 1, saved: true });
     if (edge) return;
     let pushes = [];
     for (let attempt = 0; attempt < 40 && pushes.length === 0; attempt += 1) {
@@ -359,7 +359,8 @@ try {
       pushes = (await seen()).pushes;
     }
     assert.deepEqual(pushes.map(({ path: sentTo, encoding, ttl, vapid }) => [sentTo, encoding, ttl, vapid]), [[new URL(endpoint).pathname, 'aes128gcm', '14400', true]]);
-    assert.equal((await raw(base, '/api/reminders', { method: 'DELETE', headers: { ...learner, 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint }) })).status, 200);
+    assert.equal((await raw(base, '/api/reminders/remove', { method: 'POST', headers: { ...learner, 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint }) })).status, 200);
+    assert.deepEqual(await (await post({ plan, hour: 20 })).json(), { ok: true, devices: 0, saved: false }, 'that browser is off');
   });
 } finally {
   await stop(staging);

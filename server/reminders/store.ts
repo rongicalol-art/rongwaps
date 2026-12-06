@@ -1,5 +1,5 @@
 import type { Env } from '../env';
-import { memoryStore, nextEventAt, registerDevice, removeDevices, sendDue, updatePlan, type Deliver, type ReminderKV, type ReminderMessage } from './schedule';
+import { memoryStore, nextEventAt, registerDevice, removeDevices, sendDue, updatePlan, type Deliver, type PlanOptions, type PlanResult, type ReminderKV, type ReminderMessage } from './schedule';
 import { importVapid, sendPush, type PushDevice, type Vapid } from './webPush';
 
 /** Who push services contact about our messages (RFC 8292): the site, not a person's address. */
@@ -8,16 +8,16 @@ export const VAPID_SUBJECT = 'https://ronsmandarin.com';
 const PUSH_TTL_SECONDS = 4 * 3600;
 
 export type ReminderCommand =
-  | { op: 'register'; userId: string; device: PushDevice; plan: ReminderMessage[] }
-  | { op: 'plan'; userId: string; plan: ReminderMessage[] }
+  | { op: 'register'; userId: string; device: PushDevice; plan: ReminderMessage[]; options: PlanOptions }
+  | { op: 'plan'; userId: string; plan: ReminderMessage[]; options: PlanOptions & { endpoint?: string } }
   | { op: 'remove'; userId: string; endpoint?: string };
 
-/** Carries out one command; returns how many devices the learner now has (0 after a removal). */
-async function apply(kv: ReminderKV, command: ReminderCommand, now: number): Promise<number> {
-  if (command.op === 'register') return registerDevice(kv, command.userId, command.device, command.plan, now);
-  if (command.op === 'plan') return updatePlan(kv, command.userId, command.plan, now);
+/** Carries out one command. */
+async function apply(kv: ReminderKV, command: ReminderCommand, now: number): Promise<PlanResult> {
+  if (command.op === 'register') return { devices: await registerDevice(kv, command.userId, command.device, command.plan, now, command.options), saved: true };
+  if (command.op === 'plan') return updatePlan(kv, command.userId, command.plan, now, command.options);
   await removeDevices(kv, command.userId, command.endpoint);
-  return 0;
+  return { devices: 0, saved: true };
 }
 
 // Only a settled key is kept between requests (a pending import would make one request wait on another's work).
@@ -50,9 +50,9 @@ export class ReminderStore {
   constructor(private readonly state: { storage: DurableStorage }, private readonly env: Env) {}
 
   async fetch(request: Request): Promise<Response> {
-    const devices = await apply(this.state.storage, await request.json() as ReminderCommand, Date.now());
+    const result = await apply(this.state.storage, await request.json() as ReminderCommand, Date.now());
     await this.wakeFor();
-    return Response.json({ devices });
+    return Response.json(result);
   }
 
   async alarm(): Promise<void> {
@@ -87,10 +87,10 @@ export async function sendLocalReminders(env: Env, now = Date.now()): Promise<nu
 export function resetLocalReminders(): void { localStore = null; }
 
 /** Runs a command in the learner-wide store: the Durable Object on Cloudflare, memory elsewhere. */
-export async function reminderStore(env: Env, command: ReminderCommand): Promise<number> {
+export async function reminderStore(env: Env, command: ReminderCommand): Promise<PlanResult> {
   if (!env.REMINDERS) return apply(local(), command, Date.now());
   const stub = env.REMINDERS.get(env.REMINDERS.idFromName('reminders'));
   const response = await stub.fetch('https://reminders.internal/', { method: 'POST', body: JSON.stringify(command) });
   if (!response.ok) throw new Error(`Reminder store answered ${response.status}`);
-  return ((await response.json()) as { devices: number }).devices;
+  return await response.json() as PlanResult;
 }

@@ -131,7 +131,9 @@ export interface PushOptions {
  */
 export async function sendPush(device: PushDevice, payload: string, vapid: Vapid, options: PushOptions): Promise<number> {
   if (!isPushEndpoint(device.endpoint)) return 410;
-  const body = await encryptPayload(device, payload);
+  // Keys that can't be used now never can: the device is treated as gone.
+  const body = await encryptPayload(device, payload).catch(() => null);
+  if (!body) return 410;
   const response = await fetch(device.endpoint, {
     method: 'POST',
     headers: {
