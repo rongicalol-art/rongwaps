@@ -130,7 +130,7 @@ export function ModeButtons({ part, selected, onSelect, large = false, vocabWay,
                   <ActivityRing fraction={getModeFraction(part, key)} label={name} />
                 </button>
                 <Unfold animate={mounted.current}>
-                  <div role="tablist" aria-label="How to study the words" className="flex px-1.5">
+                  <div role="tablist" aria-label="How to study the words" className={cn('flex px-2 pb-1.5', large && 'px-3 pb-2')}>
                     {VOCAB_WAYS.map((way) => {
                       const isWay = way.key === vocabWay;
                       return (
@@ -141,8 +141,8 @@ export function ModeButtons({ part, selected, onSelect, large = false, vocabWay,
                           aria-selected={isWay}
                           onClick={() => onVocabWayChange(way.key)}
                           className={cn(
-                            'flex flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap border-b-[3px] pb-2 pt-2 text-[15px] font-black outline-none select-none focus-ring-inline',
-                            isWay ? 'border-brand-primary text-ui-ink-strong' : 'border-transparent text-ui-muted-strong hover:text-ui-ink-strong',
+                            'flex flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap border-b-[3px] pb-2 pt-2 text-[15px] lg:text-base font-black outline-none select-none focus-ring-inline',
+                            isWay ? 'border-brand-primary text-ui-ink-strong' : 'border-transparent text-ui-muted hover:text-ui-muted-strong',
                           )}
                         >
                           <PlayfulNavIcon name={way.icon} className="h-[18px] w-[18px] shrink-0" />
