@@ -330,8 +330,8 @@ export async function runLint(options: LintOptions, deps: LintDeps = {}): Promis
     report.totals.lintedFiles += 1;
     report.totals.calls += 1;
     report.totals.violations += failed.length;
-    report.totals.inputTokens += result.usage.input_tokens;
-    report.totals.outputTokens += result.usage.output_tokens;
+    report.totals.inputTokens += result.usage.input_tokens ?? 0;
+    report.totals.outputTokens += result.usage.output_tokens ?? 0;
     report.files.push({ path: file.path, model: result.model, rules: verdicts });
 
     if (failed.length === 0) {
