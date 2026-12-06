@@ -33,13 +33,22 @@ lessons as (
 ),
 -- Review health. "Came back": a scheduled answer to a word the same learner last answered 20+ hours
 -- earlier (within the 32 days), i.e. the word was due. FSRS aims for 90% of these to be right.
-seen as (select ev.*, lag(local_at) over (partition by user_id, card_id order by local_at) as prev_at from ev),
-came_back as (
-  select s.quality, extract(epoch from (s.local_at - s.prev_at)) / 86400.0 as gap_days
-  from seen s, t
-  where s.day >= t.today - 7 and s.day < t.today and s.prev_at is not null and s.scheduled
-    and not s.practice_only and s.quality is not null and s.local_at - s.prev_at >= interval '20 hours'
+-- "New word": first answered in the last 30 days (2 days inside the window, so older words aren't mistaken for new).
+seen as (select ev.*, lag(local_at) over (partition by user_id, card_id order by local_at) as prev_at,
+                min(local_at) over (partition by user_id, card_id) as first_at from ev),
+returns as (
+  select s.user_id, s.card_id, s.local_at, s.day, s.quality, s.first_at,
+         extract(epoch from (s.local_at - s.prev_at)) / 86400.0 as gap_days
+  from seen s
+  where s.prev_at is not null and s.scheduled and not s.practice_only and s.quality is not null
+    and s.local_at - s.prev_at >= interval '20 hours'
 ),
+came_back as (
+  select r.*, row_number() over (partition by r.user_id, r.card_id order by r.local_at) = 1
+                and r.first_at >= (now() - interval '30 days') at time zone 'Asia/Taipei' as first_return
+  from returns r
+),
+came_back_week as (select c.* from came_back c, t where c.day >= t.today - 7 and c.day < t.today),
 -- One row per learner and day the daily review was used; finished = the day's goal (its word count, or 5 minutes).
 daily_days as (
   select user_id, day, count(distinct card_id) filter (where not practice_only) as words, sum(ms) as ms, max(daily_target) as target
@@ -107,13 +116,18 @@ select jsonb_build_object(
     'daily_more', (select count(*) from daily_days where words > target),
     'daily_median_minutes', (select round(percentile_cont(0.5) within group (order by ms / 60000.0)::numeric, 1) from daily_days),
     'study_days', (select count(*) from (select distinct user_id, day from wk) d),
-    'came_back', (select count(*) from came_back),
-    'came_back_right_pct', (select round(100.0 * count(*) filter (where quality >= 3) / nullif(count(*), 0)) from came_back),
+    'came_back', (select count(*) from came_back_week),
+    'came_back_right_pct', (select round(100.0 * count(*) filter (where quality >= 3) / nullif(count(*), 0)) from came_back_week),
     'came_back_by_gap', (select coalesce(jsonb_agg(jsonb_build_object('gap', gap, 'answers', answers, 'right_pct', right_pct) order by ord), '[]'::jsonb)
       from (select case when gap_days < 4 then 1 when gap_days < 15 then 2 else 3 end as ord,
                    case when gap_days < 4 then '1-3 days' when gap_days < 15 then '4-14 days' else '15+ days' end as gap,
                    count(*) as answers, round(100.0 * count(*) filter (where quality >= 3) / count(*)) as right_pct
-            from came_back group by 1, 2) g)),
+            from came_back_week group by 1, 2) g),
+    -- A new word's first return (the next-day check from 2026-12) vs every later return.
+    'came_back_by_kind', (select coalesce(jsonb_agg(jsonb_build_object('kind', kind, 'answers', answers, 'right_pct', right_pct) order by kind), '[]'::jsonb)
+      from (select case when first_return then 'first' else 'later' end as kind, count(*) as answers,
+                   round(100.0 * count(*) filter (where quality >= 3) / count(*)) as right_pct
+            from came_back_week group by 1) k)),
   'social', jsonb_build_object(
     'seen_in_study_together_24h', (select count(*) from public.profile_cards where last_seen > now() - interval '24 hours'),
     'seen_in_study_together_week', (select count(*) from public.profile_cards where last_seen > now() - interval '7 days'),

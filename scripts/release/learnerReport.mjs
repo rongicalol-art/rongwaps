@@ -95,6 +95,8 @@ if (n(rv.daily_learners) >= 3) {
 if (n(rv.came_back) >= 30) {
   const gaps = (rv.came_back_by_gap ?? []).filter((g) => n(g.answers) >= 10).map((g) => `${g.gap} ${g.right_pct}% (${g.answers})`);
   line(`- Remembered when due: ${rv.came_back_right_pct}% of ${n(rv.came_back)} answers to words seen again after a day or more (the scheduler aims for 90%).${gaps.length ? ` By gap: ${gaps.join(', ')}.` : ''}`);
+  const kinds = Object.fromEntries((rv.came_back_by_kind ?? []).filter((k) => n(k.answers) >= 10).map((k) => [k.kind, k]));
+  if (kinds.first) line(`- New words' first return (the next-day check): ${kinds.first.right_pct}% of ${n(kinds.first.answers)}${kinds.later ? `; every later return ${kinds.later.right_pct}% of ${n(kinds.later.answers)}` : ''}.`);
   line('- Well under 90% means words come back too late or were never really learned; well over means reviews could wait longer.');
 } else line('- Remembered when due: not enough returning words yet (needs 30+ answers).');
 line();

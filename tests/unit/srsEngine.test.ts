@@ -143,3 +143,41 @@ test('compounding practice never exceeds the database interval ceiling', () => {
     assert.ok(next.interval > 0 && next.interval <= MAX_INTERVAL_DAYS);
   });
 });
+
+const HOUR = 60 * MINUTE;
+
+test('next-day check: a word learned in one sitting comes back the next day', () => {
+  const firstGotIt = calculateNextReview(undefined, 'card-1', 4, NOW);
+  assert.equal(firstGotIt.learningStep, 1);
+  const graduated = calculateNextReview(firstGotIt, 'card-1', 4, NOW + 15 * MINUTE);
+  assert.equal(graduated.learningStep, undefined);
+  assert.equal(graduated.interval, 1);
+  assert.equal(graduated.fsrs?.scheduledDays, 1);
+  assert.equal(graduated.nextReviewDate, dayBoundaryDueTimestamp(1, NOW + 15 * MINUTE));
+  // Memory strength is FSRS's own: only the gap is shortened.
+  assert.ok(graduated.fsrs!.stability > 2);
+});
+
+test('next-day check: passing it the next day lets the gaps stretch out', () => {
+  const graduated = calculateNextReview(calculateNextReview(undefined, 'card-1', 4, NOW), 'card-1', 4, NOW + 15 * MINUTE);
+  const nextDay = calculateNextReview(graduated, 'card-1', 4, NOW + 24 * HOUR);
+  assert.ok(nextDay.interval >= 5, `got ${nextDay.interval}`);
+});
+
+test('next-day check: a word that already lasted a night away keeps its longer gap', () => {
+  const firstGotIt = calculateNextReview(undefined, 'card-1', 4, NOW);
+  const threeDaysLater = calculateNextReview(firstGotIt, 'card-1', 4, NOW + 72 * HOUR);
+  assert.equal(threeDaysLater.learningStep, undefined);
+  assert.ok(threeDaysLater.interval > 1, `got ${threeDaysLater.interval}`);
+});
+
+test('next-day check leaves review words and relearned words alone', () => {
+  const review = calculateNextReview(srs({ interval: 3, repetition: 2 }), 'card-1', 4, NOW);
+  assert.ok(review.interval > 1);
+  const graduated = calculateNextReview(calculateNextReview(undefined, 'card-1', 4, NOW), 'card-1', 4, NOW + 15 * MINUTE);
+  const passed = calculateNextReview(graduated, 'card-1', 4, NOW + 24 * HOUR);
+  const forgot = calculateNextReview(passed, 'card-1', 1, passed.nextReviewDate);
+  assert.equal(forgot.fsrs?.lapses, 1);
+  const relearned = calculateNextReview(forgot, 'card-1', 4, passed.nextReviewDate + 15 * MINUTE);
+  assert.equal(relearned.interval, relearned.fsrs?.scheduledDays);
+});
