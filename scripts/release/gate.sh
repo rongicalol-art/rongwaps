@@ -61,33 +61,36 @@ stack_start() {
   rm -rf "$E2E_SUPABASE_WORKDIR" && mkdir -p "$E2E_SUPABASE_WORKDIR" && cp -R supabase "$E2E_SUPABASE_WORKDIR/" || return 1
   sed -i '' -E -e 's/^project_id = .*/project_id = "rongwaps_gate"/' -e 's/^((shadow_)?port = )54/\155/' \
     -e 's/^(inspector_port = )8083/\19083/' "$E2E_SUPABASE_WORKDIR/supabase/config.toml" || return 1
+  # A gate killed after starting its stack left it running: stop it first (this gate holds the lock, so it's no one's).
+  supabase stop --workdir "$E2E_SUPABASE_WORKDIR" --no-backup > /dev/null 2>&1
   supabase start --workdir "$E2E_SUPABASE_WORKDIR" -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,mailpit,postgres-meta
 }
 stack_stop() { [[ -d "$E2E_SUPABASE_WORKDIR/supabase" ]] && supabase stop --workdir "$E2E_SUPABASE_WORKDIR" --no-backup > /dev/null 2>&1; }
 # That stack, its ports and the journeys' web server (port 4400, reused when already up) are one per Mac, so a gate
 # in another worktree would tear this one's down or test its build. One gate at a time holds them; the next waits.
-lock="$(git rev-parse --path-format=absolute --git-common-dir)/gate-stack.lock"
+# The kernel holds the lock (flock on fd 9, which the gate's children inherit), so it ends when the gate and anything
+# it left running have exited: no stale lock to clear, and no leftover journeys server for the next gate to reuse.
 lock_take() {
-  local holder waited=0
-  until mkdir "$lock" 2> /dev/null; do
-    holder=$(cat "$lock/pid" 2> /dev/null)
-    # Its gate died without cleaning up (killed, laptop shut): take it over.
-    if [[ -n "$holder" ]] && ! kill -0 "$holder" 2> /dev/null; then rm -rf "$lock"; continue; fi
-    (( waited >= 2700 )) && { echo "another gate (pid ${holder:-?}) held $lock for 45 min"; return 1; }
-    (( waited % 60 == 0 )) && echo "waiting for another worktree's gate (pid ${holder:-?}) to finish its stack"
+  local file rc waited=0
+  file="$(git rev-parse --path-format=absolute --git-common-dir)/gate-stack.lock"
+  exec 9>> "$file" || { echo "can't open the gate lock $file"; return 1; }
+  while true; do
+    perl -MFcntl=:flock -e 'open(my $fd, ">&=", 9) or die "$!\n"; flock($fd, LOCK_EX | LOCK_NB) and exit 0; exit 1' && return 0
+    rc=$?
+    (( rc == 1 )) || { echo "can't take the gate lock $file (perl exit $rc)"; return 1; }
+    (( waited >= 2700 )) && { echo "another gate, or a process it left running, held $file for 45 min"; return 1; }
+    (( waited % 60 == 0 )) && echo "waiting for another worktree's gate (or what it left running) to finish with the stack"
     sleep 5; waited=$((waited + 5))
   done
-  echo $$ > "$lock/pid"
 }
-lock_drop() { [[ "$(cat "$lock/pid" 2> /dev/null)" == "$$" ]] && rm -rf "$lock"; }
 stack=false
 if needs "$journeys" || needs "$backup"; then
   if lock_take; then
     # Only the holder stops the stack: a stop from here while waiting would stop the other gate's.
-    trap 'stack_stop; lock_drop' EXIT
+    trap stack_stop EXIT
     check supabase stack_start && stack=true
   else
-    lines+=("- **FAIL**: \`supabase\` (another worktree's gate kept the stack for 45 min; $lock)"); failed=1
+    lines+=("- **FAIL**: \`supabase\` (no gate lock: another worktree's gate kept the stack for 45 min, or the lock failed)"); failed=1
   fi
 fi
 if needs "$journeys" && ! $stack; then
