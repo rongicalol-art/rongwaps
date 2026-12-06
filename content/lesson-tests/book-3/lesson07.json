@@ -17,9 +17,9 @@
     "難受",
     "證件",
     "林先生",
-    "臺南",
-    "臺東",
-    "臺北",
+    "台南",
+    "台東",
+    "台北",
     "陳先生",
     "荷蘭",
     "鞋子",
@@ -632,7 +632,7 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "你等一下去火車站買票，可以順便幫我買一張週末去臺南的嗎？",
+              "traditional": "你等一下去火車站買票，可以順便幫我買一張週末去台南的嗎？",
               "simplified": "你等一下去火车站买票，可以顺便帮我买一张周末去台南的吗？",
               "pinyin": "Nǐ děng yíxià qù huǒchēzhàn mǎi piào, kěyǐ shùnbiàn bāng wǒ mǎi yì zhāng zhōumò qù Táinán de ma?",
               "english": "When you go to the train station for your ticket later, could you get me one to Tainan for the weekend while you're there?"
@@ -667,7 +667,7 @@
               "id": "b3l07-review-dialogue-1-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "女的最後決定怎麼去臺南？",
+                "traditional": "女的最後決定怎麼去台南？",
                 "simplified": "女的最后决定怎么去台南？",
                 "pinyin": "Nǚ de zuìhòu juédìng zěnme qù Táinán?",
                 "english": "How does the woman finally decide to get to Tainan?"
@@ -725,7 +725,7 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "你不是說暑假要去臺東學衝浪嗎？怎麼還在臺北？",
+              "traditional": "你不是說暑假要去台東學衝浪嗎？怎麼還在台北？",
               "simplified": "你不是说暑假要去台东学冲浪吗？怎么还在台北？",
               "pinyin": "Nǐ bú shì shuō shǔjià yào qù Táidōng xué chōnglàng ma? Zěnme hái zài Táiběi?",
               "english": "Didn't you say you'd go to Taitung to learn to surf this summer? How come you're still in Taipei?"
@@ -768,7 +768,7 @@
               "choices": [
                 {
                   "speaker": "N",
-                  "traditional": "衝浪的地方離臺北太遠",
+                  "traditional": "衝浪的地方離台北太遠",
                   "simplified": "冲浪的地方离台北太远",
                   "pinyin": "Chōnglàng de dìfāng lí Táiběi tài yuǎn.",
                   "english": "The surfing place is too far from Taipei."

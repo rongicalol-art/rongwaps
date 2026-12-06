@@ -305,7 +305,10 @@
     ],
     "exercise": {
       "zh": "他 昨天 才 到 。",
-      "en": "He only arrived yesterday."
+      "en": "He only arrived yesterday.",
+      "also": [
+        "昨天 他 才 到 。"
+      ]
     }
   },
   "B2L02-G10-P62": {
@@ -373,7 +376,10 @@
     ],
     "exercise": {
       "zh": "室友 走 進 來 了 。",
-      "en": "My roommate walked in."
+      "en": "My roommate walked in.",
+      "also": [
+        "室友 走 了 進 來 。"
+      ]
     }
   },
   "B2L03-G03-P78": {
@@ -475,7 +481,10 @@
     ],
     "exercise": {
       "zh": "除了 茶 ， 他 還 喝 咖啡 。",
-      "en": "Besides tea, he also drinks coffee."
+      "en": "Besides tea, he also drinks coffee.",
+      "also": [
+        "他 除了 茶 ， 還 喝 咖啡 。"
+      ]
     }
   },
   "B2L03-G09-P87": {
@@ -679,7 +688,10 @@
     ],
     "exercise": {
       "zh": "只要 你 喜歡 就 好|hǎo|good 。",
-      "en": "As long as you like it, that's fine."
+      "en": "As long as you like it, that's fine.",
+      "also": [
+        "你 只要 喜歡 就 好 。"
+      ]
     }
   },
   "B2L05-G04-P124": {
@@ -798,7 +810,10 @@
     ],
     "exercise": {
       "zh": "他 寫 錯 字 了 。",
-      "en": "He wrote a character wrong."
+      "en": "He wrote a character wrong.",
+      "also": [
+        "他 寫 錯 了 字 。"
+      ]
     }
   },
   "B2L06-G03-P145": {
@@ -1019,7 +1034,10 @@
     ],
     "exercise": {
       "zh": "我 剛 下課 就 來 了 。",
-      "en": "I came right after class."
+      "en": "I came right after class.",
+      "also": [
+        "剛 下課 我 就 來 了 。"
+      ]
     }
   },
   "B2L07-G08-P176": {
@@ -1053,7 +1071,10 @@
     ],
     "exercise": {
       "zh": "她 今年 滿 二十|èrshí|twenty 歲 。",
-      "en": "She turns twenty this year."
+      "en": "She turns twenty this year.",
+      "also": [
+        "今年 她 滿 二十 歲 。"
+      ]
     }
   },
   "B2L08-G02-P188": {
@@ -1155,7 +1176,10 @@
     ],
     "exercise": {
       "zh": "因為 工作 的關係|de_guānxì|because_of ， 他 沒 來 。",
-      "en": "He didn't come because of work."
+      "en": "He didn't come because of work.",
+      "also": [
+        "他 因為 工作 的關係 ， 沒 來 。"
+      ]
     }
   },
   "B2L09-G01-P208": {
@@ -1189,7 +1213,10 @@
     ],
     "exercise": {
       "zh": "快|kuài|quickly 一點兒 吃 吧 。",
-      "en": "Eat a bit faster."
+      "en": "Eat a bit faster.",
+      "also": [
+        "吃 快 一點兒 吧 。"
+      ]
     }
   },
   "B2L09-G03-P209": {
@@ -1206,7 +1233,10 @@
     ],
     "exercise": {
       "zh": "他 走 到 學校 了 。",
-      "en": "He walked all the way to school."
+      "en": "He walked all the way to school.",
+      "also": [
+        "他 走 到 了 學校 。"
+      ]
     }
   },
   "B2L09-G04-P211": {
@@ -1478,7 +1508,10 @@
     ],
     "exercise": {
       "zh": "我們 是 同 一|yì|one 天 生日 。",
-      "en": "We have the same birthday."
+      "en": "We have the same birthday.",
+      "also": [
+        "我們 生日 是 同 一 天 。"
+      ]
     }
   },
   "B2L11-G06-P260": {
@@ -1858,7 +1891,10 @@
     ],
     "exercise": {
       "zh": "去 不|bú|not 去 我 都 無所謂 。",
-      "en": "I don't mind whether we go or not."
+      "en": "I don't mind whether we go or not.",
+      "also": [
+        "我 去 不 去 都 無所謂 。"
+      ]
     }
   },
   "B2L14-G07-P328": {
@@ -1943,7 +1979,10 @@
     ],
     "exercise": {
       "zh": "公車 停|tíng|to_stop 下來 了 。",
-      "en": "The bus stopped."
+      "en": "The bus stopped.",
+      "also": [
+        "公車 停 了 下來 。"
+      ]
     }
   },
   "B2L15-G04-P343": {
@@ -1994,7 +2033,10 @@
     ],
     "exercise": {
       "zh": "我 最近 忙 得|de|complement_particle 很 。",
-      "en": "I've been very busy lately."
+      "en": "I've been very busy lately.",
+      "also": [
+        "最近 我 忙 得 很 。"
+      ]
     }
   },
   "B2L16-G02-P362": {
