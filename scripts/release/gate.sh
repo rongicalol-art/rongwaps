@@ -29,7 +29,7 @@ check() {
   if "$@" > "$out/$name.log" 2>&1; then
     lines+=("- pass: \`$name\` ($((SECONDS - start)) s)"); echo "pass ($((SECONDS - start)) s)"
   else
-    lines+=("- **FAIL**: \`$name\` (log $out/$name.log)"); echo "FAIL (see $out/$name.log)"; failed=1
+    lines+=("- **FAIL**: \`$name\` (log $out/$name.log)"); echo "FAIL (see $out/$name.log)"; failed=1; return 1
   fi
 }
 skip() { lines+=("- skipped: \`$1\` ($2)"); printf '%-14s skipped (%s)\n' "$1" "$2"; }
@@ -64,11 +64,35 @@ stack_start() {
   supabase start --workdir "$E2E_SUPABASE_WORKDIR" -x studio,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,mailpit,postgres-meta
 }
 stack_stop() { [[ -d "$E2E_SUPABASE_WORKDIR/supabase" ]] && supabase stop --workdir "$E2E_SUPABASE_WORKDIR" --no-backup > /dev/null 2>&1; }
+# That stack, its ports and the journeys' web server (port 4400, reused when already up) are one per Mac, so a gate
+# in another worktree would tear this one's down or test its build. One gate at a time holds them; the next waits.
+lock="$(git rev-parse --path-format=absolute --git-common-dir)/gate-stack.lock"
+lock_take() {
+  local holder waited=0
+  until mkdir "$lock" 2> /dev/null; do
+    holder=$(cat "$lock/pid" 2> /dev/null)
+    # Its gate died without cleaning up (killed, laptop shut): take it over.
+    if [[ -n "$holder" ]] && ! kill -0 "$holder" 2> /dev/null; then rm -rf "$lock"; continue; fi
+    (( waited >= 2700 )) && { echo "another gate (pid ${holder:-?}) held $lock for 45 min"; return 1; }
+    (( waited % 60 == 0 )) && echo "waiting for another worktree's gate (pid ${holder:-?}) to finish its stack"
+    sleep 5; waited=$((waited + 5))
+  done
+  echo $$ > "$lock/pid"
+}
+lock_drop() { [[ "$(cat "$lock/pid" 2> /dev/null)" == "$$" ]] && rm -rf "$lock"; }
+stack=false
 if needs "$journeys" || needs "$backup"; then
-  trap stack_stop EXIT
-  check supabase stack_start
+  if lock_take; then
+    # Only the holder stops the stack: a stop from here while waiting would stop the other gate's.
+    trap 'stack_stop; lock_drop' EXIT
+    check supabase stack_start && stack=true
+  else
+    lines+=("- **FAIL**: \`supabase\` (another worktree's gate kept the stack for 45 min; $lock)"); failed=1
+  fi
 fi
-if needs "$journeys"; then
+if needs "$journeys" && ! $stack; then
+  skip journeys 'no gate stack'
+elif needs "$journeys"; then
   journey_run() {
     local env_out api anon
     env_out=$(supabase status -o env --workdir "$E2E_SUPABASE_WORKDIR")
@@ -81,7 +105,9 @@ if needs "$journeys"; then
 else
   skip journeys 'no saving, sign-in, server or database change'
 fi
-if needs "$backup"; then check backup scripts/release/backup/selftest.sh supabase_db_rongwaps_gate; else skip backup 'no migration or backup change'; fi
+if ! needs "$backup"; then skip backup 'no migration or backup change'
+elif $stack; then check backup scripts/release/backup/selftest.sh supabase_db_rongwaps_gate
+else skip backup 'no gate stack'; fi
 
 {
   echo "Local gate (\`npm run gate\`) on $(git rev-parse --short HEAD), $(date '+%Y-%m-%d %H:%M'):"
