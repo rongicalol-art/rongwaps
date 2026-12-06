@@ -130,7 +130,22 @@ export function ModeButtons({ part, selected, onSelect, large = false, vocabWay,
                   <ActivityRing fraction={getModeFraction(part, key)} label={name} />
                 </button>
                 <Unfold animate={mounted.current}>
-                  <div role="tablist" aria-label="How to study the words" className={cn('flex px-2 pb-1.5', large && 'px-3 pb-2')}>
+                  <div
+                    role="tablist"
+                    aria-label="How to study the words"
+                    className={cn('flex px-2 pb-1.5', large && 'px-3 pb-2')}
+                    // Arrow keys move between these tabs (roving focus); stopping the event keeps the window's
+                    // arrow-key part switching from also firing.
+                    onKeyDown={(event) => {
+                      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                      event.preventDefault();
+                      event.stopPropagation();
+                      const at = VOCAB_WAYS.findIndex((way) => way.key === vocabWay);
+                      const next = (at + (event.key === 'ArrowLeft' ? -1 : 1) + VOCAB_WAYS.length) % VOCAB_WAYS.length;
+                      onVocabWayChange(VOCAB_WAYS[next].key);
+                      event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+                    }}
+                  >
                     {VOCAB_WAYS.map((way) => {
                       const isWay = way.key === vocabWay;
                       return (
@@ -139,6 +154,7 @@ export function ModeButtons({ part, selected, onSelect, large = false, vocabWay,
                           type="button"
                           role="tab"
                           aria-selected={isWay}
+                          tabIndex={isWay ? 0 : -1}
                           onClick={() => onVocabWayChange(way.key)}
                           className={cn(
                             'flex flex-1 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap border-b-[3px] pb-2 pt-2 text-[15px] lg:text-base font-black outline-none select-none focus-ring-inline',
