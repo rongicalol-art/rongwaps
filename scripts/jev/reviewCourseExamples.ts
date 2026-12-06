@@ -178,8 +178,8 @@ export async function runCourseReview(options: CourseReviewOptions, ask: AskJevF
   await runPool(limited, options.concurrency, async (record) => {
     const result = await ask(state(record) as unknown as Parameters<typeof ask>[0], buildCourseQuestions(record), JEV_DEFAULT_MODEL);
     cached.set(record.id, { key: record.id, fingerprint: fingerprint(record), record, answers: result.answers as RawAnswers, resolvedModel: result.model });
-    inputTokens += result.usage.input_tokens;
-    outputTokens += result.usage.output_tokens;
+    inputTokens += result.usage.input_tokens ?? 0;
+    outputTokens += result.usage.output_tokens ?? 0;
     writeJson(options.out, { schemaVersion: 1, items: [...cached.values()] });
   });
   const queue = selected.flatMap((record) => {

@@ -288,8 +288,8 @@ export async function runRouter(options: RouterOptions, deps: RouterDeps = {}): 
   report.shortlist = ranked;
   report.totals.selected = selected.length;
   report.totals.calls = 1;
-  report.totals.inputTokens = result.usage.input_tokens;
-  report.totals.outputTokens = result.usage.output_tokens;
+  report.totals.inputTokens = result.usage.input_tokens ?? 0;
+  report.totals.outputTokens = result.usage.output_tokens ?? 0;
   report.totals.selectedTokensEstimate = selectedTokens;
 
   console.log(`[jev-context] ${corpus.length} corpus files · ${shortlist.length} shortlisted · ${selected.length} selected (~${selectedTokens} tokens)`);
