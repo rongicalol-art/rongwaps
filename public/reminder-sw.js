@@ -14,17 +14,22 @@ self.addEventListener('push', (event) => {
   }));
 });
 
-// Opens the app on its daily review: an open window is brought forward and told to start it, otherwise a new one opens.
+// Opens the app on its daily review. An open window of the app itself is brought forward and told to start it; a
+// window on another page (Privacy, a book page) is taken to the review; otherwise a new window opens.
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const url = new URL(event.notification.data?.url || '/', self.location.origin).href;
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const open = windows.find((client) => new URL(client.url).origin === self.location.origin);
-    if (open) {
+    if (open && new URL(open.url).pathname === '/') {
       await open.focus();
       open.postMessage({ type: 'study-reminder', url });
       return;
+    }
+    if (open && 'navigate' in open) {
+      const moved = await open.navigate(url).catch(() => null);
+      if (moved) { await moved.focus(); return; }
     }
     await self.clients.openWindow(url);
   })());

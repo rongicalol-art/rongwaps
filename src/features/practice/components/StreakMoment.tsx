@@ -286,6 +286,8 @@ export function StreakMoment({ streak, week, rests, todayIndex, onContinue, remi
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.key !== 'Enter' && event.key !== ' ') || event.repeat) return;
+      // A focused button (Remind me, Not now) answers its own key.
+      if ((event.target as HTMLElement | null)?.closest?.('button')) return;
       event.preventDefault();
       continueRef.current();
     };

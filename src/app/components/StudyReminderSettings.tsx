@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SettingsDropdownPicker } from '../../lib/widgets';
 import { SettingsPageSection, SettingsToggleRow } from '../../features/practice';
-import { currentReminderPlan } from '../../hooks/useStudyReminders';
+import { currentReminderDraft } from '../../hooks/useStudyReminders';
 import { loadReminderSetup, reminderSupport, turnOffReminders, turnOnReminders } from '../../services/reminderService';
 import { useAppStore } from '../../store/useAppStore';
 import { REMINDER_HOURS, reminderHourLabel } from '../../utils/srs/reminderPlan';
@@ -37,7 +37,7 @@ export function StudyReminderSettings() {
       return;
     }
     // The permission question first, straight from the tap (Safari asks only then).
-    void turnOnReminders(() => currentReminderPlan()).then((outcome) => {
+    void turnOnReminders(() => currentReminderDraft()).then((outcome) => {
       if (outcome === 'on') setStudyReminder({ on: true, asked: true, sentFor: null });
       else if (outcome === 'failed') setFailed(true);
     }).finally(() => setBusy(false));

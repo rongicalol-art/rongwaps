@@ -1,16 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { resolveReviewCards } from '../services/activityDeckFetcher';
-import { hasReminderSubscription, loadReminderSetup, sendReminderPlan } from '../services/reminderService';
+import {
+  activeReminderEndpoint, hasAnySubscription, loadReminderSetup, registerAgain, sendReminderPlan, turnOffReminders, type PlanDraft,
+} from '../services/reminderService';
 import { useAppStore } from '../store/useAppStore';
 import { debugLogger } from '../utils/debug/debugLogger';
-import { computeStreak, localDay } from '../utils/srs/profileStats';
-import { buildReminderPlan, reminderWordCandidates, type ReminderMessage } from '../utils/srs/reminderPlan';
+import { localDay } from '../utils/srs/profileStats';
+import { buildReminderPlan, reminderWordCandidates } from '../utils/srs/reminderPlan';
 import { studyTimes } from '../utils/srs/reviewEvents';
 import { dailyReviewCapacity, reviewMinutes } from '../utils/srs/reviewSession';
 import { cleanVocabText } from '../utils/vocabulary/vocabCleaner';
 
 /** The learner's reminder plan from what this device knows now (async: the words' Chinese is looked up). */
-export async function currentReminderPlan(hour = useAppStore.getState().studyReminder.hour, now = Date.now()): Promise<ReminderMessage[]> {
+export async function currentReminderDraft(hour = useAppStore.getState().studyReminder.hour, now = Date.now()): Promise<PlanDraft> {
   const { srsData, reviewEvents, reviewArchive, characterPreference } = useAppStore.getState();
   const capacity = dailyReviewCapacity(reviewEvents);
   const words = new Map<string, string>();
@@ -23,10 +25,11 @@ export async function currentReminderPlan(hour = useAppStore.getState().studyRem
       if (word && /^[㐀-鿿豈-﫿]{1,6}$/.test(word)) words.set(card.id, word);
     }
   }
-  return buildReminderPlan({
+  const plan = buildReminderPlan({
     now, hour, studyTimes: studyTimes(reviewEvents, reviewArchive), srsData, capacity,
     minutesFor: (count) => reviewMinutes(count, reviewEvents), words,
   });
+  return { plan, hour, writtenAt: now };
 }
 
 /** Reminders open the daily review: `?review=daily` on a fresh start, a message from the service worker otherwise. */
@@ -49,44 +52,69 @@ function useOpenFromReminder(onOpenReview: () => void) {
   }, []);
 }
 
+/** True once this device's saved settings are loaded: before that, "reminders off" only means "not read yet". */
+function useStoreLoaded(): boolean {
+  const [loaded, setLoaded] = useState(() => useAppStore.persist.hasHydrated());
+  useEffect(() => (loaded ? undefined : useAppStore.persist.onFinishHydration(() => setLoaded(true))), [loaded]);
+  return loaded;
+}
+
+/** Sends the plan; an app without reminders that wrote for another hour than the learner chose writes it again. */
+async function sendPlan(hour: number, on: boolean): Promise<void> {
+  const endpoint = on ? await activeReminderEndpoint() : null;
+  let draft = await currentReminderDraft(hour);
+  let answer = await sendReminderPlan(draft, endpoint);
+  if (!answer.saved && answer.hour !== undefined && answer.hour !== hour) {
+    draft = await currentReminderDraft(answer.hour);
+    answer = await sendReminderPlan(draft, null);
+  }
+  // The server forgets a learner whose apps were quiet for a month: this browser is saved again (no new question).
+  if (on && answer.devices === 0 && !await registerAgain(draft)) useAppStore.getState().setStudyReminder({ on: false });
+}
+
 /**
- * Keeps the server's reminder plan current: once a day on a device with reminders on (so tonight's message names
- * today's words), and after studying on any device (so the plan starts tomorrow; the server ignores it when no
- * device of the learner has reminders on). Never while a session is open: its answers still change the due words.
+ * Keeps the server's reminder plan current: on opening the app on a device with reminders on (so tonight's message
+ * names today's words), and after each session on any device (so the plan starts tomorrow and leaves out words just
+ * reviewed; the server ignores it when no device of the learner has reminders on). Never while a session is open:
+ * its answers still change the due words.
  */
 export function useStudyReminders(onOpenReview: () => void) {
   useOpenFromReminder(onOpenReview);
+  const loaded = useStoreLoaded();
   const userId = useAppStore((state) => state.currentUser?.id ?? null);
   const idle = useAppStore((state) => state.activeActivity === null);
   const reviewEvents = useAppStore((state) => state.reviewEvents);
   const { on, hour, sentFor } = useAppStore((state) => state.studyReminder);
 
-  // Whether reminders can work here is known before anything offers them.
-  useEffect(() => { if (userId) void loadReminderSetup(); }, [userId]);
-
-  // A learner can reset notifications in the browser: the switch follows the browser.
+  // Whether reminders can work here, and whether this browser's subscription matches the switch: notifications reset in
+  // the browser or a replaced server key turn the switch off; a subscription left by another account here is removed.
   useEffect(() => {
-    if (!userId || !on) return;
-    void loadReminderSetup().then(hasReminderSubscription).then((subscribed) => {
-      if (!subscribed) useAppStore.getState().setStudyReminder({ on: false });
+    if (!userId || !loaded) return;
+    void loadReminderSetup().then(async (ready) => {
+      if (!ready) return;
+      if (on) {
+        if (!await activeReminderEndpoint()) useAppStore.getState().setStudyReminder({ on: false });
+      } else if (await hasAnySubscription()) {
+        await turnOffReminders();
+      }
     });
-  }, [on, userId]);
+  }, [loaded, on, userId]);
 
   useEffect(() => {
-    if (!userId || !idle) return undefined;
-    const now = Date.now();
-    const { reviewArchive } = useAppStore.getState();
-    const { studiedToday } = computeStreak(studyTimes(reviewEvents, reviewArchive), now);
-    const key = `${userId}|${localDay(new Date(now))}|${studiedToday ? 'studied' : 'not yet'}|${hour}`;
-    if (key === sentFor || (!on && !studiedToday)) return undefined;
+    if (!userId || !idle || !loaded) return undefined;
+    const today = localDay(new Date());
+    const studied = reviewEvents.filter((event) => localDay(new Date(event.reviewedAt)) === today).length;
+    const key = `${userId}|${today}|${studied}|${hour}|${on ? 'on' : 'off'}`;
+    if (key === sentFor || (!on && studied === 0)) return undefined;
     let cancelled = false;
     // A short wait, so a burst of changes (a sync pull after a session) sends one plan.
     const timer = window.setTimeout(() => {
-      void currentReminderPlan(hour).then((plan) => (cancelled ? null : sendReminderPlan(plan))).then(
-        (devices) => { if (devices !== null) useAppStore.getState().setStudyReminder({ sentFor: key }); },
+      if (cancelled) return;
+      void sendPlan(hour, on).then(
+        () => useAppStore.getState().setStudyReminder({ sentFor: key }),
         (error: unknown) => debugLogger.warn('App', 'Reminder plan not sent:', error),
       );
     }, 3000);
     return () => { cancelled = true; window.clearTimeout(timer); };
-  }, [hour, idle, on, reviewEvents, sentFor, userId]);
+  }, [hour, idle, loaded, on, reviewEvents, sentFor, userId]);
 }

@@ -15,7 +15,7 @@ const plan = (overrides: Partial<Parameters<typeof buildReminderPlan>[0]> = {}) 
 
 test('one evening a day for a week, from tonight or, once today is studied, from tomorrow', () => {
   assert.deepEqual(reminderTimes(NOW, 20, false), Array.from({ length: 7 }, (_, day) => at(day, 20)));
-  assert.deepEqual(reminderTimes(NOW, 20, true), Array.from({ length: 6 }, (_, day) => at(day + 1, 20)));
+  assert.deepEqual(reminderTimes(NOW, 20, true), Array.from({ length: 7 }, (_, day) => at(day + 1, 20)), 'still a week of evenings');
   assert.deepEqual(reminderTimes(at(0, 21), 20, false)[0], at(1, 20), 'tonight has passed');
   assert.equal(reminderHourLabel(20), '8:00 pm');
   assert.equal(reminderHourLabel(23), '11:00 pm');

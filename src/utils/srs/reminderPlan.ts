@@ -1,3 +1,4 @@
+import type { ReminderMessage } from '../../types/reminders';
 import { computeStreak } from './profileStats';
 import type { ReviewEvent } from './reviewEvents';
 import { isSrsDue } from './reviewOverview';
@@ -10,13 +11,6 @@ import type { SRSData } from './srsEngine';
  * (server/reminders/schedule.ts); studying writes a new plan that starts tomorrow.
  */
 
-export interface ReminderMessage {
-  /** When to send (ms since 1970). */
-  at: number;
-  title: string;
-  body: string;
-}
-
 /** Evening hours a learner can pick (Settings → Reminders). */
 export const REMINDER_HOURS = [18, 19, 20, 21, 22, 23] as const;
 export const DEFAULT_REMINDER_HOUR = 20;
@@ -26,10 +20,10 @@ export function reminderHourLabel(hour: number): string {
   return `${hour > 12 ? hour - 12 : hour}:00 ${hour >= 12 ? 'pm' : 'am'}`;
 }
 
-/** This evening (unless it has passed or today is studied) and the following evenings, `REMINDER_DAYS` in all at most. */
+/** The next `REMINDER_DAYS` evenings: from tonight, or tomorrow when tonight has passed or today is studied. */
 export function reminderTimes(now: number, hour: number, studiedToday: boolean): number[] {
   const times: number[] = [];
-  for (let day = 0; day < REMINDER_DAYS; day += 1) {
+  for (let day = 0; times.length < REMINDER_DAYS; day += 1) {
     // setDate then setHours: calendar days, so a clock change never moves the hour.
     const at = new Date(now);
     at.setDate(at.getDate() + day);

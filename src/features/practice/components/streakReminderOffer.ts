@@ -1,4 +1,4 @@
-import { currentReminderPlan } from '../../../hooks/useStudyReminders';
+import { currentReminderDraft } from '../../../hooks/useStudyReminders';
 import { reminderSupport, turnOnReminders } from '../../../services/reminderService';
 import { useAppStore } from '../../../store/useAppStore';
 import { reminderHourLabel } from '../../../utils/srs/reminderPlan';
@@ -15,7 +15,7 @@ export function streakReminderOffer(): StreakReminderOffer | null {
     timeLabel: reminderHourLabel(studyReminder.hour),
     turnOn: async () => {
       // The permission question first, while the tap still counts (Safari asks only then).
-      const result = turnOnReminders(() => currentReminderPlan());
+      const result = turnOnReminders(() => currentReminderDraft());
       useAppStore.getState().setStudyReminder({ asked: true });
       const outcome = await result;
       if (outcome === 'on') useAppStore.getState().setStudyReminder({ on: true, sentFor: null });
