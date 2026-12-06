@@ -94,7 +94,9 @@ if (n(rv.daily_learners) >= 3) {
 } else line(`- Daily review: fewer than 3 learners used it this week.`);
 if (n(rv.came_back) >= 30) {
   const gaps = (rv.came_back_by_gap ?? []).filter((g) => n(g.answers) >= 10).map((g) => `${g.gap} ${g.right_pct}% (${g.answers})`);
-  line(`- Remembered when due: ${rv.came_back_right_pct}% of ${n(rv.came_back)} answers to words seen again after a day or more (the scheduler aims for 90%).${gaps.length ? ` By gap: ${gaps.join(', ')}.` : ''}`);
+  line(`- Remembered when due: ${rv.came_back_right_pct}% of ${n(rv.came_back)} answers to words seen again on a later study day (the scheduler aims for 90%).${gaps.length ? ` By gap: ${gaps.join(', ')}.` : ''}`);
+  const kinds = Object.fromEntries((rv.came_back_by_kind ?? []).filter((k) => n(k.answers) >= 10 && n(k.learners) >= 3).map((k) => [k.kind, k]));
+  if (kinds.first) line(`- New words' first return (words learned in the last 30 days): ${kinds.first.right_pct}% of ${n(kinds.first.answers)}${kinds.later ? `; every later return ${kinds.later.right_pct}% of ${n(kinds.later.answers)}` : ''}.`);
   line('- Well under 90% means words come back too late or were never really learned; well over means reviews could wait longer.');
 } else line('- Remembered when due: not enough returning words yet (needs 30+ answers).');
 line();

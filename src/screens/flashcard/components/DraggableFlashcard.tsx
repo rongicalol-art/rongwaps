@@ -9,6 +9,7 @@ import { isHanziChar } from '../../../utils/characters/hanzi';
 import { FlashcardBackFace } from '../../../features/flashcards';
 import { useIsWordSaved } from '../../../features/library';
 import { useAppStore } from '../../../store/useAppStore';
+import { isReportableCard } from '../../../utils/vocabulary/activityDataDerivations';
 import { useCardSwipe } from '../hooks/useCardSwipe';
 import { CARD_BOX_CLASS, CARD_SURFACE_CLASS, SETTLE_EASE, SETTLE_MS, questionWordPx } from '../flashcardMotion';
 
@@ -154,7 +155,8 @@ export const DraggableFlashcard = React.memo(function DraggableFlashcard({
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'c' || event.altKey || event.shiftKey) return;
       const target = event.target as HTMLElement | null;
-      if (target?.closest('input, textarea, [contenteditable="true"]') || window.getSelection()?.toString()) return;
+      // A drawer over the card (Report this word, Save) owns its keys.
+      if (target?.closest('input, textarea, [contenteditable="true"], [role="dialog"]:not(#global-activity-modal)') || window.getSelection()?.toString()) return;
       event.preventDefault();
       copyCardRef.current();
     };
@@ -228,6 +230,17 @@ export const DraggableFlashcard = React.memo(function DraggableFlashcard({
           >
             {isSaved ? 'Saved' : 'Save'}
           </DropdownMenuItem>
+          {isReportableCard(card) && (
+            <DropdownMenuItem
+              icon={<AppIcon name="report" size={19} />}
+              onClick={run(() => useAppStore.getState().setReportWordTarget({
+                card: { id: card.id, bookId: card.bookId, lessonId: card.lessonId, partId: card.partId, front: card.front, pinyin: card.pinyin, back: card.back },
+                where: 'flashcards',
+              }))}
+            >
+              Report
+            </DropdownMenuItem>
+          )}
         </DropdownMenu>
       </div>
     );

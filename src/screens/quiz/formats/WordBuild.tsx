@@ -17,7 +17,8 @@ interface WordBuildProps {
   isChecked: boolean;
   breakdownOpen: boolean;
   activeBook: (typeof SAMPLE_BOOKS)[number];
-  onAnswer: (correct: boolean) => void;
+  /** `built`: the word the learner put together. */
+  onAnswer: (correct: boolean, built: string) => void;
   /** Every slot is filled: the feedback bar's Check lights up. */
   onReadyChange: (ready: boolean) => void;
   /** Set to this question's check, which the feedback bar's Check calls. */
@@ -46,7 +47,8 @@ export const WordBuild: React.FC<WordBuildProps> = ({
       if (currentSlots.some((slot) => slot === null)) return;
       // Let full-word completion playback take over cleanly without a redundant seek on the old tile.
       cancelTileAudio(!useAppStore.getState().replayAudioAfterAnswer);
-      onAnswer(currentSlots.map((tile) => tiles[tile as number]).join('') === card.front);
+      const built = currentSlots.map((tile) => tiles[tile as number]).join('');
+      onAnswer(built === card.front, built);
     }
     : null;
 
@@ -86,7 +88,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
     slotsRef.current = solution;
     setSlots(solution);
     onReadyChange(true);
-    onAnswer(true);
+    onAnswer(true, card.front);
   };
   useNumberKeySelection({
     // Number keys follow the visible tray: placed tiles leave it, so key N picks the Nth tile still shown.
