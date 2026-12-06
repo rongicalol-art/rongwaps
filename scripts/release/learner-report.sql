@@ -12,17 +12,19 @@ ev as (
          (e.reviewed_at at time zone 'Asia/Taipei')::date as day,
          coalesce(e.payload->>'source', 'unknown') as source,
          -- Tones grades the drawing and Writing always saves 5, so neither says whether the word was known.
-         -- A lesson test logs only its misses (useLessonTestRun's reviewMissedWords: source 'quiz', 0 ms, the test's
-         -- seed as session id where card sessions use a UUID), so its answers say nothing about how often a word is right.
+         -- A lesson test logs only its misses, so they say nothing about how often a word is right.
          case when e.payload->>'quality' ~ '^[0-5]$' and coalesce(e.payload->>'source', '') not in ('tones', 'writing')
-              and not (e.payload->>'source' = 'quiz' and e.payload->>'durationMs' = '0'
-                       and coalesce(e.payload->>'sessionId', '') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
-              then (e.payload->>'quality')::int end as quality,
+              and not m.test_miss then (e.payload->>'quality')::int end as quality,
+         m.test_miss,
          least(greatest(coalesce(case when e.payload->>'durationMs' ~ '^\d+(\.\d+)?$' then (e.payload->>'durationMs')::numeric end, 0), 0), 300000) as ms,
          e.payload->>'scheduled' = 'true' as scheduled,
          coalesce(e.payload->>'practiceOnly' = 'true', false) as practice_only,
          case when e.payload->>'dailyTarget' ~ '^\d+$' then (e.payload->>'dailyTarget')::int end as daily_target
   from public.user_review_events e
+  -- A lesson-test miss (useLessonTestRun's reviewMissedWords): source 'quiz', 0 ms, and the test's seed as session id,
+  -- where every card session uses a UUID.
+  cross join lateral (select coalesce(e.payload->>'source' = 'quiz' and e.payload->>'durationMs' = '0'
+    and coalesce(e.payload->>'sessionId', '') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', false) as test_miss) m
   where e.reviewed_at >= now() - interval '32 days'
 ),
 wk as (select ev.* from ev, t where ev.day >= t.today - 7 and ev.day < t.today),
@@ -36,8 +38,9 @@ lessons as (
   from wk where card_id ~ '^B\dL\d+' group by 1, 2
 ),
 -- Review health. "Came back": a scheduled answer to a word the same learner last answered 20+ hours
--- earlier (within the 32 days), i.e. the word was due. FSRS aims for 90% of these to be right.
-seen as (select ev.*, lag(local_at) over (partition by user_id, card_id order by local_at) as prev_at from ev),
+-- earlier (within the 32 days), i.e. the word was due. FSRS aims for 90% of these to be right. A lesson-test miss
+-- is not a time the word was answered, so the gap runs from the answer before it.
+seen as (select ev.*, lag(local_at) over (partition by user_id, card_id order by local_at) as prev_at from ev where not test_miss),
 came_back as (
   select s.quality, extract(epoch from (s.local_at - s.prev_at)) / 86400.0 as gap_days
   from seen s, t
