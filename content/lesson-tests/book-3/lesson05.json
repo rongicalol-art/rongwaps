@@ -5,9 +5,9 @@
   "lessonId": 5,
   "band": "B",
   "allowWords": [
-    "臺中",
-    "臺東",
-    "臺北",
+    "台中",
+    "台東",
+    "台北",
     "吳",
     "花蓮"
   ],
@@ -1141,7 +1141,7 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "各位聽眾晚安，現在報告最新的地震消息。今天下午三點十分發生了規模六點五的強烈地震，位置在花蓮東邊的海上，臺北跟臺中也感覺得到。",
+              "traditional": "各位聽眾晚安，現在報告最新的地震消息。今天下午三點十分發生了規模六點五的強烈地震，位置在花蓮東邊的海上，台北跟台中也感覺得到。",
               "simplified": "各位听众晚安，现在报告最新的地震消息。今天下午三点十分发生了规模六点五的强烈地震，位置在花莲东边的海上，台北跟台中也感觉得到。",
               "pinyin": "Gèwèi tīngzhòng wǎn'ān, xiànzài bàogào zuì xīn de dìzhèn xiāoxí. Jīntiān xiàwǔ sān diǎn shí fēn fāshēng le guīmó liù diǎn wǔ de qiángliè dìzhèn, wèizhì zài Huālián dōngbiān de hǎi shàng, Táiběi gēn Táizhōng yě gǎnjué de dào.",
               "english": "Good evening, listeners. Here is the latest earthquake news. At ten past three this afternoon a strong magnitude 6.5 earthquake struck, centred at sea east of Hualien. It was felt in Taipei and Taichung too."
@@ -1191,7 +1191,7 @@
                 },
                 {
                   "speaker": "N",
-                  "traditional": "臺中附近的山區",
+                  "traditional": "台中附近的山區",
                   "simplified": "台中附近的山区",
                   "pinyin": "Táizhōng fùjìn de shānqū.",
                   "english": "In the mountains near Taichung."
@@ -1234,7 +1234,7 @@
               "choices": [
                 {
                   "speaker": "N",
-                  "traditional": "臺北有房子倒了",
+                  "traditional": "台北有房子倒了",
                   "simplified": "台北有房子倒了",
                   "pinyin": "Táiběi yǒu fángzi dǎo le.",
                   "english": "Houses fell down in Taipei."
@@ -1291,14 +1291,14 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "同學你好，我是上星期打電話給你的救災活動負責人。這次颱風在臺東造成很嚴重的水災，我們要去災區幫災民整理房子。星期六早上七點在學校門口集合，大家坐巴士，東西用卡車送過去。",
+              "traditional": "同學你好，我是上星期打電話給你的救災活動負責人。這次颱風在台東造成很嚴重的水災，我們要去災區幫災民整理房子。星期六早上七點在學校門口集合，大家坐巴士，東西用卡車送過去。",
               "simplified": "同学你好，我是上星期打电话给你的救灾活动负责人。这次台风在台东造成很严重的水灾，我们要去灾区帮灾民整理房子。星期六早上七点在学校门口集合，大家坐巴士，东西用卡车送过去。",
               "pinyin": "Tóngxué nǐ hǎo, wǒ shì shàng xīngqí dǎ diànhuà gěi nǐ de jiùzāi huódòng fùzérén. Zhè cì táifēng zài Táidōng zàochéng hěn yánzhòng de shuǐzāi, wǒmen yào qù zāiqū bāng zāimín zhěnglǐ fángzi. Xīngqíliù zǎoshàng qī diǎn zài xuéxiào ménkǒu jíhé, dàjiā zuò bāshì, dōngxi yòng kǎchē sòng guòqù.",
               "english": "Hello, this is the organiser of the relief trip who phoned you last week. This typhoon caused serious flooding in Taitung, and we are going to the disaster area to help the victims clean up their homes. We gather at the school gate at seven on Saturday morning; we go by bus and the supplies go by truck."
             },
             {
               "speaker": "F",
-              "traditional": "因為臺東市以北的路還沒通，我們得先往南開，再從南邊進去，大概要花五個小時才能到達。那裡停水停電，請自己帶水跟吃的，衣服也多帶一套。到了以後不要一個人進山區，萬一發生意外就不好了，生命安全最要緊。如果你那天不能來，請在星期五中午以前打電話告訴我。",
+              "traditional": "因為台東市以北的路還沒通，我們得先往南開，再從南邊進去，大概要花五個小時才能到達。那裡停水停電，請自己帶水跟吃的，衣服也多帶一套。到了以後不要一個人進山區，萬一發生意外就不好了，生命安全最要緊。如果你那天不能來，請在星期五中午以前打電話告訴我。",
               "simplified": "因为台东市以北的路还没通，我们得先往南开，再从南边进去，大概要花五个小时才能到达。那里停水停电，请自己带水跟吃的，衣服也多带一套。到了以后不要一个人进山区，万一发生意外就不好了，生命安全最要紧。如果你那天不能来，请在星期五中午以前打电话告诉我。",
               "pinyin": "Yīnwèi Táidōng shì yǐ běi de lù hái méi tōng, wǒmen děi xiān wǎng nán kāi, zài cóng nánbiān jìnqù, dàgài yào huā wǔ ge xiǎoshí cái néng dàodá. Nàlǐ tíngshuǐ tíngdiàn, qǐng zìjǐ dài shuǐ gēn chī de, yīfú yě duō dài yí tào. Dào le yǐhòu bú yào yí ge rén jìn shānqū, wànyī fāshēng yìwài jiù bù hǎo le, shēngmìng ānquán zuì yàojǐn. Rúguǒ nǐ nà tiān bù néng lái, qǐng zài xīngqíwǔ zhōngwǔ yǐqián dǎ diànhuà gàosu wǒ.",
               "english": "Because the roads north of Taitung City are still closed, we have to drive south first and go in from the south, which will take about five hours to get there. There is no water or power there, so please bring your own water and food, and an extra set of clothes. Once there, don't go into the mountains on your own: if there were an accident, that would be bad, and your safety matters most. If you can't come that day, please phone me before noon on Friday."
@@ -1334,7 +1334,7 @@
                 },
                 {
                   "speaker": "N",
-                  "traditional": "要先去臺東市集合",
+                  "traditional": "要先去台東市集合",
                   "simplified": "要先去台东市集合",
                   "pinyin": "Yào xiān qù Táidōng shì jíhé.",
                   "english": "They must first gather in Taitung City."
@@ -1348,7 +1348,7 @@
                 }
               ],
               "key": 0,
-              "why": "臺東市以北的路還沒通: the roads north of Taitung City are closed, so they go round by the south, which is what takes five hours. They gather at the school gate, not in Taitung; the truck only carries the supplies; and the cuts are why they bring their own water.",
+              "why": "台東市以北的路還沒通: the roads north of Taitung City are closed, so they go round by the south, which is what takes five hours. They gather at the school gate, not in Taitung; the truck only carries the supplies; and the cuts are why they bring their own water.",
               "focus": {
                 "zh": "以＋方向；原因",
                 "en": "north of (以北); a reason"
@@ -1384,7 +1384,7 @@
                 },
                 {
                   "speaker": "N",
-                  "traditional": "七點在臺東集合",
+                  "traditional": "七點在台東集合",
                   "simplified": "七点在台东集合",
                   "pinyin": "Qī diǎn zài Táidōng jíhé.",
                   "english": "Gather in Taitung at seven."

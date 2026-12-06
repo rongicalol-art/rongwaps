@@ -14,7 +14,7 @@
     "小文",
     "林小姐",
     "林太太",
-    "臺北",
+    "台北",
     "句",
     "話",
     "爸媽"
@@ -683,7 +683,7 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "這部電影講的是八零年代的臺北，裡面的車子、衣服，都跟我小時候看到的一樣。",
+              "traditional": "這部電影講的是八零年代的台北，裡面的車子、衣服，都跟我小時候看到的一樣。",
               "simplified": "这部电影讲的是八零年代的台北，里面的车子、衣服，都跟我小时候看到的一样。",
               "pinyin": "Zhè bù diànyǐng jiǎng de shì bālíng niándài de Táiběi, lǐmiàn de chēzi, yīfú, dōu gēn wǒ xiǎoshíhòu kàndào de yíyàng.",
               "english": "This film is about Taipei in the eighties. The cars and clothes in it are just like what I saw as a child."
@@ -1794,7 +1794,7 @@
           "id": "b3l01-cloze-dream-1",
           "kind": "cloze",
           "passage": {
-            "traditional": "我的室友小真從小就想當演員。大學畢業以後，她來到臺北{1}自己的夢想。她很快就{2}了臺北的生活，可是剛開始只能演小角色，常常一天要拍十幾個小時。我問她怕不怕吃苦，她說：「{3}要等很多年，我也要一直演下去。」三年來，她{4}練習，表演越來越好。去年，一位導演看了她的表演，請她演新電影裡的女兒。電影一出來，很多人都{5}她的表現。小真說，要不是以前那些辛苦的日子，她就沒有今天的{6}。",
+            "traditional": "我的室友小真從小就想當演員。大學畢業以後，她來到台北{1}自己的夢想。她很快就{2}了台北的生活，可是剛開始只能演小角色，常常一天要拍十幾個小時。我問她怕不怕吃苦，她說：「{3}要等很多年，我也要一直演下去。」三年來，她{4}練習，表演越來越好。去年，一位導演看了她的表演，請她演新電影裡的女兒。電影一出來，很多人都{5}她的表現。小真說，要不是以前那些辛苦的日子，她就沒有今天的{6}。",
             "simplified": "我的室友小真从小就想当演员。大学毕业以后，她来到台北{1}自己的梦想。她很快就{2}了台北的生活，可是刚开始只能演小角色，常常一天要拍十几个小时。我问她怕不怕吃苦，她说：「{3}要等很多年，我也要一直演下去。」三年来，她{4}练习，表演越来越好。去年，一位导演看了她的表演，请她演新电影里的女儿。电影一出来，很多人都{5}她的表现。小真说，要不是以前那些辛苦的日子，她就没有今天的{6}。",
             "pinyin": "Wǒ de shìyǒu Xiǎozhēn cóngxiǎo jiù xiǎng dāng yǎnyuán. Dàxué bìyè yǐhòu, tā lái dào Táiběi zhuīqiú zìjǐ de mèngxiǎng. Tā hěn kuài jiù shìyìng le Táiběi de shēnghuó, kěshì gāng kāishǐ zhǐ néng yǎn xiǎo jiǎosè, chángcháng yì tiān yào pāi shí jǐ ge xiǎoshí. Wǒ wèn tā pà bú pà chīkǔ, tā shuō: “Jiùsuàn yào děng hěn duō nián, wǒ yě yào yìzhí yǎn xiàqù.” Sān nián lái, tā búduàn liànxí, biǎoyǎn yuè lái yuè hǎo. Qùnián, yí wèi dǎoyǎn kàn le tā de biǎoyǎn, qǐng tā yǎn xīn diànyǐng lǐ de nǚ'ér. Diànyǐng yì chūlái, hěn duō rén dōu kěndìng tā de biǎoxiàn. Xiǎozhēn shuō, yàobúshì yǐqián nàxiē xīnkǔ de rìzi, tā jiù méiyǒu jīntiān de shílì.",
             "english": "My roommate Xiaozhen has wanted to be an actress since she was little. After university she came to Taipei to pursue her dream. She soon adapted to life in Taipei, but at first she could only play small roles, often filming for ten-plus hours a day. I asked whether she minded the hardship, and she said, \"Even if I have to wait many years, I will keep on acting.\" For three years she has kept practising, and her acting gets better and better. Last year a director saw her perform and asked her to play the daughter in his new film. As soon as the film came out, many people praised her performance. Xiaozhen says that if it weren't for those hard days, she wouldn't have the ability she has today."
@@ -1870,7 +1870,7 @@
                 }
               ],
               "key": 3,
-              "why": "很快就適應了臺北的生活: she got used to the city quickly, and 可是 turns to the hard part, small roles and long days. 離開 fits its own clause, but she stays in Taipei and keeps acting; she does not change (改變) the city, and 忍耐 is for something hard, which the 可是 clause only brings next.",
+              "why": "很快就適應了台北的生活: she got used to the city quickly, and 可是 turns to the hard part, small roles and long days. 離開 fits its own clause, but she stays in Taipei and keeps acting; she does not change (改變) the city, and 忍耐 is for something hard, which the 可是 clause only brings next.",
               "focus": {
                 "zh": "適應",
                 "en": "to adapt to"
@@ -2055,7 +2055,7 @@
           "id": "b3l01-cloze-dream-2",
           "kind": "cloze",
           "passage": {
-            "traditional": "我弟弟從小就愛看電影，夢想是當導演。可是我們住在鄉下，能用的{1}很少，附近連電影院和圖書館都沒有。爸媽怕他將來吃苦，{2}，家裡也沒錢讓他去臺北學，所以希望他改變{3}。弟弟沒有不高興，還是每天用手機拍東西，再{4}上自己找的音樂，放到網路上。他也向爸媽{5}，一定先把書念好。{6}功課多忙，他都會拍一點。去年，他拍的影片在比賽中得了第一名，爸媽這才答應讓他去學電影。",
+            "traditional": "我弟弟從小就愛看電影，夢想是當導演。可是我們住在鄉下，能用的{1}很少，附近連電影院和圖書館都沒有。爸媽怕他將來吃苦，{2}，家裡也沒錢讓他去台北學，所以希望他改變{3}。弟弟沒有不高興，還是每天用手機拍東西，再{4}上自己找的音樂，放到網路上。他也向爸媽{5}，一定先把書念好。{6}功課多忙，他都會拍一點。去年，他拍的影片在比賽中得了第一名，爸媽這才答應讓他去學電影。",
             "simplified": "我弟弟从小就爱看电影，梦想是当导演。可是我们住在乡下，能用的{1}很少，附近连电影院和图书馆都没有。爸妈怕他将来吃苦，{2}，家里也没钱让他去台北学，所以希望他改变{3}。弟弟没有不高兴，还是每天用手机拍东西，再{4}上自己找的音乐，放到网路上。他也向爸妈{5}，一定先把书念好。{6}功课多忙，他都会拍一点。去年，他拍的影片在比赛中得了第一名，爸妈这才答应让他去学电影。",
             "pinyin": "Wǒ dìdi cóngxiǎo jiù ài kàn diànyǐng, mèngxiǎng shì dāng dǎoyǎn. Kěshì wǒmen zhù zài xiāngxià, néng yòng de zīyuán hěn shǎo, fùjìn lián diànyǐngyuàn hé túshūguǎn dōu méiyǒu. Bàmā pà tā jiānglái chīkǔ, zàishuō, jiā lǐ yě méi qián ràng tā qù Táiběi xué, suǒyǐ xīwàng tā gǎibiàn zhǔyì. Dìdi méiyǒu bù gāoxìng, háishì měi tiān yòng shǒujī pāi dōngxi, zài pèi shàng zìjǐ zhǎo de yīnyuè, fàng dào wǎnglù shàng. Tā yě xiàng bàmā bǎozhèng, yídìng xiān bǎ shū niàn hǎo. Bùguǎn gōngkè duō máng, tā dōu huì pāi yìdiǎn. Qùnián, tā pāi de yǐngpiàn zài bǐsài zhōng dé le dì yī míng, bàmā zhè cái dāying ràng tā qù xué diànyǐng.",
             "english": "My younger brother has loved films since he was little, and his dream is to be a director. But we live in the countryside, where there are few resources to use; there is not even a cinema or a library nearby. Our parents were afraid he would have a hard life later; besides, the family had no money to send him to Taipei to study, so they hoped he would change his mind. My brother was not upset. He still filmed things on his phone every day, added music he had found, and put them online. He also promised our parents he would do his schoolwork first. No matter how busy he was with homework, he filmed a little. Last year a video of his won first prize in a competition, and only then did our parents agree to let him study film."
