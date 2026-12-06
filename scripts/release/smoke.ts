@@ -87,13 +87,17 @@ export function checks(options: Options): Check[] {
       expect(staging ? robots.includes('noindex') : !robots.includes('noindex'), staging ? 'staging must send noindex' : 'production must be indexable');
       const scripts = [...html.matchAll(/<script[^>]+src="(\/assets\/[^"]+\.js)"/g)].map((match) => match[1]);
       expect(scripts.length > 0, 'no entry script');
-      for (const script of scripts) {
+      const preloads = [...html.matchAll(/<link[^>]+href="(\/assets\/[^"]+\.js)"/g)].map((match) => match[1]);
+      const assets = [...new Set([...scripts, ...preloads])];
+      let foundSupabase = false;
+      for (const script of assets) {
         const asset = await get(url(script));
         expect(asset.status === 200 && /javascript/.test(asset.headers.get('content-type') ?? ''), `${script}: ${asset.status}`);
         const code = await asset.text();
-        if (options.supabaseRef) expect(code.includes(`${options.supabaseRef}.supabase.co`), `${script} does not use Supabase ${options.supabaseRef}`);
+        if (options.supabaseRef && code.includes(`${options.supabaseRef}.supabase.co`)) foundSupabase = true;
         if (options.forbidRef) expect(!code.includes(options.forbidRef), `${script} references the forbidden Supabase project`);
       }
+      if (options.supabaseRef) expect(foundSupabase, `entry assets do not use Supabase ${options.supabaseRef}`);
     }],
     ['public pages', async () => {
       for (const path of ['/books', '/books/1/lesson-4', '/books/3/lesson-5', '/grammar', '/tocfl', '/privacy', '/terms', '/about']) {

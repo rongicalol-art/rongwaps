@@ -1,4 +1,4 @@
-import { supabase } from './supabaseClient';
+import { getSupabase } from './supabaseClient';
 import type { Json } from '../types/database';
 import type { LessonTestAnswerCount } from '../utils/lesson/lessonTestAnswerStats';
 
@@ -11,6 +11,7 @@ import type { LessonTestAnswerCount } from '../utils/lesson/lessonTestAnswerStat
 export async function shareLessonTestAnswers(lessonKey: string, counts: LessonTestAnswerCount[] | null): Promise<void> {
   if (import.meta.env.DEV || !counts?.length) return;
   try {
+    const supabase = await getSupabase();
     const { data } = await supabase.auth.getSession();
     if (!data.session) return;
     await supabase.rpc('record_lesson_test_answers', { p_lesson: lessonKey, p_answers: counts as unknown as Json });
