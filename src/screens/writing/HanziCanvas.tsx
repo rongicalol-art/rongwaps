@@ -3,6 +3,7 @@ import type HanziWriterType from 'hanzi-writer';
 import { DESIGN_TOKENS } from '../../data/designTokens';
 import { loadHanziCharacterData } from '../../services/contentAssetService';
 import { ActionButton } from '../../lib/widgets';
+import { useChineseLang } from '../../hooks/useChineseLang';
 import { debugLogger } from '../../utils/debug/debugLogger';
 import { resolveDesignTokenColor } from '../../utils/browser/resolveDesignTokenColor';
 
@@ -35,6 +36,7 @@ export function HanziCanvas({
   const containerRef = useRef<HTMLDivElement>(null);
   const [writer, setWriter] = useState<HanziWriterInstance | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
+  const chineseLang = useChineseLang();
   const [loadAttempt, setLoadAttempt] = useState(0);
   const isAnimatingRef = useRef(false);
 
@@ -220,13 +222,16 @@ export function HanziCanvas({
         ref={containerRef} 
         role="group"
         aria-label={`Draw the Chinese character ${char} using its stroke order`}
+        aria-hidden={loadFailed || undefined}
         className="absolute inset-0 z-10"
         style={{ touchAction: 'none' }} // Prevents browser scroll while drawing
       />
+      {/* Mounted before the message, so screen readers announce it when it arrives. */}
+      <p role="status" className="sr-only">{loadFailed ? 'The strokes didn’t load' : ''}</p>
       {loadFailed && (
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3">
-          <span className="font-chinese leading-none text-ui-ink-strong" style={{ fontSize: size * 0.4 }}>{char}</span>
-          <p role="status" className="text-sm font-bold text-ui-muted">The strokes didn&apos;t load</p>
+          <span lang={chineseLang} className="font-chinese leading-none text-ui-ink-strong" style={{ fontSize: size * 0.4 }}>{char}</span>
+          <p aria-hidden="true" className="text-sm font-bold text-ui-muted">The strokes didn&apos;t load</p>
           <ActionButton variant="secondary" size="sm" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
             Try again
           </ActionButton>
