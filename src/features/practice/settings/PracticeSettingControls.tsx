@@ -21,16 +21,17 @@ export function SettingsToggleRow({ checked, label, description, disabled, class
       className={cn(
         rowClassName,
         'flex min-h-12 items-center justify-between gap-4 rounded-control px-2 py-2.5 text-left transition-colors hover:bg-ui-hover/60 focus-ring-inline focus-visible:bg-ui-hover/60 focus-visible:ring-inset',
-        disabled && 'cursor-not-allowed opacity-50 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0',
+        // Only the label and switch dim: a description saying why it can't be used stays readable.
+        disabled && 'cursor-not-allowed hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0',
         className,
       )}
       {...props}
     >
       <span className="min-w-0">
-        <span className="block text-[15px] font-extrabold leading-tight text-ui-ink">{label}</span>
+        <span className={cn('block text-[15px] font-extrabold leading-tight text-ui-ink', disabled && 'opacity-50')}>{label}</span>
         {description && <span className="mt-1 block text-[13px] font-bold leading-snug text-ui-muted-strong">{description}</span>}
       </span>
-      <ToggleSwitch checked={checked} />
+      <span className={cn('shrink-0', disabled && 'opacity-50')}><ToggleSwitch checked={checked} /></span>
     </button>
   );
 }

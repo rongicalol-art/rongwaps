@@ -7,9 +7,9 @@ import { useAppStore } from '../../store/useAppStore';
 import { REMINDER_HOURS, reminderHourLabel } from '../../utils/srs/reminderPlan';
 
 const DESCRIPTIONS = {
-  ready: 'In the evening, on days you haven’t studied yet',
+  ready: 'Evenings, on days you haven’t studied',
   'home-screen': 'On iPhone, add the app to your Home Screen first (see App below), then turn this on there.',
-  blocked: 'Notifications are blocked for this site. Allow them in your browser’s site settings, then try again.',
+  blocked: 'Notifications are blocked. Allow them in your browser’s site settings to turn this on.',
 } as const;
 const HOUR_OPTIONS = REMINDER_HOURS.map((hour) => ({ value: String(hour), label: reminderHourLabel(hour) }));
 

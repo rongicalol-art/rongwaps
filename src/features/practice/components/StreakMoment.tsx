@@ -377,7 +377,7 @@ export function StreakMoment({ streak, week, rests, todayIndex, onContinue, remi
                   className={`relative grid place-items-center rounded-full ${bellDay ? `border-2 border-streak text-streak ${bell === 'waiting' ? 'border-dashed' : ''}` : 'bg-ui-hover'} ${isToday ? 'outline outline-2 outline-streak' : ''}`}
                   style={{ width: 'calc(var(--bb) * .145)', height: 'calc(var(--bb) * .145)', outlineOffset: 3 }}
                 >
-                  {bellDay && <span ref={bellRef} className={`grid place-items-center ${bell === 'waiting' ? 'opacity-55' : ''}`}><AppIcon name={bell === 'set' ? 'bellFill' : 'bell'} size={18} /></span>}
+                  {bellDay && <span ref={bellRef} className={`grid place-items-center ${bell === 'waiting' ? 'opacity-80' : ''}`}><AppIcon name={bell === 'set' ? 'bellFill' : 'bell'} size={18} /></span>}
                   {studied && <span data-fill className="absolute inset-0 rounded-full bg-streak" style={rest} />}
                   {studied && <span data-check className="relative grid place-items-center text-ui-on-solid" style={reduceMotion ? undefined : { opacity: 0 }}><AppIcon name="check" size={16} /></span>}
                   {rested && <span data-moon className="relative grid place-items-center text-ui-muted-strong" style={reduceMotion ? undefined : { opacity: 0 }}><AppIcon name="moon" size={19} /></span>}
@@ -405,10 +405,10 @@ export function StreakMoment({ streak, week, rests, todayIndex, onContinue, remi
           )}
           {asking ? (
             <>
-              <ActionButton size="lg" fullWidth onClick={remind} loading={offer === 'asking'} loadingLabel="Turning on reminders">
+              <ActionButton size="lg" fullWidth onClick={remind} loading={offer === 'asking'} loadingLabel="Turning on">
                 <AppIcon name="bell" size={20} /><span>Remind me</span>
               </ActionButton>
-              <ActionButton variant="quiet" fullWidth onClick={decline} disabled={offer === 'asking'} className="mt-1" frontClassName="text-ui-muted-strong hover:bg-ui-hover hover:text-ui-ink-strong active:bg-ui-hover">
+              <ActionButton variant="quiet" fullWidth onClick={decline} disabled={offer === 'asking'} className="mt-1 disabled:opacity-40" frontClassName="text-ui-muted-strong hover:bg-ui-hover hover:text-ui-ink-strong active:bg-ui-hover">
                 Not now
               </ActionButton>
             </>
