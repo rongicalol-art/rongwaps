@@ -63,6 +63,7 @@ A **tone** is a complete colour-role set. Components use only role tokens and ne
   3. `:root[data-theme="dark"]`: warm charcoal (`useAppearance`, the "Dark mode" setting).
   4. `:root[data-theme="dark"][data-book="N"]`: the book's accent lifted for dark, with dark ink on fills.
   5. `[data-tone="review"]` (`useReviewTone`, ref-counted, or any subtree): honey, then its dark twin.
+- **Light in both themes**: `ui-knob` (toggle knobs) and `ui-shot-canvas` (the screen behind the landing page's light app screenshots, so pictures keep their own colours) keep a light value in dark mode.
 - **Dark rules**: elevation is lightness (canvas < surface < surface-hover), never shadow; every `*-edge` stays darker than its face so tactile buttons read; scrims behind drawers and dialogs use `ui-scrim` (black in dark), never ink. `index.html` sets `data-theme` before first paint from the `rw-appearance` mirror.
 - **Guards**: `tests/unit/themeContrast.test.ts` checks every book × light/dark × review for WCAG contrast and edge order; `code_quality.test.ts` fails on `text-white`/`bg-black`/hex in components (allowlist: brand art, folder colours).
 - **Adding a role**: declare it in `@theme`, in the dark block, in the book/review blocks if it varies, and in the `@property` list if the review spread must interpolate it. Add a contrast pair to the test.
