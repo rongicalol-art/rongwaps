@@ -206,15 +206,33 @@ export const authService = {
       });
       unsubscribe = () => subscription.unsubscribe();
     };
-    getSupabase().then(listen, (error) => {
-      // The sign-in library could not load (offline before this build was cached): treat as a failed session check.
-      if (!disposed && revision === 0) callback(null, false);
+    // The sign-in library could not load (offline before this build was cached, a deploy mid-load): report
+    // a failed session check as before, then keep trying, so a saved session returns without a reload.
+    let retryDelay = 2_000;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    const onOnline = (on: boolean) => {
+      if (typeof window !== 'undefined') window[on ? 'addEventListener' : 'removeEventListener']('online', retry);
+    };
+    const retry = () => {
+      clearTimeout(retryTimer);
+      onOnline(false);
+      if (!disposed) getSupabase().then(listen, failed);
+    };
+    const failed = (error: unknown) => {
+      if (disposed) return;
+      if (revision === 0 && retryDelay === 2_000) callback(null, false); // once, not on every retry
       debugLogger.error('Auth', 'Sign-in library unavailable', error);
-    });
+      retryTimer = setTimeout(retry, retryDelay);
+      retryDelay = Math.min(retryDelay * 2, 60_000);
+      onOnline(true);
+    };
+    getSupabase().then(listen, failed);
     return () => {
       disposed = true;
       revision++;
       clearTimeout(pendingCheck);
+      clearTimeout(retryTimer);
+      onOnline(false);
       unsubscribe();
     };
   },

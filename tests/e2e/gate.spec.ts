@@ -40,6 +40,18 @@ test('a signed-in learner on a slow connection never sees the sign-in page while
   await context.close();
 });
 
+test('a signed-in learner gets back in when the sign-in library fails to download once', async ({ browser }) => {
+  const session = await signIn(await createLearner({ school: true }));
+  const context = await deviceFor(browser, session);
+  let failures = 0;
+  await context.route(/\/assets\/supabase-[^/]+\.js$/, (route) => (failures++ === 0 ? route.abort('failed') : route.continue()));
+  const page = await context.newPage();
+  await openHome(page);
+  await expect(page.getByRole('heading', { name: 'Modern Chinese 1', level: 1 })).toBeVisible();
+  expect(failures, 'the first download failed and a retry fetched it').toBeGreaterThan(1);
+  await context.close();
+});
+
 test('an account outside the school is signed straight back out', async ({ browser }) => {
   const session = await signIn(await createLearner({ school: false }));
   const context = await deviceFor(browser, session);

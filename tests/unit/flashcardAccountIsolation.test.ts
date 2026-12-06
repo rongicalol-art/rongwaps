@@ -217,6 +217,7 @@ test('custom-card cache stays isolated across account changes, logout and delaye
       const off = subscribe('A');
       await completeRead('A');
       const denied = assert.rejects(flashcardService.updateFlashcard('A', card('A').id, { translation: 'denied' }), /no rows/);
+      await flush();
       assert.equal(flashcardService.getCachedFlashcards('A')?.[0].translation, 'denied');
       (await take(writes)).resolve({ data: null, error: new Error('no rows') });
       await flush();

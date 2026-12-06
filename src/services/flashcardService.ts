@@ -129,13 +129,14 @@ class FlashcardService {
   async createFlashcard(card: UserFlashcard) {
     const generation = this.accountGeneration;
     try {
+      // The client first: if it can't load, nothing optimistic has to be undone.
+      const supabase = await getSupabase();
       // Optimistic update
       if (this.currentUserId === card.userId && this.cachedFlashcards) {
         this.cachedFlashcards = [card, ...this.cachedFlashcards];
         this.notifyFlashcards();
       }
 
-      const supabase = await getSupabase();
       const { error } = await supabase.from("user_flashcards").insert([
         {
           id: card.id,
@@ -199,6 +200,7 @@ class FlashcardService {
   async updateFlashcard(userId: string, cardId: string, patch: FlashcardTextPatch) {
     if (this.currentUserId && this.currentUserId !== userId) throw new Error('Your account changed. Please try again.');
     try {
+      const supabase = await getSupabase();
       if (this.currentUserId === userId && this.cachedFlashcards) {
         this.cachedFlashcards = this.cachedFlashcards.map((c) =>
           c.id === cardId ? { ...c, ...patch } : c,
@@ -206,7 +208,6 @@ class FlashcardService {
         this.notifyFlashcards();
       }
 
-      const supabase = await getSupabase();
       const { error } = await supabase
         .from("user_flashcards")
         .update({
@@ -230,6 +231,7 @@ class FlashcardService {
   async deleteFlashcard(userId: string, cardId: string) {
     if (this.currentUserId && this.currentUserId !== userId) throw new Error('Your account changed. Please try again.');
     try {
+      const supabase = await getSupabase();
       // Optimistic update
       if (this.currentUserId === userId && this.cachedFlashcards) {
         this.cachedFlashcards = this.cachedFlashcards.filter(
@@ -238,7 +240,6 @@ class FlashcardService {
         this.notifyFlashcards();
       }
 
-      const supabase = await getSupabase();
       const { error } = await supabase
         .from("user_flashcards")
         .delete()
@@ -259,12 +260,12 @@ class FlashcardService {
     if (cardIds.length === 0) return;
     const ids = new Set(cardIds);
     try {
+      const supabase = await getSupabase();
       if (this.currentUserId === userId && this.cachedFlashcards) {
         this.cachedFlashcards = this.cachedFlashcards.map((c) => (ids.has(c.id) && c.userId === userId ? { ...c, folderId } : c));
         this.notifyFlashcards();
       }
 
-      const supabase = await getSupabase();
       const { data, error } = await supabase
         .from("user_flashcards")
         .update({ folder_id: folderId === "custom" ? null : folderId })
@@ -365,13 +366,13 @@ class FlashcardService {
   }
 
   async deleteFolder(userId: string, folderId: string) {
+    const supabase = await getSupabase();
     // The folder FK cascades deletion to every creator’s cards.
     if (this.currentUserId === userId && this.cachedFlashcards) {
       this.cachedFlashcards = this.cachedFlashcards.filter((c) => c.folderId !== folderId);
       this.notifyFlashcards();
     }
 
-    const supabase = await getSupabase();
     const { error } = await supabase
       .from("user_folders")
       .delete()
