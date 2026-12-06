@@ -8,6 +8,7 @@ const SUMMARY = [
   '「一起學習」中，其他已登入的學習者（包括樹德以外的人）會看到您的顯示名稱、照片或姓名縮寫，以及您正在學的課；可在 Settings → Show me online 關閉（每台裝置分別設定）。您會有一個依名稱產生的用戶名（每週可修改一次）；同學可在 Add friends 以名稱或用戶名搜尋到您，可在 Settings → Let classmates find me 關閉。',
   '目的：提供與同步學習服務、帳號管理、防止濫用、改善教材（僅使用匿名統計）。',
   '期間與地區：保存至您刪除帳號，或連續 12 個月未登入為止；加密備份最多保留 90 天；7 天內未完成年齡確認的新帳號會被刪除；因違規停權的帳號，其 Google 帳號的單向代碼保存 2 年。資料存放於印度（Supabase），並由下列服務商處理。',
+  '學習提醒（僅在您開啟時）：我們保存該裝置的推播位址，以及您的 App 寫好的未來一週提醒（時間，以及一個待複習的字、字數或連續天數）；提醒經加密後由 Apple、Google 等推播服務傳送。關閉提醒、登出或刪除帳號即刪除，App 30 天未更新提醒時也會刪除。',
   '我們不販售資料、不投放廣告，未經您同意不會將個人資料提供給學校或老師。',
   '您可隨時查詢、閱覽、取得副本、更正、停止使用或刪除個人資料；在「設定 → 帳號」即可下載資料或刪除帳號。',
   '若您不提供必要資料（如 Google 帳號），將無法使用本服務。',
@@ -65,6 +66,11 @@ export function PrivacyPolicyContent() {
               (after 30 friends from one link, they send a friend request instead).
             </>,
             <>
+              <strong>Study reminders</strong>, only if you turn them on (Settings → Reminders): the push address and
+              keys your browser gives that device, and the coming week&apos;s reminders your app writes: when to send
+              each one and its words, such as one of your review words, how many words are waiting, or your streak.
+            </>,
+            <>
               <strong>Study together:</strong> while the app is open, other signed-in learners, including people
               outside Shu-Te, can see your display name, your photo (or your initials and colour) and which lesson
               and activity you are on. You can hide yourself with Settings → Show me online. A learner who opens your
@@ -119,6 +125,7 @@ export function PrivacyPolicyContent() {
             'to create and run your account and check that you can join (age and sign-up limits);',
             'to save your progress and sync it between your devices;',
             'to schedule your reviews and show your levels and readiness;',
+            'to send the study reminders you turned on;',
             'to prevent abuse and keep the service secure (for example, usage limits per account);',
             'to keep Study together safe: blocks, reports, daily limits and, when needed, closing an account;',
             'to answer your messages and fix problems;',
@@ -160,6 +167,12 @@ export function PrivacyPolicyContent() {
             <>
               <strong>Cloudflare Workers</strong> run Study together: who is online (kept only while you are
               connected), the class chat and where you stopped reading it, quiz rooms, chat reports and your block list.
+              They also keep your study reminders and send each one at its time.
+            </>,
+            <>
+              <strong>Apple, Google, Mozilla or Microsoft</strong> (whichever made your browser) deliver study
+              reminders to your device. Each message is encrypted for your device, so the push service cannot read
+              it; it sees your device&apos;s push address and when a message is sent.
             </>,
             <>
               <strong>Our web host</strong> serves the app and may keep standard server logs.
@@ -204,6 +217,7 @@ export function PrivacyPolicyContent() {
             'A new account that does not answer the age question within 7 days is deleted.',
             'If we close an account for breaking the Terms, the one-way code described in section 2 is kept for 2 years.',
             'Study together: who is online is kept only while you are connected. The class chat keeps its newest 1,000 messages for up to 180 days, and where you stopped reading it for as long; quiz room chat keeps its last 50 messages until the room closes, at most 24 hours. Private messages: the newest 500 in each conversation. Your username, friends list and saved profile stay until you change them or delete your account; a username you give up stays reserved for you for 7 days. A challenge link you share works for 30 days and is then deleted. Quiz rooms expire automatically and races have a ten-minute limit. We keep up to 1,000 recent chat reports for up to 30 days.',
+            'Study reminders: each message is deleted once it is sent. A device is removed when you turn reminders off, sign out or delete your account, when its browser stops accepting them, or 30 days after your app last updated your reminders.',
             'Reports you send, or that name you, are kept for 12 months and then deleted. Your block list is kept until you unblock or delete your account.',
             'In-app feedback is removed when you delete your account. Emails and feedback notifications are kept only as long as needed to handle your request.',
             'Anonymous statistics contain no personal data and may be kept.',
