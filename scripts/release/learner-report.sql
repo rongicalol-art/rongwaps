@@ -12,7 +12,11 @@ ev as (
          (e.reviewed_at at time zone 'Asia/Taipei')::date as day,
          coalesce(e.payload->>'source', 'unknown') as source,
          -- Tones grades the drawing and Writing always saves 5, so neither says whether the word was known.
+         -- A lesson test logs only its misses (useLessonTestRun's reviewMissedWords: source 'quiz', 0 ms, the test's
+         -- seed as session id where card sessions use a UUID), so its answers say nothing about how often a word is right.
          case when e.payload->>'quality' ~ '^[0-5]$' and coalesce(e.payload->>'source', '') not in ('tones', 'writing')
+              and not (e.payload->>'source' = 'quiz' and e.payload->>'durationMs' = '0'
+                       and coalesce(e.payload->>'sessionId', '') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')
               then (e.payload->>'quality')::int end as quality,
          least(greatest(coalesce(case when e.payload->>'durationMs' ~ '^\d+(\.\d+)?$' then (e.payload->>'durationMs')::numeric end, 0), 0), 300000) as ms,
          e.payload->>'scheduled' = 'true' as scheduled,
@@ -52,10 +56,11 @@ piles as (
   where p.user_id in (select distinct user_id from wk) and p.next_review_date is not null
   group by p.user_id
 ),
+-- Real card answers only: graded, and not a practice round or a repeat of a word already missed in that session.
 cards as (
   select card_id, count(distinct user_id) as learners, count(*) as answers,
-         round(100.0 * count(*) filter (where quality >= 3) / nullif(count(*) filter (where quality is not null), 0)) as right_pct
-  from ev where quality is not null group by card_id
+         round(100.0 * count(*) filter (where quality >= 3) / count(*)) as right_pct
+  from ev where quality is not null and not practice_only group by card_id
 )
 select jsonb_build_object(
   'generated_at', now(),
