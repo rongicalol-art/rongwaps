@@ -75,8 +75,27 @@ function toFsrsCard(current: SRSData | undefined, now: number): Card {
   };
 }
 
+/**
+ * Next-day check: a word learned in one sitting comes back the next study day before its gaps
+ * stretch out. The default first gap (about 2 days) is tuned for easier decks than beginner
+ * Chinese, and recall at 1-3 day gaps ran lowest (learner report, 2026-12-04). A word whose
+ * learning answers already spanned a night away has shown it lasts, so it keeps FSRS's gap.
+ */
+export const NEXT_DAY_CHECK_DAYS = 1;
+const SAME_SITTING_MS = 20 * 60 * 60_000;
+
+/** Pre-FSRS records can't tell new learning from relearning or say when they were answered, so they keep FSRS's gap. */
+function isSameSittingGraduation(current: SRSData | undefined, before: Card, after: Card, now: number): boolean {
+  if (current && !validFsrsState(current.fsrs)) return false;
+  const fromNewOrLearning = before.state === State.New || before.state === State.Learning;
+  const sinceLast = before.state === State.New ? 0 : now - (before.last_review?.getTime() ?? now);
+  return fromNewOrLearning && after.state === State.Review && sinceLast < SAME_SITTING_MS;
+}
+
 export function calculateNextReview(current: SRSData | undefined, cardId: string, quality: Quality, now = Date.now()): SRSData {
-  const { card } = scheduler.next(toFsrsCard(current, now), new Date(now), qualityToRating(quality));
+  const before = toFsrsCard(current, now);
+  const { card } = scheduler.next(before, new Date(now), qualityToRating(quality));
+  if (isSameSittingGraduation(current, before, card, now)) card.scheduled_days = Math.min(card.scheduled_days, NEXT_DAY_CHECK_DAYS);
   const learning = card.state === State.Learning || card.state === State.Relearning;
   const due = learning ? card.due.getTime() : dayBoundaryDueTimestamp(Math.max(1, card.scheduled_days), now);
   return {
