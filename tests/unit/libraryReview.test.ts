@@ -21,6 +21,6 @@ test('after today\'s review, "Review N more" counts only words whose cards still
     overview, extraCount, onStartReview() {}, onStartMoreReview() {}, onNavigateToPath() {},
   }));
   // Six review records are due, but their cards were all deleted: no button that would open an empty round.
-  assert.doesNotMatch(card(0), /more/);
+  assert.doesNotMatch(card(0), /<button/);
   assert.match(card(3), /Review 3 more/);
 });
