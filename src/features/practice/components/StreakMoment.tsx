@@ -306,6 +306,7 @@ export function StreakMoment({ streak, week, rests, todayIndex, onContinue }: St
                 key={i}
                 data-today={isToday ? '' : undefined}
                 data-past={(studied || rested) && !isToday ? '' : undefined}
+                role="img"
                 aria-label={`${DAY_NAMES[i]}${studied ? ', studied' : rested ? ', rest day, streak kept' : ''}${isToday ? ', today' : ''}`}
                 className={`flex flex-col items-center gap-1.5 text-xs font-black leading-4 ${isToday ? 'text-streak-text' : 'text-ui-muted'}`}
               >
