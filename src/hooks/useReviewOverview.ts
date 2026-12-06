@@ -1,7 +1,7 @@
 import { reviewDay, dailyReviewGoal, reviewMinutes } from '../utils/srs/reviewSession';
 import { useMemo, useRef } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { computeReviewOverview, isSrsDue, type ReviewOverview } from '../utils/srs/reviewOverview';
+import { computeReviewOverview, type ReviewOverview } from '../utils/srs/reviewOverview';
 
 /**
  * Live daily-review overview (Library card, Learn review row) derived purely
@@ -32,10 +32,6 @@ export function useReviewOverview(): ReviewOverview {
     const goal = dailyReviewGoal(events ?? []);
     const dailyAnswers = plan?.day === today ? plan.answers : goal.answers;
     const reviewedToday = new Set(Object.keys(dailyAnswers));
-    const now = Date.now();
-    const extraDueCount = Object.entries(activeSrsData).filter(([id, srs]) => (
-      isSrsDue(srs, now) && !reviewedToday.has(id)
-    )).length;
     const dailyCount = plan?.day === today ? plan.cardIds.filter(id => !(id in plan.answers)).length
       : Math.min(base.dueCount, Math.max(0, goal.capacity - Object.keys(goal.answers).length));
     return { ...base,
@@ -43,7 +39,6 @@ export function useReviewOverview(): ReviewOverview {
       dailyCount,
       dailyMinutes: reviewMinutes(dailyCount, events ?? []),
       dailyAnswered: reviewedToday.size,
-      extraDueCount,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `minute` is the clock input
   }, [activeSrsData, activeLearnedCards, events, plan, minute]);
