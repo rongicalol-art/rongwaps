@@ -373,3 +373,18 @@ test('planQuizRound: picked types and shared plans (no strength) ignore strength
     assert.deepEqual(plan({ ...picked, types: [...picked.types], strength: allAs('weak') }), plan({ ...picked, types: [...picked.types] }));
   }
 });
+
+test('planQuizRound: a strong word whose sound match cannot form keeps a recall question', () => {
+  // Two words: no match beat can form, so the match picks fall back to single questions.
+  const pair = DECK.slice(10, 12);
+  const strong = Object.fromEntries(pair.map((c) => [c.id, 'strong']));
+  let recall = 0;
+  let total = 0;
+  for (let n = 0; n < 200; n += 1) {
+    for (const beat of plan({ seed: `two${n}`, strength: strong }, pair)) {
+      total += 1;
+      if (RECALL.has(beat.format)) recall += 1;
+    }
+  }
+  assert.ok(recall / total > 0.65, `recall share ${recall / total}`);
+});

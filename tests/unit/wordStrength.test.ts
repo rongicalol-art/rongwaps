@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { State } from 'ts-fsrs';
 import type { SRSData } from '../../src/utils/srs/srsEngine';
-import { wordStrength, wordStrengths } from '../../src/utils/srs/wordStrength';
+import { roundStrengths, wordStrength, wordStrengths } from '../../src/utils/srs/wordStrength';
 
 const fsrsCard = (state: State, stability: number, lapses = 0): SRSData => ({
   cardId: 'w', interval: Math.round(stability), repetition: 3, efactor: 2.5, nextReviewDate: 0,
@@ -68,4 +68,29 @@ test('wordStrengths: reads each word\'s own answers, oldest first', () => {
     { cardId: 'a', ...miss }, { cardId: 'b', ...right }, { cardId: 'a', ...right }, { cardId: 'b', ...miss }, { cardId: 'z', ...miss },
   ];
   assert.deepEqual(wordStrengths(['a', 'b', 'c'], srsData, events), { a: 'strong', b: 'weak', c: 'weak' });
+});
+
+test('roundStrengths: reads each word once, then keeps it while progress changes', () => {
+  const learner = { owner: 'A', ready: true, srsData: { a: fsrsCard(State.Review, 60) }, events: [{ cardId: 'a', ...right }] };
+  const first = roundStrengths({}, ['a', 'b'], learner);
+  assert.deepEqual(first.strength, { a: 'strong', b: 'weak' });
+  assert.deepEqual(first.next, { owner: 'A', strength: { a: 'strong', b: 'weak' } });
+  // An answer mid-round changes progress; the saved round keeps its plan's strengths and needs no new save.
+  const again = roundStrengths(first.next!, ['a', 'b'], { ...learner, events: [{ cardId: 'a', ...miss }] });
+  assert.deepEqual(again, { strength: { a: 'strong', b: 'weak' } });
+});
+
+test('roundStrengths: another learner\'s saved strengths and unknown values are read again', () => {
+  const learner = { owner: 'B', ready: true, srsData: {}, events: [] };
+  assert.deepEqual(roundStrengths({ owner: 'A', strength: { a: 'strong' } }, ['a'], learner).strength, { a: 'weak' });
+  const corrupt = { owner: 'B', strength: { a: 'expert', b: 'growing' } } as never;
+  assert.deepEqual(roundStrengths(corrupt, ['a', 'b'], learner).strength, { a: 'weak', b: 'growing' });
+});
+
+test('roundStrengths: before progress is on the device the round plans without strength, for good', () => {
+  const early = roundStrengths({}, ['a'], { owner: 'A', ready: false, srsData: {}, events: [] });
+  assert.deepEqual(early, { strength: undefined, next: { owner: 'A', strength: null } });
+  // Progress arrives later in the round: the plan must not change under the learner.
+  const later = roundStrengths(early.next!, ['a'], { owner: 'A', ready: true, srsData: { a: fsrsCard(State.Review, 60) }, events: [] });
+  assert.deepEqual(later, { strength: undefined });
 });

@@ -6,7 +6,8 @@ import { useAppStore, type MatchPairType } from '../../../store/useAppStore';
 import { useCardSession } from '../../../hooks/useCardSession';
 import { useAudioSessionLifecycle } from '../../../hooks/useSessionAudio';
 import { quizSnapshotKey } from '../../../utils/srs/resumeState';
-import { wordStrengths, type WordStrength } from '../../../utils/srs/wordStrength';
+import { roundStrengths, type SavedRoundStrength, type WordStrength } from '../../../utils/srs/wordStrength';
+import { checkpointForUser } from '../../../utils/sync/cloudSyncQueue';
 import { parseMeasureWord, wordsForQuizTypes, type QuizBeat, type QuizTypeId } from '../../../utils/vocabulary/quizDirector';
 import { useQuizPlan } from './useQuizPlan';
 import type { QuizReviewOptions } from './useQuiz';
@@ -14,12 +15,9 @@ import type { QuizReviewOptions } from './useQuiz';
 type BeatStatus = 'idle' | 'correct' | 'wrong';
 export type FollowUpState = 'closed' | 'open' | 'done';
 
-interface RoundSnapshot {
+interface RoundSnapshot extends SavedRoundStrength {
   nonce: string;
-  /** Each word's strength when the round began: answers during the round must not re-plan it on a reload. */
-  strength?: Record<string, WordStrength>;
 }
-
 
 /** The round's seed, frozen at its start so a reload resumes the same plan. */
 function readSnapshot(sessionKey: string): RoundSnapshot {
@@ -32,15 +30,22 @@ function readSnapshot(sessionKey: string): RoundSnapshot {
   return fresh;
 }
 
-/** The round's word strengths: read once per word, then kept with the round's seed. */
-function roundStrengths(sessionKey: string, snapshot: RoundSnapshot, cards: readonly Flashcard[]): Record<string, WordStrength> {
-  const missing = cards.filter((card) => !snapshot.strength?.[card.id]).map((card) => card.id);
-  if (missing.length) {
-    const { srsData, reviewEvents } = useAppStore.getState();
-    snapshot.strength = { ...snapshot.strength, ...wordStrengths(missing, srsData, reviewEvents) };
-    try { window.sessionStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify(snapshot)); } catch { /* ignore */ }
-  }
-  return snapshot.strength ?? {};
+/**
+ * The round's word strengths, kept with its seed. Undefined plans the round without strength: this learner's
+ * progress isn't on the device yet (no first pull for the account), or the strengths can't be saved, since a reload
+ * would then re-plan from changed progress.
+ */
+function strengthsFor(sessionKey: string, snapshot: RoundSnapshot, cards: readonly Flashcard[]): Record<string, WordStrength> | undefined {
+  const { srsData, reviewEvents, currentUser, syncCheckpoint } = useAppStore.getState();
+  const ready = useAppStore.persist.hasHydrated() && (!currentUser || checkpointForUser(syncCheckpoint, currentUser.id) !== null);
+  const { strength, next } = roundStrengths(snapshot, cards.map((card) => card.id),
+    { owner: currentUser?.id ?? null, ready, srsData, events: reviewEvents });
+  if (!next) return strength;
+  try {
+    window.sessionStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify({ ...snapshot, ...next }));
+  } catch { return undefined; }
+  Object.assign(snapshot, next);
+  return strength;
 }
 
 function clearSnapshot(sessionKey: string) {
@@ -103,7 +108,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   // Only the learner's own Mixed quiz leans on strength: a race or challenge link (seed) shares one plan between players,
   // and picked types keep every format equally likely.
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the round key freezes the plan's inputs
-  const strength = useMemo(() => seed || typesKey ? undefined : roundStrengths(sessionKey, snapshotRef.current!.value, activeCards), [planKey]);
+  const strength = useMemo(() => seed || typesKey ? undefined : strengthsFor(sessionKey, snapshotRef.current!.value, activeCards), [planKey]);
   const planning = useQuizPlan(activeCards, {
     seed: `${sessionKey}|${snapshotRef.current.value.nonce}|${pass}`,
     reviewPass: isReviewPass, extraCards: review.extraCards?.length ? [...orderedCards, ...review.extraCards] : orderedCards, confusions: seed ? {} : useAppStore.getState().wordConfusions,

@@ -319,14 +319,14 @@ export function planQuizRound(
   if (first) drafts.push({ format: 'pick-meaning', cards: [first] });
 
   /** Cards that join a match chunk keep one per meaning (and sound), so the tiles are unambiguous. */
-  const pushMatches = (format: QuizFormat, pool: Flashcard[], fallback: QuizFormat) => {
+  const pushMatches = (format: QuizFormat, pool: Flashcard[], fallbackFor: (card: Flashcard) => QuizFormat) => {
     const seenMeaning = new Set<string>();
     const seenSound = new Set<string>();
     const usable: Flashcard[] = [];
     for (const card of pool) {
       const dup = seenMeaning.has(meaningKey(card)) || (format === 'sound-match' && soundKey(card) && seenSound.has(soundKey(card)));
       if (dup || pool.length < 3) {
-        drafts.push({ format: singleFor(card, fallback), cards: [card] });
+        drafts.push({ format: singleFor(card, fallbackFor(card)), cards: [card] });
       } else {
         seenMeaning.add(meaningKey(card));
         seenSound.add(soundKey(card));
@@ -334,7 +334,7 @@ export function planQuizRound(
       }
     }
     if (usable.length < 3) {
-      usable.forEach((card) => drafts.push({ format: singleFor(card, fallback), cards: [card] }));
+      usable.forEach((card) => drafts.push({ format: singleFor(card, fallbackFor(card)), cards: [card] }));
       return;
     }
     let at = 0;
@@ -373,8 +373,10 @@ export function planQuizRound(
       }
     }
   }
-  pushMatches('pair-match', pairPool, 'pick-meaning');
-  pushMatches('sound-match', soundPool, 'listen-pick');
+  // A word whose match beat can't form keeps its side: sound-match is a recall pick, so a leaning word falls back to
+  // pick-hanzi rather than listen-pick. Without strength the fallbacks stay as before.
+  pushMatches('pair-match', pairPool, () => 'pick-meaning');
+  pushMatches('sound-match', soundPool, (card) => leanFor?.(card) ? 'pick-hanzi' : 'listen-pick');
 
   // Order: the handoff beat first, the rest shuffled, then placed so no format repeats.
   const lead = drafts.filter((d) => first && d.cards[0] === first && d.cards.length === 1 && d.format === 'pick-meaning');

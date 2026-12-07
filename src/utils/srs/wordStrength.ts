@@ -61,3 +61,37 @@ export function wordStrengths(
   for (const [id, list] of answers) out[id] = wordStrength(srsData[id], list);
   return out;
 }
+
+/** What a quiz round keeps of its words' strengths (null: the round plans without strength). */
+export interface SavedRoundStrength {
+  strength?: Record<string, WordStrength> | null;
+  /** Whose progress the strengths came from (null: signed out). */
+  owner?: string | null;
+}
+
+const STRENGTHS: ReadonlySet<unknown> = new Set<WordStrength>(['weak', 'growing', 'strong']);
+
+/**
+ * A round's strengths: a word's is read once, then kept, so answers during the round never re-plan it on a reload.
+ * `next` is what to save when it changed. Another learner's saved strengths and unknown values are dropped. When
+ * progress isn't on the device yet (`ready` false), the round is marked to plan without strength for its whole life.
+ */
+export function roundStrengths(
+  saved: SavedRoundStrength,
+  ids: readonly string[],
+  learner: {
+    owner: string | null;
+    ready: boolean;
+    srsData: Readonly<Record<string, SRSData>>;
+    events: readonly Pick<ReviewEvent, 'cardId' | 'quality' | 'source'>[];
+  },
+): { strength: Record<string, WordStrength> | undefined; next?: Required<SavedRoundStrength> } {
+  const own = saved.owner === learner.owner ? saved.strength : undefined;
+  if (own === null) return { strength: undefined };
+  const kept: Record<string, WordStrength> = {};
+  for (const [id, value] of Object.entries(own ?? {})) if (STRENGTHS.has(value)) kept[id] = value;
+  const missing = ids.filter((id) => !kept[id]);
+  if (own && !missing.length) return { strength: kept };
+  const strength = learner.ready ? { ...kept, ...wordStrengths(missing, learner.srsData, learner.events) } : null;
+  return { strength: strength ?? undefined, next: { owner: learner.owner, strength } };
+}
