@@ -1,13 +1,13 @@
 import { cleanVocabText } from '../utils/vocabulary/vocabCleaner';
-import { buildCourseVocabLookupMap } from '../utils/vocabulary/courseLookup';
-import { getLoadedStudyCards } from './contentPacks';
+import { buildCourseVocabLookupMap, courseWordBookIds } from '../utils/vocabulary/courseLookup';
+import { fetchCourseWordBooks, fetchVocabularyBooks, getLoadedStudyCards } from './contentPacks';
 import { lookupCourseCardsApi } from './dictionaryApi';
 /**
  * Fast in-memory dictionary lookup map for course vocabulary words.
  */
 
 import type { Flashcard } from '../data/flashcards';
-import { fetchVocabulary } from './vocabularyService';
+import { fetchVocabulary, prepareVocabulary } from './vocabularyService';
 import { characterReadings } from '../utils/pinyin/characterReadings';
 import { getReviewedWordAudio } from './pronunciationAudio';
 import { recordingLookupKey, findReadingMatch, pronunciationKey } from '../utils/pinyin/pronunciationMatching';
@@ -35,6 +35,29 @@ export async function getCourseVocabLookupMap(): Promise<Map<string, Flashcard>>
   return courseVocabMapPromise;
 }
 
+
+const bookLookups = new Map<string, Map<string, Flashcard>>();
+/**
+ * The course lookup map for these words (saved words, own cards, word-building tiles), built from only the books
+ * they appear in, so it answers them as the all-book map would. Without the word index (offline), every book; empty
+ * when nothing loads (the words then go without course recordings).
+ */
+export async function getCourseVocabForBooksOf(words: Iterable<string | undefined>): Promise<Map<string, Flashcard>> {
+  if (courseVocabByWordMap) return courseVocabByWordMap;
+  try {
+    const books = courseWordBookIds(await fetchCourseWordBooks(), words);
+    const key = books.join(',');
+    const known = bookLookups.get(key);
+    if (known) return known;
+    const loaded = await fetchVocabularyBooks(books);
+    const map = buildCourseVocabLookupMap(prepareVocabulary([...loaded.values()].flat()));
+    // A book that failed is retried next time.
+    if (loaded.size === books.length) bookLookups.set(key, map);
+    return map;
+  } catch {
+    return getCourseVocabLookupMap().catch(() => new Map<string, Flashcard>());
+  }
+}
 
 const NO_CARDS: Flashcard[] = [];
 const remoteCourse = new Map<string, Flashcard[]>();

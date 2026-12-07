@@ -101,13 +101,16 @@ test('intent prefetch loads the exact selected part without changing saved selec
   assert.deepEqual(useAppStore.getState().selectedLessonParts, {});
 });
 
-test('review row filtering preserves the original prepared cards and complete known-id set', async () => {
+test('review row filtering preserves the original prepared cards and answers for every course word', async () => {
   const rows = await fetchAllVocabularyPacks();
   assert.ok(rows && rows.length > 2);
   const ids = [String(rows[0].id), String(rows[2].id), 'missing-course-word'];
   const result = await loadReviewDeck({}, ids);
   assert.deepEqual(result.cards, prepareVocabulary(rows).filter((card) => ids.includes(card.id)));
-  assert.deepEqual(result.knownIds, new Set(rows.map((row) => String(row.id))));
+  assert.ok(result.knownIds);
+  // Any course word, not only the due ones: a word not due today keeps its exclusion.
+  assert.ok(rows.every((row) => result.knownIds!.has(String(row.id))));
+  assert.equal(result.knownIds.has('missing-course-word'), false);
 });
 
 test('a changed pinned review replaces the cached pool and concurrent opens share it', async (t) => {

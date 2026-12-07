@@ -92,6 +92,8 @@ export function useLessonTestRun(lesson: LessonTestLesson, mode: LessonTestMode 
     const rescheduled = reviewMissedWords(score.missed.map(({ question }) => question), attempt.plan.seed);
     const firstRun = isFirstFullRun(useAppStore.getState().lessonTests[lesson.key], runMode);
     void shareLessonTestAnswers(lesson.key, lessonTestAnswerCounts(lesson, screens, attempt.answers, score, firstRun));
+    // A finished test is a study day even when nothing was missed (misses alone leave card answers).
+    useAppStore.getState().recordStudyDay();
     useAppStore.getState().recordLessonTestResult({
       key: lesson.key,
       mode: runMode,

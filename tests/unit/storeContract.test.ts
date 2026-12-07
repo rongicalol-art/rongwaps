@@ -48,9 +48,10 @@ const EXPECTED_PERSISTED_KEYS = [
   'startedPartIds',
   'completedPageIds',
   'completedPartIds',
-  // Lesson progress (readings read, lessons marked done, old-rule check per book)
+  // Lesson progress (readings read, lessons marked done, study days, old-rule check per book)
   'readReadingIds',
   'lessonDoneMarks',
+  'studyDays',
   'legacyDoneBooks',
   // Practice preferences
   'preset',
@@ -94,6 +95,8 @@ const EXPECTED_PERSISTED_KEYS = [
   'lessonTests',
   'lessonTestAttempt',
   'lessonTestLast',
+  // Study reminders on this device (on, time, asked once)
+  'studyReminder',
 ].sort();
 
 test('persisted key set matches the declared slices contract exactly', () => {
@@ -148,9 +151,10 @@ const ACCOUNT_SWITCH_RESET_KEYS = [
   'startedPartIds',
   'completedPageIds',
   'completedPartIds',
-  // Readings read and lessons marked done are the account's too.
+  // Readings read, lessons marked done and study days are the account's too.
   'readReadingIds',
   'lessonDoneMarks',
+  'studyDays',
   'legacyDoneBooks',
   // Study together: live state and blocks belong to the signed-in account.
   'race', 'racePlaying', 'racePending', 'raceStatus', 'challenge', 'challengePlaying', 'challengeStartedAt', 'challengeKey', 'challengeDoneMs', 'socialBlocks', 'socialSafety', 'socialOnlineTotal', 'socialChat', 'socialCards', 'socialCheer', 'socialCounts', 'socialInvite', 'socialMe', 'socialMentionDraft',
@@ -158,6 +162,8 @@ const ACCOUNT_SWITCH_RESET_KEYS = [
   'socialMentions', 'socialMentionToast', 'socialMentionTarget', 'socialReadingParty',
   // Lesson test scores and the attempt in progress belong to the signed-in account.
   'lessonTests', 'lessonTestAttempt', 'lessonTestLast',
+  // A device's study reminders belong to the account that turned them on (sign-out turns them off).
+  'studyReminder',
 ].sort();
 
 test('account-switch defaults match the reset contract exactly', () => {

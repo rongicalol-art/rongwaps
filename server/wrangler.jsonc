@@ -26,7 +26,7 @@
       "/*",
       "!/", "!/index.html", "!/books", "!/books/*", "!/grammar", "!/grammar/*", "!/tocfl", "!/tocfl/*", "!/about", "!/privacy", "!/terms", "!/sources",
       "!/assets/*", "!/downloads/*", "!/fonts/*", "!/icons/*", "!/videos/*",
-      "!/sw.js", "!/workbox-*.js", "!/manifest.json", "!/asset-manifest.json",
+      "!/sw.js", "!/reminder-sw.js", "!/workbox-*.js", "!/manifest.json", "!/asset-manifest.json",
       "!/robots.txt", "!/sitemap.xml", "!/llms.txt", "!/favicon.ico", "!/share.png", "!/share-square.png", "!/share/*"
     ]
   },
@@ -47,7 +47,12 @@
     { "name": "CONTENT_LIMIT", "namespace_id": "1002", "simple": { "limit": 1200, "period": 60 } },
     { "name": "FEEDBACK_LIMIT", "namespace_id": "1003", "simple": { "limit": 3, "period": 60 } },
     { "name": "REPORT_LIMIT", "namespace_id": "1004", "simple": { "limit": 10, "period": 60 } },
-    { "name": "SPEECH_LIMIT", "namespace_id": "1005", "simple": { "limit": 40, "period": 60 } }
+    { "name": "SPEECH_LIMIT", "namespace_id": "1005", "simple": { "limit": 40, "period": 60 } },
+    { "name": "REMINDER_LIMIT", "namespace_id": "1006", "simple": { "limit": 20, "period": 60 } }
   ],
+  // Study reminders: one object keeps every learner's devices and plan and wakes itself to send (server/reminders/store.ts).
+  // The signing key is the Worker secret VAPID_PRIVATE_KEY (`npm run reminders:keys`); without it reminders stay off.
+  "durable_objects": { "bindings": [{ "name": "REMINDERS", "class_name": "ReminderStore" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ReminderStore"] }],
   "observability": { "enabled": true, "head_sampling_rate": 0.1 }
 }

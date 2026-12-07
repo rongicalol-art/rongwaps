@@ -12,6 +12,7 @@ import { useReaderSwipeNavigation } from './hooks/useReaderSwipeNavigation';
 import { useWorkspaceIsolation } from '../../hooks/useWorkspaceIsolation';
 import { ReaderSection, type ReaderPlayTarget } from './components/ReaderSection';
 import { WorkspaceWindow } from '../../lib/widgets';
+import { useStreakOnLeave } from '../../features/practice';
 
 interface ReaderScreenProps {
   readings: ReadingRecord[];
@@ -35,11 +36,13 @@ export function ReaderScreen({
   onSelectReading,
   onNext,
   onPrevious,
-  onClose,
+  onClose: closeWindow,
   onOpenGrammarPart,
   animateIn = true,
 }: ReaderScreenProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  // Closing after the day's first finished reading plays the streak moment first.
+  const { leave: onClose, moment: streakMoment } = useStreakOnLeave(closeWindow);
   const mainRef = useRef<HTMLElement>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
 
@@ -118,6 +121,7 @@ export function ReaderScreen({
     togglePlay,
     prevSentence,
     nextSentence,
+    paused: Boolean(streakMoment),
   });
 
   const { handleTouchStart, handleTouchEnd } = useReaderSwipeNavigation({ onNext, onPrevious });
@@ -239,6 +243,7 @@ export function ReaderScreen({
 
         </div>
       </div>
+      {streakMoment}
     </WorkspaceWindow>
   );
 }

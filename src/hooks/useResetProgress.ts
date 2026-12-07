@@ -66,6 +66,7 @@ export function useResetProgress({
       completedPartIds: appState.completedPartIds,
       readReadingIds: appState.readReadingIds,
       lessonDoneMarks: appState.lessonDoneMarks,
+      studyDays: appState.studyDays,
       lessonTests: appState.lessonTests,
       lessonTestAttempt: appState.lessonTestAttempt,
       lessonTestLast: appState.lessonTestLast,

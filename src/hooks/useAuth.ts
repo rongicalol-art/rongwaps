@@ -1,3 +1,4 @@
+import { turnOffReminders } from '../services/reminderService';
 import { useSyncExternalStore, useState, useCallback } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { authService } from '../services/authService';
@@ -94,6 +95,8 @@ export function useAuth() {
     setIsAuthActionLoading(true);
     try {
       await saveToCloudNow();
+      // Reminders belong to the account: this device stops getting them (needs the session, so before signing out).
+      await turnOffReminders();
       await authService.logout();
       // The next sign-in starts from a full pull; the baseline is not trusted across sessions.
       useAppStore.getState().setSyncCheckpoint(null);

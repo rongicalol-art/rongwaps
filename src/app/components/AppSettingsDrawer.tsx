@@ -11,6 +11,7 @@ import {
   normalizePronunciationRate,
 } from '../../features/practice';
 import { SettingsAccountSection } from './SettingsAccountSection';
+import { StudyReminderSettings } from './StudyReminderSettings';
 import { BlockedPeople, StudyTogetherSettings } from '../../features/social';
 import { setToneOrigin } from '../../hooks/useReviewTone';
 
@@ -83,6 +84,8 @@ export function AppSettingsDrawer({ isOpen, onClose, onResetProgress }: AppSetti
                   className="border-b-0"
                 />
               </SettingsPageSection>
+
+              <StudyReminderSettings />
 
               <SettingsPageSection title="Characters">
                 <CharacterAppearanceSection

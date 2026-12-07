@@ -33,7 +33,7 @@ GitHub Actions minutes are limited (a private repo's free plan), so the full sui
 
 | Where | When | What |
 | --- | --- | --- |
-| `npm run gate` (local) | before every PR | every CI check; browser journeys and the backup self-test when the change needs them (`-- --all` forces them). Paste `output/gate/summary.md` into the PR. |
+| `npm run gate` (local) | before every PR | every CI check; browser journeys and the backup self-test when the change needs them (`-- --all` forces them). Their throwaway stack is one per Mac, so a second worktree's gate waits for it. Paste `output/gate/summary.md` into the PR. |
 | CI `pr` | PRs into `main` | secret scan, migration safety |
 | CI `merge` | push to `main` | migration safety, typecheck, unit tests (the staging deploy after it builds the site) |
 | CI `full` | Release PRs, push to `production`, weekly on `main`, manual runs, PRs labelled `full-ci` | everything, journeys and backup self-test included |

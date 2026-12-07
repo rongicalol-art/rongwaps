@@ -311,3 +311,80 @@ test('planQuizRound: listen type is strictly listen-pick, match type respects ma
     assert.ok(audioMatches.some((b) => b.format === 'sound-match'));
   }
 });
+
+// ------------------------------------------------------------ strength lean
+
+const RECALL = new Set(['pick-hanzi', 'word-build', 'sound-match']);
+const allAs = (level: 'weak' | 'growing' | 'strong') => Object.fromEntries(DECK.map((c) => [c.id, level]));
+/** Share of words (match beats count each word) asked on a recall format, over many seeds. */
+const recallShare = (over: Partial<Parameters<typeof planQuizRound>[1]>) => {
+  let recall = 0;
+  let total = 0;
+  for (let n = 0; n < 60; n += 1) {
+    for (const beat of plan({ seed: `lean${n}`, ...over })) {
+      total += beat.cards.length;
+      if (RECALL.has(beat.format)) recall += beat.cards.length;
+    }
+  }
+  return recall / total;
+};
+
+test('planQuizRound: weak words lean to recognition, strong words to recall, growing stays as before', () => {
+  const weak = recallShare({ strength: allAs('weak') });
+  const growing = recallShare({ strength: allAs('growing') });
+  const strong = recallShare({ strength: allAs('strong') });
+  const uniform = recallShare({});
+  assert.ok(weak < 0.3, `weak recall share ${weak}`);
+  assert.ok(strong > 0.6, `strong recall share ${strong}`);
+  assert.ok(Math.abs(growing - uniform) < 0.08, `growing ${growing} vs uniform ${uniform}`);
+});
+
+test('planQuizRound: strength is a lean, not a ladder: every Mixed format still shows up', () => {
+  for (const level of ['weak', 'strong'] as const) {
+    const seen = new Set<string>();
+    for (let n = 0; n < 40; n += 1) plan({ seed: `f${n}`, strength: allAs(level) }).forEach((beat) => seen.add(beat.format));
+    for (const format of ['pair-match', 'sound-match', 'pick-meaning', 'listen-pick', 'pick-hanzi', 'word-build']) {
+      assert.ok(seen.has(format), `${format} never planned for ${level} words`);
+    }
+  }
+});
+
+test('planQuizRound: with strength, every word is still covered once and the handoff word leads', () => {
+  for (const seed of ['a', 'b', 'c', 'd', 'e']) {
+    const beats = plan({ seed, strength: allAs('strong'), firstCardId: DECK[4].id });
+    assert.deepEqual(allIds(beats).sort(), DECK.map((c) => c.id).sort());
+    assert.equal(beats[0].format, 'pick-meaning');
+    assert.deepEqual(beats[0].cards.map((c) => c.id), [DECK[4].id]);
+  }
+});
+
+test('planQuizRound: a missed word comes back on a recognition format', () => {
+  const missed = DECK.slice(0, 7);
+  for (let n = 0; n < 40; n += 1) {
+    for (const beat of plan({ seed: `r${n}`, reviewPass: true, extraCards: DECK, strength: allAs('strong') }, missed)) {
+      assert.ok(!RECALL.has(beat.format), `${beat.format} in a retry`);
+    }
+  }
+});
+
+test('planQuizRound: picked types and shared plans (no strength) ignore strength', () => {
+  for (const seed of ['a', 'b', 'c']) {
+    const picked = { seed, types: ['hanzi', 'meaning', 'build'] as const };
+    assert.deepEqual(plan({ ...picked, types: [...picked.types], strength: allAs('weak') }), plan({ ...picked, types: [...picked.types] }));
+  }
+});
+
+test('planQuizRound: a strong word whose sound match cannot form keeps a recall question', () => {
+  // Two words: no match beat can form, so the match picks fall back to single questions.
+  const pair = DECK.slice(10, 12);
+  const strong = Object.fromEntries(pair.map((c) => [c.id, 'strong' as const]));
+  let recall = 0;
+  let total = 0;
+  for (let n = 0; n < 200; n += 1) {
+    for (const beat of plan({ seed: `two${n}`, strength: strong }, pair)) {
+      total += 1;
+      if (RECALL.has(beat.format)) recall += 1;
+    }
+  }
+  assert.ok(recall / total > 0.65, `recall share ${recall / total}`);
+});

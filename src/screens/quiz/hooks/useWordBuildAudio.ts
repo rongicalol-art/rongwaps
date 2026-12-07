@@ -3,7 +3,7 @@ import type { Flashcard } from '../../../data/flashcards';
 import { useAppStore } from '../../../store/useAppStore';
 import { usePronunciation } from '../../../hooks/usePronunciation';
 import { audioService } from '../../../services/audioService';
-import { getCourseVocabLookupMap } from '../../../services/courseVocabLookup';
+import { getCourseVocabForBooksOf } from '../../../services/courseVocabLookup';
 import { getPronunciationAudioIndex } from '../../../services/pronunciationAudio';
 import { wordBopomofo } from '../../../utils/pinyin/bopomofo';
 import { resolveWordBuildTileAudio, wordBuildTileReading, wordBuildTileSound } from '../utils/wordBuildAudio';
@@ -49,7 +49,7 @@ export function useWordBuildAudio(card: Flashcard, tiles: string[], enabled: boo
     const controller = new AbortController();
     setAudioError((prev) => (prev ? '' : prev));
     const characters = Array.from(tilesKey);
-    const promise = getCourseVocabLookupMap().catch(() => new Map<string, Flashcard>()).then(async (recordings) => {
+    const promise = getCourseVocabForBooksOf(characters).then(async (recordings) => {
       const needsSounds = characters.some((char) => wordBuildTileReading(card, char, readings)
         && !resolveWordBuildTileAudio(card, char, recordings, undefined, readings));
       const sounds = needsSounds
