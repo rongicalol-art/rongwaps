@@ -377,7 +377,7 @@ test('planQuizRound: picked types and shared plans (no strength) ignore strength
 test('planQuizRound: a strong word whose sound match cannot form keeps a recall question', () => {
   // Two words: no match beat can form, so the match picks fall back to single questions.
   const pair = DECK.slice(10, 12);
-  const strong = Object.fromEntries(pair.map((c) => [c.id, 'strong']));
+  const strong = Object.fromEntries(pair.map((c) => [c.id, 'strong' as const]));
   let recall = 0;
   let total = 0;
   for (let n = 0; n < 200; n += 1) {
