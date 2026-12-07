@@ -48,7 +48,8 @@ export function LessonTestWindow({ bookId, lessonId, mode = 'both', review = fal
       tone="practice"
       layer="window"
     >
-      <div className="relative flex min-h-0 flex-1 flex-col">
+      {/* Under the streak moment the test is gone (as when closed; the run is saved): its keys must not answer. */}
+      {!streakMoment && <div className="relative flex min-h-0 flex-1 flex-col">
         {isLoading ? (
           <LoadingScreen tone="practice" message="Loading test" />
         ) : data && review ? (
@@ -74,7 +75,7 @@ export function LessonTestWindow({ bookId, lessonId, mode = 'both', review = fal
             </div>
           </div>
         )}
-      </div>
+      </div>}
       {streakMoment}
     </WorkspaceWindow>
   );

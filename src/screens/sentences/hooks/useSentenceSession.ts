@@ -62,9 +62,10 @@ export function useSentenceSession(sentences: LessonSentence[], sessionKey: stri
 
   // The last sentence, not only the end screen: Flow loops to the first and never gets there.
   const reachedEnd = deck.length > 0 && currentIndex === deck.length - 1;
-  // A deck resumed on its last sentence was finished before: the streak's study day needs a move in this visit.
+  // A deck resumed on its last sentence was finished before: the streak's study day needs a move in this visit
+  // (so a one-sentence deck, which opens on its end, never counts on opening alone).
   const [openedAt] = useState(currentIndex);
-  const movedHere = currentIndex !== openedAt || deck.length === 1;
+  const movedHere = currentIndex !== openedAt;
   useEffect(() => {
     if (!reachedEnd) return;
     markSentencesRead([...new Set(deck.map(({ record }) => sentencePartKey(record.bookId, record.lessonId, record.partId)))]);

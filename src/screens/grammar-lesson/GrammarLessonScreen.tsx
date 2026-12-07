@@ -234,7 +234,7 @@ export function GrammarLessonScreen({
                             onOpenWord={setDictionaryWord}
                             onComplete={finishPractice}
                             onBack={goBackToPreviousGrammar}
-                            shortcutsDisabled={isBookOpen || isSocialPanelOpen || Boolean(dictionaryWord) || Boolean(report?.open)}
+                            shortcutsDisabled={isBookOpen || isSocialPanelOpen || Boolean(dictionaryWord) || Boolean(report?.open) || Boolean(streakMoment)}
                             onReport={(context) => setReport({ context, open: true })}
                           />
                         ) : (
@@ -250,7 +250,7 @@ export function GrammarLessonScreen({
                           onExit={goBackToPreviousGrammar}
                           barHost={barHost}
                           initialIndex={practiceInitialIndex}
-                          shortcutsDisabled={isBookOpen || isSocialPanelOpen || Boolean(dictionaryWord)}
+                          shortcutsDisabled={isBookOpen || isSocialPanelOpen || Boolean(dictionaryWord) || Boolean(streakMoment)}
                         />
                         )
                       ) : (
