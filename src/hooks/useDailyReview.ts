@@ -44,8 +44,11 @@ export function useExtraReviewCount(enabled: boolean): number {
   const srsData = useAppStore((state) => (enabled ? state.srsData : null));
   const plan = useAppStore((state) => (enabled ? state.dailyReviewPlan : null));
   const [check, setCheck] = useState(NOTHING_CHECKED);
-  // Recomputed after each answer (srsData changes), so the end screen sees the words due by then.
-  const ids = useMemo(() => (srsData ? extraReviewIds(srsData, plan) : []), [plan, srsData]);
+  // Recomputed after each answer (srsData changes), so the end screen sees the words due by then, and when a minute
+  // has passed (words fall due while the Library stays open).
+  const minute = Math.floor(Date.now() / 60_000);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `minute` is the clock input
+  const ids = useMemo(() => (srsData ? extraReviewIds(srsData, plan) : []), [plan, srsData, minute]);
   // JSON, not a comma join: a saved word's id is the word itself.
   const uncheckedKey = useMemo(() => JSON.stringify(ids.filter((id) => !check.checked.has(id))), [check, ids]);
   // A lookup still running when the round's words change (an answer) still counts, and isn't asked twice;
@@ -61,16 +64,18 @@ export function useExtraReviewCount(enabled: boolean): number {
     unchecked.forEach((id) => pending.add(id));
     resolveReviewCards(unchecked).then(
       ({ pool, knownIds }) => {
-        // No course words loaded (offline): nothing is known missing, so look again when the due words change.
+        // No course words loaded (offline): nothing is known missing, so look again a minute later or when the due
+        // words change.
         if (resets !== resetsRef.current || knownIds === null) return;
         setCheck((previous) => ({
           checked: new Set([...previous.checked, ...unchecked]),
           found: new Set([...previous.found, ...pool.map((card) => card.id)]),
         }));
       },
-      () => { /* Their cards can't load (offline): tried again when the due words change. */ },
+      () => { /* Their cards can't load (offline): tried again a minute later or when the due words change. */ },
     ).finally(() => unchecked.forEach((id) => pending.delete(id)));
-  }, [enabled, uncheckedKey]);
+    // Only words not yet checked are looked up, so the minute adds no lookups once they all are.
+  }, [enabled, uncheckedKey, minute]);
   return useMemo(() => Math.min(EXTRA_REVIEW_WORDS, ids.filter((id) => check.found.has(id)).length), [check, ids]);
 }
 
