@@ -1,5 +1,6 @@
 import { normalizeQuizTypes, type RaceType } from '../../../shared/quizRace';
 import type { Flashcard } from '../../data/flashcards';
+import type { WordStrength } from '../srs/wordStrength';
 import { getPinyinAnswerVariants } from '../pinyin/pinyinAnswer';
 import { normalizeChoiceValue } from './meaningChoices';
 
@@ -79,6 +80,12 @@ export interface PlanOptions {
   types?: readonly QuizTypeId[];
   /** How match pairs should be formatted. */
   matchPairType?: 'characters' | 'audio' | 'mixed';
+  /**
+   * The learner's own Mixed quiz: how well each word is known (card id -> strength), so its format leans
+   * toward recognition or recall. Omitted (races, challenge links) or with picked types, every open format is equally likely.
+   * A word missing from the map counts as growing.
+   */
+  strength?: Readonly<Record<string, WordStrength>>;
 }
 
 export type QuizRng = () => number;
@@ -239,6 +246,35 @@ const SINGLE_FORMATS: readonly QuizFormat[] = ['pick-meaning', 'listen-pick', 'p
 const ALL_FORMATS: readonly QuizFormat[] = ['pair-match', 'sound-match', ...SINGLE_FORMATS];
 const MIXED_FORMATS = ALL_FORMATS.filter((format) => format !== 'type-pinyin');
 
+/** Recognition shows the Chinese or plays it and asks for the meaning; recall asks for the Chinese from the meaning. */
+const RECOGNITION_FORMATS: ReadonlySet<QuizFormat> = new Set(['pick-meaning', 'pair-match', 'listen-pick']);
+/** Strength -> [recognition weight, recall weight]. A missed word's retry stays on recognition. */
+const LEAN: Readonly<Record<WordStrength | 'missed', readonly [number, number]>> = {
+  missed: [1, 0],
+  weak: [3, 1],
+  growing: [1, 1],
+  strong: [1, 3],
+};
+
+/** A format's weight for a word of this strength. */
+export function formatWeight(format: QuizFormat, strength: WordStrength | 'missed'): number {
+  const [recognition, recall] = LEAN[strength];
+  return RECOGNITION_FORMATS.has(format) ? recognition : recall;
+}
+
+function weightedPick<T>(items: readonly T[], weights: readonly number[], rng: QuizRng): T {
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  let at = rng() * total;
+  let last = items[0];
+  for (let i = 0; i < items.length; i += 1) {
+    if (weights[i] <= 0) continue;
+    last = items[i];
+    at -= weights[i];
+    if (at < 0) return items[i];
+  }
+  return last;
+}
+
 /** Splits n (>= 3) cards into balanced chunks of 3-5. */
 function chunkSizes(n: number): number[] {
   const k = Math.ceil(n / 5);
@@ -249,12 +285,16 @@ function chunkSizes(n: number): number[] {
 
 export function planQuizRound(
   cards: readonly Flashcard[],
-  { seed, firstCardId, reviewPass, extraCards = [], confusions = {}, types = [], matchPairType = 'mixed' }: PlanOptions,
+  { seed, firstCardId, reviewPass, extraCards = [], confusions = {}, types = [], matchPairType = 'mixed', strength }: PlanOptions,
 ): QuizBeat[] {
   const validTypes = normalizeQuizTypes(types);
   const allowed = new Set<QuizFormat>(validTypes.length ? validTypes.flatMap((type) => QUIZ_TYPE_FORMATS[type]) : MIXED_FORMATS);
   if (matchPairType === 'characters') allowed.delete('sound-match');
   else if (matchPairType === 'audio') allowed.delete('pair-match');
+  // Strength steers only the learner's own Mixed quiz; a review pass holds only words just missed.
+  const leanFor = strength && validTypes.length === 0
+    ? (card: Flashcard): WordStrength | 'missed' => reviewPass ? 'missed' : strength[card.id] ?? 'growing'
+    : null;
   const rng = createQuizRng(`${seed}|${reviewPass ? 'review' : 'main'}|${cards.map((c) => c.id).join(',')}`);
   const mainIds = new Set(cards.map((c) => c.id));
   const others = extraCards.filter((c) => !mainIds.has(c.id));
@@ -309,7 +349,12 @@ export function planQuizRound(
   for (const card of cards) {
     if (card === first) continue;
     const open = ALL_FORMATS.filter((format) => canUse(card, format));
-    const pick = open.length ? open[Math.floor(rng() * open.length)] : 'pick-meaning';
+    const lean = leanFor?.(card);
+    const weights = lean ? open.map((format) => formatWeight(format, lean)) : [];
+    // Without strength (or when every open format weighs 0) the pick stays uniform, exactly as before, so a race plan never changes.
+    const pick = !open.length ? 'pick-meaning'
+      : lean && weights.some((weight) => weight > 0) ? weightedPick(open, weights, rng)
+      : open[Math.floor(rng() * open.length)];
     if (pick === 'pair-match') pairPool.push(card);
     else if (pick === 'sound-match') soundPool.push(card);
     else drafts.push({ format: pick, cards: [card] });
@@ -339,7 +384,12 @@ export function planQuizRound(
   const candidatesFor = (draft: Draft): QuizFormat[] => {
     if (MATCH_FORMATS.has(draft.format)) return [draft.format];
     const card = draft.cards[0];
-    return [draft.format, ...SINGLE_FORMATS.filter((f) => f !== draft.format && canUse(card, f))];
+    const others = SINGLE_FORMATS.filter((f) => f !== draft.format && canUse(card, f));
+    const lean = leanFor?.(card);
+    // A swap to dodge a repeat stays on the word's side: heaviest first, and never a format it shouldn't get (weight 0).
+    if (!lean) return [draft.format, ...others];
+    const ranked = others.filter((f) => formatWeight(f, lean) > 0).sort((a, b) => formatWeight(b, lean) - formatWeight(a, lean));
+    return [draft.format, ...ranked];
   };
 
   const placed: Array<{ draft: Draft; format: QuizFormat }> = [];

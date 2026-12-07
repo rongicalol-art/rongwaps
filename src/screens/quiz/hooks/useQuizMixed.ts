@@ -6,6 +6,7 @@ import { useAppStore, type MatchPairType } from '../../../store/useAppStore';
 import { useCardSession } from '../../../hooks/useCardSession';
 import { useAudioSessionLifecycle } from '../../../hooks/useSessionAudio';
 import { quizSnapshotKey } from '../../../utils/srs/resumeState';
+import { wordStrengths, type WordStrength } from '../../../utils/srs/wordStrength';
 import { parseMeasureWord, wordsForQuizTypes, type QuizBeat, type QuizTypeId } from '../../../utils/vocabulary/quizDirector';
 import { useQuizPlan } from './useQuizPlan';
 import type { QuizReviewOptions } from './useQuiz';
@@ -15,6 +16,8 @@ export type FollowUpState = 'closed' | 'open' | 'done';
 
 interface RoundSnapshot {
   nonce: string;
+  /** Each word's strength when the round began: answers during the round must not re-plan it on a reload. */
+  strength?: Record<string, WordStrength>;
 }
 
 
@@ -27,6 +30,17 @@ function readSnapshot(sessionKey: string): RoundSnapshot {
   const fresh: RoundSnapshot = { nonce: Math.random().toString(36).slice(2, 10) };
   try { window.sessionStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify(fresh)); } catch { /* ignore */ }
   return fresh;
+}
+
+/** The round's word strengths: read once per word, then kept with the round's seed. */
+function roundStrengths(sessionKey: string, snapshot: RoundSnapshot, cards: readonly Flashcard[]): Record<string, WordStrength> {
+  const missing = cards.filter((card) => !snapshot.strength?.[card.id]).map((card) => card.id);
+  if (missing.length) {
+    const { srsData, reviewEvents } = useAppStore.getState();
+    snapshot.strength = { ...snapshot.strength, ...wordStrengths(missing, srsData, reviewEvents) };
+    try { window.sessionStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify(snapshot)); } catch { /* ignore */ }
+  }
+  return snapshot.strength ?? {};
 }
 
 function clearSnapshot(sessionKey: string) {
@@ -86,10 +100,14 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   if (snapshotRef.current?.key !== sessionKey) snapshotRef.current = { key: sessionKey, value: seed ? { nonce: seed } : readSnapshot(sessionKey) };
   const planKey = `${sessionKey}|${idsKey}|${pass}|${isReviewPass}|${typesKey}|${session.resetNonce}`;
   if (planConfigRef.current?.key !== planKey) planConfigRef.current = { key: planKey, matchPairType };
+  // Only the learner's own Mixed quiz leans on strength: a race or challenge link (seed) shares one plan between players,
+  // and picked types keep every format equally likely.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the round key freezes the plan's inputs
+  const strength = useMemo(() => seed || typesKey ? undefined : roundStrengths(sessionKey, snapshotRef.current!.value, activeCards), [planKey]);
   const planning = useQuizPlan(activeCards, {
     seed: `${sessionKey}|${snapshotRef.current.value.nonce}|${pass}`,
     reviewPass: isReviewPass, extraCards: review.extraCards?.length ? [...orderedCards, ...review.extraCards] : orderedCards, confusions: seed ? {} : useAppStore.getState().wordConfusions,
-    types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType,
+    types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType, strength,
   }, planKey, !completed);
   const { beats } = planning;
 
