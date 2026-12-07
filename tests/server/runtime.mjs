@@ -65,13 +65,22 @@ async function token(sub, overrides = {}) {
 
 // The real server (server/worker.ts) with Supabase answered from inside the build: the public half of the
 // throwaway key, and the database functions the server calls. `/__seen` reports what the stand-in received.
+// Push services are answered here too: the reminder store's sends are counted instead of leaving the machine.
+const vapidPair = await webcrypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+const VAPID_PRIVATE_KEY = JSON.stringify(await webcrypto.subtle.exportKey('jwk', vapidPair.privateKey));
 const entry = path.join(work, 'entry.mjs');
 writeFileSync(entry, `
 import worker from ${JSON.stringify(path.join(root, 'server/worker.ts'))};
+export { ReminderStore } from ${JSON.stringify(path.join(root, 'server/worker.ts'))};
 const network = globalThis.fetch;
-const seen = { rpc: [], userChecks: 0 };
+const seen = { rpc: [], userChecks: 0, pushes: [] };
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(input instanceof Request ? input.url : String(input));
+  if (url.hostname === 'fcm.googleapis.com') {
+    const headers = new Headers(init.headers);
+    seen.pushes.push({ path: url.pathname, encoding: headers.get('content-encoding'), ttl: headers.get('ttl'), vapid: (headers.get('authorization') ?? '').startsWith('vapid t=') });
+    return new Response(null, { status: 201 });
+  }
   if (url.origin !== ${JSON.stringify(SUPABASE)}) return network(input, init);
   const headers = new Headers(init.headers);
   const token = (headers.get('authorization') ?? '').slice(7);
@@ -100,7 +109,7 @@ function configFor(configFile, name) {
   config.name = name;
   config.main = entry;
   config.assets.directory = directory;
-  config.vars = { ...config.vars, SUPABASE_URL: SUPABASE, SUPABASE_ANON_KEY: 'test-anon', COMMIT: 'test-commit' };
+  config.vars = { ...config.vars, SUPABASE_URL: SUPABASE, SUPABASE_ANON_KEY: 'test-anon', COMMIT: 'test-commit', VAPID_PRIVATE_KEY };
   // Its own counters, so a run never shares limits with the live or staging site.
   config.ratelimits = config.ratelimits.map((limit, index) => ({ ...limit, namespace_id: String(9001 + index) }));
   delete config.$schema;
@@ -329,6 +338,29 @@ try {
     assert.equal((await post('/api/feedback', feedback)).status, 429, 'three a minute');
     const other = { Authorization: `Bearer ${await token('learner-2')}` };
     assert.equal((await post('/api/feedback', feedback, other)).status, 200, 'another learner is not limited');
+  });
+
+  await check('study reminders: a learner saves a device and a plan, and the store sends it on time', async () => {
+    const post = (body, headers = learner) => raw(base, '/api/reminders', { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const key = await (await raw(base, '/api/reminders/key')).json();
+    assert.equal(Buffer.from(key.publicKey, 'base64url').length, 65);
+    const browser = await webcrypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+    const endpoint = `https://fcm.googleapis.com/fcm/send/runtime-${Date.now()}`;
+    const device = { endpoint, keys: { p256dh: b64(await webcrypto.subtle.exportKey('raw', browser.publicKey)), auth: b64(webcrypto.getRandomValues(new Uint8Array(16))) } };
+    const plan = [{ at: Date.now() + 1500, title: 'What does 便宜 mean?', body: 'Your 8 review words are ready.' }];
+    assert.equal((await post({ device, plan }, {})).status, 401);
+    const saved = await post({ device, plan, hour: 20 });
+    assert.equal(saved.status, 200);
+    assert.deepEqual(await saved.json(), { ok: true, devices: 1, saved: true });
+    if (edge) return;
+    let pushes = [];
+    for (let attempt = 0; attempt < 40 && pushes.length === 0; attempt += 1) {
+      await new Promise(resolve => setTimeout(resolve, 250));
+      pushes = (await seen()).pushes;
+    }
+    assert.deepEqual(pushes.map(({ path: sentTo, encoding, ttl, vapid }) => [sentTo, encoding, ttl, vapid]), [[new URL(endpoint).pathname, 'aes128gcm', '14400', true]]);
+    assert.equal((await raw(base, '/api/reminders/remove', { method: 'POST', headers: { ...learner, 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint }) })).status, 200);
+    assert.deepEqual(await (await post({ plan, hour: 20 })).json(), { ok: true, devices: 0, saved: false }, 'that browser is off');
   });
 } finally {
   await stop(staging);

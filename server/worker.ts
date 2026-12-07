@@ -2,6 +2,9 @@ import * as Sentry from '@sentry/cloudflare';
 import { handle } from './app';
 import type { Env } from './env';
 
+/** Study reminders' store: one Durable Object (server/wrangler.jsonc → durable_objects). */
+export { ReminderStore } from './reminders/store';
+
 /**
  * Cloudflare entry point (server/wrangler.jsonc). Cloudflare serves the public files of the built site on
  * its own; this code runs for lesson content, the API and addresses that are not files.

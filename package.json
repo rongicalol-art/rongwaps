@@ -25,6 +25,7 @@
     "start": "wrangler dev --config server/wrangler.jsonc --port 3000",
     "server:check": "wrangler deploy --dry-run --config server/wrangler.jsonc --outdir .wrangler/server-check",
     "server:test": "tsx tests/server/runtime.mjs",
+    "reminders:keys": "node scripts/release/reminderKeys.ts",
     "clean": "rm -rf dist",
     "clean:local": "rm -rf output dist .audit .vite .wrangler",
     "typecheck": "node --stack-size=6000 node_modules/typescript/lib/tsc.js --noEmit",
