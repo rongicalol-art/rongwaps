@@ -89,6 +89,95 @@ test('a written word is recorded with its source', async () => {
   assert.equal(session.options[0].observeOnly, undefined, 'writing keeps scheduling words as it always has');
 });
 
+/** A small React stand-in that keeps state between renders, so the real card-session hook can answer and re-render. */
+function statefulReact() {
+  const slots: unknown[] = [];
+  let slot = 0;
+  let effects: Array<() => void> = [];
+  let dirty = false;
+  const same = (a: unknown[] | undefined, b: unknown[] | undefined) => Boolean(a && b && a.length === b.length && a.every((value, index) => Object.is(value, b[index])));
+  const react = {
+    useState(initial: unknown) {
+      const key = slot++;
+      if (!(key in slots)) slots[key] = typeof initial === 'function' ? (initial as () => unknown)() : initial;
+      return [slots[key], (next: unknown) => { slots[key] = typeof next === 'function' ? (next as (v: unknown) => unknown)(slots[key]) : next; dirty = true; }];
+    },
+    useRef(current: unknown) {
+      const key = slot++;
+      if (!(key in slots)) slots[key] = { current };
+      return slots[key];
+    },
+    useMemo(make: () => unknown, deps?: unknown[]) {
+      const key = slot++;
+      const previous = slots[key] as { deps?: unknown[]; value: unknown } | undefined;
+      if (previous && same(previous.deps, deps)) return previous.value;
+      const value = make();
+      slots[key] = { deps, value };
+      return value;
+    },
+    useCallback(fn: unknown, deps?: unknown[]) { return react.useMemo(() => fn, deps); },
+    useEffect(run: () => unknown, deps?: unknown[]) {
+      const key = slot++;
+      const previous = slots[key] as { deps?: unknown[]; cleanup?: unknown } | undefined;
+      if (previous && same(previous.deps, deps)) return;
+      slots[key] = { deps, cleanup: previous?.cleanup };
+      effects.push(() => {
+        if (typeof previous?.cleanup === 'function') previous.cleanup();
+        slots[key] = { deps, cleanup: run() };
+      });
+    },
+  };
+  const render = <T,>(hook: () => T): T => {
+    let result: T;
+    let passes = 0;
+    do {
+      assert.ok(passes++ < 50, 'the hook keeps re-rendering');
+      dirty = false;
+      slot = 0;
+      effects = [];
+      result = hook();
+      for (const effect of effects) effect();
+    } while (dirty);
+    return result;
+  };
+  return { react, render };
+}
+
+/** Answers the first of two written words with `quality` in the real card session, then reads the round back. */
+async function answerInRealSession(quality: 3 | 4, missedQuality?: 2) {
+  const { react, render } = statefulReact();
+  const recorded: Array<[string, number, boolean]> = [];
+  const state = {
+    repeatMistakes: 'end', sessionProgressIndex: {}, sessionCardOrder: {}, dailyReviewPlan: null, activeActivity: 'writing',
+    markCardReviewed: (id: string, given: number, context: ReviewContext) => { recorded.push([id, given, context.practiceOnly]); },
+    clearSessionProgressIndex() {}, setSessionProgressIndex() {}, setActiveReviewSessionCards() {}, showFeedbackToast() {},
+  };
+  const useAppStore = Object.assign((select: (s: typeof state) => unknown) => select(state), { getState: () => state });
+  const { useCardSession } = await loadHook<typeof import('../../src/hooks/useCardSession')>('src/hooks/useCardSession.ts', [], {
+    react, useAppStore: { useAppStore }, useStudyClock: { useStudyClock: () => ({ current: 0 }) },
+    audioService: { audioService: { preload: async () => {}, prepareRecording: async () => {} } },
+  });
+  const cards = [CARD, { ...CARD, id: 'w2', front: '人' }];
+  const options = { onSessionReset() {}, onAnswerStateReset() {}, source: 'writing' as const, ...(missedQuality ? { missedQuality } : {}) };
+  const first = render(() => useCardSession(cards, 'writing-test', options));
+  first.recordAnswer(CARD, quality);
+  const after = render(() => useCardSession(cards, 'writing-test', options));
+  return { recorded, deck: after.activeCards.map((card) => card.id), retryMark: after.progressInfo.isRetry, unlearned: after.unlearnedCount };
+}
+
+test("a card session with missedQuality 2 keeps a Hard answer in the schedule but out of the round's misses", async () => {
+  const writing = await answerInRealSession(3, 2);
+  assert.deepEqual(writing.recorded, [['w1', 3, false]], 'Hard is recorded and schedules the word');
+  assert.deepEqual(writing.deck, ['w1', 'w2'], 'not re-queued');
+  assert.equal(writing.retryMark, false);
+  assert.equal(writing.unlearned, 0);
+
+  const flashcards = await answerInRealSession(3);
+  assert.deepEqual(flashcards.deck, ['w1', 'w2', 'w1'], 'the default still re-queues Hard');
+  assert.equal(flashcards.retryMark, true);
+  assert.equal(flashcards.unlearned, 1);
+});
+
 async function openSentences(currentIndex: number): Promise<string[][]> {
   const marked: string[][] = [];
   const sentence = (id: string, partId: number) => ({ kind: 'example' as const, record: { id, bookId: 1, lessonId: 2, partId, traditional: id, pinyin: '', english: '' } });
