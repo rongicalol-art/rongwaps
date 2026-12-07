@@ -32,6 +32,7 @@ export function useSentenceSession(sentences: LessonSentence[], sessionKey: stri
   const flowSpeakTranslation = useAppStore((state) => state.flowSpeakTranslation);
   const flowRepeatPause = useAppStore((state) => state.flowRepeatPause);
   const markSentencesRead = useAppStore((state) => state.markSentencesRead);
+  const recordStudyDay = useAppStore((state) => state.recordStudyDay);
   const cards = useMemo(() => sentences.map(toCard), [sentences]);
   const byId = useMemo(() => new Map(sentences.map((sentence) => [sentence.record.id, sentence])), [sentences]);
   /** Cards opened this round stay open, so moving on never changes the height of what's above. */
@@ -61,9 +62,14 @@ export function useSentenceSession(sentences: LessonSentence[], sessionKey: stri
 
   // The last sentence, not only the end screen: Flow loops to the first and never gets there.
   const reachedEnd = deck.length > 0 && currentIndex === deck.length - 1;
+  // A deck resumed on its last sentence was finished before: the streak's study day needs a move in this visit.
+  const [openedAt] = useState(currentIndex);
+  const movedHere = currentIndex !== openedAt || deck.length === 1;
   useEffect(() => {
-    if (reachedEnd) markSentencesRead([...new Set(deck.map(({ record }) => sentencePartKey(record.bookId, record.lessonId, record.partId)))]);
-  }, [deck, markSentencesRead, reachedEnd]);
+    if (!reachedEnd) return;
+    markSentencesRead([...new Set(deck.map(({ record }) => sentencePartKey(record.bookId, record.lessonId, record.partId)))]);
+    if (movedHere) recordStudyDay();
+  }, [deck, markSentencesRead, movedHere, reachedEnd, recordStudyDay]);
 
   const play = useCallback((sentence: LessonSentence) => {
     const token = ++tokenRef.current;

@@ -19,3 +19,4 @@ export type { SessionNextStep } from './components/SessionNextStep';
 export type { PracticeChoiceState } from './components/PracticeChoiceButton';
 
 export { beginQuizLaunch, cancelQuizLaunch } from './quizLaunch';
+export { useStreakOnLeave } from './useStreakOnLeave';

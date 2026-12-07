@@ -337,6 +337,7 @@ const PERSISTED_ARRAY_KEYS = [
   'completedPageIds',
   'completedPartIds',
   'readReadingIds',
+  'studyDays',
   'legacyDoneBooks',
 ] as const;
 
