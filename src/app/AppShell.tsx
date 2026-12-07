@@ -47,13 +47,15 @@ export default function AppShell() {
     };
     // Breakdown data (~240 kB) is only needed when a character is tapped. Fetched at the first idle moment, it
     // shared a slow phone's connection with the home screen's own word list and held the lesson button back.
-    const warm = window.setTimeout(() => void import('./warmBreakdownData').then((m) => m.warmBreakdownData()), BREAKDOWN_WARM_DELAY_MS);
+    let cancelled = false;
+    const warm = window.setTimeout(() => void import('./warmBreakdownData').then((m) => { if (!cancelled) m.warmBreakdownData(); }), BREAKDOWN_WARM_DELAY_MS);
+    const stop = () => { cancelled = true; window.clearTimeout(warm); };
     if (window.requestIdleCallback) {
       const id = window.requestIdleCallback(run, { timeout: 4000 });
-      return () => { window.cancelIdleCallback(id); window.clearTimeout(warm); };
+      return () => { window.cancelIdleCallback(id); stop(); };
     }
     const id = window.setTimeout(run, 1500);
-    return () => { window.clearTimeout(id); window.clearTimeout(warm); };
+    return () => { window.clearTimeout(id); stop(); };
   }, [ready]);
 
   if (isLoading) {
