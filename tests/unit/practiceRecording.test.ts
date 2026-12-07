@@ -149,7 +149,7 @@ async function answerInRealSession(quality: 3 | 4, missedQuality?: 2) {
   const recorded: Array<[string, number, boolean]> = [];
   const state = {
     repeatMistakes: 'end', sessionProgressIndex: {}, sessionCardOrder: {}, dailyReviewPlan: null, activeActivity: 'writing',
-    markCardReviewed: (id: string, given: number, context: ReviewContext) => { recorded.push([id, given, context.practiceOnly]); },
+    markCardReviewed: (id: string, given: number, context: ReviewContext) => { recorded.push([id, given, Boolean(context.practiceOnly)]); },
     clearSessionProgressIndex() {}, setSessionProgressIndex() {}, setActiveReviewSessionCards() {}, showFeedbackToast() {},
   };
   const useAppStore = Object.assign((select: (s: typeof state) => unknown) => select(state), { getState: () => state });
