@@ -12,9 +12,7 @@ import type { QuizTypeId } from '../../utils/vocabulary/quizDirector';
 import { SAMPLE_BOOKS } from '../../data/books';
 import { PracticeModeDock, PRACTICE_ACTIVITIES } from './components/PracticeModeDock';
 import { ActivityPracticeHeader } from './components/ActivityPracticeHeader';
-import { PracticeDockSlotProvider, SessionNextStepProvider, StreakMoment, streakReminderOffer, type SessionStats, type StreakReminderOffer } from '../../features/practice';
-import { localDay, streakMomentDue } from '../../utils/srs/profileStats';
-import { studyTimes } from '../../utils/srs/reviewEvents';
+import { PracticeDockSlotProvider, SessionNextStepProvider, useStreakOnLeave, type SessionStats } from '../../features/practice';
 import { ActivityScreens } from './components/ActivityScreens';
 import { usePracticeDockLayout } from './components/practiceDockLayout';
 import { useActivityStudyParts, usePracticeScreenReady } from './hooks';
@@ -157,9 +155,6 @@ export function ActivityModals({
   // Cards done's shuffled top card and the round's stats; live only while the quiz they lead into is the activity.
   const [quizTypes, setQuizTypes] = useState<QuizTypeId[] | null>(null);
   const [sessionStats, setSessionStats] = useState<SessionStats | null>(null);
-  /** Leaving early on the day study raised the streak: the streak moment plays first, then the window closes. */
-  const [streakExit, setStreakExit] = useState<ReturnType<typeof streakMomentDue>>(null);
-  const [streakReminder, setStreakReminder] = useState<StreakReminderOffer | null>(null);
   // Continue on a saved quiz arrives with the types it was left in (skips the picker).
   if (!quizTypes && activeActivity === 'quiz') {
     const resumed = peekQuizTypes();
@@ -231,16 +226,7 @@ export function ActivityModals({
     ? 'Create a card'
     : `${activities.find((activity) => activity.id === resolvedActivity)?.label ?? 'Study'} practice`;
 
-  const handleClose = () => {
-    const store = useAppStore.getState();
-    const streak = streakExit || race ? null : streakMomentDue(studyTimes(store.reviewEvents, store.reviewArchive), store.streakCelebratedDay, Date.now());
-    if (streak) {
-      store.setStreakCelebratedDay(localDay(new Date()));
-      setStreakReminder(streakReminderOffer());
-      setStreakExit(streak);
-      return;
-    }
-    setStreakExit(null);
+  const closeWindow = () => {
     previousActivityRef.current = null;
     setActiveActivity(null);
     if (isReviewMode) {
@@ -248,6 +234,8 @@ export function ActivityModals({
     }
     useAppStore.getState().setActiveReviewSessionCards(null);
   };
+  /** Leaving early on the day study raised the streak: the streak moment plays first, then the window closes. */
+  const { leave: handleClose, moment: streakMoment } = useStreakOnLeave(closeWindow, Boolean(race));
 
   const handleWritingClose = useCallback(() => {
     const defaultStudyCards: ActivityType = effectiveLibraryMode
@@ -356,11 +344,7 @@ export function ActivityModals({
               </div>
             )}
 
-            {streakExit && (
-              <div className="absolute inset-0 z-activity bg-ui-practice-canvas animate-in fade-in duration-200">
-                <StreakMoment streak={streakExit.streak} week={streakExit.week} rests={streakExit.rests} todayIndex={streakExit.todayIndex} onContinue={handleClose} reminder={streakReminder} />
-              </div>
-            )}
+            {streakMoment}
 
             {/* Simple, non-distracting confirmation toast matching RongWaps tactile tokens */}
             <AnimatePresence>

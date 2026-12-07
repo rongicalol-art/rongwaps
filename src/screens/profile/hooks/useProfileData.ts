@@ -4,13 +4,13 @@ import { useAppStore } from '../../../store/useAppStore';
 import { fetchAllVocabularyPacks } from '../../../services/contentPacks';
 import type { DBVocabularyRow } from '../../../types/database';
 import { characterForms, computeStreak, countKnownCharacters, firstReviewAt, lessonProgress } from '../../../utils/srs/profileStats';
-import { studyTimes } from '../../../utils/srs/reviewEvents';
+import { studyTimes } from '../../../utils/srs/studyDays';
 import { computeReviewOverview } from '../../../utils/srs/reviewOverview';
 
 export function useProfileData() {
   const state = useAppStore(useShallow((s) => ({
     activeBookId: s.activeBookId, characterPreference: s.characterPreference, learnedCards: s.learnedCards,
-    srsData: s.srsData, reviewEvents: s.reviewEvents, reviewArchive: s.reviewArchive, grammarPages: s.completedPageIds.length,
+    srsData: s.srsData, reviewEvents: s.reviewEvents, reviewArchive: s.reviewArchive, studyDays: s.studyDays, grammarPages: s.completedPageIds.length,
   })));
   const [vocabulary, setVocabulary] = useState<DBVocabularyRow[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -33,7 +33,7 @@ export function useProfileData() {
     const forms = characterForms(rows, state.characterPreference);
     const activeRows = rows.filter((row) => row.id.startsWith(`B${state.activeBookId}L`));
     const progress = lessonProgress(activeRows, state.learnedCards);
-    const times = studyTimes(state.reviewEvents, state.reviewArchive);
+    const times = studyTimes(state);
     const firstReview = firstReviewAt(times, now);
     const recentWordIds: string[] = [];
     // Newest first: the history is kept in time order, so walk it from the end (no copy, no sort).

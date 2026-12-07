@@ -36,6 +36,7 @@ export function useGrammarLessonPage({
   const markPageComplete = useAppStore((state) => state.markPageComplete);
   const markPartStarted = useAppStore((state) => state.markPartStarted);
   const markPartComplete = useAppStore((state) => state.markPartComplete);
+  const recordStudyDay = useAppStore((state) => state.recordStudyDay);
 
   const firstIncompleteIndex = useMemo(
     () => part.grammarPages.findIndex((grammarPage) => !completedPageIds.includes(grammarPage.id)),
@@ -99,6 +100,8 @@ export function useGrammarLessonPage({
       allPageIds: part.grammarPages.map((grammarPage) => grammarPage.id),
     });
     markPageComplete(page.id);
+    // Finishing a page (again, too) counts as a study day for the streak.
+    recordStudyDay();
 
     // A combined run still credits each source part as its own pages finish.
     const postCompletion = new Set(completedPageIds);
@@ -122,7 +125,7 @@ export function useGrammarLessonPage({
     setIsPracticing(false);
     setPracticeInitialIndex(0);
     setCurrentGrammarIndex(next.grammarIndex);
-  }, [completedPageIds, currentGrammarIndex, isLastPage, markPageComplete, markPartComplete, onClose, onProceedToReading, page, part]);
+  }, [completedPageIds, currentGrammarIndex, isLastPage, markPageComplete, markPartComplete, onClose, onProceedToReading, page, part, recordStudyDay]);
 
   // Practice opens once the exercise is ready (its button shows loading meanwhile); a page
   // with an exercise before or after this one gets it ready in the background.

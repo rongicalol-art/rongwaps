@@ -4,7 +4,7 @@ import type { LottieRefCurrentProps } from 'lottie-react';
 import { ActionButton, AppIcon, LottiePlayer, PlayfulNavIcon, type AppIconName } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import { localDay, streakMomentDue } from '../../../utils/srs/profileStats';
-import { studyTimes } from '../../../utils/srs/reviewEvents';
+import { studyTimes } from '../../../utils/srs/studyDays';
 import type { Flashcard } from '../../../data/flashcards';
 import { MissedWordsSheet } from './MissedWordsSheet';
 import { StreakMoment } from './StreakMoment';
@@ -124,8 +124,8 @@ export function SessionComplete({ headline: customHeadline, words, pct, pctLabel
   const contentRef = useRef<HTMLDivElement>(null);
   const [streakGain] = useState(() => {
     if (!celebrateStreak) return null;
-    const { reviewEvents, reviewArchive, streakCelebratedDay } = useAppStore.getState();
-    return streakMomentDue(studyTimes(reviewEvents, reviewArchive), streakCelebratedDay, Date.now());
+    const state = useAppStore.getState();
+    return streakMomentDue(studyTimes(state), state.streakCelebratedDay, Date.now());
   });
   const [reminderOffer] = useState(() => (streakGain ? streakReminderOffer() : null));
   const [showStreak, setShowStreak] = useState(false);

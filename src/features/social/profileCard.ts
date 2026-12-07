@@ -2,7 +2,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { fetchAllVocabularyPacks } from '../../services/contentPacks';
 import { getProfileMediaUrl } from '../../services/profileMedia';
 import { characterForms, computeStreak, countKnownCharacters, firstReviewAt } from '../../utils/srs/profileStats';
-import { studyTimes } from '../../utils/srs/reviewEvents';
+import { studyTimes } from '../../utils/srs/studyDays';
 import { computeReviewOverview } from '../../utils/srs/reviewOverview';
 import type { ProfileCard } from '../../../shared/lobby';
 
@@ -23,7 +23,7 @@ export async function buildProfileCard(): Promise<ProfileCard | null> {
     fetchAllVocabularyPacks(),
     state.coverPath ? getProfileMediaUrl(user, state.coverPath).catch(() => undefined) : Promise.resolve(undefined),
   ]);
-  const times = studyTimes(state.reviewEvents, state.reviewArchive);
+  const times = studyTimes(state);
   const since = firstReviewAt(times, now);
   const card: ProfileCard = {
     cv: state.coverPreset,
