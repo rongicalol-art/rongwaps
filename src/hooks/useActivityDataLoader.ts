@@ -7,7 +7,7 @@ import { flashcardService } from '../services/flashcardService';
 import { useAppStore } from '../store/useAppStore';
 import { useAuth } from './useAuth';
 import { getDeckIdentityKey } from '../utils/lesson/lessonPartSelection';
-import { filterDeckByExclusions, pruneExcludedIds } from '../utils/srs/deckExclusions';
+import { filterDeckByExclusions, pruneExcludedIds, type KnownIds } from '../utils/srs/deckExclusions';
 import { audioService } from '../services/audioService';
 import {
   isSameCards,
@@ -21,7 +21,7 @@ import {
 
 interface CachedDeckEntry {
   cards: Flashcard[];
-  knownIds: Set<string> | null;
+  knownIds: KnownIds | null;
   timestamp: number;
   userId: string | null;
   source?: object;
@@ -31,7 +31,7 @@ const activityDeckCache = new Map<string, CachedDeckEntry>();
 const pendingDecks = new Map<string, {
   source?: object;
   userId: string | null;
-  promise: Promise<{ cards: Flashcard[]; knownIds: Set<string> | null }>;
+  promise: Promise<{ cards: Flashcard[]; knownIds: KnownIds | null }>;
 }>();
 
 export function getCachedActivityDeck(key: string): CachedDeckEntry | undefined {
@@ -39,7 +39,7 @@ export function getCachedActivityDeck(key: string): CachedDeckEntry | undefined 
   return cached?.userId === (useAppStore.getState().currentUser?.id ?? null) ? cached : undefined;
 }
 
-export function setCachedActivityDeck(key: string, entry: { cards: Flashcard[]; knownIds: Set<string> | null; source?: object }) {
+export function setCachedActivityDeck(key: string, entry: { cards: Flashcard[]; knownIds: KnownIds | null; source?: object }) {
   activityDeckCache.delete(key);
   activityDeckCache.set(key, { ...entry, userId: useAppStore.getState().currentUser?.id ?? null, timestamp: Date.now() });
   while (activityDeckCache.size > 8) activityDeckCache.delete(activityDeckCache.keys().next().value!);
@@ -114,7 +114,7 @@ export function useActivityDataLoader(
     [cards, excludedIds],
   );
 
-  const knownIdsRef = useRef<{ key: string; ids: Set<string> | null } | null>(null);
+  const knownIdsRef = useRef<{ key: string; ids: KnownIds | null } | null>(null);
 
   useEffect(() => {
     const record = deckExclusions[deckExclusionKey];
@@ -222,7 +222,7 @@ export async function loadActivityDeck({
   selectedLessonParts?: LessonPartSelectionMap;
   isReviewDeck?: boolean;
   isLibraryDeck?: boolean;
-}): Promise<{ cards: Flashcard[]; deckCards: Flashcard[]; knownIds: Set<string> | null; excludedIds: Set<string> }> {
+}): Promise<{ cards: Flashcard[]; deckCards: Flashcard[]; knownIds: KnownIds | null; excludedIds: Set<string> }> {
   const effectiveLibraryDeck = isLibraryDeck && !isReviewDeck;
   const store = useAppStore.getState();
   const selectedLessonParts = selectedLessonPartsOverride ?? store.selectedLessonParts;
@@ -240,14 +240,14 @@ export async function loadActivityDeck({
   const source = effectiveLibraryDeck ? store.favorites : isReviewDeck ? pinnedReviewCards ?? store.srsData : undefined;
   const cached = getCachedActivityDeck(deckExclusionKey);
   const pending = pendingDecks.get(deckExclusionKey);
-  let result: { cards: Flashcard[]; knownIds: Set<string> | null };
+  let result: { cards: Flashcard[]; knownIds: KnownIds | null };
 
   if (cached && cached.source === source && Date.now() - cached.timestamp < 60_000) {
     result = cached;
   } else if (pending && pending.userId === userId && pending.source === source) {
     result = await pending.promise;
   } else {
-    const request: Promise<{ cards: Flashcard[]; knownIds: Set<string> | null }> = Promise.resolve().then(async () => {
+    const request: Promise<{ cards: Flashcard[]; knownIds: KnownIds | null }> = Promise.resolve().then(async () => {
       const loaded = await (effectiveLibraryDeck
         ? store.libraryActiveFolder === 'starred' ? fetchStarredDeckData(store.favorites) : Promise.resolve({ cards: [], knownIds: null })
         : isReviewDeck ? loadReviewDeck(store.srsData, pinnedReviewCards)

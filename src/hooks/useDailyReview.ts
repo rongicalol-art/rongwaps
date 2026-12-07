@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Flashcard } from '../data/flashcards';
 import { resolveReviewCards } from '../services/activityDeckFetcher';
-import { fetchAllVocabularyPacks } from '../services/contentPacks';
+import { fetchVocabularyBooksFor } from '../services/contentPacks';
 import { prepareVocabulary } from '../services/vocabularyService';
 import { useAppStore } from '../store/useAppStore';
 import { SHARED_REVIEW_SESSION_KEY } from '../utils/lesson/lessonPartSelection';
@@ -64,12 +64,14 @@ export function useExtraReviewCount(enabled: boolean): number {
     unchecked.forEach((id) => pending.add(id));
     resolveReviewCards(unchecked).then(
       ({ pool, knownIds }) => {
-        // No course words loaded (offline): nothing is known missing, so look again a minute later or when the due
-        // words change.
-        if (resets !== resetsRef.current || knownIds === null) return;
+        if (resets !== resetsRef.current) return;
+        const found = pool.map((card) => card.id);
+        // A word whose book couldn't load (offline) is neither found nor gone: looked up again a minute later or
+        // when the due words change.
+        const settled = unchecked.filter((id) => found.includes(id) || !knownIds.has(id));
         setCheck((previous) => ({
-          checked: new Set([...previous.checked, ...unchecked]),
-          found: new Set([...previous.found, ...pool.map((card) => card.id)]),
+          checked: new Set([...previous.checked, ...settled]),
+          found: new Set([...previous.found, ...found]),
         }));
       },
       () => { /* Their cards can't load (offline): tried again a minute later or when the due words change. */ },
@@ -100,8 +102,9 @@ const NONE: Flashcard[] = [];
 
 /**
  * Wrong-answer options for a review quiz. Today's due words can be as few as one or two, too few to build
- * choices from, so other words the learner has studied (then words from the same lessons) join as options.
- * They are never asked themselves. Null while they load: the quiz plans its questions once, so it waits for them.
+ * choices from, so other words the learner has studied (then words from the same lessons) join as options. They come
+ * from the books the asked words are in (already loaded for the review), and are never asked themselves. Null while
+ * they load: the quiz plans its questions once, so it waits for them.
  */
 export function useReviewDistractors(enabled: boolean, cards: readonly Flashcard[]): Flashcard[] | null {
   const idsKey = enabled ? cards.map((card) => card.id).join(',') : '';
@@ -109,12 +112,12 @@ export function useReviewDistractors(enabled: boolean, cards: readonly Flashcard
   useEffect(() => {
     if (!idsKey) return;
     let live = true;
-    void fetchAllVocabularyPacks().then((rows) => {
+    const asked = new Set(idsKey.split(','));
+    // A book that can't load (offline, a network hiccup) is left out, not a rejection: the quiz still starts, with
+    // the due words as their own options, instead of waiting for them forever.
+    void fetchVocabularyBooksFor(asked).then((books) => {
       if (!live) return;
-      // A book's words that can't load (offline, a network hiccup) resolve as null, not a rejection: the
-      // quiz still starts, with the due words as their own options, instead of waiting for them forever.
-      if (!rows) { setExtra({ key: idsKey, cards: [] }); return; }
-      const asked = new Set(idsKey.split(','));
+      const rows = [...books.values()].flat();
       const learned = new Set(useAppStore.getState().learnedCards);
       const lessons = new Set([...asked].map((id) => id.match(/^B\d+L\d+/)?.[0]).filter(Boolean));
       const rank = (id: string) => (learned.has(id) ? 0 : lessons.has(id.match(/^B\d+L\d+/)?.[0]) ? 1 : 2);

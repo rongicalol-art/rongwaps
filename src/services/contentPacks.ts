@@ -13,6 +13,7 @@ import {
   type GenericContentManifest,
   type CharacterStrokes,
   getBreakdownShard,
+  vocabularyPackBook,
   lessonTestPartKey,
   recordsToExampleCards,
   resolveMnemonicFromMap,
@@ -137,6 +138,19 @@ export async function fetchAllFlashcardExamples(card: Flashcard): Promise<Flashc
 /** Null only for a book the manifest lacks. Load failures throw, so callers never cache them as an empty book. */
 export function fetchVocabularyPack(bookId: number): Promise<DBVocabularyRow[] | null> {
   return loadPack<DBVocabularyRow[]>('vocabulary', bookId);
+}
+
+/**
+ * Course words of only the books `ids` belong to, by book (in book order). A book that can't load is left out, so
+ * its words stay unknown rather than missing; a book the manifest no longer lists has no words.
+ */
+export async function fetchVocabularyBooksFor(ids: Iterable<string>): Promise<Map<number, DBVocabularyRow[]>> {
+  const books = [...new Set([...ids].map(vocabularyPackBook))].filter((book): book is number => book !== null).sort((a, b) => a - b);
+  const loaded = await Promise.all(books.map((bookId) => fetchVocabularyPack(bookId).then(
+    (rows) => [bookId, rows ?? []] as const,
+    (error: unknown) => { debugLogger.warn('Cache', `Vocabulary book ${bookId} unavailable.`, error); return null; },
+  )));
+  return new Map(loaded.filter((entry) => entry !== null));
 }
 
 let allVocabRowsCache: DBVocabularyRow[] | null = null;
