@@ -277,6 +277,12 @@ export function getBreakdownShard(character: string, shardCount: number): number
   return codePoint === undefined ? -1 : codePoint % shardCount;
 }
 
+/** The book whose vocabulary pack holds a course word id (B3L05-1-02 → 3); the pack check refuses any other. */
+export function vocabularyPackBook(id: string): number | null {
+  const match = /^b(\d+)[-_]?l\d+/i.exec(id);
+  return match ? Number(match[1]) : null;
+}
+
 export const getBookParts = (m: GenericContentManifest): PackPart[] => (m.books || []).map((b) => ({
   key: b.bookId,
   path: b.path,
