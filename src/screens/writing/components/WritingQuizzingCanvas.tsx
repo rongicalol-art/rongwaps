@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { cn } from '../../../utils/cn';
-import { SingleChar } from '../HanziCanvas';
+import { SingleChar, type WritingStroke } from '../HanziCanvas';
 import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import type { Flashcard } from '../../../data/flashcards';
@@ -109,6 +109,7 @@ export interface WritingQuizzingCanvasProps {
   onCharComplete: () => void;
   onAnimationStart: () => void;
   onAnimationEnd: () => void;
+  onStroke: (stroke: WritingStroke) => void;
   jumpToChar: (index: number) => void;
 }
 
@@ -126,6 +127,7 @@ export function WritingQuizzingCanvas({
   onCharComplete,
   onAnimationStart,
   onAnimationEnd,
+  onStroke,
   jumpToChar,
 }: WritingQuizzingCanvasProps) {
   return (
@@ -165,6 +167,7 @@ export function WritingQuizzingCanvas({
           animateSignal={animateStrokesSignal}
           onAnimationStart={onAnimationStart}
           onAnimationEnd={onAnimationEnd}
+          onStroke={onStroke}
           accentHex={activeBook.accentHex}
         />
       </motion.div>

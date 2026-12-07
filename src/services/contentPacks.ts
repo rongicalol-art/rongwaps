@@ -13,6 +13,7 @@ import {
   type GenericContentManifest,
   type CharacterStrokes,
   getBreakdownShard,
+  vocabularyPackBook,
   lessonTestPartKey,
   recordsToExampleCards,
   type LevelIndex,
@@ -113,6 +114,15 @@ export function fetchCourseCharRanks() {
   return courseCharRanks;
 }
 
+let courseWordBooks: Promise<Map<string, number>> | null = null;
+/** Which books hold each course word (`buildCourseWordBooks`), from one small derived file. */
+export function fetchCourseWordBooks() {
+  courseWordBooks ??= fetchStaticJson<Record<string, number>>('/data/search/course-words.json', 'Course word books')
+    .then(books => new Map(Object.entries(books)))
+    .catch(error => { courseWordBooks = null; throw error; });
+  return courseWordBooks;
+}
+
 /** One small shard replaces whole-corpus indexing for unchanged course cards. */
 export async function fetchPackedFlashcardExtras(card: Flashcard): Promise<FlashcardExtras | null | undefined> {
   const warm = getLoadedStudyExtras(card);
@@ -137,6 +147,24 @@ export async function fetchAllFlashcardExamples(card: Flashcard): Promise<Flashc
 /** Null only for a book the manifest lacks. Load failures throw, so callers never cache them as an empty book. */
 export function fetchVocabularyPack(bookId: number): Promise<DBVocabularyRow[] | null> {
   return loadPack<DBVocabularyRow[]>('vocabulary', bookId);
+}
+
+/**
+ * Course words of only the books `ids` belong to, by book (in book order). A book that can't load is left out, so
+ * its words stay unknown rather than missing; a book the manifest no longer lists has no words.
+ */
+export function fetchVocabularyBooksFor(ids: Iterable<string>): Promise<Map<number, DBVocabularyRow[]>> {
+  return fetchVocabularyBooks([...ids].map(vocabularyPackBook).filter((book): book is number => book !== null));
+}
+
+/** Course words of these books, by book, with the same rules as `fetchVocabularyBooksFor`. */
+export async function fetchVocabularyBooks(bookIds: Iterable<number>): Promise<Map<number, DBVocabularyRow[]>> {
+  const books = [...new Set(bookIds)].sort((a, b) => a - b);
+  const loaded = await Promise.all(books.map((bookId) => fetchVocabularyPack(bookId).then(
+    (rows) => [bookId, rows ?? []] as const,
+    (error: unknown) => { debugLogger.warn('Cache', `Vocabulary book ${bookId} unavailable.`, error); return null; },
+  )));
+  return new Map(loaded.filter((entry) => entry !== null));
 }
 
 let allVocabRowsCache: DBVocabularyRow[] | null = null;

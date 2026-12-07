@@ -94,6 +94,8 @@ const EXPECTED_PERSISTED_KEYS = [
   'lessonTests',
   'lessonTestAttempt',
   'lessonTestLast',
+  // Study reminders on this device (on, time, asked once)
+  'studyReminder',
 ].sort();
 
 test('persisted key set matches the declared slices contract exactly', () => {
@@ -158,6 +160,8 @@ const ACCOUNT_SWITCH_RESET_KEYS = [
   'socialMentions', 'socialMentionToast', 'socialMentionTarget', 'socialReadingParty',
   // Lesson test scores and the attempt in progress belong to the signed-in account.
   'lessonTests', 'lessonTestAttempt', 'lessonTestLast',
+  // A device's study reminders belong to the account that turned them on (sign-out turns them off).
+  'studyReminder',
 ].sort();
 
 test('account-switch defaults match the reset contract exactly', () => {

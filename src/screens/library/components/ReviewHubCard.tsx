@@ -5,6 +5,8 @@ import type { ReviewOverview } from '../../../utils/srs/reviewOverview';
 
 interface ReviewHubCardProps {
   overview: ReviewOverview;
+  /** Words the extra round ("Review N more") can ask after today's review; previews leave it out and use the due count. */
+  extraCount?: number;
   onStartReview: () => void;
   onStartMoreReview: () => void;
   onNavigateToPath: () => void;
@@ -13,9 +15,9 @@ interface ReviewHubCardProps {
 const calendarIcon = new URL('../../../assets/icons/cube/schedule.svg', import.meta.url).href;
 
 /** Daily review uses the existing SRS queue, independently of the selected folder. */
-export const ReviewHubCard = memo(function ReviewHubCard({ overview, onStartReview, onStartMoreReview, onNavigateToPath }: ReviewHubCardProps) {
+export const ReviewHubCard = memo(function ReviewHubCard({ overview, extraCount, onStartReview, onStartMoreReview, onNavigateToPath }: ReviewHubCardProps) {
   const { knownTotal, dueCount, stages, dailyCompleted = false } = overview;
-  const extraDueCount = overview.extraDueCount ?? dueCount;
+  const extraDueCount = extraCount ?? dueCount;
   const hasWords = knownTotal > 0 || stages.started > 0;
   const sessionBatchSize = overview.dailyCount ?? Math.min(dueCount, DAILY_REVIEW_WORDS);
 

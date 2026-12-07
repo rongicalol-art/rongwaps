@@ -11,6 +11,7 @@ import {
   getLessonTestParts,
   getBreakdownShard,
   getShardParts,
+  vocabularyPackBook,
   isValidReadingsPack,
   isValidGrammarPack,
   isValidDialogueAlignmentPack,
@@ -72,11 +73,7 @@ export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>>
     validatePack: (pack, part) => {
       const p = pack as { schemaVersion?: number; bookId?: number; count?: number; items?: Array<{ id?: string }> };
       if (p.schemaVersion !== 1 || p.bookId !== part.key || !Array.isArray(p.items) || p.count !== p.items.length || p.count !== part.count) return false;
-      return p.items.every((item) => {
-        if (!item || typeof item.id !== 'string') return false;
-        const match = item.id.match(/^b(\d+)[-_]?l\d+/i);
-        return Boolean(match && Number(match[1]) === p.bookId);
-      });
+      return p.items.every((item) => Boolean(item && typeof item.id === 'string' && vocabularyPackBook(item.id) === p.bookId));
     },
     transform: (pack) => (pack as { items: unknown }).items,
   },

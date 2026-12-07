@@ -4,13 +4,16 @@ import { audioService } from '../../../services/audioService';
 import { useActivityDataLoader } from '../../../hooks/useActivityDataLoader';
 import { getDeckIdentityKey } from '../../../utils/lesson/lessonPartSelection';
 import { useCardSession } from '../../../hooks/useCardSession';
+import type { WritingStroke } from '../HanziCanvas';
+import { emptyWritingAttempt, gradeWriting } from '../writingGrade';
 
 /**
  * Manages the character-writing quiz session.
  *
  * Users trace each character of a vocabulary word on a canvas, one at a time.
- * When all characters in a word are completed, the card is automatically
- * marked as reviewed with quality 5 (perfect recall — writing from memory) and recorded as study (streak, history).
+ * When all characters in a word are completed, the card is recorded once as study
+ * (streak, history, schedule) with the grade `gradeWriting` gives for what the learner did:
+ * strokes traced over the outline, the stroke order watched, and stroke mistakes.
  *
  * The hook handles:
  *   - Character-by-character progression with auto-advance
@@ -42,6 +45,19 @@ export function useWriting(activeBookId: number, selectedLessons: number[], onCl
   const [showOutline, setShowOutline] = useState(true);
   const [resetCounter, setResetCounter] = useState(0);
   const charCompletionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** What the learner did on this word so far; `strokesByChar` holds each character's stroke count. */
+  const attemptRef = useRef(emptyWritingAttempt());
+  const strokesByCharRef = useRef<number[]>([]);
+  /** The card already graded on this visit: writing it again (Retry) is practice, not another answer. */
+  const gradedCardIdRef = useRef<string | null>(null);
+  const showOutlineRef = useRef(showOutline);
+  showOutlineRef.current = showOutline;
+
+  const resetAttempt = useCallback(() => {
+    attemptRef.current = emptyWritingAttempt();
+    strokesByCharRef.current = [];
+    gradedCardIdRef.current = null;
+  }, []);
 
   const clearCharCompletionTimer = useCallback(() => {
     if (charCompletionTimerRef.current !== null) {
@@ -52,11 +68,12 @@ export function useWriting(activeBookId: number, selectedLessons: number[], onCl
 
   const resetCharState = useCallback(() => {
     clearCharCompletionTimer();
+    resetAttempt();
     setActiveCharIndex(0);
     setCompletedChars(new Set());
     setStatus('idle');
     setResetCounter((counter) => counter + 1);
-  }, [clearCharCompletionTimer]);
+  }, [clearCharCompletionTimer, resetAttempt]);
 
   const session = useCardSession(loadedCards, sessionKey, {
     onSessionReset: () => {
@@ -66,6 +83,9 @@ export function useWriting(activeBookId: number, selectedLessons: number[], onCl
     },
     onAnswerStateReset: resetCharState,
     source: 'writing',
+    // Writing never fails a word (the canvas walks the learner to the end), so its Hard
+    // only shortens the schedule: the word isn't re-queued or marked missed on screen.
+    missedQuality: 2,
   });
   const { activeCards: cards, currentIndex, currentCard, completed, recordAnswer } = session;
   const screenState: 'playing' | 'complete' = completed ? 'complete' : 'playing';
@@ -88,6 +108,9 @@ export function useWriting(activeBookId: number, selectedLessons: number[], onCl
     clearCharCompletionTimer();
     return clearCharCompletionTimer;
   }, [clearCharCompletionTimer, currentCard?.id, screenState]);
+
+  // A new card (or coming back to one) starts a fresh attempt.
+  useEffect(resetAttempt, [resetAttempt, currentCard?.id]);
 
   // Audio rings out across card changes; stop only on exit or completion.
   useEffect(() => () => audioService.stop(), [screenState]);
@@ -131,12 +154,22 @@ export function useWriting(activeBookId: number, selectedLessons: number[], onCl
     if (activeCharIndex >= chars.length && chars.length > 0) {
       if (status !== 'correct') {
         setStatus('correct');
-        if (currentCard) {
-          recordAnswer(currentCard, 5);
+        if (currentCard && gradedCardIdRef.current !== currentCard.id) {
+          gradedCardIdRef.current = currentCard.id;
+          const strokes = strokesByCharRef.current.reduce((sum, count) => sum + count, 0);
+          recordAnswer(currentCard, gradeWriting({ ...attemptRef.current, strokes }));
         }
       }
     }
   }, [activeCharIndex, chars.length, currentCard, recordAnswer, status]);
+
+  const handleStroke = useCallback((stroke: WritingStroke) => {
+    if (currentCard && gradedCardIdRef.current === currentCard.id) return;
+    const attempt = attemptRef.current;
+    strokesByCharRef.current[activeCharIndex] = stroke.strokeCount;
+    if (stroke.mistake) attempt.mistakes += 1;
+    if (showOutlineRef.current) attempt.traced = true;
+  }, [activeCharIndex, currentCard]);
 
   const handleCharComplete = useCallback((index: number) => {
     clearCharCompletionTimer();
@@ -210,6 +243,11 @@ export function useWriting(activeBookId: number, selectedLessons: number[], onCl
   const [animateStrokesSignal, setAnimateStrokesSignal] = useState(0);
   const [isAnimatingStrokes, setIsAnimatingStrokes] = useState(false);
 
+  // Watching the stroke order (asked for, or replayed) is being shown the word.
+  useEffect(() => {
+    if (isAnimatingStrokes && gradedCardIdRef.current !== currentCard?.id) attemptRef.current.shown = true;
+  }, [currentCard?.id, isAnimatingStrokes]);
+
   const triggerAnimateStrokes = useCallback(() => {
     if (isAnimatingStrokes) return;
     setAnimateStrokesSignal(c => c + 1);
@@ -241,6 +279,7 @@ export function useWriting(activeBookId: number, selectedLessons: number[], onCl
     handlePrev,
     handleNext,
     handleCharComplete,
+    handleStroke,
     isLoading,
     loadError,
     handleRetry,

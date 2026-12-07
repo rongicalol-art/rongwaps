@@ -1,5 +1,5 @@
 import { cleanVocabText } from '../../src/utils/vocabulary/vocabCleaner';
-import { buildCourseVocabLookupMap } from '../../src/utils/vocabulary/courseLookup';
+import { buildCourseVocabLookupMap, buildCourseWordBooks } from '../../src/utils/vocabulary/courseLookup';
 import { createHash } from 'node:crypto';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -39,6 +39,7 @@ async function buildHotDecomposition(root: string, courseText: string): Promise<
 
 const HOT_DECOMPOSITION = '/data/decomposition-runtime/hot.json';
 const COURSE_CHARS = '/data/search/course-chars.json';
+const COURSE_WORDS = '/data/search/course-words.json';
 const COMMON_WORDS = '/data/search/common-words.json';
 // Phones search the most common words themselves (~0.65 MB Brotli); the server still answers every query in full.
 const COMMON_WORD_COUNT = 20_000;
@@ -75,6 +76,8 @@ export async function buildStudyPacks(root: string): Promise<Map<string, Buffer>
   const cardIds = new Map(cards.map((card, id) => [card, id]));
   // Earliest course lesson per character (~30 kB): breakdowns rank "built with" by it, without downloading every vocabulary book.
   assets.set(COURSE_CHARS, Buffer.from(JSON.stringify(Object.fromEntries([...buildCharacterCourseIndex(cards)].map(([character, { bookId, lessonId }]) => [character, [bookId, lessonId]])))));
+  // Which books hold each course word: a saved word or a word-building tile loads only those books.
+  assets.set(COURSE_WORDS, Buffer.from(JSON.stringify(buildCourseWordBooks(cards))));
   const courseLookup = buildCourseVocabLookupMap(cards);
   // Which dictionary reading each course card teaches (wordEntry rules): search rows carry only their own lesson.
   const cardsByWord = new Map<string, typeof cards>();
@@ -169,7 +172,7 @@ export function studyPacksPlugin(): Plugin {
       server.watcher.on('change', file => { if (file.includes('/public/data/') && file.endsWith('/manifest.json')) { pending = undefined; void prepareDevAssets().catch(error => server.config.logger.error(String(error))); } });
       server.middlewares.use(async (request, response, next) => {
         const path = request.url?.split('?')[0];
-        if (!path?.startsWith('/data/study/') && path !== '/data/search/course-lookup.json' && path !== HOT_DECOMPOSITION && path !== COURSE_CHARS && path !== COMMON_WORDS) return next();
+        if (!path?.startsWith('/data/study/') && path !== '/data/search/course-lookup.json' && path !== HOT_DECOMPOSITION && path !== COURSE_CHARS && path !== COURSE_WORDS && path !== COMMON_WORDS) return next();
         try {
           const bytes = (await getAssets()).get(path);
           if (!bytes) { response.statusCode = 404; response.end(); return; }
