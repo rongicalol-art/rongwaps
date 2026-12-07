@@ -1,7 +1,8 @@
 import { isCardInPartSelection } from '../utils/lesson/lessonPartSelection';
 import type { Flashcard } from '../data/flashcards';
 import { fetchVocabulary, prepareVocabulary } from './vocabularyService';
-import { getCourseVocabLookupMap } from './courseVocabLookup';
+import { getCourseVocabForBooksOf } from './courseVocabLookup';
+import type { DBDictionaryEntry } from '../types/database';
 import { fetchVocabularyBooksFor, getPackManifest, loadStudyCards, vocabularyPackBook } from './contentPacks';
 import { getDictionaryEntriesBatch } from './dictionaryService';
 import { useAppStore } from '../store/useAppStore';
@@ -30,14 +31,15 @@ export async function resolveReviewCards(ids: readonly string[]): Promise<{ pool
   const course = prepareVocabulary([...books.values()].flat().filter(row => idSet.has(String(row.id))));
   const savedIds = ids.filter(id => id.startsWith('star-')).map(id => id.slice(5));
   const customIds = ids.filter(id => id.startsWith('custom-')).map(id => id.slice(7));
-  // Course recordings for the learner's own words: a book that can't load only costs those, not the review.
-  const vocabMap = savedIds.length || customIds.length
-    ? await getCourseVocabLookupMap().catch(() => new Map<string, Flashcard>())
-    : new Map<string, Flashcard>();
-  const saved = savedIds.length ? mapStarredEntriesToFlashcards(savedIds, await getDictionaryEntriesBatch(savedIds), vocabMap).cards : [];
+  const entries = savedIds.length ? await getDictionaryEntriesBatch(savedIds) : new Map<string, DBDictionaryEntry>();
   const customRows = customIds.length && store.currentUser
     ? await flashcardService.getReviewCards(store.currentUser.id, customIds)
     : store.localFlashcards.filter(card => customIds.includes(card.id));
+  // Course recordings for the learner's own words, from only the books those words are in.
+  const vocabMap = savedIds.length || customIds.length
+    ? await getCourseVocabForBooksOf([...savedIds, ...starredForms(entries), ...customRows.flatMap(card => [card.traditional, card.simplified])])
+    : new Map<string, Flashcard>();
+  const saved = mapStarredEntriesToFlashcards(savedIds, entries, vocabMap).cards;
   const custom = customRows.flatMap(card => mapCustomCardsToFlashcards([card], vocabMap, card.folderId || 'custom').cards);
   const pool = [...course, ...saved, ...custom];
   const found = new Set(pool.map(card => card.id));
@@ -95,16 +97,17 @@ export async function loadReviewDeck(
   };
 }
 
+/** Both written forms of saved words' dictionary entries: a course match can be under either. */
+const starredForms = (entries: Map<string, DBDictionaryEntry>) => [...entries.values()].flatMap(entry => [entry.traditional, entry.simplified]);
+
 export async function fetchStarredDeckData(
   favorites: string[],
 ): Promise<{ cards: Flashcard[]; knownIds: Set<string> }> {
   if (favorites.length === 0) {
     return { cards: [], knownIds: new Set() };
   }
-  const [batchResults, vocabMap] = await Promise.all([
-    getDictionaryEntriesBatch(favorites),
-    getCourseVocabLookupMap().catch(() => new Map<string, Flashcard>()),
-  ]);
+  const batchResults = await getDictionaryEntriesBatch(favorites);
+  const vocabMap = await getCourseVocabForBooksOf([...favorites, ...starredForms(batchResults)]);
   return mapStarredEntriesToFlashcards(favorites, batchResults, vocabMap);
 }
 

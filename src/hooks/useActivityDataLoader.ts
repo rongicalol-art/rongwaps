@@ -2,7 +2,7 @@ import { debugLogger } from '../utils/debug/debugLogger';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Flashcard } from '../data/flashcards';
 import type { LessonPartSelectionMap } from '../types/models';
-import { getCourseVocabLookupMap } from '../services/courseVocabLookup';
+import { getCourseVocabForBooksOf } from '../services/courseVocabLookup';
 import { flashcardService } from '../services/flashcardService';
 import { useAppStore } from '../store/useAppStore';
 import { useAuth } from './useAuth';
@@ -147,8 +147,7 @@ export function useActivityDataLoader(
               return;
             }
             const seq = ++snapshotSeq;
-            void getCourseVocabLookupMap()
-              .catch(() => new Map<string, Flashcard>())
+            void getCourseVocabForBooksOf(customCards.filter((card) => card.folderId === libraryActiveFolder).flatMap((card) => [card.traditional, card.simplified]))
               .then((vocabMap) => {
                 if (!isMounted || seq !== snapshotSeq) return;
                 const { cards: results, knownIds } = mapCustomCardsToFlashcards(customCards, vocabMap, libraryActiveFolder);

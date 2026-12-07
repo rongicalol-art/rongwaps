@@ -114,6 +114,15 @@ export function fetchCourseCharRanks() {
   return courseCharRanks;
 }
 
+let courseWordBooks: Promise<Map<string, number>> | null = null;
+/** Which books hold each course word (`buildCourseWordBooks`), from one small derived file. */
+export function fetchCourseWordBooks() {
+  courseWordBooks ??= fetchStaticJson<Record<string, number>>('/data/search/course-words.json', 'Course word books')
+    .then(books => new Map(Object.entries(books)))
+    .catch(error => { courseWordBooks = null; throw error; });
+  return courseWordBooks;
+}
+
 /** One small shard replaces whole-corpus indexing for unchanged course cards. */
 export async function fetchPackedFlashcardExtras(card: Flashcard): Promise<FlashcardExtras | null | undefined> {
   const warm = getLoadedStudyExtras(card);
