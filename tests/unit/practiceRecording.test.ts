@@ -82,8 +82,10 @@ test('a written word is recorded with its source', async () => {
   } finally {
     if (original) Object.defineProperty(globalThis, 'window', original); else Reflect.deleteProperty(globalThis, 'window');
   }
-  assert.deepEqual(session.recorded, [['w1', 5]]);
+  // No strokes reached the hook in this fixture, so nothing earns Easy: writing grades what was done (writingGrade.test.ts).
+  assert.deepEqual(session.recorded, [['w1', 4]]);
   assert.equal(session.options[0].source, 'writing');
+  assert.equal(session.options[0].missedQuality, 2, "writing's Hard shortens the schedule without re-queueing the word");
   assert.equal(session.options[0].observeOnly, undefined, 'writing keeps scheduling words as it always has');
 });
 
