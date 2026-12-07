@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useCallback, useState } from 'react';
 import type HanziWriterType from 'hanzi-writer';
+import type { StrokeData } from 'hanzi-writer';
 import { DESIGN_TOKENS } from '../../data/designTokens';
 import { loadHanziCharacterData } from '../../services/contentAssetService';
 import { ActionButton } from '../../lib/widgets';
@@ -10,6 +11,11 @@ import { resolveDesignTokenColor } from '../../utils/browser/resolveDesignTokenC
 type HanziWriterModule = typeof HanziWriterType;
 type HanziWriterInstance = ReturnType<HanziWriterModule['create']>;
 
+/** One stroke the learner drew: whether the canvas rejected it, and how many strokes the character has. */
+export interface WritingStroke { mistake: boolean; strokeCount: number }
+
+const QUIZ_OPTIONS = { showHintAfterMisses: 1, leniency: 1.5 } as const;
+
 export function HanziCanvas({ 
   char, 
   status, 
@@ -19,11 +25,13 @@ export function HanziCanvas({
   animateSignal = 0,
   onAnimationStart,
   onAnimationEnd,
+  onStroke,
   accentHex = DESIGN_TOKENS.color.brand.primary,
 }: { 
   char: string; 
   status: 'idle' | 'quizzing' | 'completed'; 
   onComplete: () => void;
+  onStroke?: (stroke: WritingStroke) => void;
   size?: number;
   showOutline?: boolean;
   animateSignal?: number;
@@ -39,9 +47,13 @@ export function HanziCanvas({
   const chineseLang = useChineseLang();
   const [loadAttempt, setLoadAttempt] = useState(0);
   const isAnimatingRef = useRef(false);
+  /** The "show stroke order" tap this canvas already played: a new character's canvas waits for a new tap. */
+  const playedAnimateSignalRef = useRef(animateSignal);
 
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
+  const onStrokeRef = useRef(onStroke);
+  onStrokeRef.current = onStroke;
   const onAnimationStartRef = useRef(onAnimationStart);
   onAnimationStartRef.current = onAnimationStart;
   const onAnimationEndRef = useRef(onAnimationEnd);
@@ -50,6 +62,20 @@ export function HanziCanvas({
   showOutlineRef.current = showOutline;
   const statusRef = useRef(status);
   statusRef.current = status;
+
+  /** Every quiz start (first load, status change, after the stroke-order animation) grades strokes the same way. */
+  const startQuiz = useCallback((target: HanziWriterInstance) => {
+    const report = (stroke: StrokeData, mistake: boolean) => onStrokeRef.current?.({
+      mistake, strokeCount: stroke.strokeNum + stroke.strokesRemaining + (mistake ? 0 : 1),
+    });
+    target.hideCharacter();
+    target.quiz({
+      ...QUIZ_OPTIONS,
+      onMistake: (stroke) => report(stroke, true),
+      onCorrectStroke: (stroke) => report(stroke, false),
+      onComplete: () => onCompleteRef.current(),
+    });
+  }, []);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -96,12 +122,7 @@ export function HanziCanvas({
 
       // Immediately initialize quiz mode if status is quizzing
       if (statusRef.current === 'quizzing') {
-        writerInstance.hideCharacter();
-        writerInstance.quiz({
-          showHintAfterMisses: 1,
-          leniency: 1.5,
-          onComplete: () => onCompleteRef.current(),
-        });
+        startQuiz(writerInstance);
       } else if (statusRef.current === 'completed') {
         writerInstance.showCharacter();
       }
@@ -119,7 +140,7 @@ export function HanziCanvas({
         currentWriter.cancelQuiz();
       }
     };
-  }, [accentHex, char, size, loadAttempt]);
+  }, [accentHex, char, size, loadAttempt, startQuiz]);
 
   useEffect(() => {
     if (!writer) return;
@@ -135,12 +156,7 @@ export function HanziCanvas({
     if (isAnimatingRef.current) return;
     
     if (status === 'quizzing') {
-      writer.hideCharacter();
-      writer.quiz({
-        showHintAfterMisses: 1,
-        leniency: 1.5,
-        onComplete: () => onCompleteRef.current(),
-      });
+      startQuiz(writer);
     } else if (status === 'completed') {
       writer.cancelQuiz();
       writer.showCharacter();
@@ -149,11 +165,12 @@ export function HanziCanvas({
       writer.cancelQuiz();
       writer.hideCharacter();
     }
-  }, [writer, status]);
+  }, [writer, status, startQuiz]);
 
   // Handle on-demand stroke order animation
   useEffect(() => {
-    if (!writer || !animateSignal) return;
+    if (!writer || !animateSignal || animateSignal === playedAnimateSignalRef.current) return;
+    playedAnimateSignalRef.current = animateSignal;
 
     let canceled = false;
     isAnimatingRef.current = true;
@@ -175,10 +192,7 @@ export function HanziCanvas({
         } else {
           writer.showOutline();
         }
-        writer.hideCharacter();
-        writer.quiz({
-          onComplete: () => onCompleteRef.current(),
-        });
+        startQuiz(writer);
       }
     };
 
@@ -198,7 +212,7 @@ export function HanziCanvas({
         writer.cancelQuiz();
       }
     };
-  }, [writer, animateSignal]);
+  }, [writer, animateSignal, startQuiz]);
 
   return (
     <div
@@ -250,6 +264,7 @@ interface SingleCharProps {
   animateSignal?: number;
   onAnimationStart?: () => void;
   onAnimationEnd?: () => void;
+  onStroke?: (stroke: WritingStroke) => void;
   accentHex?: string;
 }
 
@@ -290,6 +305,7 @@ export function SingleChar({
   animateSignal = 0,
   onAnimationStart,
   onAnimationEnd,
+  onStroke,
   accentHex,
 }: SingleCharProps) {
   const isHanzi = /[\u4e00-\u9fa5\u3400-\u4dbf\u2e80-\u2fdf]/.test(char);
@@ -316,6 +332,7 @@ export function SingleChar({
       animateSignal={animateSignal}
       onAnimationStart={onAnimationStart}
       onAnimationEnd={onAnimationEnd}
+      onStroke={onStroke}
       accentHex={accentHex}
     />
   );
