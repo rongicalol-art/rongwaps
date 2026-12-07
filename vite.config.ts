@@ -118,6 +118,8 @@ const pwaPlugin = VitePWA({
   strategies: 'generateSW',
   devOptions: { enabled: false },
   workbox: {
+    // Study reminders: the push and notification-click handlers (public/reminder-sw.js).
+    importScripts: ['/reminder-sw.js'],
     skipWaiting: true,
     clientsClaim: true,
     // Precache only the app shell. Lesson packs (public/data) are kept by the

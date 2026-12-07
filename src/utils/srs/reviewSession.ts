@@ -32,17 +32,17 @@ export const EXTRA_REVIEW_WORDS = 10;
 /** A review word last scheduled this many days ahead or fewer counts as fresh. */
 export const FRESH_INTERVAL_DAYS = 3;
 
-export function buildReviewSession(
-  dueCards: Flashcard[],
+export function buildReviewSession<Card extends Pick<Flashcard, 'id'>>(
+  dueCards: Card[],
   srsData: Record<string, SRSData>,
   cap: number = DAILY_REVIEW_WORDS,
-): Flashcard[] {
+): Card[] {
   if (cap <= 0) return [];
   if (dueCards.length <= 1) return [...dueCards];
 
-  const learning: Flashcard[] = [];
-  const fresh: Flashcard[] = [];
-  const older: Flashcard[] = [];
+  const learning: Card[] = [];
+  const fresh: Card[] = [];
+  const older: Card[] = [];
   for (const card of dueCards) {
     const srs = srsData[card.id];
     if (srs && srs.learningStep !== undefined) learning.push(card);
@@ -50,7 +50,7 @@ export function buildReviewSession(
     else older.push(card);
   }
 
-  const byDueThenWeakness = (a: Flashcard, b: Flashcard): number => {
+  const byDueThenWeakness = (a: Card, b: Card): number => {
     const aSrs = srsData[a.id];
     const bSrs = srsData[b.id];
     const aDue = aSrs?.nextReviewDate ?? Number.MAX_SAFE_INTEGER;
@@ -65,7 +65,7 @@ export function buildReviewSession(
 
   // Alternate fresh and older words (fresh first), so the split holds even when
   // a review stops halfway; the longer group fills the tail.
-  const mixed: Flashcard[] = [];
+  const mixed: Card[] = [];
   for (let index = 0; index < Math.max(fresh.length, older.length); index += 1) {
     if (index < fresh.length) mixed.push(fresh[index]);
     if (index < older.length) mixed.push(older[index]);

@@ -2,7 +2,7 @@
 export const LEGAL_CONTACT_EMAIL = 'rongicalol@gmail.com';
 
 /** ISO date the current Terms and Privacy Policy take effect. */
-export const LEGAL_EFFECTIVE_DATE = '2026-11-24';
+export const LEGAL_EFFECTIVE_DATE = '2026-12-15';
 
 /**
  * The day friends, private messages and the long class chat turned on (the 2026-11-21 privacy update). It stays put
@@ -27,8 +27,8 @@ export interface LegalUpdate {
  */
 export const LEGAL_UPDATE: LegalUpdate | null = {
   pages: ['privacy'],
-  summary: 'You can share a quiz as a challenge link. Classmates with your link see your name and score and can add you as a friend.',
-  acceptedFrom: '2026-11-24',
+  summary: 'You can turn on an evening study reminder. If you do, we keep that device’s push address and your week of reminders until you turn it off.',
+  acceptedFrom: '2026-12-15',
 };
 
 /** Shown beside the effective date: accounts made since sign-up opened are bound from sign-up. */

@@ -110,6 +110,12 @@ import {
   SOCIAL_ACCOUNT_SWITCH_DEFAULTS,
   type SocialState,
 } from './slices/socialSlice';
+import {
+  createRemindersSlice,
+  REMINDERS_PERSISTED_KEYS,
+  REMINDERS_ACCOUNT_SWITCH_DEFAULTS,
+  type RemindersState,
+} from './slices/remindersSlice';
 
 export type {
   UserSnapshot,
@@ -149,7 +155,8 @@ export type AppStoreData =
   & LessonProgressState
   & PracticePreferencesState
   & SocialState
-  & LessonTestState;
+  & LessonTestState
+  & RemindersState;
 
 export type AppState = AppStoreData & AppStoreActions;
 
@@ -308,6 +315,7 @@ export const PERSISTED_KEYS = [
   ...PRACTICE_PREFERENCES_PERSISTED_KEYS,
   ...SOCIAL_PERSISTED_KEYS,
   ...LESSON_TEST_PERSISTED_KEYS,
+  ...REMINDERS_PERSISTED_KEYS,
 ] as const;
 
 function derivePersistedState(state: AppState): Partial<AppState> {
@@ -419,6 +427,7 @@ export const ACCOUNT_SWITCH_DEFAULTS = {
   ...PRACTICE_PREFERENCES_ACCOUNT_SWITCH_DEFAULTS,
   ...SOCIAL_ACCOUNT_SWITCH_DEFAULTS,
   ...LESSON_TEST_ACCOUNT_SWITCH_DEFAULTS,
+  ...REMINDERS_ACCOUNT_SWITCH_DEFAULTS,
 } as Partial<AppState>;
 
 export interface AppStoreActions {
@@ -441,6 +450,7 @@ export const useAppStore = create<AppState & AppStoreActions>()(
       ...createPracticePreferencesSlice(set),
       ...createSocialSlice(set),
       ...createLessonTestSlice(set),
+      ...createRemindersSlice(set),
       resetAccountScopedState: () => set({ ...ACCOUNT_SWITCH_DEFAULTS }),
     }),
     {
