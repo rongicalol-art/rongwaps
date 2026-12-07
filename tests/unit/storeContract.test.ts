@@ -48,9 +48,10 @@ const EXPECTED_PERSISTED_KEYS = [
   'startedPartIds',
   'completedPageIds',
   'completedPartIds',
-  // Lesson progress (readings read, lessons marked done, old-rule check per book)
+  // Lesson progress (readings read, lessons marked done, study days, old-rule check per book)
   'readReadingIds',
   'lessonDoneMarks',
+  'studyDays',
   'legacyDoneBooks',
   // Practice preferences
   'preset',
@@ -150,9 +151,10 @@ const ACCOUNT_SWITCH_RESET_KEYS = [
   'startedPartIds',
   'completedPageIds',
   'completedPartIds',
-  // Readings read and lessons marked done are the account's too.
+  // Readings read, lessons marked done and study days are the account's too.
   'readReadingIds',
   'lessonDoneMarks',
+  'studyDays',
   'legacyDoneBooks',
   // Study together: live state and blocks belong to the signed-in account.
   'race', 'racePlaying', 'racePending', 'raceStatus', 'challenge', 'challengePlaying', 'challengeStartedAt', 'challengeKey', 'challengeDoneMs', 'socialBlocks', 'socialSafety', 'socialOnlineTotal', 'socialChat', 'socialCards', 'socialCheer', 'socialCounts', 'socialInvite', 'socialMe', 'socialMentionDraft',

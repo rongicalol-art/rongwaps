@@ -7,13 +7,14 @@ import { useAppStore } from '../store/useAppStore';
 import { debugLogger } from '../utils/debug/debugLogger';
 import { localDay } from '../utils/srs/profileStats';
 import { buildReminderPlan, reminderWordCandidates } from '../utils/srs/reminderPlan';
-import { studyTimes } from '../utils/srs/reviewEvents';
+import { studyTimes } from '../utils/srs/studyDays';
 import { dailyReviewCapacity, reviewMinutes } from '../utils/srs/reviewSession';
 import { cleanVocabText } from '../utils/vocabulary/vocabCleaner';
 
 /** The learner's reminder plan from what this device knows now (async: the words' Chinese is looked up). */
 export async function currentReminderDraft(hour = useAppStore.getState().studyReminder.hour, now = Date.now()): Promise<PlanDraft> {
-  const { srsData, reviewEvents, reviewArchive, characterPreference } = useAppStore.getState();
+  const state = useAppStore.getState();
+  const { srsData, reviewEvents, characterPreference } = state;
   const capacity = dailyReviewCapacity(reviewEvents);
   const words = new Map<string, string>();
   const candidates = reminderWordCandidates(srsData, now, hour, capacity);
@@ -26,7 +27,7 @@ export async function currentReminderDraft(hour = useAppStore.getState().studyRe
     }
   }
   const plan = buildReminderPlan({
-    now, hour, studyTimes: studyTimes(reviewEvents, reviewArchive), srsData, capacity,
+    now, hour, studyTimes: studyTimes(state), srsData, capacity,
     minutesFor: (count) => reviewMinutes(count, reviewEvents), words,
   });
   return { plan, hour, writtenAt: now };
@@ -84,6 +85,7 @@ export function useStudyReminders(onOpenReview: () => void) {
   const userId = useAppStore((state) => state.currentUser?.id ?? null);
   const idle = useAppStore((state) => state.activeActivity === null);
   const reviewEvents = useAppStore((state) => state.reviewEvents);
+  const studyDays = useAppStore((state) => state.studyDays);
   const { on, hour, sentFor } = useAppStore((state) => state.studyReminder);
 
   // Whether reminders can work here, and whether this browser's subscription matches the switch: notifications reset in
@@ -103,7 +105,9 @@ export function useStudyReminders(onOpenReview: () => void) {
   useEffect(() => {
     if (!userId || !idle || !loaded) return undefined;
     const today = localDay(new Date());
-    const studied = reviewEvents.filter((event) => localDay(new Date(event.reviewedAt)) === today).length;
+    // Answers today, plus one when something without cards was finished today (a grammar page, a reading…).
+    const studied = reviewEvents.filter((event) => localDay(new Date(event.reviewedAt)) === today).length
+      + (studyDays.some((time) => localDay(new Date(time)) === today) ? 1 : 0);
     const key = `${userId}|${today}|${studied}|${hour}|${on ? 'on' : 'off'}`;
     if (key === sentFor || (!on && studied === 0)) return undefined;
     let cancelled = false;
@@ -116,5 +120,5 @@ export function useStudyReminders(onOpenReview: () => void) {
       );
     }, 3000);
     return () => { cancelled = true; window.clearTimeout(timer); };
-  }, [hour, idle, loaded, on, reviewEvents, sentFor, userId]);
+  }, [hour, idle, loaded, on, reviewEvents, sentFor, studyDays, userId]);
 }

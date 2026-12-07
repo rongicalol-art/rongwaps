@@ -165,7 +165,8 @@ test('daily study time is added per answer, and a pull with nothing new changes 
 });
 
 test('old answers are folded into a small archive and the profile totals stay exact', async () => {
-  const { archiveOldReviews, EMPTY_REVIEW_ARCHIVE, REVIEW_KEEP_MS, studyTimes } = await import('../../src/utils/srs/reviewEvents');
+  const { archiveOldReviews, EMPTY_REVIEW_ARCHIVE, REVIEW_KEEP_MS } = await import('../../src/utils/srs/reviewEvents');
+  const { studyTimes } = await import('../../src/utils/srs/studyDays');
   const { computeStreak, firstReviewAt } = await import('../../src/utils/srs/profileStats');
   const now = +new Date(2027, 5, 15, 12);
   const day = 86_400_000;
@@ -178,7 +179,7 @@ test('old answers are folded into a small archive and the profile totals stay ex
   assert.ok(events.length < all.length && events.every(e => e.reviewedAt >= now - REVIEW_KEEP_MS));
   assert.equal(archive.count + events.length, before.count);
   assert.ok(archive.days.length <= 81 && archive.days.length >= 79, `one time a day, got ${archive.days.length}`);
-  const times = studyTimes(events, archive);
+  const times = studyTimes({ reviewEvents: events, reviewArchive: archive, studyDays: [] });
   assert.equal(computeStreak(times, now).streak, before.streak);
   assert.equal(before.streak, 200);
   assert.equal(firstReviewAt(times, now), before.first);
@@ -206,7 +207,8 @@ test('old answers are folded into a small archive and the profile totals stay ex
 });
 
 test('a full pull with a server summary rebuilds the archive: totals and streak match the full history', async () => {
-  const { archiveFromSummary, studyTimes } = await import('../../src/utils/srs/reviewEvents');
+  const { archiveFromSummary } = await import('../../src/utils/srs/reviewEvents');
+  const { studyTimes } = await import('../../src/utils/srs/studyDays');
   const { computeStreak } = await import('../../src/utils/srs/profileStats');
   const day = 86_400_000;
   const now = Date.now();
@@ -226,7 +228,7 @@ test('a full pull with a server summary rebuilds the archive: totals and streak 
   state.mergeReviewHistory(recent, 0, true, summary);
   assert.equal(state.reviewArchive.count + state.reviewEvents.length, 300);
   assert.equal(state.reviewArchive.firstAt, all[0].reviewedAt);
-  assert.equal(computeStreak(studyTimes(state.reviewEvents, state.reviewArchive), now).streak, computeStreak(all, now).streak);
+  assert.equal(computeStreak(studyTimes({ ...state, studyDays: [] }), now).streak, computeStreak(all, now).streak);
   // The same full pull again (a sign-in) gives the same totals.
   state.mergeReviewHistory(recent, 0, true, summary);
   assert.equal(state.reviewArchive.count + state.reviewEvents.length, 300);

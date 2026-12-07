@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { lessonKey } from '../../store/slices/socialSlice';
 import { ActionButton, LoadingScreen, WorkspaceWindow } from '../../lib/widgets';
+import { useStreakOnLeave } from '../../features/practice';
 import { useModalFocus } from '../../hooks/useModalFocus';
 import { useLessonTestData } from '../../hooks/useLessonTestData';
 import { LessonTestScreen } from './LessonTestScreen';
@@ -23,8 +24,10 @@ interface LessonTestWindowProps {
  * The lesson test over the lesson window. Closing mid-test keeps the run; opening again resumes it. From the Test
  * tab's Scripts & answers (`review`) it shows the last finished test's booklet instead.
  */
-export function LessonTestWindow({ bookId, lessonId, mode = 'both', review = false, onClose }: LessonTestWindowProps) {
+export function LessonTestWindow({ bookId, lessonId, mode = 'both', review = false, onClose: closeWindow }: LessonTestWindowProps) {
   const ref = useRef<HTMLDivElement>(null);
+  // Leaving after the day's first finished test plays the streak moment first.
+  const { leave: onClose, moment: streakMoment } = useStreakOnLeave(closeWindow);
   // Focus starts on the window itself, not its Close button: Space belongs to the test's own action.
   const modalFocus = useModalFocus({ containerRef: ref, initialFocusRef: ref, isActive: true, onEscape: onClose });
   const { data, isLoading, error, retry } = useLessonTestData(bookId, lessonId);
@@ -45,7 +48,8 @@ export function LessonTestWindow({ bookId, lessonId, mode = 'both', review = fal
       tone="practice"
       layer="window"
     >
-      <div className="relative flex min-h-0 flex-1 flex-col">
+      {/* Under the streak moment the test is gone (as when closed; the run is saved): its keys must not answer. */}
+      {!streakMoment && <div className="relative flex min-h-0 flex-1 flex-col">
         {isLoading ? (
           <LoadingScreen tone="practice" message="Loading test" />
         ) : data && review ? (
@@ -71,7 +75,8 @@ export function LessonTestWindow({ bookId, lessonId, mode = 'both', review = fal
             </div>
           </div>
         )}
-      </div>
+      </div>}
+      {streakMoment}
     </WorkspaceWindow>
   );
 }
