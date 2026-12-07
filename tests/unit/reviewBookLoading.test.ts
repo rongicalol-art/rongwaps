@@ -4,6 +4,7 @@ import { after, before, test, type TestContext } from 'node:test';
 import { loadReviewDeck, resolveReviewCards } from '../../src/services/activityDeckFetcher';
 import { useAppStore } from '../../src/store/useAppStore';
 import { pruneExcludedIds } from '../../src/utils/srs/deckExclusions';
+import { distractorBooks } from '../../src/hooks/useDailyReview';
 import { reviewDay } from '../../src/utils/srs/reviewSession';
 
 /**
@@ -101,4 +102,11 @@ test('a learner\'s own words still resolve when a course book fails', async (t) 
   assert.deepEqual(pool.map((entry) => entry.id), [book1, 'custom-mine']);
   assert.equal(knownIds.has('custom-deleted'), false, 'looked up and not found: deleted');
   assert.equal(knownIds.has(book3), true, 'its book failed: unknown, so kept');
+});
+
+test('quiz options come from the asked words\' books, or for saved and own words from their matches or the current book', () => {
+  const card = (id: string, bookId: number) => ({ id, bookId, lessonId: 1, front: '字', back: 'word' });
+  assert.deepEqual(distractorBooks([card('B2L01-1-01', 2), card('star-字', 3)], 1), [2]);
+  assert.deepEqual(distractorBooks([card('star-字', 3), card('custom-x', 0)], 1), [3]);
+  assert.deepEqual(distractorBooks([card('custom-x', 0)], 4), [4]);
 });

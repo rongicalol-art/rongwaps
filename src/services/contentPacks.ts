@@ -144,8 +144,13 @@ export function fetchVocabularyPack(bookId: number): Promise<DBVocabularyRow[] |
  * Course words of only the books `ids` belong to, by book (in book order). A book that can't load is left out, so
  * its words stay unknown rather than missing; a book the manifest no longer lists has no words.
  */
-export async function fetchVocabularyBooksFor(ids: Iterable<string>): Promise<Map<number, DBVocabularyRow[]>> {
-  const books = [...new Set([...ids].map(vocabularyPackBook))].filter((book): book is number => book !== null).sort((a, b) => a - b);
+export function fetchVocabularyBooksFor(ids: Iterable<string>): Promise<Map<number, DBVocabularyRow[]>> {
+  return fetchVocabularyBooks([...ids].map(vocabularyPackBook).filter((book): book is number => book !== null));
+}
+
+/** Course words of these books, by book, with the same rules as `fetchVocabularyBooksFor`. */
+export async function fetchVocabularyBooks(bookIds: Iterable<number>): Promise<Map<number, DBVocabularyRow[]>> {
+  const books = [...new Set(bookIds)].sort((a, b) => a - b);
   const loaded = await Promise.all(books.map((bookId) => fetchVocabularyPack(bookId).then(
     (rows) => [bookId, rows ?? []] as const,
     (error: unknown) => { debugLogger.warn('Cache', `Vocabulary book ${bookId} unavailable.`, error); return null; },
