@@ -10,14 +10,15 @@ How the owner works with AIs since 2026-11-22, and what each scheduled run does.
 | Claude Sonnet 5.5 | Mechanical code from the lead's exact plan, test fixes | Design or UI styling |
 | Claude Haiku 5.5 | Lookups, log reading, first triage of errors | Writing shipped code |
 | Codex (`gpt-6.1-sol` or newer sol, medium at most; `gpt-6-luna` for cheap work; never astra) | Chinese content authoring and review, blind solving, mechanical code | Design or UI styling |
-| Gemini 4 Neon (Antigravity) | Reviews the screenshots of every UI change (390 and 1440 wide, light and dark); scouts ideas; Gemini 3.8 Flash for cheap long reads | Writing code or content |
+| Gemini 4 Hydrogen (Antigravity) | Reviews the screenshots of every UI change (390 and 1440 wide, light and dark); the Friday phone-screen check; scouts ideas; Gemini 3.8 Flash for cheap long reads | Writing code or content |
+| Gemini 4 Neon (Antigravity) | Heavy second opinions at Opus level: a big plan, a risky code review, a blind check where depth matters. Not for screenshot checks | Writing code or content |
 
 The lead gives a helper a brief with the files, the goal and what to check, then checks the result. Helpers spend the owner's usage: use one where one will do (`../../AGENTS.md`).
 
 ## A normal task
 
 1. One T3 thread per task, in its own worktree from `origin/main`.
-2. The lead builds and checks it: the checks that fit, `npm run gate` before the PR, and screenshots at the sizes the change can affect. Gemini Neon reviews the screenshots of UI work before the owner sees them.
+2. The lead builds and checks it: the checks that fit, `npm run gate` before the PR, and screenshots at the sizes the change can affect. Gemini Hydrogen reviews the screenshots of UI work before the owner sees them.
 3. The owner gets screenshots and a phone link (`npm run dev` with `--host`).
 4. The lead opens the PR, watches it until the checks are green, fixes failures, then says "ready to merge".
 5. New features or anything with several reasonable designs: interview the owner first (questions with options, one recommended).
@@ -56,7 +57,7 @@ The lead gives a helper a brief with the files, the goal and what to check, then
 | Tue | **Speed**: `npm run build`, `npm run perf:check`, bundle and pack sizes against last week, slow screens. Fix what is clearly worth it. |
 | Wed | **Cleanup**: the `cleanup-loop` skill, at most 2 commits, as one PR. |
 | Thu | **Content check**: the `mandarin-content-qa` agent on content changed in the last 14 days, plus a Codex blind check. Findings only: content changes are the owner's call. |
-| Fri | **Phone-screen check**: screenshots of the main screens on production and staging at 390 wide, light and dark (signed out, and the DEV window's UI Previews locally). Gemini Neon looks for anything broken or off; the lead fixes real visual bugs as a PR. |
+| Fri | **Phone-screen check**: screenshots of the main screens on production and staging at 390 wide, light and dark (signed out, and the DEV window's UI Previews locally). Gemini Hydrogen looks for anything broken or off; the lead fixes real visual bugs as a PR. |
 | Sat | **Packages**: `npm outdated`; patch and minor updates that pass the gate, as one PR. Majors become suggestions. |
 
 ### Weekly deep audit (Sunday)
@@ -88,7 +89,7 @@ It writes, short and in plain words. A PR or merge is always named by what it do
 2. **Waiting on you**: merges, decisions, owner steps.
 3. **Learners**: 4-6 lines from the learner report (active yesterday and this week, new accounts, came back, busiest lessons, hardest words) and one thing it suggests.
 4. **Errors** learners hit, and what is being done.
-5. **Ideas**: 3-5 ranked suggestions (features, fixes, speed, cool stuff). Each says what learners get, what it costs, and one recommendation. A Gemini Neon scout writes candidates from the learner report and the app; the lead picks and ranks them.
+5. **Ideas**: 3-5 ranked suggestions (features, fixes, speed, cool stuff). Each says what learners get, what it costs, and one recommendation. A Gemini Hydrogen scout writes candidates from the learner report and the app; the lead picks and ranks them.
 6. **What's new** (only when production changed since yesterday): a 3-line note for learners the owner can post or skip.
 
 The owner replies "do 1 and 3": the lead opens one task thread per pick, interviews first when the pick is big, and follows *A normal task*.

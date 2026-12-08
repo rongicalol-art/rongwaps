@@ -1,5 +1,5 @@
 /**
- * Once signed in and idle, load the small shared files every breakdown needs (parts,
+ * A few seconds after sign-in (AppShell), load the small shared files every breakdown needs (parts,
  * levels, readings, course ranks, the one-file decomposition bundle) so the first
  * breakdown opens instantly. Skipped on Data Saver; failures are silent.
  */
