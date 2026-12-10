@@ -272,6 +272,7 @@ Only text nobody has asked for before counts; stored clips are free and unlimite
 | Pause chat and races for everyone, at once | `npx wrangler secret put SOCIAL_PAUSED --config games/wrangler.jsonc` → `1`. Undo: `npx wrangler secret delete SOCIAL_PAUSED --config games/wrangler.jsonc` |
 | Shut one or more accounts out, at once | `npx wrangler secret put SOCIAL_BANNED --config games/wrangler.jsonc` → `<user id>,<user id>` (replace the whole list; delete the secret to clear it). Also ban them in the database |
 | Remove what someone posted | Cloudflare → Workers → rons-mandarin-games → Durable Objects → Lobby `main` → Data Studio: `delete from chat where uid = '<user id>';` (lines expire after 24 hours anyway) |
+| See how much quiz party is played | Same Data Studio (Lobby `main`): `select date(started/1000,'unixepoch','+8 hours') day, count(*) games, sum(players) players, sum(ended) ended, sum(finished) finished from quiz_games group by day order by day desc;`. One row per round (started then ended), no names or account IDs, kept 400 days. Each also logs a `quiz_party` line |
 | Undo a bad Worker release | `npx wrangler rollback --config games/wrangler.jsonc` |
 
 Changing a secret deploys a new Worker version, which closes every open connection; apps reconnect by themselves, and paused or banned ones are told why. Lessons keep working throughout.

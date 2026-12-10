@@ -441,6 +441,13 @@ try {
   await until(() => host.state.phase === 'results');
   const bobPlayer = host.state.players.find(p => p.id === 'bob');
   assert.deepEqual([bobPlayer.answered, bobPlayer.correct, bobPlayer.place], [4, 4, 2]);
+  // Play counts: one Lobby row for the round, started then ended, with no names or account IDs.
+  const tallySql = await mf.unsafeGetDurableObjectStorage('games', 'Lobby', { name: 'main' });
+  const tallied = async () => (await tallySql.exec('SELECT * FROM quiz_games WHERE code=?', created.code));
+  for (const end = Date.now() + 10_000; (await tallied())[0]?.ended !== 1; await delay(20)) assert.ok(Date.now() < end, 'Timed out waiting for the play count');
+  const [game] = await tallied();
+  assert.deepEqual([game.round, game.players, game.finished, game.ended, game.started], [1, 2, 2, 1, host.state.startedAt]);
+  assert.ok(!JSON.stringify(game).includes('alice') && !JSON.stringify(game).includes('bob'));
   const seed = host.state.seed;
   await delay(60);
   send(host, { type: 'rematch' });

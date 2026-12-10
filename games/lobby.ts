@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { LOBBY_FULL_ERROR, CHAT_KEEP, CHAT_TTL_MS, CLASS_CHAT_KEEP, CLASS_CHAT_MAX_AGE_MS, socialUpdateOpen, DAILY_LIMITS, DAILY_LIMIT_ERROR, EVERYONE_LIMIT_ERROR, GLOBAL_CHAT, ROOM_LIST_CAP, UNREAD_CAP, ROSTER_GAP_MS, SOCIAL_FRAME_BYTES, chatDailyFull, nextChatRate, utcDay, parseLobbyMessage, type ChatRate, type ChatMessage, type LessonCount, type LobbyServerMessage, type Person, type Activity, type MentionNotice } from '../shared/lobby';
-import { socialColor, socialImage, type RaceRoomSummary, type SocialColor } from '../shared/quizRace';
+import { socialColor, socialImage, type RaceRoomSummary, type RaceTally, type SocialColor } from '../shared/quizRace';
 import { verifyAccessToken } from '../shared/accessToken';
 import { SOCIAL_BANNED_ERROR, SOCIAL_PAUSED_ERROR, socialBanned, socialPaused, socialRefusal } from './access';
 
@@ -31,6 +31,8 @@ const MAINTENANCE_MS = 5 * 60_000;
 const IDLE_MAINTENANCE_MS = 3_600_000;
 const ROOM_TTL_MS = 35 * 60_000;
 const STALE_MS = 90_000;
+/** Quiz party play counts are kept about a year: enough to compare terms. */
+const QUIZ_GAMES_KEEP_MS = 400 * 86_400_000;
 /** Admission limit, measured with scripts/load/socialLoad.mjs (docs/reports/scale-audit.md). */
 export const LOBBY_CAPACITY = 2000;
 /** People sent per lesson (faces, "In this lesson"); the lesson's count stays exact. */
@@ -100,6 +102,8 @@ export class Lobby extends DurableObject<Env> {
     sql.exec('CREATE TABLE IF NOT EXISTS blocks (uid TEXT NOT NULL, other TEXT NOT NULL, PRIMARY KEY(uid,other))');
     sql.exec('CREATE INDEX IF NOT EXISTS blocks_other ON blocks(other)');
     sql.exec('CREATE TABLE IF NOT EXISTS daily (uid TEXT NOT NULL, kind TEXT NOT NULL, day INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(uid,kind))');
+    // One row per quiz party round for the owner's play counts (Cloudflare Data Studio): no names or account IDs.
+    sql.exec('CREATE TABLE IF NOT EXISTS quiz_games (code TEXT NOT NULL, started INTEGER NOT NULL, round INTEGER NOT NULL, players INTEGER NOT NULL, finished INTEGER NOT NULL, ended INTEGER NOT NULL, book INTEGER NOT NULL, mixed INTEGER NOT NULL, open INTEGER NOT NULL, PRIMARY KEY(code,started))');
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
@@ -208,6 +212,15 @@ export class Lobby extends DurableObject<Env> {
     return others.some(other => hide.has(other));
   }
   /** For rooms: the block pairs among `ids`, as "a|b" keys both ways (party chat skips them). */
+  /** Records a round's start, then its end; the start keeps the player count, the end adds who finished. */
+  async tallyRace(tally: RaceTally) {
+    const sql = this.ctx.storage.sql;
+    sql.exec(`INSERT INTO quiz_games (code,started,round,players,finished,ended,book,mixed,open) VALUES (?,?,?,?,?,?,?,?,?)
+      ON CONFLICT(code,started) DO UPDATE SET finished=excluded.finished, ended=max(ended,excluded.ended)`,
+    tally.code, tally.startedAt, tally.round, tally.players, tally.finished, tally.ended ? 1 : 0, tally.book, tally.mixed ? 1 : 0, tally.open ? 1 : 0);
+    sql.exec('DELETE FROM quiz_games WHERE started < ?', Date.now() - QUIZ_GAMES_KEEP_MS);
+  }
+
   async pairsAmong(ids: string[]): Promise<string[]> {
     const pairs: string[] = [];
     for (const a of ids) for (const b of ids) if (a !== b && this.apart(a, b)) pairs.push(`${a}|${b}`);
