@@ -114,7 +114,7 @@ if (hard.length) {
     const w2 = words.get(c.card);
     const label = w2 ? `${w2.traditional} ${w2.pinyin} "${w2.meaning}"` : c.card;
     const split = (c.by_source ?? []).map((s) => `${SOURCE_NAMES[s.source] ?? s.source} ${s.right_pct}% of ${s.answers}`);
-    line(`- ${label} (${c.card.replace(/^B(\d)L0?(\d+).*/, 'B$1 L$2')}): ${c.right_pct}% right over ${c.answers} answers from ${c.learners} learners${split.length > 1 ? `. By where: ${split.join(', ')}` : ''}`);
+    line(`- ${label} (${c.card.replace(/^B(\d)L0?(\d+).*/, 'B$1 L$2')}): ${c.right_pct}% right over ${c.answers} answers from ${c.learners} learners${split.length ? `. By where: ${split.join(', ')}` : ''}`);
   }
   line('');
   line('"By where" splits a word only when every part has 3+ learners. Flashcards are graded by the learner; quizzes by the app; daily review can be either.');
