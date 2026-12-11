@@ -81,6 +81,17 @@ cards as (
   select card_id, count(distinct user_id) as learners, count(*) as answers,
          round(100.0 * count(*) filter (where quality >= 3) / count(*)) as right_pct
   from ev where quality is not null and not practice_only group by card_id
+),
+-- The same answers split by where they were given (flashcards are graded by the learner, quizzes by the app;
+-- daily review can be either). A source with fewer than 3 learners on a card joins 'other'; if 'other' still
+-- has fewer than 3, the card gets no split, so no number can be worked out for fewer than 3 learners.
+src_n as (select card_id, source, count(distinct user_id) as n from ev where quality is not null and not practice_only group by 1, 2),
+cards_by_source as (
+  select e.card_id, case when s.n >= 3 then e.source else 'other' end as source,
+         count(distinct e.user_id) as learners, count(*) as answers,
+         round(100.0 * count(*) filter (where e.quality >= 3) / count(*)) as right_pct
+  from ev e join src_n s using (card_id, source)
+  where e.quality is not null and not e.practice_only group by 1, 2
 )
 select jsonb_build_object(
   'generated_at', now(),
@@ -118,7 +129,10 @@ select jsonb_build_object(
   'lessons', (select coalesce(jsonb_agg(jsonb_build_object('book', book, 'lesson', lesson, 'learners', learners, 'answers', answers)
       order by learners desc, answers desc), '[]'::jsonb)
       from (select * from lessons where learners >= 3 order by learners desc, answers desc limit 10) l),
-  'hard_cards', (select coalesce(jsonb_agg(jsonb_build_object('card', card_id, 'learners', learners, 'answers', answers, 'right_pct', right_pct)
+  'hard_cards', (select coalesce(jsonb_agg(jsonb_build_object('card', card_id, 'learners', learners, 'answers', answers, 'right_pct', right_pct,
+      'by_source', (select case when bool_and(s.learners >= 3) then jsonb_agg(jsonb_build_object('source', s.source, 'learners', s.learners,
+          'answers', s.answers, 'right_pct', s.right_pct) order by s.answers desc) end
+        from cards_by_source s where s.card_id = c.card_id))
       order by right_pct, answers desc), '[]'::jsonb)
       from (select * from cards where learners >= 3 and answers >= 8 and right_pct is not null order by right_pct, answers desc limit 12) c),
   'review', jsonb_build_object(
