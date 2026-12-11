@@ -272,14 +272,19 @@ export interface RaceTally {
 
 /** What a change from `previous` to `room` adds to the play counts: a round that began racing or reached its results. */
 export function raceTally(previous: RaceRoomState, room: RaceRoomState): RaceTally | null {
-  if (room.startedAt == null || room.prepareError) return null;
   const sameRound = previous.round === room.round;
+  // A rematch can land before the old round's results were ever saved: count that round's end from its last saved state.
+  if (!sameRound && previous.startedAt != null && (previous.phase === 'race' || previous.phase === 'review')) return tallyOf(previous, true);
+  if (room.startedAt == null || room.prepareError) return null;
   const started = room.phase === 'race' && (!sameRound || previous.phase !== 'race');
   const ended = room.phase === 'results' && (!sameRound || previous.phase !== 'results');
   if (!started && !ended) return null;
-  const racing = room.players.filter(player => !player.left);
+  return tallyOf(room, ended);
+}
+
+function tallyOf(room: RaceRoomState, ended: boolean): RaceTally {
   return {
-    code: room.code, round: room.round, startedAt: room.startedAt, players: racing.length, ended,
+    code: room.code, round: room.round, startedAt: room.startedAt ?? 0, players: room.players.filter(player => !player.left).length, ended,
     finished: room.players.filter(player => player.finishedAt !== null).length,
     book: room.selection.book, mixed: room.selection.types.length === 0, open: room.open,
   };

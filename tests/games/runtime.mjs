@@ -445,7 +445,9 @@ try {
   const tallySql = await mf.unsafeGetDurableObjectStorage('games', 'Lobby', { name: 'main' });
   const tallied = async () => (await tallySql.exec('SELECT * FROM quiz_games WHERE code=?', created.code));
   for (const end = Date.now() + 10_000; (await tallied())[0]?.ended !== 1; await delay(20)) assert.ok(Date.now() < end, 'Timed out waiting for the play count');
-  const [game] = await tallied();
+  const rows = await tallied();
+  assert.equal(rows.length, 1, 'one row per round');
+  const [game] = rows;
   assert.deepEqual([game.round, game.players, game.finished, game.ended, game.started], [1, 2, 2, 1, host.state.startedAt]);
   assert.ok(!JSON.stringify(game).includes('alice') && !JSON.stringify(game).includes('bob'));
   const seed = host.state.seed;

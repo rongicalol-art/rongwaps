@@ -104,6 +104,7 @@ export class Lobby extends DurableObject<Env> {
     sql.exec('CREATE TABLE IF NOT EXISTS daily (uid TEXT NOT NULL, kind TEXT NOT NULL, day INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(uid,kind))');
     // One row per quiz party round for the owner's play counts (Cloudflare Data Studio): no names or account IDs.
     sql.exec('CREATE TABLE IF NOT EXISTS quiz_games (code TEXT NOT NULL, started INTEGER NOT NULL, round INTEGER NOT NULL, players INTEGER NOT NULL, finished INTEGER NOT NULL, ended INTEGER NOT NULL, book INTEGER NOT NULL, mixed INTEGER NOT NULL, open INTEGER NOT NULL, PRIMARY KEY(code,started))');
+    sql.exec('CREATE INDEX IF NOT EXISTS quiz_games_started ON quiz_games(started)');
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
@@ -216,7 +217,7 @@ export class Lobby extends DurableObject<Env> {
   async tallyRace(tally: RaceTally) {
     const sql = this.ctx.storage.sql;
     sql.exec(`INSERT INTO quiz_games (code,started,round,players,finished,ended,book,mixed,open) VALUES (?,?,?,?,?,?,?,?,?)
-      ON CONFLICT(code,started) DO UPDATE SET finished=excluded.finished, ended=max(ended,excluded.ended)`,
+      ON CONFLICT(code,started) DO UPDATE SET finished=max(finished,excluded.finished), ended=max(ended,excluded.ended)`,
     tally.code, tally.startedAt, tally.round, tally.players, tally.finished, tally.ended ? 1 : 0, tally.book, tally.mixed ? 1 : 0, tally.open ? 1 : 0);
     sql.exec('DELETE FROM quiz_games WHERE started < ?', Date.now() - QUIZ_GAMES_KEEP_MS);
   }
@@ -678,6 +679,7 @@ export class Lobby extends DurableObject<Env> {
     this.ctx.storage.sql.exec('DELETE FROM reads WHERE ts<?', now - this.chatTtl(GLOBAL_CHAT, now));
     this.ctx.storage.sql.exec('DELETE FROM daily WHERE day<?', utcDay(now));
     this.ctx.storage.sql.exec('DELETE FROM reports WHERE ts<? OR id NOT IN (SELECT id FROM reports ORDER BY id DESC LIMIT 1000)', now - 30 * CHAT_TTL_MS);
+    this.ctx.storage.sql.exec('DELETE FROM quiz_games WHERE started < ?', now - QUIZ_GAMES_KEEP_MS);
     this.roomsCache = null;
     this.flush();
     const sockets = this.index().size;

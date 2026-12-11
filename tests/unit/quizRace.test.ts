@@ -145,6 +145,18 @@ test('play counts: a round is tallied once when it starts and once when it ends,
   assert.equal(step(() => advanceRace(room, 7)), null, 'results are counted once');
 });
 
+test('play counts: a rematch that arrives before results were saved still counts the old round as ended', () => {
+  const room = newRaceRoom('ABCDEF', { book: 1, lessons: { 1: [1] }, types: [] }, false, 'seed', 0);
+  enterRace(room, 'a', 'A', 'blue', 0); enterRace(room, 'b', 'B', 'jade', 0);
+  applyRaceAction(room, 'a', { type: 'start', round: 1 }, 1, seed);
+  ready(room, ['a', 'b'], 2);
+  const saved = structuredClone(room);
+  // Long after the deadline and review window, the host's rematch is the first request: results and rematch in one step.
+  applyRaceAction(room, 'a', { type: 'rematch', round: 1 }, 3 + 20 * 60_000, seed);
+  assert.equal(room.round, 2);
+  assert.deepEqual(raceTally(saved, room), { code: 'ABCDEF', round: 1, startedAt: 3, players: 2, finished: 0, ended: true, book: 1, mixed: true, open: false });
+});
+
 test('play counts skip a round that never started racing', () => {
   const room = newRaceRoom('ABCDEF', { book: 1, lessons: { 1: [1] }, types: ['build'] }, false, 'seed', 0);
   enterRace(room, 'a', 'A', 'blue', 0); enterRace(room, 'b', 'B', 'jade', 0);
