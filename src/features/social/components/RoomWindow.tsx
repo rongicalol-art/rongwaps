@@ -21,6 +21,10 @@ const lessonIds = (book: number) => {
   return Array.from({ length: range.last - range.first + 1 }, (_, index) => range.first + index);
 };
 const ORDINAL = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+/** "first" to "sixth" as before; a big room goes on with 7th to 20th. */
+const ordinal = (place: number) => ORDINAL[place] ?? `${place}th`;
+/** Up to five players keep the six big seats; a fuller room packs into small faces, five to a row. */
+const BIG_SEATS = 6;
 
 function Row({ icon, label, value, onClick }: { icon: PlayfulNavIconName; label: string; value: string; onClick?: () => void }) {
   const body = (
@@ -146,7 +150,7 @@ function Results({ race, me }: { race: RaceSnapshot; me: string | null }) {
   const ranked = [...race.players].sort((a, b) => (a.place ?? 99) - (b.place ?? 99) || b.answered - a.answered);
   const mine = race.players.find((player) => player.id === me);
   const waiting = race.phase === 'race' || race.phase === 'review';
-  const headline = race.prepareError ? 'Race didn’t start' : waiting ? 'Waiting for the others' : mine?.place === 1 ? 'You came first' : mine?.place ? `You came ${ORDINAL[mine.place] ?? `#${mine.place}`}` : 'Race over';
+  const headline = race.prepareError ? 'Race didn’t start' : waiting ? 'Waiting for the others' : mine?.place === 1 ? 'You came first' : mine?.place ? `You came ${ordinal(mine.place)}` : 'Race over';
   return (
     <>
       <div className="text-center">
@@ -203,7 +207,8 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
   const present = race.players.filter((player) => !player.left);
   const seatPlayer = present.find((player) => player.id === seat && player.id !== me);
   const settings = (selection: RaceSelection, open = race.open) => raceSend({ type: 'settings', selection, open });
-  const ready = present.length >= 2 && present.every(player => race.connected.includes(player.id));
+  // Offline players don't hold the room back: the round starts without them.
+  const ready = present.filter(player => race.connected.includes(player.id)).length >= 2;
   const copy = () => {
     const link = `${location.origin}/?room=${race.code}`;
     const fallback = () => useAppStore.getState().showFeedbackToast(`Share room code ${race.code}`);
@@ -211,7 +216,7 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
     void navigator.clipboard.writeText(link).then(() => useAppStore.getState().showFeedbackToast('Invite link copied')).catch(fallback);
   };
   const foot = !live ? <p role="status" className="py-4 text-center text-base font-extrabold text-ui-muted-strong">Reconnecting to your room…</p> : race.phase === 'lobby'
-    ? (isHost ? ready ? <ActionButton fullWidth size="lg" onClick={() => raceSend({ type: 'start' })}>Start</ActionButton> : <p role="status" className="py-4 text-center text-base font-extrabold text-ui-muted-strong">{present.length < 2 ? 'Invite someone to start' : 'Waiting for everyone to reconnect'}</p>
+    ? (isHost ? ready ? <ActionButton fullWidth size="lg" onClick={() => raceSend({ type: 'start' })}>Start</ActionButton> : <p role="status" className="py-4 text-center text-base font-extrabold text-ui-muted-strong">{present.length < 2 ? 'Invite someone to start' : 'Waiting for players to reconnect'}</p>
       : <p className="py-4 text-center text-base font-extrabold text-ui-ink-strong">Waiting for {host?.name ?? 'the host'} to start</p>)
     : race.phase === 'results'
       ? <div className="grid gap-2.5">{isHost && race.prepareError !== 'content-mismatch' && <ActionButton fullWidth size="lg" onClick={() => raceSend({ type: 'rematch' })}>Play again</ActionButton>}<ActionButton fullWidth size="lg" variant="secondary" onClick={leaveRace}>Back to lesson</ActionButton></div>
@@ -229,8 +234,33 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
           {tab === 'chat' ? <PartyChatThread /> : <div className="flex min-h-0 flex-1 flex-col overflow-y-auto custom-scrollbar">
           {race.phase === 'lobby' ? (
             <>
-              <div className="mt-5 grid grid-cols-3 gap-2.5">
-                {Array.from({ length: MAX_PLAYERS }, (_, index) => present[index]).map((player, index) => {
+              {present.length >= BIG_SEATS ? (
+                <div className="mt-5 grid grid-cols-5 gap-x-1.5 gap-y-3">
+                  {present.map((player) => {
+                    const mine = player.id === me;
+                    const online = race.connected.includes(player.id);
+                    const body = <>
+                      <Avatar name={player.name} color={socialColor(player.color)} size="xl" src={mine ? myPhoto : player.image} live={online} className={online ? '' : 'opacity-50'} />
+                      <span className={`flex max-w-full items-center gap-0.5 px-0.5 text-xs font-black ${online ? 'text-ui-ink-strong' : 'text-ui-muted'}`}>
+                        {player.id === race.hostId && <AppIcon name="crown" size={12} className="shrink-0 text-brand-primary-text" />}
+                        <span className="truncate">{mine ? 'You' : player.name}</span>
+                      </span>
+                    </>;
+                    return mine ? <div key={player.id} className="flex min-w-0 flex-col items-center gap-1.5 py-1">{body}</div> : (
+                      <button key={player.id} type="button" onClick={() => setSeat(player.id)} aria-label={`${player.name}${online ? '' : ', offline'}: options`}
+                        className="flex min-w-0 flex-col items-center gap-1.5 rounded-compact py-1 outline-none hover:bg-ui-hover focus-ring-inline">{body}</button>
+                    );
+                  })}
+                  {isHost && present.length < MAX_PLAYERS && (
+                    <button type="button" onClick={() => useAppStore.getState().setSocial({ socialPanel: { kind: 'challenge', tab: 'online' } })}
+                      className="flex min-w-0 flex-col items-center gap-1.5 rounded-compact py-1 text-xs font-black text-ui-muted outline-none hover:bg-ui-hover focus-ring-inline">
+                      <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-dashed border-ui-border"><AppIcon name="plus" size={18} /></span>
+                      Invite
+                    </button>
+                  )}
+                </div>
+              ) : <div className="mt-5 grid grid-cols-3 gap-2.5">
+                {Array.from({ length: BIG_SEATS }, (_, index) => present[index]).map((player, index) => {
                   if (!player) return isHost ? (
                     <button key={`open-${index}`} type="button" onClick={() => useAppStore.getState().setSocial({ socialPanel: { kind: 'challenge', tab: 'online' } })}
                       className="flex min-h-[8.5rem] flex-col items-center justify-center gap-1.5 rounded-control border-2 border-dashed border-ui-border text-sm font-extrabold text-ui-muted outline-none focus-ring">
@@ -260,7 +290,7 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
                       className="min-h-[8.5rem] min-w-0 flex-col gap-1.5 !px-1 normal-case tracking-normal">{body}</ActionButton>
                   );
                 })}
-              </div>
+              </div>}
               <div className="mt-6 grid gap-3">
                 <Row icon="curriculum" label="Words" value={lessonsSummary(race.selection)} onClick={isHost && live ? () => setSheet('words') : undefined} />
                 <Row icon="quiz" label="Quiz type" value={typeLabel(race.selection.types)} onClick={isHost && live ? () => setSheet('types') : undefined} />
@@ -277,7 +307,8 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
               </div>
             </>
           ) : <div className="mt-8"><Results race={race} me={me} /></div>}
-          <div className="mt-auto pt-6 md:mt-7">{foot}</div>
+          {/* Stays in reach under a full room: twenty seats push the settings below the fold on a phone. */}
+          <div className="sticky bottom-0 mt-auto bg-ui-practice-canvas pt-6 md:mt-7">{foot}</div>
           </div>}
         </div>
       </div>

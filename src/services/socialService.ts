@@ -1,6 +1,6 @@
 import { authService } from './authService';
 import { LOBBY_FULL_ERROR, SOCIAL_FRAME_BYTES, type LobbyClientMessage, type LobbyServerMessage, type PartyChatClientMessage, type PartyChatServerMessage } from '../../shared/lobby';
-import type { RaceFrame, RaceSelection, RaceSnapshot } from '../../shared/quizRace';
+import { COUNTS_PROTOCOL, type RaceCounts, type RaceFrame, type RaceSelection, type RaceSnapshot } from '../../shared/quizRace';
 
 export type SocialStatus = 'off' | 'connecting' | 'live' | 'reconnecting';
 export interface Identity { name: string; color: string; image?: string }
@@ -43,7 +43,7 @@ async function ticket(path: string, body: object, signal?: AbortSignal): Promise
 
 /** Bounded backoff with jitter; keep trying outages, stop on permanent failures, cancel every pending callback. */
 function reconnecting<In, Out>(options: {
-  path: () => string; protocol: string; issue: (signal: AbortSignal) => Promise<{ ticket: string; userId: string }>;
+  path: () => string; protocol: string; also?: string[]; issue: (signal: AbortSignal) => Promise<{ ticket: string; userId: string }>;
   onMessage: (message: In) => void; onStatus: (status: SocialStatus) => void; onOpen?: (userId: string) => void;
   onError?: (message: string) => void; fatal: number[];
 }): Socket<Out> {
@@ -83,7 +83,7 @@ function reconnecting<In, Out>(options: {
       if (stopped || !base) return;
       const url = new URL(options.path(), base);
       url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
-      const next = new WebSocket(url, [options.protocol, `ticket.${value}`]);
+      const next = new WebSocket(url, [options.protocol, ...(options.also ?? []), `ticket.${value}`]);
       socket = next;
       let lastMessage = Date.now();
       watchdog = setTimeout(() => next.close(4002, 'Connection timed out.'), 10_000);
@@ -163,15 +163,15 @@ export async function leaveRaceRoom(code: string) { await request(`/rooms/${code
 
 export async function connectRace(identity: Identity, target: { code: string } | { selection: RaceSelection; open: boolean }, handlers: {
   onState: (state: RaceSnapshot, userId: string) => void; onStatus: (status: SocialStatus) => void; onError: (message: string) => void;
-  onChat?: (message: PartyChatServerMessage) => void;
+  onChat?: (message: PartyChatServerMessage) => void; onCounts?: (counts: RaceCounts) => void;
 }, signal?: AbortSignal): Promise<Socket<RaceFrame | PartyChatClientMessage> & { code: string }> {
   let code = 'code' in target ? target.code : '';
   let userId = '';
   const first = await ticket(code ? `/rooms/${code}` : '/rooms', { ...identity, ...('code' in target ? {} : target) }, signal);
   code = first.code || code;
   let firstUsed = false;
-  const socket = reconnecting<PartyChatServerMessage | { type: 'state'; state: RaceSnapshot } | { type: 'error'; error: string }, RaceFrame | PartyChatClientMessage>({
-    path: () => `/rooms/${code}/socket`, protocol: 'quiz-race',
+  const socket = reconnecting<PartyChatServerMessage | { type: 'state'; state: RaceSnapshot } | RaceCounts | { type: 'error'; error: string }, RaceFrame | PartyChatClientMessage>({
+    path: () => `/rooms/${code}/socket`, protocol: 'quiz-race', also: [COUNTS_PROTOCOL],
     issue: async abort => {
       if (!firstUsed) { firstUsed = true; return first; }
       return ticket(`/rooms/${code}`, identity, abort);
@@ -179,6 +179,7 @@ export async function connectRace(identity: Identity, target: { code: string } |
     onOpen: id => { userId = id; },
     onMessage: message => {
       if (message.type === 'state' && message.state) handlers.onState(message.state, userId || first.userId);
+      if (message.type === 'counts' && Array.isArray(message.players)) handlers.onCounts?.(message);
       if (message.type === 'error' && message.error) handlers.onError(message.error);
       if (message.type === 'chat-history' || message.type === 'chat-message') handlers.onChat?.(message);
     },
