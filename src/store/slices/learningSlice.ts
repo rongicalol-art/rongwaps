@@ -45,7 +45,7 @@ export interface LearningState {
   /** Words the learner mixed up, both ways (card id -> up to 3 recent card ids): the quiz offers them as wrong choices. */
   wordConfusions: Record<string, string[]>;
   recordConfusion: (cardId: string, confusedWithId: string) => void;
-  /** When each lesson part's sentences were last read to the end (`sentencePartKey` -> ms). On this device only: Sentences is not recorded as study. */
+  /** When each lesson part's sentences were last read to the end (`sentencePartKey` -> ms). On this device only; the streak's study day is `studyDays`. */
   sentencesRead: Record<string, number>;
   markSentencesRead: (partKeys: string[]) => void;
 

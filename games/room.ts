@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { advanceRace, applyRaceAction, DISCONNECT_GRACE_MS, enterRace, normalizeQuizTypes, parseRaceAction, socialColor, summarizeRoom, type RaceRoomState, type RaceSnapshot } from '../shared/quizRace';
+import { advanceRace, applyRaceAction, DISCONNECT_GRACE_MS, enterRace, normalizeQuizTypes, parseRaceAction, raceTally, socialColor, summarizeRoom, type RaceRoomState, type RaceTally, type RaceSnapshot } from '../shared/quizRace';
 import { CHAT_KEEP, CHAT_TTL_MS, DAILY_LIMIT_ERROR, GLOBAL_CHAT, SOCIAL_FRAME_BYTES, chatDailyFull, chatText, nextChatRate, mentionIds, type ChatMessage, type ChatRate, type PartyChatServerMessage, type MentionNotice } from '../shared/lobby';
 import { maskChat } from '../shared/nameFilter';
 import { SOCIAL_BANNED_ERROR, SOCIAL_PAUSED_ERROR, socialBanned, socialPaused } from './access';
@@ -212,6 +212,9 @@ export class GameRoom extends DurableObject<Env> {
   /** `listing: false` marks a progress-only change: no listing to publish, and its write may wait (saveRoom). */
   private commit(room: RaceRoomState, listing = true, persist = listing) {
     const previous = listing ? this.read() : null;
+    // Phase changes always publish a listing, so `previous` is there whenever a round starts or ends.
+    const tally = previous && raceTally(previous, room);
+    if (tally) this.ctx.waitUntil(this.tallyRace(tally));
     const pendingListing = listing && this.record<number>(5) !== null;
     const announce = room.open && !room.announced && room.players.length > 0;
     if (announce) room.announced = true;
@@ -230,6 +233,13 @@ export class GameRoom extends DurableObject<Env> {
       return publication;
     }
     return Promise.resolve(true);
+  }
+
+  /** Play counts go to the Lobby (readable in Cloudflare's Data Studio) and the Worker log; a failure never touches the game. */
+  private async tallyRace(tally: RaceTally) {
+    console.log(JSON.stringify({ event: 'quiz_party', ...tally, code: undefined }));
+    try { await this.env.LOBBY.getByName('main').tallyRace(tally); }
+    catch { console.warn(JSON.stringify({ event: 'quiz_party_tally_failed', round: tally.round })); }
   }
 
   /** Persist the pending revision until acknowledged; an evicted room retries from its alarm. */

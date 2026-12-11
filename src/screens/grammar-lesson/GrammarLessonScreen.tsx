@@ -9,6 +9,7 @@ import { getGrammarTeachingTokens } from '../../utils/grammar/grammarTeachingTok
 import { isExercisePage } from '../../utils/grammar/grammarPracticeCheck';
 import { useWorkspaceIsolation } from '../../hooks/useWorkspaceIsolation';
 import { LoadingScreen, WorkspaceWindow } from '../../lib/widgets';
+import { useStreakOnLeave } from '../../features/practice';
 import { usePreloadedModule } from '../../hooks/useReadyAction';
 import { practiceModule, studyPageModule } from './grammarLessonChunks';
 import { GrammarLessonHeader } from './components/GrammarLessonHeader';
@@ -51,13 +52,15 @@ function GrammarContentMount({
 
 export function GrammarLessonScreen({
   part,
-  onClose,
+  onClose: closeWindow,
   onProceedToReading,
   initialPageId,
   initialGrammarIndex,
   animateIn = true,
 }: GrammarLessonScreenProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  // Every way out (close button, Escape, the last page's Continue) plays the streak moment first when it is due.
+  const { leave: onClose, moment: streakMoment } = useStreakOnLeave(closeWindow);
   const mainRef = useRef<HTMLElement>(null);
   const bookPageButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -149,7 +152,7 @@ export function GrammarLessonScreen({
   });
 
   useGrammarLessonKeyboardNavigation({
-    isBookOpen,
+    isBookOpen: isBookOpen || Boolean(streakMoment),
     isPracticing,
     canGoBack,
     continueAfterStudy,
@@ -231,7 +234,7 @@ export function GrammarLessonScreen({
                             onOpenWord={setDictionaryWord}
                             onComplete={finishPractice}
                             onBack={goBackToPreviousGrammar}
-                            shortcutsDisabled={isBookOpen || isSocialPanelOpen || Boolean(dictionaryWord) || Boolean(report?.open)}
+                            shortcutsDisabled={isBookOpen || isSocialPanelOpen || Boolean(dictionaryWord) || Boolean(report?.open) || Boolean(streakMoment)}
                             onReport={(context) => setReport({ context, open: true })}
                           />
                         ) : (
@@ -247,7 +250,7 @@ export function GrammarLessonScreen({
                           onExit={goBackToPreviousGrammar}
                           barHost={barHost}
                           initialIndex={practiceInitialIndex}
-                          shortcutsDisabled={isBookOpen || isSocialPanelOpen || Boolean(dictionaryWord)}
+                          shortcutsDisabled={isBookOpen || isSocialPanelOpen || Boolean(dictionaryWord) || Boolean(streakMoment)}
                         />
                         )
                       ) : (
@@ -292,6 +295,7 @@ export function GrammarLessonScreen({
         />
       )}
       {report && <FeedbackDrawer isOpen={report.open} context={report.context} onClose={() => setReport((current) => current && { ...current, open: false })} />}
+      {streakMoment}
     </WorkspaceWindow>
   );
 }
