@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { advanceRace, applyRaceAction, DISCONNECT_GRACE_MS, enterRace, newRaceRoom, parseRaceAction, parseSelection, REVIEW_GRACE_MS, socialImage, summarizeRoom } from '../../shared/quizRace';
+import { advanceRace, applyRaceAction, DISCONNECT_GRACE_MS, enterRace, newRaceRoom, parseRaceAction, parseSelection, raceTally, REVIEW_GRACE_MS, socialImage, summarizeRoom } from '../../shared/quizRace';
 import { chatText, nextChatRate, parseLobbyMessage, type ChatRate } from '../../shared/lobby';
 import { RACE_TYPES } from '../../shared/quizRace';
 import type { QuizTypeId } from '../../src/utils/vocabulary/quizDirector';
@@ -129,6 +129,42 @@ test('host leaving hands the room on; finishing order sets places; deadline ends
   applyRaceAction(room, 'c', { type: 'progress', round: 1, answered: 1, total: 4, correct: 1, reviewComplete: false }, room.deadline + REVIEW_GRACE_MS + 1, seed);
   assert.equal(room.phase, 'results');
   assert.equal(summarizeRoom(room).joinable, false);
+});
+
+test('play counts: a round is tallied once when it starts and once when it ends, without names or IDs', () => {
+  const room = newRaceRoom('ABCDEF', { book: 2, lessons: { 1: [1] }, types: [] }, true, 'seed', 0);
+  enterRace(room, 'a', 'A', 'blue', 0); enterRace(room, 'b', 'B', 'jade', 0);
+  const step = (change: () => void) => { const before = structuredClone(room); change(); return raceTally(before, room); };
+  assert.equal(step(() => applyRaceAction(room, 'a', { type: 'start', round: 1 }, 1, seed)), null, 'preparing is not a game yet');
+  const started = step(() => ready(room, ['a', 'b'], 2));
+  assert.deepEqual(started, { code: 'ABCDEF', round: 1, startedAt: 3, players: 2, finished: 0, ended: false, book: 2, mixed: true, open: true });
+  assert.equal(step(() => applyRaceAction(room, 'a', { type: 'progress', round: 1, answered: 2, total: 2, correct: 2, reviewComplete: true }, 5, seed)), null);
+  const ended = step(() => applyRaceAction(room, 'b', { type: 'progress', round: 1, answered: 2, total: 2, correct: 1, reviewComplete: true }, 6, seed));
+  assert.deepEqual([ended?.ended, ended?.finished, ended?.startedAt], [true, 2, 3]);
+  assert.ok(!JSON.stringify(ended).match(/"[ab]"|"[AB]"/), 'no player IDs or names');
+  assert.equal(step(() => advanceRace(room, 7)), null, 'results are counted once');
+});
+
+test('play counts: a rematch that arrives before results were saved still counts the old round as ended', () => {
+  const room = newRaceRoom('ABCDEF', { book: 1, lessons: { 1: [1] }, types: [] }, false, 'seed', 0);
+  enterRace(room, 'a', 'A', 'blue', 0); enterRace(room, 'b', 'B', 'jade', 0);
+  applyRaceAction(room, 'a', { type: 'start', round: 1 }, 1, seed);
+  ready(room, ['a', 'b'], 2);
+  const saved = structuredClone(room);
+  // Long after the deadline and review window, the host's rematch is the first request: results and rematch in one step.
+  applyRaceAction(room, 'a', { type: 'rematch', round: 1 }, 3 + 20 * 60_000, seed);
+  assert.equal(room.round, 2);
+  assert.deepEqual(raceTally(saved, room), { code: 'ABCDEF', round: 1, startedAt: 3, players: 2, finished: 0, ended: true, book: 1, mixed: true, open: false });
+});
+
+test('play counts skip a round that never started racing', () => {
+  const room = newRaceRoom('ABCDEF', { book: 1, lessons: { 1: [1] }, types: ['build'] }, false, 'seed', 0);
+  enterRace(room, 'a', 'A', 'blue', 0); enterRace(room, 'b', 'B', 'jade', 0);
+  applyRaceAction(room, 'a', { type: 'start', round: 1 }, 1, seed);
+  const before = structuredClone(room);
+  advanceRace(room, 1 + 61_000);
+  assert.equal(room.phase, 'results');
+  assert.equal(raceTally(before, room), null);
 });
 
 test('lobby frames are validated and trimmed', () => {
