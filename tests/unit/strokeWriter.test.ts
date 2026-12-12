@@ -90,3 +90,18 @@ test('stroke writer: release still removes the listeners when the stroke data ne
     assert.equal(fake.listeners.size, 0);
   });
 });
+
+test('stroke writer: a writer that fails while it is created leaves no listeners behind', () => {
+  withFakeDocument((fake) => {
+    const failing = {
+      create: () => {
+        document.addEventListener('mouseup', () => undefined);
+        throw new Error('The target element is gone.');
+      },
+    } as unknown as typeof HanziWriterType;
+
+    assert.throws(() => createStrokeWriter(failing, {} as HTMLElement, '說'), /target element/);
+    assert.equal(fake.listeners.size, 0);
+    assert.equal(Object.prototype.hasOwnProperty.call(fake, 'addEventListener'), false, 'document keeps its own addEventListener');
+  });
+});

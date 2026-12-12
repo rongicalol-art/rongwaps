@@ -40,9 +40,17 @@ export function createStrokeWriter(
     original.call(document, type, listener, listenerOptions);
   } as Document['addEventListener'];
 
+  const forget = () => {
+    for (const [type, listener] of added) document.removeEventListener(type, listener);
+  };
+
   let writer: StrokeWriter;
   try {
     writer = HanziWriter.create(element, character, options);
+  } catch (error) {
+    // No handle goes back to the caller, so nobody could release these later.
+    forget();
+    throw error;
   } finally {
     if (hadOwn) holder.addEventListener = original;
     else delete holder.addEventListener;
@@ -61,7 +69,7 @@ export function createStrokeWriter(
       } catch {
         // Nothing was animating.
       }
-      for (const [type, listener] of added) document.removeEventListener(type, listener);
+      forget();
     },
   };
 }
