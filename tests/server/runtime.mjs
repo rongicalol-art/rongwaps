@@ -86,7 +86,17 @@ globalThis.fetch = async (input, init = {}) => {
   const token = (headers.get('authorization') ?? '').slice(7);
   const body = init.body ? JSON.parse(String(init.body)) : null;
   if (url.pathname === '/auth/v1/.well-known/jwks.json') return Response.json({ keys: [${JSON.stringify(jwk)}] });
-  if (url.pathname === '/auth/v1/user') { seen.userChecks += 1; return token.startsWith('legacy-') ? Response.json({ id: token }) : Response.json({ message: 'invalid' }, { status: 401 }); }
+  if (url.pathname === '/auth/v1/user') {
+    seen.userChecks += 1;
+    if (token.startsWith('legacy-')) return Response.json({ id: token });
+    // The stand-in knows the signed test accounts with the school stamp (asked when a device starts reminders);
+    // any other token is one Supabase doesn't accept.
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      if (payload.school_beta === true) return Response.json({ id: payload.sub });
+    } catch { /* not a token */ }
+    return Response.json({ message: 'invalid' }, { status: 401 });
+  }
   if (url.pathname === '/rest/v1/rpc/has_beta_access') return Response.json(token === 'legacy-school');
   if (url.pathname === '/rest/v1/rpc/submit_feedback') { seen.rpc.push(['feedback', body, headers.get('apikey')]); return Response.json(true); }
   if (url.pathname === '/rest/v1/rpc/submit_report') { seen.rpc.push(['report', body, headers.get('apikey')]); return Response.json(41); }
