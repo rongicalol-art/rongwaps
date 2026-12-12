@@ -271,7 +271,7 @@ export function QuizTypePicker({ entrance, deck, onStart, startRef, summary }: Q
     <div ref={rootRef} className="[container-type:size] absolute inset-0 z-10 flex flex-col items-center">
       <div className="flex min-h-0 w-full flex-1 flex-col items-center overflow-y-auto px-4">
         <h2 ref={titleRef} className="mt-auto text-2xl font-black text-ui-ink-strong lg:text-[28px]">Choose your quiz</h2>
-        {summary && <p className="mt-1 text-sm font-bold text-ui-ink-muted">{summary}</p>}
+        {summary && <p className="mt-1 text-sm font-bold text-ui-muted-strong">{summary}</p>}
         {/* The tiles sit under the Mixed card while they slide out. */}
         <div ref={heroRef} data-picker-hero className="relative z-[1] mt-3 w-[212px] lg:w-[260px]">
           <PracticeChoiceButton
