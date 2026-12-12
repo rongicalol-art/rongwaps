@@ -99,6 +99,10 @@ export function StreakMoment({ streak, week, rests, todayIndex, onContinue, remi
   // Turned on: the bell drops into tomorrow's circle, which rings out, and Continue takes the button's place.
   useEffect(() => {
     if (offer !== 'on' && offer !== 'declined' && offer !== 'blocked' && offer !== 'failed') return;
+    // Remind me and Not now are gone: focus they held moves to Continue, so a screen reader keeps its place.
+    if (!document.activeElement || document.activeElement === document.body) {
+      continueButtonRef.current?.querySelector('button')?.focus({ preventScroll: true });
+    }
     if (reduceMotion) return;
     continueButtonRef.current?.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: RISE });
     if (offer !== 'on') return;

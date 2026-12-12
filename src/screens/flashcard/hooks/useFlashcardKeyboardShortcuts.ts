@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Flashcard } from '../../../data/flashcards';
+import { useAppStore } from '../../../store/useAppStore';
 
 export interface UseFlashcardKeyboardShortcutsOptions {
   completed: boolean;
@@ -65,6 +66,9 @@ export function useFlashcardKeyboardShortcuts({
       if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
       // A drawer or dialog over the card (Report this word, Save) owns its keys: 1-3 there must not rate the card.
       if (target instanceof HTMLElement && target.closest('[role="dialog"]:not(#global-activity-modal)')) return;
+      // Also once focus has left it (a report sending: its Send button gives way to "Sending…").
+      const overlay = useAppStore.getState();
+      if (overlay.reportWordTarget || overlay.saveWordTarget || overlay.dictionaryWord) return;
       if (activeBreakdown) return;
       if (e.repeat && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
 
