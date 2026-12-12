@@ -1,4 +1,4 @@
-import { Avatar } from '../../../lib/widgets';
+import { Avatar, avatarStyle } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import { useProfileAvatar } from '../../../hooks/useProfileAvatar';
 import { socialColor, type SocialColor } from '../../../../shared/quizRace';
@@ -12,15 +12,17 @@ export const FILL: Record<SocialColor, string> = {
   ink: 'bg-ui-ink-strong',
 };
 
-/** Past this many players the pack rides as dots: more faces than this pile up under a phone's bar. */
+/** Past this many players only two riders show: more faces than this pile up under a phone's bar. */
 const FACES_MAX = 6;
+const suffix = (place: number) => (place % 100 >= 11 && place % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][place % 10] ?? 'th');
 
 /** True while a race is on: the header hands its progress bar over to `RaceBar`. */
 export const useRaceFill = () => useAppStore((state) => state.racePlaying);
 
 /**
- * One solid bar in my colour with every player's face just below their position. In a big room only my face and
- * the leader's ride as faces, the rest of the pack as dots, and my face carries my place.
+ * One solid bar in my colour with every player's face just below their position. In a big room the bar shows two
+ * riders only: the leader's face, and mine as a square in my colours that wears my place. A place badge beside a
+ * face has no room on a phone, where the bar is about 114 px wide and the leader's face is often right next to mine.
  */
 export function RaceBar() {
   const race = useAppStore((state) => (state.racePlaying ? state.race : null));
@@ -53,17 +55,21 @@ export function RaceBar() {
       {riders.map(({ player, share }) => {
         const fill = FILL[socialColor(player.color)];
         const isMine = player === mine.player;
-        if (crowd && !isMine && player !== leader.player) return (
-          <span key={player.id} className={`absolute top-[calc(50%+1.3125rem)] h-2.5 w-2.5 rounded-full border-2 border-ui-surface transition-[left] duration-500 ease-out motion-reduce:transition-none ${fill}`} style={{ left: `clamp(0px, calc(${share * 100}% - 5px), calc(100% - 10px))` }} />
+        if (crowd && !isMine && player !== leader.player) return null;
+        if (crowd && isMine) return (
+          <span key={player.id} className="absolute top-[calc(50%+0.75rem)] z-20 flex h-7 w-8 transition-[left] duration-500 ease-out motion-reduce:transition-none" style={{ left: `clamp(0px, calc(${share * 100}% - 16px), calc(100% - 32px))` }}>
+            <span className={`grid size-full place-items-center rounded-sm border-2 border-ui-surface p-px ${fill}`}>
+              <span className="flex size-full items-baseline justify-center rounded-xs pt-1 text-xs font-black leading-none tabular-nums" style={avatarStyle(socialColor(player.color))}>
+                {place}<span className="text-[8px]">{suffix(place)}</span>
+              </span>
+            </span>
+          </span>
         );
         return (
           <span key={player.id} className={`absolute top-[calc(50%+0.75rem)] flex h-7 w-7 transition-[left] duration-500 ease-out motion-reduce:transition-none ${isMine ? 'z-20' : 'z-10'}`} style={{ left: `clamp(0px, calc(${share * 100}% - 14px), calc(100% - 28px))` }}>
             <span className={`grid h-7 w-7 place-items-center rounded-full border-2 border-ui-surface p-px ${fill}`}>
               <Avatar name={player.name} color={socialColor(player.color)} size="sm" src={isMine ? photo : player.image} className="size-full! ring-0!" />
             </span>
-            {crowd && isMine && (
-              <span className="absolute -bottom-1 left-[calc(100%-0.5rem)] grid h-4 min-w-4 place-items-center rounded-xs border-2 border-ui-border bg-ui-surface px-0.5 text-[10px] font-black leading-none tabular-nums text-ui-ink-strong">{place}</span>
-            )}
           </span>
         );
       })}
