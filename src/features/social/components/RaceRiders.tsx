@@ -40,8 +40,8 @@ function FaceRider({ player, left, src, front }: { player: RacePlayer; left: str
 
 /**
  * One solid bar in my colour with every player's face just below their position. A big room has no room for faces
- * on a phone, so the others ride inside the bar as small dots in one quiet colour, and only two riders sit under
- * it: the leader's face, and mine as a square in my colours that wears my place. The two never touch: the leader's
+ * on a phone, so the others ride under the bar as small dots in one quiet colour, and two riders sit over them:
+ * the leader's face, and mine as a square in my colours that wears my place. The two never touch: the leader's
  * face steps right, and at the end of the lane my square steps left. Tapping the bar opens everyone by place.
  */
 export function RaceBar() {
@@ -84,14 +84,16 @@ export function RaceBar() {
             {/* Shine lives inside the fill so it can never run ahead of it. */}
             <span className="absolute inset-x-2 top-1 h-1.5 rounded-full bg-white/30" />
           </span>
-          {crowd && riders.map(({ player, share }) => player === mine.player ? null : (
-            <span
-              key={player.id}
-              className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ui-ink-strong/70 ring-[1.5px] ring-brand-primary-track transition-[left] duration-500 ease-out motion-reduce:transition-none"
-              style={{ left: `clamp(6px, ${share * 100}%, calc(100% - 6px))` }}
-            />
-          ))}
         </div>
+        {/* The pack rides in the riders' row, behind my square and the leader's face (the owner's pick). Two players
+            on one spot show darker. */}
+        {crowd && riders.map(({ player, share }) => player === mine.player || player === leader.player ? null : (
+          <span
+            key={player.id}
+            className="absolute top-[calc(50%+0.75rem+14px)] size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ui-ink-strong/55 ring-[1.5px] ring-ui-practice-canvas transition-[left] duration-500 ease-out motion-reduce:transition-none"
+            style={{ left: `clamp(4px, ${share * 100}%, calc(100% - 4px))` }}
+          />
+        ))}
         {crowd ? (
           <>
             <span className={`${RIDER} z-20 w-8`} style={{ left: leader === mine ? square : `min(${square}, calc(100% - ${FACE + AIR + SQUARE}px))` }}>
