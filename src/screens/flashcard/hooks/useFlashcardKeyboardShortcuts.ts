@@ -5,6 +5,8 @@ export interface UseFlashcardKeyboardShortcutsOptions {
   completed: boolean;
   /** The review deal intro owns the keyboard (Space / Enter deal it). */
   isIntroActive?: boolean;
+  /** Report this word, Save or the dictionary is over the card: it owns the keys, even once focus has left it. */
+  overlayOpen?: boolean;
   activeBreakdown: string | null;
   currentIndex: number;
   maxVisitedIndex: number;
@@ -24,6 +26,7 @@ export interface UseFlashcardKeyboardShortcutsOptions {
 export function useFlashcardKeyboardShortcuts({
   completed,
   isIntroActive = false,
+  overlayOpen = false,
   activeBreakdown,
   currentIndex,
   maxVisitedIndex,
@@ -46,6 +49,7 @@ export function useFlashcardKeyboardShortcuts({
   const isReviewDeckRef = useRef(isReviewDeck);
   const completedRef = useRef(completed);
   const introRef = useRef(isIntroActive);
+  const overlayRef = useRef(overlayOpen);
   const onToggleHintRef = useRef(onToggleHint);
 
   currentIndexRef.current = currentIndex;
@@ -55,6 +59,7 @@ export function useFlashcardKeyboardShortcuts({
   isReviewDeckRef.current = isReviewDeck;
   completedRef.current = completed;
   introRef.current = isIntroActive;
+  overlayRef.current = overlayOpen;
   onToggleHintRef.current = onToggleHint;
 
   useEffect(() => {
@@ -65,6 +70,8 @@ export function useFlashcardKeyboardShortcuts({
       if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
       // A drawer or dialog over the card (Report this word, Save) owns its keys: 1-3 there must not rate the card.
       if (target instanceof HTMLElement && target.closest('[role="dialog"]:not(#global-activity-modal)')) return;
+      // Also once focus has left it (a report sending: its Send button gives way to "Sending…").
+      if (overlayRef.current) return;
       if (activeBreakdown) return;
       if (e.repeat && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
 

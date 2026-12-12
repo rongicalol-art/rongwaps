@@ -262,9 +262,11 @@ export function FlashcardScreen({
     }
   }, [autoPlayAudio, currentCard, isFlipped, setIsFlipped, triggerManualReveal]);
 
+  const overlayOpen = useAppStore((state) => state.dictionaryWord !== null || state.saveWordTarget !== null || state.reportWordTarget !== null);
   useFlashcardKeyboardShortcuts({
     completed,
     isIntroActive: introActive,
+    overlayOpen,
     activeBreakdown,
     currentIndex,
     maxVisitedIndex,

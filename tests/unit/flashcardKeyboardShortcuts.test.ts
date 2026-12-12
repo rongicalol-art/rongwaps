@@ -58,6 +58,10 @@ test('E plays an example, with typing, modifiers and inactive screens protected'
     press('e');
   }
   assert.deepEqual(calls, []);
+  // A report drawer over the card, with focus left on the page while it sends: no key reaches the card.
+  cleanup(); hook({ ...options, overlayOpen: true });
+  for (const key of ['e', '3', ' ', 'ArrowRight']) press(key);
+  assert.deepEqual(calls, []);
   cleanup();
   press('e');
   assert.deepEqual(calls, [], 'unmount removes the listener');
