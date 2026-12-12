@@ -1,16 +1,8 @@
 import { prefetchTabScreen } from './components/tabScreenRegistry';
 import { tabFromPathname } from './routes';
+import { hasSavedSignIn } from '../utils/browser/savedSignIn';
 
 export const loadAppShell = () => import('./AppShell');
-
-/** The same test `index.html` uses to hide the prerendered page: this browser holds a saved sign-in. */
-function hasSavedSignIn(): boolean {
-  try {
-    return Object.keys(localStorage).some((key) => /^sb-.+-auth-token$/.test(key));
-  } catch {
-    return false; // Storage is blocked: the sign-in check decides, as before.
-  }
-}
 
 let warmed = false;
 
