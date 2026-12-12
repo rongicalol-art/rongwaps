@@ -164,6 +164,19 @@ test('a push service that fails for a moment gets one more try, only for the dev
   assert.equal(await nextEventAt(kv), NOW + KEEP_MS);
 });
 
+test('a new plan drops a failed message waiting for its second try (the learner may have studied since)', async () => {
+  const kv = memoryStore();
+  const sent: string[] = [];
+  await register(kv, 'mia', 1, [message(NOW + HOUR), message(NOW + DAY + HOUR)]);
+  await sendDue(kv, NOW + HOUR, async () => 503);
+  assert.equal(await nextEventAt(kv), NOW + HOUR + RETRY_MS);
+  // Five minutes later the learner studies, and the app sends a plan that starts tomorrow.
+  assert.equal((await updatePlan(kv, 'mia', [message(NOW + DAY + HOUR)], NOW + HOUR + 5 * 60_000, at(NOW + HOUR + 5 * 60_000))).saved, true);
+  await sendDue(kv, NOW + HOUR + RETRY_MS, async (device) => { sent.push(device.endpoint); return 201; });
+  assert.deepEqual(sent, [], 'no second try of tonight\'s message');
+  assert.equal(await nextEventAt(kv), NOW + DAY + HOUR);
+});
+
 test('a device turned off while a run is sending gets nothing', async () => {
   const kv = memoryStore();
   const sent: string[] = [];

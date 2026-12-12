@@ -170,7 +170,7 @@ export async function registerDevice(kv: ReminderKV, userId: string, device: Pus
   const dropped = devices.splice(0, Math.max(0, devices.length - DEVICE_LIMIT));
   await forgetDevices(kv, userId, dropped);
   await kv.put(`e:${device.endpoint}`, userId);
-  await save(kv, userId, { devices, plan, updatedAt: now, writtenAt: options.writtenAt, hour: options.hour ?? previous?.hour, retry: previous?.retry, next: 0 }, previous);
+  await save(kv, userId, { devices, plan, updatedAt: now, writtenAt: options.writtenAt, hour: options.hour ?? previous?.hour, retry: undefined, next: 0 }, previous);
   return devices.length;
 }
 
@@ -196,7 +196,8 @@ export async function updatePlan(kv: ReminderKV, userId: string, plan: ReminderM
   if (options.writtenAt < (previous.writtenAt ?? 0)) return { devices, saved: false };
   const ownDevice = Boolean(options.endpoint && previous.devices.some((device) => device.endpoint === options.endpoint));
   if (!ownDevice && previous.hour !== undefined && options.hour !== previous.hour) return { devices, saved: false, hour: previous.hour };
-  await save(kv, userId, { ...previous, plan, updatedAt: now, writtenAt: options.writtenAt, hour: ownDevice ? options.hour ?? previous.hour : previous.hour }, previous);
+  // A new plan knows more than a failed send waiting for its second try (the learner may have studied since).
+  await save(kv, userId, { ...previous, plan, updatedAt: now, writtenAt: options.writtenAt, hour: ownDevice ? options.hour ?? previous.hour : previous.hour, retry: undefined }, previous);
   return { devices, saved: true };
 }
 
