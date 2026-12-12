@@ -394,6 +394,8 @@ export function ReviewDealIntro({ cards, passCards, pass, landing = 'card', stag
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== ' ' && event.key !== 'Enter') return;
+      // Covered by another screen (the streak moment when leaving): its keys aren't ours.
+      if (rootRef.current?.closest('[inert]')) return;
       event.preventDefault();
       event.stopPropagation();
       event.stopImmediatePropagation();
