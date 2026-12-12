@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { LOBBY_FULL_ERROR, CHAT_KEEP, CHAT_TTL_MS, CLASS_CHAT_KEEP, CLASS_CHAT_MAX_AGE_MS, socialUpdateOpen, DAILY_LIMITS, DAILY_LIMIT_ERROR, EVERYONE_LIMIT_ERROR, GLOBAL_CHAT, ROOM_LIST_CAP, UNREAD_CAP, ROSTER_GAP_MS, SOCIAL_FRAME_BYTES, chatDailyFull, nextChatRate, utcDay, parseLobbyMessage, type ChatRate, type ChatMessage, type LessonCount, type LobbyServerMessage, type Person, type Activity, type MentionNotice } from '../shared/lobby';
-import { socialColor, socialImage, type RaceRoomSummary, type RaceTally, type SocialColor } from '../shared/quizRace';
+import { MAX_PLAYERS, socialColor, socialImage, type RaceRoomSummary, type RaceTally, type SocialColor } from '../shared/quizRace';
 import { verifyAccessToken } from '../shared/accessToken';
 import { SOCIAL_BANNED_ERROR, SOCIAL_PAUSED_ERROR, socialBanned, socialPaused, socialRefusal } from './access';
 
@@ -129,7 +129,7 @@ export class Lobby extends DurableObject<Env> {
     const existing = this.ctx.storage.sql.exec<{ data: string }>('SELECT data FROM rooms WHERE code=?', summary.code).toArray()[0];
     const previous = existing ? JSON.parse(existing.data) as RaceRoomSummary : null;
     if (previous && (previous.revision ?? 0) >= (summary.revision ?? 0)) return;
-    this.ctx.storage.sql.exec('INSERT OR REPLACE INTO rooms (code,data,updated,members) VALUES (?,?,?,?)', summary.code, JSON.stringify(summary), Date.now(), JSON.stringify(members.slice(0, 12)));
+    this.ctx.storage.sql.exec('INSERT OR REPLACE INTO rooms (code,data,updated,members) VALUES (?,?,?,?)', summary.code, JSON.stringify(summary), Date.now(), JSON.stringify(members.slice(0, MAX_PLAYERS)));
     this.roomsCache = null;
     if (summary.open && summary.players.length && !this.ctx.storage.sql.exec('SELECT id FROM chat WHERE room=? LIMIT 1', summary.code).toArray().length) {
       const lesson = (summary.selection.book ?? 1) * 100 + Number(Object.keys(summary.selection.lessons)[0]);
