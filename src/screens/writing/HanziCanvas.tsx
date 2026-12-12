@@ -1,5 +1,4 @@
 import React, { useRef, useEffect, useCallback, useState } from 'react';
-import type HanziWriterType from 'hanzi-writer';
 import type { StrokeData } from 'hanzi-writer';
 import { DESIGN_TOKENS } from '../../data/designTokens';
 import { loadHanziCharacterData } from '../../services/contentAssetService';
@@ -7,9 +6,9 @@ import { ActionButton } from '../../lib/widgets';
 import { useChineseLang } from '../../hooks/useChineseLang';
 import { debugLogger } from '../../utils/debug/debugLogger';
 import { resolveDesignTokenColor } from '../../utils/browser/resolveDesignTokenColor';
+import { createStrokeWriter, type StrokeWriter, type StrokeWriterHandle } from '../../utils/browser/strokeWriter';
 
-type HanziWriterModule = typeof HanziWriterType;
-type HanziWriterInstance = ReturnType<HanziWriterModule['create']>;
+type HanziWriterInstance = StrokeWriter;
 
 /** One stroke the learner drew: whether the canvas rejected it, and how many strokes the character has. */
 export interface WritingStroke { mistake: boolean; strokeCount: number }
@@ -85,13 +84,13 @@ export function HanziCanvas({
     const resolvedDangerColor = resolveDesignTokenColor(DESIGN_TOKENS.color.feedback.danger, '#FF4B4B');
     const resolvedOutlineColor = resolveDesignTokenColor(DESIGN_TOKENS.color.border, '#C3C8CC');
 
-    let currentWriter: HanziWriterInstance | null = null;
+    let currentWriter: StrokeWriterHandle | null = null;
 
     // Load hanzi-writer on first use so it is code-split out of the main bundle.
     Promise.all([import('hanzi-writer'), loadHanziCharacterData(char)]).then(([{ default: HanziWriter }, strokes]) => {
       if (canceled || !containerRef.current) return;
       containerRef.current.innerHTML = '';
-      const writerInstance = HanziWriter.create(containerRef.current, char, {
+      const handle = createStrokeWriter(HanziWriter, containerRef.current, char, {
         renderer: 'svg',
         width: size,
         height: size,
@@ -111,7 +110,8 @@ export function HanziCanvas({
         charDataLoader: () => strokes,
       });
 
-      currentWriter = writerInstance;
+      currentWriter = handle;
+      const writerInstance = handle.writer;
 
       // Immediately initialize outline state
       if (showOutlineRef.current) {
@@ -136,9 +136,7 @@ export function HanziCanvas({
     return () => {
       canceled = true;
       setWriter(null);
-      if (currentWriter) {
-        currentWriter.cancelQuiz();
-      }
+      currentWriter?.release();
     };
   }, [accentHex, char, size, loadAttempt, startQuiz]);
 
