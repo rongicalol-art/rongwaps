@@ -100,7 +100,7 @@ export function useStudyReminders(onOpenReview: () => void) {
   // Paused while a session is open, so its answers don't re-render the tab screens; it only asks whether one was today.
   const reviewEvents = useAppStore((state) => (state.activeActivity ? null : state.reviewEvents));
   const studyDays = useAppStore((state) => (state.activeActivity ? null : state.studyDays));
-  const answeredToday = useAppStore((state) => Boolean(state.activeActivity) && isToday(state.reviewEvents.at(-1)?.reviewedAt));
+  const answeredOn = useAppStore((state) => (state.activeActivity ? todayOrNull(state.reviewEvents.at(-1)?.reviewedAt) : null));
   const { on, hour, sentFor } = useAppStore((state) => state.studyReminder);
 
   // Whether reminders can work here, and whether this browser's subscription matches the switch: notifications reset in
@@ -118,12 +118,13 @@ export function useStudyReminders(onOpenReview: () => void) {
   }, [loaded, on, userId]);
 
   useEffect(() => {
-    if (!userId || idle || !answeredToday || !loaded) return undefined;
-    const today = localDay(new Date());
+    if (!userId || idle || !answeredOn || !loaded) return undefined;
+    // Any plan sent after studying today already left tonight out.
     const [sentUser, sentDay, sentStudied] = (sentFor ?? '').split('|');
-    if (sentUser === userId && sentDay === today && sentStudied !== '0') return undefined;
-    return sendSoon(() => sendPlan(hour, on, false), `${userId}|${today}|in-session|${hour}|${on ? 'on' : 'off'}`);
-  }, [answeredToday, hour, idle, loaded, on, sentFor, userId]);
+    if (sentUser === userId && sentDay === answeredOn && sentStudied !== '0') return undefined;
+    // At once: the learner may close the app right after this answer.
+    return sendSoon(() => sendPlan(hour, on, false), `${userId}|${answeredOn}|in-session|${hour}|${on ? 'on' : 'off'}`, 0);
+  }, [answeredOn, hour, idle, loaded, on, sentFor, userId]);
 
   useEffect(() => {
     if (!userId || !reviewEvents || !studyDays || !loaded) return undefined;
@@ -137,12 +138,14 @@ export function useStudyReminders(onOpenReview: () => void) {
   }, [hour, loaded, on, reviewEvents, sentFor, studyDays, userId]);
 }
 
-function isToday(time: number | undefined): boolean {
-  return time !== undefined && localDay(new Date(time)) === localDay(new Date());
+/** Today (as `localDay`) when `time` is today; null otherwise. */
+function todayOrNull(time: number | undefined): string | null {
+  const today = localDay(new Date());
+  return time !== undefined && localDay(new Date(time)) === today ? today : null;
 }
 
 /** Sends after a short wait, so a burst of changes (a sync pull after a session) sends one plan; returns the clean-up. */
-function sendSoon(send: () => Promise<void>, key: string): () => void {
+function sendSoon(send: () => Promise<void>, key: string, wait = 3000): () => void {
   let cancelled = false;
   const timer = window.setTimeout(() => {
     if (cancelled) return;
@@ -150,6 +153,6 @@ function sendSoon(send: () => Promise<void>, key: string): () => void {
       () => useAppStore.getState().setStudyReminder({ sentFor: key }),
       (error: unknown) => debugLogger.warn('App', 'Reminder plan not sent:', error),
     );
-  }, 3000);
+  }, wait);
   return () => { cancelled = true; window.clearTimeout(timer); };
 }

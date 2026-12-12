@@ -175,6 +175,15 @@ test('a new plan drops a failed message waiting for its second try (the learner 
   await sendDue(kv, NOW + HOUR + RETRY_MS, async (device) => { sent.push(device.endpoint); return 201; });
   assert.deepEqual(sent, [], 'no second try of tonight\'s message');
   assert.equal(await nextEventAt(kv), NOW + DAY + HOUR);
+
+  // The same while the failing send is still in flight: the new plan lands first, so no retry is kept.
+  const racing = memoryStore();
+  await register(racing, 'mia', 1, [message(NOW + HOUR), message(NOW + DAY + HOUR)]);
+  await sendDue(racing, NOW + HOUR, async () => {
+    await updatePlan(racing, 'mia', [message(NOW + DAY + HOUR)], NOW + HOUR, at(NOW + HOUR + 1));
+    return 503;
+  });
+  assert.equal(await nextEventAt(racing), NOW + DAY + HOUR);
 });
 
 test('a device turned off while a run is sending gets nothing', async () => {

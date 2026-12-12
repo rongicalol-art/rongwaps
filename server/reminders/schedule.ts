@@ -214,7 +214,7 @@ export function reminderPayload(message: ReminderMessage): string {
   return JSON.stringify({ title: message.title, body: message.body, url: '/?review=daily' });
 }
 
-type Job = { userId: string; endpoints: string[]; message: ReminderMessage; retry: boolean };
+type Job = { userId: string; endpoints: string[]; message: ReminderMessage; retry: boolean; writtenAt?: number };
 
 /**
  * Sends what is due and forgets learners whose apps went quiet. A learner's state is saved before anything is sent,
@@ -242,7 +242,7 @@ export async function sendDue(kv: ReminderKV, now: number, deliver: Deliver): Pr
     // Only the latest one, and not hours late: never a pile of old reminders at once.
     const message = ready.at(-1);
     if (message && now - message.at <= LATE_MS) {
-      jobs.push({ userId, endpoints: account.devices.map((device) => device.endpoint), message, retry: false });
+      jobs.push({ userId, endpoints: account.devices.map((device) => device.endpoint), message, retry: false, writtenAt: account.writtenAt });
       budget -= account.devices.length;
     } else if (retry) {
       jobs.push({ userId, endpoints: retry.endpoints, message: retry.message, retry: true });
@@ -265,7 +265,8 @@ export async function sendDue(kv: ReminderKV, now: number, deliver: Deliver): Pr
     }
     if (failed.length && !job.retry && now + RETRY_MS - job.message.at <= LATE_MS) {
       const latest = await kv.get<Account>(`u:${job.userId}`);
-      if (latest) await save(kv, job.userId, { ...latest, retry: { at: now + RETRY_MS, message: job.message, endpoints: failed } }, latest);
+      // Not when a new plan arrived while this one was sending: it knows more (the learner may have studied).
+      if (latest && latest.writtenAt === job.writtenAt) await save(kv, job.userId, { ...latest, retry: { at: now + RETRY_MS, message: job.message, endpoints: failed } }, latest);
     }
   }
   return { sent, more: more || due.size === SENDS_PER_RUN };
