@@ -63,7 +63,7 @@ export const IconActionButton = forwardRef<HTMLButtonElement, IconActionButtonPr
         disabled={disabled}
         style={buttonStyle}
         className={cn(
-          'inline-flex shrink-0 items-center justify-center outline-none select-none transition-colors duration-100 focus-ring',
+          'tap-area relative inline-flex shrink-0 items-center justify-center outline-none select-none transition-colors duration-100 focus-ring',
           'disabled:pointer-events-none disabled:cursor-not-allowed disabled:border-transparent disabled:bg-transparent disabled:text-ui-muted disabled:opacity-100',
           sizeClasses[size],
           surfaceVariantClasses[variant],

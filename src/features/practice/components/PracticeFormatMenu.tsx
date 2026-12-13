@@ -125,7 +125,7 @@ export function PracticeFormatMenu({ mode, isMatchPair = false, className = '' }
         aria-label="Study format options"
         title="Study format options"
         className={cn(
-          'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-transparent text-ui-muted transition-colors hover:text-ui-ink-strong active:text-ui-ink-strong focus-ring',
+          'tap-area relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-transparent text-ui-muted transition-colors hover:text-ui-ink-strong active:text-ui-ink-strong focus-ring',
           className,
         )}
       >

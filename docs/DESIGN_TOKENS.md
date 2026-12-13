@@ -47,6 +47,7 @@ Do not use hardcoded hex values (e.g. `#FFFFFF`, `#E5E5E5`). Use semantic tokens
 - **Brand**: `brand-primary` (the active tone's accent: blue in Book 1, orange in Book 2…; see §5a), `brand-secondary` (fixed orange)
 - **Feedback**: `feedback-success` (green), `feedback-warning` (gold/yellow), `feedback-danger` (red)
 - **Pinyin tones**: `tone-1` (rose) · `tone-2` (amber) · `tone-3` (emerald) · `tone-4` (blue) · `tone-5` (neutral gray), each ≥4.5:1 on `ui-surface`. Text only, applied to a syllable and its character together; on the flashcard answer face each syllable is stacked over its own character so same-tone syllables stay distinguishable ("Tone colors" setting). Tones come from `src/utils/pinyin/pinyinTones.ts`; never color characters the alignment can't pair.
+- **Grammar highlights**: `grammar-contrast` (rose: negations, opposing pairs) · `grammar-number` (teal: numerals and amounts), each ≥4.5:1 on `ui-surface` in both themes; the third role is `brand-primary`. Text only, with the same colour at `/10` as the hover fill (`src/utils/grammar/grammarSemanticRoles.ts`).
 
 Each brand/feedback color has an `-edge` variant (for the tactile bottom border) and a `-surface` or `/10` variant for soft backgrounds.
 
