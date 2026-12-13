@@ -799,6 +799,46 @@ try {
   await until(()=>mismatchHost.state.phase==='results' && mismatchHost.state.prepareError==='content-mismatch');
   assert.equal(mismatchHost.state.startedAt,null,'different lesson data cannot enter a race');
 
+  // A full room of twenty: the twenty-first is refused, an offline seat is left out at Start, and a plain answer
+  // reaches the app as a few bytes of counts while an older app still gets the whole room.
+  const big = await post('/rooms','big-0',{selection:{lessons:{1:[1]},types:[]},open:false});
+  const bigPlayers = [await open(`/rooms/${big.code}/socket`,'quiz-race, quiz-race.counts',big.ticket)];
+  for (let index = 1; index < 19; index++) {
+    bigPlayers.push(await open(`/rooms/${big.code}/socket`, index === 1 ? 'quiz-race' : 'quiz-race, quiz-race.counts', (await post(`/rooms/${big.code}`,`big-${index}`)).ticket));
+  }
+  await post(`/rooms/${big.code}`,'big-19');
+  const [bigHost, oldApp, newApp] = bigPlayers;
+  await until(()=>bigPlayers.every(player=>player.state?.players.length===20));
+  const extra = await mf.dispatchFetch(`https://games.test/rooms/${big.code}`,{method:'POST',headers:{Origin:origin,Authorization:'Bearer '+await token('big-20'),'Content-Type':'application/json'},body:JSON.stringify({name:'Late',color:'jade'})});
+  assert.equal((await extra.json()).error,'This room is full.','the twenty-first player is turned away');
+  send(bigHost,{type:'start'});
+  await until(()=>bigHost.errors.some(error=>/still connecting/.test(error)));
+  assert.equal(bigHost.state.phase,'lobby','the round never starts over someone on their way in');
+  await delay(5100);
+  send(bigHost,{type:'start'});
+  await until(()=>bigPlayers.every(player=>player.state.phase==='preparing'));
+  assert.equal(bigHost.state.players.length,19,'the seat that never connected is left out of the round');
+  bigPlayers.forEach(player=>send(player,{type:'ready',planHash,reviewFlow:1}));
+  await until(()=>bigPlayers.every(player=>player.state.phase==='race'));
+  await delay(600);
+  bigPlayers.forEach(player=>{ player.frames.length=0; });
+  bigPlayers.forEach((player,index)=>send(player,{type:'progress',answered:1+index%3,total:10,correct:1,reviewComplete:false}));
+  const countsOf = client => { const seen = new Map(); for (const frame of client.frames) if (frame.type==='counts') for (const [id,answered] of frame.players) seen.set(id,Math.max(seen.get(id)??0,answered)); return seen; };
+  await until(()=>countsOf(newApp).size===19 && oldApp.state.players.every(player=>player.answered>0));
+  assert.deepEqual([...countsOf(newApp)].sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true})).map(([,answered])=>answered),bigPlayers.map((_,index)=>1+index%3),'every answer arrives as a count');
+  assert.equal(newApp.frames.some(frame=>frame.type==='state'),false,'a plain answer never sends the whole room to a current app');
+  assert.equal(oldApp.frames.some(frame=>frame.type==='counts'),false,'an older app is never sent a frame it cannot read');
+  const countFrames = newApp.frames.filter(frame=>frame.type==='counts');
+  assert.ok(countFrames.length<=3,`nineteen answers at once merge into a few frames, got ${countFrames.length}`);
+  const countBytes = countFrames.reduce((sum,frame)=>sum+JSON.stringify(frame).length,0);
+  const stateBytes = oldApp.frames.filter(frame=>frame.type==='state').reduce((sum,frame)=>sum+JSON.stringify(frame).length,0);
+  assert.ok(countBytes*5<stateBytes,`counts stay far smaller than whole rooms: ${countBytes} vs ${stateBytes} bytes`);
+  console.log(JSON.stringify({ bigRoom: { players: 19, countFrames: countFrames.length, countBytes, oldAppStateFrames: oldApp.frames.filter(frame=>frame.type==='state').length, oldAppStateBytes: stateBytes } }));
+  send(newApp,{type:'progress',answered:10,total:10,correct:9,reviewComplete:true});
+  await until(()=>bigHost.state.players.find(player=>player.id==='big-2').place===1);
+  assert.equal(bigHost.state.players.find(player=>player.id==='big-5').answered,3,'a finish sends the whole room with everyone\'s latest counts');
+  for (const [index, player] of bigPlayers.entries()) { player.socket.close(1000,'Done.'); await post(`/rooms/${big.code}/leave`,`big-${index}`); }
+
   // Creation quota survives room cleanup; a retry reuses the existing room instead of spending another slot.
   for(let attempt=0;attempt<5;attempt++) {
     const limited=await post('/rooms','quota-user',{selection:{lessons:{1:[1]},types:[]},open:false});

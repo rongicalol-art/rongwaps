@@ -3,8 +3,8 @@
  *
  * Provides consistent 3-tier semantic color coding across explanations, titles,
  * and grammar sentences:
- * - 'contrast': Negations, opposing pairs, or alternatives (Rose: text-rose-700)
- * - 'number': Numerals, amounts, and quantity slots (Teal: text-teal-700)
+ * - 'contrast': Negations, opposing pairs, or alternatives (Rose: text-grammar-contrast)
+ * - 'number': Numerals, amounts, and quantity slots (Teal: text-grammar-number)
  * - 'target': Core grammar particles, anchors, and standard targets (Brand blue: text-brand-primary)
  */
 
@@ -40,9 +40,9 @@ export function getGrammarSemanticRole(text: string): GrammarSemanticRole {
 export function getSemanticRoleClasses(role: GrammarSemanticRole): string {
   switch (role) {
     case 'contrast':
-      return 'text-rose-700';
+      return 'text-grammar-contrast';
     case 'number':
-      return 'text-teal-700';
+      return 'text-grammar-number';
     case 'target':
     default:
       return 'text-brand-primary';
@@ -52,9 +52,9 @@ export function getSemanticRoleClasses(role: GrammarSemanticRole): string {
 export function getSemanticRoleSoftBgClasses(role: GrammarSemanticRole): string {
   switch (role) {
     case 'contrast':
-      return 'hover:bg-rose-50 focus-visible:bg-rose-50 active:bg-rose-50';
+      return 'hover:bg-grammar-contrast/10 focus-visible:bg-grammar-contrast/10 active:bg-grammar-contrast/10';
     case 'number':
-      return 'hover:bg-teal-50 focus-visible:bg-teal-50 active:bg-teal-50';
+      return 'hover:bg-grammar-number/10 focus-visible:bg-grammar-number/10 active:bg-grammar-number/10';
     case 'target':
     default:
       return 'hover:bg-brand-primary-soft focus-visible:bg-brand-primary-soft active:bg-brand-primary-soft';

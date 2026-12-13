@@ -135,7 +135,7 @@ export function PeoplePanel({ panel }: { panel: Extract<SocialPanel, { kind: 'pe
       {panel.tab === 'chat' ? (!inbox || thread === 'class' ? <ChatThread /> : thread === 'add' ? <AddFriends online={classmates.filter(person => person.u !== me)} recent={recent} lesson={lesson} /> : threadPerson ? <DirectThread key={threadPerson.u} friend={threadPerson} /> : <ChatList />) : <>
         <div className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 custom-scrollbar">
           {!selected && rooms.map(room => <div key={room.code} className="flex items-center gap-3 border-b-2 border-ui-divider py-4 last:border-b-0">
-            <AvatarStack people={room.players.map(player => ({ name: player.name, color: socialColor(player.color), src: player.image }))} size="sm" />
+            <AvatarStack people={room.players.map(player => ({ name: player.name, color: socialColor(player.color), src: player.image }))} total={room.count} size="sm" />
             <span className="min-w-0 flex-1"><span className="block truncate text-base font-black text-ui-ink-strong">{room.host}’s room</span><span className="block truncate text-sm font-bold text-ui-muted">{describeSelection(room.selection)}</span></span>
             <ActionButton size="sm" loading={pending} loadingLabel="Join" onClick={() => { void joinRace(identity, room.code); }}>Join</ActionButton>
           </div>)}
@@ -256,12 +256,12 @@ export function ChallengePanel({ panel }: { panel: Extract<SocialPanel, { kind: 
             ? <EmptyNote>{recentRoom ? 'No other open rooms right now.' : 'No open rooms right now.'}</EmptyNote>
             : openRooms.map((room) => (
               <div key={room.code} className="flex items-center gap-3 border-b-2 border-ui-divider py-3.5 last:border-b-0">
-                <AvatarStack people={room.players.map((player) => ({ name: player.name, color: socialColor(player.color), src: player.image }))} size="md" />
+                <AvatarStack people={room.players.map((player) => ({ name: player.name, color: socialColor(player.color), src: player.image }))} total={room.count} size="md" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-base font-black text-ui-ink-strong">{room.host}’s room</span>
                   <span className="block truncate text-sm font-bold text-ui-muted">{describeSelection(room.selection)}</span>
                 </span>
-                <span className="text-xs font-black tabular-nums text-ui-muted-strong">{room.players.length}/4</span>
+                <span className="text-xs font-black tabular-nums text-ui-muted-strong">{room.count ?? room.players.length}/{MAX_PLAYERS}</span>
                 <ActionButton size="sm" loading={pending} loadingLabel="Join" onClick={() => { void joinRace(identity, room.code); }}>Join</ActionButton>
               </div>
             ))}

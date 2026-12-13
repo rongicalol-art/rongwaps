@@ -5,7 +5,7 @@
  */
 import { useAppStore } from '../../../store/useAppStore';
 import { COVER_PRESETS, GLOBAL_CHAT, type Activity, type ChatMessage, type LessonCount, type LobbyClientMessage, type Person } from '../../../../shared/lobby';
-import { applyRaceAction, enterRace, newRaceRoom, summarizeRoom, type RaceAction, type RaceRoomState, type RaceRoomSummary, type RaceSnapshot, type SocialColor } from '../../../../shared/quizRace';
+import { MAX_PLAYERS, applyRaceAction, enterRace, newRaceRoom, summarizeRoom, type RaceAction, type RaceRoomState, type RaceRoomSummary, type RaceSnapshot, type SocialColor } from '../../../../shared/quizRace';
 import type { connectRace } from '../../../services/socialService';
 import { deliver, setLobbyTransport } from '../lobbyController';
 import { USERNAME_CHANGE_DAYS, USERNAME_SEARCH_LIMIT } from '../../../../shared/username';
@@ -410,6 +410,11 @@ export const isSimulating = () => running;
 
 /** Debug buttons: make something happen now. */
 export const simulate = {
+  /** Fills my waiting room to the limit, a classmate every moment, to try a big room. */
+  fillRoom() {
+    const code = race?.room.code;
+    users.slice(0, MAX_PLAYERS - 1).forEach((user, index) => later(() => { if (race?.room.code === code) joinMyRoom(user); }, index * 150));
+  },
   invite() {
     const host = me.l !== null && othersIn(me.l).length ? pick(othersIn(me.l)) : pick(users);
     const room = simRoom(host, me.l);

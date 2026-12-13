@@ -1,6 +1,6 @@
 import { connectRace, leaveRaceRoom, type Identity } from '../../services/socialService';
 import { useAppStore } from '../../store/useAppStore';
-import { MAX_PLAYERS, ROOM_CODE, type RaceAction, type RaceFrame, type RaceSelection, type RaceSnapshot } from '../../../shared/quizRace';
+import { MAX_PLAYERS, ROOM_CODE, applyRaceCounts, type RaceAction, type RaceFrame, type RaceSelection, type RaceSnapshot } from '../../../shared/quizRace';
 import { PARTY_CHAT_KEY, lobby, partyChatOnScreen } from './lobbyController';
 import { CHAT_KEEP, GLOBAL_CHAT, UNREAD_CAP, chatText, type PartyChatClientMessage } from '../../../shared/lobby';
 
@@ -91,6 +91,9 @@ function dropSettings() {
   settings = null; sentSettings = '';
   if (serverRace) useAppStore.getState().setSocial({ race: serverRace });
 }
+/** My own answer counts over the room's: they show at once, and a room update that crossed my answer can't take them back. */
+const withMine = (race: RaceSnapshot, userId: string | null) => progress && userId
+  ? applyRaceCounts(race, { round: progress.round, players: [[userId, progress.answered, progress.correct, progress.total]] }) : race;
 const sameSettings = (state: RaceSnapshot, frame: NonNullable<typeof settings>) => state.round === frame.round && state.open === frame.open && JSON.stringify(state.selection) === JSON.stringify(frame.selection);
 
 function onState(state: RaceSnapshot, userId: string) {
@@ -114,6 +117,7 @@ function onState(state: RaceSnapshot, userId: string) {
   if (settings) state = { ...state, selection: settings.selection, open: settings.open };
   if (before && JSON.stringify(before.selection) === JSON.stringify(state.selection)) state = { ...state, selection: before.selection };
   if (before?.round !== state.round) { progress = null; sentProgress = ''; }
+  state = withMine(state, userId);
   store.setSocial({ race: state, socialMe: userId, racePending: false, ...(before ? {} : { socialPanel: null, socialInvite: null }) });
   saveRecentRoom(userId, state.code);
   remember(state.code);
@@ -158,6 +162,12 @@ async function open(identity: Identity, target: Parameters<typeof connectRace>[1
           if (status === 'off') clearRace(false);
         },
         onError: message => { if (version !== generation) return; dropSettings(); useAppStore.getState().showFeedbackToast(message); },
+        onCounts: counts => {
+          if (version !== generation) return;
+          const store = useAppStore.getState();
+          const next = store.race && applyRaceCounts(store.race, counts);
+          if (next && next !== store.race) store.setSocial({ race: next });
+        },
         onChat: message => {
           if (version !== generation) return;
           const store = useAppStore.getState();
@@ -276,6 +286,9 @@ export function reportRaceProgress(answered: number, total: number, correct: num
   const race = useAppStore.getState().race;
   if (!race) return;
   progress = { type: 'progress', round: race.round, answered, total, correct, reviewComplete };
+  const store = useAppStore.getState();
+  const next = withMine(race, store.socialMe);
+  if (next !== race) store.setSocial({ race: next });
   replayProgress();
 }
 function clearRace(notifyServer: boolean) {

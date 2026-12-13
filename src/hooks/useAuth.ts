@@ -5,11 +5,14 @@ import { authService } from '../services/authService';
 import { getSupabase } from '../services/supabaseClient';
 import { useAppStore, UserSnapshot } from '../store/useAppStore';
 import { saveToCloudNow } from '../utils/sync/cloudSaveNow';
+import { isKnownSignedOut } from '../utils/browser/savedSignIn';
 
 let globalUser: User | null = null;
 let globalHasFullCourseAccess = false;
 let globalNeedsAgeCheck = false;
-let globalIsLoading = true;
+// A visitor with no saved sign-in is signed out for certain, so the landing page and its sign-in button
+// do not wait for the sign-in library to download and say so. Everyone else waits for the check.
+let globalIsLoading = !isKnownSignedOut();
 const listeners = new Set<() => void>();
 
 // Safety net: if Supabase never responds, stop blocking the app 3s after its library is ready.

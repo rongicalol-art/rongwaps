@@ -23,10 +23,19 @@ function sentenceKind(id: string): SentenceKind {
   return KIND_BY_PREFIX[id.slice(id.lastIndexOf('-') + 1, id.lastIndexOf('-') + 2)] ?? 'example';
 }
 
-/** The records in these `book:lesson:part` keys, in book order (dialogue, Reading, examples), each sentence once. Without `includeReadings`, only the lessons' authored examples. */
+/**
+ * The records in these `book:lesson:part` keys, in book order (dialogue, Reading, examples), each sentence once.
+ * Without `includeReadings`, only the lessons' authored examples.
+ *
+ * A word's own examples are numbered from its card (`…-E01`), and so are the course records, so two different
+ * sentences can arrive under one id. The screen opens, marks and lists sentences by id: the later one gets its own.
+ */
 export function buildLessonSentences(records: readonly CourseExampleRecord[], parts: ReadonlySet<string>, includeReadings = false): LessonSentence[] {
   const seen = new Set<string>();
+  const ids = new Set<string>();
   const block = (id: string) => id.slice(id.lastIndexOf('-'));
+  /** The same sentence with or without a space between its speakers is one sentence. */
+  const text = (record: CourseExampleRecord) => record.traditional.replace(/\s+/g, '');
   return records
     .filter((record) => parts.has(`${record.bookId}:${record.lessonId}:${record.partId}`))
     .map((record) => ({ record, kind: sentenceKind(record.id) }))
@@ -37,7 +46,13 @@ export function buildLessonSentences(records: readonly CourseExampleRecord[], pa
       || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind)
       || block(a.record.id).localeCompare(block(b.record.id))
       || a.record.id.localeCompare(b.record.id))
-    .filter(({ record }) => !seen.has(record.traditional) && Boolean(seen.add(record.traditional)));
+    .filter(({ record }) => !seen.has(text(record)) && Boolean(seen.add(text(record))))
+    .map((sentence) => {
+      let id = sentence.record.id;
+      for (let copy = 2; ids.has(id); copy += 1) id = `${sentence.record.id}~${copy}`;
+      ids.add(id);
+      return id === sentence.record.id ? sentence : { ...sentence, record: { ...sentence.record, id } };
+    });
 }
 
 /**
