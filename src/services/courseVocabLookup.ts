@@ -38,6 +38,15 @@ export async function getCourseVocabLookupMap(): Promise<Map<string, Flashcard>>
 
 const bookLookups = new Map<string, Map<string, Flashcard>>();
 /**
+ * Starts loading the word index and the books these words are in, so a `getCourseVocabForBooksOf` of the same words
+ * (plus their other written forms, known later) shares the downloads instead of starting them after other lookups.
+ */
+export function warmCourseVocabFor(words: readonly (string | undefined)[]): void {
+  if (courseVocabByWordMap || !words.length) return;
+  fetchCourseWordBooks().then(index => fetchVocabularyBooks(courseWordBookIds(index, words))).catch(() => undefined);
+}
+
+/**
  * The course lookup map for these words (saved words, own cards, word-building tiles), built from only the books
  * they appear in, so it answers them as the all-book map would. Without the word index (offline), every book; empty
  * when nothing loads (the words then go without course recordings).
