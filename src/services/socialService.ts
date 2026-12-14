@@ -1,5 +1,5 @@
 import { authService } from './authService';
-import { LOBBY_FULL_ERROR, SOCIAL_FRAME_BYTES, type LobbyClientMessage, type LobbyServerMessage, type PartyChatClientMessage, type PartyChatServerMessage } from '../../shared/lobby';
+import { LOBBY_FULL_ERROR, SOCIAL_FRAME_BYTES, type LobbyClientMessage, type LobbyServerMessage, type PartyChatClientMessage, type PartyChatServerMessage, type RacePhotoMessage } from '../../shared/lobby';
 import { COUNTS_PROTOCOL, type RaceCounts, type RaceFrame, type RaceSelection, type RaceSnapshot } from '../../shared/quizRace';
 
 export type SocialStatus = 'off' | 'connecting' | 'live' | 'reconnecting';
@@ -164,13 +164,13 @@ export async function leaveRaceRoom(code: string) { await request(`/rooms/${code
 export async function connectRace(identity: Identity, target: { code: string } | { selection: RaceSelection; open: boolean }, handlers: {
   onState: (state: RaceSnapshot, userId: string) => void; onStatus: (status: SocialStatus) => void; onError: (message: string) => void;
   onChat?: (message: PartyChatServerMessage) => void; onCounts?: (counts: RaceCounts) => void;
-}, signal?: AbortSignal): Promise<Socket<RaceFrame | PartyChatClientMessage> & { code: string }> {
+}, signal?: AbortSignal): Promise<Socket<RaceFrame | PartyChatClientMessage | RacePhotoMessage> & { code: string }> {
   let code = 'code' in target ? target.code : '';
   let userId = '';
   const first = await ticket(code ? `/rooms/${code}` : '/rooms', { ...identity, ...('code' in target ? {} : target) }, signal);
   code = first.code || code;
   let firstUsed = false;
-  const socket = reconnecting<PartyChatServerMessage | { type: 'state'; state: RaceSnapshot } | RaceCounts | { type: 'error'; error: string }, RaceFrame | PartyChatClientMessage>({
+  const socket = reconnecting<PartyChatServerMessage | { type: 'state'; state: RaceSnapshot } | RaceCounts | { type: 'error'; error: string }, RaceFrame | PartyChatClientMessage | RacePhotoMessage>({
     path: () => `/rooms/${code}/socket`, protocol: 'quiz-race', also: [COUNTS_PROTOCOL],
     issue: async abort => {
       if (!firstUsed) { firstUsed = true; return first; }

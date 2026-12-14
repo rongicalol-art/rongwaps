@@ -839,6 +839,30 @@ try {
   assert.equal(bigHost.state.players.find(player=>player.id==='big-5').answered,3,'a finish sends the whole room with everyone\'s latest counts');
   for (const [index, player] of bigPlayers.entries()) { player.socket.close(1000,'Done.'); await post(`/rooms/${big.code}/leave`,`big-${index}`); }
 
+  // An uploaded photo is a signed link that expires in an hour: a player renews their own, and party chat history
+  // shows the current one. Someone else's upload is ignored; no image removes it.
+  {
+    const photo = (uid, token) => `${supabase}/storage/v1/object/sign/profile-media/${uid}/avatar.webp?token=${token}`;
+    const made = await post('/rooms', 'photo-host', { selection: { lessons: { 1: [1] }, types: [] }, open: false, image: photo('photo-host', 'old') });
+    const host = await open(`/rooms/${made.code}/socket`, 'quiz-race', made.ticket);
+    const guest = await open(`/rooms/${made.code}/socket`, 'quiz-race', (await post(`/rooms/${made.code}`, 'photo-guest')).ticket);
+    const seatImage = client => client.state?.players.find(player => player.id === 'photo-host')?.image;
+    await until(() => seatImage(guest) === photo('photo-host', 'old') && guest.state.players.length === 2);
+    send(host, { type: 'chat', text: 'Old photo line' });
+    await until(() => guest.frames.some(frame => frame.type === 'chat-message' && frame.message.i === photo('photo-host', 'old')));
+    send(host, { type: 'photo', image: photo('photo-guest', 'borrowed') });
+    send(host, { type: 'photo', image: photo('photo-host', 'new') });
+    await until(() => seatImage(guest) === photo('photo-host', 'new'));
+    assert.ok(!guest.state.players.some(player => player.image?.includes('borrowed')), 'another learner’s upload is ignored');
+    const later = await open(`/rooms/${made.code}/socket`, 'quiz-race', (await post(`/rooms/${made.code}`, 'photo-guest')).ticket);
+    await until(() => later.frames.some(frame => frame.type === 'chat-history'));
+    assert.equal(later.frames.find(frame => frame.type === 'chat-history').messages.find(line => line.t === 'Old photo line').i, photo('photo-host', 'new'), 'history uses the current photo');
+    send(host, { type: 'photo' });
+    await until(() => later.state && seatImage(later) === undefined);
+    assert.deepEqual([...host.errors, ...guest.errors, ...later.errors], [], 'photo updates raise no errors');
+    for (const client of [host, guest, later]) client.socket.close();
+  }
+
   // Creation quota survives room cleanup; a retry reuses the existing room instead of spending another slot.
   for(let attempt=0;attempt<5;attempt++) {
     const limited=await post('/rooms','quota-user',{selection:{lessons:{1:[1]},types:[]},open:false});
