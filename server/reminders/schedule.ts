@@ -170,7 +170,7 @@ export async function registerDevice(kv: ReminderKV, userId: string, device: Pus
   const dropped = devices.splice(0, Math.max(0, devices.length - DEVICE_LIMIT));
   await forgetDevices(kv, userId, dropped);
   await kv.put(`e:${device.endpoint}`, userId);
-  await save(kv, userId, { devices, plan, updatedAt: now, writtenAt: options.writtenAt, hour: options.hour ?? previous?.hour, retry: previous?.retry, next: 0 }, previous);
+  await save(kv, userId, { devices, plan, updatedAt: now, writtenAt: options.writtenAt, hour: options.hour ?? previous?.hour, retry: undefined, next: 0 }, previous);
   return devices.length;
 }
 
@@ -196,7 +196,8 @@ export async function updatePlan(kv: ReminderKV, userId: string, plan: ReminderM
   if (options.writtenAt < (previous.writtenAt ?? 0)) return { devices, saved: false };
   const ownDevice = Boolean(options.endpoint && previous.devices.some((device) => device.endpoint === options.endpoint));
   if (!ownDevice && previous.hour !== undefined && options.hour !== previous.hour) return { devices, saved: false, hour: previous.hour };
-  await save(kv, userId, { ...previous, plan, updatedAt: now, writtenAt: options.writtenAt, hour: ownDevice ? options.hour ?? previous.hour : previous.hour }, previous);
+  // A new plan knows more than a failed send waiting for its second try (the learner may have studied since).
+  await save(kv, userId, { ...previous, plan, updatedAt: now, writtenAt: options.writtenAt, hour: ownDevice ? options.hour ?? previous.hour : previous.hour, retry: undefined }, previous);
   return { devices, saved: true };
 }
 
@@ -213,7 +214,7 @@ export function reminderPayload(message: ReminderMessage): string {
   return JSON.stringify({ title: message.title, body: message.body, url: '/?review=daily' });
 }
 
-type Job = { userId: string; endpoints: string[]; message: ReminderMessage; retry: boolean };
+type Job = { userId: string; endpoints: string[]; message: ReminderMessage; retry: boolean; writtenAt?: number };
 
 /**
  * Sends what is due and forgets learners whose apps went quiet. A learner's state is saved before anything is sent,
@@ -241,7 +242,7 @@ export async function sendDue(kv: ReminderKV, now: number, deliver: Deliver): Pr
     // Only the latest one, and not hours late: never a pile of old reminders at once.
     const message = ready.at(-1);
     if (message && now - message.at <= LATE_MS) {
-      jobs.push({ userId, endpoints: account.devices.map((device) => device.endpoint), message, retry: false });
+      jobs.push({ userId, endpoints: account.devices.map((device) => device.endpoint), message, retry: false, writtenAt: account.writtenAt });
       budget -= account.devices.length;
     } else if (retry) {
       jobs.push({ userId, endpoints: retry.endpoints, message: retry.message, retry: true });
@@ -264,7 +265,8 @@ export async function sendDue(kv: ReminderKV, now: number, deliver: Deliver): Pr
     }
     if (failed.length && !job.retry && now + RETRY_MS - job.message.at <= LATE_MS) {
       const latest = await kv.get<Account>(`u:${job.userId}`);
-      if (latest) await save(kv, job.userId, { ...latest, retry: { at: now + RETRY_MS, message: job.message, endpoints: failed } }, latest);
+      // Not when a new plan arrived while this one was sending: it knows more (the learner may have studied).
+      if (latest && latest.writtenAt === job.writtenAt) await save(kv, job.userId, { ...latest, retry: { at: now + RETRY_MS, message: job.message, endpoints: failed } }, latest);
     }
   }
   return { sent, more: more || due.size === SENDS_PER_RUN };
