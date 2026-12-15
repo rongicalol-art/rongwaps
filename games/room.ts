@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { advanceRace, applyRaceAction, DISCONNECT_GRACE_MS, enterRace, normalizeQuizTypes, parseRaceAction, raceTally, socialColor, summarizeRoom, COUNTS_PROTOCOL, type RaceCounts, type RaceRoomState, type RaceTally, type RaceSnapshot } from '../shared/quizRace';
+import { advanceRace, applyRaceAction, DISCONNECT_GRACE_MS, enterRace, normalizeQuizTypes, parseRaceAction, raceTally, socialColor, socialImage, summarizeRoom, COUNTS_PROTOCOL, type RaceCounts, type RaceRoomState, type RaceTally, type RaceSnapshot } from '../shared/quizRace';
 import { CHAT_KEEP, CHAT_TTL_MS, DAILY_LIMIT_ERROR, GLOBAL_CHAT, SOCIAL_FRAME_BYTES, chatDailyFull, chatText, nextChatRate, mentionIds, type ChatMessage, type ChatRate, type PartyChatServerMessage, type MentionNotice } from '../shared/lobby';
 import { maskChat } from '../shared/nameFilter';
 import { SOCIAL_BANNED_ERROR, SOCIAL_PAUSED_ERROR, socialBanned, socialPaused } from './access';
@@ -145,9 +145,29 @@ export class GameRoom extends DurableObject<Env> {
     return pairs;
   }
 
-  private chatHistory(viewer: string, pairs: Set<string>): ChatMessage[] {
+  /** A line shows its writer's current photo while they're in the room: the link saved with it expires after an hour. */
+  private chatHistory(room: RaceRoomState, viewer: string, pairs: Set<string>): ChatMessage[] {
+    const seated = new Map(room.players.filter(player => !player.left).map(player => [player.id, player.image]));
     return this.ctx.storage.sql.exec<{ id: number; data: string }>('SELECT id,data FROM room_chat WHERE ts>=? ORDER BY id DESC LIMIT ?', Date.now() - CHAT_TTL_MS, CHAT_KEEP)
-      .toArray().reverse().map(row => ({ ...JSON.parse(row.data) as ChatMessage, id: row.id })).filter(line => !pairs.has(`${viewer}|${line.u}`));
+      .toArray().reverse().map(row => {
+        const { i: saved, ...line } = JSON.parse(row.data) as ChatMessage;
+        const image = seated.has(line.u) ? seated.get(line.u) : saved;
+        return { ...line, ...(image ? { i: image } : {}), id: row.id };
+      }).filter(line => !pairs.has(`${viewer}|${line.u}`));
+  }
+
+  /**
+   * A player's app sends its own photo link again before the signed link expires (an hour), so seats, the room
+   * listing and party chat keep showing it. Only an upload in the player's own folder, or none; anything else is ignored.
+   */
+  private photo(room: RaceRoomState, userId: string, data: Record<string, unknown>): boolean {
+    if (data.type !== 'photo') return false;
+    const player = room.players.find(entry => entry.id === userId && !entry.left);
+    const image = data.image === undefined ? undefined : socialImage(data.image, this.env.SUPABASE_URL, 'avatar', { uid: userId });
+    if (!player || (data.image !== undefined && !image) || player.image === image) return true;
+    player.image = image;
+    this.commit(room);
+    return true;
   }
 
   private async chat(room: RaceRoomState, userId: string, data: Record<string, unknown>, now: number): Promise<boolean> {
@@ -401,7 +421,7 @@ export class GameRoom extends DurableObject<Env> {
     server.serializeAttachment({ userId: entry.user_id, activeAt: Date.now(), tokens: 20, updatedAt: Date.now(), authUntil: entry.auth_until, ...(protocols.includes(COUNTS_PROTOCOL) ? { counts: true } : {}) } satisfies Attachment);
     player.disconnectedAt = null;
     this.commit(current);
-    server.send(JSON.stringify({ type: 'chat-history', code: current.code, messages: this.chatHistory(entry.user_id, await this.blockPairs(current)) } satisfies PartyChatServerMessage));
+    server.send(JSON.stringify({ type: 'chat-history', code: current.code, messages: this.chatHistory(current, entry.user_id, await this.blockPairs(current)) } satisfies PartyChatServerMessage));
     await this.schedule(current);
     return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': 'quiz-race' } });
   }
@@ -427,6 +447,7 @@ export class GameRoom extends DurableObject<Env> {
         if (JSON.stringify(room) !== before) this.commit(room);
         if (await this.chat(room, att.userId, data as Record<string, unknown>, now)) return;
       }
+      if (data && typeof data === 'object' && this.photo(room, att.userId, data as Record<string, unknown>)) return;
       const action = parseRaceAction(data);
       if (action.type === 'leave') { await this.exit(att.userId); return; }
       const before = JSON.stringify(room);
