@@ -1,5 +1,6 @@
 import type { Context } from '../env';
 import { json, PRIVATE, readJson } from '../respond';
+import { getUser } from '../supabase';
 import { isUsableKey, parseDevice, parsePlan } from './schedule';
 import { reminderStore, vapidFor } from './store';
 
@@ -24,9 +25,10 @@ const optionalEndpoint = (value: unknown) => (value === undefined ? undefined : 
  * POST /api/reminders: `{ device?, plan, hour?, writtenAt?, endpoint? }`. With `device` this browser starts reminding
  * the learner at `hour`; without, the learner's plan is replaced (after studying, or on opening the app). The answer
  * says how many devices remind the learner, whether the plan was kept, and the learner's hour when it was refused for
- * being written for another.
+ * being written for another. Starting a device asks Supabase that the account still exists: a session stays valid for up
+ * to an hour after the account is deleted, and a second phone must not start reminding a deleted account again.
  */
-export async function saveReminders(context: Context, request: Request, user: { userId: string }): Promise<Response> {
+export async function saveReminders(context: Context, request: Request, user: { userId: string; token: string }): Promise<Response> {
   const body = await readJson(request);
   if (!isObject(body)) return INVALID();
   const now = Date.now();
@@ -39,6 +41,7 @@ export async function saveReminders(context: Context, request: Request, user: { 
   if (device && !await isUsableKey(device)) return INVALID();
   try {
     if (device && !await vapidFor(context.env)) return json({ error: NOT_SET_UP }, 503, PRIVATE);
+    if (device && (await getUser(context.env, user.token))?.id !== user.userId) return json({ error: 'Unauthorized' }, 401, PRIVATE);
     const result = await reminderStore(context.env, device
       ? { op: 'register', userId: user.userId, device, plan, options: { writtenAt, hour } }
       : { op: 'plan', userId: user.userId, plan, options: { writtenAt, hour, endpoint } });
