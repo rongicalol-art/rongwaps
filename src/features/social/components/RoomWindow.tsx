@@ -98,6 +98,11 @@ function WordsSheet({ selection, onChange, onClose }: { selection: RaceSelection
   );
 }
 
+/** A classmate's seat as a screen reader hears it: the button's label replaces the crown and Host / Offline text. */
+function seatLabel(name: string, online: boolean, hosting: boolean) {
+  return `${name}${hosting ? ', host' : ''}${online ? '' : ', offline'}: options`;
+}
+
 /** A seat's options: a classmate's profile, and Remove for the host before a round. */
 function SeatSheet({ player, canRemove, onClose }: { player: RacePlayer; canRemove: boolean; onClose: () => void }) {
   const online = useAppStore((state) => state.race?.connected.includes(player.id) ?? false);
@@ -239,15 +244,17 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
                   {present.map((player) => {
                     const mine = player.id === me;
                     const online = race.connected.includes(player.id);
+                    const hosting = player.id === race.hostId;
                     const body = <>
                       <Avatar name={player.name} color={socialColor(player.color)} size="xl" src={mine ? myPhoto : player.image} live={online} className={online ? '' : 'opacity-50'} />
                       <span className={`flex max-w-full items-center gap-0.5 px-0.5 text-xs font-black ${online ? 'text-ui-ink-strong' : 'text-ui-muted'}`}>
-                        {player.id === race.hostId && <AppIcon name="crown" size={12} className="shrink-0 text-brand-primary-text" />}
+                        {hosting && <AppIcon name="crown" size={12} className="shrink-0 text-brand-primary-text" />}
                         <span className="truncate">{mine ? 'You' : player.name}</span>
+                        {hosting && <span className="sr-only">, host</span>}
                       </span>
                     </>;
                     return mine ? <div key={player.id} className="flex min-w-0 flex-col items-center gap-1.5 py-1">{body}</div> : (
-                      <button key={player.id} type="button" onClick={() => setSeat(player.id)} aria-label={`${player.name}${online ? '' : ', offline'}: options`}
+                      <button key={player.id} type="button" onClick={() => setSeat(player.id)} aria-label={seatLabel(player.name, online, hosting)}
                         className="flex min-w-0 flex-col items-center gap-1.5 rounded-compact py-1 outline-none hover:bg-ui-hover focus-ring-inline">{body}</button>
                     );
                   })}
@@ -286,7 +293,7 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
                   return mine ? (
                     <div key={player.id} className="flex min-h-[8.5rem] min-w-0 flex-col items-center justify-center gap-1.5 rounded-control border-2 border-b-[5px] border-ui-border bg-ui-surface">{body}</div>
                   ) : (
-                    <ActionButton key={player.id} variant="secondary" fullWidth onClick={() => setSeat(player.id)} aria-label={`${player.name}: options`}
+                    <ActionButton key={player.id} variant="secondary" fullWidth onClick={() => setSeat(player.id)} aria-label={seatLabel(player.name, online, hosting)}
                       className="min-h-[8.5rem] min-w-0 flex-col gap-1.5 !px-1 normal-case tracking-normal">{body}</ActionButton>
                   );
                 })}

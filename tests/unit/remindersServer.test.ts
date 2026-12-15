@@ -164,6 +164,28 @@ test('a push service that fails for a moment gets one more try, only for the dev
   assert.equal(await nextEventAt(kv), NOW + KEEP_MS);
 });
 
+test('a new plan drops a failed message waiting for its second try (the learner may have studied since)', async () => {
+  const kv = memoryStore();
+  const sent: string[] = [];
+  await register(kv, 'mia', 1, [message(NOW + HOUR), message(NOW + DAY + HOUR)]);
+  await sendDue(kv, NOW + HOUR, async () => 503);
+  assert.equal(await nextEventAt(kv), NOW + HOUR + RETRY_MS);
+  // Five minutes later the learner studies, and the app sends a plan that starts tomorrow.
+  assert.equal((await updatePlan(kv, 'mia', [message(NOW + DAY + HOUR)], NOW + HOUR + 5 * 60_000, at(NOW + HOUR + 5 * 60_000))).saved, true);
+  await sendDue(kv, NOW + HOUR + RETRY_MS, async (device) => { sent.push(device.endpoint); return 201; });
+  assert.deepEqual(sent, [], 'no second try of tonight\'s message');
+  assert.equal(await nextEventAt(kv), NOW + DAY + HOUR);
+
+  // The same while the failing send is still in flight: the new plan lands first, so no retry is kept.
+  const racing = memoryStore();
+  await register(racing, 'mia', 1, [message(NOW + HOUR), message(NOW + DAY + HOUR)]);
+  await sendDue(racing, NOW + HOUR, async () => {
+    await updatePlan(racing, 'mia', [message(NOW + DAY + HOUR)], NOW + HOUR, at(NOW + HOUR + 1));
+    return 503;
+  });
+  assert.equal(await nextEventAt(racing), NOW + DAY + HOUR);
+});
+
 test('a device turned off while a run is sending gets nothing', async () => {
   const kv = memoryStore();
   const sent: string[] = [];
@@ -262,4 +284,32 @@ test('the API: a public key, then signed-in learners save and remove their own r
   assert.deepEqual(await (await call('POST', '/api/reminders', { plan, hour: 20 })).json(), { ok: true, devices: 1, saved: true });
   assert.equal((await call('POST', '/api/reminders/remove', { endpoint: json.endpoint })).status, 200);
   assert.deepEqual(await (await call('POST', '/api/reminders', { plan, hour: 20 })).json(), { ok: true, devices: 0, saved: false });
+});
+
+test('a deleted account, still signed in on another phone, cannot start reminders again', async (t) => {
+  resetAuthState();
+  resetLocalReminders();
+  const SUPABASE = 'https://database.test';
+  const env: Context['env'] = { SUPABASE_URL: SUPABASE, SUPABASE_ANON_KEY: 'fixture-anon', VAPID_PRIVATE_KEY: (await vapidKey()).secret };
+  const context: Context = { env, report: () => {} };
+  let deleted = false;
+  t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url === `${SUPABASE}/auth/v1/user`) return deleted ? Response.json({}, { status: 403 }) : Response.json({ id: 'mia' });
+    if (url === `${SUPABASE}/rest/v1/rpc/has_beta_access`) return Response.json(true);
+    throw new Error(`unexpected fetch ${url}`);
+  });
+  const call = (body: unknown) => handle(new Request('https://app.test/api/reminders', {
+    method: 'POST', headers: { Authorization: 'Bearer legacy-mia', 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  }), context);
+  const { json } = await browser();
+  const plan = [{ at: Date.now() + HOUR, title: 'Keep your 5-day streak', body: 'One short review keeps it going.' }];
+  assert.deepEqual(await (await call({ plan, hour: 20 })).json(), { ok: true, devices: 0, saved: false }, 'the session is checked once and trusted for a while');
+  deleted = true;
+  assert.equal((await call({ device: json, plan, hour: 20 })).status, 401);
+  assert.deepEqual(await (await call({ plan, hour: 20 })).json(), { ok: true, devices: 0, saved: false }, 'nothing was stored');
+});
+
+test('a broken signing key never shows any of itself in the error', async () => {
+  await assert.rejects(importVapid('Bx8kQ2Zp-SECRETSECRET', 'mailto:x@example.test'), (error: Error) => !error.message.includes('Bx8k') && /P-256/.test(error.message));
 });

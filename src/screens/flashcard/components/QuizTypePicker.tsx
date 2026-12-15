@@ -132,6 +132,8 @@ export function QuizTypePicker({ entrance, deck, onStart, startRef, summary }: Q
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== ' ' && event.key !== 'Enter') return;
+      // Covered by another screen (the streak moment when leaving): its keys aren't ours.
+      if (rootRef.current?.closest('[inert]')) return;
       if (event.target instanceof HTMLElement && event.target.closest('button')) return;
       event.preventDefault();
       if (!event.repeat) startNow.current();

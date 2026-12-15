@@ -44,7 +44,9 @@ function concat(...parts: Uint8Array[]): Uint8Array<ArrayBuffer> {
 
 /** The private key is a P-256 JWK (the Worker secret VAPID_PRIVATE_KEY, made by `npm run reminders:keys`). */
 export async function importVapid(privateJwk: string, subject: string): Promise<Vapid> {
-  const jwk = JSON.parse(privateJwk) as JsonWebKey;
+  let jwk: JsonWebKey;
+  // Never let the parse error through: its message quotes the secret's first characters (and reaches Sentry).
+  try { jwk = JSON.parse(privateJwk) as JsonWebKey; } catch { throw new Error('VAPID_PRIVATE_KEY is not a P-256 private key (JWK)'); }
   if (jwk.kty !== 'EC' || jwk.crv !== 'P-256' || !jwk.x || !jwk.y || !jwk.d) throw new Error('VAPID_PRIVATE_KEY is not a P-256 private key');
   const privateKey = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: jwk.x, y: jwk.y, d: jwk.d }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   return { publicKey: toBase64Url(concat(new Uint8Array([4]), fromBase64Url(jwk.x), fromBase64Url(jwk.y))), privateKey, subject };

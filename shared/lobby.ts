@@ -64,6 +64,8 @@ export function nextChatRate(previous: ChatRate | null, text: string, now: numbe
 }
 
 export type PartyChatClientMessage = { type: 'chat'; text: string; mentions?: string[] } | { type: 'chat-report'; id: number };
+/** A room player's own photo link, sent again before the signed link expires; no `image` removes it. */
+export type RacePhotoMessage = { type: 'photo'; image?: string };
 export type PartyChatServerMessage =
   | { type: 'chat-history'; code: string; messages: ChatMessage[] }
   | { type: 'chat-message'; code: string; message: ChatMessage };

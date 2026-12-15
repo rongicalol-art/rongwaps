@@ -267,6 +267,11 @@ const connectSim: typeof connectRace = async (_identity, target, handlers) => {
     code,
     send: (action) => {
       if (action.type === 'chat-report') return true;
+      if (action.type === 'photo') {
+        const me = room.players.find(player => player.id === ME);
+        if (me) { me.image = action.image; broadcast(); }
+        return true;
+      }
       if (action.type === 'chat') {
         const line: ChatMessage = { id: nextId++, l: 0, u: ME, n: myName(), c: useAppStore.getState().avatarColor, t: action.text, ts: Date.now() };
         handlers.onChat?.({ type: 'chat-message', code, message: line });
