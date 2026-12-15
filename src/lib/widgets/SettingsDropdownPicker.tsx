@@ -49,7 +49,8 @@ export function SettingsDropdownPicker<T extends string>({
         renderTrigger={(triggerProps) => (
           <button
             {...triggerProps}
-            aria-label={ariaLabel}
+            // The label replaces the button's text, so it carries the chosen option too.
+            aria-label={current ? `${ariaLabel}: ${current.label}` : ariaLabel}
             className="flex w-full items-center justify-between gap-3 rounded-control border-2 border-ui-border border-b-[length:var(--depth-md)] bg-ui-surface px-4 py-2.5 outline-none transition-[background-color,border-color] hover:bg-ui-hover focus-ring active:scale-[0.99]"
           >
             <span className="truncate text-sm font-black uppercase tracking-widest text-ui-muted-strong">
