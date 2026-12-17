@@ -347,6 +347,7 @@ const PERSISTED_ARRAY_KEYS = [
   'readReadingIds',
   'studyDays',
   'legacyDoneBooks',
+  'startHereCompletedLessons',
 ] as const;
 
 /** Persisted slice fields whose runtime shape is a plain record. */
