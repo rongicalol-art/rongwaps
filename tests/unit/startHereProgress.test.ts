@@ -30,7 +30,7 @@ test('Start Here completion is ordered, idempotent and resettable', () => {
 });
 
 test('Start Here merges lesson completion by union and Ready check success by OR', () => {
-  const base = { readReadingIds: [], lessonDoneMarks: {} };
+  const base = { readReadingIds: [], lessonDoneMarks: {}, studyDays: [] };
   const local = { ...base, startHereCompletedLessons: [2, 7], startHerePassed: false };
   const remote = { startHereCompletedLessons: [24, 2, 4, 4, 0, 25, 3.5, '6', null], startHerePassed: true };
   const merged = mergeLessonProgress(local, remote);

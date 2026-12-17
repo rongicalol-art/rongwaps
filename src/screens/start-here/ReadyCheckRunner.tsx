@@ -90,8 +90,12 @@ export function ReadyCheckRunner({
           pctLabel="First try"
           seconds={Math.max(1, Math.round((Date.now() - startedAt.current) / 1000))}
           onContinue={passed ? onGoToLesson1 : onExitOverview}
-          reviewLabel={firstMissedPart ? `Brush up Part ${firstMissedPart}` : undefined}
-          onReviewMissed={!passed && firstMissedPart && onReviewPart ? () => onReviewPart(firstMissedPart) : undefined}
+          nextStep={!passed && firstMissedPart && onReviewPart ? {
+            icon: 'tonesPractice',
+            title: `Brush up Part ${firstMissedPart}`,
+            line: 'Go over the part you missed',
+            onSelect: () => onReviewPart(firstMissedPart),
+          } : null}
         />
       </div>
     );

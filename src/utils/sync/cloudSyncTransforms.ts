@@ -60,7 +60,9 @@ export type CloudMetadataPayload = ProfileSettings & {
   selectedLessons: number[];
   selectedBooks: number[];
   // Lesson progress rides in `grammarProgress`: the server's progress reset already clears that key.
-  grammarProgress: GrammarProgress & Omit<LessonProgress, 'studyDays'> & Partial<Pick<LessonProgress, 'studyDays'> & LessonTestProgress>;
+  grammarProgress: GrammarProgress
+    & Omit<LessonProgress, 'studyDays' | 'startHereCompletedLessons' | 'startHerePassed'>
+    & Partial<Pick<LessonProgress, 'studyDays' | 'startHereCompletedLessons' | 'startHerePassed'> & LessonTestProgress>;
 };
 
 const METADATA_KEYS = [
