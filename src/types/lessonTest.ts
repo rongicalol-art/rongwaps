@@ -7,6 +7,7 @@ import type { SentenceAudio } from './grammarPractice';
  */
 
 export type LessonTestPart = 'listening' | 'reading';
+export type LessonTestMode = 'both' | LessonTestPart;
 export type LessonTestBand = 'A' | 'B';
 
 /** Chinese text with its reading and meaning (shown after the test, in the Fix round). */
@@ -74,6 +75,8 @@ export interface LessonTestQuestion {
 interface ItemBase {
   id: string;
   questions: LessonTestQuestion[];
+  /** Set by the export (pack only): the content fingerprint the anonymous answer counts are kept under. */
+  edition?: string;
 }
 
 /** Hear a sentence (or a short exchange), pick one of three pictures. TOCFL Novice 聽力 1 / Band A 問答理解. */
@@ -148,6 +151,11 @@ export interface ReadingItem extends ItemBase {
   format: 'message' | 'notice' | 'passage' | 'table';
   title?: TestText;
   text: TestText;
+  /** The text printed as the real object (a poster, a sign, a timetable), as TOCFL prints its realia. The test
+   *  shows the picture; the booklet and the Fix round's Script still read `title` and `text`. */
+  picture?: string;
+  /** What the picture shows, for screen readers (its writing follows from `title` and `text`). */
+  alt?: string;
 }
 
 export type LessonTestItem =
@@ -186,7 +194,16 @@ export interface LessonTestSounds {
   letters?: Partial<Record<'A' | 'B' | 'C' | 'D', SentenceAudio>>;
 }
 
-/** One book's pack. */
+/** One lesson's test, with the shared clips: what a lesson window loads (`lesson-tests/book-N/lessonNN.json`). */
+export interface LessonTestFile {
+  schemaVersion: 1;
+  bookId: number;
+  lessonId: number;
+  sounds: LessonTestSounds;
+  lesson: LessonTestLesson;
+}
+
+/** One book's pack: every lesson at once, for tools and the mock test's question pool. */
 export interface LessonTestPack {
   schemaVersion: 1;
   bookId: number;

@@ -1,25 +1,26 @@
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence } from 'motion/react';
-import { ActionButton, AppIcon, Drawer, PlayfulNavIcon, WorkspaceWindow, type PlayfulNavIconName } from '../../../lib/widgets';
+import { ActionButton, AppIcon, Drawer, PlayfulNavIcon, WorkspaceWindow } from '../../../lib/widgets';
 import { prepareGrammarOpen, prepareReadingOpen } from '../../../app/studyLaunch';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useModalFocus } from '../../../hooks/useModalFocus';
 import type { ActivityType, CourseLessonProgress } from '../../../types/models';
 import { getEnglishLessonTitle } from '../../../utils/lesson/lessonTitle';
-import { preloadPracticeChunks, prefetchPractice, preparePracticeLaunch, type PracticeIntent } from '../../activities';
+import { PRACTICE_MODE_ORDER, PRACTICE_MODES, preloadPracticeChunks, prefetchPractice, preparePracticeLaunch, type PracticeIntent, type PracticeModeId } from '../../activities';
 import { formatPartSelection, getLessonSelectionKey, normalizePartSelection } from '../../../utils/lesson/lessonPartSelection';
 import { LessonActions, ModeButtons } from './ModePanel';
 import { LessonPicture } from './LessonPicture';
 import { TestPictureFan } from './TestPictureFan';
 import { PartTabs } from './PartTabs';
-import { LessonTestTitle } from './LessonTestSummary';
+import { LessonTestModeButtons, LessonTestTitle, lessonTestStartLabel } from './LessonTestSummary';
 import { useLessonTestData } from '../../../hooks/useLessonTestData';
 import { ChallengeCard, GlobalPresenceButton, HereButton, lessonKey } from '../../../features/social';
 import { useAppStore } from '../../../store/useAppStore';
 import { isLessonTestPassed } from '../../../utils/lesson/lessonCompletion';
-import { planFitsLesson } from '../../../utils/lesson/lessonTestPlan';
-import { fetchCourseExampleRecords, fetchReadingsPack } from '../../../services/contentPacks';
+import { lessonTestPlanMode, planFitsLesson } from '../../../utils/lesson/lessonTestPlan';
+import type { LessonTestMode } from '../../../types/lessonTest';
+import { usePartHasSentences } from '../../../hooks/usePartHasSentences';
 import {
   getAggregatedPart,
   getDefaultMode,
@@ -56,7 +57,7 @@ interface LessonWindowProps {
 type BodyProps = Omit<LessonWindowProps, 'lesson' | 'isHidden'> & {
   lesson: CourseLessonProgress;
   isDesktop: boolean;
-  onOpenTest: () => void;
+  onOpenTest: (mode: LessonTestMode) => void;
   /** Scripts & answers of the last finished test. */
   onOpenTestReview: () => void;
   /** Mode picked per part; lives above the body so it survives a practice round. */
@@ -100,39 +101,6 @@ function LessonTitle({
   );
 }
 
-/**
- * Whether these parts have sentences (Sentences is offered only then). Book 1 has course-example
- * records; a book without them (Book 3) reads its dialogues (dialogue n = part n) and its words'
- * own examples, so any part with words or a dialogue has some.
- */
-function useHasPartSentences(bookId: number, lessonId: number, partIds: number[], hasWords: boolean): boolean {
-  const [hasSentences, setHasSentences] = useState(false);
-  const partsKey = partIds.join(',');
-  useEffect(() => {
-    let current = true;
-    const parts = new Set(partsKey.split(',').map(Number));
-    void Promise.all([fetchCourseExampleRecords(), fetchReadingsPack(bookId)]).then(([records, readings]) => {
-      if (!current) return;
-      const hasCourseRecords = records.some((r) => r.bookId === bookId);
-      setHasSentences(hasCourseRecords
-        ? records.some((r) => r.bookId === bookId && r.lessonId === lessonId && parts.has(r.partId))
-        : hasWords || Boolean(readings?.some((r) => r.lessonId === lessonId && parts.has(r.dialogueNumber))));
-    });
-    return () => { current = false; };
-  }, [bookId, hasWords, lessonId, partsKey]);
-  return hasSentences;
-}
-
-type HubActivity = 'quiz' | 'writing' | 'pinyin' | 'tones' | 'sentences';
-
-const HUB_ROWS: { activity: HubActivity; icon: PlayfulNavIconName; label: string }[] = [
-  { activity: 'quiz', icon: 'quiz', label: 'Quiz' },
-  { activity: 'writing', icon: 'writing', label: 'Writing' },
-  { activity: 'pinyin', icon: 'pinyinPractice', label: 'Pinyin' },
-  { activity: 'tones', icon: 'tonesPractice', label: 'Tones' },
-  { activity: 'sentences', icon: 'reading', label: 'Sentences' },
-];
-
 function PracticeHubDrawer({
   canQuiz,
   canReadSentences,
@@ -144,9 +112,9 @@ function PracticeHubDrawer({
   onClose: () => void;
   canQuiz: boolean;
   canReadSentences: boolean;
-  onSelect: (activity: HubActivity) => void;
+  onSelect: (activity: PracticeModeId) => void;
 }) {
-  const rows = HUB_ROWS.filter(({ activity }) => (activity !== 'quiz' || canQuiz) && (activity !== 'sentences' || canReadSentences));
+  const rows = PRACTICE_MODE_ORDER.filter((activity) => (activity !== 'quiz' || canQuiz) && (activity !== 'sentences' || canReadSentences));
   return (
     <Drawer
       isOpen={isOpen}
@@ -154,7 +122,7 @@ function PracticeHubDrawer({
       title={
         <div className="flex items-center gap-2.5">
           <PlayfulNavIcon name="practiceHub" className="h-6 w-6" />
-          <Drawer.Title>Practice hub</Drawer.Title>
+          <Drawer.Title>Practice</Drawer.Title>
         </div>
       }
       tone="practice"
@@ -163,7 +131,8 @@ function PracticeHubDrawer({
       heightClassName="max-h-[60vh] md:max-h-full"
     >
       <div className="flex flex-col gap-3">
-        {rows.map(({ activity, icon, label }) => {
+        {rows.map((activity) => {
+          const { icon, label, line } = PRACTICE_MODES[activity];
           // Pointing at a row starts loading its screen, so the tap usually opens it at once.
           const warm = () => { void preloadPracticeChunks(activity).catch(() => {}); };
           return (
@@ -177,11 +146,14 @@ function PracticeHubDrawer({
                 onPointerEnter={warm}
                 onPointerDown={warm}
                 onFocus={warm}
-                className="justify-start gap-3 normal-case tracking-normal !border-ui-border !text-ui-ink-strong"
+                className="justify-start gap-3 text-left normal-case tracking-normal !border-ui-border !text-ui-ink-strong"
               >
-                <PlayfulNavIcon name={icon} className="h-8 w-8" />
-                <span>{label}</span>
-                {activity === 'quiz' && <AppIcon name="next" size={18} className="ml-auto text-ui-muted-strong" />}
+                <PlayfulNavIcon name={icon} className="h-9 w-9 shrink-0" />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-[17px] font-black leading-tight">{label}</span>
+                  <span className="mt-0.5 truncate text-xs font-bold text-ui-muted">{line}</span>
+                </span>
+                {activity === 'quiz' && <AppIcon name="next" size={18} className="shrink-0 text-ui-muted-strong" />}
               </ActionButton>
               {activity === 'quiz' && (
                 <>
@@ -215,11 +187,20 @@ function LessonBody({
   const { parts, illustrationsByPart, fallbackImageSrc, fallbackIsIllustration } = useLessonWindowParts(bookId, lesson);
   // The Test tab, per lesson (a part tab or another lesson leaves it).
   const [testFor, setTestFor] = useState<number | null>(null);
+  const [pickedTestMode, setPickedTestMode] = useState<{ lessonId: number; mode: LessonTestMode } | null>(null);
   const { data: testData } = useLessonTestData(bookId, lesson.id);
   const testRecord = useAppStore((state) => (testData ? state.lessonTests[testData.lesson.key] : undefined));
+  const testAttempt = useAppStore((state) => state.lessonTestAttempt);
   const lastTest = useAppStore((state) => (testData ? state.lessonTestLast[testData.lesson.key] : undefined));
   // The last finished test can be read back while its questions are still in the pack.
   const canReviewTest = useMemo(() => Boolean(testData && lastTest && planFitsLesson(testData.lesson, lastTest.plan)), [testData, lastTest]);
+  const pausedTestMode = useMemo(
+    () => (testData && testAttempt?.key === testData.lesson.key && planFitsLesson(testData.lesson, testAttempt.plan)
+      ? lessonTestPlanMode(testAttempt.plan)
+      : null),
+    [testAttempt, testData],
+  );
+  const testMode: LessonTestMode = pickedTestMode?.lessonId === lesson.id ? pickedTestMode.mode : (pausedTestMode ?? 'both');
   const isTest = Boolean(testData) && testFor === lesson.id;
   const rootRef = useRef<HTMLDivElement>(null);
   const [isPracticeHubOpen, setIsPracticeHubOpen] = useState(false);
@@ -237,7 +218,7 @@ function LessonBody({
   const activeIndex = Math.max(0, parts.findIndex((p) => p.id === selectedPartIds[0]));
   const selectedParts = parts.filter((p) => selectedPartIds.includes(p.id));
   const activePart = selectedParts.length > 0 ? getAggregatedPart(selectedParts) : parts[activeIndex];
-  const hasSentences = useHasPartSentences(bookId, lesson.id, selectedPartIds.length > 0 ? selectedPartIds : activePart ? [activePart.id] : [], Boolean(activePart && activePart.vocab.total > 0));
+  const hasSentences = usePartHasSentences(bookId, lesson.id, selectedPartIds.length > 0 ? selectedPartIds : activePart ? [activePart.id] : [], Boolean(activePart && activePart.vocab.total > 0));
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
@@ -310,8 +291,15 @@ function LessonBody({
     onPartChange([...selectedPartIds, id].sort((a, b) => a - b));
   };
 
-  const best = testRecord ? { correct: testRecord.best, total: testRecord.total } : null;
-  const modeButtons = isTest ? null : (
+  const modeButtons = isTest && testData ? (
+    <LessonTestModeButtons
+      test={testData.lesson}
+      record={testRecord}
+      selected={testMode}
+      large={isDesktop}
+      onSelect={(next) => setPickedTestMode({ lessonId: lesson.id, mode: next })}
+    />
+  ) : (
     <ModeButtons part={activePart} selected={mode} large={isDesktop} onSelect={(next) => onModeChange(activePart.id, next)} />
   );
   const partTabs = (className: string) => (
@@ -331,7 +319,11 @@ function LessonBody({
   const actions = isTest ? (
     // The review tone turns the start button honey: the test is the lesson's one gold action.
     <div data-tone="review" className="flex flex-col gap-2">
-      <LessonActions label="Start mock test" onStart={onOpenTest} onStartIntent={() => { void loadLessonTest().catch(() => {}); }} />
+      <LessonActions
+        label={lessonTestStartLabel(testMode, pausedTestMode === testMode)}
+        onStart={() => onOpenTest(testMode)}
+        onStartIntent={() => { void loadLessonTest().catch(() => {}); }}
+      />
       {canReviewTest && (
         <ActionButton
           variant="secondary"
@@ -376,14 +368,14 @@ function LessonBody({
     <LessonPicture src={imageSrc} isIcon={!isIllustration} onSwipe={swipe} className={className} />
   ));
   const title = (desktop: boolean) => (isTest && testData
-    ? <LessonTestTitle lessonLabel={lesson.label} test={testData.lesson} best={best} isDesktop={desktop} />
+    ? <LessonTestTitle lessonLabel={lesson.label} test={testData.lesson} record={testRecord} isDesktop={desktop} />
     : <LessonTitle lesson={lesson} part={activePart} selectedPartIds={selectedPartIds} isDesktop={desktop} />);
 
   const backButton = (
     <button
       type="button"
       onClick={onClose}
-      className="-ml-2 mb-3 flex w-fit items-center gap-1 rounded-compact px-2 py-1.5 text-base font-black text-ui-muted-strong outline-none hover:text-ui-ink-strong focus-ring"
+      className="tap-area relative -ml-2 mb-3 flex w-fit items-center gap-1 rounded-compact px-2 py-1.5 text-base font-black text-ui-muted-strong outline-none hover:text-ui-ink-strong focus-ring"
     >
       <AppIcon name="next" size={18} className="-scale-x-100" />
       <span>Learn</span>
@@ -478,7 +470,7 @@ export function LessonWindow({ lesson, isHidden, onClose, ...bodyProps }: Lesson
     byPart: { ...modes, [partId]: mode },
   });
 
-  const [testLesson, setTestLesson] = useState<number | null>(null);
+  const [testLesson, setTestLesson] = useState<{ lessonId: number; mode: LessonTestMode } | null>(null);
   /** The test window opens on Scripts & answers instead of a new test. */
   const [testReview, setTestReview] = useState(false);
   const isOpen = Boolean(lesson) && !isHidden;
@@ -495,8 +487,8 @@ export function LessonWindow({ lesson, isHidden, onClose, ...bodyProps }: Lesson
       modes={modes}
       onModeChange={onModeChange}
       onClose={onClose}
-      onOpenTest={() => { setTestReview(false); setTestLesson(lesson.id); }}
-      onOpenTestReview={() => { setTestReview(true); setTestLesson(lesson.id); }}
+      onOpenTest={(nextMode) => { setTestReview(false); setTestLesson({ lessonId: lesson.id, mode: nextMode }); }}
+      onOpenTestReview={() => { setTestReview(true); setTestLesson({ lessonId: lesson.id, mode: 'both' }); }}
       {...bodyProps}
     />
   );
@@ -504,9 +496,9 @@ export function LessonWindow({ lesson, isHidden, onClose, ...bodyProps }: Lesson
   return createPortal(
     <AnimatePresence>
       {isOpen && <LessonFrame key="lesson-window" ariaLabel={ariaLabel} onClose={onClose}>{body}</LessonFrame>}
-      {isOpen && testLesson !== null && testLesson === lessonId && (
+      {isOpen && testLesson !== null && testLesson.lessonId === lessonId && (
         <Suspense key="lesson-test" fallback={null}>
-          <LessonTestWindow bookId={bodyProps.bookId} lessonId={testLesson} review={testReview} onClose={() => setTestLesson(null)} />
+          <LessonTestWindow bookId={bodyProps.bookId} lessonId={testLesson.lessonId} mode={testLesson.mode} review={testReview} onClose={() => setTestLesson(null)} />
         </Suspense>
       )}
     </AnimatePresence>,

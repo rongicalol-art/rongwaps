@@ -143,9 +143,13 @@ A's last parts, listening P4 and reading P5, already look like Band B.
 | P1 選詞填空 | v1, v2: 1–15 · v4: 1–17 · v3, v5: 1–18 | 3 passages with 5–6 blanks each (v1, v2: 5, 5, 5 · v4: 5, 6, 6 · the rest 6, 6, 6) | passage 99 / 126 / 164; choices 1 / 2 / 4; the blanks test words and connectives |
 | P2 閱讀理解 | v1, v2: 16–50 · v3, v5: 19–50 · v4: 18–50 | 12–20 texts per paper, with 1 to 4 questions each (over all volumes: 14 with 1, 34 with 2, 19 with 3, 7 with 4) | 1 q: 18 / 112 / 125 · 2 q: 36 / 153 / 269 · 3 q: 193 / 287 / 386 · 4 q: 298 / 368 / 407 |
 
-Band B P2 has 32–35 items. Questions are 8 / 15 / 46 characters; choices 2 / 10 / 24. Band B has no pictures
-except realia and tables (a notice, a group message, an ad, a table comparing three countries, car-rental
-terms).
+Band B P2 has 32–35 items. Questions are 8 / 15 / 46 characters; choices 2 / 10 / 24. Band B has no pictures except realia and tables (a supermarket notice, a group message about sharing a taxi, an
+ad, a table comparing three countries, car-rental terms). The realia are many and often long, not one or two: in
+the Band B reading mock tests 1 and 2, most texts from about item 24 on are printed as the real object, two
+questions each: classified ads, a handwritten letter, a diary page, a self-service petrol pump sign, a food label,
+an email screenshot, job ads, event posters and notices of 150–200 characters. They are typeset documents with
+clip-art, not illustrations, and the plain passages before them stay plain text. Band C's reading mock test is
+text only.
 
 **Band C** (50 items, 60 min; four choices throughout)
 

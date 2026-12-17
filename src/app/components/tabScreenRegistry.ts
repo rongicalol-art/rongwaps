@@ -35,6 +35,10 @@ export function prefetchTabScreen(tab: string): Promise<void> {
   if (!isTabKey(tab)) return Promise.resolve();
   pending[tab] ??= (loaders[tab]() as Promise<TabScreenMap[TabScreenKey]>).then((component) => {
     (loaded as Record<TabScreenKey, unknown>)[tab] = component;
+  }).catch((error: unknown) => {
+    // A failed download is not remembered: the next ask (an early warm-up can come first) tries again.
+    pending[tab] = undefined;
+    throw error;
   });
   return pending[tab];
 }

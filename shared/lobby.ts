@@ -4,6 +4,7 @@
  */
 import { MAX_SOCIAL_IMAGE_LENGTH, stripControl, type RaceRoomSummary, type SocialColor } from './quizRace';
 import { maskChat } from './nameFilter';
+import { COVER_PRESETS, type CoverPreset } from './coverPresets';
 
 export const CHEER_PHRASES = ['加油！', '好棒！', '一起考試？', '等我一下'] as const;
 /** 'test' (the lesson's mock test) reaches only clients that subscribe with v: 3; older ones see it as 'lesson'. */
@@ -63,14 +64,14 @@ export function nextChatRate(previous: ChatRate | null, text: string, now: numbe
 }
 
 export type PartyChatClientMessage = { type: 'chat'; text: string; mentions?: string[] } | { type: 'chat-report'; id: number };
+/** A room player's own photo link, sent again before the signed link expires; no `image` removes it. */
+export type RacePhotoMessage = { type: 'photo'; image?: string };
 export type PartyChatServerMessage =
   | { type: 'chat-history'; code: string; messages: ChatMessage[] }
   | { type: 'chat-message'; code: string; message: ChatMessage };
 
 export interface Person { u: string; n: string; c: SocialColor; l: number | null; a: Activity | null; i?: string }
-/** Profile cover presets; the profile slice and the visit card share this list. */
-export const COVER_PRESETS = ['clay', 'ink', 'honey', 'jade', 'plum', 'plain'] as const;
-export type CoverPreset = typeof COVER_PRESETS[number];
+export { COVER_PRESETS, type CoverPreset };
 /**
  * What a classmate sees when visiting a profile. Asked for on demand and answered by the owner's own device;
  * the Worker only forwards it and never stores it. `ci` cover photo URL, `b` book, `s` first review (ms),

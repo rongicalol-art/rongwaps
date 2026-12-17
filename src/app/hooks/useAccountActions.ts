@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { authService } from '../../services/authService';
 import { removeAllProfileMedia } from '../../services/profileMedia';
+import { forgetAllReminders } from '../../services/reminderService';
 import { userService } from '../../services/userService';
 import { forgetStudyTogether } from '../../features/social';
 import { useAppStore } from '../../store/useAppStore';
@@ -33,6 +34,8 @@ export function useAccountActions() {
       // Never block deletion on photos; scripts/dev/purgeOrphanProfileMedia.ts sweeps leftovers.
       await removeAllProfileMedia(userId).catch((error) => debugLogger.warn('Auth', 'Profile photo removal failed:', error));
     }
+    // Study reminders live on the site's server, not in the database: removed first, while the session still works.
+    await forgetAllReminders();
     await userService.deleteMyAccount();
     // Study together keeps class chat lines outside the database. Only after the deletion worked (a failed one keeps
     // everything), over the connection that is still open; never blocks the rest.

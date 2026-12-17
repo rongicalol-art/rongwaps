@@ -14,6 +14,16 @@ import type {
  */
 export type ActivityOverlaySource = 'character-breakdown' | 'practice-settings';
 
+/** A word a learner flagged from a flashcard or a quiz answer: opens the Report this word drawer. Not persisted. */
+export interface WordReportTarget {
+  card: { id: string; bookId: number; lessonId: number; partId?: number; front: string; pinyin?: string; back: string };
+  where: 'flashcards' | 'quiz';
+  /** Quiz only: the question type shown (its title), whether the answer was right, and what the learner gave. */
+  question?: string;
+  correct?: boolean;
+  given?: string;
+}
+
 export interface UiState {
   // App Config
   activeBookId: number;
@@ -55,6 +65,8 @@ export interface UiState {
   setPracticeHeader: (state: Partial<UiState['practiceHeader']>) => void;
   practiceHeaderActions: PracticeHeaderActions;
   setPracticeHeaderActions: (actions: Partial<UiState['practiceHeaderActions']>) => void;
+  reportWordTarget: WordReportTarget | null;
+  setReportWordTarget: (target: WordReportTarget | null) => void;
 }
 
 type SetState = (partial: Partial<UiState> | ((state: UiState) => Partial<UiState>)) => void;
@@ -112,6 +124,8 @@ export function createUiSlice(set: SetState): UiState {
     setPracticeHeaderActions: (actions) => set((state) => ({
       practiceHeaderActions: { ...state.practiceHeaderActions, ...actions },
     })),
+    reportWordTarget: null,
+    setReportWordTarget: (target) => set({ reportWordTarget: target }),
   };
 }
 

@@ -19,7 +19,7 @@ const FOCUSABLE_SELECTOR = [
 
 function focusableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
-    .filter((element) => element.getClientRects().length > 0 && element.getAttribute('aria-hidden') !== 'true');
+    .filter((element) => element.getClientRects().length > 0 && element.getAttribute('aria-hidden') !== 'true' && !element.closest('[inert]'));
 }
 
 export function useModalFocus({
@@ -36,6 +36,8 @@ export function useModalFocus({
     const container = containerRef.current;
     if (!container) return;
     if (event.key === 'Escape') {
+      // Something inside already used it (a mention list), or it cancels Chinese typing.
+      if (event.defaultPrevented || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
       event.preventDefault();
       event.stopPropagation();
       escapeRef.current?.();
@@ -51,7 +53,7 @@ export function useModalFocus({
     }
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === container)) {
       event.preventDefault();
       event.stopPropagation();
       last.focus();
@@ -71,7 +73,11 @@ export function useModalFocus({
     });
     return () => {
       window.cancelAnimationFrame(focusFrame);
-      if (restoreFocus) previouslyFocused?.focus();
+      if (!restoreFocus) return;
+      if (previouslyFocused?.isConnected) previouslyFocused.focus();
+      // What had focus has closed too (a race quiz under its results): the window now on screen takes it.
+      else document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2)
+        ?.closest<HTMLElement>('[role="dialog"][aria-modal="true"]')?.focus({ preventScroll: true });
     };
   }, [containerRef, initialFocusRef, isActive, restoreFocus]);
 

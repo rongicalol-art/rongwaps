@@ -1,4 +1,4 @@
-import { supabase } from './supabaseClient';
+import { getSupabase } from './supabaseClient';
 import { getProfileMediaUrls } from './profileMedia';
 import { socialColor, type SocialColor } from '../../shared/quizRace';
 import type { ProfileCard } from '../../shared/lobby';
@@ -71,6 +71,7 @@ async function withMedia(rows: SavedProfile[]): Promise<SavedProfile[]> {
 async function withHandles(rows: SavedProfile[]): Promise<SavedProfile[]> {
   if (!rows.length) return rows;
   rows = await withMedia(rows);
+  const supabase = await getSupabase();
   const { data } = await supabase.from('usernames').select('user_id, username').in('user_id', rows.map(row => row.u));
   const handles = new Map((data ?? []).map(row => [row.user_id, row.username]));
   return rows.map(row => (handles.has(row.u) ? { ...row, h: handles.get(row.u) } : row));
@@ -79,21 +80,25 @@ async function withHandles(rows: SavedProfile[]): Promise<SavedProfile[]> {
 /** Friends, private messages and saved profiles (supabase/migrations/20261119170000_friends_and_messages.sql). */
 const database: FriendsBackend = {
   async people() {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.rpc('friend_people');
     if (error) throw error;
     return ((data ?? []) as Array<{ user_id: string; name: string; color: string; i_added: boolean; added_me: boolean }>)
       .map(row => ({ u: row.user_id, n: row.name, c: socialColor(row.color), iAdded: row.i_added, addedMe: row.added_me }));
   },
   async add(u) {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.rpc('add_friend', { p_user: u });
     if (error) throw error;
     return data === 'friends' ? 'friends' : 'requested';
   },
   async remove(u) {
+    const supabase = await getSupabase();
     const { error } = await supabase.rpc('remove_friend', { p_user: u });
     if (error) throw error;
   },
   async inbox() {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.rpc('direct_inbox');
     if (error) throw error;
     return ((data ?? []) as Array<{ other: string; last_id: number; last_sender: string; last_body: string; last_at: string; unread: number }>)
@@ -101,6 +106,7 @@ const database: FriendsBackend = {
   },
   async thread(u, me, before) {
     if (!UUID.test(u) || !UUID.test(me)) return [];
+    const supabase = await getSupabase();
     let query = supabase.from('direct_messages').select('id, sender, recipient, body, created_at')
       .or(`and(sender.eq.${me},recipient.eq.${u}),and(sender.eq.${u},recipient.eq.${me})`)
       .order('id', { ascending: false }).limit(PAGE);
@@ -110,53 +116,63 @@ const database: FriendsBackend = {
     return (data ?? []).map(toMessage).reverse();
   },
   async send(u, text) {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.rpc('send_direct_message', { p_to: u, p_body: text });
     if (error) throw error;
     return toMessage(data as Parameters<typeof toMessage>[0]);
   },
   async read(u, id) {
+    const supabase = await getSupabase();
     const { error } = await supabase.rpc('mark_direct_read', { p_other: u, p_id: id });
     if (error) throw error;
   },
   async saveCard(card, seen) {
+    const supabase = await getSupabase();
     const { error } = await supabase.rpc('save_profile_card', { p_card: card as Json | null, p_seen: seen });
     if (error) throw error;
   },
   async profiles(us) {
     const ids = us.filter(u => UUID.test(u)).slice(0, 100);
     if (!ids.length) return [];
+    const supabase = await getSupabase();
     const { data, error } = await supabase.from('profile_cards').select('user_id, card, last_seen').in('user_id', ids);
     if (error) throw error;
     return withHandles((data ?? []).map(toProfile));
   },
   async recent(limit) {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.from('profile_cards').select('user_id, card, last_seen')
       .not('last_seen', 'is', null).order('last_seen', { ascending: false }).limit(limit);
     if (error) throw error;
     return withHandles((data ?? []).map(toProfile));
   },
   async search(text) {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.rpc('find_classmates', { p_text: text.slice(0, 40) });
     if (error) throw error;
     return withMedia((data ?? []).map(row => ({ ...toProfile(row), h: row.username })));
   },
   async myUsername(me) {
     if (!UUID.test(me)) return null;
+    const supabase = await getSupabase();
     const { data, error } = await supabase.from('usernames').select('username, findable, chosen_at').eq('user_id', me).maybeSingle();
     if (error) throw error;
     return data ? { name: data.username, findable: data.findable, chosenAt: time(data.chosen_at) } : null;
   },
   async claimUsername(base) {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.rpc('claim_username', { p_base: base });
     if (error) throw error;
     return data;
   },
   async setUsername(name) {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.rpc('set_username', { p_name: name });
     if (error) throw error;
     return data;
   },
   async setFindable(on) {
+    const supabase = await getSupabase();
     const { error } = await supabase.rpc('set_findable', { p_on: on });
     if (error) throw error;
   },

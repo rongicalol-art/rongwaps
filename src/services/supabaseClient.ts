@@ -1,4 +1,4 @@
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../types/database';
 import { logFallback } from './errors';
 
@@ -7,8 +7,6 @@ function getEnv(key: string): string | undefined {
   return (typeof viteValue === 'string' ? viteValue : undefined)
     || (typeof process !== 'undefined' ? process.env?.[key] : undefined);
 }
-
-let _client: SupabaseClient<Database> | null = null;
 
 function isPlaceholder(value: string): boolean {
   return value.trim() === '' || value.startsWith('your_') || value.includes('MY_');
@@ -30,26 +28,24 @@ export function isSupabaseConfigured(): boolean {
   return !isPlaceholder(url) && !isPlaceholder(key) && isValidSupabaseUrl(url);
 }
 
-function getClient(): SupabaseClient<Database> {
-  if (!_client) {
-    const url = getEnv('VITE_SUPABASE_URL') || '';
-    const key = getEnv('VITE_SUPABASE_ANON_KEY') || '';
-    if (!isSupabaseConfigured()) {
-      throw new Error('Supabase environment variables are missing or invalid');
-    }
-    _client = createClient<Database>(url, key);
+let clientPromise: Promise<SupabaseClient<Database>> | null = null;
+
+/**
+ * The one Supabase client, created on first use. The library (~230 kB) is not part of the first
+ * load: it downloads while the first screen draws (the sign-in check asks for it at start-up), and
+ * the service worker keeps it for offline starts (see shellPrecachePlugin in vite.config.ts).
+ */
+export function getSupabase(): Promise<SupabaseClient<Database>> {
+  if (!clientPromise) {
+    clientPromise = (async () => {
+      if (!isSupabaseConfigured()) throw new Error('Supabase environment variables are missing or invalid');
+      const url = getEnv('VITE_SUPABASE_URL')!;
+      const key = getEnv('VITE_SUPABASE_ANON_KEY')!;
+      const { createClient } = await import('@supabase/supabase-js');
+      return createClient<Database>(url, key);
+    })();
+    // A failed download (offline, new build) may succeed on the next call.
+    clientPromise.catch(() => { clientPromise = null; });
   }
-  return _client;
+  return clientPromise;
 }
-
-// Proxy-based export: defers actual client creation to first use,
-// which is after Vite has injected env vars in the browser.
-export const supabase: SupabaseClient<Database> = new Proxy({} as SupabaseClient<Database>, {
-  get(_target, prop) {
-    return Reflect.get(getClient(), prop);
-  },
-  set(_target, prop, value) {
-    return Reflect.set(getClient(), prop, value);
-  },
-});
-

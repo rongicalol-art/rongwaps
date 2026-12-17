@@ -81,6 +81,11 @@ export function mapCustomCardsToFlashcards(
   return { cards: results, knownIds };
 }
 
+/** A learner's own card carries their own meaning: only app content (course and dictionary words) can be reported. */
+export function isReportableCard(card: Pick<Flashcard, 'id'>): boolean {
+  return !card.id.startsWith('custom-');
+}
+
 export function filterCurriculumCards(
   cards: Flashcard[],
   selectedLessons: number[],

@@ -2,7 +2,7 @@ import { del, keys } from 'idb-keyval';
 import { timeDataRequest } from '../utils/debug/requestTiming';
 import { debugLogger } from '../utils/debug/debugLogger';
 import { NetworkError, PackMissError } from './errors';
-import { isSupabaseConfigured, supabase } from './supabaseClient';
+import { getSupabase, isSupabaseConfigured } from './supabaseClient';
 
 interface StaticJsonOptions {
   revalidate?: boolean;
@@ -83,6 +83,7 @@ async function readFully(response: Response): Promise<Response> {
 /** Saved copies of gated files are only for a signed-in learner; without a session the server decides. */
 async function maySaveGatedCopy(path: string): Promise<boolean> {
   if (!PROTECTED_CONTENT.test(path) || !isSupabaseConfigured()) return true;
+  const supabase = await getSupabase();
   const { data } = await supabase.auth.getSession();
   return Boolean(data.session);
 }
@@ -134,6 +135,7 @@ export async function fetchContent(path: string, init: RequestInit = {}): Promis
       throw new Error('Protected content must use the authenticated app origin');
     }
     if (isSupabaseConfigured()) {
+      const supabase = await getSupabase();
       const { data } = await supabase.auth.getSession();
       if (data.session) headers.set('Authorization', `Bearer ${data.session.access_token}`);
     }

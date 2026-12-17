@@ -42,3 +42,21 @@ test('Lesson 10 includes vocabulary examples even when Book 1 already has course
   assert.ok(loaded.some((record) => record.lessonId === 10 && record.id.includes('-D')));
   assert.equal(new Set(sentences.map(({ record }) => record.traditional)).size, sentences.length);
 });
+
+test('Two different sentences under one id each keep their own id', () => {
+  const sentences = buildLessonSentences([
+    record('B1L01-E01', '秋天的天氣最好。'),
+    record('B1L01-E01', '夏天的天氣很熱。'),
+    record('B1L01-E02', '我在家看書。'),
+  ], part);
+  assert.deepEqual(sentences.map((item) => item.record.traditional), ['秋天的天氣最好。', '夏天的天氣很熱。', '我在家看書。']);
+  assert.deepEqual(sentences.map((item) => item.record.id), ['B1L01-E01', 'B1L01-E01~2', 'B1L01-E02']);
+});
+
+test('A sentence written with and without a space between its speakers shows once', () => {
+  const sentences = buildLessonSentences([
+    record('B1L01-E01', '老師：你們有問題嗎？ 學生：沒有。'),
+    record('B1L01-E01', '老師：你們有問題嗎？學生：沒有。'),
+  ], part);
+  assert.deepEqual(sentences.map((item) => item.record.traditional), ['老師：你們有問題嗎？ 學生：沒有。']);
+});

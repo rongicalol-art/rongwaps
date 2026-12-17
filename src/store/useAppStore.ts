@@ -116,6 +116,12 @@ import {
   SOCIAL_ACCOUNT_SWITCH_DEFAULTS,
   type SocialState,
 } from './slices/socialSlice';
+import {
+  createRemindersSlice,
+  REMINDERS_PERSISTED_KEYS,
+  REMINDERS_ACCOUNT_SWITCH_DEFAULTS,
+  type RemindersState,
+} from './slices/remindersSlice';
 
 export type {
   UserSnapshot,
@@ -156,7 +162,8 @@ export type AppStoreData =
   & PracticePreferencesState
   & SocialState
   & LessonTestState
-  & MockTestState;
+  & MockTestState
+  & RemindersState;
 
 export type AppState = AppStoreData & AppStoreActions;
 
@@ -169,19 +176,24 @@ let persistTimer: ReturnType<typeof setTimeout> | null = null;
  * Two tabs (or the installed app and a browser tab) each hold their own copy of this store and save it whole,
  * so without this the last one to save silently erased what the other had saved. Each save is announced; a tab
  * that hears another tab's save loads that saved state, unless it has an unsaved change of its own (then its
- * own save follows within a second and the other tab loads that).
+ * own save follows within a second and the other tab loads that). A hidden tab waits until it is shown, except
+ * when it is about to save: its copy is older than the save it heard (a sync pull in a background tab, say), so
+ * it loads that save instead of writing its old copy over the tab the learner is using.
  */
 const tabChannel = typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('rongwaps-storage') : null;
 (tabChannel as { unref?: () => void } | null)?.unref?.();
 let otherTabSaved = false;
 let adopting = false;
 
-function adoptOtherTabState(): void {
-  if (!otherTabSaved || adopting || (typeof document !== 'undefined' && document.visibilityState !== 'visible')) return;
+const isHidden = () => typeof document !== 'undefined' && document.visibilityState !== 'visible';
+
+function adoptOtherTabState(evenIfHidden = false): void {
+  if (!otherTabSaved || adopting || (!evenIfHidden && isHidden())) return;
   otherTabSaved = false;
   if (pendingWrite) return;
   adopting = true;
-  void Promise.resolve(useAppStore.persist.rehydrate()).catch(() => {}).finally(() => { adopting = false; });
+  // A save heard while loading is loaded next, so a shown tab never keeps an unloaded save behind its learner's changes.
+  void Promise.resolve(useAppStore.persist.rehydrate()).catch(() => {}).finally(() => { adopting = false; adoptOtherTabState(); });
 }
 if (tabChannel) tabChannel.onmessage = () => { otherTabSaved = true; adoptOtherTabState(); };
 
@@ -193,6 +205,8 @@ function flushPendingPersist(): void {
   const pending = pendingWrite;
   if (!pending) return;
   pendingWrite = null;
+  // Queued before this hidden tab heard a newer save from another tab: that save wins, so load it instead.
+  if (otherTabSaved && isHidden()) { adoptOtherTabState(true); return; }
 
   if (typeof indexedDB === 'undefined') return;
   pendingWriteLastValue = pending.value;
@@ -264,6 +278,7 @@ const idbStorage: PersistStorage<Partial<AppState>> = {
       type StoredVal = { state?: Record<string, unknown>; version?: number } | null | undefined;
       // State just loaded from another tab's save is already on disk: remember it, don't write it back.
       if (adopting) { pendingWriteLastValue = value; return; }
+      if (otherTabSaved && pendingWrite === null && isHidden()) { adoptOtherTabState(true); return; }
       if (isValueEqual(value, pendingWriteLastValue as StoredVal) && pendingWrite === null) return;
       if (isValueEqual(value, pendingWrite?.value as StoredVal)) return;
 
@@ -308,6 +323,7 @@ export const PERSISTED_KEYS = [
   ...SOCIAL_PERSISTED_KEYS,
   ...LESSON_TEST_PERSISTED_KEYS,
   ...MOCK_TEST_PERSISTED_KEYS,
+  ...REMINDERS_PERSISTED_KEYS,
 ] as const;
 
 function derivePersistedState(state: AppState): Partial<AppState> {
@@ -338,6 +354,7 @@ const PERSISTED_ARRAY_KEYS = [
   'completedPartIds',
   'readReadingIds',
   'mockTests',
+  'studyDays',
   'legacyDoneBooks',
 ] as const;
 
@@ -352,6 +369,7 @@ const PERSISTED_RECORD_KEYS = [
   'deckExclusions',
   'progressResetSeen',
   'wordConfusions',
+  'sentencesRead',
   'lessonTests',
   'lessonTestLast',
   'lessonDoneMarks',
@@ -360,8 +378,18 @@ const PERSISTED_RECORD_KEYS = [
 
 function sanitizePersistedState(state: Record<string, unknown>): Record<string, unknown> {
   const cleaned = { ...state };
-  // Retired social preference: discard saved blocks from older clients.
+  // Retired preferences and standalone Pinyin practice (now a quiz type): discard or redirect safely.
   delete cleaned.blockedUsers;
+  delete cleaned.activeQuizMode;
+  if (cleaned.activeActivity === 'pinyin') {
+    cleaned.activeActivity = null;
+    cleaned.practiceContext = null;
+  }
+  if (cleaned.lastActivity === 'pinyin') cleaned.lastActivity = 'quiz';
+  // Without this device's saved words their sync starting point would read as "all removed here": drop it too.
+  if (!Array.isArray(cleaned.favorites) && cleaned.syncCheckpoint && typeof cleaned.syncCheckpoint === 'object') {
+    cleaned.syncCheckpoint = { ...cleaned.syncCheckpoint, favorites: undefined };
+  }
   for (const key of PERSISTED_ARRAY_KEYS) {
     if (key in cleaned && !Array.isArray(cleaned[key])) {
       debugLogger.warn('Sync', `Persisted "${key}" was not an array; using an empty list.`, cleaned[key]);
@@ -418,6 +446,7 @@ export const ACCOUNT_SWITCH_DEFAULTS = {
   ...SOCIAL_ACCOUNT_SWITCH_DEFAULTS,
   ...LESSON_TEST_ACCOUNT_SWITCH_DEFAULTS,
   ...MOCK_TEST_ACCOUNT_SWITCH_DEFAULTS,
+  ...REMINDERS_ACCOUNT_SWITCH_DEFAULTS,
 } as Partial<AppState>;
 
 export interface AppStoreActions {
@@ -441,6 +470,7 @@ export const useAppStore = create<AppState & AppStoreActions>()(
       ...createSocialSlice(set),
       ...createLessonTestSlice(set),
       ...createMockTestSlice(set),
+      ...createRemindersSlice(set),
       resetAccountScopedState: () => set({ ...ACCOUNT_SWITCH_DEFAULTS }),
     }),
     {

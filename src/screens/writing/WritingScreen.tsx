@@ -39,7 +39,7 @@ export function WritingScreen({
     status, completedChars, canvasSize, showOutline, toggleOutline, resetCounter,
     handlePrev, handleNext, handleCharComplete, isLoading, handleRetry,
     restartCurrentChar, handlePrevChar, jumpToChar, animateStrokesSignal,
-    isAnimatingStrokes, setIsAnimatingStrokes, triggerAnimateStrokes,
+    isAnimatingStrokes, setIsAnimatingStrokes, triggerAnimateStrokes, handleStroke,
     loadError, restartRound, isShuffled, toggleShuffle, progressInfo,
   } = writing;
 
@@ -189,6 +189,7 @@ export function WritingScreen({
                 onCharComplete={() => handleCharComplete(activeCharIndex)}
                 onAnimationStart={() => setIsAnimatingStrokes(true)}
                 onAnimationEnd={() => setIsAnimatingStrokes(false)}
+                onStroke={handleStroke}
                 jumpToChar={jumpToChar}
               />
             ) : currentCard ? (

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { LoadingScreen, preloadPlayfulNavIcons } from '../lib/widgets';
+import { HeaderSocialProvider, LoadingScreen, preloadPlayfulNavIcons } from '../lib/widgets';
 import { AppWorkspace } from './components/AppWorkspace';
 import { AppOverlays } from './components/AppOverlays';
 import { LegalUpdateNotice } from './components/LegalUpdateNotice';
@@ -15,6 +15,11 @@ registerShellServices();
 
 /** Study together loads in its own chunk after first idle; nothing social is in the boot bundle. */
 const SocialRoot = lazy(() => import('../features/social/SocialRoot'));
+/** The study-together button every header carries (`HeaderSocial`): provided once here, never per screen. */
+const HeaderSocialButton = lazy(() => import('../features/social').then((m) => ({ default: m.GlobalPresenceButton })));
+const headerSocial = <Suspense fallback={null}><HeaderSocialButton /></Suspense>;
+/** Long enough for the first screen's own files to arrive on a slow phone (measured: about 3 s after sign-in is confirmed). */
+const BREAKDOWN_WARM_DELAY_MS = 6000;
 
 export default function AppShell() {
   useEffect(() => {
@@ -39,14 +44,18 @@ export default function AppShell() {
     const run = () => {
       setSocialReady(true);
       void preloadPlayfulNavIcons();
-      void import('./warmBreakdownData').then((m) => m.warmBreakdownData());
     };
+    // Breakdown data (~240 kB) is only needed when a character is tapped. Fetched at the first idle moment, it
+    // shared a slow phone's connection with the home screen's own word list and held the lesson button back.
+    let cancelled = false;
+    const warm = window.setTimeout(() => void import('./warmBreakdownData').then((m) => { if (!cancelled) m.warmBreakdownData(); }), BREAKDOWN_WARM_DELAY_MS);
+    const stop = () => { cancelled = true; window.clearTimeout(warm); };
     if (window.requestIdleCallback) {
       const id = window.requestIdleCallback(run, { timeout: 4000 });
-      return () => window.cancelIdleCallback(id);
+      return () => { window.cancelIdleCallback(id); stop(); };
     }
     const id = window.setTimeout(run, 1500);
-    return () => window.clearTimeout(id);
+    return () => { window.clearTimeout(id); stop(); };
   }, [ready]);
 
   if (isLoading) {
@@ -63,7 +72,7 @@ export default function AppShell() {
   }
 
   return (
-    <>
+    <HeaderSocialProvider value={headerSocial}>
       <AppWorkspace
         shell={{
           activeTab: nav.activeTab,
@@ -145,6 +154,6 @@ export default function AppShell() {
       <PwaUpdatePrompt />
       <LegalUpdateNotice />
       <LocalSaveNotice />
-    </>
+    </HeaderSocialProvider>
   );
 }

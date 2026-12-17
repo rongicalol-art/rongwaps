@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { mock } from 'node:test';
 import { fetchStaticJsonWithMetadata } from '../../src/services/staticContentService';
-import { supabase } from '../../src/services/supabaseClient';
+import { getSupabase } from '../../src/services/supabaseClient';
 
 // A sleeping server (Render free plan) takes about a minute to answer the first request.
 async function withBrowser(run: (sent: RequestCache[]) => Promise<void>) {
@@ -76,7 +76,7 @@ test('gated files use a saved copy only while a learner is signed in', () => wit
   const env = { url: process.env.VITE_SUPABASE_URL, key: process.env.VITE_SUPABASE_ANON_KEY };
   process.env.VITE_SUPABASE_URL = 'https://saved-copy.invalid';
   process.env.VITE_SUPABASE_ANON_KEY = 'test-public-key';
-  const auth = supabase.auth as unknown as Record<string, unknown>;
+  const auth = (await getSupabase()).auth as unknown as Record<string, unknown>;
   let session: { access_token: string } | null = null;
   auth.getSession = async () => ({ data: { session }, error: null });
   globalThis.fetch = async (_url, init) => {

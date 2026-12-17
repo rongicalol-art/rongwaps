@@ -60,6 +60,7 @@ export function ChoiceList({ question, order, selected, checked, spoken, mark, s
             badge="letter"
             state={state}
             pressed={spoken && mark === shown}
+            aria-pressed={say ? undefined : selected === original}
             disabled={checked && !say}
             aria-label={say ? `Play ${choiceText(choice, script)}` : reveal ? undefined : `Answer ${'ABCD'[shown]}`}
             onClick={() => (say ? onSay(original, shown) : onSelect(original))}

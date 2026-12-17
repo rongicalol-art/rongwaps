@@ -260,8 +260,8 @@ export async function runVerify(options: VerifyOptions, deps: VerifyDeps = {}): 
   report.verdicts = verdicts;
   report.totals.calls = 1;
   report.totals.failures = verdicts.filter((verdict) => !verdict.pass).length;
-  report.totals.inputTokens = result.usage.input_tokens;
-  report.totals.outputTokens = result.usage.output_tokens;
+  report.totals.inputTokens = result.usage.input_tokens ?? 0;
+  report.totals.outputTokens = result.usage.output_tokens ?? 0;
 
   for (const verdict of verdicts) {
     const label = verdict.pass ? 'pass' : `FAIL p=${verdict.probability.toFixed(2)} < ${verdict.threshold}`;

@@ -5,13 +5,16 @@ import { debugLogger } from '../utils/debug/debugLogger';
 import type { DBDictionaryRow, DBCharacterBreakdown, DBVocabularyRow } from '../types/database';
 import type { Flashcard } from '../data/flashcards';
 import type { CourseExampleRecord, ReadingRecord, InteractiveGrammarPart, DialogueAlignment } from '../types/models';
-import type { LessonTestPack } from '../types/lessonTest';
+import type { LessonTestFile, LessonTestPack } from '../types/lessonTest';
 import { createPackLoader, type PackLoader } from './packLoader';
 import { fetchContent, fetchStaticJson } from './staticContentService';
 import {
   type ContentPackKind,
   type GenericContentManifest,
+  type CharacterStrokes,
   getBreakdownShard,
+  vocabularyPackBook,
+  lessonTestPartKey,
   recordsToExampleCards,
   resolveMnemonicFromMap,
   type LevelIndex,
@@ -111,6 +114,15 @@ export function fetchCourseCharRanks() {
   return courseCharRanks;
 }
 
+let courseWordBooks: Promise<Map<string, number>> | null = null;
+/** Which books hold each course word (`buildCourseWordBooks`), from one small derived file. */
+export function fetchCourseWordBooks() {
+  courseWordBooks ??= fetchStaticJson<Record<string, number>>('/data/search/course-words.json', 'Course word books')
+    .then(books => new Map(Object.entries(books)))
+    .catch(error => { courseWordBooks = null; throw error; });
+  return courseWordBooks;
+}
+
 /** One small shard replaces whole-corpus indexing for unchanged course cards. */
 export async function fetchPackedFlashcardExtras(card: Flashcard): Promise<FlashcardExtras | null | undefined> {
   const warm = getLoadedStudyExtras(card);
@@ -135,6 +147,24 @@ export async function fetchAllFlashcardExamples(card: Flashcard): Promise<Flashc
 /** Null only for a book the manifest lacks. Load failures throw, so callers never cache them as an empty book. */
 export function fetchVocabularyPack(bookId: number): Promise<DBVocabularyRow[] | null> {
   return loadPack<DBVocabularyRow[]>('vocabulary', bookId);
+}
+
+/**
+ * Course words of only the books `ids` belong to, by book (in book order). A book that can't load is left out, so
+ * its words stay unknown rather than missing; a book the manifest no longer lists has no words.
+ */
+export function fetchVocabularyBooksFor(ids: Iterable<string>): Promise<Map<number, DBVocabularyRow[]>> {
+  return fetchVocabularyBooks([...ids].map(vocabularyPackBook).filter((book): book is number => book !== null));
+}
+
+/** Course words of these books, by book, with the same rules as `fetchVocabularyBooksFor`. */
+export async function fetchVocabularyBooks(bookIds: Iterable<number>): Promise<Map<number, DBVocabularyRow[]>> {
+  const books = [...new Set(bookIds)].sort((a, b) => a - b);
+  const loaded = await Promise.all(books.map((bookId) => fetchVocabularyPack(bookId).then(
+    (rows) => [bookId, rows ?? []] as const,
+    (error: unknown) => { debugLogger.warn('Cache', `Vocabulary book ${bookId} unavailable.`, error); return null; },
+  )));
+  return new Map(loaded.filter((entry) => entry !== null));
 }
 
 let allVocabRowsCache: DBVocabularyRow[] | null = null;
@@ -368,6 +398,19 @@ export async function fetchLessonTestPacks(): Promise<LessonTestPack[]> {
   return packs.filter((pack): pack is LessonTestPack => pack !== null);
 }
 
+/** One lesson's test, without the rest of its book (null when the lesson has none yet or it can't load). */
+export async function fetchLessonTest(bookId: number, lessonId: number): Promise<LessonTestFile | null> {
+  const key = lessonTestPartKey(bookId, lessonId);
+  try {
+    const manifest = await getPackManifest('lesson-test');
+    if (!manifest.lessons?.some((entry) => lessonTestPartKey(entry.bookId, entry.lessonId) === key)) return null;
+    return await loadPack<LessonTestFile>('lesson-test', key);
+  } catch (error) {
+    debugLogger.warn('Cache', `Lesson test unavailable for book ${bookId} lesson ${lessonId}.`, error);
+    return null;
+  }
+}
+
 export async function fetchDialogueAlignmentPack(bookId: number): Promise<Record<string, DialogueAlignment> | null> {
   try {
     return await loadPack<Record<string, DialogueAlignment>>('dialogue-alignment', bookId);
@@ -377,3 +420,14 @@ export async function fetchDialogueAlignmentPack(bookId: number): Promise<Record
   }
 }
 
+/** How a character is written the Taiwan way; null when the pack does not have it or cannot be reached. */
+export async function lookupCharacterStrokes(character: string): Promise<CharacterStrokes | null> {
+  try {
+    const manifest = await getPackManifest('strokes');
+    const strokes = await loadPack<Map<string, CharacterStrokes>>('strokes', getBreakdownShard(character, manifest.shardCount!));
+    return strokes?.get(character) ?? null;
+  } catch (error) {
+    debugLogger.warn('Cache', `Stroke pack unavailable for ${character}.`, error);
+    return null;
+  }
+}

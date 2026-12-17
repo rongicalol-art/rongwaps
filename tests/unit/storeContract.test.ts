@@ -31,11 +31,11 @@ const EXPECTED_PERSISTED_KEYS = [
   'progressResetSeen',
   'streakCelebratedDay',
   'wordConfusions',
+  'sentencesRead',
   'syncCheckpoint',
   'activeTab',
   'activeActivity',
   'practiceContext',
-  'activeQuizMode',
   'isReviewMode',
   'selectedBooks',
   'selectedLessonParts',
@@ -48,9 +48,10 @@ const EXPECTED_PERSISTED_KEYS = [
   'startedPartIds',
   'completedPageIds',
   'completedPartIds',
-  // Lesson progress (readings read, lessons marked done, old-rule check per book)
+  // Lesson progress (readings read, lessons marked done, study days, old-rule check per book)
   'readReadingIds',
   'lessonDoneMarks',
+  'studyDays',
   'legacyDoneBooks',
   // Practice preferences
   'preset',
@@ -99,6 +100,8 @@ const EXPECTED_PERSISTED_KEYS = [
   'mockTestSeen',
   'mockTestAttempt',
   'mockTestLast',
+  // Study reminders on this device (on, time, asked once)
+  'studyReminder',
 ].sort();
 
 test('persisted key set matches the declared slices contract exactly', () => {
@@ -128,6 +131,7 @@ const ACCOUNT_SWITCH_RESET_KEYS = [
   'deckExclusions',
   'streakCelebratedDay',
   'wordConfusions',
+  'sentencesRead',
   'selectedLessonParts',
   'lastOpenedLessons',
   'selectedBooks',
@@ -152,17 +156,20 @@ const ACCOUNT_SWITCH_RESET_KEYS = [
   'startedPartIds',
   'completedPageIds',
   'completedPartIds',
-  // Readings read and lessons marked done are the account's too.
+  // Readings read, lessons marked done and study days are the account's too.
   'readReadingIds',
   'lessonDoneMarks',
+  'studyDays',
   'legacyDoneBooks',
   // Study together: live state and blocks belong to the signed-in account.
-  'race', 'racePlaying', 'racePending', 'raceStatus', 'socialBlocks', 'socialSafety', 'socialOnlineTotal', 'socialChat', 'socialCards', 'socialCheer', 'socialCounts', 'socialInvite', 'socialMe', 'socialMentionDraft',
+  'race', 'racePlaying', 'racePending', 'raceStatus', 'challenge', 'challengePlaying', 'challengeStartedAt', 'challengeKey', 'challengeDoneMs', 'socialBlocks', 'socialSafety', 'socialOnlineTotal', 'socialChat', 'socialCards', 'socialCheer', 'socialCounts', 'socialInvite', 'socialMe', 'socialMentionDraft',
   'socialFaces', 'socialPartyChat', 'socialOnline', 'socialPanel', 'socialPeople', 'socialRooms', 'socialStatus', 'socialChatRead', 'socialChatUnread', 'socialFriends', 'socialInbox', 'socialThreads', 'socialSaved', 'socialRecent', 'socialUsername', 'socialViewingLesson', 'socialStudying', 'socialHere',
   'socialMentions', 'socialMentionToast', 'socialMentionTarget', 'socialReadingParty',
   // Lesson test scores and the attempt in progress belong to the signed-in account.
   'lessonTests', 'lessonTestAttempt', 'lessonTestLast',
   'mockTests', 'mockTestSeen', 'mockTestAttempt', 'mockTestLast',
+  // A device's study reminders belong to the account that turned them on (sign-out turns them off).
+  'studyReminder',
 ].sort();
 
 test('account-switch defaults match the reset contract exactly', () => {
@@ -186,6 +193,7 @@ test('resetAccountScopedState clears account-scoped state and nothing else', () 
     sessionProgressIndex: { key: 3 },
     deckExclusions: { 'vocab-1-2': ['card_x'] },
     streakCelebratedDay: '2026-10-15',
+    sentencesRead: { '1:2:1': 5 },
     selectedLessonParts: { '1:2': [1] },
     selectedBooks: [1],
     activeActivity: 'quiz',
@@ -226,6 +234,7 @@ test('resetAccountScopedState clears account-scoped state and nothing else', () 
   assert.deepEqual(state.sessionProgressIndex, {});
   assert.deepEqual(state.deckExclusions, {});
   assert.equal(state.streakCelebratedDay, null);
+  assert.deepEqual(state.sentencesRead, {});
   assert.deepEqual(state.selectedLessonParts, {});
   assert.deepEqual(state.selectedBooks, []);
   assert.equal(state.activeActivity, null);
@@ -260,4 +269,30 @@ test('persist version 3 migrates all older script choices to traditional without
     assert.equal(migrated?.characterFont, 'kai');
     assert.equal(migrated?.showPinyin, false);
   }
+});
+
+test('hydration retires the standalone Pinyin activity and keeps its quiz prompt preference', () => {
+  const { merge } = useAppStore.persist.getOptions();
+  const current = useAppStore.getState();
+  const restored = merge?.({
+    activeActivity: 'pinyin', lastActivity: 'pinyin', activeQuizMode: 'typing', practiceContext: 'lesson', typingPromptType: 'meaning',
+  }, current);
+  assert.equal(restored?.activeActivity, null);
+  assert.equal(restored?.practiceContext, null);
+  assert.equal(restored?.lastActivity, 'quiz');
+  assert.equal(restored?.typingPromptType, 'meaning');
+  assert.equal(Object.hasOwn(restored ?? {}, 'activeQuizMode'), false);
+});
+
+test('losing the stored saved words also drops their sync starting point, so the next pull cannot read it as removals', () => {
+  const { merge } = useAppStore.persist.getOptions();
+  const syncCheckpoint = { userId: 'user-a', cursor: 'c', srs: {}, learned: ['x'], favorites: ['a', 'b'] };
+  const current = useAppStore.getState();
+  for (const broken of [{ favorites: null, syncCheckpoint }, { syncCheckpoint }]) {
+    const restored = merge?.(broken, current) as typeof current;
+    assert.equal(restored.syncCheckpoint?.favorites, undefined);
+    assert.deepEqual(restored.syncCheckpoint?.learned, ['x']);
+  }
+  const kept = merge?.({ favorites: ['a'], syncCheckpoint }, current) as typeof current;
+  assert.deepEqual(kept.syncCheckpoint?.favorites, ['a', 'b']);
 });

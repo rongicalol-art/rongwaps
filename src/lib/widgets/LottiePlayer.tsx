@@ -21,22 +21,13 @@ type LottieAnimationData = LottieComponentProps['animationData'];
 
 export interface LottiePlayerProps extends Omit<LottieComponentProps, 'animationData'> {
   /**
-   * Directly imported JSON data (e.g., `import animation from '../assets/anim.json'`)
+   * A dynamic import of a local animation JSON, e.g.
+   * `() => import('../assets/anim.json').then((m) => m.default)`: the JSON
+   * stays out of the caller's chunk and loads on demand. MUST be a
+   * module-level constant — an inline arrow gets a new identity each render
+   * and reloads the animation.
    */
-  animationData?: LottieAnimationData;
-  /**
-   * Or a URL to a Lottie JSON file to fetch from the web
-   */
-  src?: string;
-  /**
-   * Or a dynamic import of a local animation JSON, e.g.
-   * `() => import('../assets/anim.json').then((m) => m.default)`. Use this for
-   * large branded animations: the JSON stays out of the caller's chunk and
-   * loads on demand under the built-in skeleton/error states instead of being
-   * parsed with the screen. MUST be a module-level constant — an inline arrow
-   * gets a new identity each render and reloads the animation.
-   */
-  loadAnimationData?: () => Promise<LottieAnimationData>;
+  loadAnimationData: () => Promise<LottieAnimationData>;
   /** Restart a completed one-shot animation when it becomes visible again. */
   replayOnVisible?: boolean;
   width?: number | string;
@@ -44,8 +35,6 @@ export interface LottiePlayerProps extends Omit<LottieComponentProps, 'animation
 }
 
 export const LottiePlayer: React.FC<LottiePlayerProps> = ({ 
-  animationData, 
-  src, 
   loadAnimationData,
   replayOnVisible = false,
   width = '100%', 
@@ -53,9 +42,9 @@ export const LottiePlayer: React.FC<LottiePlayerProps> = ({
   style,
   ...props 
 }) => {
-  const cached = loadAnimationData ? (animationCache.get(loadAnimationData) as LottieAnimationData | undefined) : undefined;
-  const [data, setData] = useState<LottieAnimationData>(animationData ?? cached);
-  const [loading, setLoading] = useState<boolean>(!animationData && !cached && (!!src || !!loadAnimationData));
+  const cached = animationCache.get(loadAnimationData) as LottieAnimationData | undefined;
+  const [data, setData] = useState<LottieAnimationData>(cached);
+  const [loading, setLoading] = useState<boolean>(!cached);
   const [lottieReady, setLottieReady] = useState(LottieComponent !== null);
   useEffect(() => { if (!LottieComponent) void preloadLottie().then(() => setLottieReady(true)); }, []);
   const [error, setError] = useState<boolean>(false);
@@ -108,24 +97,13 @@ export const LottiePlayer: React.FC<LottiePlayerProps> = ({
   }, [data, loading, lottieReady, playerRef, reduceMotion, replayOnVisible]);
 
   useEffect(() => {
-    // If the data object itself updates, update state
-    if (animationData) {
-      setData(animationData);
-      setError(false);
-      setLoading(false);
-      return;
-    }
-
     // Cached remounts keep their artwork on screen without a loading-state swap.
-    if (!src && loadAnimationData && animationCache.has(loadAnimationData)) {
+    if (animationCache.has(loadAnimationData)) {
       setData(animationCache.get(loadAnimationData));
       setLoading(false);
       setError(false);
       return;
     }
-
-    // Otherwise load from the src URL or the provided dynamic import
-    if (!src && !loadAnimationData) return;
 
     let isCurrent = true;
     setLoading(true);
@@ -133,18 +111,9 @@ export const LottiePlayer: React.FC<LottiePlayerProps> = ({
 
     void (async () => {
       try {
-        let json: LottieAnimationData;
-        if (src) {
-          const res = await fetch(src);
-          if (!res.ok) throw new Error(`Asset request failed (${res.status})`);
-          json = (await res.json()) as LottieAnimationData;
-        } else if (loadAnimationData) {
-          json = animationCache.get(loadAnimationData) ?? await loadAnimationData();
-        } else {
-          return;
-        }
+        const json: LottieAnimationData = animationCache.get(loadAnimationData) ?? await loadAnimationData();
         if (!isCurrent) return;
-        if (loadAnimationData) animationCache.set(loadAnimationData, json);
+        animationCache.set(loadAnimationData, json);
         setData(json);
         setLoading(false);
       } catch (err) {
@@ -158,7 +127,7 @@ export const LottiePlayer: React.FC<LottiePlayerProps> = ({
     return () => {
       isCurrent = false;
     };
-  }, [src, animationData, loadAnimationData]);
+  }, [loadAnimationData]);
 
   if (loading || (!data && !error)) {
     return <div style={{ width, height, ...style }} />;

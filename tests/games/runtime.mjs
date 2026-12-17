@@ -102,6 +102,19 @@ const sockets = [];
 let keepAlive;
 async function control(path) { const response = await mf.dispatchFetch('https://games.test' + path); assert.equal(response.status, 200, await response.text()); }
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+/**
+ * Daily limits count by UTC day, so a check that runs across midnight would get a fresh allowance. `needMs` is the check's longest
+ * possible run (each `until` gives up after 10 s); closer to midnight than that, wait it out, pinging so idle sockets stay open.
+ */
+async function clearOfMidnight(needMs) {
+  const left = 86_400_000 - Date.now() % 86_400_000;
+  if (left >= needMs) return;
+  const end = Date.now() + left + 1000;
+  while (Date.now() < end) {
+    for (const socket of sockets) try { socket.send('ping'); } catch { /* Already closed. */ }
+    await delay(Math.min(20_000, end - Date.now()));
+  }
+}
 async function until(condition) { const end = Date.now() + 10_000; while (!condition()) { assert.ok(Date.now() < end, 'Timed out'); await delay(20); } }
 async function post(path, user, extra = {}) {
   const response = await mf.dispatchFetch('https://games.test' + path, { method: 'POST', headers: { Origin: origin, Authorization: 'Bearer ' + await token(user), 'Content-Type': 'application/json' },
@@ -278,6 +291,7 @@ try {
   classChat = await reopenClassChat();
   assert.equal(classChat.r, tagged.id, 'the read spot only moves forward');
   // @everyone marks the line for every reader, a few times a day per account.
+  await clearOfMidnight(60_000); // 5 waits of up to 10 s and 3.3 s of pauses
   const herald = await open('/lobby/socket', 'lobby', (await post('/lobby', 'herald')).ticket);
   send(herald, { t: 'sub', online: false, chat: 0 });
   await until(() => last(herald, 'history')?.l === 0);
@@ -427,6 +441,15 @@ try {
   await until(() => host.state.phase === 'results');
   const bobPlayer = host.state.players.find(p => p.id === 'bob');
   assert.deepEqual([bobPlayer.answered, bobPlayer.correct, bobPlayer.place], [4, 4, 2]);
+  // Play counts: one Lobby row for the round, started then ended, with no names or account IDs.
+  const tallySql = await mf.unsafeGetDurableObjectStorage('games', 'Lobby', { name: 'main' });
+  const tallied = async () => (await tallySql.exec('SELECT * FROM quiz_games WHERE code=?', created.code));
+  for (const end = Date.now() + 10_000; (await tallied())[0]?.ended !== 1; await delay(20)) assert.ok(Date.now() < end, 'Timed out waiting for the play count');
+  const rows = await tallied();
+  assert.equal(rows.length, 1, 'one row per round');
+  const [game] = rows;
+  assert.deepEqual([game.round, game.players, game.finished, game.ended, game.started], [1, 2, 2, 1, host.state.startedAt]);
+  assert.ok(!JSON.stringify(game).includes('alice') && !JSON.stringify(game).includes('bob'));
   const seed = host.state.seed;
   await delay(60);
   send(host, { type: 'rematch' });
@@ -550,9 +573,10 @@ try {
   assert.equal((await blockRows.exec('SELECT count(*) AS n FROM blocks'))[0].n, 0, 'unblocking removes the pair');
 
   // Daily limits: chat lines past today's allowance are refused with their own message.
+  await clearOfMidnight(15_000); // 1 wait of up to 10 s
   const dailyRow = (await blockRows.exec('SELECT data FROM chat_rate WHERE uid=?', 'dave'))[0];
   const daily = JSON.parse(dailyRow.data);
-  await blockRows.exec('UPDATE chat_rate SET data=? WHERE uid=?', JSON.stringify({ ...daily, n: 300, at: 0, times: [] }), 'dave');
+  await blockRows.exec('UPDATE chat_rate SET data=? WHERE uid=?', JSON.stringify({ ...daily, d: Math.floor(Date.now() / 86_400_000), n: 300, at: 0, times: [] }), 'dave');
   send(dave, { t: 'say', l: 305, text: 'one too many' });
   await until(() => last(dave, 'error'));
   assert.match(last(dave, 'error').message, /today/);
@@ -774,6 +798,70 @@ try {
   send(mismatchGuest,{type:'ready',planHash:'b'.repeat(64),reviewFlow:1});
   await until(()=>mismatchHost.state.phase==='results' && mismatchHost.state.prepareError==='content-mismatch');
   assert.equal(mismatchHost.state.startedAt,null,'different lesson data cannot enter a race');
+
+  // A full room of twenty: the twenty-first is refused, an offline seat is left out at Start, and a plain answer
+  // reaches the app as a few bytes of counts while an older app still gets the whole room.
+  const big = await post('/rooms','big-0',{selection:{lessons:{1:[1]},types:[]},open:false});
+  const bigPlayers = [await open(`/rooms/${big.code}/socket`,'quiz-race, quiz-race.counts',big.ticket)];
+  for (let index = 1; index < 19; index++) {
+    bigPlayers.push(await open(`/rooms/${big.code}/socket`, index === 1 ? 'quiz-race' : 'quiz-race, quiz-race.counts', (await post(`/rooms/${big.code}`,`big-${index}`)).ticket));
+  }
+  await post(`/rooms/${big.code}`,'big-19');
+  const [bigHost, oldApp, newApp] = bigPlayers;
+  await until(()=>bigPlayers.every(player=>player.state?.players.length===20));
+  const extra = await mf.dispatchFetch(`https://games.test/rooms/${big.code}`,{method:'POST',headers:{Origin:origin,Authorization:'Bearer '+await token('big-20'),'Content-Type':'application/json'},body:JSON.stringify({name:'Late',color:'jade'})});
+  assert.equal((await extra.json()).error,'This room is full.','the twenty-first player is turned away');
+  send(bigHost,{type:'start'});
+  await until(()=>bigHost.errors.some(error=>/still connecting/.test(error)));
+  assert.equal(bigHost.state.phase,'lobby','the round never starts over someone on their way in');
+  await delay(5100);
+  send(bigHost,{type:'start'});
+  await until(()=>bigPlayers.every(player=>player.state.phase==='preparing'));
+  assert.equal(bigHost.state.players.length,19,'the seat that never connected is left out of the round');
+  bigPlayers.forEach(player=>send(player,{type:'ready',planHash,reviewFlow:1}));
+  await until(()=>bigPlayers.every(player=>player.state.phase==='race'));
+  await delay(600);
+  bigPlayers.forEach(player=>{ player.frames.length=0; });
+  bigPlayers.forEach((player,index)=>send(player,{type:'progress',answered:1+index%3,total:10,correct:1,reviewComplete:false}));
+  const countsOf = client => { const seen = new Map(); for (const frame of client.frames) if (frame.type==='counts') for (const [id,answered] of frame.players) seen.set(id,Math.max(seen.get(id)??0,answered)); return seen; };
+  await until(()=>countsOf(newApp).size===19 && oldApp.state.players.every(player=>player.answered>0));
+  assert.deepEqual([...countsOf(newApp)].sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true})).map(([,answered])=>answered),bigPlayers.map((_,index)=>1+index%3),'every answer arrives as a count');
+  assert.equal(newApp.frames.some(frame=>frame.type==='state'),false,'a plain answer never sends the whole room to a current app');
+  assert.equal(oldApp.frames.some(frame=>frame.type==='counts'),false,'an older app is never sent a frame it cannot read');
+  const countFrames = newApp.frames.filter(frame=>frame.type==='counts');
+  assert.ok(countFrames.length<=3,`nineteen answers at once merge into a few frames, got ${countFrames.length}`);
+  const countBytes = countFrames.reduce((sum,frame)=>sum+JSON.stringify(frame).length,0);
+  const stateBytes = oldApp.frames.filter(frame=>frame.type==='state').reduce((sum,frame)=>sum+JSON.stringify(frame).length,0);
+  assert.ok(countBytes*5<stateBytes,`counts stay far smaller than whole rooms: ${countBytes} vs ${stateBytes} bytes`);
+  console.log(JSON.stringify({ bigRoom: { players: 19, countFrames: countFrames.length, countBytes, oldAppStateFrames: oldApp.frames.filter(frame=>frame.type==='state').length, oldAppStateBytes: stateBytes } }));
+  send(newApp,{type:'progress',answered:10,total:10,correct:9,reviewComplete:true});
+  await until(()=>bigHost.state.players.find(player=>player.id==='big-2').place===1);
+  assert.equal(bigHost.state.players.find(player=>player.id==='big-5').answered,3,'a finish sends the whole room with everyone\'s latest counts');
+  for (const [index, player] of bigPlayers.entries()) { player.socket.close(1000,'Done.'); await post(`/rooms/${big.code}/leave`,`big-${index}`); }
+
+  // An uploaded photo is a signed link that expires in an hour: a player renews their own, and party chat history
+  // shows the current one. Someone else's upload is ignored; no image removes it.
+  {
+    const photo = (uid, token) => `${supabase}/storage/v1/object/sign/profile-media/${uid}/avatar.webp?token=${token}`;
+    const made = await post('/rooms', 'photo-host', { selection: { lessons: { 1: [1] }, types: [] }, open: false, image: photo('photo-host', 'old') });
+    const host = await open(`/rooms/${made.code}/socket`, 'quiz-race', made.ticket);
+    const guest = await open(`/rooms/${made.code}/socket`, 'quiz-race', (await post(`/rooms/${made.code}`, 'photo-guest')).ticket);
+    const seatImage = client => client.state?.players.find(player => player.id === 'photo-host')?.image;
+    await until(() => seatImage(guest) === photo('photo-host', 'old') && guest.state.players.length === 2);
+    send(host, { type: 'chat', text: 'Old photo line' });
+    await until(() => guest.frames.some(frame => frame.type === 'chat-message' && frame.message.i === photo('photo-host', 'old')));
+    send(host, { type: 'photo', image: photo('photo-guest', 'borrowed') });
+    send(host, { type: 'photo', image: photo('photo-host', 'new') });
+    await until(() => seatImage(guest) === photo('photo-host', 'new'));
+    assert.ok(!guest.state.players.some(player => player.image?.includes('borrowed')), 'another learner’s upload is ignored');
+    const later = await open(`/rooms/${made.code}/socket`, 'quiz-race', (await post(`/rooms/${made.code}`, 'photo-guest')).ticket);
+    await until(() => later.frames.some(frame => frame.type === 'chat-history'));
+    assert.equal(later.frames.find(frame => frame.type === 'chat-history').messages.find(line => line.t === 'Old photo line').i, photo('photo-host', 'new'), 'history uses the current photo');
+    send(host, { type: 'photo' });
+    await until(() => later.state && seatImage(later) === undefined);
+    assert.deepEqual([...host.errors, ...guest.errors, ...later.errors], [], 'photo updates raise no errors');
+    for (const client of [host, guest, later]) client.socket.close();
+  }
 
   // Creation quota survives room cleanup; a retry reuses the existing room instead of spending another slot.
   for(let attempt=0;attempt<5;attempt++) {

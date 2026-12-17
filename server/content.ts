@@ -1,6 +1,7 @@
 import type { Context } from './env';
 import { requireUser } from './auth';
 import { json } from './respond';
+import { parseChallengePath } from '../shared/challengePath';
 
 /**
  * Files of the built site that pass through the server: the lesson content under /data (school accounts only)
@@ -12,7 +13,7 @@ const GATED = '/data/';
 // Content-hashed build outputs, e.g. study/1001001-8989b311b07f.json, pronunciation-audio/1d770a43c180f6f8.json.
 const HASHED_FILE = /[-/][a-f0-9]{12,16}\.json$/;
 /** Checked with the server on every visit, so a release reaches browsers that are already open. */
-export const REVALIDATED_FILES = new Set(['index.html', 'sw.js', 'registerSW.js', 'manifest.json', 'manifest.webmanifest', 'asset-manifest.json']);
+export const REVALIDATED_FILES = new Set(['index.html', 'sw.js', 'reminder-sw.js', 'registerSW.js', 'manifest.json', 'manifest.webmanifest', 'asset-manifest.json']);
 /** Screens of the app, and public pages prerendered at build time (scripts/build/prerender.ts). */
 const KNOWN_ROUTES = new Set(['', 'path', 'search', 'library', 'profile', 'join', 'books', 'grammar', 'tocfl', 'about', 'sources', 'privacy', 'terms']);
 
@@ -99,6 +100,13 @@ export async function serveSite(context: Context, request: Request, url: URL): P
   }
   // Only extensionless navigation gets the app shell; missing files 404.
   if (/\.[^/]+$/.test(path)) return notFound();
+  // A challenge link (/c/1-5/CODE): its lesson's preview page (picture and title for LINE), never indexed.
+  const challenge = parseChallengePath(path);
+  if (challenge) {
+    const page = await assets.fetch(assetRequest(request, challenge.page));
+    const served = page.status === 200 || page.status === 304 ? page : await assets.fetch(assetRequest(request, '/'));
+    if (served.status === 200 || served.status === 304) return withHeaders(served, { 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' });
+  }
   const shell = await assets.fetch(assetRequest(request, '/'));
   if (shell.status !== 200 && shell.status !== 304) return notFound();
   // Unknown paths still get the shell (it shows the landing or app) but answer 404 so search engines drop them.

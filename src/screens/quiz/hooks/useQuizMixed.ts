@@ -1,20 +1,23 @@
 import { useQuizAnswerAudio } from './useQuizAnswerAudio';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Flashcard } from '../../../data/flashcards';
+import { audioService } from '../../../services/audioService';
 import { useAppStore, type MatchPairType } from '../../../store/useAppStore';
 import { useCardSession } from '../../../hooks/useCardSession';
 import { useAudioSessionLifecycle } from '../../../hooks/useSessionAudio';
 import { quizSnapshotKey } from '../../../utils/srs/resumeState';
+import { roundStrengths, type SavedRoundStrength, type WordStrength } from '../../../utils/srs/wordStrength';
+import { checkpointForUser } from '../../../utils/sync/cloudSyncQueue';
 import { parseMeasureWord, wordsForQuizTypes, type QuizBeat, type QuizTypeId } from '../../../utils/vocabulary/quizDirector';
 import { useQuizPlan } from './useQuizPlan';
+import type { QuizReviewOptions } from './useQuiz';
 
 type BeatStatus = 'idle' | 'correct' | 'wrong';
 export type FollowUpState = 'closed' | 'open' | 'done';
 
-interface RoundSnapshot {
+interface RoundSnapshot extends SavedRoundStrength {
   nonce: string;
 }
-
 
 /** The round's seed, frozen at its start so a reload resumes the same plan. */
 function readSnapshot(sessionKey: string): RoundSnapshot {
@@ -27,6 +30,24 @@ function readSnapshot(sessionKey: string): RoundSnapshot {
   return fresh;
 }
 
+/**
+ * The round's word strengths, kept with its seed. Undefined plans the round without strength: this learner's
+ * progress isn't on the device yet (no first pull for the account), or the strengths can't be saved, since a reload
+ * would then re-plan from changed progress.
+ */
+function strengthsFor(sessionKey: string, snapshot: RoundSnapshot, cards: readonly Flashcard[]): Record<string, WordStrength> | undefined {
+  const { srsData, reviewEvents, currentUser, syncCheckpoint } = useAppStore.getState();
+  const ready = useAppStore.persist.hasHydrated() && (!currentUser || checkpointForUser(syncCheckpoint, currentUser.id) !== null);
+  const { strength, next } = roundStrengths(snapshot, cards.map((card) => card.id),
+    { owner: currentUser?.id ?? null, ready, srsData, events: reviewEvents });
+  if (!next) return strength;
+  try {
+    window.sessionStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify({ ...snapshot, ...next }));
+  } catch { return undefined; }
+  Object.assign(snapshot, next);
+  return strength;
+}
+
 function clearSnapshot(sessionKey: string) {
   try { window.sessionStorage.removeItem(quizSnapshotKey(sessionKey)); } catch { /* ignore */ }
 }
@@ -36,7 +57,7 @@ function clearSnapshot(sessionKey: string) {
  * `useCardSession` still counts words, so a beat's words advance together.
  */
 /** `seed` (a quiz race) replaces the per-device round seed, so every player gets the same plan. */
-export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: readonly QuizTypeId[], seed?: string) {
+export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: readonly QuizTypeId[], seed?: string, review: QuizReviewOptions = {}) {
   const matchPairType = useAppStore((state) => state.matchPairType);
 
   const [status, setStatus] = useState<BeatStatus>('idle');
@@ -66,7 +87,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   // eslint-disable-next-line react-hooks/exhaustive-deps -- types is keyed by typesKey
   const quizCards = useMemo(() => wordsForQuizTypes(orderedCards, types ?? []), [orderedCards, typesKey]);
   const session = useCardSession(quizCards, sessionKey, {
-    requeueMissed: false,
+    requeueMissed: false, daily: review.daily, source: review.logsAsDaily ? 'daily' : undefined,
     onSessionReset: () => {
       resetBeat();
       setPass(0);
@@ -84,10 +105,14 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   if (snapshotRef.current?.key !== sessionKey) snapshotRef.current = { key: sessionKey, value: seed ? { nonce: seed } : readSnapshot(sessionKey) };
   const planKey = `${sessionKey}|${idsKey}|${pass}|${isReviewPass}|${typesKey}|${session.resetNonce}`;
   if (planConfigRef.current?.key !== planKey) planConfigRef.current = { key: planKey, matchPairType };
+  // Only the learner's own Mixed quiz leans on strength: a race or challenge link (seed) shares one plan between players,
+  // and picked types keep every format equally likely.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the round key freezes the plan's inputs
+  const strength = useMemo(() => seed || typesKey ? undefined : strengthsFor(sessionKey, snapshotRef.current!.value, activeCards), [planKey]);
   const planning = useQuizPlan(activeCards, {
     seed: `${sessionKey}|${snapshotRef.current.value.nonce}|${pass}`,
-    reviewPass: isReviewPass, extraCards: orderedCards, confusions: seed ? {} : useAppStore.getState().wordConfusions,
-    types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType,
+    reviewPass: isReviewPass, extraCards: review.extraCards?.length ? [...orderedCards, ...review.extraCards] : orderedCards, confusions: seed ? {} : useAppStore.getState().wordConfusions,
+    types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType, strength,
   }, planKey, !completed);
   const { beats } = planning;
 
@@ -101,7 +126,10 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   }, [beats]);
   const beatIndex = Math.max(0, starts.findIndex((start, i) => currentIndex >= start && currentIndex < start + beats[i].cards.length));
   const beat: QuizBeat | undefined = beats[beatIndex];
-  const audioBeats = useMemo(() => beats.slice(beatIndex, beatIndex + (seed ? 5 : 2)), [beats, beatIndex, seed]);
+  const audioBeats = useMemo(
+    () => beats.slice(beatIndex, beatIndex + (seed ? 5 : 2)).filter((question) => question.format !== 'type-pinyin'),
+    [beats, beatIndex, seed],
+  );
   // Typed like useCardSession's card (undefined only before the deck loads; the shell renders nothing then).
   const currentCard = beat?.cards[0] as Flashcard;
   const beatEnd = beat ? starts[beatIndex] + beat.cards.length : 0;
@@ -112,7 +140,12 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     const card = beat.cards[0];
     setStatus(correct ? 'correct' : 'wrong');
     if (!correct && confusedWithId) useAppStore.getState().recordConfusion(card.id, confusedWithId);
-    playWord(card);
+    if (beat.format === 'type-pinyin' && correct) {
+      // Overlap keeps the pronunciation audible as the next question opens.
+      void audioService.playCard(card, useAppStore.getState().pronunciationRate, { overlap: true });
+    } else {
+      playWord(card);
+    }
     session.recordAnswer(card, correct ? 4 : 2);
     if (correct && beat.format === 'pick-meaning' && !isReviewPass && !measureUsed.current && parseMeasureWord(card.back)) {
       measureUsed.current = true;

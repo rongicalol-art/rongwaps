@@ -13,14 +13,14 @@ import {
   StickyWorkspaceHeader,
   type StickyWorkspaceHeaderMenuToggle,
 } from '../../lib/widgets';
-import { GlobalPresenceButton } from '../../features/social';
 import { FolderShareDrawer } from './components/FolderShareDrawer';
 import { useFolderCollaboration } from './hooks/useFolderCollaboration';
 import { isFolderOwner, canEditFolder, memberAvatarColor } from '../../utils/vocabulary/folderCollaboration';
 import { useLibrary } from './hooks/useLibrary';
 import { useWordListImport } from './hooks/useWordListImport';
 import { ReviewHubCard } from './components/ReviewHubCard';
-import { useReviewOverview } from './hooks/useReviewOverview';
+import { useReviewOverview } from '../../hooks/useReviewOverview';
+import { useExtraReviewCount } from '../../hooks/useDailyReview';
 import { useTocflReadiness } from '../../hooks/useTocflReadiness';
 import { LibraryTocflProgressCard } from './components/LibraryTocflProgressCard';
 import { FolderModal } from './FolderModal';
@@ -101,6 +101,10 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
   const collaboration = useFolderCollaboration(activeView, libraryActiveFolder);
   const folders = useAppStore((state) => state.customFolders);
   const overview = useReviewOverview();
+  // Only words whose cards still exist (a deleted card keeps its review record), as on the review's end screen.
+  // Paused while an activity is open, like the overview, so answers don't re-render this screen.
+  const activityOpen = useAppStore((state) => Boolean(state.activeActivity));
+  const extraReviewCount = useExtraReviewCount(overview.dailyCompleted === true && !activityOpen);
   const tocflReadiness = useTocflReadiness();
 
   const isStarred = libraryActiveFolder === 'starred';
@@ -165,7 +169,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
             <div className="flex items-center gap-2">
               {totalCount > 0 && (
                 <span
-                  className="whitespace-nowrap text-[11px] font-black uppercase tracking-widest text-ui-muted"
+                  className="whitespace-nowrap text-[11px] font-black uppercase tracking-widest text-ui-muted max-sm:hidden"
                   aria-label={`${totalCount} ${totalCount === 1 ? 'card' : 'cards'}`}
                 >
                   {totalCount} {totalCount === 1 ? 'card' : 'cards'}
@@ -180,9 +184,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
                 <IconActionButton variant="surface" label="Share" icon={<AppIcon name="share" size={20} />} onClick={() => collaboration.setShareFolderId(libraryActiveFolder)} />
               )}
             </div>
-          ) : (
-            <GlobalPresenceButton />
-          )
+          ) : undefined
         }
         onBack={
           activeView === 'folder'
@@ -213,7 +215,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
           transition={{ duration: 0.15 }}
         >
           <LibraryHomeView
-            reviewCard={<ReviewHubCard overview={overview} onStartReview={onStartReview} onStartMoreReview={onStartMoreReview} onNavigateToPath={onNavigateToPath} />}
+            reviewCard={<ReviewHubCard overview={overview} extraCount={extraReviewCount} onStartReview={onStartReview} onStartMoreReview={onStartMoreReview} onNavigateToPath={onNavigateToPath} />}
             progressCard={(
               <LibraryTocflProgressCard
                 readiness={tocflReadiness}

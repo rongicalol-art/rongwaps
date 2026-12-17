@@ -4,6 +4,7 @@ import { cn } from '../../utils/cn';
 import { AppIcon } from './AppIcon';
 import { IconActionButton } from './IconActionButton';
 import { visibleProgressScale } from '../../utils/srs/progress';
+import { useHeaderSocial } from './HeaderSocial';
 
 /**
  * Chrome treatments for `ScreenHeader`:
@@ -60,6 +61,11 @@ export interface ScreenHeaderProps {
   onClose?: () => void;
   onBack?: () => void;
   rightAction?: React.ReactNode;
+  /**
+   * The study-together button, placed before `rightAction`. Full-screen study windows (`window`, `frosted`) carry the
+   * app's by default; a node replaces it (practice shows who's in the lesson), `false` leaves it out.
+   */
+  social?: React.ReactNode | false;
   /** Theme color for the close icon (defaults to the muted neutral). */
   closeIconColor?: string;
   closeIconClassName?: string;
@@ -94,6 +100,7 @@ export function ScreenHeader({
   onClose, 
   onBack, 
   rightAction,
+  social,
   closeIconColor,
   closeIconClassName,
   accentBgClassName = "bg-brand-primary",
@@ -117,6 +124,10 @@ export function ScreenHeader({
     '4xl': 'max-w-4xl',
     none: 'max-w-none',
   };
+  const socialButton = useHeaderSocial(social, variant === 'window' || variant === 'frosted');
+  const right = socialButton
+    ? <div className="pointer-events-auto flex shrink-0 items-center gap-1">{socialButton}{rightAction}</div>
+    : rightAction;
   const progressRailRef = useRef<HTMLDivElement>(null);
   const [progressRailWidth, setProgressRailWidth] = useState(0);
   const reduceMotion = useReducedMotion();
@@ -142,7 +153,8 @@ export function ScreenHeader({
   const progressOffset = useTransform(() => progressLength.get() - progressRailWidth);
 
   const headerRow = (
-    <div className={cn("relative w-full flex items-center justify-between mx-auto", maxWidthClasses[maxWidth])}>
+    <div className={cn("relative w-full flex items-center justify-between mx-auto", maxWidthClasses[maxWidth])}
+      style={tone === 'practice' ? { '--header-canvas': 'var(--color-ui-practice-canvas)' } as React.CSSProperties : undefined}>
       <div className="relative z-20 flex shrink-0 items-center gap-2">
         {onClose ? (
           <IconActionButton
@@ -272,8 +284,8 @@ export function ScreenHeader({
               </span>
             )
           )}
-        {rightAction !== undefined ? (
-          rightAction
+        {right !== undefined ? (
+          right
         ) : (
           <span aria-hidden="true" className={controlMetrics.sideSpacerClassName} />
         )}

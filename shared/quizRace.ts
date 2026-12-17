@@ -5,8 +5,15 @@
  */
 import { RACE_BOOKS } from './courseAccess';
 
-export const RACE_TYPES = ['meaning', 'listen', 'hanzi', 'match', 'true-false', 'build'] as const;
+export const RACE_TYPES = ['meaning', 'listen', 'hanzi', 'match', 'pinyin', 'build'] as const;
 export type RaceType = typeof RACE_TYPES[number];
+
+/** Old typing picks are Pinyin; retired True or false picks fall out (no remaining picks means Mixed). */
+export function normalizeQuizTypes(value: unknown): RaceType[] {
+  if (!Array.isArray(value)) return [];
+  const types = value.map((type: unknown) => type === 'typing' ? 'pinyin' : type);
+  return [...new Set(types.filter((type): type is RaceType => RACE_TYPES.some((id) => id === type)))];
+}
 /** Profile avatar palette keys a player may show; anything else becomes the first. */
 export const SOCIAL_COLORS = ['blue', 'honey', 'jade', 'plum', 'ink'] as const;
 export type SocialColor = typeof SOCIAL_COLORS[number];
@@ -41,8 +48,14 @@ export function socialImage(value: unknown, supabaseUrl?: string, file: 'avatar'
     return providerAvatar || profileAvatar ? image.href : undefined;
   } catch { return undefined; }
 }
-export const MAX_PLAYERS = 6;
+export const MAX_PLAYERS = 20;
+/** A room listing carries this many faces; `count` says how many players there are. */
+export const SUMMARY_FACES = 6;
+/** Offered beside the room's socket protocol by app versions that read `RaceCounts` frames. */
+export const COUNTS_PROTOCOL = 'quiz-race.counts';
 export const DISCONNECT_GRACE_MS = 60_000;
+/** How long a seat may be offline before the host can start the round without it. */
+export const CONNECT_GRACE_MS = 5000;
 export const REVIEW_GRACE_MS = 5 * 60_000;
 export const ROOM_CODE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
 const ROOM_TTL_MS = 30 * 60_000;
@@ -72,6 +85,11 @@ export interface RaceRoomState {
   removed?: string[];
 }
 export type RaceSnapshot = RaceRoomState & { serverTime: number; connected: string[] };
+/**
+ * Answer counts of the players who moved since the last frame, as `[id, answered, correct, total]`. During a race
+ * the room sends these instead of the whole room: with 20 players a full snapshot per answer is about 100 times the data.
+ */
+export interface RaceCounts { type: 'counts'; round: number; players: Array<[id: string, answered: number, correct: number, total: number]> }
 export type RaceAction =
   | { type: 'settings'; selection: RaceSelection; open: boolean }
   | { type: 'start' | 'rematch' | 'leave' }
@@ -83,6 +101,8 @@ export type RaceFrame = RaceAction & { round: number };
 /** Room listing shown in the Rooms tab and in invites. */
 export interface RaceRoomSummary {
   code: string; host: string; hostColor: string; hostImage?: string; players: Array<{ name: string; color: string; image?: string }>;
+  /** Players in the room; `players` holds only the first few faces. Absent from older rooms. */
+  count?: number;
   selection: RaceSelection; open: boolean; joinable: boolean;
   expiresAt?: number; revision?: number;
 }
@@ -104,10 +124,7 @@ export function parseSelection(value: unknown): RaceSelection {
     if (picked.length) lessons[String(lesson)] = picked;
   }
   if (!Object.keys(lessons).length) throw new Error('Pick at least one lesson part.');
-  const types = Array.isArray(data.types)
-    ? [...new Set(data.types.filter((type): type is RaceType => (RACE_TYPES as readonly unknown[]).includes(type)))]
-    : [];
-  return { book, lessons, types };
+  return { book, lessons, types: normalizeQuizTypes(data.types) };
 }
 
 export function parseRaceAction(value: unknown): RaceFrame {
@@ -200,7 +217,11 @@ export function applyRaceAction(room: RaceRoomState, userId: string, action: Rac
     room.selection = action.selection; room.open = action.open;
   } else if (action.type === 'start') {
     if (!isHost || room.phase !== 'lobby') throw new Error('Only the host can start.');
-    if (room.players.length < 2 || room.players.some(entry => entry.disconnectedAt != null)) throw new Error('Wait for at least two players and everyone to connect.');
+    if (room.players.filter(entry => entry.disconnectedAt == null).length < 2) throw new Error('Wait for at least two players to connect.');
+    // A seat is offline for a moment while its player joins or reconnects: never start over someone on their way in.
+    if (room.players.some(entry => entry.disconnectedAt != null && now - entry.disconnectedAt < CONNECT_GRACE_MS)) throw new Error('Someone is still connecting. Try again in a few seconds.');
+    // In a big room someone is always offline: the round starts without them instead of waiting out their minute.
+    for (const entry of [...room.players]) if (entry.disconnectedAt != null) depart(room, entry.id, now, 'disconnected');
     room.phase = 'preparing'; room.prepareError = undefined; room.startedAt = null; room.deadline = 0; room.reviewDeadline = 0; room.prepareDeadline = now + PREPARATION_TIMEOUT_MS;
     for (const entry of room.players) if (!entry.left) { entry.preparedAt = null; entry.planHash = undefined; entry.reviewFlow = undefined; }
   } else if (action.type === 'ready') {
@@ -260,6 +281,52 @@ function failPreparationIfUnderstaffed(room: RaceRoomState) {
   room.phase = 'results'; room.prepareError = 'not-ready'; room.prepareDeadline = 0;
 }
 
+/**
+ * Counts only ever grow, so a late, repeated or merged frame is harmless. Returns `race` itself when nothing changed.
+ * The app also uses it for the learner's own answer, which then shows without waiting for the room.
+ */
+export function applyRaceCounts<T extends RaceRoomState>(race: T, counts: Pick<RaceCounts, 'round' | 'players'>): T {
+  if (race.round !== counts.round || (race.phase !== 'race' && race.phase !== 'review')) return race;
+  let changed = false;
+  const players = race.players.map((player) => {
+    const entry = counts.players.find(([id]) => id === player.id);
+    if (!entry || player.left || player.finishedAt !== null) return player;
+    const [, reported, right, total] = entry;
+    const answered = Math.max(player.answered, Math.min(reported, total));
+    const correct = Math.max(player.correct, Math.min(right, answered));
+    if (answered === player.answered && correct === player.correct && total === player.total) return player;
+    changed = true;
+    return { ...player, answered, correct, total };
+  });
+  return changed ? { ...race, players } : race;
+}
+
+/** One quiz party round for the owner's play counts: no names, account IDs or answers. */
+export interface RaceTally {
+  code: string; round: number; startedAt: number; players: number; finished: number; ended: boolean;
+  book: number; mixed: boolean; open: boolean;
+}
+
+/** What a change from `previous` to `room` adds to the play counts: a round that began racing or reached its results. */
+export function raceTally(previous: RaceRoomState, room: RaceRoomState): RaceTally | null {
+  const sameRound = previous.round === room.round;
+  // A rematch can land before the old round's results were ever saved: count that round's end from its last saved state.
+  if (!sameRound && previous.startedAt != null && (previous.phase === 'race' || previous.phase === 'review')) return tallyOf(previous, true);
+  if (room.startedAt == null || room.prepareError) return null;
+  const started = room.phase === 'race' && (!sameRound || previous.phase !== 'race');
+  const ended = room.phase === 'results' && (!sameRound || previous.phase !== 'results');
+  if (!started && !ended) return null;
+  return tallyOf(room, ended);
+}
+
+function tallyOf(room: RaceRoomState, ended: boolean): RaceTally {
+  return {
+    code: room.code, round: room.round, startedAt: room.startedAt ?? 0, players: room.players.filter(player => !player.left).length, ended,
+    finished: room.players.filter(player => player.finishedAt !== null).length,
+    book: room.selection.book, mixed: room.selection.types.length === 0, open: room.open,
+  };
+}
+
 /** Deadlines and lost connections progress even when every browser has gone away. */
 export function advanceRace(room: RaceRoomState, now: number) {
   for (const player of [...room.players]) {
@@ -282,7 +349,8 @@ export function summarizeRoom(room: RaceRoomState): RaceRoomSummary {
   const present = room.players.filter(player => !player.left);
   return {
     code: room.code, host: host?.name ?? '', hostColor: host?.color ?? '', hostImage: host?.image,
-    players: present.map(player => ({ name: player.name, color: player.color, image: player.image })),
+    players: present.slice(0, SUMMARY_FACES).map(player => ({ name: player.name, color: player.color, image: player.image })),
+    count: present.length,
     selection: room.selection, open: room.open,
     joinable: room.phase === 'lobby' && present.length > 0 && present.length < MAX_PLAYERS,
     expiresAt: room.expiresAt, revision: room.revision ?? 0,

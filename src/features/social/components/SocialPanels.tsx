@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ActionButton, AppIcon, Avatar, AvatarStack, Drawer, IconActionButton } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
-import { unreadTotal, type SocialPanel } from '../../../store/slices/socialSlice';
+import { chatsUnread, type SocialPanel } from '../../../store/slices/socialSlice';
 import type { Person } from '../../../../shared/lobby';
 import { MAX_PLAYERS, socialColor } from '../../../../shared/quizRace';
 import { createRace, getRecentRaceCode, joinRace, leaveRace } from '../raceController';
@@ -41,6 +41,12 @@ function useOthers(list: Person[], hideRoom = false) {
 
 const close = () => useAppStore.getState().setSocial({ socialPanel: null, socialMentionTarget: null });
 const setPanel = (socialPanel: SocialPanel) => useAppStore.getState().setSocial({ socialPanel });
+const heading = (key: number | null) => {
+  if (key === null) return 'Browsing the course';
+  const entry = lessonHeading(key);
+  const label = entry.eyebrow?.replace(/^Book \d+ · /, '') ?? '';
+  return `Book ${Math.floor(key / 100)} · ${label}${entry.title === label ? '' : ` · ${entry.title}`}`;
+};
 
 /** Classmates drawer: the class chat, and who is online (current lesson first, then other lessons). */
 export function PeoplePanel({ panel }: { panel: Extract<SocialPanel, { kind: 'people' }> }) {
@@ -48,7 +54,7 @@ export function PeoplePanel({ panel }: { panel: Extract<SocialPanel, { kind: 'pe
   const people = useOthers(useAppStore(state => state.socialPeople));
   const online = useOthers(useAppStore(state => state.socialOnline));
   const onlineTotal = useOnlineTotal();
-  const unread = useAppStore(unreadTotal);
+  const unread = useAppStore(chatsUnread);
   const identity = useSocialIdentity();
   const pending = useAppStore(state => state.racePending);
   const hasRoom = useAppStore(state => !!state.race);
@@ -96,12 +102,6 @@ export function PeoplePanel({ panel }: { panel: Extract<SocialPanel, { kind: 'pe
   };
   const footerContent = footer();
   const invite = (person: Person) => { void createRace(identity, defaultSelection(person.l ?? lesson), true, [person.u]); };
-  const heading = (key: number | null) => {
-    if (key === null) return 'Browsing the course';
-    const entry = lessonHeading(key);
-    const label = entry.eyebrow?.replace(/^Book \d+ · /, '') ?? '';
-    return `Book ${Math.floor(key / 100)} · ${label}${entry.title === label ? '' : ` · ${entry.title}`}`;
-  };
   return (
     <Drawer isOpen onClose={close}
       title={thread && !selected
@@ -135,7 +135,7 @@ export function PeoplePanel({ panel }: { panel: Extract<SocialPanel, { kind: 'pe
       {panel.tab === 'chat' ? (!inbox || thread === 'class' ? <ChatThread /> : thread === 'add' ? <AddFriends online={classmates.filter(person => person.u !== me)} recent={recent} lesson={lesson} /> : threadPerson ? <DirectThread key={threadPerson.u} friend={threadPerson} /> : <ChatList />) : <>
         <div className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 custom-scrollbar">
           {!selected && rooms.map(room => <div key={room.code} className="flex items-center gap-3 border-b-2 border-ui-divider py-4 last:border-b-0">
-            <AvatarStack people={room.players.map(player => ({ name: player.name, color: socialColor(player.color), src: player.image }))} size="sm" />
+            <AvatarStack people={room.players.map(player => ({ name: player.name, color: socialColor(player.color), src: player.image }))} total={room.count} size="sm" />
             <span className="min-w-0 flex-1"><span className="block truncate text-base font-black text-ui-ink-strong">{room.host}’s room</span><span className="block truncate text-sm font-bold text-ui-muted">{describeSelection(room.selection)}</span></span>
             <ActionButton size="sm" loading={pending} loadingLabel="Join" onClick={() => { void joinRace(identity, room.code); }}>Join</ActionButton>
           </div>)}
@@ -211,12 +211,19 @@ export function ChallengePanel({ panel }: { panel: Extract<SocialPanel, { kind: 
   const moreOnline = Math.max(0, onlineTotal - withParty.classmates.length - moreHere);
   const openRooms = rooms.filter((room) => room.code !== recentRoom);
   const toggle = (id: string) => setPicked((prev) => (prev.includes(id) ? prev.filter((value) => value !== id) : prev.length < seats ? [...prev, id] : prev));
-  const heading = (key: number | null) => {
-    if (key === null) return 'Browsing the course';
-    const entry = lessonHeading(key);
-    const label = entry.eyebrow?.replace(/^Book \d+ · /, '') ?? '';
-    return `Book ${Math.floor(key / 100)} · ${label}${entry.title === label ? '' : ` · ${entry.title}`}`;
-  };
+  const renderCandidateRow = (person: Person) => (
+    <button key={person.u} type="button" onClick={() => toggle(person.u)} aria-pressed={picked.includes(person.u)} className="block w-full text-left outline-none focus-ring-inline">
+      <PersonRow
+        person={person}
+        lesson={lesson}
+        action={(
+          <span className={`grid h-6 w-6 place-items-center rounded-xs border-2 ${picked.includes(person.u) ? 'border-brand-primary bg-brand-primary text-brand-on-primary' : 'border-ui-border bg-ui-surface'}`}>
+            {picked.includes(person.u) && <AppIcon name="check" size={14} />}
+          </span>
+        )}
+      />
+    </button>
+  );
   return (
     <Drawer
       isOpen
@@ -249,12 +256,12 @@ export function ChallengePanel({ panel }: { panel: Extract<SocialPanel, { kind: 
             ? <EmptyNote>{recentRoom ? 'No other open rooms right now.' : 'No open rooms right now.'}</EmptyNote>
             : openRooms.map((room) => (
               <div key={room.code} className="flex items-center gap-3 border-b-2 border-ui-divider py-3.5 last:border-b-0">
-                <AvatarStack people={room.players.map((player) => ({ name: player.name, color: socialColor(player.color), src: player.image }))} size="md" />
+                <AvatarStack people={room.players.map((player) => ({ name: player.name, color: socialColor(player.color), src: player.image }))} total={room.count} size="md" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-base font-black text-ui-ink-strong">{room.host}’s room</span>
                   <span className="block truncate text-sm font-bold text-ui-muted">{describeSelection(room.selection)}</span>
                 </span>
-                <span className="text-xs font-black tabular-nums text-ui-muted-strong">{room.players.length}/4</span>
+                <span className="text-xs font-black tabular-nums text-ui-muted-strong">{room.count ?? room.players.length}/{MAX_PLAYERS}</span>
                 <ActionButton size="sm" loading={pending} loadingLabel="Join" onClick={() => { void joinRace(identity, room.code); }}>Join</ActionButton>
               </div>
             ))}
@@ -262,19 +269,7 @@ export function ChallengePanel({ panel }: { panel: Extract<SocialPanel, { kind: 
           {lesson !== null && here.length > 0 && (
               <>
                 <h3 className="pb-1 pt-3 text-xs font-black text-ui-muted-strong">In this lesson</h3>
-                {here.map((person) => (
-                  <button key={person.u} type="button" onClick={() => toggle(person.u)} aria-pressed={picked.includes(person.u)} className="block w-full text-left outline-none focus-ring-inline">
-                    <PersonRow
-                      person={person}
-                      lesson={lesson}
-                      action={(
-                        <span className={`grid h-6 w-6 place-items-center rounded-xs border-2 ${picked.includes(person.u) ? 'border-brand-primary bg-brand-primary text-brand-on-primary' : 'border-ui-border bg-ui-surface'}`}>
-                          {picked.includes(person.u) && <AppIcon name="check" size={14} />}
-                        </span>
-                      )}
-                    />
-                  </button>
-                ))}
+                {here.map(renderCandidateRow)}
                 <MoreNote count={moreHere} where="in this lesson" />
               </>
           )}
@@ -283,17 +278,7 @@ export function ChallengePanel({ panel }: { panel: Extract<SocialPanel, { kind: 
               {(index === 0 || others[index - 1].l !== person.l) && (
                 <h3 className="pb-1 pt-4 text-xs font-black text-ui-muted-strong">{heading(person.l)}</h3>
               )}
-              <button key={person.u} type="button" onClick={() => toggle(person.u)} aria-pressed={picked.includes(person.u)} className="block w-full text-left outline-none focus-ring-inline">
-                <PersonRow
-                  person={person}
-                  lesson={lesson}
-                  action={(
-                    <span className={`grid h-6 w-6 place-items-center rounded-xs border-2 ${picked.includes(person.u) ? 'border-brand-primary bg-brand-primary text-brand-on-primary' : 'border-ui-border bg-ui-surface'}`}>
-                      {picked.includes(person.u) && <AppIcon name="check" size={14} />}
-                    </span>
-                  )}
-                />
-              </button>
+              {renderCandidateRow(person)}
             </div>
           ))}
           <MoreNote count={moreOnline} where="online" />

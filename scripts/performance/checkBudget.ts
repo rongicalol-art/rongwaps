@@ -21,7 +21,9 @@ const css = (await stat(resolve(root, `dist${style}`))).size;
 // exercise kinds would win it back.
 // 280 kB: the Nov 17 release batch (Book 2 audio and grammar, lesson pages,
 // streak moment) together landed at 275.75 kB.
-assert.ok(css <= 280_000, `Critical CSS exceeds 280 kB: ${css}`);
+// 250 kB (Nov 24, at 233.7 kB): Huninn's rare-glyph slices moved to a stylesheet that loads
+// after the first paint (-44 kB), and Tailwind scans only src/ (-4.5 kB).
+assert.ok(css <= 250_000, `Critical CSS exceeds 250 kB: ${css}`);
 const assets = await readdir(resolve(root, 'dist/assets'));
 for (const worker of ['quizPlanner.worker-', 'dictionaryCommon.worker-']) {
   assert.ok(assets.some((file) => file.startsWith(worker)), `Missing production worker: ${worker}`);
@@ -40,6 +42,14 @@ for (const book of await readdir(resolve(root, 'dist/data/book-pages'), { withFi
   for (const page of (await readdir(resolve(root, 'dist/data/book-pages', book.name))).filter((file) => file.endsWith('.webp'))) {
     const bytes = (await stat(resolve(root, 'dist/data/book-pages', book.name, page))).size;
     assert.ok(bytes <= 250_000, `Book page exceeds 250 kB: ${book.name}/${page} (${bytes})`);
+  }
+}
+// Character pictures are drawn at 48 px (portraits) to 300 px (Mr. Wang): a full-size original is never needed.
+const images = resolve(root, 'src/assets/images');
+for (const folder of ['characters/portraits', 'characters/practice', 'grammar-practice']) {
+  for (const image of (await readdir(resolve(images, folder))).filter((file) => file.endsWith('.webp'))) {
+    const bytes = (await stat(resolve(images, folder, image))).size;
+    assert.ok(bytes <= 100_000, `Character picture exceeds 100 kB: ${folder}/${image} (${bytes})`);
   }
 }
 const sw = await readFile(resolve(root, 'dist/sw.js'), 'utf8');

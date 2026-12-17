@@ -4,6 +4,7 @@ import type { Flashcard } from '../../../data/flashcards';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import { PracticeChoiceButton } from '../../../features/practice';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 import { useWordBuildAudio } from '../hooks/useWordBuildAudio';
 import { cn } from '../../../utils/cn';
 import { CARD_SURFACE_CLASS } from '../../flashcard';
@@ -16,7 +17,8 @@ interface WordBuildProps {
   isChecked: boolean;
   breakdownOpen: boolean;
   activeBook: (typeof SAMPLE_BOOKS)[number];
-  onAnswer: (correct: boolean) => void;
+  /** `built`: the word the learner put together. */
+  onAnswer: (correct: boolean, built: string) => void;
   /** Every slot is filled: the feedback bar's Check lights up. */
   onReadyChange: (ready: boolean) => void;
   /** Set to this question's check, which the feedback bar's Check calls. */
@@ -28,6 +30,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
   card, tiles, isChecked, breakdownOpen, activeBook, onAnswer, onReadyChange, checkRef,
 }) => {
   const reduceMotion = useReducedMotion();
+  const chineseLang = useChineseLang();
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const answer = Array.from(card.front);
   /** Tile index in each slot (null = empty). */
@@ -44,7 +47,8 @@ export const WordBuild: React.FC<WordBuildProps> = ({
       if (currentSlots.some((slot) => slot === null)) return;
       // Let full-word completion playback take over cleanly without a redundant seek on the old tile.
       cancelTileAudio(!useAppStore.getState().replayAudioAfterAnswer);
-      onAnswer(currentSlots.map((tile) => tiles[tile as number]).join('') === card.front);
+      const built = currentSlots.map((tile) => tiles[tile as number]).join('');
+      onAnswer(built === card.front, built);
     }
     : null;
 
@@ -84,7 +88,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
     slotsRef.current = solution;
     setSlots(solution);
     onReadyChange(true);
-    onAnswer(true);
+    onAnswer(true, card.front);
   };
   useNumberKeySelection({
     // Number keys follow the visible tray: placed tiles leave it, so key N picks the Nth tile still shown.
@@ -130,7 +134,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
                       type="button"
                       onClick={() => clear(i)}
                       disabled={isChecked}
-                      aria-label={`Remove ${tiles[tile]}`}
+                      aria-description={isChecked ? undefined : 'Remove'}
                       className={cn(
                         'flex h-full w-full items-center justify-center rounded-control border-2 border-b-[length:var(--depth-md)] border-ui-border bg-ui-surface font-chinese text-4xl font-bold text-ui-ink-strong focus-ring',
                         isChecked && (right
@@ -138,7 +142,8 @@ export const WordBuild: React.FC<WordBuildProps> = ({
                           : 'border-feedback-danger bg-feedback-danger-surface'),
                       )}
                     >
-                      {tiles[tile]}
+                      <span lang={chineseLang}>{tiles[tile]}</span>
+                      {isChecked && <span className="sr-only">, {right ? 'correct' : 'wrong'}</span>}
                     </button>
                   </motion.div>
                 )}
@@ -160,7 +165,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
                 selectedEdgeColor={activeBook.accentHex}
                 className="w-17 sm:w-19"
               >
-                <span className="font-chinese text-3xl font-bold sm:text-4xl">{char}</span>
+                <span lang={chineseLang} className="font-chinese text-3xl font-bold sm:text-4xl">{char}</span>
               </PracticeChoiceButton>
             </motion.div>
           )))}

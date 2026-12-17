@@ -1,3 +1,4 @@
+import { isIosDevice } from '../../utils/browser/pwaInstall';
 import { debugLogger } from '../../utils/debug/debugLogger';
 
 let speechVoicesCache: SpeechSynthesisVoice[] | null = null;
@@ -90,6 +91,24 @@ export function pickVoice(
     .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score || a.index - b.index);
   return ranked[0]?.voice ?? null;
+}
+
+/**
+ * iOS silently drops speech until one speak() runs inside a tap, and Flow's English comes seconds after it.
+ * Call synchronously from the tap that starts Flow. The empty utterance is cancelled at once: permission is
+ * given on the call itself, nothing is heard, and no other browser's speech engine is touched.
+ */
+export function unlockSpeech(): void {
+  if (typeof window === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined' || !isIosDevice()) return;
+  const synth = window.speechSynthesis;
+  // Already speaking means already allowed; cancelling here would cut it off.
+  if (!synth || synth.speaking) return;
+  try {
+    synth.speak(new SpeechSynthesisUtterance(''));
+    synth.cancel();
+  } catch (error) {
+    debugLogger.warn('Audio', 'Speech unlock failed', error);
+  }
 }
 
 export async function speakUtterance(

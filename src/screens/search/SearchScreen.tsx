@@ -7,7 +7,6 @@ import { AppIcon, StickyWorkspaceHeader, type StickyWorkspaceHeaderMenuToggle } 
 import { searchVocabulary } from '../../services/vocabularyService';
 import { useAppStore } from '../../store/useAppStore';
 import type { DictionaryListEntry } from '../../types/models';
-import { GlobalPresenceButton } from '../../features/social';
 import { DictionaryAside } from './components/DictionaryAside';
 import { DictionaryResults } from './components/DictionaryResults';
 import { DictionarySearchBar, type SearchMode } from './components/DictionarySearchBar';
@@ -29,7 +28,6 @@ function DictionaryStickyHeader({ menuToggle }: SearchScreenProps) {
     <StickyWorkspaceHeader
       title="Dictionary"
       menuToggle={menuToggle}
-      rightContent={<GlobalPresenceButton />}
     />
   );
 }
@@ -202,7 +200,7 @@ export function SearchScreen({ menuToggle }: SearchScreenProps) {
                   type="button"
                   onClick={() => setStudyBand(null)}
                   aria-label={`Band ${studyBand} to learn. Clear`}
-                  className="flex shrink-0 items-center gap-1 rounded-control border-2 border-b-4 border-brand-primary border-b-brand-primary-edge bg-brand-primary-soft px-2.5 py-1.5 text-sm font-black text-brand-primary-deep transition-[transform,border-width] active:translate-y-0.5 active:border-b-2 focus-ring"
+                  className="tap-area relative flex shrink-0 items-center gap-1 rounded-control border-2 border-b-4 border-brand-primary border-b-brand-primary-edge bg-brand-primary-soft px-2.5 py-1.5 text-sm font-black text-brand-primary-deep transition-[transform,border-width] active:translate-y-0.5 active:border-b-2 focus-ring"
                 >
                   Band {studyBand} to learn
                   <AppIcon name="close" size={16} />

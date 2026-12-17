@@ -53,6 +53,7 @@ test('the lesson test counts as passed from the pass mark', () => {
 
 test('merging adds readings read elsewhere and keeps the newest done mark', () => {
   const local = {
+    studyDays: [] as number[],
     readReadingIds: ['B3L01-R01'],
     lessonDoneMarks: {
       b3l01: { done: true, at: '2026-11-08T10:00:00.000Z' },

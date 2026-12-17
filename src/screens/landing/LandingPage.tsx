@@ -54,7 +54,7 @@ export function LandingPage() {
                 Practice <span className="whitespace-nowrap font-chinese text-brand-primary-text">時代華語</span> one lesson at a time
               </h1>
               <p className="mt-8 text-lg font-bold leading-relaxed text-ui-muted-strong lg:mt-10 text-balance lg:text-xl">
-                Read-along lessons, grammar, book exercises, flashcards and TOCFL mock tests for the Taiwan textbook.
+                Read-along lessons, grammar, book exercises, flashcards and TOCFL-style mock tests for the Taiwan textbook.
               </p>
               <GoogleSignInButton onClick={start} busy={isBusy} className="mt-10 lg:mt-14" />
               {error && <SignInMessageNote message={error} className="mt-3" />}
@@ -76,7 +76,7 @@ export function LandingPage() {
 
           <section aria-label="Every lesson is its own story" className="mt-18 lg:mt-36">
             <div className="relative">
-              <img src={nianArtSmall} srcSet={`${nianArtSmall} 960w, ${nianArt} 1672w`} sizes="(min-width: 1024px) 1240px, 100vw" fetchPriority="high" width={1672} height={941} alt="The Nian monster flees a red doorway as firecrackers burst" className="aspect-video w-full rounded-feature object-cover lg:rounded-modal" />
+              <img src={nianArtSmall} srcSet={`${nianArtSmall} 960w, ${nianArt} 1672w`} sizes="(min-width: 1024px) 1240px, 100vw" loading="lazy" decoding="async" width={1672} height={941} alt="The Nian monster flees a red doorway as firecrackers burst" className="aspect-video w-full rounded-feature object-cover lg:rounded-modal" />
               <NianLessonPhone className="absolute -bottom-18 -right-10 hidden w-60 lg:block" />
             </div>
             <p className="mt-4 flex flex-wrap items-baseline gap-x-3">

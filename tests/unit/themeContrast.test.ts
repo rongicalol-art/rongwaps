@@ -91,6 +91,8 @@ for (const dark of [false, true]) {
         for (const fill of ['feedback-success', 'feedback-danger']) pair('ui-on-solid', fill, dark ? 3 : 2.5);
         pair('feedback-danger', 'ui-canvas', dark ? 4 : 3);
         for (const tone of [1, 2, 3, 4, 5]) pair(`tone-${tone}`, 'ui-surface', 4.5);
+        // Grammar pages never sit inside the review tone.
+        if (!review) for (const role of ['contrast', 'number']) pair(`grammar-${role}`, 'ui-surface', 4.5);
         for (const face of ['brand-primary', 'feedback-success', 'feedback-danger', 'feedback-warning']) {
           assert.ok(luminance(color(t, `${face}-edge`)) < luminance(color(t, face)), `${label}: ${face}-edge is darker than ${face}`);
         }

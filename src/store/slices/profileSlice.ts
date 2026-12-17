@@ -1,5 +1,5 @@
 /** Profile appearance is persisted locally and synced per account. */
-import { COVER_PRESETS } from '../../../shared/lobby';
+import { COVER_PRESETS } from '../../../shared/coverPresets';
 import { SIGNUP_OPEN_AT } from '../../../shared/publicLaunch';
 
 export { COVER_PRESETS };

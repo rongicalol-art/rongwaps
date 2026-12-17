@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { audioService } from '../../../services/audioService';
 import type { AudioPreloadProgress } from '../../../services/audio/audioCache';
-import { getCourseVocabLookupMap } from '../../../services/courseVocabLookup';
+import { getCourseVocabForBooksOf } from '../../../services/courseVocabLookup';
 import { getPronunciationAudioIndex } from '../../../services/pronunciationAudio';
 import { fetchPronunciationIndex } from '../../../services/contentPacks';
 import type { QuizBeat } from '../../../utils/vocabulary/quizDirector';
@@ -11,7 +11,7 @@ async function recordingsFor(question: QuizBeat): Promise<(string | undefined)[]
   const files = new Set(question.cards.map((card) => card.audio));
   if (question.format === 'word-build') {
     const [recordings, sounds, readings] = await Promise.all([
-      getCourseVocabLookupMap(), getPronunciationAudioIndex(), fetchPronunciationIndex(),
+      getCourseVocabForBooksOf(question.tiles ?? []), getPronunciationAudioIndex(), fetchPronunciationIndex(),
     ]);
     for (const char of new Set(question.tiles ?? [])) {
       files.add(resolveWordBuildTileAudio(question.cards[0], char, recordings, sounds, readings));

@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "version": "a49cb907fe583ba4",
-  "generatedAt": "2026-11-17T01:27:44.651Z",
+  "version": "f2c7c709d94b569a",
+  "generatedAt": "2026-11-26T15:08:24.917Z",
   "totalCount": 97,
   "books": [
     {
       "bookId": 1,
       "count": 33,
       "path": "/data/grammar/book-1.json",
-      "sha256": "1c93b515ac7959c55e4772399dda4ff1037c5048e8b4c3762affb3a92f1331b8",
+      "sha256": "887e3bb940a3ca4a13485456290bbbf44eea742b9171551843b822494daf1c13",
       "bytes": 5431748
     },
     {
       "bookId": 2,
       "count": 32,
       "path": "/data/grammar/book-2.json",
-      "sha256": "b74b6d3c654f59ea4ad4186e60dc43e0888ecabe6b07e4a84bb669940d41a1fe",
-      "bytes": 4564065
+      "sha256": "945e728477df010cb99b46e7e8f0e4a72dbad148944024842f8be321da819698",
+      "bytes": 4564072
     },
     {
       "bookId": 3,
       "count": 32,
       "path": "/data/grammar/book-3.json",
-      "sha256": "a49cb907fe583ba4a3be2b9faccb41a823e39b9c8854869a02d5a3e4acfedbf6",
-      "bytes": 2944026
+      "sha256": "f2c7c709d94b569a81d9db0cef67d476ca3999f41f31c9f69cf8719a282a59ab",
+      "bytes": 2955003
     }
   ]
 }

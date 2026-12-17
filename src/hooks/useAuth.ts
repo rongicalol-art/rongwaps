@@ -1,22 +1,36 @@
+import { turnOffReminders } from '../services/reminderService';
 import { useSyncExternalStore, useState, useCallback } from 'react';
-import { User } from '@supabase/supabase-js';
+import type { User } from '@supabase/supabase-js';
 import { authService } from '../services/authService';
+import { getSupabase } from '../services/supabaseClient';
 import { useAppStore, UserSnapshot } from '../store/useAppStore';
 import { saveToCloudNow } from '../utils/sync/cloudSaveNow';
+import { isKnownSignedOut } from '../utils/browser/savedSignIn';
 
 let globalUser: User | null = null;
 let globalHasFullCourseAccess = false;
 let globalNeedsAgeCheck = false;
-let globalIsLoading = true;
+// A visitor with no saved sign-in is signed out for certain, so the landing page and its sign-in button
+// do not wait for the sign-in library to download and say so. Everyone else waits for the check.
+let globalIsLoading = !isKnownSignedOut();
 const listeners = new Set<() => void>();
 
-// Safety net: if Supabase never responds, stop blocking the app after 3s
-const loadingTimeout = setTimeout(() => {
+// Safety net: if Supabase never responds, stop blocking the app 3s after its library is ready.
+// The library downloads alongside the first screen (asked for here, at start-up), so a slow
+// download does not count against the 3s and cannot flash the signed-out screen. A download that
+// stalls outright stops blocking after 15s; the sign-in check still answers when it arrives.
+let loadingTimeout: ReturnType<typeof setTimeout> | undefined;
+function stopBlocking() {
   if (globalIsLoading) {
     globalIsLoading = false;
     listeners.forEach(listener => listener());
   }
-}, 3000);
+}
+const stalledDownloadTimeout = setTimeout(stopBlocking, 15_000);
+void getSupabase().catch(() => {}).finally(() => {
+  clearTimeout(stalledDownloadTimeout);
+  loadingTimeout = setTimeout(stopBlocking, 3000);
+});
 
 function userToSnapshot(user: User | null): UserSnapshot | null {
   if (!user) return null;
@@ -37,6 +51,7 @@ function subscribe(callback: () => void) {
   if (listeners.size === 1 && !unsubscribeAuth) {
     unsubscribeAuth = authService.onAuthStateChanged((user, hasFullCourseAccess, ageOk = true) => {
       clearTimeout(loadingTimeout);
+      clearTimeout(stalledDownloadTimeout);
       const snapshot = userToSnapshot(user);
       const previous = useAppStore.getState().currentUser;
       // The sign-in library announces the same session again on every return to the tab and token refresh,
@@ -83,6 +98,8 @@ export function useAuth() {
     setIsAuthActionLoading(true);
     try {
       await saveToCloudNow();
+      // Reminders belong to the account: this device stops getting them (needs the session, so before signing out).
+      await turnOffReminders();
       await authService.logout();
       // The next sign-in starts from a full pull; the baseline is not trusted across sessions.
       useAppStore.getState().setSyncCheckpoint(null);

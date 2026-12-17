@@ -6,6 +6,7 @@ import { fetchVocabulary } from '../../../services/vocabularyService';
 import { useAppStore } from '../../../store/useAppStore';
 import type { CourseDashboardProgress, LessonPartSelectionMap } from '../../../types/models';
 import { getLessonSelectionKey } from '../../../utils/lesson/lessonPartSelection';
+import { nextLessonAfter } from '../../../utils/lesson/continueLesson';
 import { aggregateLessonPartProgress } from '../../../utils/lesson/lessonPartProgress';
 import { useKeepLegacyLessonsDone, useLessonCompletion } from './useLessonCompletionInputs';
 
@@ -42,7 +43,7 @@ export function useCourseDashboard({
   const [error, setError] = useState<string | null>(null);
   const completedGrammarPartIds = useAppStore((state) => state.completedPartIds);
   const lastOpenedLessons = useAppStore((state) => state.lastOpenedLessons);
-  const completionFor = useLessonCompletion(activeBookId, cards.length > 0);
+  const { completionFor, isCompletionKnown } = useLessonCompletion(activeBookId, cards.length > 0);
 
   useEffect(() => {
     let isMounted = true;
@@ -148,7 +149,13 @@ export function useCourseDashboard({
       (row) => isOpen(row) && !row.isCompleted,
     );
     const lastOpenedLessonId = lastOpenedLessons[activeBookId];
-    const currentLessonId = (lastOpenedLessonId !== undefined && openIds.has(lastOpenedLessonId) ? lastOpenedLessonId : undefined)
+    const lastOpened = baseLessons.find((row) => row.lesson.id === lastOpenedLessonId && isOpen(row));
+    // A finished lesson hands over to the next one; the last of the book stays.
+    const continueLessonId = lastOpened?.isCompleted
+      ? nextLessonAfter(baseLessons.map((row) => ({ id: row.lesson.id, isLocked: !isOpen(row), isCompleted: row.isCompleted })), lastOpened.lesson.id)
+        ?? lastOpened.lesson.id
+      : lastOpened?.lesson.id;
+    const currentLessonId = continueLessonId
       ?? selectedLessonId
       ?? nextIncompleteLesson?.lesson.id
       ?? baseLessons[0]?.lesson.id
@@ -248,5 +255,5 @@ export function useCourseDashboard({
 
   useKeepLegacyLessonsDone(activeBookId, cards.length > 0 ? progress.lessons : null);
 
-  return { progress, isLoading, error };
+  return { progress, isLoading, error, isCompletionKnown };
 }

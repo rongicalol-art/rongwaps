@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 import { cn } from '../../../utils/cn';
 import type { PhraseChunk } from '../../../utils/pinyin/rubyPinyin';
 import type { ReaderTextSize } from '../../../types/models';
@@ -46,6 +47,7 @@ export function ReaderDialogueLine({
   onLineRef,
 }: ReaderDialogueLineProps) {
   const reduceMotion = useReducedMotion();
+  const chineseLang = useChineseLang();
   const { index, paragraph, speakerDotColor, speakerChar, avatarInitial, sentences, isRightAligned } = line;
 
   return (
@@ -84,7 +86,7 @@ export function ReaderDialogueLine({
               isRightAligned ? 'justify-end' : 'justify-start',
             )}
           >
-            <span className="font-chinese font-bold text-ui-ink-strong">
+            <span lang={chineseLang} className="font-chinese font-bold text-ui-ink-strong">
               {paragraph.speaker}
             </span>
           </div>
@@ -114,6 +116,7 @@ export function ReaderDialogueLine({
           <div className="min-w-0">
             {/* Chinese text + Native Aligned Ruby Pinyin */}
             <div
+              lang={chineseLang}
               className={cn(
                 'font-chinese font-bold text-ui-ink-strong [line-break:strict]',
                 getDialogueTextClasses(textSize, showPinyin),

@@ -13,7 +13,7 @@ const TYPES: ReadonlyArray<{ id: QuizTypeId; label: string }> = [
   { id: 'listen', label: 'Listen' },
   { id: 'hanzi', label: 'Characters' },
   { id: 'match', label: 'Match pairs' },
-  { id: 'true-false', label: 'True or false' },
+  { id: 'pinyin', label: 'Pinyin (typing)' },
   { id: 'build', label: 'Build the word' },
 ];
 
@@ -39,7 +39,7 @@ interface QuizTypePickerProps {
   entrance: QuizPickerEntrance;
   /** The quiz's words: only types at least one of them can take are offered, and Mixed's cards show one. */
   deck: readonly Flashcard[];
-  /** Start with the picked types; [] means Mixed (every type). */
+  /** Start with the picked types; [] means Mixed (tap formats). */
   onStart: (types: QuizTypeId[]) => void;
   /** Exposes Start to a parent that owns the keyboard (Cards done). */
   startRef?: MutableRefObject<() => void>;
@@ -105,11 +105,9 @@ export function QuizTypePicker({ entrance, deck, onStart, startRef, summary }: Q
     setPlays((current) => ({ ...current, [id]: (current[id] ?? 0) + 1 }));
   };
 
-  const toggle = (id: QuizTypeId) => setPicked((current) => {
-    const next = current.includes(id) ? current.filter((type) => type !== id) : [...current, id];
-    // None, or every offered type, is just Mixed.
-    return next.length === types.length ? [] : next;
-  });
+  const toggle = (id: QuizTypeId) => setPicked((current) =>
+    current.includes(id) ? current.filter((type) => type !== id) : [...current, id],
+  );
 
   const start = () => {
     const root = rootRef.current;
@@ -134,6 +132,9 @@ export function QuizTypePicker({ entrance, deck, onStart, startRef, summary }: Q
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== ' ' && event.key !== 'Enter') return;
+      // Covered by another screen (the streak moment when leaving): its keys aren't ours.
+      if (rootRef.current?.closest('[inert]')) return;
+      if (event.target instanceof HTMLElement && event.target.closest('button')) return;
       event.preventDefault();
       if (!event.repeat) startNow.current();
     };
@@ -272,7 +273,7 @@ export function QuizTypePicker({ entrance, deck, onStart, startRef, summary }: Q
     <div ref={rootRef} className="[container-type:size] absolute inset-0 z-10 flex flex-col items-center">
       <div className="flex min-h-0 w-full flex-1 flex-col items-center overflow-y-auto px-4">
         <h2 ref={titleRef} className="mt-auto text-2xl font-black text-ui-ink-strong lg:text-[28px]">Choose your quiz</h2>
-        {summary && <p className="mt-1 text-sm font-bold text-ui-ink-muted">{summary}</p>}
+        {summary && <p className="mt-1 text-sm font-bold text-ui-muted-strong">{summary}</p>}
         {/* The tiles sit under the Mixed card while they slide out. */}
         <div ref={heroRef} data-picker-hero className="relative z-[1] mt-3 w-[212px] lg:w-[260px]">
           <PracticeChoiceButton

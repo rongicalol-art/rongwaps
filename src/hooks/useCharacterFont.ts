@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { useAppStore } from '../store/useAppStore';
 
 /**
@@ -9,11 +9,13 @@ export function useCharacterFont() {
   const characterFont = useAppStore((state) => state.characterFont);
   const characterPreference = useAppStore((state) => state.characterPreference);
 
-  useEffect(() => {
+  // Before the first paint: otherwise Chinese text is laid out in the default face once, and the browser
+  // downloads that font (238 kB) for a learner who reads in Kai.
+  useLayoutEffect(() => {
     document.documentElement.dataset.characterFont = characterFont;
   }, [characterFont]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.characterPreference = characterPreference;
   }, [characterPreference]);
 

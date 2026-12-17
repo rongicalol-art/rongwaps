@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react';
 
+/** Delay before sleeping on mount, so the dock is visible when first opened. */
+const INITIAL_AWAKE_MS = 1800;
+/** Inactivity delay when the cursor rests over the dock without moving. */
+const IDLE_TIMEOUT_MS = 2000;
+/** Grace delay after the mouse leaves. */
+const LEAVE_DELAY_MS = 300;
+/** Delay after clicking an action. */
+const CLICK_DELAY_MS = 400;
+
 export interface UseFloatingDockSleepOptions {
   /** Optional external ref to bind to the dock element. */
   ref?: RefObject<HTMLDivElement | null>;
@@ -7,14 +16,6 @@ export interface UseFloatingDockSleepOptions {
   enabled?: boolean;
   /** Keep the dock awake while a sub-menu, popover, or interaction is open. */
   isLockedAwake?: boolean;
-  /** Initial delay before sleeping on mount so dock is visible when first opened. Defaults to 1800ms. */
-  initialAwakeMs?: number;
-  /** Inactivity delay before sleeping when cursor rests over the dock without moving. Defaults to 2000ms. */
-  idleTimeoutMs?: number;
-  /** Grace delay after mouse leaves before sleeping. Defaults to 300ms. */
-  leaveDelayMs?: number;
-  /** Delay after clicking an action before sleeping. Defaults to 400ms. */
-  clickDelayMs?: number;
   /** Optional callback fired when the mouse leaves and the dock prepares to sleep. */
   onMouseLeave?: () => void;
 }
@@ -40,17 +41,13 @@ export interface UseFloatingDockSleepReturn {
  * Single-state architecture (`isAwake`):
  * - Mouse entry, cursor movement, or touch/pointer down calls `wake()`.
  * - Leaving, outside taps/clicks, keyboard shortcuts, or post-click debounce call `sleep(delay)`.
- * - Stationary inactivity transitions to sleep automatically after `idleTimeoutMs` (2s).
+ * - Stationary inactivity transitions to sleep automatically after `IDLE_TIMEOUT_MS` (2s).
  * - Supported across desktop (hover/pointer) and mobile (touch/tap).
  */
 export function useFloatingDockSleep({
   ref: externalRef,
   enabled = true,
   isLockedAwake = false,
-  initialAwakeMs = 1800,
-  idleTimeoutMs = 2000,
-  leaveDelayMs = 300,
-  clickDelayMs = 400,
   onMouseLeave: customOnMouseLeave,
 }: UseFloatingDockSleepOptions = {}): UseFloatingDockSleepReturn {
   const internalRef = useRef<HTMLDivElement>(null);
@@ -66,12 +63,6 @@ export function useFloatingDockSleep({
   isLockedAwakeRef.current = isLockedAwake;
   const onMouseLeaveRef = useRef(customOnMouseLeave);
   onMouseLeaveRef.current = customOnMouseLeave;
-  const idleTimeoutMsRef = useRef(idleTimeoutMs);
-  idleTimeoutMsRef.current = idleTimeoutMs;
-  const leaveDelayMsRef = useRef(leaveDelayMs);
-  leaveDelayMsRef.current = leaveDelayMs;
-  const clickDelayMsRef = useRef(clickDelayMs);
-  clickDelayMsRef.current = clickDelayMs;
 
   const clearTimer = useCallback(() => {
     if (timerRef.current !== null) {
@@ -113,7 +104,7 @@ export function useFloatingDockSleep({
     clearTimer();
     setIsAwake(true);
     if (!isLockedAwakeRef.current) {
-      timerRef.current = window.setTimeout(() => sleep(0), idleTimeoutMsRef.current);
+      timerRef.current = window.setTimeout(() => sleep(0), IDLE_TIMEOUT_MS);
     }
   }, [clearTimer, sleep]);
 
@@ -122,17 +113,17 @@ export function useFloatingDockSleep({
     if (!enabled || isLockedAwake) return;
     const initialTimer = window.setTimeout(() => {
       setIsAwake(false);
-    }, initialAwakeMs);
+    }, INITIAL_AWAKE_MS);
 
     return () => window.clearTimeout(initialTimer);
-  }, [enabled, isLockedAwake, initialAwakeMs]);
+  }, [enabled, isLockedAwake]);
 
-  // Click handler: after selecting an option, sleep automatically after clickDelayMs
+  // Click handler: after selecting an option, sleep automatically after CLICK_DELAY_MS
   const handleClick = (event: MouseEvent) => {
     if (!enabledRef.current) return;
     const target = event.target as HTMLElement | null;
     if (target?.closest('[aria-haspopup="menu"]') && isLockedAwakeRef.current) return;
-    sleep(clickDelayMsRef.current);
+    sleep(CLICK_DELAY_MS);
   };
 
   // Keyboard shortcut listener (Space, Enter, typing outside the dock)
@@ -142,7 +133,7 @@ export function useFloatingDockSleep({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (['Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) return;
       if (isLockedAwakeRef.current || dockRef.current?.contains(document.activeElement)) return;
-      sleep(clickDelayMsRef.current);
+      sleep(CLICK_DELAY_MS);
     };
 
     window.addEventListener('keydown', handleKeyDown, true);
@@ -156,7 +147,7 @@ export function useFloatingDockSleep({
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node | null;
       if (target && dockRef.current && !dockRef.current.contains(target)) {
-        sleep(clickDelayMsRef.current);
+        sleep(CLICK_DELAY_MS);
       }
     };
 
@@ -176,7 +167,7 @@ export function useFloatingDockSleep({
     dockProps: {
       onMouseEnter: wake,
       onMouseMove: wake,
-      onMouseLeave: () => sleep(leaveDelayMsRef.current),
+      onMouseLeave: () => sleep(LEAVE_DELAY_MS),
       onClick: handleClick,
       onTouchStart: wake,
       onPointerDown: wake,

@@ -3,7 +3,6 @@ import { AppIcon, ScreenHeader, SettingsPopover } from '../../../lib/widgets';
 import { GrammarReadingAids } from './GrammarReadingAids';
 import type { CharacterFont } from '../../../store/useAppStore';
 import type { GrammarExplanationView } from './GrammarStudyPage';
-import { GlobalPresenceButton } from '../../../features/social';
 
 interface GrammarLessonHeaderProps {
   title?: string;
@@ -56,7 +55,6 @@ export function GrammarLessonHeader({
       controlSize="lg"
       rightAction={
         <div className="flex items-center gap-2">
-          <GlobalPresenceButton />
           {showReadingAids ? (
             <SettingsPopover
               ref={bookPageButtonRef}

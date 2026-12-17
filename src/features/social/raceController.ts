@@ -1,8 +1,8 @@
 import { connectRace, leaveRaceRoom, type Identity } from '../../services/socialService';
 import { useAppStore } from '../../store/useAppStore';
-import { MAX_PLAYERS, ROOM_CODE, type RaceAction, type RaceFrame, type RaceSelection, type RaceSnapshot } from '../../../shared/quizRace';
-import { lobby } from './lobbyController';
-import { CHAT_KEEP, chatText, type PartyChatClientMessage } from '../../../shared/lobby';
+import { MAX_PLAYERS, ROOM_CODE, applyRaceCounts, type RaceAction, type RaceFrame, type RaceSelection, type RaceSnapshot } from '../../../shared/quizRace';
+import { PARTY_CHAT_KEY, lobby, partyChatOnScreen } from './lobbyController';
+import { CHAT_KEEP, GLOBAL_CHAT, UNREAD_CAP, chatText, type PartyChatClientMessage } from '../../../shared/lobby';
 
 let room: Awaited<ReturnType<typeof connectRace>> | null = null;
 let connect: typeof connectRace = connectRace;
@@ -16,6 +16,9 @@ let progress: Extract<RaceFrame, { type: 'progress' }> | null = null;
 let sentProgress = '';
 let settings: Extract<RaceFrame, { type: 'settings' }> | null = null;
 let sentSettings = '';
+/** This learner's current photo link ('' for none; null until known) and the one last sent to the room. */
+let myPhoto: string | null = null;
+let sentPhoto: string | null = null;
 /** The room as the server last sent it, before the host's unconfirmed quiz choice is overlaid. */
 let serverRace: RaceSnapshot | null = null;
 const invites = new Set<string>();
@@ -85,12 +88,47 @@ function flushSettings() {
   sentSettings = key;
   if (room.send(settings) === false) sentSettings = '';
 }
+/**
+ * An uploaded photo is a signed link that expires after an hour. The room keeps the link from when this learner
+ * joined, so a long party would show initials (and every classmate's app would keep asking for the dead link).
+ * Sent once per new link; the server takes only the learner's own upload, or none.
+ */
+function syncPhoto() {
+  const state = useAppStore.getState();
+  if (myPhoto === null || sentPhoto === myPhoto || !room || state.raceStatus !== 'live') return;
+  const me = state.race?.players.find(player => player.id === state.socialMe);
+  if (!me || (me.image ?? '') === myPhoto) return;
+  sentPhoto = myPhoto;
+  if (room.send({ type: 'photo', ...(myPhoto ? { image: myPhoto } : {}) }) === false) sentPhoto = null;
+}
+export function setRacePhoto(image: string | undefined) {
+  myPhoto = image ?? '';
+  syncPhoto();
+}
+/** Party chat lines show their writer's photo as the room has it now, not the link saved with an older line. */
+function freshLinePhotos(state: RaceSnapshot) {
+  const chat = useAppStore.getState().socialPartyChat;
+  if (chat?.code !== state.code) return;
+  const seated = new Map(state.players.filter(player => !player.left).map(player => [player.id, player.image]));
+  let changed = false;
+  const messages = chat.messages.map(line => {
+    if (!seated.has(line.u) || seated.get(line.u) === line.i) return line;
+    changed = true;
+    const next = { ...line, i: seated.get(line.u) };
+    if (!next.i) delete next.i;
+    return next;
+  });
+  if (changed) useAppStore.getState().setSocial({ socialPartyChat: { ...chat, messages } });
+}
 /** The server refused something: show its room again instead of a choice it may never confirm. */
 function dropSettings() {
   if (!settings) return;
   settings = null; sentSettings = '';
   if (serverRace) useAppStore.getState().setSocial({ race: serverRace });
 }
+/** My own answer counts over the room's: they show at once, and a room update that crossed my answer can't take them back. */
+const withMine = (race: RaceSnapshot, userId: string | null) => progress && userId
+  ? applyRaceCounts(race, { round: progress.round, players: [[userId, progress.answered, progress.correct, progress.total]] }) : race;
 const sameSettings = (state: RaceSnapshot, frame: NonNullable<typeof settings>) => state.round === frame.round && state.open === frame.open && JSON.stringify(state.selection) === JSON.stringify(frame.selection);
 
 function onState(state: RaceSnapshot, userId: string) {
@@ -114,6 +152,7 @@ function onState(state: RaceSnapshot, userId: string) {
   if (settings) state = { ...state, selection: settings.selection, open: settings.open };
   if (before && JSON.stringify(before.selection) === JSON.stringify(state.selection)) state = { ...state, selection: before.selection };
   if (before?.round !== state.round) { progress = null; sentProgress = ''; }
+  state = withMine(state, userId);
   store.setSocial({ race: state, socialMe: userId, racePending: false, ...(before ? {} : { socialPanel: null, socialInvite: null }) });
   saveRecentRoom(userId, state.code);
   remember(state.code);
@@ -125,7 +164,7 @@ function onState(state: RaceSnapshot, userId: string) {
   if (store.racePlaying && (state.phase === 'results' || me.finishedAt !== null)) {
     store.setSocial({ racePlaying: false }); launcher?.stop();
   }
-  replayProgress(); drainInvites(); flushSettings();
+  replayProgress(); drainInvites(); flushSettings(); syncPhoto(); freshLinePhotos(state);
 }
 
 async function open(identity: Identity, target: Parameters<typeof connectRace>[1], restoring = false) {
@@ -154,17 +193,49 @@ async function open(identity: Identity, target: Parameters<typeof connectRace>[1
         onStatus: status => {
           if (version !== generation) return;
           useAppStore.getState().setSocial({ raceStatus: status });
-          if (status === 'reconnecting') { sentProgress = ''; sentSettings = ''; }
+          if (status === 'reconnecting') { sentProgress = ''; sentSettings = ''; sentPhoto = null; }
           if (status === 'off') clearRace(false);
         },
         onError: message => { if (version !== generation) return; dropSettings(); useAppStore.getState().showFeedbackToast(message); },
+        onCounts: counts => {
+          if (version !== generation) return;
+          const store = useAppStore.getState();
+          const next = store.race && applyRaceCounts(store.race, counts);
+          if (next && next !== store.race) store.setSocial({ race: next });
+        },
         onChat: message => {
           if (version !== generation) return;
           const store = useAppStore.getState();
           if (store.race?.code !== message.code) return;
-          const previous = store.socialPartyChat?.code === message.code ? store.socialPartyChat.messages : [];
-          const messages = message.type === 'chat-history' ? message.messages : previous.some(line => line.id === message.message.id) ? previous : [...previous, message.message];
-          store.setSocial({ socialPartyChat: { code: message.code, messages: messages.slice(-CHAT_KEEP) } });
+          const self = store.currentUser?.id ?? store.socialMe;
+          const blocked = store.socialBlocks?.length ? new Set(store.socialBlocks.map(person => person.u)) : null;
+          const prev = store.socialPartyChat?.code === message.code ? store.socialPartyChat : null;
+          const reading = partyChatOnScreen(store, message.code);
+          if (message.type === 'chat-history') {
+            const messages = message.messages.slice(-CHAT_KEEP);
+            const lastId = messages[messages.length - 1]?.id ?? 0;
+            const read = reading ? Math.max(prev?.read ?? 0, lastId) : (prev?.read ?? 0);
+            const unread = reading ? 0 : Math.min(UNREAD_CAP, messages.filter(line => line.id > read && line.u !== self && !!line.t && !blocked?.has(line.u)).length);
+            store.setSocial({ socialPartyChat: { code: message.code, messages, read, unread } });
+            if (reading) lobby.markPartyMentionsRead(message.code);
+            return;
+          }
+          const previous = prev?.messages ?? [];
+          if (previous.some(line => line.id === message.message.id)) return;
+          const messages = [...previous, message.message].slice(-CHAT_KEEP);
+          const mineOrBlocked = message.message.u === self || !!blocked?.has(message.message.u);
+          const counts = !reading && !mineOrBlocked && !!message.message.t;
+          const read = reading ? Math.max(prev?.read ?? 0, message.message.id) : (prev?.read ?? 0);
+          const unread = reading ? 0 : Math.min(UNREAD_CAP, (prev?.unread ?? 0) + (counts ? 1 : 0));
+          const sameToast = store.socialMentionToast?.room === message.code && store.socialMentionToast.message.id === message.message.id;
+          const toast = counts && !store.socialMuted && !sameToast
+            ? { key: `${PARTY_CHAT_KEY}${message.code}:${message.message.id}`, channel: GLOBAL_CHAT, room: message.code, read: false, message: message.message }
+            : undefined;
+          store.setSocial({
+            socialPartyChat: { code: message.code, messages, read, unread },
+            ...(toast ? { socialMentionToast: toast } : {}),
+          });
+          if (reading) lobby.markPartyMentionsRead(message.code);
         },
       }, controller.signal);
       if (version !== generation) {
@@ -234,10 +305,25 @@ export function partySend(message: PartyChatClientMessage): boolean {
   const frame = message.type === 'chat' ? { ...message, text: chatText(message.text) } : message;
   return !!room && room.send(frame) !== false;
 }
+/** Marks party chat lines and @mentions in `code` as seen (clears the badge and any waiting toast). */
+export function markPartyChatRead(code: string) {
+  const store = useAppStore.getState();
+  const chat = store.socialPartyChat;
+  if (chat?.code === code) {
+    const lastId = chat.messages[chat.messages.length - 1]?.id ?? chat.read;
+    if (chat.unread > 0 || lastId > chat.read) {
+      store.setSocial({ socialPartyChat: { ...chat, read: Math.max(chat.read, lastId), unread: 0 } });
+    }
+  }
+  lobby.markPartyMentionsRead(code);
+}
 export function reportRaceProgress(answered: number, total: number, correct: number, reviewComplete = false) {
   const race = useAppStore.getState().race;
   if (!race) return;
   progress = { type: 'progress', round: race.round, answered, total, correct, reviewComplete };
+  const store = useAppStore.getState();
+  const next = withMine(race, store.socialMe);
+  if (next !== race) store.setSocial({ race: next });
   replayProgress();
 }
 function clearRace(notifyServer: boolean) {
@@ -247,13 +333,18 @@ function clearRace(notifyServer: boolean) {
   const recentCode = previous?.code ?? store.race?.code;
   const recentUser = store.currentUser?.id ?? rememberedAccount;
   if (recentCode && recentUser) saveRecentRoom(recentUser, recentCode);
-  room = null; progress = null; sentProgress = ''; settings = null; sentSettings = ''; serverRace = null; invites.clear(); remember(null);
+  room = null; progress = null; sentProgress = ''; settings = null; sentSettings = ''; sentPhoto = null; serverRace = null; invites.clear(); remember(null);
   if (previous) {
     if (notifyServer) previous.send({ type: 'leave', round: store.race?.round ?? 1 });
     previous.close();
     if (notifyServer && connect === connectRace) leaving = leaveRaceRoom(previous.code).catch(() => {});
   }
   if (store.racePlaying) launcher?.stop();
-  store.setSocial({ race: null, racePlaying: false, racePending: false, raceStatus: 'off', socialPartyChat: null, ...(store.socialPanel?.kind === 'partyChat' ? { socialPanel: null } : {}) });
+  store.setSocial({
+    race: null, racePlaying: false, racePending: false, raceStatus: 'off', socialPartyChat: null,
+    ...(store.socialPanel?.kind === 'partyChat' ? { socialPanel: null } : {}),
+    ...(recentCode && store.socialReadingParty === recentCode ? { socialReadingParty: null } : {}),
+    ...(recentCode && store.socialMentionToast?.room === recentCode ? { socialMentionToast: null } : {}),
+  });
 }
 export function leaveRace() { clearRace(true); }

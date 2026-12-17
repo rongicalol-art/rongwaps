@@ -1,0 +1,7 @@
+Stroke data for handwriting practice and stroke-order animation.
+
+Selected and repackaged, outlines unchanged, from:
+  AnimCJK, graphicsZhHant.txt: Copyright 2016-2026 FM&SH, https://github.com/parsimonhi/animCJK
+  Hanzi Writer data 2.0.1 (from Make Me a Hanzi): https://github.com/chanind/hanzi-writer-data
+Both derive from the Arphic PL KaitiM fonts, Copyright 1999 Arphic Technology Co., Ltd., and are distributed
+under the Arphic Public License: ARPHICPL.TXT in this folder. Built by scripts/strokes/buildStrokePack.ts.

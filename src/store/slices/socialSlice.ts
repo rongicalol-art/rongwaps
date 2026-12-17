@@ -1,9 +1,10 @@
 /**
- * Study together: presence, the class chat, invites and the quiz race. Everything live is ephemeral (rebuilt from the
+ * Study together: presence, the class chat, invites, the quiz race and challenge links. Everything live is ephemeral (rebuilt from the
  * games Worker on connect); only the learner's own choices (`showOnline`, `showProfile`, `socialMuted`) are persisted locally.
  */
 import type { ChatMessage, LessonCount, Person, MentionNotice, ProfileCard } from '../../../shared/lobby';
 import type { RaceRoomSummary, RaceSnapshot } from '../../../shared/quizRace';
+import type { ChallengeLink } from '../../../shared/challenge';
 import type { SocialStatus } from '../../services/socialService';
 import type { BlockedPerson, ReportPlace } from '../../services/safetyService';
 import type { Conversation, DirectMessage, FriendPerson, MyUsername, SavedProfile } from '../../services/friendsService';
@@ -25,7 +26,7 @@ export interface SocialState {
   /** Whether classmates who visit see your cover and stats (otherwise only your name and photo). */
   showProfile: boolean;
   setShowProfile: (show: boolean) => void;
-  /** No cheer, invite or mention pop-ups and no new-message count (people and chat still update). */
+  /** No cheer, invite, mention or message pop-ups. Unread counts and bold chats still show (see `socialUnread`). */
   socialMuted: boolean;
   setSocialMuted: (muted: boolean) => void;
 
@@ -39,8 +40,8 @@ export interface SocialState {
   socialRooms: RaceRoomSummary[];
   /** `more`: the Lobby has older class chat lines than these (after the privacy update). */
   socialChat: { lesson: number; messages: ChatMessage[]; more?: boolean } | null;
-  /** Ephemeral private room messages; cleared when leaving or switching accounts. */
-  socialPartyChat: { code: string; messages: ChatMessage[] } | null;
+  /** Ephemeral private room messages and unread count; cleared when leaving or switching accounts. */
+  socialPartyChat: { code: string; messages: ChatMessage[]; read: number; unread: number } | null;
   /** The last class chat line this account has seen (the Lobby keeps it per account; 0 = none). */
   socialChatRead: number;
   /** Class chat lines from others after the read spot, including ones not loaded yet. */
@@ -79,6 +80,16 @@ export interface SocialState {
   racePlaying: boolean;
   raceStatus: SocialStatus;
   racePending: boolean;
+  /** A challenge link being played: the sender's run the ghost replays. Null when no challenge is open. */
+  challenge: ChallengeLink | null;
+  /** True while the challenge quiz is on screen. */
+  challengePlaying: boolean;
+  /** When the challenge's first question appeared: the ghost's clock starts here. */
+  challengeStartedAt: number | null;
+  /** The quiz session of this play: each opened challenge starts fresh, never resuming an earlier play. */
+  challengeKey: string | null;
+  /** Milliseconds this play's first pass took, once it is over (the ghost then steps aside). */
+  challengeDoneMs: number | null;
   /** People this account blocked (from the database; null until loaded). The Lobby hides each pair from each other. */
   socialBlocks: BlockedPerson[] | null;
   socialSafety: SafetyPrompt | null;
@@ -122,6 +133,11 @@ const LIVE_DEFAULTS = {
   racePlaying: false,
   raceStatus: 'off' as SocialStatus,
   racePending: false,
+  challenge: null,
+  challengePlaying: false,
+  challengeStartedAt: null,
+  challengeKey: null,
+  challengeDoneMs: null,
   socialBlocks: null,
   socialSafety: null,
 } satisfies Partial<SocialState>;
@@ -155,17 +171,33 @@ export function countedIn(state: Pick<SocialState, 'socialHere' | 'socialPeople'
 
 /** Friend requests waiting for my answer. */
 export const friendRequests = (state: Pick<SocialState, 'socialFriends'>) => (state.socialFriends ?? []).filter(person => person.addedMe && !person.iAdded);
-/** New private messages across conversations. */
-export const directUnread = (state: Pick<SocialState, 'socialInbox'>) => state.socialInbox.reduce((sum, row) => sum + row.unread, 0);
+
+type UnreadState = Pick<SocialState, 'socialChatUnread' | 'socialInbox' | 'socialFriends' | 'race' | 'socialPartyChat'>;
+
+/** What hasn't been seen yet, by place. `chats`: what the Chats list shows; `total`: the one number every header badge shows. */
+export interface SocialUnread { everyone: number; direct: number; requests: number; party: number; chats: number; total: number }
 
 /**
- * The number on the faces' chat bubble: new class chat lines, unread party mentions, new private messages and
- * friend requests; none while muted.
+ * The only unread rule in the app: every badge, bold row and tab count reads it, so they can't disagree. Mute is not
+ * part of it: muting stops pop-ups, never the count, or a muted learner would never know a message came.
+ * `direct` counts only mutual friends, the conversations Chats shows; `party` only the room you are in.
  */
-export function unreadTotal(state: Pick<SocialState, 'socialMuted' | 'socialChatUnread' | 'socialMentions' | 'socialInbox' | 'socialFriends'>): number {
-  if (state.socialMuted) return 0;
-  return state.socialChatUnread + state.socialMentions.filter(item => item.room && !item.read).length + directUnread(state) + friendRequests(state).length;
+export function socialUnread(state: UnreadState): SocialUnread {
+  const mutual = state.socialFriends ? new Set(state.socialFriends.filter(person => person.iAdded && person.addedMe).map(person => person.u)) : null;
+  const direct = mutual ? state.socialInbox.reduce((sum, row) => sum + (mutual.has(row.u) ? row.unread : 0), 0) : 0;
+  const requests = friendRequests(state).length;
+  const party = state.race && state.socialPartyChat?.code === state.race.code ? state.socialPartyChat.unread : 0;
+  const everyone = state.socialChatUnread;
+  const chats = everyone + direct + requests;
+  return { everyone, direct, requests, party, chats, total: chats + party };
 }
+
+/** The header badge's number (a plain number, so it can be a store selector without a shallow compare). */
+export const unreadTotal = (state: UnreadState) => socialUnread(state).total;
+/** New lines, messages and requests inside Chats (the class chat and private conversations). */
+export const chatsUnread = (state: UnreadState) => socialUnread(state).chats;
+/** New lines in the party chat of the room you are in. */
+export const partyUnread = (state: UnreadState) => socialUnread(state).party;
 
 /** The lesson key the Lobby uses: book 1 lesson 4 → 104. */
 export const lessonKey = (bookId: number, lessonId: number) => bookId * 100 + lessonId;
