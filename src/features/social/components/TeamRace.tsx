@@ -34,14 +34,11 @@ export function RaceTeamScore() {
   const scores = teamScores(race);
   const mine = teamOf(race.players.find((player) => player.id === me));
   return (
-    <span
-      data-practice-counter
-      aria-label={`${mine === null ? '' : `You are on ${TEAM_NAMES[mine]}. `}${TEAM_NAMES[0]} ${scores[0].score}, ${TEAM_NAMES[1]} ${scores[1].score}`}
-      className="flex items-baseline whitespace-nowrap text-base font-black tabular-nums tracking-wide"
-    >
-      <span className={TEAM_INK[0]}>{scores[0].score}</span>
+    <span data-practice-counter className="flex items-baseline whitespace-nowrap text-base font-black tabular-nums tracking-wide">
+      <span className="sr-only">{`${mine === null ? '' : `You are on ${TEAM_NAMES[mine]}. `}${TEAM_NAMES[0]} ${scores[0].score}, ${TEAM_NAMES[1]} ${scores[1].score}`}</span>
+      <span aria-hidden className={TEAM_INK[0]}>{scores[0].score}</span>
       <span aria-hidden className="px-1 text-ui-muted">–</span>
-      <span className={TEAM_INK[1]}>{scores[1].score}</span>
+      <span aria-hidden className={TEAM_INK[1]}>{scores[1].score}</span>
     </span>
   );
 }
@@ -148,7 +145,7 @@ export function TeamResults({ race, me }: { race: RaceSnapshot; me: string | nul
         <h2 className="mt-2 text-3xl font-black text-ui-ink-strong">{headline}</h2>
         {note && <p className="mt-2 text-sm font-bold text-ui-muted-strong">{note}</p>}
       </div>
-      <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-end gap-3" aria-label={`${TEAM_NAMES[0]} ${scores[0].score}, ${TEAM_NAMES[1]} ${scores[1].score}`} role="group">
+      <div role="group" aria-label={`${TEAM_NAMES[0]} ${scores[0].score}, ${TEAM_NAMES[1]} ${scores[1].score}`} className="mt-5 grid grid-cols-[1fr_auto_1fr] items-end gap-3">
         {TEAMS.map((team) => (
           <div key={team} className={cn('flex flex-col', team === 0 ? 'col-start-1 items-end' : 'col-start-3 items-start')}>
             <span className={cn('flex items-center gap-1 text-sm font-black', TEAM_INK[team])}>
