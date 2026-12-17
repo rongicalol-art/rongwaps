@@ -46,7 +46,7 @@ export const DictionaryCard = memo(function DictionaryCard({
       meaning={meaning}
       pos={entry.pos}
       onOpen={() => onOpen(entry.traditional, entry.pinyin_accented || undefined)}
-      ariaLabel={`Open ${entry.traditional}: ${meaning}`}
+      actionLabel="Open in the dictionary"
       trailing={<LevelTag bookId={entry.bookId ?? undefined} lessonId={entry.lessonId ?? undefined} level={level} />}
       action={(
         <div className="flex items-center gap-0.5">

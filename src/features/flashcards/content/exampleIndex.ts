@@ -7,6 +7,7 @@ import {
 } from '../../../utils/vocabulary/courseExamples';
 import { recordsToExampleCards } from '../../../utils/packValidators';
 import { extractSearchVariants, sentenceMatchesForms } from '../../../utils/vocabulary/wordForms';
+import { createOtherWordFinder } from '../../../utils/vocabulary/otherWords';
 
 type Postings = Map<string, number[]>;
 
@@ -74,6 +75,9 @@ export function buildExampleIndex(records: CourseExampleRecord[], vocab: Flashca
     }
   }
 
+  // Longer course words that hold a one-character target with another meaning (鍵盤 for 盤).
+  const otherWords = createOtherWordFinder(vocab);
+
   return {
     lookup(source) {
       const card = source.pos?.trim()
@@ -104,7 +108,7 @@ export function buildExampleIndex(records: CourseExampleRecord[], vocab: Flashca
         ? includeVocabularyAudioExamples(rich, vocabularyMatches)
         : vocabularyMatches;
 
-      return findSmartExamplesForWord(matching, searchWords, card.id, card.pos);
+      return findSmartExamplesForWord(matching, searchWords, card.id, card.pos, { containingWords: otherWords(terms, card.back) });
     },
   };
 }

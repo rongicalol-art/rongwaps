@@ -1,9 +1,10 @@
 import { appendUniqueId } from '../../utils/lesson/lessonProgress';
 import type { LessonDoneMark } from '../../utils/lesson/lessonCompletion';
+import { addStudyDay } from '../../utils/srs/studyDays';
 
 /**
- * What a lesson needs beyond cards and grammar: readings read to the end, and lessons the learner
- * marked done by hand. Synced inside the settings blob's `grammarProgress` (see `mergeLessonProgress`),
+ * What a lesson needs beyond cards and grammar: readings read to the end, lessons the learner
+ * marked done by hand, and the days something without cards was finished (for the streak). Synced inside the settings blob's `grammarProgress` (see `mergeLessonProgress`),
  * so a progress reset clears it on the server like grammar completion.
  */
 export interface LessonProgressState {
@@ -20,6 +21,13 @@ export interface LessonProgressState {
   startHereCompletedLessons: number[];
   /** True once the learner has passed the Start Here Ready check. */
   startHerePassed: boolean;
+  /**
+   * One time (ms) for each local day the learner finished a grammar page, a reading, a sentence deck or a lesson
+   * test: study that leaves no card answer, so the streak still sees the day (see `studyTimes`). Only grows.
+   */
+  studyDays: number[];
+  /** Finishing one thing without cards: today counts as a study day. */
+  recordStudyDay: () => void;
   markReadingRead: (readingId: string) => void;
   setLessonDoneMark: (lessonKey: string, done: boolean) => void;
   /** Keeps lessons done that were done before readings counted: marks them, never overriding a mark. */
@@ -42,6 +50,11 @@ export function createLessonProgressSlice(set: SetState): LessonProgressState {
     legacyDoneBooks: [],
     startHereCompletedLessons: [],
     startHerePassed: false,
+    studyDays: [],
+    recordStudyDay: () => set((state) => {
+      const next = addStudyDay(state.studyDays, Date.now());
+      return next === state.studyDays ? {} : { studyDays: next };
+    }),
     keepLegacyLessonsDone: (bookId, lessonKeys) => set((state) => {
       if (state.legacyDoneBooks.includes(bookId)) return {};
       const at = new Date().toISOString();
@@ -70,16 +83,21 @@ export function createLessonProgressSlice(set: SetState): LessonProgressState {
     resetLessonProgress: () => set({
       readReadingIds: [],
       lessonDoneMarks: {},
+      studyDays: [],
       startHereCompletedLessons: [],
       startHerePassed: false,
     }),
   };
 }
 
-/** Synced: `readReadingIds`, `lessonDoneMarks`, `startHereCompletedLessons`, `startHerePassed`. Local: `legacyDoneBooks`. */
+/**
+ * Synced: `readReadingIds`, `lessonDoneMarks`, `studyDays`, `startHereCompletedLessons`, `startHerePassed`
+ * (see cloudSyncTransforms). Local: `legacyDoneBooks`.
+ */
 export const LESSON_PROGRESS_PERSISTED_KEYS = [
   'readReadingIds',
   'lessonDoneMarks',
+  'studyDays',
   'legacyDoneBooks',
   'startHereCompletedLessons',
   'startHerePassed',
@@ -87,6 +105,7 @@ export const LESSON_PROGRESS_PERSISTED_KEYS = [
 export const LESSON_PROGRESS_SYNCED_KEYS = [
   'readReadingIds',
   'lessonDoneMarks',
+  'studyDays',
   'startHereCompletedLessons',
   'startHerePassed',
 ] as const;
@@ -94,6 +113,7 @@ export const LESSON_PROGRESS_SYNCED_KEYS = [
 export const LESSON_PROGRESS_ACCOUNT_SWITCH_DEFAULTS = {
   readReadingIds: [],
   lessonDoneMarks: {},
+  studyDays: [],
   legacyDoneBooks: [],
   startHereCompletedLessons: [],
   startHerePassed: false,

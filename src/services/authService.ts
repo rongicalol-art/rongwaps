@@ -1,6 +1,7 @@
 import { debugLogger } from '../utils/debug/debugLogger';
-import { isSupabaseConfigured, supabase } from './supabaseClient';
-import { type Session, type User } from '@supabase/supabase-js';
+import { getSupabase, isSupabaseConfigured } from './supabaseClient';
+import type { Session, SupabaseClient, User } from '@supabase/supabase-js';
+import type { Database } from '../types/database';
 import { schoolAccessFromClaims, unverifiedClaims } from '../../shared/accessToken';
 import { SIGNUP_OPEN_AT } from '../../shared/publicLaunch';
 
@@ -94,6 +95,7 @@ export const authService = {
   /** Access token for authenticated API calls, or null when signed out. */
   getAccessToken: async (): Promise<string | null> => {
     if (!isSupabaseConfigured()) return null;
+    const supabase = await getSupabase();
     const { data } = await supabase.auth.getSession();
     return data.session?.access_token ?? null;
   },
@@ -103,6 +105,7 @@ export const authService = {
       if (!isSupabaseConfigured()) {
         throw new Error(`${missingSupabaseMessage} Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env to enable sign-in.`);
       }
+      const supabase = await getSupabase();
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -123,6 +126,7 @@ export const authService = {
   logout: async (scope: 'global' | 'local' = 'global'): Promise<void> => {
     try {
       if (!isSupabaseConfigured()) return;
+      const supabase = await getSupabase();
       const { error } = await supabase.auth.signOut({ scope });
       if (error) throw error;
     } catch (error) {
@@ -133,6 +137,7 @@ export const authService = {
 
   /** The caller's own "I'm 18 or older", then a fresh token so its `age_ok` claim (and the app) follow. */
   confirmAge: async (): Promise<void> => {
+    const supabase = await getSupabase();
     const { error } = await supabase.rpc('confirm_age');
     if (error) throw error;
     const { error: refreshError } = await supabase.auth.refreshSession();
@@ -149,7 +154,8 @@ export const authService = {
     let revision = 0;
     let disposed = false;
     let pendingCheck: ReturnType<typeof setTimeout> | undefined;
-    const notify = async (session: Session | null, expectedRevision: number) => {
+    let unsubscribe = () => {};
+    const notify = async (supabase: SupabaseClient<Database>, session: Session | null, expectedRevision: number) => {
       if (disposed || expectedRevision !== revision) return;
       if (!session) { callback(null, false); return; }
       // Tokens issued by the school sign-in hook already carry its decision; older ones ask the database.
@@ -184,23 +190,50 @@ export const authService = {
         debugLogger.error('Auth', 'Beta access verification unavailable', error);
       }
     };
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (revision === 0) void notify(session, ++revision);
-    }).catch((error) => {
-      if (!disposed && revision === 0) callback(null, false);
-      debugLogger.error('Auth', 'Session check failed', error);
-    });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      const expectedRevision = ++revision;
-      clearTimeout(pendingCheck);
-      // Supabase operations must run after the auth callback releases its lock.
-      pendingCheck = setTimeout(() => { void notify(session, expectedRevision); }, 0);
-    });
+    const listen = (supabase: SupabaseClient<Database>) => {
+      if (disposed) return;
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        if (revision === 0) void notify(supabase, session, ++revision);
+      }).catch((error) => {
+        if (!disposed && revision === 0) callback(null, false);
+        debugLogger.error('Auth', 'Session check failed', error);
+      });
+      const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+        const expectedRevision = ++revision;
+        clearTimeout(pendingCheck);
+        // Supabase operations must run after the auth callback releases its lock.
+        pendingCheck = setTimeout(() => { void notify(supabase, session, expectedRevision); }, 0);
+      });
+      unsubscribe = () => subscription.unsubscribe();
+    };
+    // The sign-in library could not load (offline before this build was cached, a deploy mid-load): report
+    // a failed session check as before, then keep trying, so a saved session returns without a reload.
+    let retryDelay = 2_000;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    const onOnline = (on: boolean) => {
+      if (typeof window !== 'undefined') window[on ? 'addEventListener' : 'removeEventListener']('online', retry);
+    };
+    const retry = () => {
+      clearTimeout(retryTimer);
+      onOnline(false);
+      if (!disposed) getSupabase().then(listen, failed);
+    };
+    const failed = (error: unknown) => {
+      if (disposed) return;
+      if (revision === 0 && retryDelay === 2_000) callback(null, false); // once, not on every retry
+      debugLogger.error('Auth', 'Sign-in library unavailable', error);
+      retryTimer = setTimeout(retry, retryDelay);
+      retryDelay = Math.min(retryDelay * 2, 60_000);
+      onOnline(true);
+    };
+    getSupabase().then(listen, failed);
     return () => {
       disposed = true;
       revision++;
       clearTimeout(pendingCheck);
-      subscription.unsubscribe();
+      clearTimeout(retryTimer);
+      onOnline(false);
+      unsubscribe();
     };
   },
 

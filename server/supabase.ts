@@ -29,9 +29,9 @@ const base = (env: Env) => env.SUPABASE_URL!.replace(/\/+$/, '');
 export interface RpcResult<T> { data: T | null; error: { code?: string; message?: string } | null; status: number }
 
 /** Calls a database function as the learner. A database error comes back as `error` with its Postgres code. */
-export async function rpc<T>(env: Env, token: string, name: string, args: Record<string, unknown> = {}): Promise<RpcResult<T>> {
+export async function rpc<T>(env: Env, token: string, name: string, args: Record<string, unknown> = {}, timeoutMs = 10_000): Promise<RpcResult<T>> {
   const response = await fetch(`${base(env)}/rest/v1/rpc/${name}`, {
-    method: 'POST', headers: userHeaders(env, token), body: JSON.stringify(args), signal: AbortSignal.timeout(10_000),
+    method: 'POST', headers: userHeaders(env, token), body: JSON.stringify(args), signal: AbortSignal.timeout(timeoutMs),
   });
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) return { data: null, error: (body && typeof body === 'object' ? body : {}) as RpcResult<T>['error'], status: response.status };

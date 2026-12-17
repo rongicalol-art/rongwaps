@@ -31,6 +31,8 @@ export interface UseCardSessionOptions {
   onAnswerStateReset: () => void;
   /** Re-queue a missed card inside the pass per the "repeat mistakes" setting (default). The quiz turns it off: its misses come back as a review round. */
   requeueMissed?: boolean;
+  /** Answers at or below this quality count as missed: re-queued, listed unlearned, replayed by Review unlearned. Default 3 (flashcards' Hard). Writing sets 2: its Hard still finishes the word, so it only shortens the schedule. */
+  missedQuality?: CardSessionQuality;
   source?: ReviewSource;
   /** Answers are recorded only (streak, history, learner report): they never schedule a card or mark it learned. */
   observeOnly?: boolean;
@@ -45,7 +47,7 @@ export function useCardSession(
   sessionKey: string,
   options: UseCardSessionOptions,
 ) {
-  const { onSessionReset, onAnswerStateReset, requeueMissed = true, daily = false } = options;
+  const { onSessionReset, onAnswerStateReset, requeueMissed = true, daily = false, missedQuality = 3 } = options;
   const markCardReviewed = useAppStore((state) => state.markCardReviewed);
   const clearSessionProgressIndex = useAppStore((state) => state.clearSessionProgressIndex);
   const repeatMistakesSetting = useAppStore((state) => state.repeatMistakes);
@@ -187,7 +189,9 @@ export function useCardSession(
     if (plan.clearPendingCard) pendingSessionCardIdRef.current = null;
     if (daily) {
       const plan = useAppStore.getState().dailyReviewPlan;
-      setSessionResults(plan?.answers ?? {});
+      // Only this deck's words: today's answers also hold extra rounds and other devices' words, whose misses
+      // can't be asked here and would keep the session from ever finishing.
+      setSessionResults(Object.fromEntries(Object.entries(plan?.answers ?? {}).filter(([id]) => nextCards.some(card => card.id === id))));
       const firstUnanswered = nextCards.findIndex(card => !(card.id in (plan?.answers ?? {})));
       setCurrentIndex(Math.max(0, firstUnanswered));
     } else setCurrentIndex(restored || reviewCards
@@ -269,7 +273,7 @@ export function useCardSession(
     markCardReviewed(card.id, quality, {
       id: crypto.randomUUID(), sessionId: sessionIdRef.current, source, durationMs,
       practiceOnly: practiceOnlyRef.current || wasMissed || options.observeOnly === true,
-      ...(source === 'daily' ? { dailyTarget: useAppStore.getState().dailyReviewPlan?.cardIds.length } : {}),
+      ...(source === 'daily' ? { dailyTarget: useAppStore.getState().dailyReviewPlan?.cardIds.length || undefined } : {}),
     }, options.observeOnly ? { observeOnly: true } : undefined);
     if (practiceOnlyRef.current) {
       setSessionResults(previous => ({ ...previous, [card.id]: quality }));
@@ -277,7 +281,7 @@ export function useCardSession(
     }
     if (!wasMissed) setSessionResults(previous => ({ ...previous, [card.id]: quality }));
     // Below Got it (flashcards' Hard is 3) the card stays in this round.
-    if (quality <= 3) {
+    if (quality <= missedQuality) {
       firstAttemptMissedRef.current.add(card.id);
       if (repeatMistakes !== 'off') {
         const next = queueMissedItem(activeCardsRef.current, card, currentIndexRef.current, repeatMistakes);
@@ -285,7 +289,7 @@ export function useCardSession(
         setActiveCards(next);
       }
     }
-  }, [clock, markCardReviewed, options.observeOnly, options.source, repeatMistakes]);
+  }, [clock, markCardReviewed, missedQuality, options.observeOnly, options.source, repeatMistakes]);
 
   const advanceOrComplete = useCallback((): 'advanced' | 'completed' => {
     const current = currentIndexRef.current;
@@ -385,7 +389,7 @@ export function useCardSession(
     practiceOnlyRef.current = false;
     firstAttemptMissedRef.current.clear();
     const unlearnedIds = Object.entries(sessionResults)
-      .filter(([, quality]) => quality <= 3)
+      .filter(([, quality]) => quality <= missedQuality)
       .map(([id]) => id);
 
     const unlearnedCards = cards.filter((card) => unlearnedIds.includes(card.id));
@@ -404,10 +408,10 @@ export function useCardSession(
     gradingCardKeyRef.current = null;
     bumpResetNonce();
     onAnswerStateResetRef.current();
-  }, [bumpResetNonce, cards, resetAll, sessionResults]);
+  }, [bumpResetNonce, cards, missedQuality, resetAll, sessionResults]);
 
-  const unlearnedCount = Object.values(sessionResults).filter((quality) => quality <= 3).length;
-  const learnedCount = Object.values(sessionResults).filter((quality) => quality > 3).length;
+  const unlearnedCount = Object.values(sessionResults).filter((quality) => quality <= missedQuality).length;
+  const learnedCount = Object.values(sessionResults).filter((quality) => quality > missedQuality).length;
 
   const progressInfo = computeCardSessionProgress(
     currentIndex,

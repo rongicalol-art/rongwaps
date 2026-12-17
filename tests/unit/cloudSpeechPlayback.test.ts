@@ -53,7 +53,13 @@ const { authService } = await import('../../src/services/authService');
 const { resetCloudSpeech } = await import('../../src/services/audio/cloudSpeech');
 const { canPlayCard } = await import('../../src/services/audio/recordingFile');
 
-const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+/** Waits until the clip is playing (its blob loaded, play() called, its end listened for), not a fixed time: a busy test run is slower. */
+async function playing(audio: FakeAudio) {
+  for (const end = Date.now() + 5_000; !(audio.src.startsWith('blob:') && !audio.paused && audio.onended); ) {
+    if (Date.now() > end) throw new Error('the clip never started');
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+}
 type Asked = { url: string; body: { text: string; voice: string; reading?: string }; authorization: string | null };
 function server(t: test.TestContext, answer: () => Response): Asked[] {
   const asked: Asked[] = [];
@@ -73,7 +79,7 @@ test('a dictionary word without a recording is said by the cloud voice with its 
   const audio = FakeAudio.last;
   let unavailable = 0;
   const playback = service.playCard({ front: '銀行', pinyin: 'yínháng', source: 'dictionary' }, 1, { onUnavailable: () => unavailable++ });
-  await settle();
+  await playing(audio);
   assert.deepEqual(asked, [{ url: '/api/speech', body: { text: '銀行', voice: 'female', reading: 'ㄧㄣˊ ㄏㄤˊ' }, authorization: 'Bearer learner-token' }]);
   assert.match(audio.src, /^blob:/);
   audio.onended?.();
@@ -81,6 +87,30 @@ test('a dictionary word without a recording is said by the cloud voice with its 
   assert.equal(unavailable, 0);
   assert.equal(spoken.length, 0, 'the device voice is never used for a reading-checked card');
 
+});
+
+test('a dictionary character whose syllable has no recording is said by the cloud voice with its reading', async (t) => {
+  // 路 lù: the CNS lu4 file says lü, so the pack leaves lu4 out and keeps lü4.
+  const version = 'fedcba9876543210';
+  const readings: (string | undefined)[] = [];
+  t.mock.method(authService, 'getAccessToken', async () => 'learner-token');
+  t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.endsWith('/pronunciation-audio/manifest.json')) return Response.json({ schemaVersion: 1, version, count: 1, path: `/data/pronunciation-audio/${version}.json` });
+    if (url.includes('/pronunciation-audio/')) return Response.json({ schemaVersion: 1, version, count: 1, prefix: 'pronunciation/cns-female-20250113/', items: { 'lü4': 'lv4-0123456789ab.mp3' } });
+    readings.push(JSON.parse(String(init?.body)).reading);
+    return mp3();
+  });
+  const service = new AudioService();
+  const audio = FakeAudio.last;
+  let unavailable = 0;
+  const playback = service.playCard({ front: '路', pinyin: 'lù', source: 'dictionary' }, 1, { onUnavailable: () => unavailable++ });
+  await playing(audio);
+  assert.deepEqual(readings, ['ㄌㄨˋ']);
+  audio.onended?.();
+  await playback;
+  assert.equal(unavailable, 0);
+  assert.equal(spoken.length, 0);
 });
 
 test('a dictionary word stays silent when the voice is out or its reading cannot be spelled', async (t) => {
@@ -109,7 +139,7 @@ test('speakReading says the text with the given reading', async (t) => {
   const service = new AudioService();
   const audio = FakeAudio.last;
   const playback = service.speakReading('长大', 'ㄓㄤˇ ㄉㄚˋ', 1);
-  await settle();
+  await playing(audio);
   assert.deepEqual(asked[0].body, { text: '长大', voice: 'female', reading: 'ㄓㄤˇ ㄉㄚˋ' });
   audio.onended?.();
   await playback;
@@ -121,7 +151,7 @@ test('other Chinese text uses the cloud voice first and the device voice when it
   const service = new AudioService();
   const audio = FakeAudio.last;
   const sentence = service.play(undefined, 1, '我們一起去喝咖啡吧。', 'zh-TW');
-  await settle();
+  await playing(audio);
   assert.deepEqual(asked.map((request) => request.body), [{ text: '我們一起去喝咖啡吧。', voice: 'female' }]);
   assert.match(audio.src, /^blob:/);
   audio.onended?.();

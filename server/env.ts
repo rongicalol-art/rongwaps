@@ -12,6 +12,12 @@ export interface AudioStore {
   put(key: string, value: ArrayBuffer, options?: { httpMetadata?: { contentType?: string; cacheControl?: string } }): Promise<unknown>;
 }
 
+/** The parts of a Durable Object namespace binding the server uses (the study reminders store). */
+export interface DurableNamespace {
+  idFromName(name: string): unknown;
+  get(id: unknown): { fetch(input: string, init?: RequestInit): Promise<Response> };
+}
+
 export interface Env {
   /** The built site (dist/). Absent in `npm run dev`, where Vite serves the files. */
   ASSETS?: AssetFetcher;
@@ -37,6 +43,11 @@ export interface Env {
   FEEDBACK_LIMIT?: RateLimiter;
   REPORT_LIMIT?: RateLimiter;
   SPEECH_LIMIT?: RateLimiter;
+  REMINDER_LIMIT?: RateLimiter;
+  /** Study reminders: the Web Push signing key (a P-256 JWK; `npm run reminders:keys`). Without it reminders are off. */
+  VAPID_PRIVATE_KEY?: string;
+  /** Study reminders' store (server/reminders/store.ts). Absent in `npm run dev` and tests: memory stands in. */
+  REMINDERS?: DurableNamespace;
 }
 
 export interface Context {

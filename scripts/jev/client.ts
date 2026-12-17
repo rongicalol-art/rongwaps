@@ -43,7 +43,7 @@ export function getJevClient(): TypeSafeClient {
 }
 
 export async function askJev<const Q extends Questions>(
-  state: EntryType,
+  state: NonNullable<EntryType>,
   questions: Q,
   model: string = JEV_DEFAULT_MODEL,
 ): Promise<SystemOneResult<Q>> {

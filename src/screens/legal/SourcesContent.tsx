@@ -114,7 +114,8 @@ export function SourcesContent() {
             </>,
             <>
               Stroke order animation: <Ext href="https://hanziwriter.org">Hanzi Writer</Ext> by David Chanin (MIT).
-              Its stroke data comes from Make Me a Hanzi and the Arphic PL fonts, under the{' '}
+              Its stroke data comes from <Ext href="https://github.com/parsimonhi/animCJK">AnimCJK</Ext> (the forms taught
+              in Taiwan; FM&amp;SH), Make Me a Hanzi and the Arphic PL fonts, under the{' '}
               <Ext href="https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT">Arphic Public License</Ext>.
             </>,
             <>

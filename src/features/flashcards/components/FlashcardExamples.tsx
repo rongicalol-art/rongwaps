@@ -88,6 +88,7 @@ const FlashcardExampleRow = memo(function FlashcardExampleRow({
         </span>
         <SmartSentence
           text={example.chinese}
+          characterPreference={characterPreference}
           highlightTerms={highlightTerms}
           syllables={syllables}
           exampleLayout

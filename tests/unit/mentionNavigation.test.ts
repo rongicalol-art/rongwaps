@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { build } from 'esbuild';
 import { SOCIAL_UPDATE_FROM, type ChatMessage, type MentionNotice } from '../../shared/lobby';
-import { directUnread, partyUnread, unreadTotal } from '../../src/store/slices/socialSlice';
+import { chatsUnread, partyUnread, socialUnread, unreadTotal } from '../../src/store/slices/socialSlice';
 
 // One fixed clock: `Date.now()` per call can tick between notices and flip their order.
 const NOW = Date.now();
@@ -126,29 +126,33 @@ test('@everyone lines become one card from the chat itself, never a mention-read
   api.stopLobby();
 });
 
-test('unreadTotal only counts what appears in Chats, never stale party mentions or unfriended DMs', () => {
+test('socialUnread is the one count: what Chats and the party chat show, never stale DMs, and mute never hides it', () => {
   const mutual = { u: 'friend', n: 'Friend', c: 'jade' as const, iAdded: true, addedMe: true };
   const request = { u: 'req', n: 'Req', c: 'blue' as const, iAdded: false, addedMe: true };
   const base = {
-    socialMuted: false,
-    socialChatUnread: 0,
+    socialChatUnread: 5,
     socialFriends: [mutual, request],
     socialInbox: [
       { u: 'friend', lastId: 10, lastFrom: 'friend', last: 'hi', at: NOW, unread: 2 },
       // Ex-friend still in direct_inbox() but hidden from ChatList must not create a phantom badge.
       { u: 'ex-friend', lastId: 11, lastFrom: 'ex-friend', last: 'bye', at: NOW, unread: 6 },
     ],
+    race: null,
+    socialPartyChat: null,
   };
-  assert.equal(directUnread(base), 2);
-  assert.equal(unreadTotal(base), 3, '2 mutual-friend DMs + 1 friend request');
-  assert.equal(unreadTotal({ ...base, socialFriends: null }), 0, 'no phantom DM count before friends load');
-  assert.equal(unreadTotal({ ...base, socialMuted: true }), 0);
+  assert.deepEqual(socialUnread(base), { everyone: 5, direct: 2, requests: 1, party: 0, chats: 8, total: 8 });
+  assert.equal(unreadTotal(base), 8, '5 class lines + 2 mutual-friend DMs + 1 friend request');
+  assert.equal(socialUnread({ ...base, socialFriends: null }).direct, 0, 'no phantom DM count before friends load');
+  // Mute is not an input: a muted learner still sees the badge and bold chats (it only stops pop-ups).
+  assert.equal(unreadTotal({ ...base, socialMuted: true } as typeof base), 8);
 
-  // Party chat has its own room-scoped badge.
-  const partyState = { socialMuted: false, race: { code: 'ROOM12' } as never, socialPartyChat: { code: 'ROOM12', messages: [], read: 0, unread: 4 } };
-  assert.equal(partyUnread(partyState), 4);
-  assert.equal(partyUnread({ ...partyState, socialMuted: true }), 0);
-  assert.equal(partyUnread({ ...partyState, race: null }), 0);
+  // In a party the same badge also counts its chat, so class and private messages never vanish in party mode.
+  const party = { ...base, race: { code: 'ROOM12' } as never, socialPartyChat: { code: 'ROOM12', messages: [], read: 0, unread: 4 } };
+  assert.equal(partyUnread(party), 4);
+  assert.equal(unreadTotal(party), 12);
+  assert.equal(chatsUnread(party), 8, 'the Chats tab counts only what Chats shows');
+  assert.equal(partyUnread({ ...party, race: null }), 0, 'a left room counts nothing');
+  assert.equal(partyUnread({ ...party, race: { code: 'OTHER1' } as never }), 0, 'only the room you are in');
 });
 
 test('party mentions mark read when opening party chat, and tapping a party toast switches RoomWindow to Chat', async () => {

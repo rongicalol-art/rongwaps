@@ -30,7 +30,8 @@ export interface CloudMetadataLocalState {
 /**
  * Saved words from another device, merged with this device's unsaved changes. `base` is the list both started
  * from (the last copy known to be on the server): words this device added since stay, words it removed stay
- * removed, and everything else follows the cloud. Without a base the cloud list simply wins.
+ * removed, and everything else follows the cloud. An empty base keeps every word from both lists; without a
+ * base the cloud list simply wins.
  */
 export function mergeFavorites(base: string[] | null, local: string[] | undefined, cloud: string[]): string[] {
   if (!base || !local) return cloud;
@@ -80,7 +81,7 @@ function nextActiveBookId(
 export function resolveCloudMetadataPatch(
   metadata: Record<string, unknown>,
   local: CloudMetadataLocalState,
-  options: { isAccountSwitch: boolean; base?: Record<string, unknown> | null },
+  options: { isAccountSwitch: boolean; favoritesBase?: string[] | null },
 ): CloudMetadataPatch {
   const { isAccountSwitch } = options;
   const patch: CloudMetadataPatch = {};
@@ -92,7 +93,7 @@ export function resolveCloudMetadataPatch(
   const favorites = stringArray(metadata.favorites);
   if (favorites || isAccountSwitch) {
     patch.favorites = favorites && !isAccountSwitch
-      ? mergeFavorites(options.base ? stringArray(options.base.favorites) : null, local.favorites, favorites)
+      ? mergeFavorites(options.favoritesBase ?? null, local.favorites, favorites)
       : favorites ?? [];
   }
 

@@ -110,6 +110,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["他","tā","he"], ["一邊","yìbiān","while",1], ["走路","zǒulù","to walk (on foot)"], ["一邊","yìbiān","while",1], ["唱歌","chànggē","to sing"], "。"],
       pinyin: "Tā yìbiān zǒulù yìbiān chànggē.", english: "He sings while he walks." },
+    alsoRight: ["他一邊唱歌一邊走路"],
   },
   "suiran-keshi-although": {
     slug: "suiran-keshi-although", bookId: 2, lessonId: 1,
@@ -275,6 +276,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["他","tā","he"], ["昨天","zuótiān","yesterday"], ["才","cái","not until (才)",1], ["到","dào","to (a place)"], "。"],
       pinyin: "Tā zuótiān cái dào.", english: "He only arrived yesterday." },
+    alsoRight: ["昨天他才到"],
   },
   "ba-zai-dao-put-somewhere": {
     slug: "ba-zai-dao-put-somewhere", bookId: 2, lessonId: 2,
@@ -335,6 +337,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["室友","shìyǒu","roommate"], ["走","zǒu","to walk"], ["進","jìn","to enter"], ["來","lái","to come",1], ["了","le","completion particle"], "。"],
       pinyin: "Shìyǒu zǒu jìn lái le.", english: "My roommate walked in." },
+    alsoRight: ["室友走了進來"],
   },
   "place-before-lai-qu": {
     slug: "place-before-lai-qu", bookId: 2, lessonId: 3,
@@ -425,6 +428,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["除了","chúle","besides",1], ["茶","chá","tea"], "，", ["他","tā","he"], ["還","hái","also",1], ["喝","hē","to drink"], ["咖啡","kāfēi","coffee"], "。"],
       pinyin: "Chúle chá, tā hái hē kāfēi.", english: "Besides tea, he also drinks coffee." },
+    alsoRight: ["他除了茶還喝咖啡"],
   },
   "ba-de-how-well-done": {
     slug: "ba-de-how-well-done", bookId: 2, lessonId: 3,
@@ -573,8 +577,8 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
       { tokens: [["蛋糕","dàngāo","cake"], ["被","bèi","by (passive: 被)",1], ["弟弟","dìdi","younger brother"], ["吃","chī","to eat"], ["完","wán","to finish"], ["了","le","completion particle"], "。"],
         pinyin: "Dàngāo bèi dìdi chī wán le.", english: "The cake was all eaten by my younger brother." },
     ],
-    exercise: { tokens: [["窗戶","chuānghù","window"], ["被","bèi","by (passive: 被)",1], ["風","fēng","wind"], ["打開","dǎkāi","to open; turn on"], ["了","le","completion particle"], "。"],
-      pinyin: "Chuānghù bèi fēng dǎkāi le.", english: "The window was blown open by the wind." },
+    exercise: { tokens: [["書","shū","book"], ["被","bèi","by (passive: 被)",1], ["妹妹","mèimei","younger sister"], ["拿走","ná zǒu","to take away"], ["了","le","completion particle"], "。"],
+      pinyin: "Shū bèi mèimei ná zǒu le.", english: "The book was taken away by my younger sister." },
   },
   "zhe-zhe-while-doing": {
     slug: "zhe-zhe-while-doing", bookId: 2, lessonId: 5,
@@ -588,8 +592,8 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
       { tokens: [["我們","wǒmen","we"], ["走","zǒu","to walk"], ["著","zhe","continuous particle",1], ["走","zǒu","to walk"], ["著","zhe","continuous particle",1], "，", ["就","jiù","just",1], ["到","dào","to (a place)"], ["海邊","hǎibiān","beach"], ["了","le","completion particle",1], "。"],
         pinyin: "Wǒmen zǒu zhe zǒu zhe, jiù dào hǎibiān le.", english: "We kept walking and ended up at the beach." },
     ],
-    exercise: { tokens: [["聽","tīng","to listen"], ["著","zhe","continuous particle",1], ["聽","tīng","to listen"], ["著","zhe","continuous particle",1], ["睡著","shuìzháo","to fall asleep"], ["了","le","completion particle",1], "。"],
-      pinyin: "Tīng zhe tīng zhe shuìzháo le.", english: "I was listening and fell asleep." },
+    exercise: { tokens: [["我","wǒ","I"], ["聽著","tīngzhe","listening"], ["聽著","tīngzhe","listening"], ["就","jiù","just",1], ["睡著","shuìzháo","to fall asleep"], ["了","le","completion particle",1], "。"],
+      pinyin: "Wǒ tīngzhe tīngzhe jiù shuìzháo le.", english: "I was listening and fell asleep." },
   },
   "zhiyao-jiu-as-long-as": {
     slug: "zhiyao-jiu-as-long-as", bookId: 2, lessonId: 5,
@@ -605,6 +609,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["只要","zhǐyào","as long as",1], ["你","nǐ","you"], ["喜歡","xǐhuān","to like"], ["就","jiù","just",1], ["好","hǎo","good"], "。"],
       pinyin: "Zhǐyào nǐ xǐhuān jiù hǎo.", english: "As long as you like it, that's fine." },
+    alsoRight: ["你只要喜歡就好"],
   },
   "youshihou-sometimes": {
     slug: "youshihou-sometimes", bookId: 2, lessonId: 5,
@@ -710,6 +715,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["他","tā","he"], ["寫","xiě","to write"], ["錯","cuò","to be mistaken",1], ["字","zì","character"], ["了","le","completion particle"], "。"],
       pinyin: "Tā xiě cuò zì le.", english: "He wrote a character wrong." },
+    alsoRight: ["他寫錯了字"],
   },
   "hui-learn-to-master": {
     slug: "hui-learn-to-master", bookId: 2, lessonId: 6,
@@ -905,6 +911,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["我","wǒ","I"], ["剛","gāng","just now",1], ["下課","xiàkè","to finish class"], ["就","jiù","just",1], ["來","lái","to come"], ["了","le","completion particle"], "。"],
       pinyin: "Wǒ gāng xiàkè jiù lái le.", english: "I came right after class." },
+    alsoRight: ["剛下課我就來了"],
   },
   "chen-make-the-most-of": {
     slug: "chen-make-the-most-of", bookId: 2, lessonId: 7,
@@ -935,6 +942,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["她","tā","she"], ["今年","jīnnián","this year"], ["滿","mǎn","full (capacity)",1], ["二十","èrshí","twenty"], ["歲","suì","measure word (age)"], "。"],
       pinyin: "Tā jīnnián mǎn èrshí suì.", english: "She turns twenty this year." },
+    alsoRight: ["今年她滿二十歲"],
   },
   "lian-dou-even": {
     slug: "lian-dou-even", bookId: 2, lessonId: 8,
@@ -1025,6 +1033,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["因為","yīnwèi","because",1], ["工作","gōngzuò","to work; job"], ["的關係","de guānxì","because of",1], "，", ["他","tā","he"], ["沒","méi","did not"], ["來","lái","to come"], "。"],
       pinyin: "Yīnwèi gōngzuò de guānxì, tā méi lái.", english: "He didn't come because of work." },
+    alsoRight: ["他因為工作的關係沒來"],
   },
   "ma-rhetorical-question": {
     slug: "ma-rhetorical-question", bookId: 2, lessonId: 9,
@@ -1055,6 +1064,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["快","kuài","quickly",1], ["一點兒","yìdiǎnr","a little more"], ["吃","chī","to eat"], ["吧","ba","tag question particle"], "。"],
       pinyin: "Kuài yìdiǎnr chī ba.", english: "Eat a bit faster." },
+    alsoRight: ["吃快一點兒吧"],
   },
   "dao-up-to-a-point": {
     slug: "dao-up-to-a-point", bookId: 2, lessonId: 9,
@@ -1070,6 +1080,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["他","tā","he"], ["走","zǒu","to walk"], ["到","dào","to (a destination)",1], ["學校","xuéxiào","school"], ["了","le","completion particle"], "。"],
       pinyin: "Tā zǒu dào xuéxiào le.", english: "He walked all the way to school." },
+    alsoRight: ["他走到了學校"],
   },
   "bu-zenme-not-very": {
     slug: "bu-zenme-not-very", bookId: 2, lessonId: 9,
@@ -1310,6 +1321,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["我們","wǒmen","we"], ["是","shì","to be"], ["同","tóng","same",1], ["一","yì","one",1], ["天","tiān","day"], ["生日","shēngrì","birthday"], "。"],
       pinyin: "Wǒmen shì tóng yì tiān shēngrì.", english: "We have the same birthday." },
+    alsoRight: ["我們生日是同一天"],
   },
   "deng-and-so-on": {
     slug: "deng-and-so-on", bookId: 2, lessonId: 11,
@@ -1325,6 +1337,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["他","tā","he"], ["喜歡","xǐhuān","to like"], ["籃球","lánqiú","basketball"], "、", ["網球","wǎngqiú","tennis"], ["等","děng","and so on",1], ["運動","yùndòng","to exercise"], "。"],
       pinyin: "Tā xǐhuān lánqiú, wǎngqiú děng yùndòng.", english: "He likes sports like basketball and tennis." },
+    alsoRight: ["他喜歡網球籃球等運動"],
   },
   "cong-zhong-learn-from": {
     slug: "cong-zhong-learn-from", bookId: 2, lessonId: 11,
@@ -1595,6 +1608,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["我","wǒ","I"], ["買","mǎi","to buy"], ["了","le","completion particle"], ["橘子","júzi","tangerine"], "、", ["米粉","mǐfěn","rice noodles"], ["等等","děngděng","and so on",1], "。"],
       pinyin: "Wǒ mǎi le júzi, mǐfěn děngděng.", english: "I bought oranges, rice noodles and other things." },
+    alsoRight: ["我買了米粉橘子等等"],
   },
   "dang-jiu-when-then": {
     slug: "dang-jiu-when-then", bookId: 2, lessonId: 14,
@@ -1640,6 +1654,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["去","qù","to go"], ["不","bú","not"], ["去","qù","to go"], ["我","wǒ","I"], ["都","dōu","all; both"], ["無所謂","wúsuǒwèi","doesn't matter",1], "。"],
       pinyin: "Qù bú qù wǒ dōu wúsuǒwèi.", english: "I don't mind whether we go or not." },
+    alsoRight: ["我去不去都無所謂"],
   },
   "zou-take-away": {
     slug: "zou-take-away", bookId: 2, lessonId: 14,
@@ -1715,6 +1730,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["公車","gōngchē","bus"], ["停","tíng","to stop"], ["下來","xiàlái","down",1], ["了","le","completion particle"], "。"],
       pinyin: "Gōngchē tíng xiàlái le.", english: "The bus stopped." },
+    alsoRight: ["公車停了下來"],
   },
   "shuo-jiu-just-like-that": {
     slug: "shuo-jiu-just-like-that", bookId: 2, lessonId: 15,
@@ -1760,6 +1776,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["我","wǒ","I"], ["最近","zuìjìn","recently"], ["忙","máng","busy"], ["得","de","complement particle",1], ["很","hěn","very",1], "。"],
       pinyin: "Wǒ zuìjìn máng de hěn.", english: "I've been very busy lately." },
+    alsoRight: ["最近我忙得很"],
   },
   "deikan-it-depends": {
     slug: "deikan-it-depends", bookId: 2, lessonId: 16,
@@ -1790,6 +1807,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["我","wǒ","I"], ["喜歡","xǐhuān","to like"], ["披薩","pīsà","pizza"], "、", ["鬆餅","sōngbǐng","waffle"], ["什麼的","shénmede","and so on",1], "。"],
       pinyin: "Wǒ xǐhuān pīsà, sōngbǐng shénmede.", english: "I like pizza, waffles and that kind of thing." },
+    alsoRight: ["我喜歡鬆餅披薩什麼的"],
   },
   "lai-qu-back-and-forth": {
     slug: "lai-qu-back-and-forth", bookId: 2, lessonId: 16,

@@ -50,3 +50,20 @@ test('every generated lookup retains the complete live example ordering and memo
   // The largest shard holds 的 alone (over 1,000 recorded examples); it loads only when that card is studied.
   assert.ok(largest < previousBytes / 3, 'even the largest single shard must be much smaller than the old whole-corpus bootstrap');
 });
+
+test('no card back repeats a sentence, and 盤 "plate of" skips the keyboard (鍵盤) sentences', () => {
+  const extrasManifest = read<GenericContentManifest>('public/data/flashcard-extras/manifest.json');
+  const rows = new Map<string, FlashcardExtrasRow>();
+  for (const shard of extrasManifest.shards!) {
+    for (const row of read<{ items: FlashcardExtrasRow[] }>(`public${shard.path}`).items) {
+      const texts = row.examples.map((example) => example.chinese.replace(/\s+/g, ''));
+      assert.equal(new Set(texts).size, texts.length, `${row.key} repeats a sentence`);
+      rows.set(row.key, row);
+    }
+  }
+  const plate = rows.get(JSON.stringify(['B1L11-3-06', '盤', '盤', '盘', 'M']));
+  assert.ok(plate, 'the 盤 card has a lookup');
+  assert.equal(plate.examples[0].chinese, '這幾盤菜都是我媽媽做的。');
+  assert.ok(plate.examples.every((example) => !example.chinese.includes('鍵盤')));
+  assert.ok(plate.examples.some((example) => example.chinese.includes('盤子')), '盤子 "plate" keeps the meaning, so it stays');
+});

@@ -57,6 +57,7 @@ export function GapSentence({ question, order, selected, checked, script, onSele
             key={original}
             compact
             state={getPracticeChoiceState(selected === original, checked, original === question.key)}
+            aria-pressed={selected === original}
             disabled={checked}
             onClick={() => onSelect(original)}
           >

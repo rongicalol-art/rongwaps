@@ -90,6 +90,37 @@ export function groupRankedExamples(examples: readonly RankedExample[]): RankedE
 }
 
 /**
+ * True when the sentence uses the word only inside longer, different words: 盤 in 鍵盤 ("keyboard"),
+ * 水 in 水果 ("fruit"). Such a sentence teaches the other word, not this one. Needs at least one
+ * contiguous use, so a split separable verb (找…錢) is never counted as hidden.
+ */
+export function onlyInsideOtherWords(sentence: string, forms: readonly string[], containingWords: readonly string[]): boolean {
+  const spans: Array<[number, number]> = [];
+  for (const word of containingWords) {
+    for (let at = sentence.indexOf(word); at !== -1; at = sentence.indexOf(word, at + 1)) spans.push([at, at + word.length]);
+  }
+  if (spans.length === 0) return false;
+  let used = false;
+  for (const form of forms) {
+    if (!form) continue;
+    for (let at = sentence.indexOf(form); at !== -1; at = sentence.indexOf(form, at + 1)) {
+      used = true;
+      if (!spans.some(([start, end]) => start <= at && at + form.length <= end)) return false;
+    }
+  }
+  return used;
+}
+
+export interface SmartExampleOptions {
+  /**
+   * Other vocabulary words that contain the target but mean something else (鍵盤 for 盤; see
+   * `createOtherWordFinder`). A sentence from another card
+   * that uses the target only inside them is left out. The card's own sentences always stay.
+   */
+  containingWords?: readonly string[];
+}
+
+/**
  * Smartly prioritize and find sentences for a given word using the block ranking algorithm.
  * @param searchWords The word/phrase(s) to search for — pass both the raw
  *   traditional and simplified forms so sentences in either script match.
@@ -102,6 +133,7 @@ export function findSmartExamplesForWord(
   searchWords: string | string[],
   targetCardId: string,
   pos?: string,
+  { containingWords = [] }: SmartExampleOptions = {},
 ): RankedExample[] {
   const words = Array.isArray(searchWords) ? searchWords : [searchWords];
   const variants = new Set<string>();
@@ -123,8 +155,10 @@ export function findSmartExamplesForWord(
     // Longest-form matching: scan the expanded variants longest-first so a
     // sentence that contains the full form (一點兒) is never recorded as a
     // bare-char hit (點). `_matchLength` drives ordering within each group.
+    const sameCard = sourceCard.id === targetCardId;
     const matchingExamples = sourceCard.examples.filter(ex => (
       sentenceMatchesForms(ex.chinese, variantList, pos)
+      && (sameCard || !onlyInsideOtherWords(ex.chinese, variantList, containingWords))
     ));
     if (matchingExamples.length === 0) return;
 
@@ -135,7 +169,6 @@ export function findSmartExamplesForWord(
     // current or earlier curriculum rank as "previous", anything not yet
     // studied ranks as "other" instead of being dropped.
     const baseRank = isExampleSourceAvailable(targetCardId, sourceCard) ? 4 : 5;
-    const sameCard = sourceCard.id === targetCardId;
     const sameLesson = (
       sourceContext.bookId === targetContext.bookId &&
       sourceContext.lessonId === targetContext.lessonId
@@ -226,8 +259,22 @@ export function findSmartExamplesForWord(
     return a._sourceIndex - b._sourceIndex;
   });
 
+  // One sentence once: the same line often hangs on several cards (盤 and 盤子 share 這幾盤菜都是我媽媽做的).
+  // The best-ranked copy stays and borrows a recording from a later copy when it has none.
+  const firstByText = new Map<string, (typeof results)[number]>();
+  const unique = results.filter((result) => {
+    const text = result.chinese.replace(/\s+/g, '');
+    const first = firstByText.get(text);
+    if (!first) {
+      firstByText.set(text, result);
+      return true;
+    }
+    if (!first.audio && result.audio) first.audio = result.audio;
+    return false;
+  });
+
   // Clean up private properties
-  return results.map((result) => ({
+  return unique.map((result) => ({
     chinese: result.chinese,
     pinyin: result.pinyin,
     english: result.english,

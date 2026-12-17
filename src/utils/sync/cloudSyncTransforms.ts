@@ -48,10 +48,8 @@ export function computeSrsDelta(
  */
 /** Grammar completion; synced inside the settings blob (see mergeGrammarProgress). */
 export type GrammarProgress = Pick<GrammarProgressState, (typeof GRAMMAR_PROGRESS_PERSISTED_KEYS)[number]>;
-/** Readings read, lessons marked done, and Start Here progress; synced in the same blob (see mergeLessonProgress). */
-export type LessonProgress =
-  Pick<LessonProgressState, 'readReadingIds' | 'lessonDoneMarks'>
-  & Partial<Pick<LessonProgressState, 'startHereCompletedLessons' | 'startHerePassed'>>;
+/** Readings read, lessons marked done, study days and Start Here progress; synced in the same blob (see mergeLessonProgress). */
+export type LessonProgress = Pick<LessonProgressState, (typeof LESSON_PROGRESS_SYNCED_KEYS)[number]>;
 /** Lesson test scores; same blob, so a progress reset clears them too (see mergeLessonTests). */
 export type LessonTestProgress = Pick<LessonTestState, (typeof LESSON_TEST_SYNCED_KEYS)[number]>;
 
@@ -62,7 +60,7 @@ export type CloudMetadataPayload = ProfileSettings & {
   selectedLessons: number[];
   selectedBooks: number[];
   // Lesson progress rides in `grammarProgress`: the server's progress reset already clears that key.
-  grammarProgress: GrammarProgress & LessonProgress & Partial<LessonTestProgress>;
+  grammarProgress: GrammarProgress & Omit<LessonProgress, 'studyDays'> & Partial<Pick<LessonProgress, 'studyDays'> & LessonTestProgress>;
 };
 
 const METADATA_KEYS = [
@@ -95,9 +93,11 @@ export function buildMetadataPayload(store: Partial<ProfileSettings> & GrammarPr
       completedPartIds: store.completedPartIds,
       readReadingIds: store.readReadingIds ?? [],
       lessonDoneMarks: store.lessonDoneMarks ?? {},
-      // Left out while empty/false so accounts that haven't touched Start Here or lesson tests never upload extra keys.
+      // Left out while empty, so existing accounts don't all upload their settings just to add `[]` / `{}`.
+      ...(store.studyDays?.length ? { studyDays: store.studyDays } : {}),
       ...(store.startHereCompletedLessons?.length ? { startHereCompletedLessons: store.startHereCompletedLessons } : {}),
       ...(store.startHerePassed ? { startHerePassed: true } : {}),
+      // Left out while empty, so an account with no tests taken does not upload its settings just to add `{}`.
       ...(store.lessonTests && Object.keys(store.lessonTests).length > 0 ? { lessonTests: store.lessonTests } : {}),
     },
   };

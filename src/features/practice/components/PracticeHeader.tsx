@@ -126,9 +126,9 @@ export function PracticeHeader({
         closeIconClassName={iconClassName}
         progressOverlay={racing ? <RaceBar /> : challenging ? <ChallengeGhost answered={currentIndex ?? 0} total={totalCount ?? 0} /> : undefined}
         {...(racing ? { accentBgClassName: 'bg-transparent' } : {})}
+        social={<PracticeFaces />}
         rightAction={
           <div className="flex h-11 shrink-0 items-center pointer-events-auto">
-            <PracticeFaces />
             {racing && raceStatus !== 'live' && <span role="status" className="px-2 text-sm font-bold text-ui-muted-strong">Reconnecting…</span>}
             {hasSessionControls && (
               <DropdownMenu

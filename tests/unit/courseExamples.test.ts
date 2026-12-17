@@ -4,7 +4,9 @@ import type { Flashcard } from '../../src/data/flashcards';
 import {
   findSmartExamplesForWord,
   groupRankedExamples,
+  onlyInsideOtherWords,
 } from '../../src/utils/vocabulary/courseExamples';
+import { createOtherWordFinder } from '../../src/utils/vocabulary/otherWords';
 import { extractSearchVariants, extractWordVariants } from '../../src/utils/vocabulary/wordForms';
 import { isExampleSourceAvailable } from '../../src/utils/lesson/curriculumPosition';
 
@@ -25,7 +27,7 @@ function source(id: string, bookId: number, lessonId: number, partId: number): F
     partId,
     front: `source-${id}`,
     back: '',
-    examples: [{ chinese: '我喜歡喝茶。', pinyin: 'wǒ xǐ huān hē chá', english: 'I like drinking tea.' }],
+    examples: [{ chinese: `我喜歡喝茶（${id}）。`, pinyin: 'wǒ xǐ huān hē chá', english: 'I like drinking tea.' }],
   };
 }
 
@@ -234,3 +236,58 @@ test('Lesson 15 and 16 sets resolve Rank 2 for target cards without their own se
   assert.equal(rankedL16[0]?.rank, 2);
 });
 
+
+function plateCard(id: string, lessonId: number, partId: number, front: string, chinese: string, audioFile?: string): Flashcard {
+  return {
+    id, bookId: 1, lessonId, partId, front, back: '',
+    examples: [{ chinese, pinyin: '', english: '', ...(audioFile ? { audio: { voice: 'book' as const, file: audioFile } } : {}) }],
+  };
+}
+
+test('a sentence on several cards shows once, at its best rank, keeping a recording', () => {
+  const examples = findSmartExamplesForWord([
+    plateCard('B1L11-3-06', 11, 3, '盤', '這幾盤菜都是我媽媽做的。'),
+    plateCard('B1L11-3-07', 11, 3, '盤子', '這幾盤菜都是我媽媽做的。', 'b1l11.mp3'),
+    plateCard('B1L11-3-05', 11, 3, '菜', '我們要點幾盤菜？'),
+  ], '盤', 'B1L11-3-06', 'M');
+  assert.deepEqual(examples.map((example) => [example.rank, example.chinese]), [
+    [1, '這幾盤菜都是我媽媽做的。'],
+    [2, '我們要點幾盤菜？'],
+  ]);
+  assert.equal(examples[0].audio?.file, 'b1l11.mp3');
+});
+
+test('a sentence that has the character only inside another word is left out, except on the card itself', () => {
+  const cards = [
+    plateCard('B1L11-3-06', 11, 3, '盤', '這個鍵盤是我的。'),
+    plateCard('B1L11-3-08', 11, 3, '電腦', '這部電腦的鍵盤壞了。'),
+    plateCard('B1L11-3-09', 11, 3, '鍵盤', '鍵盤上有一盤水果。'),
+  ];
+  const examples = findSmartExamplesForWord(cards, '盤', 'B1L11-3-06', 'M', { containingWords: ['鍵盤'] });
+  assert.deepEqual(examples.map((example) => example.chinese), ['這個鍵盤是我的。', '鍵盤上有一盤水果。']);
+});
+
+test('onlyInsideOtherWords needs every use covered and at least one use', () => {
+  assert.equal(onlyInsideOtherWords('我愛吃水果。', ['水'], ['水果']), true);
+  assert.equal(onlyInsideOtherWords('我愛吃水果，也愛喝水。', ['水'], ['水果']), false);
+  assert.equal(onlyInsideOtherWords('找您七百塊錢。', ['找錢'], ['找錢包']), false);
+  assert.equal(onlyInsideOtherWords('我愛吃水果。', ['水'], []), false);
+});
+
+test('other words: only for one character, and only when the longer word means something else', () => {
+  const vocab = [
+    { id: 'a', front: '盤子', back: 'plate', pos: 'N' },
+    { id: 'b', front: '鍵盤', back: 'keyboard', pos: 'N' },
+    { id: 'c', front: '籃球', back: 'basketball', pos: 'N' },
+    { id: 'd', front: '讀書', back: 'to study', pos: 'V-sep' },
+    { id: 'e', front: '語言交換', back: 'language exchange', pos: 'Ph' },
+    { id: 'f', front: '生活費', back: 'living expenses', pos: 'N' },
+  ].map((entry) => ({ ...entry, bookId: 1, lessonId: 1 }) as Flashcard);
+  const find = createOtherWordFinder(vocab);
+  assert.deepEqual(find(['盤', '盘'], 'plate of'), ['鍵盤']);
+  assert.deepEqual(find(['球'], 'ball'), []);
+  assert.deepEqual(find(['讀'], 'to read'), []);
+  assert.deepEqual(find(['換'], 'to change'), []);
+  assert.deepEqual(find(['生活'], 'life'), []);
+  assert.deepEqual(find(['盤'], ''), []);
+});

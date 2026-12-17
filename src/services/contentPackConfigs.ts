@@ -7,13 +7,16 @@ import {
   type PackConfig,
   type MemoryHookPack,
   getBookParts,
+  getLessonTestParts,
   getBreakdownShard,
   getShardParts,
+  vocabularyPackBook,
   isValidMemoryHookPack,
   isValidReadingsPack,
   isValidGrammarPack,
   isValidDialogueAlignmentPack,
   isValidLessonTestPack,
+  isValidLessonTestFile,
   isValidLevelPack,
   isValidPartsPack,
   partsPackToIndex,
@@ -25,6 +28,8 @@ import {
   type DictionaryExamplesPack,
   isValidDictionaryUsagePack,
   type DictionaryUsagePack,
+  isValidStrokePack,
+  type StrokePack,
   pronunciationPackToIndex,
   type PronunciationPack,
   levelPackToIndex,
@@ -69,11 +74,7 @@ export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>>
     validatePack: (pack, part) => {
       const p = pack as { schemaVersion?: number; bookId?: number; count?: number; items?: Array<{ id?: string }> };
       if (p.schemaVersion !== 1 || p.bookId !== part.key || !Array.isArray(p.items) || p.count !== p.items.length || p.count !== part.count) return false;
-      return p.items.every((item) => {
-        if (!item || typeof item.id !== 'string') return false;
-        const match = item.id.match(/^b(\d+)[-_]?l\d+/i);
-        return Boolean(match && Number(match[1]) === p.bookId);
-      });
+      return p.items.every((item) => Boolean(item && typeof item.id === 'string' && vocabularyPackBook(item.id) === p.bookId));
     },
     transform: (pack) => (pack as { items: unknown }).items,
   },
@@ -203,6 +204,18 @@ export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>>
     validatePack: (pack, part) => isValidLessonTestPack(pack, part.key, part.count),
     transform: (pack) => pack,
   },
+  'lesson-test': {
+    namespace: 'lesson-test',
+    maxCachedParts: 4,
+    manifestPath: '/data/lesson-tests/manifest.json',
+    manifestLabel: 'lesson test manifest',
+    partPathPrefix: '/data/lesson-tests/',
+    partLabel: (key) => `lesson test book ${Math.floor(key / 100)} lesson ${key % 100}`,
+    validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && Array.isArray(m.lessons),
+    getParts: getLessonTestParts,
+    validatePack: (pack, part) => isValidLessonTestFile(pack, part.key),
+    transform: (pack) => pack,
+  },
   levels: {
     namespace: 'levels',
     manifestPath: '/data/levels/manifest.json',
@@ -247,6 +260,18 @@ export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>>
     getParts: getShardParts,
     validatePack: (pack, part) => isValidDictionaryPosPack(pack, part.key, part.count),
     transform: (pack) => new Map(Object.entries((pack as DictionaryPosPack).items)),
+  },
+  strokes: {
+    namespace: 'strokes',
+    manifestPath: '/data/strokes/manifest.json',
+    manifestLabel: 'strokes manifest',
+    partPathPrefix: '/data/strokes/',
+    maxCachedParts: 24,
+    partLabel: (shard) => `strokes shard ${shard}`,
+    validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && m.shardStrategy === 'unicode-code-point-modulo' && (m.shardCount ?? 0) > 0 && (m.shards?.length ?? 0) === m.shardCount,
+    getParts: getShardParts,
+    validatePack: (pack, part) => isValidStrokePack(pack, part.key, part.count),
+    transform: (pack) => new Map(Object.entries((pack as StrokePack).items)),
   },
   'dictionary-examples': {
     namespace: 'dictionary-examples',

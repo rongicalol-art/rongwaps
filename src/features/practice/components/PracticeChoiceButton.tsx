@@ -66,6 +66,7 @@ export function PracticeChoiceButton({
   selectedEdgeColor,
   className,
   style,
+  'aria-label': ariaLabel,
   ...buttonProps
 }: PracticeChoiceButtonProps) {
   const isRaised = state === 'idle' || state === 'selected';
@@ -75,9 +76,13 @@ export function PracticeChoiceButton({
       ? idleEdgeColor ?? DESIGN_TOKENS.color.border
     : DESIGN_TOKENS.color.border;
 
+  // Right and wrong are colours on screen; screen readers get the word.
+  const verdict = state === 'correct' || state === 'wrong' ? state : null;
+
   return (
     <button
       type="button"
+      aria-label={ariaLabel && verdict ? `${ariaLabel}, ${verdict}` : ariaLabel}
       className={cn(
         'group relative flex w-full p-0 border-none bg-transparent rounded-control outline-none select-none text-left focus-ring',
         state === 'correct' && 'rw-choice-correct',
@@ -124,6 +129,7 @@ export function PracticeChoiceButton({
         )}
         <span className={cn('flex-1 text-[19px] font-bold leading-tight', compact ? 'text-center' : 'text-left')}>
           {children}
+          {verdict && !ariaLabel && <span className="sr-only">, {verdict}</span>}
         </span>
       </span>
     </button>

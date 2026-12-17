@@ -1,4 +1,4 @@
-import { supabase } from './supabaseClient';
+import { getSupabase } from './supabaseClient';
 
 const BUCKET = 'profile-media';
 const signedUrls = new Map<string, { url: string; expires: number }>();
@@ -40,6 +40,7 @@ export async function getProfileMediaUrl(userId: string, path: string): Promise<
   ownedPath(userId, path);
   const cached = signedUrls.get(path);
   if (cached && cached.expires > Date.now()) return cached.url;
+  const supabase = await getSupabase();
   const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 3600);
   if (error) throw error;
   signedUrls.set(path, { url: data.signedUrl, expires: Date.now() + PROFILE_MEDIA_REFRESH_MS });
@@ -54,6 +55,7 @@ export async function getProfileMediaUrls(paths: string[]): Promise<Map<string, 
   const now = Date.now();
   const due = paths.filter(path => !((signedUrls.get(path)?.expires ?? 0) > now));
   if (due.length) {
+    const supabase = await getSupabase();
     const { data } = await supabase.storage.from(BUCKET).createSignedUrls(due, 3600);
     for (const item of data ?? []) if (item.path && item.signedUrl && !item.error) signedUrls.set(item.path, { url: item.signedUrl, expires: now + PROFILE_MEDIA_REFRESH_MS });
   }
@@ -112,6 +114,7 @@ export async function prepareProfileImage(file: File, kind: 'avatar' | 'cover', 
 
 export async function uploadProfileMedia(userId: string, kind: 'avatar' | 'cover', blob: Blob): Promise<string> {
   const path = `${userId}/${kind}.webp`;
+  const supabase = await getSupabase();
   const { error } = await supabase.storage.from(BUCKET).upload(path, blob, { upsert: true, contentType: 'image/webp', cacheControl: '0' });
   if (error) throw error;
   signedUrls.delete(path);
@@ -119,12 +122,14 @@ export async function uploadProfileMedia(userId: string, kind: 'avatar' | 'cover
 }
 /** Account deletion: SQL cannot delete Storage files, so the owner removes both before the account goes. */
 export async function removeAllProfileMedia(userId: string): Promise<void> {
+  const supabase = await getSupabase();
   const { error } = await supabase.storage.from(BUCKET).remove(ownedPaths(userId));
   if (error) throw error;
   signedUrls.clear();
 }
 
 export async function removeProfileMedia(userId: string, path: string): Promise<void> {
+  const supabase = await getSupabase();
   const { error } = await supabase.storage.from(BUCKET).remove([ownedPath(userId, path)]);
   if (error) throw error;
   signedUrls.delete(path);

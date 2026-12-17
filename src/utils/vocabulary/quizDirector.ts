@@ -1,9 +1,13 @@
+import { normalizeQuizTypes, type RaceType } from '../../../shared/quizRace';
 import type { Flashcard } from '../../data/flashcards';
+import type { WordStrength } from '../srs/wordStrength';
+import { getPinyinAnswerVariants } from '../pinyin/pinyinAnswer';
 import { normalizeChoiceValue } from './meaningChoices';
 
 /**
- * Plans a mixed vocab quiz round. Every format links a word to its English meaning
- * (hanzi to meaning, audio to meaning, meaning to hanzi); nothing tests pinyin or hanzi alone.
+ * Plans a mixed vocab quiz round. Mixed uses the tap-only meaning formats
+ * (hanzi to meaning, audio to meaning, meaning to hanzi); typing pinyin runs
+ * only when the learner explicitly picks it.
  * Pure and seeded: the same session and deck always produce the same plan.
  */
 
@@ -13,33 +17,41 @@ export type QuizFormat =
   | 'pick-meaning'
   | 'listen-pick'
   | 'pick-hanzi'
-  | 'true-false'
+  | 'type-pinyin'
   | 'word-build';
 
-/** The quiz types a learner can pick before a quiz (Cards done); none picked means Mixed (every format). */
-export type QuizTypeId = 'meaning' | 'listen' | 'hanzi' | 'match' | 'true-false' | 'build';
+/** The quiz types a learner can pick before a quiz (Cards done); none picked means Mixed (every tap/meaning format). */
+export type QuizTypeId = RaceType;
 
 export const QUIZ_TYPE_FORMATS: Readonly<Record<QuizTypeId, readonly QuizFormat[]>> = {
   meaning: ['pick-meaning'],
   listen: ['listen-pick'],
   hanzi: ['pick-hanzi'],
   match: ['pair-match', 'sound-match'],
-  'true-false': ['true-false'],
+  pinyin: ['type-pinyin'],
   build: ['word-build'],
 };
 
+const hasPinyin = (card: Flashcard) => getPinyinAnswerVariants(card.pinyin ?? '').length > 0;
+
 /** Picked types keep only the words that fit one of them ([] = Mixed keeps every word). */
 export function wordsForQuizTypes(deck: readonly Flashcard[], types: readonly QuizTypeId[]): Flashcard[] {
-  if (types.length === 0 || types.some((type) => type !== 'listen' && type !== 'build')) return [...deck];
-  const characters = types.includes('build') ? deckCharacters(deck) : [];
-  return deck.filter((card) => (types.includes('listen') && card.audio) || (types.includes('build') && hasWordTiles(card, characters)));
+  const valid = normalizeQuizTypes(types);
+  if (valid.length === 0 || valid.some((type) => type !== 'listen' && type !== 'build' && type !== 'pinyin')) return [...deck];
+  const characters = valid.includes('build') ? deckCharacters(deck) : [];
+  return deck.filter((card) => (
+    (valid.includes('listen') && card.audio)
+    || (valid.includes('build') && hasWordTiles(card, characters))
+    || (valid.includes('pinyin') && hasPinyin(card))
+  ));
 }
 
 /** The picker offers only types at least one word can take. */
 export function availableQuizTypes(deck: readonly Flashcard[]): Set<QuizTypeId> {
   if (!deck.length) return new Set();
-  const types = new Set<QuizTypeId>(['meaning', 'hanzi', 'match', 'true-false']);
+  const types = new Set<QuizTypeId>(['meaning', 'hanzi', 'match']);
   if (deck.some((card) => card.audio)) types.add('listen');
+  if (deck.some(hasPinyin)) types.add('pinyin');
   const characters = deckCharacters(deck);
   if (deck.some((card) => hasWordTiles(card, characters))) types.add('build');
   return types;
@@ -51,8 +63,6 @@ export interface QuizBeat {
   cards: Flashcard[];
   /** Pick formats: the answer plus distractors, shuffled. Match formats: the cards in right-column order. */
   options?: Flashcard[];
-  /** true-false: the word whose meaning is shown (the card itself or a distractor). */
-  shown?: Flashcard;
   /** word-build: the answer's characters plus distractor characters, shuffled (repeats keep their own tile). */
   tiles?: string[];
 }
@@ -70,6 +80,12 @@ export interface PlanOptions {
   types?: readonly QuizTypeId[];
   /** How match pairs should be formatted. */
   matchPairType?: 'characters' | 'audio' | 'mixed';
+  /**
+   * The learner's own Mixed quiz: how well each word is known (card id -> strength), so its format leans
+   * toward recognition or recall. Omitted (races, challenge links) or with picked types, every open format is equally likely.
+   * A word missing from the map counts as growing.
+   */
+  strength?: Readonly<Record<string, WordStrength>>;
 }
 
 export type QuizRng = () => number;
@@ -226,8 +242,38 @@ interface Draft {
 }
 
 const MATCH_FORMATS: ReadonlySet<QuizFormat> = new Set(['pair-match', 'sound-match']);
-const SINGLE_FORMATS: readonly QuizFormat[] = ['pick-meaning', 'listen-pick', 'pick-hanzi', 'true-false', 'word-build'];
+const SINGLE_FORMATS: readonly QuizFormat[] = ['pick-meaning', 'listen-pick', 'pick-hanzi', 'type-pinyin', 'word-build'];
 const ALL_FORMATS: readonly QuizFormat[] = ['pair-match', 'sound-match', ...SINGLE_FORMATS];
+const MIXED_FORMATS = ALL_FORMATS.filter((format) => format !== 'type-pinyin');
+
+/** Recognition shows the Chinese or plays it and asks for the meaning; recall asks for the Chinese from the meaning. */
+const RECOGNITION_FORMATS: ReadonlySet<QuizFormat> = new Set(['pick-meaning', 'pair-match', 'listen-pick']);
+/** Strength -> [recognition weight, recall weight]. A missed word's retry stays on recognition. */
+const LEAN: Readonly<Record<WordStrength | 'missed', readonly [number, number]>> = {
+  missed: [1, 0],
+  weak: [3, 1],
+  growing: [1, 1],
+  strong: [1, 3],
+};
+
+/** A format's weight for a word of this strength. */
+export function formatWeight(format: QuizFormat, strength: WordStrength | 'missed'): number {
+  const [recognition, recall] = LEAN[strength];
+  return RECOGNITION_FORMATS.has(format) ? recognition : recall;
+}
+
+function weightedPick<T>(items: readonly T[], weights: readonly number[], rng: QuizRng): T {
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  let at = rng() * total;
+  let last = items[0];
+  for (let i = 0; i < items.length; i += 1) {
+    if (weights[i] <= 0) continue;
+    last = items[i];
+    at -= weights[i];
+    if (at < 0) return items[i];
+  }
+  return last;
+}
 
 /** Splits n (>= 3) cards into balanced chunks of 3-5. */
 function chunkSizes(n: number): number[] {
@@ -239,11 +285,16 @@ function chunkSizes(n: number): number[] {
 
 export function planQuizRound(
   cards: readonly Flashcard[],
-  { seed, firstCardId, reviewPass, extraCards = [], confusions = {}, types = [], matchPairType = 'mixed' }: PlanOptions,
+  { seed, firstCardId, reviewPass, extraCards = [], confusions = {}, types = [], matchPairType = 'mixed', strength }: PlanOptions,
 ): QuizBeat[] {
-  const allowed = new Set<QuizFormat>(types.length ? types.flatMap((type) => QUIZ_TYPE_FORMATS[type]) : ALL_FORMATS);
+  const validTypes = normalizeQuizTypes(types);
+  const allowed = new Set<QuizFormat>(validTypes.length ? validTypes.flatMap((type) => QUIZ_TYPE_FORMATS[type]) : MIXED_FORMATS);
   if (matchPairType === 'characters') allowed.delete('sound-match');
   else if (matchPairType === 'audio') allowed.delete('pair-match');
+  // Strength steers only the learner's own Mixed quiz; a review pass holds only words just missed.
+  const leanFor = strength && validTypes.length === 0
+    ? (card: Flashcard): WordStrength | 'missed' => reviewPass ? 'missed' : strength[card.id] ?? 'growing'
+    : null;
   const rng = createQuizRng(`${seed}|${reviewPass ? 'review' : 'main'}|${cards.map((c) => c.id).join(',')}`);
   const mainIds = new Set(cards.map((c) => c.id));
   const others = extraCards.filter((c) => !mainIds.has(c.id));
@@ -251,10 +302,11 @@ export function planQuizRound(
   // Tile distractors may come from the whole loaded deck, so a short review pass can still build words.
   const characters = deckCharacters([...cards, ...others]);
   const tilesFor = (card: Flashcard) => wordTiles(card, characters, createQuizRng(`${seed}|build|${card.id}`));
-  /** Every format is open to every word; only the data decides (audio for listening, 2+ characters for building). */
+  /** Every format is open to every word; only the data decides (audio for listening, 2+ characters for building, pinyin for typing). */
   const canUse = (card: Flashcard, format: QuizFormat) => allowed.has(format) && (
     format === 'sound-match' || format === 'listen-pick' ? Boolean(card.audio)
-      : format === 'word-build' ? hasWordTiles(card, characters) : true);
+      : format === 'word-build' ? hasWordTiles(card, characters)
+      : format === 'type-pinyin' ? hasPinyin(card) : true);
   /** The preferred single format if this word can take it, else another picked one, else pick-meaning. */
   const singleFor = (card: Flashcard, preferred: QuizFormat) =>
     canUse(card, preferred) ? preferred : SINGLE_FORMATS.find((format) => canUse(card, format)) ?? 'pick-meaning';
@@ -262,18 +314,19 @@ export function planQuizRound(
   // A review pass uses the same picked types as the pass before it; only the handoff lead is first-pass only.
   const drafts: Draft[] = [];
   const found = !reviewPass && firstCardId ? cards.find((c) => c.id === firstCardId) : undefined;
-  const first = found && canUse(found, 'pick-meaning') ? found : undefined;
+  const first = found && canUse(found, 'pick-meaning') &&
+    (!canUse(found, 'type-pinyin') || cards.some((card) => card !== found && canUse(card, 'type-pinyin'))) ? found : undefined;
   if (first) drafts.push({ format: 'pick-meaning', cards: [first] });
 
   /** Cards that join a match chunk keep one per meaning (and sound), so the tiles are unambiguous. */
-  const pushMatches = (format: QuizFormat, pool: Flashcard[], fallback: QuizFormat) => {
+  const pushMatches = (format: QuizFormat, pool: Flashcard[], fallbackFor: (card: Flashcard) => QuizFormat) => {
     const seenMeaning = new Set<string>();
     const seenSound = new Set<string>();
     const usable: Flashcard[] = [];
     for (const card of pool) {
       const dup = seenMeaning.has(meaningKey(card)) || (format === 'sound-match' && soundKey(card) && seenSound.has(soundKey(card)));
       if (dup || pool.length < 3) {
-        drafts.push({ format: singleFor(card, fallback), cards: [card] });
+        drafts.push({ format: singleFor(card, fallbackFor(card)), cards: [card] });
       } else {
         seenMeaning.add(meaningKey(card));
         seenSound.add(soundKey(card));
@@ -281,7 +334,7 @@ export function planQuizRound(
       }
     }
     if (usable.length < 3) {
-      usable.forEach((card) => drafts.push({ format: singleFor(card, fallback), cards: [card] }));
+      usable.forEach((card) => drafts.push({ format: singleFor(card, fallbackFor(card)), cards: [card] }));
       return;
     }
     let at = 0;
@@ -296,13 +349,34 @@ export function planQuizRound(
   for (const card of cards) {
     if (card === first) continue;
     const open = ALL_FORMATS.filter((format) => canUse(card, format));
-    const pick = open.length ? open[Math.floor(rng() * open.length)] : 'pick-meaning';
+    const lean = leanFor?.(card);
+    const weights = lean ? open.map((format) => formatWeight(format, lean)) : [];
+    // Without strength (or when every open format weighs 0) the pick stays uniform, exactly as before, so a race plan never changes.
+    const pick = !open.length ? 'pick-meaning'
+      : lean && weights.some((weight) => weight > 0) ? weightedPick(open, weights, rng)
+      : open[Math.floor(rng() * open.length)];
     if (pick === 'pair-match') pairPool.push(card);
     else if (pick === 'sound-match') soundPool.push(card);
     else drafts.push({ format: pick, cards: [card] });
   }
-  pushMatches('pair-match', pairPool, 'pick-meaning');
-  pushMatches('sound-match', soundPool, 'listen-pick');
+  // Keep an explicitly requested typing question even when the seeded picks all landed on another format.
+  if (allowed.has('type-pinyin') && !drafts.some((draft) => draft.format === 'type-pinyin')) {
+    const draft = drafts.find(({ cards: [card] }) => card !== first && canUse(card, 'type-pinyin'));
+    if (draft) {
+      draft.format = 'type-pinyin';
+    } else {
+      for (const pool of [pairPool, soundPool]) {
+        const index = pool.findIndex((card) => canUse(card, 'type-pinyin'));
+        if (index < 0) continue;
+        drafts.push({ format: 'type-pinyin', cards: pool.splice(index, 1) });
+        break;
+      }
+    }
+  }
+  // A word whose match beat can't form keeps its side: sound-match is a recall pick, so a leaning word falls back to
+  // pick-hanzi rather than listen-pick. Without strength the fallbacks stay as before.
+  pushMatches('pair-match', pairPool, () => 'pick-meaning');
+  pushMatches('sound-match', soundPool, (card) => leanFor?.(card) ? 'pick-hanzi' : 'listen-pick');
 
   // Order: the handoff beat first, the rest shuffled, then placed so no format repeats.
   const lead = drafts.filter((d) => first && d.cards[0] === first && d.cards.length === 1 && d.format === 'pick-meaning');
@@ -312,7 +386,12 @@ export function planQuizRound(
   const candidatesFor = (draft: Draft): QuizFormat[] => {
     if (MATCH_FORMATS.has(draft.format)) return [draft.format];
     const card = draft.cards[0];
-    return [draft.format, ...SINGLE_FORMATS.filter((f) => f !== draft.format && canUse(card, f))];
+    const others = SINGLE_FORMATS.filter((f) => f !== draft.format && canUse(card, f));
+    const lean = leanFor?.(card);
+    // A swap to dodge a repeat stays on the word's side: heaviest first, and never a format it shouldn't get (weight 0).
+    if (!lean) return [draft.format, ...others];
+    const ranked = others.filter((f) => formatWeight(f, lean) > 0).sort((a, b) => formatWeight(b, lean) - formatWeight(a, lean));
+    return [draft.format, ...ranked];
   };
 
   const placed: Array<{ draft: Draft; format: QuizFormat }> = [];
@@ -348,7 +427,7 @@ export function planQuizRound(
       beat.options = seededShuffle(draft.cards, rng);
     } else if (format === 'word-build') {
       beat.tiles = tilesFor(draft.cards[0]) ?? undefined;
-    } else {
+    } else if (format !== 'type-pinyin') {
       const card = draft.cards[0];
       const avoidIds = new Set([...(answerOrder[i + 1] ?? []), ...(answerOrder[i + 2] ?? [])]);
       const distractors = buildQuizDistractors({
@@ -362,10 +441,6 @@ export function planQuizRound(
         rng,
       });
       beat.options = seededShuffle([card, ...distractors], rng);
-      if (format === 'true-false') {
-        const wrong = distractors[0];
-        beat.shown = wrong && rng() < 0.5 ? wrong : card;
-      }
     }
     return beat;
   });

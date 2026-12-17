@@ -30,7 +30,8 @@ export function HeaderStreak({ streak, studiedToday }: StudyStreak) {
         'inline-flex items-center gap-1.5 transition-colors duration-500',
         studiedToday ? 'text-streak-text' : 'text-ui-muted-strong',
       )}
-      aria-label={`${streak} day streak${studiedToday ? '' : ', study today to keep it'}`}
+      role="img"
+      aria-label={`${streak} day streak${studiedToday ? '' : ', not studied today yet'}`}
     >
       <img
         ref={flameRef}

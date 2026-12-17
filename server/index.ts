@@ -3,6 +3,7 @@ import { Readable } from 'node:stream';
 import 'dotenv/config';
 import { handle } from './app';
 import type { Context } from './env';
+import { sendLocalReminders } from './reminders/store';
 
 /**
  * `npm run dev`: Vite serves the app and the content packs (no sign-in needed), and the API runs the same
@@ -23,6 +24,8 @@ const context: Context = {
     FEEDBACK_EMAIL_TO: process.env.FEEDBACK_EMAIL_TO,
     AZURE_SPEECH_KEY: process.env.AZURE_SPEECH_KEY,
     AZURE_SPEECH_REGION: process.env.AZURE_SPEECH_REGION ?? 'japaneast',
+    // Study reminders sign with this key when set (a P-256 JWK, as `npm run reminders:keys` makes); without it they are off.
+    VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY,
   },
   report: () => {},
 };
@@ -53,6 +56,8 @@ async function bootstrap() {
   }).listen(PORT, '0.0.0.0', () => {
     console.log(`Server is running at http://localhost:${PORT}`);
   });
+  // Cloudflare's reminder store wakes itself; here the in-memory one is swept every minute.
+  setInterval(() => { sendLocalReminders(context.env).catch((error: unknown) => console.error('Reminders failed:', error)); }, 60_000).unref();
 }
 
 void bootstrap().catch((error: unknown) => {

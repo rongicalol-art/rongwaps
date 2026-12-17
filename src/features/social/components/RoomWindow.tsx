@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ActionButton, AppIcon, Avatar, Drawer, IconActionButton, PlayfulNavIcon, SegmentedControl, ToggleSwitch, WorkspaceWindow, type PlayfulNavIconName } from '../../../lib/widgets';
 import { LOCKED_BOOK_LESSON_TITLES, SAMPLE_LESSONS } from '../../../data/books';
 import { useAppStore } from '../../../store/useAppStore';
 import { partyUnread } from '../../../store/slices/socialSlice';
+import { useModalFocus } from '../../../hooks/useModalFocus';
 import { useProfileAvatar } from '../../../hooks/useProfileAvatar';
 import { RACE_BOOKS } from '../../../../shared/courseAccess';
 import { MAX_PLAYERS, RACE_TYPES, socialColor, type RacePlayer, type RaceSelection, type RaceSnapshot, type RaceType } from '../../../../shared/quizRace';
@@ -20,6 +21,10 @@ const lessonIds = (book: number) => {
   return Array.from({ length: range.last - range.first + 1 }, (_, index) => range.first + index);
 };
 const ORDINAL = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+/** "first" to "sixth" as before; a big room goes on with 7th to 20th. */
+const ordinal = (place: number) => ORDINAL[place] ?? `${place}th`;
+/** Up to five players keep the six big seats; a fuller room packs into small faces, five to a row. */
+const BIG_SEATS = 6;
 
 function Row({ icon, label, value, onClick }: { icon: PlayfulNavIconName; label: string; value: string; onClick?: () => void }) {
   const body = (
@@ -93,6 +98,11 @@ function WordsSheet({ selection, onChange, onClose }: { selection: RaceSelection
   );
 }
 
+/** A classmate's seat as a screen reader hears it: the button's label replaces the crown and Host / Offline text. */
+function seatLabel(name: string, online: boolean, hosting: boolean) {
+  return `${name}${hosting ? ', host' : ''}${online ? '' : ', offline'}: options`;
+}
+
 /** A seat's options: a classmate's profile, and Remove for the host before a round. */
 function SeatSheet({ player, canRemove, onClose }: { player: RacePlayer; canRemove: boolean; onClose: () => void }) {
   const online = useAppStore((state) => state.race?.connected.includes(player.id) ?? false);
@@ -145,7 +155,7 @@ function Results({ race, me }: { race: RaceSnapshot; me: string | null }) {
   const ranked = [...race.players].sort((a, b) => (a.place ?? 99) - (b.place ?? 99) || b.answered - a.answered);
   const mine = race.players.find((player) => player.id === me);
   const waiting = race.phase === 'race' || race.phase === 'review';
-  const headline = race.prepareError ? 'Race didn’t start' : waiting ? 'Waiting for the others' : mine?.place === 1 ? 'You came first' : mine?.place ? `You came ${ORDINAL[mine.place] ?? `#${mine.place}`}` : 'Race over';
+  const headline = race.prepareError ? 'Race didn’t start' : waiting ? 'Waiting for the others' : mine?.place === 1 ? 'You came first' : mine?.place ? `You came ${ordinal(mine.place)}` : 'Race over';
   return (
     <>
       <div className="text-center">
@@ -169,6 +179,22 @@ function Results({ race, me }: { race: RaceSnapshot; me: string | null }) {
 
 /** The quiz room: seats, then Words, Quiz type and Open room, then Start. Guests see it read-only. */
 export function RoomWindow({ race }: { race: RaceSnapshot }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Focus starts on the window itself: on Leave room, Enter or Space would leave it. Escape leaves before or after a
+  // race, never while the learner waits for the others to finish.
+  const modalFocus = useModalFocus({ containerRef: ref, initialFocusRef: ref, isActive: true, onEscape: race.phase === 'lobby' || race.phase === 'results' ? leaveRace : undefined });
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // Escape closes an open word tooltip first (its own listener does that).
+    if (event.key === 'Escape' && document.querySelector('[data-sentence-word-tooltip]')) return;
+    // Escape while writing a message leaves the box; a second Escape leaves the room.
+    if (event.key === 'Escape' && event.target instanceof HTMLInputElement && !event.defaultPrevented && !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) {
+      event.preventDefault();
+      event.stopPropagation();
+      ref.current?.focus();
+      return;
+    }
+    modalFocus.onKeyDown(event);
+  };
   const me = useAppStore((state) => state.socialMe);
   const myPhoto = useProfileAvatar();
   const [sheet, setSheet] = useState<'words' | 'types' | null>(null);
@@ -186,7 +212,8 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
   const present = race.players.filter((player) => !player.left);
   const seatPlayer = present.find((player) => player.id === seat && player.id !== me);
   const settings = (selection: RaceSelection, open = race.open) => raceSend({ type: 'settings', selection, open });
-  const ready = present.length >= 2 && present.every(player => race.connected.includes(player.id));
+  // Offline players don't hold the room back: the round starts without them.
+  const ready = present.filter(player => race.connected.includes(player.id)).length >= 2;
   const copy = () => {
     const link = `${location.origin}/?room=${race.code}`;
     const fallback = () => useAppStore.getState().showFeedbackToast(`Share room code ${race.code}`);
@@ -194,13 +221,13 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
     void navigator.clipboard.writeText(link).then(() => useAppStore.getState().showFeedbackToast('Invite link copied')).catch(fallback);
   };
   const foot = !live ? <p role="status" className="py-4 text-center text-base font-extrabold text-ui-muted-strong">Reconnecting to your room…</p> : race.phase === 'lobby'
-    ? (isHost ? ready ? <ActionButton fullWidth size="lg" onClick={() => raceSend({ type: 'start' })}>Start</ActionButton> : <p role="status" className="py-4 text-center text-base font-extrabold text-ui-muted-strong">{present.length < 2 ? 'Invite someone to start' : 'Waiting for everyone to reconnect'}</p>
+    ? (isHost ? ready ? <ActionButton fullWidth size="lg" onClick={() => raceSend({ type: 'start' })}>Start</ActionButton> : <p role="status" className="py-4 text-center text-base font-extrabold text-ui-muted-strong">{present.length < 2 ? 'Invite someone to start' : 'Waiting for players to reconnect'}</p>
       : <p className="py-4 text-center text-base font-extrabold text-ui-ink-strong">Waiting for {host?.name ?? 'the host'} to start</p>)
     : race.phase === 'results'
       ? <div className="grid gap-2.5">{isHost && race.prepareError !== 'content-mismatch' && <ActionButton fullWidth size="lg" onClick={() => raceSend({ type: 'rematch' })}>Play again</ActionButton>}<ActionButton fullWidth size="lg" variant="secondary" onClick={leaveRace}>Back to lesson</ActionButton></div>
       : null;
   return (
-    <WorkspaceWindow role="dialog" aria-modal="true" aria-label="Quiz room" layer="window" tone="practice">
+    <WorkspaceWindow ref={ref} role="dialog" aria-modal="true" aria-label="Quiz room" tabIndex={-1} onKeyDown={handleKeyDown} layer="window" tone="practice">
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="mx-auto flex min-h-0 w-full max-w-[35rem] flex-1 flex-col px-4 pb-6 pt-6 md:pt-14">
           <div className="flex items-center gap-3">
@@ -212,8 +239,35 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
           {tab === 'chat' ? <PartyChatThread /> : <div className="flex min-h-0 flex-1 flex-col overflow-y-auto custom-scrollbar">
           {race.phase === 'lobby' ? (
             <>
-              <div className="mt-5 grid grid-cols-3 gap-2.5">
-                {Array.from({ length: MAX_PLAYERS }, (_, index) => present[index]).map((player, index) => {
+              {present.length >= BIG_SEATS ? (
+                <div className="mt-5 grid grid-cols-5 gap-x-1.5 gap-y-3">
+                  {present.map((player) => {
+                    const mine = player.id === me;
+                    const online = race.connected.includes(player.id);
+                    const hosting = player.id === race.hostId;
+                    const body = <>
+                      <Avatar name={player.name} color={socialColor(player.color)} size="xl" src={mine ? myPhoto : player.image} live={online} className={online ? '' : 'opacity-50'} />
+                      <span className={`flex max-w-full items-center gap-0.5 px-0.5 text-xs font-black ${online ? 'text-ui-ink-strong' : 'text-ui-muted'}`}>
+                        {hosting && <AppIcon name="crown" size={12} className="shrink-0 text-brand-primary-text" />}
+                        <span className="truncate">{mine ? 'You' : player.name}</span>
+                        {hosting && <span className="sr-only">, host</span>}
+                      </span>
+                    </>;
+                    return mine ? <div key={player.id} className="flex min-w-0 flex-col items-center gap-1.5 py-1">{body}</div> : (
+                      <button key={player.id} type="button" onClick={() => setSeat(player.id)} aria-label={seatLabel(player.name, online, hosting)}
+                        className="flex min-w-0 flex-col items-center gap-1.5 rounded-compact py-1 outline-none hover:bg-ui-hover focus-ring-inline">{body}</button>
+                    );
+                  })}
+                  {isHost && present.length < MAX_PLAYERS && (
+                    <button type="button" onClick={() => useAppStore.getState().setSocial({ socialPanel: { kind: 'challenge', tab: 'online' } })}
+                      className="flex min-w-0 flex-col items-center gap-1.5 rounded-compact py-1 text-xs font-black text-ui-muted outline-none hover:bg-ui-hover focus-ring-inline">
+                      <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-dashed border-ui-border"><AppIcon name="plus" size={18} /></span>
+                      Invite
+                    </button>
+                  )}
+                </div>
+              ) : <div className="mt-5 grid grid-cols-3 gap-2.5">
+                {Array.from({ length: BIG_SEATS }, (_, index) => present[index]).map((player, index) => {
                   if (!player) return isHost ? (
                     <button key={`open-${index}`} type="button" onClick={() => useAppStore.getState().setSocial({ socialPanel: { kind: 'challenge', tab: 'online' } })}
                       className="flex min-h-[8.5rem] flex-col items-center justify-center gap-1.5 rounded-control border-2 border-dashed border-ui-border text-sm font-extrabold text-ui-muted outline-none focus-ring">
@@ -239,11 +293,11 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
                   return mine ? (
                     <div key={player.id} className="flex min-h-[8.5rem] min-w-0 flex-col items-center justify-center gap-1.5 rounded-control border-2 border-b-[5px] border-ui-border bg-ui-surface">{body}</div>
                   ) : (
-                    <ActionButton key={player.id} variant="secondary" fullWidth onClick={() => setSeat(player.id)} aria-label={`${player.name}: options`}
+                    <ActionButton key={player.id} variant="secondary" fullWidth onClick={() => setSeat(player.id)} aria-label={seatLabel(player.name, online, hosting)}
                       className="min-h-[8.5rem] min-w-0 flex-col gap-1.5 !px-1 normal-case tracking-normal">{body}</ActionButton>
                   );
                 })}
-              </div>
+              </div>}
               <div className="mt-6 grid gap-3">
                 <Row icon="curriculum" label="Words" value={lessonsSummary(race.selection)} onClick={isHost && live ? () => setSheet('words') : undefined} />
                 <Row icon="quiz" label="Quiz type" value={typeLabel(race.selection.types)} onClick={isHost && live ? () => setSheet('types') : undefined} />
@@ -260,7 +314,8 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
               </div>
             </>
           ) : <div className="mt-8"><Results race={race} me={me} /></div>}
-          <div className="mt-auto pt-6 md:mt-7">{foot}</div>
+          {/* Stays in reach under a full room: twenty seats push the settings below the fold on a phone. */}
+          <div className="sticky bottom-0 mt-auto bg-ui-practice-canvas pt-6 md:mt-7">{foot}</div>
           </div>}
         </div>
       </div>

@@ -149,7 +149,10 @@
     ],
     "exercise": {
       "zh": "他 一會兒 站 一會兒 坐 。",
-      "en": "He keeps standing up and sitting down."
+      "en": "He keeps standing up and sitting down.",
+      "also": [
+        "他 一會兒 坐 一會兒 站 。"
+      ]
     }
   },
   "B3L02-G04-P54": {
@@ -200,7 +203,10 @@
     ],
     "exercise": {
       "zh": "經過 討論 ， 我們 決定 了 。",
-      "en": "After talking it over, we made a decision."
+      "en": "After talking it over, we made a decision.",
+      "also": [
+        "我們 經過 討論 ， 決定 了 。"
+      ]
     }
   },
   "B3L02-G07-P65": {
@@ -438,7 +444,10 @@
     ],
     "exercise": {
       "zh": "他 不是|búshì|if_not 看 書 就是|jiùshì|or_else 上網 。",
-      "en": "He's either reading or online."
+      "en": "He's either reading or online.",
+      "also": [
+        "他 不是 上網 就是 看 書 。"
+      ]
     }
   },
   "B3L05-G01-P128": {
@@ -455,7 +464,10 @@
     ],
     "exercise": {
       "zh": "萬一 他 不|bù|not 來 呢 ？",
-      "en": "What if he doesn't come?"
+      "en": "What if he doesn't come?",
+      "also": [
+        "他 萬一 不 來 呢 ？"
+      ]
     }
   },
   "B3L05-G02-P130": {
@@ -880,7 +892,10 @@
     ],
     "exercise": {
       "zh": "畢竟 他 是 新 人 。",
-      "en": "After all, he's new here."
+      "en": "After all, he's new here.",
+      "also": [
+        "他 畢竟 是 新 人 。"
+      ]
     }
   },
   "B3L09-G01-P235": {
@@ -1016,7 +1031,10 @@
     ],
     "exercise": {
       "zh": "他 直到 半夜 才 回|huí|to_return 家|jiā|home 。",
-      "en": "He didn't get home until midnight."
+      "en": "He didn't get home until midnight.",
+      "also": [
+        "直到 半夜 他 才 回 家 。"
+      ]
     }
   },
   "B3L10-G02-P263": {
@@ -1032,8 +1050,8 @@
       }
     ],
     "exercise": {
-      "zh": "他 只不過|zhǐ_búguò|merely 是 個 孩子 。",
-      "en": "He's only a child."
+      "zh": "房間 不錯 ， 只不過|zhǐ_búguò|it's_just_that 太 吵 了 。",
+      "en": "The room is nice. It's just too noisy."
     }
   },
   "B3L10-G03-P265": {
@@ -1407,7 +1425,10 @@
     ],
     "exercise": {
       "zh": "一方面 工作 ， 一方面 念書 。",
-      "en": "Working on one hand, studying on the other."
+      "en": "Working on one hand, studying on the other.",
+      "also": [
+        "一方面 念書 ， 一方面 工作 。"
+      ]
     }
   },
   "B3L14-G01-P360": {
@@ -1628,7 +1649,10 @@
     ],
     "exercise": {
       "zh": "由於 生病 ， 他 沒|méi|did_not 來 。",
-      "en": "He didn't come because he was sick."
+      "en": "He didn't come because he was sick.",
+      "also": [
+        "他 由於 生病 ， 沒 來 。"
+      ]
     }
   },
   "B3L16-G04-P415": {

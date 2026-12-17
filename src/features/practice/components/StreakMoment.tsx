@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { ActionButton, AppIcon } from '../../../lib/widgets';
 import { FIRE, FIRE_DROP, LOW_BURN, SETTLED_FIRE, firePaths, fireTip, track, type FireTracks } from '../streakFire';
@@ -17,14 +17,38 @@ const EMBER_FILLS = ['bg-streak', 'bg-streak-glow', 'bg-streak-core', 'bg-streak
 const hash = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const round1 = (value: number) => Math.round(value * 10) / 10;
 
+/** The one-time offer of an evening reminder, made on the streak itself (see SessionComplete). */
+export interface StreakReminderOffer {
+  /** The evening time, e.g. "8:00 pm". */
+  timeLabel: string;
+  /** Asks for permission and turns reminders on. Called straight from the tap. */
+  turnOn: () => Promise<'on' | 'blocked' | 'failed'>;
+  /** "Not now", or leaving without answering: it is never offered again. */
+  decline: () => void;
+}
+
+type OfferState = 'ask' | 'asking' | 'on' | 'blocked' | 'failed' | 'declined';
+const OFFER_LINES: Record<OfferState, (time: string) => string> = {
+  ask: (time) => `Remind you tomorrow at ${time}?`,
+  asking: (time) => `Remind you tomorrow at ${time}?`,
+  on: (time) => `Reminder on for tomorrow, ${time}.`,
+  blocked: () => 'Notifications are blocked for this site.',
+  failed: () => 'Reminders didn’t turn on. You can try again in Settings.',
+  declined: () => '',
+};
+
 export interface StreakMomentProps {
   /** The streak including today. */
   streak: number;
   /** Monday to Sunday: studied that day. Today is already true. */
   week: boolean[];
+  /** Monday to Sunday: a missed day the streak passed over. */
+  rests?: boolean[];
   /** 0 = Monday. */
   todayIndex: number;
   onContinue: () => void;
+  /** Offer an evening reminder: tomorrow's circle waits with a bell, and "Remind me" comes before Continue. */
+  reminder?: StreakReminderOffer | null;
 }
 
 /**
@@ -33,8 +57,15 @@ export interface StreakMomentProps {
  * rolls the number and makes the fire roar, then Continue rises (~3.3s). A tap skips to the end.
  * Laid out as a sibling of Session complete, so Continue does not move between the two.
  */
-export function StreakMoment({ streak, week, todayIndex, onContinue }: StreakMomentProps) {
+export function StreakMoment({ streak, week, rests, todayIndex, onContinue, reminder }: StreakMomentProps) {
   const reduceMotion = Boolean(useReducedMotion());
+  const [offer, setOffer] = useState<OfferState | null>(reminder ? 'ask' : null);
+  const asking = offer === 'ask' || offer === 'asking';
+  /** Tomorrow's circle carries the bell. On a Sunday tomorrow is next week, off the row: the line and button ask alone. */
+  const bell = offer === 'on' ? 'set' : asking ? 'waiting' : null;
+  const bellRef = useRef<HTMLSpanElement>(null);
+  const bellSlotRef = useRef<HTMLSpanElement>(null);
+  const continueButtonRef = useRef<HTMLDivElement>(null);
   const next = String(streak);
   const prev = String(streak - 1).padStart(next.length, ' ');
 
@@ -47,8 +78,42 @@ export function StreakMoment({ streak, week, todayIndex, onContinue }: StreakMom
   const weekRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
   const skipRef = useRef<() => void>(() => {});
-  const continueRef = useRef(onContinue);
-  continueRef.current = onContinue;
+  const leave = () => {
+    // Leaving without an answer counts as "Not now".
+    if (asking) reminder?.decline();
+    onContinue();
+  };
+  const continueRef = useRef(leave);
+  continueRef.current = leave;
+
+  const remind = () => {
+    if (!reminder || offer !== 'ask') return;
+    setOffer('asking');
+    void reminder.turnOn().then(setOffer, () => setOffer('failed'));
+  };
+  const decline = () => {
+    reminder?.decline();
+    setOffer('declined');
+  };
+
+  // Turned on: the bell drops into tomorrow's circle, which rings out, and Continue takes the button's place.
+  useEffect(() => {
+    if (offer !== 'on' && offer !== 'declined' && offer !== 'blocked' && offer !== 'failed') return;
+    // Remind me and Not now are gone: focus they held moves to Continue, so a screen reader keeps its place.
+    if (!document.activeElement || document.activeElement === document.body) {
+      continueButtonRef.current?.querySelector('button')?.focus({ preventScroll: true });
+    }
+    if (reduceMotion) return;
+    continueButtonRef.current?.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: RISE });
+    if (offer !== 'on') return;
+    bellRef.current?.animate([
+      { opacity: 0, transform: 'translateY(-34px) rotate(-22deg) scale(.6)' },
+      { opacity: 1, transform: 'translateY(3px) rotate(10deg) scale(1.08)', offset: 0.6 },
+      { transform: 'translateY(-1px) rotate(-5deg)', offset: 0.8 },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 620, easing: 'ease-out' });
+    bellSlotRef.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)', offset: 0.65 }, { transform: 'scale(1)' }], { delay: 300, duration: 380, easing: 'ease-out' });
+  }, [offer, reduceMotion]);
 
   useLayoutEffect(() => {
     const root = rootRef.current, fx = fxRef.current, glow = glowRef.current, flame = flameRef.current, num = numRef.current;
@@ -80,9 +145,10 @@ export function StreakMoment({ streak, week, todayIndex, onContinue }: StreakMom
       return anim;
     };
     const bit = (html: string, layer: HTMLElement = fx) => { const el = document.createElement('div'); el.className = BIT; el.innerHTML = html; layer.append(el); return el; };
-    /** A day circle fills from its centre, then its check pops. */
+    /** A day circle fills from its centre, then its check pops; a rest day's moon rises instead. */
     const fillDot = (day: Element, delay: number, big: boolean) => {
-      const fill = day.querySelector('[data-fill]'), check = day.querySelector('[data-check]');
+      const fill = day.querySelector('[data-fill]'), check = day.querySelector('[data-check]'), moon = day.querySelector('[data-moon]');
+      if (moon) A(moon, [{ opacity: 0, transform: 'translateY(5px) scale(.2)' }, { opacity: 1, transform: 'none' }], { delay, duration: 520, easing: SPRING });
       if (fill) A(fill, [{ transform: 'scale(0)' }, { transform: `scale(${big ? 1.3 : 1.18})`, offset: 0.55 }, { transform: 'scale(1)' }], { delay, duration: big ? 420 : 300, easing: 'ease-out' });
       if (check) A(check, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'none' }], { delay: delay + (big ? 130 : 90), duration: big ? 300 : 220, easing: SPRING });
     };
@@ -224,6 +290,8 @@ export function StreakMoment({ streak, week, todayIndex, onContinue }: StreakMom
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.key !== 'Enter' && event.key !== ' ') || event.repeat) return;
+      // A focused button (Remind me, Not now) answers its own key.
+      if ((event.target as HTMLElement | null)?.closest?.('button')) return;
       event.preventDefault();
       continueRef.current();
     };
@@ -287,27 +355,38 @@ export function StreakMoment({ streak, week, todayIndex, onContinue }: StreakMom
           <span className="inline-block">day</span><span className="inline-block">streak</span>
         </h1>
 
+        <div className="relative z-10 mt-7 w-full max-w-[360px] md:mt-8 md:max-w-[440px]" style={{ '--bb': 'clamp(190px,25dvh,260px)' } as CSSProperties}>
         <div
           ref={weekRef}
-          className="relative z-10 mt-7 grid w-full max-w-[360px] grid-cols-7 items-center gap-1.5 overflow-hidden rounded-control border-2 border-ui-divider bg-ui-surface p-2.5 md:mt-8 md:max-w-[440px]"
-          style={{ '--bb': 'clamp(190px,25dvh,260px)', minHeight: 'calc(var(--bb) * .4)' } as CSSProperties}
+          className="relative grid w-full grid-cols-7 items-center gap-1.5 overflow-hidden rounded-control border-2 border-ui-divider bg-ui-surface p-2.5"
+          style={{ minHeight: 'calc(var(--bb) * .4)' }}
         >
           {DAYS.map((letter, i) => {
             const isToday = i === todayIndex;
             const studied = Boolean(week[i]) || isToday;
+            const rested = !studied && Boolean(rests?.[i]);
             // Before the entrance a studied day shows empty; reduced motion shows the finished week.
             const rest: CSSProperties | undefined = reduceMotion ? undefined : { transform: 'scale(0)' };
+            const bellDay = bell !== null && i === todayIndex + 1;
             return (
               <div
                 key={i}
                 data-today={isToday ? '' : undefined}
-                data-past={studied && !isToday ? '' : undefined}
-                aria-label={`${DAY_NAMES[i]}${studied ? ', studied' : ''}${isToday ? ', today' : ''}`}
-                className={`flex flex-col items-center gap-1.5 text-xs font-black leading-4 ${isToday ? 'text-streak-text' : 'text-ui-muted'}`}
+                data-past={(studied || rested) && !isToday ? '' : undefined}
+                role="img"
+                aria-label={`${DAY_NAMES[i]}${studied ? ', studied' : rested ? ', rest day, streak kept' : ''}${isToday ? ', today' : ''}${bellDay && bell === 'set' ? ', reminder set' : ''}`}
+                className={`flex flex-col items-center gap-1.5 text-xs font-black leading-4 ${isToday || bellDay ? 'text-streak-text' : 'text-ui-muted'}`}
               >
-                <span data-dot className={`relative grid place-items-center rounded-full bg-ui-hover ${isToday ? 'outline outline-2 outline-streak' : ''}`} style={{ width: 'calc(var(--bb) * .145)', height: 'calc(var(--bb) * .145)', outlineOffset: 3 }}>
+                <span
+                  data-dot
+                  ref={bellDay ? bellSlotRef : undefined}
+                  className={`relative grid place-items-center rounded-full ${bellDay ? `border-2 border-streak text-streak ${bell === 'waiting' ? 'border-dashed' : ''}` : 'bg-ui-hover'} ${isToday ? 'outline outline-2 outline-streak' : ''}`}
+                  style={{ width: 'calc(var(--bb) * .145)', height: 'calc(var(--bb) * .145)', outlineOffset: 3 }}
+                >
+                  {bellDay && <span ref={bellRef} className={`grid place-items-center ${bell === 'waiting' ? 'opacity-80' : ''}`}><AppIcon name={bell === 'set' ? 'bellFill' : 'bell'} size={18} /></span>}
                   {studied && <span data-fill className="absolute inset-0 rounded-full bg-streak" style={rest} />}
                   {studied && <span data-check className="relative grid place-items-center text-ui-on-solid" style={reduceMotion ? undefined : { opacity: 0 }}><AppIcon name="check" size={16} /></span>}
+                  {rested && <span data-moon className="relative grid place-items-center text-ui-muted-strong" style={reduceMotion ? undefined : { opacity: 0 }}><AppIcon name="moon" size={19} /></span>}
                   {isToday && <span data-pulse className="absolute rounded-full border-2 border-streak opacity-0" style={{ inset: -5 }} />}
                 </span>
                 {letter}
@@ -321,12 +400,35 @@ export function StreakMoment({ streak, week, todayIndex, onContinue }: StreakMom
             style={{ background: 'linear-gradient(100deg, transparent 30%, var(--color-streak-shine) 50%, transparent 70%)' }}
           />
         </div>
+        </div>
 
         <div aria-hidden className="h-8 shrink-0 md:h-10" />
-        <div ref={buttonRef} className="w-full max-w-md md:max-w-[340px]">
-          <ActionButton size="lg" fullWidth onClick={onContinue}>
-            <span>Continue</span>
-          </ActionButton>
+        <div ref={buttonRef} className="flex w-full max-w-md flex-col items-center md:max-w-[340px]">
+          {offer && (
+            <p role="status" className="mb-4 flex min-h-[2.8em] items-end justify-center text-center text-[15px] font-extrabold leading-snug text-ui-muted-strong">
+              {OFFER_LINES[offer](reminder?.timeLabel ?? '')}
+            </p>
+          )}
+          {asking ? (
+            <>
+              <ActionButton size="lg" fullWidth onClick={remind} loading={offer === 'asking'} loadingLabel="Turning on">
+                <AppIcon name="bell" size={20} /><span>Remind me</span>
+              </ActionButton>
+              <ActionButton variant="quiet" fullWidth onClick={decline} disabled={offer === 'asking'} className="mt-1 disabled:opacity-40" frontClassName="text-ui-muted-strong hover:bg-ui-hover hover:text-ui-ink-strong active:bg-ui-hover">
+                Not now
+              </ActionButton>
+            </>
+          ) : (
+            <>
+              <div ref={continueButtonRef} className="w-full">
+                <ActionButton size="lg" fullWidth onClick={onContinue}>
+                  <span>Continue</span>
+                </ActionButton>
+              </div>
+              {/* Keeps Continue where Remind me was. */}
+              {offer && <div aria-hidden className="invisible mt-1 w-full"><ActionButton variant="quiet" fullWidth tabIndex={-1}>Not now</ActionButton></div>}
+            </>
+          )}
         </div>
       </div>
 

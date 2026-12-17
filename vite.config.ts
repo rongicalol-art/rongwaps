@@ -19,13 +19,20 @@ function chineseFontStylesPlugin(): Plugin {
     enforce: 'pre',
     async load(id) {
       const [file, query] = id.split('?');
-      const family = new URLSearchParams(query).get('family');
+      const params = new URLSearchParams(query);
+      const family = params.get('family');
+      // `slices=core|rare`: the course's glyphs, or the rest (marked by scripts/fonts/split-chinese-fonts.py).
+      const slices = params.get('slices');
       if (!family || file !== path.resolve(__dirname, 'src/styles/fonts.generated.css')) return;
       if (!families.has(family)) throw new Error('Unknown Chinese font family');
+      if (slices !== null && slices !== 'core' && slices !== 'rare') throw new Error('Unknown font slice set');
       this.addWatchFile(file);
       const source = await readFile(file, 'utf8');
-      return [...source.matchAll(/@font-face\s*\{[^}]+\}/g)]
-        .map(([face]) => face).filter((face) => face.includes(`font-family: '${family}'`)).join('\n');
+      const faces = [...source.matchAll(/@font-face\s*\{[^}]+\}/g)]
+        .map(([face]) => face).filter((face) => face.includes(`font-family: '${family}'`))
+        .filter((face) => !slices || face.includes(`/* ${slices} */`));
+      if (slices && faces.length === 0) throw new Error(`No ${slices} slices for ${family}`);
+      return faces.join('\n');
     },
   };
 }
@@ -128,6 +135,9 @@ const shellPrecachePlugin: Plugin = {
       }
     };
     for (const item of Object.values(bundle)) if (item.type === 'chunk' && item.isEntry) visit(item.fileName);
+    // The sign-in library loads right after the first screen (src/services/supabaseClient.ts), not with it.
+    // Keep it in the shell so an offline start still finds the saved session instead of showing sign-in.
+    for (const item of Object.values(bundle)) if (item.type === 'chunk' && item.name === 'supabase') visit(item.fileName);
   },
 };
 
@@ -145,6 +155,8 @@ const pwaPlugin = VitePWA({
   strategies: 'generateSW',
   devOptions: { enabled: false },
   workbox: {
+    // Study reminders: the push and notification-click handlers (public/reminder-sw.js).
+    importScripts: ['/reminder-sw.js'],
     skipWaiting: true,
     clientsClaim: true,
     // Precache only the app shell. Lesson packs (public/data) are kept by the
@@ -228,55 +240,42 @@ export default defineConfig(() => {
       emptyOutDir: true,
       // Maps only when they will be uploaded to Sentry; scripts/build/uploadSourceMaps.ts
       // deletes them from dist afterwards, so source code is never served.
-      sourcemap: process.env.SENTRY_AUTH_TOKEN ? 'hidden' : false,
+      sourcemap: process.env.SENTRY_AUTH_TOKEN ? ('hidden' as const) : false,
       // scripts/build/prerender.ts maps source asset paths to their hashed files with it.
       manifest: true,
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks(id) {
-            if (id.includes('node_modules')) {
-              if (
-                id.includes('node_modules/react/') ||
-                id.includes('node_modules/react-dom/') ||
-                id.includes('node_modules/scheduler/')
-              ) {
-                return 'vendor-react';
-              }
-              if (id.includes('motion')) {
-                return 'vendor-motion';
-              }
-              if (id.includes('@supabase')) {
-                return 'supabase';
-              }
-              if (id.includes('hanzi-writer')) {
-                return 'hanzi-writer';
-              }
-              if (id.includes('lottie-web') || id.includes('lottie-react')) {
-                return 'vendor-lottie';
-              }
-              if (id.includes('react-router')) {
-                return 'vendor-router';
-              }
-            }
-            // The part-id manifest (~10 KB) is the only grammar module the
-            // curriculum dashboard, the activity wrapper and the dictionary
-            // screens import — they just need to know which parts exist. Keep
-            // it OUT of the authored-lesson chunk: while the two were grouped
-            // together, every one of those statically-imported screens pulled
-            // the whole ~2.4 MB lesson corpus (7 MB of raw JSON) onto its
-            // critical path. The lesson corpus must stay reachable only
-            // through dynamic import().
-            if (id.includes('src/data/interactiveGrammarManifest')) {
-              return 'data-grammar-manifest';
-            }
-          }
-        }
-      }
+          // Higher priority wins when a module matches two groups (lottie-react and
+          // react-router import React, which must stay in vendor-react).
+          codeSplitting: {
+            groups: [
+              { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 70 },
+              { name: 'vendor-motion', test: /node_modules[\\/][^\\/]*motion/, priority: 60 },
+              { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/, priority: 50 },
+              { name: 'hanzi-writer', test: /node_modules[\\/]hanzi-writer[\\/]/, priority: 40 },
+              { name: 'vendor-lottie', test: /node_modules[\\/](lottie-web|lottie-react)[\\/]/, priority: 30 },
+              { name: 'vendor-router', test: /node_modules[\\/]react-router/, priority: 20 },
+              // The part-id manifest (~10 KB) is the only grammar module the
+              // curriculum dashboard, the activity wrapper and the dictionary
+              // screens import — they just need to know which parts exist. Keep
+              // it OUT of the authored-lesson chunk: while the two were grouped
+              // together, every one of those statically-imported screens pulled
+              // the whole ~2.4 MB lesson corpus (7 MB of raw JSON) onto its
+              // critical path. The lesson corpus must stay reachable only
+              // through dynamic import().
+              { name: 'data-grammar-manifest', test: /src[\\/]data[\\/]interactiveGrammarManifest/, priority: 10 },
+            ],
+          },
+        },
+      },
     },
     resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
+      alias: [
+        { find: '@', replacement: path.resolve(__dirname, '.') },
+        // lottie-react's `browser` field points at a UMD file, whose default export Vite 8 hands
+        // over as the whole module object (React error 130). Its ES build exports the component.
+        { find: /^lottie-react$/, replacement: 'lottie-react/build/index.es.js' },
+      ],
     },
     // Pre-bundle from the app entry only: by default Vite scans every .html in the
     // repo, including gitignored prototypes in output/ that import stale code.

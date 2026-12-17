@@ -1,6 +1,6 @@
 import { validReviewEvent, type ReviewEvent } from '../utils/srs/reviewEvents';
 import { debugLogger } from '../utils/debug/debugLogger';
-import { supabase } from './supabaseClient';
+import { getSupabase } from './supabaseClient';
 import { SRSData } from '../utils/srs/srsEngine';
 import { rowsToProgress, srsDataToUpsert, learnedOnlyUpsert, type CardProgressRow } from '../utils/srs/srsRowMapping';
 import type { CloudMetadataPayload } from '../utils/sync/cloudSyncTransforms';
@@ -79,12 +79,14 @@ export const userService = {
   // Pin each sync operation to its starting account, even if Auth switches
   // sessions while a request or a multi-batch upload is in flight.
   getSyncAuthorization: async (userId: string): Promise<string> => {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.auth.getSession();
     if (error) throw error;
     if (data.session?.user.id !== userId) throw new Error('Account changed during sync.');
     return `Bearer ${data.session.access_token}`;
   },
   syncReviewEvents: async (events: ReviewEvent[], authorization: string) => {
+    const supabase = await getSupabase();
     for (let i = 0; i < events.length; i += RPC_BATCH_SIZE) {
       const { error } = await supabase.rpc('append_review_events', { p_events: events.slice(i, i + RPC_BATCH_SIZE) as unknown as Json })
         .setHeader('Authorization', authorization);
@@ -96,6 +98,7 @@ export const userService = {
   // only card rows at/after that ISO timestamp (bounded incremental pull);
   // omit for a full pull.
   getSyncState: async (options?: { since?: string; authorization?: string }): Promise<UserSyncState> => {
+    const supabase = await getSupabase();
     const run = (recent: boolean) => {
       const p_since = options?.since ? overlapWindowStart(options.since) : null;
       // A full pull asks for recent answers in full and a summary of the rest.
@@ -142,6 +145,7 @@ export const userService = {
       ...Object.entries(srsData).map(([cardId, data]) => srsDataToUpsert(data, cardId, learned.has(cardId))),
       ...learnedOnly.map(cardId => learnedOnlyUpsert(cardId)),
     ];
+    const supabase = await getSupabase();
     for (let i = 0; i < upserts.length; i += RPC_BATCH_SIZE) {
       const { error } = await supabase.rpc('upsert_card_progress', {
         p_records: upserts.slice(i, i + RPC_BATCH_SIZE),
@@ -158,6 +162,7 @@ export const userService = {
   // `updated_at` (a trigger overwrites the client value; the client one only
   // matters before that migration is applied).
   syncSettings: async (userId: string, settings: CloudMetadataPayload, authorization: string): Promise<string | null> => {
+    const supabase = await getSupabase();
     const { data, error } = await supabase
       .from('user_profiles')
       .upsert(
@@ -179,6 +184,7 @@ export const userService = {
   // (null if it cannot be read back — the next pull then applies it instead).
   resetLearningProgress: async (userId: string): Promise<string | null> => {
     const authorization = await userService.getSyncAuthorization(userId);
+    const supabase = await getSupabase();
     const { error } = await supabase.rpc('reset_user_learning_progress').setHeader('Authorization', authorization);
     if (error) {
       debugLogger.error('Supabase', 'Learning progress reset failed:', error);
@@ -211,6 +217,7 @@ export const userService = {
   // Everything stored about the signed-in user (profile, folders, custom
   // cards, SRS progress incl. learned flags) as one JSON object for download.
   exportMyData: async (): Promise<Json> => {
+    const supabase = await getSupabase();
     const { data, error } = await supabase.rpc('export_my_data');
     if (error) {
       debugLogger.error('Supabase', 'exportMyData failed:', error);
@@ -222,6 +229,7 @@ export const userService = {
   // Permanently deletes the signed-in user's account and, by cascade, all
   // their rows. The caller must sign out locally afterwards.
   deleteMyAccount: async (): Promise<void> => {
+    const supabase = await getSupabase();
     const { error } = await supabase.rpc('delete_my_account');
     if (error) {
       debugLogger.error('Supabase', 'deleteMyAccount failed:', error);

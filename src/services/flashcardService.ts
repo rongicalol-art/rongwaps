@@ -1,10 +1,24 @@
 import { isFolderOwner } from '../utils/vocabulary/folderCollaboration';
 import { debugLogger } from '../utils/debug/debugLogger';
-import { supabase } from "./supabaseClient";
+import { getSupabase } from "./supabaseClient";
 import type { Database } from '../types/database';
 import { UserFlashcard, UserFolder } from "../types/models";
 
 type FlashcardListener = (cards: UserFlashcard[]) => void;
+type FlashcardRow = Database['public']['Tables']['user_flashcards']['Row'];
+
+const toFlashcard = (d: FlashcardRow): UserFlashcard => ({
+  id: d.id,
+  folderId: d.folder_id || 'custom',
+  simplified: d.simplified,
+  traditional: d.traditional || undefined,
+  pinyin: d.pinyin || undefined,
+  translation: d.translation,
+  notes: d.notes || undefined,
+  measure_words: d.measure_words || [],
+  createdAt: d.created_at,
+  userId: d.user_id,
+});
 
 export type FlashcardTextPatch = Partial<
   Pick<UserFlashcard, 'simplified' | 'traditional' | 'pinyin' | 'translation' | 'notes'>
@@ -66,8 +80,9 @@ class FlashcardService {
     const generation = this.accountGeneration;
     // A full pull supersedes earlier folder pulls; different folders may load together.
     const revision = folderId ? this.fetchRevision : ++this.fetchRevision;
-    const rows: Database['public']['Tables']['user_flashcards']['Row'][] = [];
+    const rows: FlashcardRow[] = [];
     const pageSize = 1000;
+    const supabase = await getSupabase();
     for (let offset = 0; ; offset += pageSize) {
       let query = supabase.from('user_flashcards').select('*');
       if (folderId) query = query.eq('folder_id', folderId);
@@ -81,18 +96,7 @@ class FlashcardService {
       rows.push(...(data ?? []));
       if (!data || data.length < pageSize) break;
     }
-    const cards = rows.map((d) => ({
-      id: d.id,
-      folderId: d.folder_id || "custom",
-      simplified: d.simplified,
-      traditional: d.traditional || undefined,
-      pinyin: d.pinyin || undefined,
-      translation: d.translation,
-      notes: d.notes || undefined,
-      measure_words: d.measure_words || [],
-      createdAt: d.created_at,
-      userId: d.user_id,
-    }));
+    const cards = rows.map(toFlashcard);
     const incomingIds = new Set(cards.map((card) => card.id));
     this.cachedFlashcards = folderId
       ? [...(this.cachedFlashcards ?? []).filter((card) => card.folderId !== folderId && !incomingIds.has(card.id)), ...cards]
@@ -116,16 +120,17 @@ class FlashcardService {
   async getReviewCards(userId: string, ids: string[]): Promise<UserFlashcard[]> {
     const cached = this.getCachedFlashcards(userId);
     if (cached) return cached.filter(card => ids.includes(card.id));
+    const supabase = await getSupabase();
     const { data, error } = await supabase.from('user_flashcards').select('*').in('id', ids);
     if (error) throw error;
-    return (data ?? []).map(d => ({ id: d.id, folderId: d.folder_id || 'custom', simplified: d.simplified,
-      traditional: d.traditional || undefined, pinyin: d.pinyin || undefined, translation: d.translation,
-      notes: d.notes || undefined, measure_words: d.measure_words || [], createdAt: d.created_at, userId: d.user_id }));
+    return (data ?? []).map(toFlashcard);
   }
 
   async createFlashcard(card: UserFlashcard) {
     const generation = this.accountGeneration;
     try {
+      // The client first: if it can't load, nothing optimistic has to be undone.
+      const supabase = await getSupabase();
       // Optimistic update
       if (this.currentUserId === card.userId && this.cachedFlashcards) {
         this.cachedFlashcards = [card, ...this.cachedFlashcards];
@@ -168,6 +173,7 @@ class FlashcardService {
     if (cards.length === 0) return;
     const userId = cards[0].userId;
     if (cards.some((card) => card.userId !== userId)) throw new Error('All cards in a batch must belong to one user.');
+    const supabase = await getSupabase();
     const { error } = await supabase.from('user_flashcards').insert(cards.map((card) => ({
       id: card.id,
       user_id: card.userId,
@@ -194,6 +200,7 @@ class FlashcardService {
   async updateFlashcard(userId: string, cardId: string, patch: FlashcardTextPatch) {
     if (this.currentUserId && this.currentUserId !== userId) throw new Error('Your account changed. Please try again.');
     try {
+      const supabase = await getSupabase();
       if (this.currentUserId === userId && this.cachedFlashcards) {
         this.cachedFlashcards = this.cachedFlashcards.map((c) =>
           c.id === cardId ? { ...c, ...patch } : c,
@@ -224,6 +231,7 @@ class FlashcardService {
   async deleteFlashcard(userId: string, cardId: string) {
     if (this.currentUserId && this.currentUserId !== userId) throw new Error('Your account changed. Please try again.');
     try {
+      const supabase = await getSupabase();
       // Optimistic update
       if (this.currentUserId === userId && this.cachedFlashcards) {
         this.cachedFlashcards = this.cachedFlashcards.filter(
@@ -252,6 +260,7 @@ class FlashcardService {
     if (cardIds.length === 0) return;
     const ids = new Set(cardIds);
     try {
+      const supabase = await getSupabase();
       if (this.currentUserId === userId && this.cachedFlashcards) {
         this.cachedFlashcards = this.cachedFlashcards.map((c) => (ids.has(c.id) && c.userId === userId ? { ...c, folderId } : c));
         this.notifyFlashcards();
@@ -305,6 +314,7 @@ class FlashcardService {
   }
 
   async createFolder(userId: string, folder: UserFolder) {
+    const supabase = await getSupabase();
     const { error } = await supabase.from("user_folders").insert([
       {
         id: folder.id,
@@ -327,6 +337,7 @@ class FlashcardService {
   async importFolders(userId: string, folders: UserFolder[]) {
     folders = folders.filter((folder) => isFolderOwner(folder) && (!folder.ownerId || folder.ownerId === userId));
     if (folders.length === 0) return;
+    const supabase = await getSupabase();
     const { error } = await supabase.from("user_folders").upsert(
       folders.map((folder) => ({
         id: folder.id,
@@ -343,6 +354,7 @@ class FlashcardService {
   }
 
   async updateFolder(userId: string, folderId: string, patch: { name: string; color: string }) {
+    const supabase = await getSupabase();
     const { error } = await supabase
       .from("user_folders")
       .update({ name: patch.name, color: patch.color })
@@ -354,6 +366,7 @@ class FlashcardService {
   }
 
   async deleteFolder(userId: string, folderId: string) {
+    const supabase = await getSupabase();
     // The folder FK cascades deletion to every creator’s cards.
     if (this.currentUserId === userId && this.cachedFlashcards) {
       this.cachedFlashcards = this.cachedFlashcards.filter((c) => c.folderId !== folderId);

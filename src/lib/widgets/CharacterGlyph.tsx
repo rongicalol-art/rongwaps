@@ -105,7 +105,7 @@ export function CharacterGlyph({ character, className = '' }: { character: strin
   }, [character]);
 
   if (probeResult !== false) {
-    return <span className={`font-chinese ${className}`}>{character}</span>;
+    return <span lang="zh-Hant" className={`font-chinese ${className}`}>{character}</span>;
   }
 
   // Unsupported glyphs show the puzzle (parts) icon in the caller's slot; text

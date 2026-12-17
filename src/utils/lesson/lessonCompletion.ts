@@ -5,6 +5,7 @@
  */
 import type { LessonActivityBar } from '../../types/models';
 import { LESSON_TEST_PASS } from './lessonTestPlan';
+import { mergeStudyDays } from '../srs/studyDays';
 
 // A type alias (not an interface) so it is assignable to the settings jsonb column type.
 export type LessonDoneMark = {
@@ -66,21 +67,23 @@ export function summarizeLessonCompletion(input: {
   return { activityBars: lessonActivityBars(input), isDone: isComplete || isMarkedDone, isMarkedDone };
 }
 
-/** The lesson test counts as passed at the pass mark (its best score). */
-export const isLessonTestPassed = (record?: { best: number; total: number }) =>
-  Boolean(record && record.total > 0 && record.best / record.total >= LESSON_TEST_PASS);
+/** The lesson test counts as passed at the pass mark (its best full-test score). */
+export const isLessonTestPassed = (record?: { best: number; total: number; partsOnly?: boolean }) =>
+  Boolean(record && !record.partsOnly && record.total > 0 && record.best / record.total >= LESSON_TEST_PASS);
 
-/** Union of read readings and Start Here progress; per lesson, the newer done mark wins. Returns only what changes locally. */
+/** Union of read readings, study days and Start Here progress; per lesson, the newer done mark wins. Returns only what changes locally. */
 export function mergeLessonProgress(
   local: {
     readReadingIds: string[];
     lessonDoneMarks: Record<string, LessonDoneMark>;
+    studyDays: number[];
     startHereCompletedLessons?: number[];
     startHerePassed?: boolean;
   },
   cloud: {
     readReadingIds?: unknown;
     lessonDoneMarks?: unknown;
+    studyDays?: unknown;
     startHereCompletedLessons?: unknown;
     startHerePassed?: unknown;
   },
@@ -106,6 +109,8 @@ export function mergeLessonProgress(
     marks[key] = { done, at };
   }
   if (marks) patch.lessonDoneMarks = marks;
+  const studyDays = mergeStudyDays(local.studyDays, cloud.studyDays);
+  if (studyDays) patch.studyDays = studyDays;
 
   const localStartHere = local.startHereCompletedLessons ?? [];
   const knownStartHere = new Set(localStartHere);

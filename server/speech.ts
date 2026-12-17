@@ -1,6 +1,7 @@
-import type { AudioStore, Context } from './env';
+import type { Context } from './env';
 import { normalizeSpeechText, speechKey, type SpeechVoice } from '../shared/speechKey';
 import { json, PRIVATE, readJson } from './respond';
+import { rpc } from './supabase';
 
 /**
  * The cloud voice for Chinese text that has no recording (docs/API_SPEC.md). Each text is made once by Azure
@@ -46,18 +47,39 @@ const audio = (body: ArrayBuffer | ReadableStream, source: 'stored' | 'new') => 
 });
 
 /**
- * New clips one learner may have made in a day (UTC). Stored clips are free and unlimited; only text nobody
- * asked for before spends the monthly allowance, and without this one account could spend all of it in hours.
+ * What Azure counts for this clip: a Chinese character is two, and all markup inside <voice> counts too
+ * (https://learn.microsoft.com/azure/ai-services/speech-service/text-to-speech#billable-characters).
  */
-export const MAX_NEW_CLIPS_A_DAY = 200;
-const madeTodayKey = (userId: string) => `limits/${new Date().toISOString().slice(0, 10)}/${userId}`;
-
-async function madeToday(store: AudioStore, userId: string): Promise<number> {
-  const saved = await store.get(madeTodayKey(userId));
-  return saved ? Number(await new Response(saved.body).text()) || 0 : 0;
+export function billedCharacters(wanted: SpeechRequest): number {
+  const spoken = /<voice[^>]*>(.*)<\/voice>/su.exec(speechMarkup(wanted))![1];
+  return Array.from(spoken).reduce((sum, char) => sum + (HAN.test(char) ? 2 : 1), 0);
 }
 
-export async function speak(context: Context, request: Request, userId?: string): Promise<Response> {
+/** The app stops waiting for a clip after 4.5 seconds, so a count slower than this helps nobody. */
+const COUNT_WAIT_MS = 3000;
+
+/**
+ * Takes one new clip from the learner's and the app's daily limits, in one database step made before Azure is
+ * asked, so requests sent together can't share a count (20261201120000). Stored clips are free and never counted.
+ * A failed clip stays counted: giving one back would be a call a learner could make too.
+ *
+ * No answer from the counter (the database is down, or a release went out before its migration) means no new clip.
+ * The free month is shared, and emptying it costs everyone the voice for weeks; refusing costs the device's own
+ * voice for a few minutes, and only on text nobody has asked for before.
+ */
+async function takeAllowance(context: Context, wanted: SpeechRequest, token: string): Promise<boolean> {
+  try {
+    const { data, error, status } = await rpc<boolean>(context.env, token, 'take_speech_allowance', { p_characters: billedCharacters(wanted) }, COUNT_WAIT_MS);
+    // 401 and 403 are the learner's session or access ending, not a fault.
+    if (error && status !== 401 && status !== 403) context.report(new Error(`Speech count answered ${status} ${error.code ?? ''}`.trim()), 'speech-count');
+    return data === true;
+  } catch (error: unknown) {
+    context.report(error, 'speech-count');
+    return false;
+  }
+}
+
+export async function speak(context: Context, request: Request, token: string): Promise<Response> {
   const { env } = context;
   const wanted = parseSpeechRequest(await readJson(request, 2048));
   if (!wanted) return json({ error: 'Nothing to speak.' }, 400, PRIVATE);
@@ -68,12 +90,7 @@ export async function speak(context: Context, request: Request, userId?: string)
   } catch (error: unknown) { context.report(error, 'speech-read'); }
 
   if (!env.AZURE_SPEECH_KEY || !env.AZURE_SPEECH_REGION) return json({ error: 'The voice is not set up.' }, 503, PRIVATE);
-  // A count that cannot be read never locks the voice: the monthly allowance is still the outer limit.
-  let made = 0;
-  if (userId && env.SPEECH_AUDIO) {
-    try { made = await madeToday(env.SPEECH_AUDIO, userId); } catch (error: unknown) { context.report(error, 'speech-count'); }
-    if (made >= MAX_NEW_CLIPS_A_DAY) return json({ error: 'The voice is unavailable right now.' }, 503, PRIVATE);
-  }
+  if (!await takeAllowance(context, wanted, token)) return json({ error: 'The voice is unavailable right now.' }, 503, PRIVATE);
   let answer: Response;
   try {
     answer = await fetch(`https://${env.AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
@@ -100,7 +117,6 @@ export async function speak(context: Context, request: Request, userId?: string)
   if (!bytes.byteLength || bytes.byteLength > MAX_AUDIO_BYTES) return json({ error: 'The voice is unavailable right now.' }, 502, PRIVATE);
   try {
     await env.SPEECH_AUDIO?.put(key, bytes, { httpMetadata: { contentType: 'audio/mpeg', cacheControl: 'public, max-age=31536000, immutable' } });
-    if (userId) await env.SPEECH_AUDIO?.put(madeTodayKey(userId), new TextEncoder().encode(String(made + 1)).buffer as ArrayBuffer);
   } catch (error: unknown) { context.report(error, 'speech-store'); }
   return audio(bytes, 'new');
 }

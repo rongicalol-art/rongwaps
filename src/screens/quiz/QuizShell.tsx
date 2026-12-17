@@ -11,9 +11,11 @@ import type { QuizTypeId } from '../../utils/vocabulary/quizDirector';
 import { CHALLENGE_MAX_MS, CHALLENGE_MAX_WORDS } from '../../../shared/challenge';
 import { usePracticeAnswerAutomation } from '../../hooks/usePracticeAnswerAutomation';
 import { useReviewTone } from '../../hooks/useReviewTone';
+import { useChineseLang } from '../../hooks/useChineseLang';
 import { useCompleteDailyReview } from '../../hooks/useDailyReview';
 import { useAppStore } from '../../store/useAppStore';
 import { isHanziChar } from '../../utils/characters/hanzi';
+import { isReportableCard } from '../../utils/vocabulary/activityDataDerivations';
 import { ReviewDealIntro } from '../flashcard';
 import { QuizWordPop } from './QuizWordPop';
 import { fadeOutGhost, landQuizLaunch, riseIn, type QuizHandoff } from './quizShuffle';
@@ -31,6 +33,8 @@ export interface QuizModeProps {
   shareable?: boolean;
   /** Today's daily review: answers count toward the daily goal, and Session complete says so. */
   daily?: boolean;
+  /** Logged as daily review: today's review and its extra rounds. */
+  logsAsDaily?: boolean;
   /** More words to draw wrong-answer options from; they are never asked (a review can be one or two words). */
   extraCards?: readonly Flashcard[];
 }
@@ -73,6 +77,7 @@ export const QuizHanziPrompt: React.FC<{ front: string; onOpenBreakdown: (index:
   front, onOpenBreakdown, className,
 }) => {
   const size = getFrontFontSize(front.length || 1);
+  const chineseLang = useChineseLang();
   return (
     <div data-quiz-word className={`flex w-full flex-wrap items-center justify-center gap-x-1 px-4 ${className}`}>
       {Array.from(front).map((char, i) =>
@@ -80,13 +85,12 @@ export const QuizHanziPrompt: React.FC<{ front: string; onOpenBreakdown: (index:
           <MemoryHookCharacter
             key={i}
             char={char}
-            label={`Open character breakdown for ${char}`}
             onOpen={() => onOpenBreakdown(i)}
             glyphClassName={`${size} leading-tight text-ui-ink text-center`}
             className="px-1.5 py-1"
           />
         ) : (
-          <span key={i} className={`${size} font-chinese leading-tight text-ui-ink`}>
+          <span key={i} lang={chineseLang} className={`${size} font-chinese leading-tight text-ui-ink`}>
             {char}
           </span>
         ),
@@ -108,6 +112,8 @@ interface QuizShellProps extends Omit<QuizModeProps, 'cards' | 'sessionKey'> {
   pinyin?: string;
   /** The answered word shown with feedback so its replay stays visually attached to it. */
   word?: { hanzi: string; pinyin?: string; meaning: string; simple?: string };
+  /** What the learner answered (the picked choice, typed pinyin, built word), sent with a Report this word. */
+  answerGiven?: string;
   isCheckDisabled: boolean;
   /** The question needs an explicit Check (build the word): the bar shows it once `isCheckDisabled` clears. */
   onCheck?: () => void;
@@ -117,8 +123,6 @@ interface QuizShellProps extends Omit<QuizModeProps, 'cards' | 'sessionKey'> {
   hideBreakdown?: boolean;
   /** Whether the current question is a tap-to-pair exercise. */
   isMatchPair?: boolean;
-  /** A right answer that auto-advances pops its word up where the bar lives (typing: the meaning is never on screen). */
-  popWordOnAutoAdvance?: boolean;
   /** Keep the feedback bar up (no auto-advance) while a follow-up is open. */
   holdAutoAdvance?: boolean;
   /** The mode lands the review intro's ghost card on its prompt (choices); otherwise the ghost just fades. */
@@ -137,7 +141,7 @@ interface QuizShellProps extends Omit<QuizModeProps, 'cards' | 'sessionKey'> {
 
 /** Shared quiz chrome: header registration, completion, title, feedback bar and breakdown overlay. */
 export const QuizShell: React.FC<QuizShellProps> = ({
-  session, mode, title, wide, preparation, status, correctAnswer, pinyin, word, isCheckDisabled, onCheck, rise, hideBreakdown, isMatchPair = false, holdAutoAdvance, landsReviewGhost, popWordOnAutoAdvance, children,
+  session, mode, title, wide, preparation, status, correctAnswer, pinyin, word, answerGiven, isCheckDisabled, onCheck, rise, hideBreakdown, isMatchPair = false, holdAutoAdvance, landsReviewGhost, children,
   activeBookId, onEnd, onContinue, sessionStats, daily = false, challengeTypes = null,
 }) => {
   const [activeBreakdown, setActiveBreakdown] = useState<string | null>(null);
@@ -150,6 +154,7 @@ export const QuizShell: React.FC<QuizShellProps> = ({
   const autoAdvanceCorrect = useAppStore((state) => state.autoAdvanceCorrect);
   const replayAudioAfterAnswer = useAppStore((state) => state.replayAudioAfterAnswer);
   const quizFormat = useAppStore((state) => state.quizFormat);
+  const reportOpen = useAppStore((state) => state.reportWordTarget !== null);
   const advance = useCallback((explicit = false) => {
     if (preparation) return;
     // An explicit Continue interrupts audio, including a recording still loading.
@@ -159,13 +164,18 @@ export const QuizShell: React.FC<QuizShellProps> = ({
     handleCheck();
   }, [handleCheck, preparation]);
 
-  const autoAdvance = !preparation && status === 'correct' && autoAdvanceCorrect && !holdAutoAdvance && (!replayAudioAfterAnswer || mode === 'quiz-typing') && !onCheck;
+  const typingAdvance = mode === 'quiz-typing' && status === 'correct' && !preparation && !activeBreakdown;
+  const autoAdvance = typingAdvance || (!preparation && status === 'correct' && autoAdvanceCorrect && !holdAutoAdvance && !replayAudioAfterAnswer && !onCheck);
+
+  useEffect(() => {
+    if (typingAdvance) advance();
+  }, [advance, typingAdvance]);
 
   usePracticeAnswerAutomation({
     status,
     onAdvance: () => advance(false),
     advanceWrong: false,
-    blocked: Boolean(preparation) || Boolean(activeBreakdown) || Boolean(holdAutoAdvance) || (mode !== 'quiz-typing' && answerAudioPlaying),
+    blocked: Boolean(preparation) || Boolean(activeBreakdown) || Boolean(holdAutoAdvance) || mode === 'quiz-typing' || answerAudioPlaying || reportOpen,
   });
   // Missed words come back together as a review round after the pass (the intro between), until a pass has no misses.
   const [reviewPass, setReviewPass] = useState(0);
@@ -346,13 +356,13 @@ export const QuizShell: React.FC<QuizShellProps> = ({
       <SessionComplete
         words={words}
         headline={session.practiceOnly ? 'Practice complete' : daily ? 'Today’s review complete' : undefined}
-        reviewLabel="Review missed"
         pct={Math.round((first.correct / Math.max(1, first.total)) * 100)}
         pctLabel="Quiz"
         seconds={Math.max(1, Math.round((finishedAtRef.current - (sessionStats?.startedAt ?? startedAtRef.current)) / 1000))}
         onContinue={onContinue ?? onEnd}
         onReviewMissed={tricky.length > 0 ? () => practiceCards(tricky) : undefined}
-        missedCount={tricky.length}
+        missedCards={tricky}
+        hardOnly={first.missedCards.length === 0}
         nextStep={nextStep}
         onChallenge={selection ? () => void shareChallenge({ selection, correct: first.correct, total: first.total, run: [...run.marks] }) : undefined}
         celebrateStreak
@@ -399,13 +409,11 @@ export const QuizShell: React.FC<QuizShellProps> = ({
         </div>
       )}
 
-      {popWordOnAutoAdvance && (
-        <QuizWordPop
-          word={autoAdvance && word ? word : null}
-          nonce={`${reviewPass}:${currentIndex}:${resetNonce}`}
-          clear={status === 'wrong'}
-        />
-      )}
+      <QuizWordPop
+        word={autoAdvance ? word ?? null : null}
+        nonce={`${reviewPass}:${currentIndex}:${resetNonce}`}
+        clear={(status !== 'idle' && !autoAdvance) || Boolean(onCheck && !isCheckDisabled)}
+      />
 
       {!preparation && <FeedbackBottomBar
         status={status}
@@ -418,8 +426,15 @@ export const QuizShell: React.FC<QuizShellProps> = ({
         isCheckDisabled={isCheckDisabled}
         hideWhenAutoAdvance={autoAdvance}
         showContinueOnWrong
-        keyboardShortcutDisabled={Boolean(activeBreakdown)}
+        keyboardShortcutDisabled={Boolean(activeBreakdown) || reportOpen}
         onBreakdown={hideBreakdown ? undefined : () => openBreakdown(0)}
+        onReport={word && currentCard && status !== 'idle' && isReportableCard(currentCard) ? () => useAppStore.getState().setReportWordTarget({
+          card: { id: currentCard.id, bookId: currentCard.bookId, lessonId: currentCard.lessonId, partId: currentCard.partId, front: currentCard.front, pinyin: currentCard.pinyin, back: currentCard.back },
+          where: 'quiz',
+          question: title,
+          correct: status === 'correct',
+          given: answerGiven,
+        }) : undefined}
         activeBook={activeBook}
       />}
 

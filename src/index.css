@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../src");
 
 /* Chinese faces (Huninn, Rounded-SC, TW-EduKai, LXGW-WenKai) are split into
    unicode-range slices by scripts/fonts/split-chinese-fonts.py (`npm run fonts:split`)
@@ -132,6 +132,8 @@
   --portrait-glow: none;
   /* Toggle knobs: the light surface in both themes. */
   --color-ui-knob: var(--color-ui-surface);
+  /* Screen behind the landing page's app screenshots: the light canvas they were taken on, in both themes. */
+  --color-ui-shot-canvas: #f3f2f0;
 
   --color-brand-primary: #3a7ca5;
   --color-brand-primary-edge: #2c6385;
@@ -179,6 +181,9 @@
   --color-tone-3: #047857;
   --color-tone-4: #2c6385;
   --color-tone-5: #737373;
+  /* Grammar highlights beside the accent: the part being contrasted (rose) and a number (teal). Text only. */
+  --color-grammar-contrast: #c70036;
+  --color-grammar-number: #00786f;
   /* Each book's accent at any scope (the brand-* family follows only the active book). */
   --color-book-1: #3a7ca5; --color-book-1-edge: #2c6385; --color-book-1-soft: #f2f6f8;
   --color-book-2: #d4793a; --color-book-2-edge: #b05f27; --color-book-2-soft: #fbf5ef;
@@ -435,6 +440,18 @@ body {
     pointer-events: none;
     transition: border-bottom-width 100ms, bottom 100ms;
   }
+  /* `tap-area` needs ::after, which the edge uses, so a tactile chip gets its finger-size target here instead. */
+  @media (pointer: coarse) {
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      translate: -50% -50%;
+    }
+  }
   &:active:not(:disabled) {
     transform: translateY(var(--tactile-depth, var(--depth-md)));
   }
@@ -595,6 +612,20 @@ body {
   .dock-pill {
     height: var(--dock-height);
     min-height: var(--dock-height);
+  }
+
+  /* A control drawn smaller than 44px still takes a whole fingertip: an unseen area around it, on touch
+     screens only, so nothing looks different and mouse hover is unchanged. The control needs `relative`. */
+  @media (pointer: coarse) {
+    .tap-area::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      translate: -50% -50%;
+    }
   }
 
   /* Universal Primary Action / Continue Button Height */
@@ -810,6 +841,7 @@ body {
   --color-ui-on-solid: #ffffff;
   --color-ui-scrim: #000000;
   --color-ui-knob: #e8e2db;
+  --color-ui-shot-canvas: #f3f2f0;
   --art-rest: grayscale(1) sepia(0.35);
   --portrait-glow: drop-shadow(0 0 5px rgb(245 241 236 / 0.2));
 
@@ -851,6 +883,8 @@ body {
   --color-tone-3: #4cc59a;
   --color-tone-4: #7fb3d6;
   --color-tone-5: #a8a29b;
+  --color-grammar-contrast: #fb7185;
+  --color-grammar-number: #6fd6bb;
   --color-book-1: #4b8bb9; --color-book-1-edge: #3a6f94; --color-book-1-soft: #282b2c;
   --color-book-2: #c8743c; --color-book-2-edge: #9e5a2c; --color-book-2-soft: #2a221c;
   --color-book-3: #b4683f; --color-book-3-edge: #8c4f2e; --color-book-3-soft: #2a221d;
@@ -1020,35 +1054,27 @@ body {
 @keyframes qi-beat { 18%, 58% { transform: scale(.93); } 34%, 74% { transform: scale(1.06); } }
 @keyframes qi-stamp { 35% { transform: scale(1.14); } 60% { transform: scale(.95); } }
 @keyframes qi-snap { 0% { transform: translate(-2.4px, -2.4px) rotate(-7deg); } 60% { transform: translate(.4px, .4px) rotate(1deg); } }
-@keyframes qi-cpop { 0% { transform: scale(.8); } 55% { transform: scale(1.09); } }
-@keyframes qi-tpop { 0% { transform: scale(0); } 60% { transform: scale(1.18); } }
 @keyframes qi-drop { 0% { transform: translateY(-3.2px); } 55% { transform: translateY(0) scale(1.05, .93); } 78% { transform: translateY(-.8px) scale(.99, 1.02); } }
 @keyframes qi-tag-l { 0%, 30%, 100% { transform: none; } 6% { transform: rotate(-13deg); } 15% { transform: rotate(8deg); } 23% { transform: rotate(-3deg); } }
 @keyframes qi-beat-l { 0%, 28%, 100% { transform: none; } 5%, 15% { transform: scale(.93); } 10%, 21% { transform: scale(1.06); } }
 @keyframes qi-stamp-l { 0%, 22%, 100% { transform: none; } 7% { transform: scale(1.14); } 14% { transform: scale(.95); } }
 @keyframes qi-snap-l { 0% { transform: translate(-2.4px, -2.4px) rotate(-7deg); } 14% { transform: translate(.4px, .4px) rotate(1deg); } 20%, 100% { transform: none; } }
-@keyframes qi-cpop-l { 0%, 22%, 100% { transform: none; } 7% { transform: scale(1.09); } }
-@keyframes qi-tpop-l { 0% { transform: scale(0); } 12%, 100% { transform: scale(1); } }
 @keyframes qi-drop-l { 0% { transform: translateY(-3.2px); } 12% { transform: translateY(0) scale(1.05, .93); } 18% { transform: translateY(-.8px); } 22%, 100% { transform: none; } }
 .qi * { animation-fill-mode: both; animation-delay: var(--qi-d, 0s); }
 .qi-meaning .qi-g { transform-origin: 5px 1033.4px; }
 .qi-listen .qi-g { transform-origin: 12px 1042px; }
 .qi-match .qi-g { transform-origin: 12px 1040px; }
-.qi-true-false .qi-gc { transform-origin: 12px 1040.4px; }
-.qi-true-false .qi-gt { transform-origin: 11px 1042px; }
 .qi-build .qi-g { transform-origin: 12px 1052px; }
 .qi-once.qi-meaning .qi-g { animation: qi-tag .9s ease-in-out both; animation-delay: var(--qi-d, 0s); }
 .qi-once.qi-listen .qi-g { animation: qi-beat .8s ease-in-out both; animation-delay: var(--qi-d, 0s); }
 .qi-once.qi-hanzi .qi-g { animation: qi-stamp .6s cubic-bezier(.3, 1.3, .4, 1) both; animation-delay: var(--qi-d, 0s); }
+.qi-once.qi-pinyin .qi-g { animation: qi-stamp .6s cubic-bezier(.3, 1.3, .4, 1) both; animation-delay: var(--qi-d, 0s); }
 .qi-once.qi-match .qi-g { animation: qi-snap .55s cubic-bezier(.3, 1.5, .4, 1) both; animation-delay: var(--qi-d, 0s); }
-.qi-once.qi-true-false .qi-gc { animation: qi-cpop .45s cubic-bezier(.3, 1.4, .4, 1) both; animation-delay: var(--qi-d, 0s); }
-.qi-once.qi-true-false .qi-gt { animation: qi-tpop .45s cubic-bezier(.3, 1.5, .4, 1) both; animation-delay: calc(var(--qi-d, 0s) + .14s); }
 .qi-once.qi-build .qi-g { animation: qi-drop .6s cubic-bezier(.3, 1.2, .4, 1) both; animation-delay: var(--qi-d, 0s); }
 .qi-loop.qi-meaning .qi-g { animation: qi-tag-l 3.4s ease-in-out infinite; }
 .qi-loop.qi-listen .qi-g { animation: qi-beat-l 3.4s ease-in-out infinite; }
 .qi-loop.qi-hanzi .qi-g { animation: qi-stamp-l 3.4s cubic-bezier(.3, 1.3, .4, 1) infinite; }
+.qi-loop.qi-pinyin .qi-g { animation: qi-stamp-l 3.4s cubic-bezier(.3, 1.3, .4, 1) infinite; }
 .qi-loop.qi-match .qi-g { animation: qi-snap-l 3.4s cubic-bezier(.3, 1.5, .4, 1) infinite; }
-.qi-loop.qi-true-false .qi-gc { animation: qi-cpop-l 3.4s ease-in-out infinite; }
-.qi-loop.qi-true-false .qi-gt { animation: qi-tpop-l 3.4s cubic-bezier(.3, 1.5, .4, 1) infinite; }
 .qi-loop.qi-build .qi-g { animation: qi-drop-l 3.4s cubic-bezier(.3, 1.2, .4, 1) infinite; }
 @media (prefers-reduced-motion: reduce) { .qi * { animation: none !important; } }

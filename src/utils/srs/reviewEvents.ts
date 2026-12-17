@@ -74,11 +74,6 @@ export function archiveOldReviews(events: ReviewEvent[], archive: ReviewArchive,
   };
 }
 
-/** Every time the learner studied, for day-based stats (streak, first review): archived days, then the kept answers. */
-export function studyTimes(events: readonly Pick<ReviewEvent, 'reviewedAt'>[], archive: ReviewArchive): Pick<ReviewEvent, 'reviewedAt'>[] {
-  return archive.days.length ? [...archive.days.map(reviewedAt => ({ reviewedAt })), ...events] : events as Pick<ReviewEvent, 'reviewedAt'>[];
-}
-
 /** What a full pull returns for answers older than the ones it carries in full (see `get_sync_state`, 20261122130000). */
 export interface OlderReviews { count: number; first_at: number | null; times: number[] }
 

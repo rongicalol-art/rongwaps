@@ -13,7 +13,7 @@ const GATED = '/data/';
 // Content-hashed build outputs, e.g. study/1001001-8989b311b07f.json, pronunciation-audio/1d770a43c180f6f8.json.
 const HASHED_FILE = /[-/][a-f0-9]{12,16}\.json$/;
 /** Checked with the server on every visit, so a release reaches browsers that are already open. */
-export const REVALIDATED_FILES = new Set(['index.html', 'sw.js', 'registerSW.js', 'manifest.json', 'manifest.webmanifest', 'asset-manifest.json']);
+export const REVALIDATED_FILES = new Set(['index.html', 'sw.js', 'reminder-sw.js', 'registerSW.js', 'manifest.json', 'manifest.webmanifest', 'asset-manifest.json']);
 /** Screens of the app, and public pages prerendered at build time (scripts/build/prerender.ts). */
 const KNOWN_ROUTES = new Set(['', 'path', 'search', 'library', 'profile', 'join', 'books', 'grammar', 'tocfl', 'about', 'sources', 'privacy', 'terms']);
 

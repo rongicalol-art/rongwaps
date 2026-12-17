@@ -29,8 +29,8 @@ export function PracticeCharacterPrompt({
         alt=""
         aria-hidden="true"
         draggable={false}
-        width={1010}
-        height={1557}
+        width={506}
+        height={780}
         className="pointer-events-none h-[180px] w-28 select-none object-contain sm:h-[248px] sm:w-[165px]"
       />
       <div className="min-w-0">{children}</div>

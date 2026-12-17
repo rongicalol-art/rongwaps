@@ -7,6 +7,7 @@ import { DictionaryDetailOverlay } from '../../features/dictionary';
 import { useAppStore } from '../../store/useAppStore';
 
 const AppSettingsDrawer = lazy(() => import('./AppSettingsDrawer').then((m) => ({ default: m.AppSettingsDrawer })));
+const WordReportDrawer = lazy(() => import('./WordReportDrawer').then((m) => ({ default: m.WordReportDrawer })));
 const SaveWordModal = lazy(() => import('../../features/library').then((m) => ({ default: m.SaveWordModal })));
 
 type GrammarWindowProps = React.ComponentProps<typeof GrammarWindow>;
@@ -68,6 +69,8 @@ export function AppOverlays({
   onResetProgress,
 }: AppOverlaysProps) {
   const saveWordTarget = useAppStore((state) => state.saveWordTarget);
+  const reportWordTarget = useAppStore((state) => state.reportWordTarget);
+  const [reportOpened, setReportOpened] = useState(false);
   const [settingsOpened, setSettingsOpened] = useState(false);
   const [saveOpened, setSaveOpened] = useState(false);
   // Finishing a grammar lesson opens the reader while grammar fades out; the
@@ -78,6 +81,7 @@ export function AppOverlays({
   useEffect(() => { grammarWasCovering.current = grammarCovering; }, [grammarCovering]);
   if (isSettingsOpen && !settingsOpened) setSettingsOpened(true);
   if (saveWordTarget && !saveOpened) setSaveOpened(true);
+  if (reportWordTarget && !reportOpened) setReportOpened(true);
   return (
     <>
       {/* Reader and Grammar share the `z-window` rung; Grammar renders after
@@ -111,6 +115,7 @@ export function AppOverlays({
       {/* Drawer and modal slide in over the screen; a full-window loader here would flash on first open. */}
       <Suspense fallback={null}>
       {saveOpened && <SaveWordModal />}
+      {reportOpened && <WordReportDrawer />}
       {settingsOpened && <AppSettingsDrawer
         isOpen={isSettingsOpen}
         onClose={onCloseSettings}

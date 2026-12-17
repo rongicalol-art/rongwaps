@@ -58,7 +58,8 @@ import { useAppStore } from '../../src/store/useAppStore';
 import { audioService } from '../../src/services/audioService';
 import { fetchAllVocabularyPacks } from '../../src/services/contentPacks';
 import { prepareVocabulary } from '../../src/services/vocabularyService';
-import { loadReviewDeck } from '../../src/services/activityDeckFetcher';
+import { loadReviewDeck, resolveReviewCards } from '../../src/services/activityDeckFetcher';
+import { prepareExtraReview } from '../../src/hooks/useDailyReview';
 import { getDeckIdentityKey, getLessonSelectionKey, SHARED_REVIEW_SESSION_KEY } from '../../src/utils/lesson/lessonPartSelection';
 import { parseVocabularyId } from '../../src/utils/vocabulary/vocabularyId';
 
@@ -100,13 +101,16 @@ test('intent prefetch loads the exact selected part without changing saved selec
   assert.deepEqual(useAppStore.getState().selectedLessonParts, {});
 });
 
-test('review row filtering preserves the original prepared cards and complete known-id set', async () => {
+test('review row filtering preserves the original prepared cards and answers for every course word', async () => {
   const rows = await fetchAllVocabularyPacks();
   assert.ok(rows && rows.length > 2);
   const ids = [String(rows[0].id), String(rows[2].id), 'missing-course-word'];
   const result = await loadReviewDeck({}, ids);
   assert.deepEqual(result.cards, prepareVocabulary(rows).filter((card) => ids.includes(card.id)));
-  assert.deepEqual(result.knownIds, new Set(rows.map((row) => String(row.id))));
+  assert.ok(result.knownIds);
+  // Any course word, not only the due ones: a word not due today keeps its exclusion.
+  assert.ok(rows.every((row) => result.knownIds!.has(String(row.id))));
+  assert.equal(result.knownIds.has('missing-course-word'), false);
 });
 
 test('a changed pinned review replaces the cached pool and concurrent opens share it', async (t) => {
@@ -203,4 +207,24 @@ test('a recording that fails to download never blocks studying', async (t) => {
   await preparePracticeData(cards, controller.signal);
   assert.equal(calls, 1, 'preparation finished without waiting for the recording');
   controller.abort(); // closing practice cancels the background retries
+});
+
+test('review ids whose word is gone resolve to no card, so an extra round never counts them', async (t) => {
+  isolateDeckState(t);
+  const rows = await fetchAllVocabularyPacks();
+  assert.ok(rows);
+  const id = String(rows[0].id);
+  useAppStore.setState({ localFlashcards: [] });
+  const { pool } = await resolveReviewCards([id, 'B1L01-removed', 'custom-deleted']);
+  assert.deepEqual(pool.map((card) => card.id), [id]);
+});
+
+test('an extra round is not set up when another device reviewed the last words', (t) => {
+  isolateDeckState(t);
+  assert.equal(prepareExtraReview(), false);
+  assert.equal(useAppStore.getState().activeReviewSessionCards, null);
+  assert.equal(useAppStore.getState().isReviewMode, false);
+  useAppStore.setState({ dailyReviewPlan: null, srsData: { due: { cardId: 'due', interval: 1, repetition: 1, efactor: 2.5, nextReviewDate: 1 } } });
+  assert.equal(prepareExtraReview(), true);
+  assert.deepEqual(useAppStore.getState().activeReviewSessionCards, ['due']);
 });

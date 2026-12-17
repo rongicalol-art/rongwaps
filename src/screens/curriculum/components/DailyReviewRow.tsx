@@ -22,7 +22,7 @@ export const DailyReviewRow = memo(function DailyReviewRow({ overview, onStart }
   const count = overview.dailyCount ?? 0;
   const visible = count > 0 && !overview.dailyCompleted;
   const words = `${count} ${count === 1 ? 'word' : 'words'}`;
-  const detail = (overview.dailyAnswered ?? 0) > 0 ? `${words} left` : `${words} · 5 min`;
+  const detail = (overview.dailyAnswered ?? 0) > 0 ? `${words} left` : `${words} · ${overview.dailyMinutes ?? 2} min`;
 
   return (
     <AnimatePresence initial={false}>
