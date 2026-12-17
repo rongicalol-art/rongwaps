@@ -18,7 +18,7 @@ interface Options {
   forbidRef?: string;
 }
 
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 function parse(argv: string[]): Options {
   const [base, ...rest] = argv;
@@ -34,9 +34,17 @@ function parse(argv: string[]): Options {
 
 const REQUEST_TIMEOUT_MS = 15_000;
 const CHECK_DEADLINE_MS = 30_000;
-const SMOKE_DEADLINE_MS = 120_000;
+/**
+ * A Cloudflare rollout can serve the new home page while its /assets files still 404, or the old build on some
+ * requests, for several seconds (10 s on 2026-12-15, which rolled a good release back). Those wait this long.
+ */
+export const ROLLOUT_WAIT_MS = 90_000;
+const ROLLOUT_RETRY_MS = 5_000;
+const SMOKE_DEADLINE_MS = 180_000;
 
 class NonRetryableSmokeError extends Error {}
+/** What a rollout still in progress looks like: retried for up to ROLLOUT_WAIT_MS instead of the usual few tries. */
+export class RolloutLagError extends Error {}
 
 async function get(url: string, init: RequestInit = {}): Promise<Response> {
   return fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS), ...init, headers: { 'User-Agent': 'rongwaps-release-smoke', ...init.headers } });
@@ -76,7 +84,7 @@ export function checks(options: Options): Check[] {
       const body = await response.json() as { ok: boolean; env?: string; commit?: string | null };
       expect(body.ok === true, 'ok is not true');
       expect(!body.env || body.env === options.env, `reports env ${body.env}`);
-      expect(!options.commit || body.commit === options.commit, `reports commit ${body.commit ?? 'none'} (expected ${options.commit})`);
+      if (options.commit && body.commit !== options.commit) throw new RolloutLagError(`reports commit ${body.commit ?? 'none'} (expected ${options.commit})`);
     }],
     ['home page and its code load', async () => {
       const response = await get(url('/'));
@@ -92,6 +100,7 @@ export function checks(options: Options): Check[] {
       let foundSupabase = false;
       for (const script of assets) {
         const asset = await get(url(script));
+        if (asset.status === 404) throw new RolloutLagError(`${script}: 404`);
         expect(asset.status === 200 && /javascript/.test(asset.headers.get('content-type') ?? ''), `${script}: ${asset.status}`);
         const code = await asset.text();
         if (options.supabaseRef && code.includes(`${options.supabaseRef}.supabase.co`)) foundSupabase = true;
@@ -156,25 +165,43 @@ export function checks(options: Options): Check[] {
   ];
 }
 
-/** Static assets (served outside the Worker) can trail /healthz by a few seconds at the edge. */
-async function runCheck(
+interface Clock { now: () => number; sleep: (ms: number) => Promise<void> }
+const realClock: Clock = { now: Date.now, sleep };
+
+/**
+ * Static assets (served outside the Worker) can trail /healthz at the edge. A failure gets a few quick tries; a
+ * rollout still in progress (RolloutLagError) is waited out for up to ROLLOUT_WAIT_MS. A real failure still fails.
+ */
+export async function runCheck(
   name: string,
   run: () => Promise<void>,
   verifyCommit: (() => Promise<void>) | undefined,
   suiteDeadline: number,
+  clock: Clock = realClock,
   attempts = 4,
   delayMs = 3_000,
 ): Promise<void> {
-  const checkDeadline = Math.min(suiteDeadline, Date.now() + CHECK_DEADLINE_MS);
+  const started = clock.now();
+  let checkDeadline = Math.min(suiteDeadline, started + CHECK_DEADLINE_MS);
+  const rolloutDeadline = Math.min(suiteDeadline, started + ROLLOUT_WAIT_MS);
+  let failures = 0;
   for (let attempt = 1; ; attempt += 1) {
     try {
       if (attempt > 1 && verifyCommit) await verifyCommit();
       await run();
       return;
     } catch (error) {
-      if (error instanceof NonRetryableSmokeError || attempt >= attempts || Date.now() + delayMs >= checkDeadline) throw error;
-      console.warn(`retry ${name} (${attempt}/${attempts}): ${error instanceof Error ? error.message : String(error)}`);
-      await sleep(delayMs);
+      const lag = error instanceof RolloutLagError;
+      // Only other failures use up the quick tries, and their window starts again after a rollout wait, so a
+      // rollout that settles late still gets them all.
+      if (lag) checkDeadline = Math.min(suiteDeadline, clock.now() + CHECK_DEADLINE_MS);
+      else failures += 1;
+      const wait = lag ? ROLLOUT_RETRY_MS : delayMs;
+      const deadline = lag ? rolloutDeadline : checkDeadline;
+      if (error instanceof NonRetryableSmokeError || failures >= attempts || clock.now() + wait >= deadline) throw error;
+      const message = error instanceof Error ? error.message : String(error);
+      console.warn(lag ? `wait ${name} (rollout in progress): ${message}` : `retry ${name} (${failures}/${attempts}): ${message}`);
+      await clock.sleep(wait);
     }
   }
 }
