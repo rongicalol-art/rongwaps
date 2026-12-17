@@ -390,6 +390,14 @@ export async function fetchLessonTestPack(bookId: number): Promise<LessonTestPac
   }
 }
 
+/** Every book's lesson tests, for the mock test's question pool. Throws when a pack can't load (a pool with holes would skew the test). */
+export async function fetchLessonTestPacks(): Promise<LessonTestPack[]> {
+  const manifest = await getPackManifest('lesson-tests');
+  const packs = await Promise.all((manifest.books ?? []).map((book) => loadPack<LessonTestPack>('lesson-tests', book.bookId)));
+  if (packs.some((pack) => !pack)) throw new Error('A lesson test pack is missing');
+  return packs.filter((pack): pack is LessonTestPack => pack !== null);
+}
+
 /** One lesson's test, without the rest of its book (null when the lesson has none yet or it can't load). */
 export async function fetchLessonTest(bookId: number, lessonId: number): Promise<LessonTestFile | null> {
   const key = lessonTestPartKey(bookId, lessonId);
