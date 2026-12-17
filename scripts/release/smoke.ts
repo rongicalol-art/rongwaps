@@ -18,7 +18,7 @@ interface Options {
   forbidRef?: string;
 }
 
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 function parse(argv: string[]): Options {
   const [base, ...rest] = argv;
