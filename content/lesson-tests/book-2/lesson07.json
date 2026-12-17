@@ -363,7 +363,7 @@
               "speaker": "F",
               "traditional": "這個星期六我想去那個森林遊樂區走走，聽說那裡的風景美極了。",
               "simplified": "这个星期六我想去那个森林游乐区走走，听说那里的风景美极了。",
-              "pinyin": "Zhège xīngqíliù wǒ xiǎng qù nàge sēnlín yóulè qū zǒuzǒu, tīngshuō nàlǐ de fēngjǐng měi jíle.",
+              "pinyin": "Zhège xīngqíliù wǒ xiǎng qù nàge sēnlín yóulè qū zǒuzou, tīngshuō nàlǐ de fēngjǐng měi jíle.",
               "english": "This Saturday I'd like to go for a walk at that forest recreation area. I hear the scenery there is gorgeous."
             },
             {
@@ -396,7 +396,7 @@
                 {
                   "traditional": "去別的地方走走。",
                   "simplified": "去别的地方走走。",
-                  "pinyin": "Qù biéde dìfāng zǒuzǒu.",
+                  "pinyin": "Qù biéde dìfāng zǒuzou.",
                   "english": "Go for a walk somewhere else.",
                   "speaker": "N"
                 },
@@ -907,7 +907,7 @@
               "speaker": "F",
               "traditional": "第二天早上天氣很好，我們就去森林裡走走，還看到了很多花。",
               "simplified": "第二天早上天气很好，我们就去森林里走走，还看到了很多花。",
-              "pinyin": "Dì èr tiān zǎoshàng tiānqì hěn hǎo, wǒmen jiù qù sēnlín lǐ zǒuzǒu, hái kàndào le hěn duō huā.",
+              "pinyin": "Dì èr tiān zǎoshàng tiānqì hěn hǎo, wǒmen jiù qù sēnlín lǐ zǒuzou, hái kàndào le hěn duō huā.",
               "english": "The next morning the weather was lovely, so we went for a walk in the forest and saw lots of flowers."
             }
           ],
@@ -1671,7 +1671,7 @@
                 "pinyin": "Tāmen gāng dìngdào xiǎo huǒchē de piào, jiù bǎ dìngpiào hàomǎ jìxiàlái le.",
                 "english": "As soon as they got the Forest Train tickets, they wrote down the booking number."
               },
-              "why": "剛……，就…… joins two things that happen one right after the other. 才 means 'only then, after a while' and clashes with 剛; 再 is for a later step.",
+              "why": "剛……，就…… joins two things that happen one right after the other. 會 (will) is for the future, but they already wrote it down (了); 再 is for a later step.",
               "focus": {
                 "zh": "剛……，就……",
                 "en": "as soon as"
@@ -1691,7 +1691,7 @@
               "prompt": {
                 "traditional": "他們想＿＿春假，去山上的森林走走。",
                 "simplified": "他们想＿＿春假，去山上的森林走走。",
-                "pinyin": "Tāmen xiǎng ＿＿ chūnjià, qù shān shàng de sēnlín zǒuzǒu.",
+                "pinyin": "Tāmen xiǎng ＿＿ chūnjià, qù shān shàng de sēnlín zǒuzou.",
                 "english": "They want to ＿＿ spring break and go for a walk in the mountain forest."
               },
               "choices": [
@@ -1718,7 +1718,7 @@
               "answer": {
                 "traditional": "他們想趁春假，去山上的森林走走。",
                 "simplified": "他们想趁春假，去山上的森林走走。",
-                "pinyin": "Tāmen xiǎng chèn chūnjià, qù shān shàng de sēnlín zǒuzǒu.",
+                "pinyin": "Tāmen xiǎng chèn chūnjià, qù shān shàng de sēnlín zǒuzou.",
                 "english": "They want to make use of spring break to go for a walk in the mountain forest."
               },
               "why": "趁 + a time (春假) means using that chance to do something. 讓 needs a person after it, and 替 means doing something for someone.",
@@ -2128,7 +2128,7 @@
           "text": {
             "traditional": "我在台北的一家公司工作，平常很忙，很少有時間去旅行。上個月公司讓我去嘉義工作三天，我就趁著這個機會，在嘉義多留了一天，去阿里山走走。山上的空氣很新鮮，風景也很美。回台北以前，我還買了一些當地的茶，送給同事。",
             "simplified": "我在台北的一家公司工作，平常很忙，很少有时间去旅行。上个月公司让我去嘉义工作三天，我就趁着这个机会，在嘉义多留了一天，去阿里山走走。山上的空气很新鲜，风景也很美。回台北以前，我还买了一些当地的茶，送给同事。",
-            "pinyin": "Wǒ zài Táiběi de yì jiā gōngsī gōngzuò, píngcháng hěn máng, hěn shǎo yǒu shíjiān qù lǚxíng. Shàng ge yuè gōngsī ràng wǒ qù Jiāyì gōngzuò sān tiān, wǒ jiù chènzhe zhège jīhuì, zài Jiāyì duō liú le yì tiān, qù Ālǐ Shān zǒuzǒu. Shān shàng de kōngqì hěn xīnxiān, fēngjǐng yě hěn měi. Huí Táiběi yǐqián, wǒ hái mǎi le yìxiē dāngdì de chá, sòng gěi tóngshì.",
+            "pinyin": "Wǒ zài Táiběi de yì jiā gōngsī gōngzuò, píngcháng hěn máng, hěn shǎo yǒu shíjiān qù lǚxíng. Shàng ge yuè gōngsī ràng wǒ qù Jiāyì gōngzuò sān tiān, wǒ jiù chènzhe zhège jīhuì, zài Jiāyì duō liú le yì tiān, qù Ālǐ Shān zǒuzou. Shān shàng de kōngqì hěn xīnxiān, fēngjǐng yě hěn měi. Huí Táiběi yǐqián, wǒ hái mǎi le yìxiē dāngdì de chá, sòng gěi tóngshì.",
             "english": "I work for a company in Taipei. I am usually very busy and rarely have time to travel. Last month my company sent me to Chiayi to work for three days, so I took the chance to stay one more day in Chiayi and go for a walk on Alishan. The mountain air was fresh and the scenery was beautiful. Before going back to Taipei, I also bought some local tea for my colleagues."
           },
           "questions": [

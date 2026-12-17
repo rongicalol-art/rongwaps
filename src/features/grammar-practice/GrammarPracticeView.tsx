@@ -6,6 +6,7 @@ import { PRACTICE_EXERCISES } from './exercises';
 import { ITEM_FADE } from './practiceMotion';
 import type { PracticeExerciseProps, PracticeResult, PracticeScript, PracticeStatus } from './practiceTypes';
 import { shuffleItems } from '../../utils/srs/sessionOrder';
+import { withLiveAge } from '../../utils/grammar/liveAge';
 
 export interface GrammarPracticeViewProps {
   practice: GrammarPractice;
@@ -45,7 +46,7 @@ export function GrammarPracticeView({
   // The leaving item's inline bank unmounts after the next item's dock tray mounts: a null from it must not clear the new host.
   const claimTray = useCallback((element: HTMLDivElement | null) => { if (element) setTrayHost(element); }, []);
   const checkRef = useRef<(() => void) | null>(null);
-  const source = practice.items[index];
+  const source = useMemo(() => withLiveAge(practice.items[index]), [practice, index]);
   // Mix once on entry, not on each pick or retry. Every occurrence keeps its own identity,
   // and the bank never shows the authored order (repeated words compared by what they show).
   const item = useMemo(() => 'tiles' in source ? { ...source, tiles: shuffleItems(source.tiles, (a, b) => a.traditional === b.traditional) } : source, [source]);

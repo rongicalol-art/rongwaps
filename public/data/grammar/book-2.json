@@ -105387,21 +105387,24 @@
                         "type": "slot",
                         "id": "s1",
                         "answers": [
-                          "讓"
+                          "讓",
+                          "父母"
                         ]
                       },
                       {
                         "type": "slot",
                         "id": "s2",
                         "answers": [
-                          "他"
+                          "他",
+                          "讓"
                         ]
                       },
                       {
                         "type": "slot",
                         "id": "s3",
                         "answers": [
-                          "自己"
+                          "自己",
+                          "他"
                         ]
                       },
                       {
@@ -105449,15 +105452,6 @@
                 "repairs": [
                   {
                     "placed": [
-                      "父母"
-                    ],
-                    "mark": [
-                      "父母"
-                    ],
-                    "note": "The child is grown up, so the choice is the child's own, not the parents'."
-                  },
-                  {
-                    "placed": [
                       "把"
                     ],
                     "mark": [
@@ -105466,7 +105460,7 @@
                     "note": "把 moves the thing acted on before the verb. Leaving a choice to someone is 讓."
                   }
                 ],
-                "fallbackRepair": "讓, then the person, then 自己, then the action: 讓他自己決定.",
+                "fallbackRepair": "讓, then the person, then the action: 讓他自己決定. With the parents in front, 父母讓他決定.",
                 "result": {
                   "traditional": "孩子長大了，要不要念研究所，讓他自己決定。",
                   "simplified": "孩子长大了，要不要念研究所，让他自己决定。",
@@ -105477,6 +105471,28 @@
                     "file": "grammar-studio/v1/649e4f215297.mp3"
                   }
                 },
+                "alternatives": [
+                  {
+                    "traditional": "孩子長大了，要不要念研究所，父母讓他決定。",
+                    "simplified": "孩子长大了，要不要念研究所，父母让他决定。",
+                    "pinyin": "Háizi zhǎngdà le, yào búyào niàn yánjiùsuǒ, fùmǔ ràng tā juédìng.",
+                    "english": "The child has grown up; his parents let him decide whether to go to graduate school."
+                  }
+                ],
+                "solutions": [
+                  {
+                    "s1": "讓",
+                    "s2": "他",
+                    "s3": "自己",
+                    "s4": "決定"
+                  },
+                  {
+                    "s1": "父母",
+                    "s2": "讓",
+                    "s3": "他",
+                    "s4": "決定"
+                  }
+                ],
                 "free": true
               },
               {

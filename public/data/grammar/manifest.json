@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "version": "f2c7c709d94b569a",
-  "generatedAt": "2026-11-26T15:08:24.917Z",
+  "generatedAt": "2026-12-17T20:08:00.287Z",
   "totalCount": 97,
   "books": [
     {
       "bookId": 1,
       "count": 33,
       "path": "/data/grammar/book-1.json",
-      "sha256": "887e3bb940a3ca4a13485456290bbbf44eea742b9171551843b822494daf1c13",
-      "bytes": 5431748
+      "sha256": "ecaae8ab6e4fce47f80450ea8b8c34dcd5e8e768d8a2f177e97983b0f1b8edc3",
+      "bytes": 5431835
     },
     {
       "bookId": 2,
       "count": 32,
       "path": "/data/grammar/book-2.json",
-      "sha256": "945e728477df010cb99b46e7e8f0e4a72dbad148944024842f8be321da819698",
-      "bytes": 4564072
+      "sha256": "878c66f3920e95943e22d2d59e9925ae8be3b2f28c9577f4d099d1e249b35363",
+      "bytes": 4564826
     },
     {
       "bookId": 3,
