@@ -16,6 +16,8 @@ export interface GenericContentManifest {
   shards?: Array<{ shard: number; count: number; path: string; sha256?: string; bytes?: number }>;
   /** Lesson tests only: one file per lesson, so a lesson window loads its own test and not the whole book's. */
   lessons?: Array<{ bookId: number; lessonId: number; path: string; sha256?: string; bytes?: number }>;
+  /** Small stroke shards only: how many characters each shard holds (they share the manifest's version). */
+  counts?: number[];
 }
 
 export interface MemoryHookPackItem {
@@ -50,6 +52,7 @@ export type ContentPackKind =
   | 'dictionary-examples'
   | 'dictionary-usage'
   | 'strokes'
+  | 'strokes-small'
   | 'lesson-tests'
   | 'lesson-test';
 
@@ -463,6 +466,9 @@ export interface StrokePack {
   count: number;
   items: Record<string, CharacterStrokes>;
 }
+
+/** A small stroke shard's file name in public/data/strokes/small/ (shard 7 → shard-0007.json). */
+export const smallStrokeShardFile = (shard: number) => `shard-${String(shard).padStart(4, '0')}.json`;
 
 export function isValidStrokePack(pack: unknown, shard: number, expectedCount: number): pack is StrokePack {
   return isShardRecordPack<CharacterStrokes | undefined>(pack, shard, expectedCount, (item) => (

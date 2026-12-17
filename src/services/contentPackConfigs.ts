@@ -2,6 +2,7 @@ import { validStudyPack, decodeStudyPack, type StudyPack } from '../utils/vocabu
 import { FLASHCARD_EXTRAS_SHARDS, flashcardExtrasShard, isValidFlashcardExtrasRow, type FlashcardExtrasRow } from '../utils/vocabulary/flashcardExtrasPack';
 import type { DBCharacterBreakdown } from '../types/database';
 import { DICTIONARY_SHARD_COUNT, getDictionaryShard } from '../utils/vocabulary/dictionaryShard';
+import type { PackPart } from './packLoader';
 import {
   type ContentPackKind,
   type PackConfig,
@@ -30,12 +31,27 @@ import {
   type DictionaryUsagePack,
   isValidStrokePack,
   type StrokePack,
+  smallStrokeShardFile,
+  type GenericContentManifest,
   pronunciationPackToIndex,
   type PronunciationPack,
   levelPackToIndex,
   type LevelPack,
   packItemsToMnemonicMap,
 } from '../utils/packValidators';
+
+const smallStrokePartsByManifest = new WeakMap<GenericContentManifest, PackPart[]>();
+/** The small stroke shards, worked out once per manifest (each lookup searches them). */
+function smallStrokeParts(manifest: GenericContentManifest): PackPart[] {
+  let parts = smallStrokePartsByManifest.get(manifest);
+  if (!parts) {
+    parts = (manifest.counts ?? []).map((count, shard) => ({
+      key: shard, path: `/data/strokes/small/${smallStrokeShardFile(shard)}`, count, sha256: manifest.version,
+    }));
+    smallStrokePartsByManifest.set(manifest, parts);
+  }
+  return parts;
+}
 
 export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>> = {
   study: {
@@ -270,6 +286,22 @@ export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>>
     partLabel: (shard) => `strokes shard ${shard}`,
     validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && m.shardStrategy === 'unicode-code-point-modulo' && (m.shardCount ?? 0) > 0 && (m.shards?.length ?? 0) === m.shardCount,
     getParts: getShardParts,
+    validatePack: (pack, part) => isValidStrokePack(pack, part.key, part.count),
+    transform: (pack) => new Map(Object.entries((pack as StrokePack).items)),
+  },
+  // 1024 small shards: the writing screen downloads about 3 characters per character it draws, not 11. `strokes`
+  // above is kept for app versions from before this (scripts/strokes/buildStrokePack.ts).
+  'strokes-small': {
+    namespace: 'strokes-small',
+    manifestPath: '/data/strokes/small/manifest.json',
+    manifestLabel: 'small strokes manifest',
+    partPathPrefix: '/data/strokes/small/',
+    maxCachedParts: 64,
+    partLabel: (shard) => `small strokes shard ${shard}`,
+    validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && m.version.length >= 16
+      && m.shardStrategy === 'unicode-code-point-modulo' && (m.shardCount ?? 0) > 0 && m.counts?.length === m.shardCount
+      && m.counts!.reduce((sum, count) => sum + count, 0) === m.totalCount,
+    getParts: smallStrokeParts,
     validatePack: (pack, part) => isValidStrokePack(pack, part.key, part.count),
     transform: (pack) => new Map(Object.entries((pack as StrokePack).items)),
   },
