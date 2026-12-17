@@ -105,7 +105,8 @@ export interface PlanDraft {
   writtenAt: number;
 }
 
-export type TurnOnResult = 'on' | 'blocked' | 'failed';
+/** `dismissed`: the learner closed the permission question without answering (the browser may ask again later). */
+export type TurnOnResult = 'on' | 'blocked' | 'dismissed' | 'failed';
 
 /**
  * Asks for permission, subscribes this browser and saves it with the plan. Call it straight from a tap: Safari
@@ -114,7 +115,7 @@ export type TurnOnResult = 'on' | 'blocked' | 'failed';
  */
 export async function turnOnReminders(draft: () => Promise<PlanDraft>): Promise<TurnOnResult> {
   const permission = await Notification.requestPermission();
-  if (permission !== 'granted') return permission === 'denied' ? 'blocked' : 'failed';
+  if (permission !== 'granted') return permission === 'denied' ? 'blocked' : 'dismissed';
   let made: PushSubscription | null = null;
   try {
     const registration = await serviceWorker();
