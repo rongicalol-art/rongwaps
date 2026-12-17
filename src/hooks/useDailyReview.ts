@@ -6,7 +6,7 @@ import { prepareVocabulary } from '../services/vocabularyService';
 import { useAppStore } from '../store/useAppStore';
 import { SHARED_REVIEW_SESSION_KEY } from '../utils/lesson/lessonPartSelection';
 import { clearQuizSnapshot, getQuizResume } from '../utils/srs/resumeState';
-import { EXTRA_REVIEW_WORDS, extraReviewIds, isExtraDailyReview } from '../utils/srs/reviewSession';
+import { EXTRA_REVIEW_WORDS, extraReviewIds, finishedDailyReview, isExtraDailyReview } from '../utils/srs/reviewSession';
 import { dropCachedActivityDeck } from './useActivityDataLoader';
 
 /**
@@ -88,12 +88,16 @@ export function useCountsAsDailyReview(isReviewDeck: boolean): boolean {
   return isReviewDeck && !isExtraDailyReview(plan, pinned);
 }
 
-/** Today's review is done once its session ends with nothing left to fix (flashcards and quiz alike). */
+/**
+ * Today's review is done once its session ends with nothing left to fix (flashcards and quiz alike) and every planned
+ * word was in it (`finishedDailyReview`).
+ */
 export function useCompleteDailyReview(isReviewDeck: boolean, sessionDone: boolean) {
   const plan = useAppStore((state) => state.dailyReviewPlan);
   useEffect(() => {
-    if (!isReviewDeck || !sessionDone || !plan || plan.completed) return;
-    useAppStore.getState().setDailyReviewPlan({ ...plan, completed: true });
+    if (!isReviewDeck || !sessionDone) return;
+    const finished = finishedDailyReview(plan);
+    if (finished) useAppStore.getState().setDailyReviewPlan(finished);
   }, [isReviewDeck, plan, sessionDone]);
 }
 
