@@ -332,6 +332,8 @@ export interface Database {
       record_lesson_test_answers: { Args: { p_lesson: string; p_answers: Json }; Returns: undefined };
       /** Called by the server for each new cloud voice clip (20261201120000); false when a daily limit is reached. */
       take_speech_allowance: { Args: { p_characters: number }; Returns: boolean };
+      /** Settings save that refuses a write based on an older copy (20261217120000); see userService.syncSettings. */
+      save_profile_settings: { Args: { p_settings: Json; p_expected_updated_at: string | null }; Returns: { saved: boolean; updated_at: string | null } };
       challenge_card: { Args: { p_code: string }; Returns: Json | null };
       accept_challenge_friend: { Args: { p_code: string }; Returns: string };
       remove_friend: { Args: { p_user: string }; Returns: undefined };
