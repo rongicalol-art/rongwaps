@@ -32517,6 +32517,9 @@
                 "id": "l4g5-5",
                 "source": "p.107 #2",
                 "kind": "slot-build",
+                "liveAge": {
+                  "born": "2016-01-01"
+                },
                 "scene": {
                   "type": "picture",
                   "page": 107,
