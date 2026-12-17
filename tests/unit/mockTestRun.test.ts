@@ -64,10 +64,12 @@ test('a band paper scores out of 80 with its level; one skill alone uses that sk
 });
 
 test('a level the pool has no questions for is given as "this or above"', () => {
-  assert.equal(poolCeiling(pool, both, 'B'), 3);
+  // The real pool now reaches level 4, so take its level 4 questions out to get a pool that stops at 3.
+  const capped = pool.filter((entry) => !(entry.band === 'B' && entry.level === 4));
+  assert.equal(poolCeiling(capped, both, 'B'), 3);
   const config: MockConfig = { kind: 'B', parts: [...both], length: 'full' };
-  const plan = startMockPlan(pool, config, {}, 'ceiling');
-  const perfect = scoreMockTest(pool, config, plan, allRight(plan));
+  const plan = startMockPlan(capped, config, {}, 'ceiling');
+  const perfect = scoreMockTest(capped, config, plan, allRight(plan));
   assert.deepEqual([perfect.level, perfect.atCeiling], [3, true]);
 });
 
@@ -153,8 +155,17 @@ test('an adaptive skill cut short owes its unasked questions', () => {
   const cut = scoreMockTest(pool, config, plan, answers);
   const asked = questions(plan);
   assert.ok(asked < 22, `asked ${asked}`);
-  // All right so far, yet far below what the same answers would earn on their own.
-  assert.ok(cut.skills.reading!.score < 480, `score ${cut.skills.reading!.score}`);
+  // All right so far, yet well below a learner who goes on answering everything right to the end.
+  let full = startMockPlan(pool, config, {}, 'short');
+  const allAnswers: Record<string, number> = {};
+  for (let step = 0; step < 60; step += 1) {
+    for (const planned of full.items) for (const question of byId.get(planned.itemId)!.item.questions) allAnswers[question.id] = question.key;
+    const next = extendAdaptivePlan(pool, config, full, allAnswers, {}).plan;
+    if (next.items.length === full.items.length) break;
+    full = next;
+  }
+  const finished = scoreMockTest(pool, config, full, allAnswers).skills.reading!.score;
+  assert.ok(cut.skills.reading!.score <= finished - 100, `cut ${cut.skills.reading!.score}, finished ${finished}`);
 });
 
 test('a band opens on questions one test can really show, not on a slot\'s spare versions', () => {
