@@ -22,6 +22,9 @@ import {
   type CloudSaveSnapshot,
 } from '../utils/sync/cloudSyncTransforms';
 
+/** A settings save refused this many times in a row (another device keeps saving) waits for the next retry. */
+const SETTINGS_SAVE_ATTEMPTS = 3;
+
 interface SaveCoordinator {
   request: () => Promise<void>;
 }
@@ -73,29 +76,33 @@ export function useCloudSyncSave({
     }
 
     let settings = buildMetadataPayload(store);
-    if (hasMetadataChanged(lastSyncedSettingsRef.current, settings)) {
-      // Settings are stored as one object, so uploading a copy based on an old one would erase what another
-      // device saved since (its saved words, most of all). If the server's copy is newer than the one this
-      // device last saw, pull and merge it first, then upload the merged result.
-      const remoteAt = await userService.getSettingsUpdatedAt(authorization);
-      if (!isCurrent()) return;
+    // Settings are stored as one object, so the server takes a copy only while nobody saved since this device last
+    // looked. Refused: pull and merge the other device's copy (saved words, progress), then upload the merged result.
+    for (let attempt = 1; hasMetadataChanged(lastSyncedSettingsRef.current, settings); attempt += 1) {
       const seenAt = useAppStore.getState().lastCloudUpdate;
-      if (remoteAt && (!seenAt || Date.parse(remoteAt) > Date.parse(seenAt))) {
+      const result = await userService.syncSettings(settings, seenAt, authorization);
+      if (!isCurrent()) return;
+      if (!result.saved) {
+        if (attempt >= SETTINGS_SAVE_ATTEMPTS) throw new Error('Settings keep changing on another device; retrying later.');
+        // The pull merges only a copy newer than the one this device last saw. A server copy that is not newer but
+        // still different (a restored backup) is merged too: forget the stamp so the pull treats it as new.
+        if (seenAt && result.updatedAt && Date.parse(result.updatedAt) <= Date.parse(seenAt)) {
+          useAppStore.getState().setLastCloudUpdate(null);
+        }
         if (!await pullRef.current?.() || !isCurrent()) throw new Error('Settings changed on another device; retrying after a pull.');
         settings = buildMetadataPayload(useAppStore.getState());
-        if (!hasMetadataChanged(lastSyncedSettingsRef.current, settings)) return;
+        continue;
       }
-      const serverUpdatedAt = await userService.syncSettings(userId, settings, authorization);
-      if (!isCurrent()) return;
       // A pull that ran while this answer was on its way already saw a newer copy: don't move back to this one.
       const pulledAt = useAppStore.getState().lastCloudUpdate;
-      if (serverUpdatedAt && pulledAt && Date.parse(serverUpdatedAt) < Date.parse(pulledAt)) return;
+      if (result.updatedAt && pulledAt && Date.parse(result.updatedAt) < Date.parse(pulledAt)) return;
       lastSyncedSettingsRef.current = settings;
       const synced = checkpointForUser(useAppStore.getState().syncCheckpoint, userId);
       if (synced) useAppStore.getState().setSyncCheckpoint({ ...synced, favorites: settings.favorites });
       // Server time, never this device's clock: the pull compares it with the
       // profile's (server-stamped) updated_at to decide whose settings are newer.
-      if (serverUpdatedAt) useAppStore.getState().setLastCloudUpdate(serverUpdatedAt);
+      if (result.updatedAt) useAppStore.getState().setLastCloudUpdate(result.updatedAt);
+      return;
     }
   }, [lastSyncedSettingsRef, persistedOwnerRef, pullRef]);
 

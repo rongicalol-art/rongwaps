@@ -25,6 +25,13 @@ interface SyncStateWire {
   folders: UserFolderRow[] | null;
 }
 
+/** Answer of a settings save: `saved` false means another device saved first (see `syncSettings`). */
+export interface SettingsSaveResult {
+  saved: boolean;
+  /** The server's stamp: the new one when saved, the current one when refused. */
+  updatedAt: string | null;
+}
+
 export interface UserSyncState {
   reviewEvents: ReviewEvent[];
   /** The server's summary of older answers (full pulls only); undefined from an older database. */
@@ -157,26 +164,24 @@ export const userService = {
     }
   },
 
-  // Persist the synced preferences on the profile row (not auth user_metadata,
-  // which is embedded in every access token). Returns the server-stamped
-  // `updated_at` (a trigger overwrites the client value; the client one only
-  // matters before that migration is applied).
-  syncSettings: async (userId: string, settings: CloudMetadataPayload, authorization: string): Promise<string | null> => {
+  // Persist the synced preferences on the profile row (not auth user_metadata, which is embedded in every access
+  // token), but only while the row is still the copy this device last saw (`expectedUpdatedAt`, the server stamp from
+  // its last pull or save). Settings are one object, so a write based on an older copy would erase what another
+  // device saved since. Not saved: the answer carries the server's current stamp; the caller pulls, merges, retries.
+  syncSettings: async (
+    settings: CloudMetadataPayload,
+    expectedUpdatedAt: string | null,
+    authorization: string,
+  ): Promise<SettingsSaveResult> => {
     const supabase = await getSupabase();
     const { data, error } = await supabase
-      .from('user_profiles')
-      .upsert(
-        { id: userId, settings, updated_at: new Date().toISOString() },
-        { onConflict: 'id' },
-      )
-      .select('updated_at')
-      .setHeader('Authorization', authorization)
-      .maybeSingle();
+      .rpc('save_profile_settings', { p_settings: settings as unknown as Json, p_expected_updated_at: expectedUpdatedAt })
+      .setHeader('Authorization', authorization);
     if (error) {
       debugLogger.error('Supabase', 'Error syncing settings:', error);
       throw error;
     }
-    return data?.updated_at ?? null;
+    return { saved: data?.saved === true, updatedAt: typeof data?.updated_at === 'string' ? data.updated_at : null };
   },
 
   // Delete only learning progress. Saved words, custom folders, and custom cards
@@ -204,11 +209,6 @@ export const userService = {
     const state = await userService.getSyncState({ since: PROFILE_ONLY_SINCE, authorization });
     return state.progressResetAt ?? null;
   },
-
-  // When the settings were last written from any device (profile-only pull). A save compares it with the
-  // copy this device last saw, so settings changed elsewhere are pulled and merged before they are overwritten.
-  getSettingsUpdatedAt: async (authorization: string): Promise<string | null> =>
-    (await userService.getSyncState({ since: PROFILE_ONLY_SINCE, authorization })).lastUpdated ?? null,
 
   // The server's current folder list (profile-only pull; no card rows).
   getFolders: async (): Promise<UserFolderRow[]> =>
