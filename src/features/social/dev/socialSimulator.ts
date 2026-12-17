@@ -420,6 +420,20 @@ export const simulate = {
     const code = race?.room.code;
     users.slice(0, MAX_PLAYERS - 1).forEach((user, index) => later(() => { if (race?.room.code === code) joinMyRoom(user); }, index * 150));
   },
+  /** Mid-race: one classmate leaves (a team race plays on a player short). */
+  leaveRace() {
+    const leaver = race?.room.players.find((player) => player.id !== ME && !player.left && player.finishedAt === null);
+    if (leaver) act(leaver.id, { type: 'leave' });
+  },
+  /** Everyone, me included, answers the rest of the quiz at once: the end screen without playing it through. */
+  endRace() {
+    if (!race || (race.room.phase !== 'race' && race.room.phase !== 'review')) return;
+    const total = race.room.players.find((player) => player.id === ME)?.total || 12;
+    for (const player of race.room.players.filter((entry) => !entry.left && entry.finishedAt === null)) {
+      const correct = Math.max(player.correct, Math.round(total * between(0.5, 1)));
+      act(player.id, { type: 'progress', answered: total, total, correct: Math.min(total, correct), reviewComplete: true });
+    }
+  },
   invite() {
     const host = me.l !== null && othersIn(me.l).length ? pick(othersIn(me.l)) : pick(users);
     const room = simRoom(host, me.l);

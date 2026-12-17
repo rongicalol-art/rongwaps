@@ -15,7 +15,7 @@ export function SocialSimulatorPanel() {
     if (sim.isSimulating()) sim.stopSimulator(); else sim.startSimulator();
     setOn(sim.isSimulating());
   };
-  const run = (key: 'fillRoom' | 'invite' | 'cheer' | 'chatBurst' | 'mention' | 'everyone' | 'dm' | 'friendRequest') => () => { void load().then((sim) => { if (sim.isSimulating()) sim.simulate[key](); }); };
+  const run = (key: 'fillRoom' | 'leaveRace' | 'endRace' | 'invite' | 'cheer' | 'chatBurst' | 'mention' | 'everyone' | 'dm' | 'friendRequest') => () => { void load().then((sim) => { if (sim.isSimulating()) sim.simulate[key](); }); };
   return (
     <section className="max-w-xl space-y-4 rounded-feature border-2 border-ui-divider p-5">
       <div>
@@ -39,6 +39,8 @@ export function SocialSimulatorPanel() {
           <ActionButton size="sm" variant="secondary" onClick={run('dm')}>Message me</ActionButton>
           <ActionButton size="sm" variant="secondary" onClick={run('friendRequest')}>Friend request</ActionButton>
           <ActionButton size="sm" variant="secondary" onClick={run('fillRoom')}>Fill my room (20)</ActionButton>
+          <ActionButton size="sm" variant="secondary" onClick={run('leaveRace')}>Someone leaves the race</ActionButton>
+          <ActionButton size="sm" variant="secondary" onClick={run('endRace')}>End the race</ActionButton>
         </div>
       )}
     </section>

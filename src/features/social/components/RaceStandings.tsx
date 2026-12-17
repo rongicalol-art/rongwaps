@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Avatar, avatarStyle, Drawer } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import { socialColor, TEAM_NAMES, type RacePlayer, type TeamScore } from '../../../../shared/quizRace';
-import { TEAM_FILL, TEAM_INK, teamOf } from './TeamRace';
+import { TEAM_INK, teamOf } from './TeamRace';
 
 export interface Standing {
   player: RacePlayer;
@@ -38,8 +38,7 @@ export function RaceStandings({ open, onClose, standings, me, photo, fillClassNa
       {teams ? teams.map(({ team, score }) => (
         <section key={team} aria-label={`${TEAM_NAMES[team]} team, ${score} points`} className="mb-4 last:mb-0">
           <div className="flex items-center gap-2 px-2 pb-1">
-            <span aria-hidden className={cn('size-3.5 rounded-xs', TEAM_FILL[team])} />
-            <span className="text-base font-black text-ui-ink-strong">{TEAM_NAMES[team]} team</span>
+            <span className={cn('text-base font-black', TEAM_INK[team])}>{TEAM_NAMES[team]} team</span>
             <span className={cn('ml-auto text-xl font-black tabular-nums', TEAM_INK[team])}>{score}</span>
           </div>
           <ol>

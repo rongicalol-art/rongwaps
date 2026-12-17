@@ -16,17 +16,11 @@ export const teamOf = (player: RacePlayer | undefined): TeamId | null => player?
 /** True while a team race is on: the header's counter shows both team scores. */
 export const useTeamRacing = () => useAppStore((state) => state.racePlaying && !!state.race?.teams);
 
-function Swatch({ team, className }: { team: TeamId; className?: string }) {
-  return <span aria-hidden className={cn('size-3.5 shrink-0 rounded-xs', TEAM_FILL[team], className)} />;
-}
-
-/** "Blue team 10": a team's colour, its name, and a count or score after it. */
-function TeamHeading({ team, children, crowned = false }: { team: TeamId; children?: React.ReactNode; crowned?: boolean }) {
+/** "Blue team 10": the name in its team's colour, then a count. */
+function TeamHeading({ team, children }: { team: TeamId; children?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2">
-      <Swatch team={team} />
-      <span className="text-base font-black text-ui-ink-strong">{TEAM_NAMES[team]} team</span>
-      {crowned && <AppIcon name="crown" size={16} className={TEAM_INK[team]} />}
+      <span className={cn('text-base font-black', TEAM_INK[team])}>{TEAM_NAMES[team]} team</span>
       {children}
     </div>
   );
@@ -133,7 +127,10 @@ function evenedNote(scores: readonly [TeamScore, TeamScore]) {
   return `${TEAM_NAMES[small.team]} had ${gap === 1 ? 'one player' : `${gap} players`} fewer, so its answers count a little more.`;
 }
 
-/** The end of a team race: who won, then each team with its score and every player's right answers. */
+/**
+ * The end of a team race: who won, the two scores the header carried during the race (now large), then each team
+ * with every player's right answers, the learner's own team first.
+ */
 export function TeamResults({ race, me }: { race: RaceSnapshot; me: string | null }) {
   const myPhoto = useProfileAvatar();
   const scores = teamScores(race);
@@ -143,8 +140,7 @@ export function TeamResults({ race, me }: { race: RaceSnapshot; me: string | nul
   const headline = waiting ? 'Waiting for the others'
     : winner === null ? 'It’s a tie' : winner === mine ? 'Your team won' : `${TEAM_NAMES[winner]} team won`;
   const note = evenedNote(scores);
-  // The winners first once the round is over; Blue first while it runs or on a tie.
-  const order: TeamId[] = winner === 1 ? [1, 0] : [0, 1];
+  const order: TeamId[] = mine === 1 ? [1, 0] : [0, 1];
   return (
     <>
       <div className="text-center">
@@ -152,15 +148,26 @@ export function TeamResults({ race, me }: { race: RaceSnapshot; me: string | nul
         <h2 className="mt-2 text-3xl font-black text-ui-ink-strong">{headline}</h2>
         {note && <p className="mt-2 text-sm font-bold text-ui-muted-strong">{note}</p>}
       </div>
+      <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-end gap-3" aria-label={`${TEAM_NAMES[0]} ${scores[0].score}, ${TEAM_NAMES[1]} ${scores[1].score}`} role="group">
+        {TEAMS.map((team) => (
+          <div key={team} className={cn('flex flex-col', team === 0 ? 'col-start-1 items-end' : 'col-start-3 items-start')}>
+            <span className={cn('flex items-center gap-1 text-sm font-black', TEAM_INK[team])}>
+              {winner === team && team === 1 && <AppIcon name="crown" size={14} />}
+              {TEAM_NAMES[team]}
+              {winner === team && team === 0 && <AppIcon name="crown" size={14} />}
+            </span>
+            <span className={cn('text-4xl font-black tabular-nums leading-tight', TEAM_INK[team])}>{scores[team].score}</span>
+          </div>
+        ))}
+        <span aria-hidden className="col-start-2 row-start-1 pb-2 text-2xl font-black text-ui-muted">–</span>
+      </div>
       <div className="mt-6 grid gap-6">
         {order.map((team) => {
           const players = race.players.filter((player) => teamOf(player) === team)
             .sort((a, b) => Number(a.left) - Number(b.left) || b.correct - a.correct || b.answered - a.answered);
           return (
-            <section key={team} aria-label={`${TEAM_NAMES[team]} team, ${scores[team].score} points`}>
-              <TeamHeading team={team} crowned={winner === team}>
-                <span className={cn('ml-auto text-2xl font-black tabular-nums', TEAM_INK[team])}>{scores[team].score}</span>
-              </TeamHeading>
+            <section key={team} aria-label={`${TEAM_NAMES[team]} team`}>
+              <TeamHeading team={team} />
               <ol className="mt-2.5 grid min-w-0 gap-2.5">
                 {players.map((player) => {
                   const isMine = player.id === me;
