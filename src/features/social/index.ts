@@ -2,6 +2,7 @@
 export { GlobalPresenceButton, LessonFaces, HereButton, ChallengeCard } from './components/Presence';
 export { PracticeFaces } from './components/PracticeFaces';
 export { RaceBar, useRaceFill } from './components/RaceRiders';
+export { RaceTeamScore, useTeamRacing } from './components/TeamRace';
 export { useRaceQuiz, useRaceReady, useRaceReporter } from './useRaceQuiz';
 export { ChallengeGhost, useChallengeRide } from './components/ChallengeGhost';
 export { ChallengeResult } from './components/ChallengeResult';

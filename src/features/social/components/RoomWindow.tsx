@@ -11,6 +11,7 @@ import { leaveRace, raceSend } from '../raceController';
 import { lessonsSummary, typeLabel } from '../socialText';
 import { PanelTabs } from './SocialBits';
 import { PartyChatThread } from './ChatThread';
+import { TeamResults, TeamSeats } from './TeamRace';
 
 const BOOKS = Object.keys(RACE_BOOKS).map(Number);
 /** The book's own lesson title ("The New Classmate"), without the Chinese half. */
@@ -211,7 +212,7 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
   const host = race.players.find((player) => player.id === race.hostId);
   const present = race.players.filter((player) => !player.left);
   const seatPlayer = present.find((player) => player.id === seat && player.id !== me);
-  const settings = (selection: RaceSelection, open = race.open) => raceSend({ type: 'settings', selection, open });
+  const settings = (selection: RaceSelection, open = race.open, teams = !!race.teams) => raceSend({ type: 'settings', selection, open, teams });
   // Offline players don't hold the room back: the round starts without them.
   const ready = present.filter(player => race.connected.includes(player.id)).length >= 2;
   const copy = () => {
@@ -239,7 +240,7 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
           {tab === 'chat' ? <PartyChatThread /> : <div className="flex min-h-0 flex-1 flex-col overflow-y-auto custom-scrollbar">
           {race.phase === 'lobby' ? (
             <>
-              {present.length >= BIG_SEATS ? (
+              {race.teams ? <TeamSeats race={race} me={me} isHost={isHost} live={live} onSeat={setSeat} /> : present.length >= BIG_SEATS ? (
                 <div className="mt-5 grid grid-cols-5 gap-x-1.5 gap-y-3">
                   {present.map((player) => {
                     const mine = player.id === me;
@@ -302,6 +303,16 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
                 <Row icon="curriculum" label="Words" value={lessonsSummary(race.selection)} onClick={isHost && live ? () => setSheet('words') : undefined} />
                 <Row icon="quiz" label="Quiz type" value={typeLabel(race.selection.types)} onClick={isHost && live ? () => setSheet('types') : undefined} />
                 {isHost && live && (
+                  <button type="button" role="switch" aria-checked={!!race.teams} onClick={() => settings(race.selection, race.open, !race.teams)}
+                    className="flex min-h-16 items-center gap-3.5 rounded-control border-2 border-ui-divider px-4 py-2.5 text-left outline-none focus-ring">
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-black text-ui-ink-strong">Team race</span>
+                      <span className="block text-xs font-bold text-ui-muted">{race.teams ? 'Two even teams. Every right answer scores' : 'Everyone races for first place'}</span>
+                    </span>
+                    <ToggleSwitch checked={!!race.teams} />
+                  </button>
+                )}
+                {isHost && live && (
                   <button type="button" role="switch" aria-checked={race.open} onClick={() => settings(race.selection, !race.open)}
                     className="flex min-h-16 items-center gap-3.5 rounded-control border-2 border-ui-divider px-4 py-2.5 text-left outline-none focus-ring">
                     <span className="min-w-0 flex-1">
@@ -313,7 +324,7 @@ export function RoomWindow({ race }: { race: RaceSnapshot }) {
                 )}
               </div>
             </>
-          ) : <div className="mt-8"><Results race={race} me={me} /></div>}
+          ) : <div className="mt-8">{race.teams && !race.prepareError ? <TeamResults race={race} me={me} /> : <Results race={race} me={me} />}</div>}
           {/* Stays in reach under a full room: twenty seats push the settings below the fold on a phone. */}
           <div className="sticky bottom-0 mt-auto bg-ui-practice-canvas pt-6 md:mt-7">{foot}</div>
           </div>}
