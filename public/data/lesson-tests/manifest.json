@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "52d5ba1cb30f78b7",
+  "version": "0061d7dcaa82ce74",
   "totalCount": 48,
   "books": [
     {
@@ -14,8 +14,8 @@
       "bookId": 2,
       "count": 16,
       "path": "/data/lesson-tests/book-2.json",
-      "sha256": "a10559a8706b995984a9b71ac426f8745194df14352df98ce492a491e32f2db2",
-      "bytes": 1616284
+      "sha256": "56cd769f1d10e98e3ce871a5b66304f33dea5b6a161f50e002fe6063f3318b10",
+      "bytes": 1616281
     },
     {
       "bookId": 3,
@@ -191,8 +191,8 @@
       "bookId": 2,
       "lessonId": 8,
       "path": "/data/lesson-tests/book-2/lesson08.json",
-      "sha256": "0df316809aa8a88a7a0eded6ee69f86b0e2c985ec3b58896291922e8c143c44b",
-      "bytes": 91369
+      "sha256": "4e9bb96b8dcb1f8b2dbaca808b7aabf35038cdcf2c89d361426b07b2b258d731",
+      "bytes": 91366
     },
     {
       "bookId": 2,
