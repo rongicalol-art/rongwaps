@@ -415,8 +415,8 @@ export async function fetchDialogueAlignmentPack(bookId: number): Promise<Record
 /** How a character is written the Taiwan way; null when the pack does not have it or cannot be reached. */
 export async function lookupCharacterStrokes(character: string): Promise<CharacterStrokes | null> {
   try {
-    const manifest = await getPackManifest('strokes');
-    const strokes = await loadPack<Map<string, CharacterStrokes>>('strokes', getBreakdownShard(character, manifest.shardCount!));
+    const manifest = await getPackManifest('strokes-small');
+    const strokes = await loadPack<Map<string, CharacterStrokes>>('strokes-small', getBreakdownShard(character, manifest.shardCount!));
     return strokes?.get(character) ?? null;
   } catch (error) {
     debugLogger.warn('Cache', `Stroke pack unavailable for ${character}.`, error);
