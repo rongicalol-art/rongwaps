@@ -8,7 +8,6 @@ import type { MockTestAttempt } from '../../../store/slices/mockTestSlice';
 import { useAppStore } from '../../../store/useAppStore';
 import type { LessonTestScreen as TestScreen } from '../../../utils/lesson/lessonTestPlan';
 import { ADAPTIVE_FULL, ADAPTIVE_QUICK } from '../../../utils/mockTest/adaptiveScale';
-import { AnswerDetail } from '../components/AnswerDetail';
 import { TestWords } from '../components/ChineseText';
 import { PartIntro } from '../components/PartIntro';
 import { QuestionBody } from '../components/QuestionBody';
@@ -18,7 +17,6 @@ import { TestLookup } from '../components/TestLookup';
 import { useTestAudioPreparation } from '../hooks/useTestAudioPreparation';
 import { testRecordings, turnGapMs } from '../testAudioSequence';
 import { itemPictureUrls } from '../testPictures';
-import { hasTestScript } from '../testScript';
 import { AnswerTimer, AnswerTimerDock } from './AnswerTimer';
 import { MockTestScore } from './MockTestScore';
 import { mockTestTitle } from './mockTestText';
@@ -202,6 +200,7 @@ export function MockTestScreen({ data, attempt, onClose }: MockTestScreenProps) 
 
   const intro = run.stage === 'intro';
   const fixQuestions = item.questions.filter((question) => screen.questionIds.includes(question.id));
+  const firstNumber = (numbers[run.screens.findIndex((entry) => entry.itemId === screen.itemId)] ?? 0) + 1;
   const correct = fixQuestions.every((question) => answers[question.id] === question.key);
   const checked = isFix && run.fix.checked;
   const barShown = isFix && (checked || ready);
@@ -234,7 +233,7 @@ export function MockTestScreen({ data, attempt, onClose }: MockTestScreenProps) 
             turnGap={origin ? turnGapMs(origin) : undefined}
             audioReady={audioReady}
             script={script}
-            firstNumber={(numbers[run.screens.findIndex((entry) => entry.itemId === screen.itemId)] ?? 0) + 1}
+            firstNumber={firstNumber}
             onAnswer={isFix ? run.fix.answer : answerNow}
             scriptOpen={scriptOpen}
             onCloseScript={() => setScriptOpen(false)}
@@ -246,14 +245,20 @@ export function MockTestScreen({ data, attempt, onClose }: MockTestScreenProps) 
       {intro ? null : isFix ? (
         <FeedbackBottomBar
           status={checked ? (correct ? 'correct' : 'wrong') : 'idle'}
-          detail={checked ? <AnswerDetail item={item} questions={fixQuestions} script={script} /> : undefined}
+          showResultLabel={false}
+          detail={checked && fixQuestions.map((question) => (
+            <p key={question.id} className="text-base font-extrabold leading-snug text-ui-ink-strong">
+              {fixQuestions.length > 1 && `${firstNumber + item.questions.indexOf(question)}. `}
+              {question.why}
+            </p>
+          ))}
           onCheck={run.fix.check}
           isCheckDisabled={!ready}
           onContinue={run.continueFix}
           keyboardShortcutDisabled={scriptOpen || lookingUp}
           layout="wide"
           barRef={barRef}
-          secondaryAction={checked && hasTestScript(item) ? { label: 'Script', icon: 'script', onPress: () => setScriptOpen(true) } : undefined}
+          secondaryAction={checked ? { label: 'Script', icon: 'script', onPress: () => setScriptOpen(true) } : undefined}
         />
       ) : mayGoOn ? (
         <TestDock
