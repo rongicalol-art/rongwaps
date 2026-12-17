@@ -1,13 +1,10 @@
 import { debugLogger } from '../../../utils/debug/debugLogger';
 import React, { useRef, useEffect, useState } from 'react';
-import type HanziWriterType from 'hanzi-writer';
 import { useReducedMotion } from 'motion/react';
 import { DESIGN_TOKENS } from '../../../data/designTokens';
 import { loadHanziCharacterData } from '../../../services/contentAssetService';
 import { resolveDesignTokenColor } from '../../../utils/browser/resolveDesignTokenColor';
-
-type HanziWriterModule = typeof HanziWriterType;
-type HanziWriterInstance = ReturnType<HanziWriterModule['create']>;
+import { createStrokeWriter, type StrokeWriterHandle } from '../../../utils/browser/strokeWriter';
 
 interface StrokeOrderBoxProps {
   char: string;
@@ -18,7 +15,7 @@ interface StrokeOrderBoxProps {
 
 export function StrokeOrderBox({ char, size = 140, accentHex = DESIGN_TOKENS.color.brand.primary, className = '' }: StrokeOrderBoxProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const writerRef = useRef<HanziWriterInstance | null>(null);
+  const writerRef = useRef<StrokeWriterHandle | null>(null);
   const reduceMotion = useReducedMotion();
   const [strokeDataFailed, setStrokeDataFailed] = useState(false);
 
@@ -35,7 +32,7 @@ export function StrokeOrderBox({ char, size = 140, accentHex = DESIGN_TOKENS.col
       .then(({ default: HanziWriter }) => {
         if (canceled || !container) return;
         container.innerHTML = '';
-        const writer = HanziWriter.create(container, char, {
+        const handle = createStrokeWriter(HanziWriter, container, char, {
           renderer: 'svg',
           width: size,
           height: size,
@@ -59,8 +56,8 @@ export function StrokeOrderBox({ char, size = 140, accentHex = DESIGN_TOKENS.col
               });
           },
         });
-        writerRef.current = writer;
-        if (!reduceMotion) writer.loopCharacterAnimation();
+        writerRef.current = handle;
+        if (!reduceMotion) handle.writer.loopCharacterAnimation();
       })
       .catch((error) => {
         debugLogger.error('App', 'Failed to load hanzi-writer module', error);
@@ -69,10 +66,9 @@ export function StrokeOrderBox({ char, size = 140, accentHex = DESIGN_TOKENS.col
 
     return () => {
       canceled = true;
-      if (writerRef.current) {
-        writerRef.current.cancelQuiz();
-        writerRef.current = null;
-      }
+      // The looping animation and the writer's document listeners outlive the sheet unless released.
+      writerRef.current?.release();
+      writerRef.current = null;
       if (container) {
         container.innerHTML = '';
       }
@@ -86,7 +82,7 @@ export function StrokeOrderBox({ char, size = 140, accentHex = DESIGN_TOKENS.col
        disabled={strokeDataFailed}
        className={`relative overflow-hidden rounded-feature transition-transform active:scale-95 focus-ring disabled:cursor-default disabled:active:scale-100 ${className}`}
        style={{ width: size, height: size }}
-       onClick={() => writerRef.current?.loopCharacterAnimation?.()}
+       onClick={() => writerRef.current?.writer.loopCharacterAnimation()}
      >
         <div
           ref={containerRef}

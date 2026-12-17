@@ -1,10 +1,11 @@
 import { DurableObject } from 'cloudflare:workers';
-import { advanceRace, applyRaceAction, DISCONNECT_GRACE_MS, enterRace, normalizeQuizTypes, parseRaceAction, raceTally, socialColor, summarizeRoom, type RaceRoomState, type RaceTally, type RaceSnapshot } from '../shared/quizRace';
+import { advanceRace, applyRaceAction, DISCONNECT_GRACE_MS, enterRace, normalizeQuizTypes, parseRaceAction, raceTally, socialColor, socialImage, summarizeRoom, COUNTS_PROTOCOL, type RaceCounts, type RaceRoomState, type RaceTally, type RaceSnapshot } from '../shared/quizRace';
 import { CHAT_KEEP, CHAT_TTL_MS, DAILY_LIMIT_ERROR, GLOBAL_CHAT, SOCIAL_FRAME_BYTES, chatDailyFull, chatText, nextChatRate, mentionIds, type ChatMessage, type ChatRate, type PartyChatServerMessage, type MentionNotice } from '../shared/lobby';
 import { maskChat } from '../shared/nameFilter';
 import { SOCIAL_BANNED_ERROR, SOCIAL_PAUSED_ERROR, socialBanned, socialPaused } from './access';
 
-type Attachment = { userId: string; activeAt: number; tokens: number; updatedAt: number; authUntil: number };
+/** `counts`: this app version reads answer-count frames; older ones get the whole room instead. */
+type Attachment = { userId: string; activeAt: number; tokens: number; updatedAt: number; authUntil: number; counts?: boolean };
 const STALE_MS = 90_000;
 const LISTING_RETRY_MS = 5000;
 const LISTING_RETENTION_MS = 35 * 60_000; // The Lobby discards older listings even during a prolonged outage.
@@ -12,6 +13,8 @@ const LISTING_RETENTION_MS = 35 * 60_000; // The Lobby discards older listings e
 const PROGRESS_SAVE_MS = 10_000;
 /** Block pairs among the players, asked of the Lobby at most this often (party chat skips them). */
 const PAIRS_REUSE_MS = 30_000;
+/** Answer counts go out at once, then at most this often: twenty players answering stay a couple of small frames a second. */
+const COUNTS_MS = 500;
 export const newSeed = () => crypto.randomUUID().slice(0, 8);
 
 /**
@@ -25,6 +28,10 @@ export class GameRoom extends DurableObject<Env> {
   private savedAt = 0;
   private pendingSave: ReturnType<typeof setTimeout> | null = null;
   private pairs: { key: string; at: number; pairs: Set<string> } | null = null;
+  /** Players whose new answer counts have not gone out yet. */
+  private moved = new Set<string>();
+  private countsTimer: ReturnType<typeof setTimeout> | null = null;
+  private countsAt = 0;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -138,9 +145,29 @@ export class GameRoom extends DurableObject<Env> {
     return pairs;
   }
 
-  private chatHistory(viewer: string, pairs: Set<string>): ChatMessage[] {
+  /** A line shows its writer's current photo while they're in the room: the link saved with it expires after an hour. */
+  private chatHistory(room: RaceRoomState, viewer: string, pairs: Set<string>): ChatMessage[] {
+    const seated = new Map(room.players.filter(player => !player.left).map(player => [player.id, player.image]));
     return this.ctx.storage.sql.exec<{ id: number; data: string }>('SELECT id,data FROM room_chat WHERE ts>=? ORDER BY id DESC LIMIT ?', Date.now() - CHAT_TTL_MS, CHAT_KEEP)
-      .toArray().reverse().map(row => ({ ...JSON.parse(row.data) as ChatMessage, id: row.id })).filter(line => !pairs.has(`${viewer}|${line.u}`));
+      .toArray().reverse().map(row => {
+        const { i: saved, ...line } = JSON.parse(row.data) as ChatMessage;
+        const image = seated.has(line.u) ? seated.get(line.u) : saved;
+        return { ...line, ...(image ? { i: image } : {}), id: row.id };
+      }).filter(line => !pairs.has(`${viewer}|${line.u}`));
+  }
+
+  /**
+   * A player's app sends its own photo link again before the signed link expires (an hour), so seats, the room
+   * listing and party chat keep showing it. Only an upload in the player's own folder, or none; anything else is ignored.
+   */
+  private photo(room: RaceRoomState, userId: string, data: Record<string, unknown>): boolean {
+    if (data.type !== 'photo') return false;
+    const player = room.players.find(entry => entry.id === userId && !entry.left);
+    const image = data.image === undefined ? undefined : socialImage(data.image, this.env.SUPABASE_URL, 'avatar', { uid: userId });
+    if (!player || (data.image !== undefined && !image) || player.image === image) return true;
+    player.image = image;
+    this.commit(room);
+    return true;
   }
 
   private async chat(room: RaceRoomState, userId: string, data: Record<string, unknown>, now: number): Promise<boolean> {
@@ -202,10 +229,41 @@ export class GameRoom extends DurableObject<Env> {
     await this.schedule(room);
   }
 
+  private stateFrame(room: RaceRoomState) {
+    return JSON.stringify({ type: 'state', state: { ...room, serverTime: Date.now(), connected: this.connections() } satisfies RaceSnapshot });
+  }
+
   private broadcast(room: RaceRoomState) {
-    const frame = JSON.stringify({ type: 'state', state: { ...room, serverTime: Date.now(), connected: this.connections() } satisfies RaceSnapshot });
+    // The whole room carries every count: nothing is left to send.
+    this.moved.clear();
+    if (this.countsTimer) { clearTimeout(this.countsTimer); this.countsTimer = null; }
+    const frame = this.stateFrame(room);
     for (const socket of this.sockets()) {
       try { socket.send(frame); } catch { socket.close(1011, 'Reconnect to restore the room.'); }
+    }
+  }
+
+  /** A plain answer: keep the room (written within 10 s) and send only that player's counts, merged with others'. */
+  private commitCounts(room: RaceRoomState, userId: string) {
+    this.saveRoom(room, false);
+    this.moved.add(userId);
+    const wait = this.countsAt + COUNTS_MS - Date.now();
+    if (wait <= 0) this.sendCounts();
+    else this.countsTimer ??= setTimeout(() => { this.countsTimer = null; this.sendCounts(); }, wait);
+  }
+
+  private sendCounts() {
+    if (this.countsTimer) { clearTimeout(this.countsTimer); this.countsTimer = null; }
+    const room = this.read();
+    const players = (room?.players ?? []).filter(player => this.moved.has(player.id)).map(player => [player.id, player.answered, player.correct, player.total] satisfies RaceCounts['players'][number]);
+    this.moved.clear();
+    if (!room || !players.length) return;
+    this.countsAt = Date.now();
+    const counts = JSON.stringify({ type: 'counts', round: room.round, players } satisfies RaceCounts);
+    let state: string | null = null;
+    for (const socket of this.sockets()) {
+      try { socket.send((socket.deserializeAttachment() as Attachment).counts ? counts : state ??= this.stateFrame(room)); }
+      catch { socket.close(1011, 'Reconnect to restore the room.'); }
     }
   }
 
@@ -360,10 +418,10 @@ export class GameRoom extends DurableObject<Env> {
     for (const old of this.sockets()) if ((old.deserializeAttachment() as Attachment).userId === entry.user_id) old.close(4001, 'Opened in another tab.');
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server);
-    server.serializeAttachment({ userId: entry.user_id, activeAt: Date.now(), tokens: 20, updatedAt: Date.now(), authUntil: entry.auth_until } satisfies Attachment);
+    server.serializeAttachment({ userId: entry.user_id, activeAt: Date.now(), tokens: 20, updatedAt: Date.now(), authUntil: entry.auth_until, ...(protocols.includes(COUNTS_PROTOCOL) ? { counts: true } : {}) } satisfies Attachment);
     player.disconnectedAt = null;
     this.commit(current);
-    server.send(JSON.stringify({ type: 'chat-history', code: current.code, messages: this.chatHistory(entry.user_id, await this.blockPairs(current)) } satisfies PartyChatServerMessage));
+    server.send(JSON.stringify({ type: 'chat-history', code: current.code, messages: this.chatHistory(current, entry.user_id, await this.blockPairs(current)) } satisfies PartyChatServerMessage));
     await this.schedule(current);
     return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': 'quiz-race' } });
   }
@@ -389,13 +447,21 @@ export class GameRoom extends DurableObject<Env> {
         if (JSON.stringify(room) !== before) this.commit(room);
         if (await this.chat(room, att.userId, data as Record<string, unknown>, now)) return;
       }
+      if (data && typeof data === 'object' && this.photo(room, att.userId, data as Record<string, unknown>)) return;
       const action = parseRaceAction(data);
       if (action.type === 'leave') { await this.exit(att.userId); return; }
       const before = JSON.stringify(room);
       const phase = room.phase;
       const finished = room.players.filter(player => player.finishedAt !== null).length;
       this.sweep(room, now);
+      const swept = JSON.stringify(room);
+      const seated = room.players.filter(player => !player.left).map(player => player.id);
       applyRaceAction(room, att.userId, action, now, newSeed);
+      if (action.type === 'start') {
+        // Offline players were left out of the round: free their accounts for another room.
+        const racing = new Set(room.players.map(player => player.id));
+        for (const id of seated) if (!racing.has(id)) this.ctx.waitUntil(this.env.ROOMS.getByName(`limit:${id}`).releaseRoom(room.code));
+      }
       if (action.type === 'remove') {
         // Close the removed player's connection before the new state goes out; their seat is gone for good.
         this.ctx.storage.sql.exec('DELETE FROM tickets WHERE user_id=?', action.id);
@@ -408,7 +474,10 @@ export class GameRoom extends DurableObject<Env> {
       if (JSON.stringify(room) !== before) {
         const listing = action.type !== 'progress' || phase !== room.phase;
         // A finish (place awarded) is written at once; plain answer counts may wait.
-        this.commit(room, listing, listing || room.players.filter(player => player.finishedAt !== null).length !== finished);
+        const placed = room.players.filter(player => player.finishedAt !== null).length !== finished;
+        // Counts alone go out small. Anything else in the same step (a seat lost, a finish) sends the whole room.
+        if (!listing && !placed && swept === before) this.commitCounts(room, att.userId);
+        else this.commit(room, listing, listing || placed);
         await this.schedule(room);
       }
     } catch (error) {

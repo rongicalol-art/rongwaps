@@ -11,6 +11,7 @@ const DESCRIPTIONS = {
   'home-screen': 'On iPhone, add the app to your Home Screen first (see App below), then turn this on there.',
   blocked: 'Notifications are blocked. Allow them in your browser’s site settings to turn this on.',
 } as const;
+const FAILED = 'Reminders didn’t turn on. Check your connection and try again.';
 const HOUR_OPTIONS = REMINDER_HOURS.map((hour) => ({ value: String(hour), label: reminderHourLabel(hour) }));
 
 /** Settings → Reminders: this device's evening study reminder and its time. Left out where Web Push can't work. */
@@ -19,7 +20,8 @@ export function StudyReminderSettings() {
   const { on, hour } = useAppStore((state) => state.studyReminder);
   const setStudyReminder = useAppStore((state) => state.setStudyReminder);
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // Why turning on didn't work, read out: the row's own text changes silently.
+  const [problem, setProblem] = useState('');
   const [, setLoaded] = useState(false);
   useEffect(() => { void loadReminderSetup().then(() => setLoaded(true)); }, []);
   // Read on every render: the learner may have changed notifications in the browser since.
@@ -29,7 +31,7 @@ export function StudyReminderSettings() {
 
   const toggle = () => {
     if (busy) return;
-    setFailed(false);
+    setProblem('');
     setBusy(true);
     if (on) {
       setStudyReminder({ on: false });
@@ -39,7 +41,7 @@ export function StudyReminderSettings() {
     // The permission question first, straight from the tap (Safari asks only then).
     void turnOnReminders(() => currentReminderDraft()).then((outcome) => {
       if (outcome === 'on') setStudyReminder({ on: true, asked: true, sentFor: null });
-      else if (outcome === 'failed') setFailed(true);
+      else setProblem(outcome === 'failed' ? FAILED : DESCRIPTIONS.blocked);
     }).finally(() => setBusy(false));
   };
 
@@ -47,12 +49,15 @@ export function StudyReminderSettings() {
     <SettingsPageSection title="Reminders">
       <SettingsToggleRow
         checked={on && ready}
-        disabled={!ready || busy}
+        // Not disabled while busy: a disabled button drops keyboard focus mid-tap. toggle() ignores taps meanwhile.
+        disabled={!ready}
+        aria-busy={busy || undefined}
         onClick={toggle}
         label="Study reminder"
-        description={failed ? 'Reminders didn’t turn on. Check your connection and try again.' : DESCRIPTIONS[support]}
+        description={problem === FAILED ? FAILED : DESCRIPTIONS[support]}
         className="border-b-0"
       />
+      <p role="status" className="sr-only">{problem}</p>
       {on && ready && (
         <div className="px-2 pt-2">
           <SettingsDropdownPicker

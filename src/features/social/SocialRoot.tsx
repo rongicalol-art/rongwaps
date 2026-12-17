@@ -5,7 +5,7 @@ import type { ActivityType } from '../../types/models';
 import { InviteToast, CheerToast, MentionToast } from './components/SocialToasts';
 import { ChallengePanel, PeoplePanel } from './components/SocialPanels';
 import { RoomWindow } from './components/RoomWindow';
-import { joinRace, leaveRace, restoreRace, setRaceLauncher } from './raceController';
+import { joinRace, leaveRace, restoreRace, setRaceLauncher, setRacePhoto } from './raceController';
 import { useSocialIdentity, useSocialLifecycle } from './useSocialLifecycle';
 import { Avatar, Drawer } from '../../lib/widgets';
 import { CHAT_TTL_MS } from '../../../shared/lobby';
@@ -44,6 +44,8 @@ export default function SocialRoot({ setActiveActivity, startRaceQuiz }: { setAc
     }, delay);
     return () => clearTimeout(timer);
   }, [mentions]);
+  // Each renewed photo link reaches the room too: the one it got on joining expires after an hour.
+  useEffect(() => { setRacePhoto(identity.image); }, [identity.image]);
   const lifecycle = useRef({ version: 0 });
   const account = useRef(userId);
 

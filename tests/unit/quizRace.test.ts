@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { advanceRace, applyRaceAction, DISCONNECT_GRACE_MS, enterRace, newRaceRoom, parseRaceAction, parseSelection, raceTally, REVIEW_GRACE_MS, socialImage, summarizeRoom } from '../../shared/quizRace';
+import { advanceRace, applyRaceAction, applyRaceCounts, CONNECT_GRACE_MS, DISCONNECT_GRACE_MS, MAX_PLAYERS, enterRace, newRaceRoom, parseRaceAction, parseSelection, raceTally, REVIEW_GRACE_MS, socialImage, summarizeRoom } from '../../shared/quizRace';
 import { chatText, nextChatRate, parseLobbyMessage, type ChatRate } from '../../shared/lobby';
 import { RACE_TYPES } from '../../shared/quizRace';
 import type { QuizTypeId } from '../../src/utils/vocabulary/quizDirector';
@@ -349,10 +349,43 @@ test('a race uses one of Books 1–3; older frames default to Book 1', () => {
   assert.throws(() => parseSelection({ book: 5, lessons: { 1: [1] } }));
 });
 
-test('six players fit a room; the seventh is turned away', () => {
+test('twenty players fit a room; the twenty-first is turned away', () => {
   const room = newRaceRoom('ABCDEF', parseSelection({ lessons: { 1: [1] } }), false, 's', 0);
-  for (const id of ['a', 'b', 'c', 'd', 'e', 'f']) enterRace(room, id, id, 'blue', 0);
-  assert.throws(() => enterRace(room, 'g', 'g', 'blue', 0), /full/);
+  for (let index = 0; index < MAX_PLAYERS; index++) enterRace(room, `p${index}`, `P${index}`, 'blue', 0);
+  assert.equal(room.players.length, 20);
+  assert.throws(() => enterRace(room, 'late', 'Late', 'blue', 0), /full/);
+  const summary = summarizeRoom(room);
+  assert.equal(summary.count, 20, 'the listing says how many are in');
+  assert.equal(summary.players.length, 6, 'and carries only a few faces, so the Rooms list stays small');
+  assert.equal(summary.joinable, false);
+});
+
+test('the host starts without players who are offline, but never over someone still connecting', () => {
+  const room = newRaceRoom('ABCDEF', parseSelection({ lessons: { 1: [1] } }), false, 's', 0);
+  for (const id of ['a', 'b', 'c', 'd']) enterRace(room, id, id, 'blue', 0);
+  room.players[2].disconnectedAt = 10_000;
+  assert.throws(() => applyRaceAction(room, 'a', { type: 'start', round: 1 }, 10_000 + CONNECT_GRACE_MS - 1, seed), /still connecting/);
+  assert.equal(room.players.length, 4, 'a refused start changes nothing');
+  applyRaceAction(room, 'a', { type: 'start', round: 1 }, 10_000 + CONNECT_GRACE_MS, seed);
+  assert.equal(room.phase, 'preparing');
+  assert.deepEqual(room.players.map(player => player.id), ['a', 'b', 'd'], 'the offline seat is left out of the round');
+  assert.throws(() => enterRace(room, 'c', 'c', 'blue', 20_000), /already started/, 'and waits for the next round');
+});
+
+test('answer counts only grow, stay inside their round and leave finished players alone', () => {
+  const room = newRaceRoom('ABCDEF', parseSelection({ lessons: { 1: [1] } }), false, 's', 0);
+  for (const id of ['a', 'b']) enterRace(room, id, id, 'blue', 0);
+  assert.equal(applyRaceCounts(room, { round: 1, players: [['a', 3, 2, 10]] }), room, 'nothing moves before the race');
+  applyRaceAction(room, 'a', { type: 'start', round: 1 }, 1, seed);
+  for (const id of ['a', 'b']) applyRaceAction(room, id, { type: 'ready', planHash, reviewFlow: 1, round: 1 }, 2, seed);
+  const moved = applyRaceCounts(room, { round: 1, players: [['a', 3, 9, 10], ['nobody', 1, 1, 10]] });
+  assert.notEqual(moved, room, 'a change returns a new room, so the screen redraws');
+  assert.deepEqual([moved.players[0].answered, moved.players[0].correct, moved.players[0].total], [3, 3, 10], 'correct never passes answered');
+  assert.equal(room.players[0].answered, 0, 'the room passed in is not changed');
+  assert.equal(applyRaceCounts(moved, { round: 1, players: [['a', 2, 1, 10]] }), moved, 'an older frame is ignored');
+  assert.equal(applyRaceCounts(moved, { round: 2, players: [['a', 9, 9, 10]] }), moved, 'another round is ignored');
+  applyRaceAction(room, 'b', { type: 'progress', round: 1, answered: 10, total: 10, correct: 8, reviewComplete: true }, 3, seed);
+  assert.equal(applyRaceCounts(room, { round: 1, players: [['b', 10, 10, 10]] }), room, 'a finished score is final');
 });
 
 test('only the host removes players, between rounds, and a removed player cannot rejoin', () => {

@@ -3,7 +3,7 @@ import test from 'node:test';
 import { build } from 'esbuild';
 import { newRaceRoom, enterRace, type RaceSnapshot } from '../../shared/quizRace';
 
-type Handlers = { onState: (state: RaceSnapshot, userId: string) => void; onStatus: (status: string) => void; onError: (message: string) => void; onChat?: (message: import('../../shared/lobby').PartyChatServerMessage) => void };
+type Handlers = { onState: (state: RaceSnapshot, userId: string) => void; onStatus: (status: string) => void; onError: (message: string) => void; onCounts?: (counts: import('../../shared/quizRace').RaceCounts) => void; onChat?: (message: import('../../shared/lobby').PartyChatServerMessage) => void };
 type Handle = { code: string; send: (frame: unknown) => boolean; close: () => void };
 const snapshot = (round = 1): RaceSnapshot => {
   const state = newRaceRoom('ABCDEF', { book: 1, lessons: { 1: [1] }, types: [] }, true, 's', Date.now());
@@ -85,6 +85,27 @@ test('disconnect buffers only latest progress and reconnect replays it once; rem
   h.api.reportRaceProgress(3,4,2); assert.equal(sent.length,2);
   h.calls[0].handlers.onState(snapshot(2),'me');
   assert.equal(sent.length,2,'old-round progress is not sent into the rematch');
+  h.api.leaveRace();
+});
+
+test('answer counts move the bar without a whole-room update, and my own answer shows at once and is never taken back', async () => {
+  const h = await controller();
+  const opening = h.api.joinRace(identity,'ABCDEF'); await flush();
+  h.calls[0].resolve({code:'ABCDEF',send:()=>true,close:()=>{}}); await opening;
+  const race = {...snapshot(),phase:'race' as const,deadline:Date.now()+600000};
+  h.calls[0].handlers.onStatus('live'); h.calls[0].handlers.onState(race,'me');
+  const counts = (id: string) => { const player = (h.state().race as RaceSnapshot).players.find(entry => entry.id === id)!; return [player.answered, player.correct, player.total]; };
+  h.api.reportRaceProgress(2,4,1);
+  assert.deepEqual(counts('me'),[2,1,4],'my answer is on the bar before the room answers');
+  h.calls[0].handlers.onCounts?.({type:'counts',round:1,players:[['friend',3,2,4]]});
+  assert.deepEqual(counts('friend'),[3,2,4]);
+  const before = h.state().race;
+  h.calls[0].handlers.onCounts?.({type:'counts',round:1,players:[['friend',1,1,4]]});
+  h.calls[0].handlers.onCounts?.({type:'counts',round:2,players:[['friend',4,4,4]]});
+  assert.equal(h.state().race,before,'an older frame or another round changes nothing, so nothing redraws');
+  // A whole-room update that left the server before it read my answer still shows my count.
+  h.calls[0].handlers.onState({...race,connected:['me']},'me');
+  assert.deepEqual(counts('me'),[2,1,4]);
   h.api.leaveRace();
 });
 

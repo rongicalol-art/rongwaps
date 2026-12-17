@@ -48,12 +48,23 @@ export function GlobalPresenceButton() {
   return inParty ? <PartyButton /> : <PresenceButton />;
 }
 
-/** In a party the faces are the party's; the bubble still counts everything new. */
+/**
+ * In a party the faces are the party's; the bubble still counts everything new. During the race itself it is only
+ * the chat button: the bar already shows the party, and faces with "+16" beside a message count read as a mess.
+ */
 function PartyButton() {
   const me = useAppStore(state => state.socialMe);
   const players = useAppStore(state => state.race?.players);
+  const racing = useAppStore(state => state.racePlaying);
   const unread = useAppStore(unreadTotal);
   const party = (players ?? []).filter(player => !player.left && player.id !== me);
+  if (racing) return (
+    <button type="button" aria-label={`${unread > 0 ? `${unread} new ${unread === 1 ? 'message' : 'messages'}. ` : ''}Open chat.`} onClick={openSocial}
+      className="mr-1 grid h-11 w-11 place-items-center rounded-control text-ui-muted-strong outline-none transition-colors hover:bg-ui-hover focus-ring">
+      {/* New lines fill the same bubble and put the count inside it: one chat shape, never a bubble on a bubble. */}
+      {unread > 0 ? <UnreadBadge count={unread} /> : <AppIcon name="chat" size={24} />}
+    </button>
+  );
   return (
     <button type="button" aria-label={`${party.length ? `${party.length} in your party` : 'Party'}${unread > 0 ? `, ${unread} new ${unread === 1 ? 'message' : 'messages'}` : ''}. Open chat.`}
       onClick={openSocial}
@@ -92,7 +103,7 @@ function PresenceButton() {
   const label = unread > 0 ? `${unread} new ${unread === 1 ? 'message' : 'messages'}. Open chat.` : total === 0 ? 'Study together. Open chat.' : `${total} people online. Open chat.`;
   return <button type="button" aria-label={label}
     onClick={openSocial}
-    className="flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-control px-1 text-ui-muted-strong outline-none transition-colors hover:bg-ui-hover focus-ring-inline">
+    className="tap-area relative flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-control px-1 text-ui-muted-strong outline-none transition-colors hover:bg-ui-hover focus-ring-inline">
     <span className="relative flex">
     {faces.length && (total > 0 || unread > 0) ? (
       <span className="flex">

@@ -314,6 +314,8 @@ export function CardsDone({ cards, deck, wordCount, stageRef, onTone, onStart, o
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== ' ' && event.key !== 'Enter') return;
+      // Covered by another screen (the streak moment when leaving): its keys aren't ours.
+      if (rootRef.current?.closest('[inert]')) return;
       if (event.target instanceof HTMLElement && event.target.closest('button:not([aria-disabled="true"])')) return;
       event.preventDefault();
       event.stopPropagation();

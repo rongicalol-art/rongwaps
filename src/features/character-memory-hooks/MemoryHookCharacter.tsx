@@ -33,30 +33,24 @@ export interface MemoryHookCharacterProps {
   glyphClassName?: string;
   /** Extra classes for the button. */
   className?: string;
-  /** Accessible description (the name is the character); the hook text is appended once loaded. */
-  label?: string;
   /** Click action, e.g. opening the character breakdown. */
   onOpen?: (char: string) => void;
   /** Keep the popover from opening (e.g. while the card is being dragged). */
   tooltipDisabled?: boolean;
-  /** How long (ms) the pointer must rest on the character first. */
-  tooltipDelayMs?: number;
-  /** Maximum pixel pull toward the cursor. */
-  magnetStrength?: number;
-  /** Radius of the magnetic field around the character center. */
-  magnetRadius?: number;
 }
+
+/** How long (ms) the pointer must rest on the character first. */
+const TOOLTIP_DELAY_MS = 240;
+/** Maximum pixel pull toward the cursor, within this radius of the character center. */
+const MAGNET_STRENGTH = 4;
+const MAGNET_RADIUS = 90;
 
 export function MemoryHookCharacter({
   char,
   glyphClassName,
   className,
-  label,
   onOpen,
   tooltipDisabled = false,
-  tooltipDelayMs = 240,
-  magnetStrength = 4,
-  magnetRadius = 90,
 }: MemoryHookCharacterProps) {
   const reduceMotion = useReducedMotion();
   const lang = useChineseLang();
@@ -129,16 +123,16 @@ export function MemoryHookCharacter({
       const dx = event.clientX - center.x;
       const dy = event.clientY - center.y;
       const distance = Math.hypot(dx, dy);
-      if (distance > magnetRadius) {
+      if (distance > MAGNET_RADIUS) {
         if (magnetX.get() !== 0) magnetX.set(0);
         if (magnetY.get() !== 0) magnetY.set(0);
         return;
       }
       // Gentle falloff: the tug stays small over most of the field and only
       // strengthens near the character, capped far below the glyph's size.
-      const pull = Math.max(0, 1 - distance / magnetRadius) ** 1.25;
-      const offsetX = Math.min(Math.abs(dx * pull), magnetStrength) * Math.sign(dx);
-      const offsetY = Math.min(Math.abs(dy * pull), magnetStrength) * Math.sign(dy);
+      const pull = Math.max(0, 1 - distance / MAGNET_RADIUS) ** 1.25;
+      const offsetX = Math.min(Math.abs(dx * pull), MAGNET_STRENGTH) * Math.sign(dx);
+      const offsetY = Math.min(Math.abs(dy * pull), MAGNET_STRENGTH) * Math.sign(dy);
       magnetX.set(offsetX);
       magnetY.set(offsetY);
     };
@@ -148,7 +142,7 @@ export function MemoryHookCharacter({
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('resize', invalidateCenter);
     };
-  }, [hoverCapable, reduceMotion, tooltipDisabled, magnetRadius, magnetStrength, magnetX, magnetY]);
+  }, [hoverCapable, reduceMotion, tooltipDisabled, magnetX, magnetY]);
 
   const showTooltipNow = () => {
     updateAnchor();
@@ -168,7 +162,7 @@ export function MemoryHookCharacter({
     openTimer.current = window.setTimeout(() => {
       openTimer.current = null;
       showTooltipNow();
-    }, tooltipDelayMs);
+    }, TOOLTIP_DELAY_MS);
   };
 
   const disarm = () => {
@@ -203,9 +197,10 @@ export function MemoryHookCharacter({
     };
   }, [showTooltip, tooltipDisabled, updateAnchor]);
 
-  const accessibleBase = label ?? 'Open character breakdown';
   const accessibleDescription =
-    hookLoaded && hook ? `${accessibleBase}. Memory hook: ${hook.replace(/\*\*/g, '')}` : accessibleBase;
+    hookLoaded && hook
+      ? `Open character breakdown. Memory hook: ${hook.replace(/\*\*/g, '')}`
+      : 'Open character breakdown';
 
   return (
     <button
