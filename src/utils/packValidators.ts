@@ -16,6 +16,8 @@ export interface GenericContentManifest {
   shards?: Array<{ shard: number; count: number; path: string; sha256?: string; bytes?: number }>;
   /** Lesson tests only: one file per lesson, so a lesson window loads its own test and not the whole book's. */
   lessons?: Array<{ bookId: number; lessonId: number; path: string; sha256?: string; bytes?: number }>;
+  /** Stroke characters only: every character with its own file, in one string. */
+  characters?: string;
 }
 
 export interface MemoryHookPackItem {
@@ -50,6 +52,7 @@ export type ContentPackKind =
   | 'dictionary-examples'
   | 'dictionary-usage'
   | 'strokes'
+  | 'stroke-chars'
   | 'lesson-tests'
   | 'lesson-test';
 
@@ -464,11 +467,28 @@ export interface StrokePack {
   items: Record<string, CharacterStrokes>;
 }
 
+/** One character's file (public/data/strokes/chars/): its own name, so the file matches the address. */
+export interface StrokeCharFile extends CharacterStrokes {
+  schemaVersion: number;
+  char: string;
+}
+
+/** A character's file name in public/data/strokes/chars/: its code point in hex (說 → 8aaa.json). */
+export const strokeCharFile = (char: string) => `${char.codePointAt(0)!.toString(16)}.json`;
+
+const isCharacterStrokes = (item: Partial<CharacterStrokes> | undefined): item is CharacterStrokes => (
+  Array.isArray(item?.strokes) && item.strokes.length > 0
+  && Array.isArray(item.medians) && item.medians.length === item.strokes.length
+);
+
+export function isValidStrokeCharFile(file: unknown, codePoint: number): file is StrokeCharFile {
+  const candidate = file as Partial<StrokeCharFile> | null;
+  return Boolean(candidate) && candidate!.schemaVersion === 1 && typeof candidate!.char === 'string'
+    && [...candidate!.char].length === 1 && candidate!.char.codePointAt(0) === codePoint && isCharacterStrokes(candidate!);
+}
+
 export function isValidStrokePack(pack: unknown, shard: number, expectedCount: number): pack is StrokePack {
-  return isShardRecordPack<CharacterStrokes | undefined>(pack, shard, expectedCount, (item) => (
-    Array.isArray(item?.strokes) && item.strokes.length > 0
-    && Array.isArray(item.medians) && item.medians.length === item.strokes.length
-  ));
+  return isShardRecordPack<CharacterStrokes | undefined>(pack, shard, expectedCount, isCharacterStrokes);
 }
 
 export function pronunciationPackToIndex(pack: PronunciationPack): ReadingsIndex {

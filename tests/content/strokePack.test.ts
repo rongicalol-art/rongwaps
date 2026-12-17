@@ -56,3 +56,21 @@ test('stroke pack: Taiwan forms and directions', () => {
   assert.equal(pack.get('草')!.strokes.length, 10, '艹 has four strokes');
   for (const char of '嚐溼汙') assert.ok(pack.has(char));
 });
+
+test('stroke pack: one file per character, the same data as the shards', () => {
+  const chars = readJson<GenericContentManifest>('public/data/strokes/chars/manifest.json');
+  const charConfig = PACK_CONFIGS['stroke-chars'];
+  assert.equal(charConfig.validateManifest(chars), true);
+  const parts = charConfig.getParts(chars);
+  assert.deepEqual(parts.map((part) => String.fromCodePoint(part.key)).sort(), [...pack.keys()].sort());
+  const hashes: string[] = [];
+  for (const part of parts) {
+    const text = readFileSync(`public${part.path}`, 'utf8');
+    hashes.push(createHash('sha256').update(text).digest('hex'));
+    const file = JSON.parse(text);
+    assert.equal(charConfig.validatePack(file, part, chars), true, part.path);
+    assert.deepEqual(charConfig.transform!(file), pack.get(String.fromCodePoint(part.key)), part.path);
+  }
+  // The files share the manifest's version, so a changed file changes every address.
+  assert.equal(createHash('sha256').update(hashes.join('')).digest('hex'), chars.version);
+});

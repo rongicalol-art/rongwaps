@@ -2,6 +2,7 @@ import { validStudyPack, decodeStudyPack, type StudyPack } from '../utils/vocabu
 import { FLASHCARD_EXTRAS_SHARDS, flashcardExtrasShard, isValidFlashcardExtrasRow, type FlashcardExtrasRow } from '../utils/vocabulary/flashcardExtrasPack';
 import type { DBCharacterBreakdown } from '../types/database';
 import { DICTIONARY_SHARD_COUNT, getDictionaryShard } from '../utils/vocabulary/dictionaryShard';
+import type { PackPart } from './packLoader';
 import {
   type ContentPackKind,
   type PackConfig,
@@ -30,12 +31,29 @@ import {
   type DictionaryUsagePack,
   isValidStrokePack,
   type StrokePack,
+  isValidStrokeCharFile,
+  type StrokeCharFile,
+  strokeCharFile,
+  type GenericContentManifest,
   pronunciationPackToIndex,
   type PronunciationPack,
   levelPackToIndex,
   type LevelPack,
   packItemsToMnemonicMap,
 } from '../utils/packValidators';
+
+const charParts = new WeakMap<GenericContentManifest, PackPart[]>();
+/** The listed characters as parts keyed by code point, worked out once per manifest (each lookup searches them). */
+function strokeCharParts(manifest: GenericContentManifest): PackPart[] {
+  let parts = charParts.get(manifest);
+  if (!parts) {
+    parts = [...(manifest.characters ?? '')].map((char) => ({
+      key: char.codePointAt(0)!, path: `/data/strokes/chars/${strokeCharFile(char)}`, count: 1, sha256: manifest.version,
+    }));
+    charParts.set(manifest, parts);
+  }
+  return parts;
+}
 
 export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>> = {
   study: {
@@ -272,6 +290,24 @@ export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>>
     getParts: getShardParts,
     validatePack: (pack, part) => isValidStrokePack(pack, part.key, part.count),
     transform: (pack) => new Map(Object.entries((pack as StrokePack).items)),
+  },
+  // One file per character: the writing screen downloads only the characters it shows. `strokes` above is kept for
+  // app versions from before this (scripts/strokes/buildStrokePack.ts).
+  'stroke-chars': {
+    namespace: 'stroke-chars',
+    manifestPath: '/data/strokes/chars/manifest.json',
+    manifestLabel: 'stroke characters manifest',
+    partPathPrefix: '/data/strokes/chars/',
+    maxCachedParts: 64,
+    partLabel: (codePoint) => `strokes for ${String.fromCodePoint(codePoint)}`,
+    validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && m.version.length >= 16
+      && typeof m.characters === 'string' && [...m.characters].length === m.totalCount,
+    getParts: strokeCharParts,
+    validatePack: (pack, part) => isValidStrokeCharFile(pack, part.key),
+    transform: (pack) => {
+      const { strokes, medians } = pack as StrokeCharFile;
+      return { strokes, medians };
+    },
   },
   'dictionary-examples': {
     namespace: 'dictionary-examples',

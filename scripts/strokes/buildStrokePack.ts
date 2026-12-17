@@ -1,6 +1,12 @@
 /**
  * `npm run strokes:pack` builds public/data/strokes/: how every course character is written, the Taiwan way.
  *
+ * Two layouts of the same data:
+ *   - chars/: one small file per character (`chars/<code point in hex>.json`) and a manifest listing the characters.
+ *     The writing screen fetches only the characters it shows (about 1.4 kB each, gzipped).
+ *   - shard-*.json + manifest.json: 256 shards of about 11 characters (15 kB each). Kept for app versions from before
+ *     chars/ (open tabs, saved copies); remove once those are gone (expand, then contract).
+ *
  * Two open sets, both under the Arphic Public License, in hanzi-writer's format:
  *   - AnimCJK's Taiwan set (graphicsZhHant.txt): the forms, stroke order and directions taught in Taiwan. Always wins.
  *   - hanzi-writer-data (mainland forms): only for characters AnimCJK does not have, and simplified ones.
@@ -11,7 +17,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { getBreakdownShard } from '../../src/utils/packValidators';
+import { getBreakdownShard, strokeCharFile } from '../../src/utils/packValidators';
 
 const ANIMCJK = {
   url: 'https://raw.githubusercontent.com/parsimonhi/animCJK/5bcfadee2ecdea8f87bea22fef6985017b116191/graphicsZhHant.txt',
@@ -89,6 +95,20 @@ const entries = shards.map((items, shard) => {
   return { shard, count: Object.keys(items).length, path: `/data/strokes/${name}`, sha256: hash(text), bytes: Buffer.byteLength(text) };
 });
 const totalCount = entries.reduce((sum, entry) => sum + entry.count, 0);
+
+// One file per character. They share one version (the manifest's), which a rebuild changes for all of them.
+mkdirSync(resolve(OUT, 'chars'), { recursive: true });
+const characters = shards.flatMap((items) => Object.keys(items)).sort();
+const charHashes: string[] = [];
+for (const char of characters) {
+  const data = shards[getBreakdownShard(char, SHARD_COUNT)][char];
+  const text = `${JSON.stringify({ schemaVersion: 1, char, ...data })}\n`;
+  writeFileSync(resolve(OUT, 'chars', strokeCharFile(char)), text);
+  charHashes.push(hash(text));
+}
+writeFileSync(resolve(OUT, 'chars', 'manifest.json'), `${JSON.stringify({
+  schemaVersion: 1, version: hash(charHashes.join('')), totalCount: characters.length, characters: characters.join(''),
+})}\n`);
 writeFileSync(resolve(OUT, 'manifest.json'), `${JSON.stringify({
   schemaVersion: 1,
   version: hash(entries.map((entry) => entry.sha256).join('')).slice(0, 16),
