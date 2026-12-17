@@ -19,7 +19,8 @@ export function streakReminderOffer(): StreakReminderOffer | null {
       useAppStore.getState().setStudyReminder({ asked: true });
       const outcome = await result;
       if (outcome === 'on') useAppStore.getState().setStudyReminder({ on: true, sentFor: null });
-      return outcome;
+      // The streak's own line ("You can try again in Settings") fits a closed question too.
+      return outcome === 'dismissed' ? 'failed' : outcome;
     },
     decline: () => useAppStore.getState().setStudyReminder({ asked: true }),
   };

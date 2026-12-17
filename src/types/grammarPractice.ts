@@ -167,6 +167,16 @@ export interface SlotBuildItem extends PracticeItemBase {
    */
   free?: boolean;
   successNote?: string;
+  /**
+   * The answer is someone's age today (N歲多), worked out from this birth date (YYYY-MM-DD) when the
+   * item shows, so it stays right every year (`withLiveAge`). The authored slot, tiles and notes hold one year's answer.
+   */
+  liveAge?: { born: string };
+  /**
+   * The right fillings, slot id → tile, when the slots' answers can't be mixed freely
+   * (父母讓他決定 or 讓他自己決定, never 父母他自己決定). Each slot still lists every tile it may take.
+   */
+  solutions?: Array<Record<string, string>>;
 }
 
 export interface ReelOption extends PracticeTile, Partial<PracticePlace> {

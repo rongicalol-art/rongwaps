@@ -105,6 +105,7 @@ export function slotBuildSolutions(item: SlotBuildItem): Array<Record<string, st
       .map((slot) => ({ ...filled, [slot.id]: word }))), [{}]);
     return [...new Map(all.map((solution) => [JSON.stringify(Object.entries(solution).sort()), solution])).values()];
   }
+  if (item.solutions) return item.solutions;
   const owned = (answer: string) => item.tiles.filter((tile) => tile.traditional === answer).length;
   return practiceSlots(item).reduce<Array<Record<string, string>>>(
     (partial, slot) => partial.flatMap((filled) => slot.answers

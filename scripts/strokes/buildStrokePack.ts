@@ -1,6 +1,14 @@
 /**
  * `npm run strokes:pack` builds public/data/strokes/: how every course character is written, the Taiwan way.
  *
+ * Two layouts of the same data, split by code point:
+ *   - small/: 1024 shards of about 3 characters (4 kB gzipped). The writing screen downloads one per character it
+ *     shows, so a 10-word session fetches about 80 kB instead of 250. One version for all of them, so the manifest
+ *     stays small. More files would be smaller still, but local `wrangler dev` (the journeys) fails with
+ *     `spawn EBADF` once the build passes about 10,000 files, and every file here has a .br copy in the build.
+ *   - shard-*.json + manifest.json: 256 shards of about 11 characters (15 kB each). Kept for app versions from before
+ *     small/ (open tabs, saved copies); remove once those are gone (expand, then contract).
+ *
  * Two open sets, both under the Arphic Public License, in hanzi-writer's format:
  *   - AnimCJK's Taiwan set (graphicsZhHant.txt): the forms, stroke order and directions taught in Taiwan. Always wins.
  *   - hanzi-writer-data (mainland forms): only for characters AnimCJK does not have, and simplified ones.
@@ -11,7 +19,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { getBreakdownShard } from '../../src/utils/packValidators';
+import { getBreakdownShard, smallStrokeShardFile } from '../../src/utils/packValidators';
 
 const ANIMCJK = {
   url: 'https://raw.githubusercontent.com/parsimonhi/animCJK/5bcfadee2ecdea8f87bea22fef6985017b116191/graphicsZhHant.txt',
@@ -24,6 +32,7 @@ const HANZI_WRITER = {
 const CACHE = resolve('output/strokes-sources');
 const OUT = resolve('public/data/strokes');
 const SHARD_COUNT = 256;
+const SMALL_SHARD_COUNT = 1024;
 const HANZI = /\p{Script=Han}/u;
 
 interface Strokes { strokes: string[]; medians: number[][][] }
@@ -89,6 +98,19 @@ const entries = shards.map((items, shard) => {
   return { shard, count: Object.keys(items).length, path: `/data/strokes/${name}`, sha256: hash(text), bytes: Buffer.byteLength(text) };
 });
 const totalCount = entries.reduce((sum, entry) => sum + entry.count, 0);
+
+const small: Array<Record<string, Strokes>> = Array.from({ length: SMALL_SHARD_COUNT }, () => ({}));
+for (const items of shards) for (const [char, data] of Object.entries(items)) small[getBreakdownShard(char, SMALL_SHARD_COUNT)][char] = data;
+mkdirSync(resolve(OUT, 'small'), { recursive: true });
+const smallHashes = small.map((items, shard) => {
+  const text = `${JSON.stringify({ schemaVersion: 1, shard, count: Object.keys(items).length, items })}\n`;
+  writeFileSync(resolve(OUT, 'small', smallStrokeShardFile(shard)), text);
+  return hash(text);
+});
+writeFileSync(resolve(OUT, 'small', 'manifest.json'), `${JSON.stringify({
+  schemaVersion: 1, version: hash(smallHashes.join('')), totalCount, shardCount: SMALL_SHARD_COUNT,
+  shardStrategy: 'unicode-code-point-modulo', counts: small.map((items) => Object.keys(items).length),
+})}\n`);
 writeFileSync(resolve(OUT, 'manifest.json'), `${JSON.stringify({
   schemaVersion: 1,
   version: hash(entries.map((entry) => entry.sha256).join('')).slice(0, 16),

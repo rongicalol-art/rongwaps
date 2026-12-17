@@ -89,3 +89,14 @@ test('a valid degree description gets the meaning repair before a missing-frame 
   assert.match(incomplete.note ?? '', /太累了/);
   assert.equal(checkSlotBuild(item, { g1: '太', g2: '了' }).correct, true);
 });
+
+test('B2L14 讓: 父母讓他決定 and 讓他自己決定 are both right, mixes of them are not', () => {
+  const lesson = readJson<Record<string, GrammarPractice>>('content/grammar-practice/b2LessonFourteen.json');
+  const practice = Object.values(lesson).find((page) => page.items.some((entry) => entry.id === 'b2l14g5-2'))!;
+  const item = practice.items.find((entry) => entry.id === 'b2l14g5-2') as SlotBuildItem;
+  assert.deepEqual(validateGrammarPractice(practice, 'B2L14 讓', 2), []);
+  assert.equal(checkSlotBuild(item, { s1: '讓', s2: '他', s3: '自己', s4: '決定' }).correct, true);
+  assert.equal(checkSlotBuild(item, { s1: '父母', s2: '讓', s3: '他', s4: '決定' }).correct, true);
+  assert.equal(checkSlotBuild(item, { s1: '父母', s2: '他', s3: '自己', s4: '決定' }).correct, false);
+  assert.equal(checkSlotBuild(item, { s1: '父母', s2: '讓', s3: '自己', s4: '決定' }).correct, false);
+});

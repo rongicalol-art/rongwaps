@@ -1064,7 +1064,6 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     ],
     exercise: { tokens: [["快","kuài","quickly",1], ["一點兒","yìdiǎnr","a little more"], ["吃","chī","to eat"], ["吧","ba","tag question particle"], "。"],
       pinyin: "Kuài yìdiǎnr chī ba.", english: "Eat a bit faster." },
-    alsoRight: ["吃快一點兒吧"],
   },
   "dao-up-to-a-point": {
     slug: "dao-up-to-a-point", bookId: 2, lessonId: 9,

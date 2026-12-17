@@ -1025,9 +1025,9 @@
     "english": "Today is May seventeenth (day)."
   },
   "B1L02-1-19": {
-    "chinese": "B:我今天早上沒有課？ A:你今天早上有課嗎？",
-    "pinyin": "B: Wǒ jīntiān zǎoshang méiyǒu kè? A: Nǐ jīntiān zǎoshang yǒu kè ma?",
-    "english": "B: I don't have class this morning? A: Do you have class this morning?"
+    "chinese": "A:你今天早上有課嗎？ B:我今天早上沒有課。",
+    "pinyin": "A: Nǐ jīntiān zǎoshang yǒu kè ma? B: Wǒ jīntiān zǎoshang méiyǒu kè.",
+    "english": "A: Do you have class this morning? B: I don't have class this morning."
   },
   "B1L03-2-20": {
     "chinese": "這朵花很好看。\n那個學生很好看。",
@@ -1927,12 +1927,12 @@
   "B1L11-3-06": {
     "chinese": "這幾盤菜都是我媽媽做的。",
     "pinyin": "Zhè jǐ pán cài dōu shì wǒ māma zuò de.",
-    "english": "These few plates of dishes are all made by my mom."
+    "english": "My mom made all of these plates of food."
   },
   "B1L11-3-07": {
     "chinese": "這幾盤菜都是我媽媽做的。",
     "pinyin": "Zhè jǐ pán cài dōu shì wǒ māma zuò de.",
-    "english": "These few plates of dishes are all made by my mom."
+    "english": "My mom made all of these plates of food."
   },
   "B1L11-3-08": {
     "chinese": "我弟弟很喜歡幫人照相。",
@@ -2407,7 +2407,7 @@
   "B1L14-1-13": {
     "chinese": "今天晚會上的表演都非常好看。",
     "pinyin": "Jīntiān wǎnhuì shàng de biǎoyǎn dōu fēicháng hǎokàn.",
-    "english": "The performances at today's evening event are all very good-looking."
+    "english": "The performances at tonight's party were all really good."
   },
   "B1L14-1-14": {
     "chinese": "每天早上公園裡都有很多人在運動，非常熱鬧。",
@@ -2417,7 +2417,7 @@
   "B1L14-1-15": {
     "chinese": "他的表演很有意思，我們大家看得很開心。",
     "pinyin": "Tā de biǎoyǎn hěn yǒu yìsi, wǒmen dàjiā kàn de hěn kāixīn.",
-    "english": "His performance is very interesting, we all watched it very happily."
+    "english": "His performance was really interesting; we all enjoyed watching it."
   },
   "B1L14-1-16": {
     "chinese": "我站了兩個小時了，好累！",
