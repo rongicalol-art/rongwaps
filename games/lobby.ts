@@ -105,6 +105,7 @@ export class Lobby extends DurableObject<Env> {
     // One row per quiz party round for the owner's play counts (Cloudflare Data Studio): no names or account IDs.
     sql.exec('CREATE TABLE IF NOT EXISTS quiz_games (code TEXT NOT NULL, started INTEGER NOT NULL, round INTEGER NOT NULL, players INTEGER NOT NULL, finished INTEGER NOT NULL, ended INTEGER NOT NULL, book INTEGER NOT NULL, mixed INTEGER NOT NULL, open INTEGER NOT NULL, PRIMARY KEY(code,started))');
     sql.exec('CREATE INDEX IF NOT EXISTS quiz_games_started ON quiz_games(started)');
+    if (!sql.exec<{ name: string }>('PRAGMA table_info(quiz_games)').toArray().some(column => column.name === 'teams')) sql.exec('ALTER TABLE quiz_games ADD COLUMN teams INTEGER NOT NULL DEFAULT 0');
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
@@ -216,9 +217,9 @@ export class Lobby extends DurableObject<Env> {
   /** Records a round's start, then its end; the start keeps the player count, the end adds who finished. */
   async tallyRace(tally: RaceTally) {
     const sql = this.ctx.storage.sql;
-    sql.exec(`INSERT INTO quiz_games (code,started,round,players,finished,ended,book,mixed,open) VALUES (?,?,?,?,?,?,?,?,?)
+    sql.exec(`INSERT INTO quiz_games (code,started,round,players,finished,ended,book,mixed,open,teams) VALUES (?,?,?,?,?,?,?,?,?,?)
       ON CONFLICT(code,started) DO UPDATE SET finished=max(finished,excluded.finished), ended=max(ended,excluded.ended)`,
-    tally.code, tally.startedAt, tally.round, tally.players, tally.finished, tally.ended ? 1 : 0, tally.book, tally.mixed ? 1 : 0, tally.open ? 1 : 0);
+    tally.code, tally.startedAt, tally.round, tally.players, tally.finished, tally.ended ? 1 : 0, tally.book, tally.mixed ? 1 : 0, tally.open ? 1 : 0, tally.teams ? 1 : 0);
     sql.exec('DELETE FROM quiz_games WHERE started < ?', Date.now() - QUIZ_GAMES_KEEP_MS);
   }
 
