@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import test from 'node:test';
 import { readJson } from '../acceptance_helpers';
+import { BAND_SCORE_CURVES } from '../fixtures/officialBandScoreTables';
 import type { LessonTestLesson } from '../../src/types/lessonTest';
 import { lessonTestScreens } from '../../src/utils/lesson/lessonTestPlan';
 import { chanceRight } from '../../src/utils/mockTest/adaptive';
 import { abilityToScale } from '../../src/utils/mockTest/adaptiveScale';
+import { BAND_LEVELS, scoreBandSkill } from '../../src/utils/mockTest/bandScore';
 import { extendAdaptivePlan, poolCeiling, poolEntryIndex, scoreMockTest, startMockPlan, type MockConfig } from '../../src/utils/mockTest/mockRun';
 import { poolItemIndex } from '../../src/utils/mockTest/pool';
 import { lessonPoolEntries } from '../../src/utils/mockTest/poolLabels';
@@ -71,6 +73,24 @@ test('a level the pool has no questions for is given as "this or above"', () => 
   const plan = startMockPlan(capped, config, {}, 'ceiling');
   const perfect = scoreMockTest(capped, config, plan, allRight(plan));
   assert.deepEqual([perfect.level, perfect.atCeiling], [3, true]);
+});
+
+test('our Band B papers ask for about as many right answers for Levels 3 and 4 as the official papers', () => {
+  const config: MockConfig = { kind: 'B', parts: [...both], length: 'full' };
+  for (let paper = 0; paper < 6; paper += 1) {
+    const plan = startMockPlan(pool, config, {}, `official-${paper}`);
+    for (const part of both) {
+      const difficulties = plan.items.filter((planned) => planned.part === part)
+        .flatMap((planned) => byId.get(planned.itemId)!.item.questions.map(() => byId.get(planned.itemId)!.difficulty));
+      const curve = BAND_SCORE_CURVES.B[part];
+      for (const level of BAND_LEVELS.B) {
+        const pass = level.pass[part];
+        const official = [curve.high, curve.low].map((scores) => scores.findIndex((score) => score >= pass));
+        const ours = difficulties.findIndex((_, right) => scoreBandSkill('B', part, difficulties.map((difficulty, index) => ({ difficulty, correct: index < right }))).score >= pass);
+        assert.ok(ours >= official[0] - 3 && ours <= official[1] + 3, `Level ${level.level} ${part}: ${ours} right, official papers ${official.join('-')}`);
+      }
+    }
+  }
 });
 
 /** Sits the adaptive test as a learner of a known ability. */
