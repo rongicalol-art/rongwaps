@@ -1113,28 +1113,6 @@
         "driveFileId": "1tbakvTlNbHqarJsunMN-18tI1m4fQjj1"
       }
     },
-    "B1L02-1-19-E01": {
-      "bookId": 1,
-      "lessonId": 2,
-      "partId": 1,
-      "sourceCardId": "B1L02-1-19",
-      "traditional": "B:我今天早上沒有課？ A:你今天早上有課嗎？",
-      "audio": {
-        "voice": "book",
-        "file": "B1-02-1-2.mp3",
-        "start": 94.12,
-        "end": 103.25
-      },
-      "alignment": {
-        "score": 0.808,
-        "pinyinSource": "textbook",
-        "alignedSyllables": 16,
-        "syllableCount": 16,
-        "track": "B1-02-1-2.mp3",
-        "trackSha256": "6acbca52473ae9bc3c088c40a2282eaf7baec6c1382ed16038a56149119e15f0",
-        "driveFileId": "1tbakvTlNbHqarJsunMN-18tI1m4fQjj1"
-      }
-    },
     "B1L02-1-20-E01": {
       "bookId": 1,
       "lessonId": 2,

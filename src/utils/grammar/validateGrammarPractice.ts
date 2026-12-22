@@ -66,6 +66,9 @@ function itemIssues(item: PracticeItem, bookId: number): string[] {
       firstAnswers.forEach((answer) => {
         if (firstAnswers.filter((other) => other === answer).length > item.tiles.filter((tile) => tile.traditional === answer).length) problems.push(`more slots need ${answer} than there are ${answer} tiles.`);
       });
+      item.solutions?.forEach((solution, at) => slots.forEach((slot) => {
+        if (!slot.answers.includes(solution[slot.id] ?? '')) problems.push(`solution ${at + 1} puts ${solution[slot.id] ?? 'nothing'} in ${slot.id}, which doesn't list it.`);
+      }));
       problems.push(...sentenceIssues(item.result, 'result'));
       const solutions = slotBuildSolutions(item).length;
       const expected = 1 + (item.alternatives?.length ?? 0);

@@ -16,20 +16,8 @@ export interface GenericContentManifest {
   shards?: Array<{ shard: number; count: number; path: string; sha256?: string; bytes?: number }>;
   /** Lesson tests only: one file per lesson, so a lesson window loads its own test and not the whole book's. */
   lessons?: Array<{ bookId: number; lessonId: number; path: string; sha256?: string; bytes?: number }>;
-}
-
-export interface MemoryHookPackItem {
-  id: string;
-  character: string;
-  mnemonic: string;
-  content_type: string;
-}
-
-export interface MemoryHookPack {
-  schemaVersion: number;
-  bookId: number;
-  count: number;
-  items: MemoryHookPackItem[];
+  /** Small stroke shards only: how many characters each shard holds (they share the manifest's version). */
+  counts?: number[];
 }
 
 export type ContentPackKind =
@@ -39,7 +27,8 @@ export type ContentPackKind =
   | 'breakdowns'
   | 'dictionary'
   | 'course-examples'
-  | 'memory-hooks'
+  | 'hook-pieces'
+  | 'word-hooks'
   | 'readings'
   | 'grammar'
   | 'dialogue-alignment'
@@ -50,22 +39,9 @@ export type ContentPackKind =
   | 'dictionary-examples'
   | 'dictionary-usage'
   | 'strokes'
+  | 'strokes-small'
   | 'lesson-tests'
   | 'lesson-test';
-
-const VALID_CONTENT_TYPES = new Set(['character', 'word', 'story']);
-
-export function isValidMemoryHookItem(item: unknown): item is MemoryHookPackItem {
-  if (!item || typeof item !== 'object') return false;
-  const candidate = item as Record<string, unknown>;
-  return typeof candidate.id === 'string'
-    && candidate.id.length > 0
-    && typeof candidate.character === 'string'
-    && typeof candidate.mnemonic === 'string'
-    && candidate.mnemonic.length > 0
-    && typeof candidate.content_type === 'string'
-    && VALID_CONTENT_TYPES.has(candidate.content_type);
-}
 
 /** A book pack: schema 1, this book, `expectedCount` items, each one passing `isItem`. */
 function isBookItemsPack<T>(pack: unknown, bookId: number, expectedCount: number, isItem: (item: T) => boolean): boolean {
@@ -87,28 +63,6 @@ function isShardRecordPack<T>(pack: unknown, shard: number, expectedCount: numbe
   if (typeof candidate.items !== 'object' || candidate.items === null) return false;
   const values = Object.values(candidate.items);
   return values.length === expectedCount && values.every(isValue);
-}
-
-export function isValidMemoryHookPack(pack: unknown, bookId: number, expectedCount: number): pack is MemoryHookPack {
-  return isBookItemsPack(pack, bookId, expectedCount, isValidMemoryHookItem);
-}
-
-export function packItemsToMnemonicMap(items: MemoryHookPackItem[]): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const item of items) map.set(item.id, item.mnemonic);
-  return map;
-}
-
-export function resolveMnemonicFromMap(map: Map<string, string>, cacheKey: string): string | null {
-  const direct = map.get(cacheKey);
-  if (direct) return direct;
-  if (cacheKey.startsWith('word_')) {
-    const stripped = cacheKey.slice(5);
-    if ([...stripped].length === 1) return map.get(stripped) ?? null;
-  } else if ([...cacheKey].length === 1) {
-    return map.get(`word_${cacheKey}`) ?? null;
-  }
-  return null;
 }
 
 export function isValidReadingRecord(item: unknown): item is ReadingRecord {
@@ -463,6 +417,9 @@ export interface StrokePack {
   count: number;
   items: Record<string, CharacterStrokes>;
 }
+
+/** A small stroke shard's file name in public/data/strokes/small/ (shard 7 → shard-0007.json). */
+export const smallStrokeShardFile = (shard: number) => `shard-${String(shard).padStart(4, '0')}.json`;
 
 export function isValidStrokePack(pack: unknown, shard: number, expectedCount: number): pack is StrokePack {
   return isShardRecordPack<CharacterStrokes | undefined>(pack, shard, expectedCount, (item) => (

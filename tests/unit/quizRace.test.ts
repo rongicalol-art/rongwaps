@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { advanceRace, applyRaceAction, applyRaceCounts, CONNECT_GRACE_MS, DISCONNECT_GRACE_MS, MAX_PLAYERS, enterRace, newRaceRoom, parseRaceAction, parseSelection, raceTally, REVIEW_GRACE_MS, socialImage, summarizeRoom } from '../../shared/quizRace';
+import { advanceRace, applyRaceAction, applyRaceCounts, CONNECT_GRACE_MS, DISCONNECT_GRACE_MS, MAX_PLAYERS, enterRace, newRaceRoom, parseRaceAction, parseSelection, raceTally, REVIEW_GRACE_MS, socialImage, summarizeRoom, teamScores, winningTeam, type RaceRoomState } from '../../shared/quizRace';
 import { chatText, nextChatRate, parseLobbyMessage, type ChatRate } from '../../shared/lobby';
 import { RACE_TYPES } from '../../shared/quizRace';
 import type { QuizTypeId } from '../../src/utils/vocabulary/quizDirector';
@@ -398,4 +398,119 @@ test('only the host removes players, between rounds, and a removed player cannot
   assert.throws(() => enterRace(room, 'c', 'C', 'plum', 2), /removed you/);
   assert.deepEqual(parseRaceAction({ type: 'remove', id: 'c', round: 1 }), { type: 'remove', id: 'c', round: 1 });
   assert.throws(() => parseRaceAction({ type: 'remove', id: '', round: 1 }));
+});
+
+const teamRoom = (count: number) => {
+  const room = newRaceRoom('ABCDEF', parseSelection({ lessons: { 1: [1] } }), false, 's', 0);
+  for (let index = 0; index < count; index++) enterRace(room, `p${index}`, `P${index}`, 'blue', 0);
+  applyRaceAction(room, 'p0', { type: 'settings', selection: room.selection, open: false, teams: true, round: 1 }, 0, seed);
+  return room;
+};
+const sizes = (room: RaceRoomState) => [0, 1].map(team => room.players.filter(player => !player.left && player.team === team).length);
+
+test('team race: the host turns it on and twenty players split ten and ten; turning it off clears the teams', () => {
+  const room = teamRoom(20);
+  assert.equal(room.teams, true);
+  assert.deepEqual(sizes(room), [10, 10]);
+  assert.equal(summarizeRoom(room).teams, true, 'the listing says it is a team race');
+  applyRaceAction(room, 'p0', { type: 'settings', selection: room.selection, open: false, teams: false, round: 1 }, 0, seed);
+  assert.equal(room.teams, undefined);
+  assert.ok(room.players.every(player => player.team === undefined));
+  assert.throws(() => applyRaceAction(room, 'p0', { type: 'shuffle', round: 1 }, 0, seed), /shuffle/, 'no Shuffle without teams');
+});
+
+test('team race: an older host app that sends no team choice keeps the room’s mode', () => {
+  const room = teamRoom(4);
+  const frame = parseRaceAction({ type: 'settings', selection: { lessons: { 2: [1] } }, open: true, round: 1 });
+  assert.equal('teams' in frame, false);
+  applyRaceAction(room, 'p0', frame, 0, seed);
+  assert.equal(room.teams, true);
+  assert.deepEqual(parseRaceAction({ type: 'shuffle', round: 1 }), { type: 'shuffle', round: 1 });
+});
+
+test('team race: odd rooms differ by one, late joiners fill the smaller team, leavers are replaced from the bigger', () => {
+  const room = teamRoom(5);
+  assert.deepEqual([...sizes(room)].sort(), [2, 3]);
+  enterRace(room, 'late', 'Late', 'jade', 0);
+  assert.deepEqual(sizes(room), [3, 3], 'the newcomer joined the smaller team');
+  enterRace(room, 'later', 'Later', 'jade', 0);
+  assert.equal(room.players.at(-1)?.team, 0, 'a tie puts the newcomer on Blue');
+  // Two Blue players leave: the newest Plum player moves over.
+  for (const id of room.players.filter(player => player.team === 0).slice(0, 2).map(player => player.id)) applyRaceAction(room, id, { type: 'leave', round: 1 }, 0, seed);
+  const [blue, plum] = sizes(room);
+  assert.ok(Math.abs(blue - plum) <= 1, `teams stay even after leaving (${blue} v ${plum})`);
+  assert.equal(blue + plum, 5);
+});
+
+test('team race: only the host shuffles, only before the round, and a shuffle changes the split', () => {
+  const room = teamRoom(10);
+  assert.throws(() => applyRaceAction(room, 'p1', { type: 'shuffle', round: 1 }, 0, seed), /host/);
+  let tick = 0;
+  const random = () => ((tick++ * 0.618034) % 1);
+  for (let index = 0; index < 5; index++) {
+    const before = room.players.map(player => player.team).join();
+    applyRaceAction(room, 'p0', { type: 'shuffle', round: 1 }, 0, seed, random);
+    assert.notEqual(room.players.map(player => player.team).join(), before);
+    assert.deepEqual(sizes(room), [5, 5]);
+  }
+  const pair = teamRoom(2);
+  const before = pair.players.map(player => player.team).join();
+  let flip = 0;
+  applyRaceAction(pair, 'p0', { type: 'shuffle', round: 1 }, 0, seed, () => (flip++ % 2 ? 0.9 : 0.1));
+  assert.notEqual(pair.players.map(player => player.team).join(), before, 'two players swap sides');
+  applyRaceAction(room, 'p0', { type: 'start', round: 1 }, 0, seed);
+  assert.throws(() => applyRaceAction(room, 'p0', { type: 'shuffle', round: 1 }, 0, seed), /shuffle/);
+});
+
+test('team race: the start rebalances after offline players drop out, and nobody moves during the round', () => {
+  const room = teamRoom(6);
+  const hostTeam = room.players[0].team;
+  for (const player of room.players.filter(entry => entry.team === hostTeam && entry.id !== 'p0').slice(0, 2)) player.disconnectedAt = 0;
+  applyRaceAction(room, 'p0', { type: 'start', round: 1 }, CONNECT_GRACE_MS, seed);
+  assert.equal(room.phase, 'preparing');
+  assert.deepEqual(sizes(room), [2, 2], 'four connected players split two and two');
+  const ids = room.players.filter(player => !player.left).map(player => player.id);
+  ready(room, ids, CONNECT_GRACE_MS + 1);
+  assert.equal(room.phase, 'race');
+  const teams = room.players.map(player => player.team).join();
+  applyRaceAction(room, ids[0], { type: 'leave', round: 1 }, CONNECT_GRACE_MS + 10, seed);
+  assert.equal(room.players.map(player => player.team).join(), teams);
+});
+
+test('team race: a team scores its right answers only, evened out when it has fewer players', () => {
+  const room = teamRoom(5);
+  const start = CONNECT_GRACE_MS;
+  applyRaceAction(room, 'p0', { type: 'start', round: 1 }, start, seed);
+  ready(room, room.players.map(player => player.id), start + 1);
+  assert.equal(room.phase, 'race');
+  const [big, small] = sizes(room)[0] === 3 ? [0, 1] : [1, 0];
+  const bigIds = room.players.filter(player => player.team === big).map(player => player.id);
+  const smallIds = room.players.filter(player => player.team === small).map(player => player.id);
+  // Speed earns nothing: the big team answers everything at once, all right but slowly does not matter.
+  for (const id of bigIds) applyRaceAction(room, id, { type: 'progress', answered: 10, total: 10, correct: 6, reviewComplete: false, round: 1 }, start + 100, seed);
+  for (const id of smallIds) applyRaceAction(room, id, { type: 'progress', answered: 10, total: 10, correct: 9, reviewComplete: false, round: 1 }, start + 200, seed);
+  const scores = teamScores(room);
+  assert.equal(scores[big].correct, 18);
+  assert.equal(scores[big].score, 18);
+  assert.equal(scores[small].correct, 18);
+  assert.equal(scores[small].score, 27, 'two players with 18 right count as three would: 27');
+  assert.equal(winningTeam(scores), small);
+  // A player who leaves keeps their answers; one who left before answering counts as never having played.
+  applyRaceAction(room, bigIds[0], { type: 'leave', round: 1 }, start + 300, seed);
+  assert.equal(teamScores(room)[big].correct, 18);
+  assert.equal(teamScores(room)[big].size, 3);
+  assert.equal(winningTeam([{ team: 0, size: 1, correct: 3, score: 3 }, { team: 1, size: 1, correct: 3, score: 3 }]), null, 'a tie');
+});
+
+test('team race: a rematch keeps the teams; play counts record a team round', () => {
+  const room = teamRoom(4);
+  applyRaceAction(room, 'p0', { type: 'start', round: 1 }, CONNECT_GRACE_MS, seed);
+  const before = structuredClone(room);
+  ready(room, room.players.map(player => player.id), CONNECT_GRACE_MS + 1);
+  assert.equal(raceTally(before, room)?.teams, true);
+  const teams = room.players.map(player => player.team).join();
+  room.phase = 'results';
+  applyRaceAction(room, 'p0', { type: 'rematch', round: 1 }, CONNECT_GRACE_MS + 2, seed);
+  assert.equal(room.players.map(player => player.team).join(), teams);
+  assert.deepEqual(sizes(room), [2, 2]);
 });

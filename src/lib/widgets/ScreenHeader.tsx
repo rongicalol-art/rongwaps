@@ -58,6 +58,8 @@ export interface ScreenHeaderProps {
   cleanupPhase?: { currentIndex: number; totalCount: number } | null;
   /** Drawn over the progress rail (a quiz race's other players). */
   progressOverlay?: React.ReactNode;
+  /** Takes the counter's place ("3 / 12", "Again"): a team race shows both team scores there. */
+  counter?: React.ReactNode;
   onClose?: () => void;
   onBack?: () => void;
   rightAction?: React.ReactNode;
@@ -97,6 +99,7 @@ export function ScreenHeader({
   isRetry = false,
   cleanupPhase = null,
   progressOverlay,
+  counter,
   onClose, 
   onBack, 
   rightAction,
@@ -269,7 +272,7 @@ export function ScreenHeader({
       )}
 
       <div className={cn("relative z-20 flex shrink-0 items-center gap-2", controlMetrics.containerHeightClassName)}>
-        {cleanupPhase ? (
+        {counter ?? (cleanupPhase ? (
             <span data-practice-counter className="whitespace-nowrap text-base font-black tabular-nums tracking-wide text-brand-primary-deep">
               {cleanupPhase.currentIndex + 1} / {cleanupPhase.totalCount}
             </span>
@@ -283,7 +286,7 @@ export function ScreenHeader({
                 {currentIndex + 1} / {totalCount}
               </span>
             )
-          )}
+          ))}
         {right !== undefined ? (
           right
         ) : (
