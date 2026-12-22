@@ -10,7 +10,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { resolveProvider, generateJson } from '../lib/modelProvider';
+import { resolveProvider, generateJson } from '../memory-hooks/provider';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 

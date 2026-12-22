@@ -95,11 +95,6 @@ const EXPECTED_PERSISTED_KEYS = [
   'lessonTests',
   'lessonTestAttempt',
   'lessonTestLast',
-  // Mock tests: results sync with the account, the rest stays on this device
-  'mockTests',
-  'mockTestSeen',
-  'mockTestAttempt',
-  'mockTestLast',
   // Study reminders on this device (on, time, asked once)
   'studyReminder',
 ].sort();
@@ -167,7 +162,6 @@ const ACCOUNT_SWITCH_RESET_KEYS = [
   'socialMentions', 'socialMentionToast', 'socialMentionTarget', 'socialReadingParty',
   // Lesson test scores and the attempt in progress belong to the signed-in account.
   'lessonTests', 'lessonTestAttempt', 'lessonTestLast',
-  'mockTests', 'mockTestSeen', 'mockTestAttempt', 'mockTestLast',
   // A device's study reminders belong to the account that turned them on (sign-out turns them off).
   'studyReminder',
 ].sort();
