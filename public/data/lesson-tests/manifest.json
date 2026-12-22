@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "04ccccd7d6d8597a",
+  "version": "0061d7dcaa82ce74",
   "totalCount": 48,
   "books": [
     {
@@ -14,14 +14,14 @@
       "bookId": 2,
       "count": 16,
       "path": "/data/lesson-tests/book-2.json",
-      "sha256": "c86e84287a842064509f90a54185639cd53f3a4b645d07ff33398df5b88eccdf",
-      "bytes": 1616278
+      "sha256": "56cd769f1d10e98e3ce871a5b66304f33dea5b6a161f50e002fe6063f3318b10",
+      "bytes": 1616281
     },
     {
       "bookId": 3,
       "count": 16,
       "path": "/data/lesson-tests/book-3.json",
-      "sha256": "5a36989199826b189917a66332a7adeb2e6b775b68a8f712dd2808ee02b4be40",
+      "sha256": "d30af65287037dc1e2ef59b5b38373a27f33f3540f72d94c60d41719f6be2d1d",
       "bytes": 1955165
     }
   ],
@@ -184,8 +184,8 @@
       "bookId": 2,
       "lessonId": 7,
       "path": "/data/lesson-tests/book-2/lesson07.json",
-      "sha256": "6f7da0b098794fb1a6a9c1e9e8bcb9fa56dd3c2c1d214afae7bf05824fb998f6",
-      "bytes": 92882
+      "sha256": "8b6433e7395bd84d18e38adcc1d4777e3fbd2c3bd44da369ac3beb5591a4cf79",
+      "bytes": 92885
     },
     {
       "bookId": 2,
@@ -198,7 +198,7 @@
       "bookId": 2,
       "lessonId": 9,
       "path": "/data/lesson-tests/book-2/lesson09.json",
-      "sha256": "4bc1494ae43bc199f5f98ab38a716af446a3c583ee78bf41ad3a08a1c2bc72f5",
+      "sha256": "20198820ceaf94c82e65d0629b6a6961efd46bc8578bc3aa2bb64e0986e4e184",
       "bytes": 105887
     },
     {
@@ -240,7 +240,7 @@
       "bookId": 2,
       "lessonId": 15,
       "path": "/data/lesson-tests/book-2/lesson15.json",
-      "sha256": "be5f5deb7f4bb947c22662ddab94e891dc8d44c102cb9c33a29946bfaac15d84",
+      "sha256": "52b5c0386a65c0bb556144e41e7c3cde27d8db06cf8faf93d73b27301eeb9fc9",
       "bytes": 112594
     },
     {
@@ -317,7 +317,7 @@
       "bookId": 3,
       "lessonId": 10,
       "path": "/data/lesson-tests/book-3/lesson10.json",
-      "sha256": "fda1d0b488721487d27f4fa0e78a65672e483215b8dd5d88f75b0903416fb2e0",
+      "sha256": "e40b486f18d08b72a14d0b8fc936e4ae19cbfa8e5b0cb3a5a2053d43a7c0fb88",
       "bytes": 123934
     },
     {

@@ -5,7 +5,7 @@ import { loadReviewDeck, resolveReviewCards } from '../../src/services/activityD
 import { useAppStore } from '../../src/store/useAppStore';
 import { pruneExcludedIds } from '../../src/utils/srs/deckExclusions';
 import { distractorBooks } from '../../src/hooks/useDailyReview';
-import { reviewDay } from '../../src/utils/srs/reviewSession';
+import { finishedDailyReview, reviewDay } from '../../src/utils/srs/reviewSession';
 
 /**
  * The daily review loads only the vocabulary books its words are in, and a book that fails to load only affects
@@ -80,6 +80,24 @@ test('today\'s review keeps a word whose book failed and shows the rest', async 
   const { cards } = await loadReviewDeck({}, null);
   assert.deepEqual(cards.map((card) => card.id), [book1]);
   assert.deepEqual(useAppStore.getState().dailyReviewPlan?.cardIds, [book1, book4], 'only the deleted word leaves the plan');
+});
+
+test('a review missing a word whose book failed is not done when its session ends', async (t) => {
+  isolate(t);
+  const [book1, book4] = await Promise.all([firstId(1), firstId(4)]);
+  failing.add(4);
+  useAppStore.setState({ dailyReviewPlan: { day: reviewDay(), cardIds: [book1, book4], answers: {}, activeMs: 0, completed: false } });
+  const { cards } = await loadReviewDeck({}, null);
+  const answer = (id: string) => useAppStore.getState().markCardReviewed(id, 5, { id: `answer-${id}`, sessionId: 'review', source: 'daily', durationMs: 4_000, practiceOnly: false });
+  cards.forEach((card) => answer(card.id));
+  assert.equal(finishedDailyReview(useAppStore.getState().dailyReviewPlan), null, 'its session ended, but a planned word was never in it');
+
+  // Once the book loads, its word is asked, and then the review is done.
+  failing.clear();
+  const again = await loadReviewDeck({}, null);
+  assert.ok(again.cards.some((card) => card.id === book4));
+  answer(book4);
+  assert.equal(finishedDailyReview(useAppStore.getState().dailyReviewPlan)?.completed, true);
 });
 
 test('a review whose only books fail is an error to retry, not an empty or finished review', async (t) => {

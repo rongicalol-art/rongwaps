@@ -38,10 +38,10 @@ function fixture(t: TestContext) {
   // Only the production domains exercised by these hooks are mounted.
   }) as unknown as AppState);
   store.getState().setCurrentUser({ id: 'A' });
-  const service: Pick<typeof userService, 'getSyncAuthorization' | 'getSyncState' | 'syncReviewEvents' | 'syncCardProgress' | 'syncSettings' | 'resetLearningProgress' | 'getSettingsUpdatedAt'> = {
+  const service: Pick<typeof userService, 'getSyncAuthorization' | 'getSyncState' | 'syncReviewEvents' | 'syncCardProgress' | 'syncSettings' | 'resetLearningProgress'> = {
     getSyncAuthorization: async (id) => `Bearer ${id}`,
     getSyncState: async () => cloud(), syncReviewEvents: async () => {}, syncCardProgress: async () => {},
-    syncSettings: async () => null, resetLearningProgress: async () => null, getSettingsUpdatedAt: async () => null,
+    syncSettings: async () => ({ saved: true, updatedAt: null }), resetLearningProgress: async () => null,
   };
   const f = { store, service, user: user('A'), effects: [] as Array<() => void | (() => void)>, cleanups: [] as Array<() => void> };
   const previousWindow = globalThis.window;
@@ -199,7 +199,7 @@ test('late card and settings saves cannot change checkpoints or metadata in a ne
     const { useCloudSyncSave } = await loadHook<typeof import('../../src/hooks/useCloudSyncSave')>('useCloudSyncSave');
     const pending = deferred<string | null>();
     if (stage === 'cards') f.service.syncCardProgress = async () => { await pending.promise; };
-    else f.service.syncSettings = () => pending.promise;
+    else f.service.syncSettings = async () => ({ saved: true, updatedAt: await pending.promise });
     const r = refs();
     const hook = useCloudSyncSave({ currentUser: user('A'), ...r });
     effects(f);
@@ -305,7 +305,7 @@ test('the sync transport pins every batch and settings write to its original bea
   await transport.syncReviewEvents(Array.from({ length: 501 }, () => event), 'Bearer A-token');
   const cards = Object.fromEntries(Array.from({ length: 501 }, (_, i) => [`card-${i}`, cloud().srsData['cloud-card']]));
   await transport.syncCardProgress(cards, [], 'Bearer A-token');
-  await transport.syncSettings('A', buildMetadataPayload(f.store.getState()), 'Bearer A-token');
+  await transport.syncSettings(buildMetadataPayload(f.store.getState()), '2026-10-22T00:00:00Z', 'Bearer A-token');
   assert.deepEqual(seen.map(r => r.token), Array(5).fill('Bearer A-token'));
   assert.deepEqual(seen.slice(0, 4).map(r => r.batch), [500, 1, 500, 1]);
 });
@@ -344,7 +344,7 @@ test('grammar completion from another device merges in, and a reset elsewhere cl
   assert.deepEqual(f.store.getState().completedPartIds, []);
 });
 
-test('a settings save pulls and merges first when another device saved settings since', async t => {
+test('a settings save refused because another device saved since pulls, merges and uploads the merged copy', async t => {
   const f = fixture(t);
   const { useCloudSyncFetch } = await loadHook<typeof import('../../src/hooks/useCloudSyncFetch')>('../hooks/useCloudSyncFetch');
   const { useCloudSyncSave } = await loadHook<typeof import('../../src/hooks/useCloudSyncSave')>('../hooks/useCloudSyncSave');
@@ -353,16 +353,24 @@ test('a settings save pulls and merges first when another device saved settings 
   r.lastSyncedSettingsRef.current = { favorites: ['old'] };
   f.store.setState({ favorites: ['old', 'mine'], lastCloudUpdate: '2026-11-01T00:00:00Z', syncCheckpoint: { userId: 'A', cursor: null, srs: {}, favorites: ['old'] } });
   // Meanwhile another device saved a different word and removed nothing.
-  f.service.getSettingsUpdatedAt = async () => '2026-11-02T00:00:00Z';
   f.service.getSyncState = async () => ({ ...cloud(), settings: { favorites: ['old', 'theirs'] }, lastUpdated: '2026-11-02T00:00:00Z' });
-  const uploaded: unknown[] = [];
-  f.service.syncSettings = async (_id, settings) => { uploaded.push(settings.favorites); return '2026-11-03T00:00:00Z'; };
+  const uploaded: Array<{ favorites: string[]; expected: string | null }> = [];
+  // The server takes a copy only while its stamp is still the one the device names.
+  f.service.syncSettings = async (settings, expected) => {
+    uploaded.push({ favorites: settings.favorites, expected });
+    return expected === '2026-11-02T00:00:00Z' ? { saved: true, updatedAt: '2026-11-03T00:00:00Z' } : { saved: false, updatedAt: '2026-11-02T00:00:00Z' };
+  };
   r.pullRef.current = useCloudSyncFetch({ currentUser: f.user, ...r }).fetchFromCloud;
   const hook = useCloudSyncSave({ currentUser: f.user, ...r });
   f.cleanups.push(...f.effects.splice(0).map(run => run()).filter((stop): stop is () => void => typeof stop === 'function'));
   await hook.requestSave();
   assert.deepEqual(f.store.getState().favorites, ['old', 'theirs', 'mine'], 'both devices\' words are kept');
-  assert.deepEqual(uploaded, [['old', 'theirs', 'mine']], 'and the merged list is what gets uploaded');
+  assert.deepEqual(uploaded, [
+    { favorites: ['old', 'mine'], expected: '2026-11-01T00:00:00Z' },
+    { favorites: ['old', 'theirs', 'mine'], expected: '2026-11-02T00:00:00Z' },
+  ], 'the stale copy is refused, and the merged list is what gets saved');
+  assert.equal(f.store.getState().lastCloudUpdate, '2026-11-03T00:00:00Z');
+  assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['old', 'theirs', 'mine']);
 });
 
 /** The app closed and reopened: only what the store persists survives (no refs, no lastCloudUpdate). */
@@ -400,10 +408,10 @@ test('a whole offline visit uploads its words on reopening, and a second cold st
   const { useCloudSync } = await loadHook<typeof import('../../src/hooks/useCloudSync')>('useCloudSync');
   let server = { favorites: ['old', 'theirs'], at: '2026-11-02T00:00:00Z' };
   f.service.getSyncState = async () => cloudWords(server.favorites, server.at);
-  f.service.getSettingsUpdatedAt = async () => server.at;
-  f.service.syncSettings = async (_id, settings) => {
+  f.service.syncSettings = async (settings, expected) => {
+    if (expected !== server.at) return { saved: false, updatedAt: server.at };
     server = { favorites: settings.favorites, at: '2026-11-03T00:00:00Z' };
-    return server.at;
+    return { saved: true, updatedAt: server.at };
   };
   f.store.setState({ favorites: ['old', 'mine'], lastActiveUserId: 'A', syncCheckpoint: checkpoint({ favorites: ['old'] }) });
   coldStart(f);
@@ -506,7 +514,7 @@ test('a save answered after a newer pull does not move the starting point back',
   const { useCloudSyncSave } = await loadHook<typeof import('../../src/hooks/useCloudSyncSave')>('useCloudSyncSave');
   f.store.setState({ favorites: ['old', 'mine'], lastCloudUpdate: '2026-11-01T00:00:00Z', syncCheckpoint: checkpoint({ favorites: ['old'] }) });
   const answer = deferred<string | null>();
-  f.service.syncSettings = () => answer.promise;
+  f.service.syncSettings = async () => ({ saved: true, updatedAt: await answer.promise });
   const r = refs();
   r.lastSyncedSettingsRef.current = { favorites: ['old'] };
   const hook = useCloudSyncSave({ currentUser: user('A'), ...r });
@@ -519,11 +527,53 @@ test('a save answered after a newer pull does not move the starting point back',
   const seen: Array<string | null> = [];
   const startingPoints: unknown[] = [];
   f.store.subscribe(state => { seen.push(state.lastCloudUpdate); startingPoints.push(state.syncCheckpoint?.favorites); });
-  f.service.syncSettings = async () => '2026-11-04T00:00:00Z';
+  f.service.syncSettings = async () => ({ saved: true, updatedAt: '2026-11-04T00:00:00Z' });
   answer.resolve('2026-11-02T00:00:00Z');
   await saving;
   assert.deepEqual(f.store.getState().favorites, ['old', 'mine', 'theirs']);
   assert.deepEqual(f.store.getState().syncCheckpoint?.favorites, ['old', 'mine', 'theirs']);
   assert.ok(startingPoints.length > 0 && startingPoints.every(words => (words as string[]).includes('theirs')), 'not even for a moment');
   assert.ok(!seen.includes('2026-11-02T00:00:00Z'));
+});
+
+test('a refused save whose server copy is not newer still merges that copy before saving again', async t => {
+  const f = fixture(t);
+  const { useCloudSyncFetch } = await loadHook<typeof import('../../src/hooks/useCloudSyncFetch')>('../hooks/useCloudSyncFetch');
+  const { useCloudSyncSave } = await loadHook<typeof import('../../src/hooks/useCloudSyncSave')>('../hooks/useCloudSyncSave');
+  const r = refs();
+  r.lastSyncedSettingsRef.current = { favorites: ['old'] };
+  // This device remembers a later stamp than the server has (a restored backup); the server copy differs.
+  f.store.setState({ favorites: ['old', 'mine'], lastCloudUpdate: '2026-11-05T00:00:00Z', syncCheckpoint: { userId: 'A', cursor: null, srs: {}, favorites: ['old'] } });
+  f.service.getSyncState = async () => ({ ...cloud(), settings: { favorites: ['old', 'restored'] }, lastUpdated: '2026-11-02T00:00:00Z' });
+  const expectedStamps: Array<string | null> = [];
+  f.service.syncSettings = async (_settings, expected) => {
+    expectedStamps.push(expected);
+    return expected === '2026-11-02T00:00:00Z' ? { saved: true, updatedAt: '2026-11-06T00:00:00Z' } : { saved: false, updatedAt: '2026-11-02T00:00:00Z' };
+  };
+  r.pullRef.current = useCloudSyncFetch({ currentUser: f.user, ...r }).fetchFromCloud;
+  const hook = useCloudSyncSave({ currentUser: f.user, ...r });
+  effects(f);
+  await hook.requestSave();
+  assert.deepEqual(expectedStamps, ['2026-11-05T00:00:00Z', '2026-11-02T00:00:00Z']);
+  assert.deepEqual(f.store.getState().favorites, ['old', 'restored', 'mine']);
+});
+
+test('a save refused every time gives up for now and leaves the change to retry', async t => {
+  const f = fixture(t);
+  const { useCloudSyncSave } = await loadHook<typeof import('../../src/hooks/useCloudSyncSave')>('../hooks/useCloudSyncSave');
+  const r = refs();
+  r.lastSyncedSettingsRef.current = { favorites: [] };
+  f.store.setState({ favorites: ['mine'], lastCloudUpdate: '2026-11-01T00:00:00Z' });
+  let calls = 0;
+  let stamp = 1;
+  f.service.syncSettings = async () => { calls += 1; return { saved: false, updatedAt: `2026-11-0${++stamp}T00:00:00Z` }; };
+  // Each pull sees a still newer copy that another device keeps replacing.
+  r.pullRef.current = async () => { f.store.getState().setLastCloudUpdate(`2026-11-0${stamp}T00:00:00Z`); r.lastSyncedSettingsRef.current = { favorites: [] }; return true; };
+  const hook = useCloudSyncSave({ currentUser: f.user, ...r });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  effects(f);
+  await assert.rejects(hook.requestSave(), /another device/);
+  assert.equal(calls, 3);
+  assert.equal(f.store.getState().syncStatus, 'error');
+  assert.deepEqual(r.lastSyncedSettingsRef.current, { favorites: [] }, 'nothing is marked as saved');
 });

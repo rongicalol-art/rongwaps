@@ -1,17 +1,18 @@
 import { validStudyPack, decodeStudyPack, type StudyPack } from '../utils/vocabulary/studyPack';
 import { FLASHCARD_EXTRAS_SHARDS, flashcardExtrasShard, isValidFlashcardExtrasRow, type FlashcardExtrasRow } from '../utils/vocabulary/flashcardExtrasPack';
 import type { DBCharacterBreakdown } from '../types/database';
+import type { HookPack, TeachHook, WordHook } from '../types/hookPieces';
+import { isValidTeachHookPack, isValidWordHookPack, teachHookPackToIndex, wordHookPackToIndex } from '../utils/characters/hookPieces';
 import { DICTIONARY_SHARD_COUNT, getDictionaryShard } from '../utils/vocabulary/dictionaryShard';
+import type { PackPart } from './packLoader';
 import {
   type ContentPackKind,
   type PackConfig,
-  type MemoryHookPack,
   getBookParts,
   getLessonTestParts,
   getBreakdownShard,
   getShardParts,
   vocabularyPackBook,
-  isValidMemoryHookPack,
   isValidReadingsPack,
   isValidGrammarPack,
   isValidDialogueAlignmentPack,
@@ -30,12 +31,26 @@ import {
   type DictionaryUsagePack,
   isValidStrokePack,
   type StrokePack,
+  smallStrokeShardFile,
+  type GenericContentManifest,
   pronunciationPackToIndex,
   type PronunciationPack,
   levelPackToIndex,
   type LevelPack,
-  packItemsToMnemonicMap,
 } from '../utils/packValidators';
+
+const smallStrokePartsByManifest = new WeakMap<GenericContentManifest, PackPart[]>();
+/** The small stroke shards, worked out once per manifest (each lookup searches them). */
+function smallStrokeParts(manifest: GenericContentManifest): PackPart[] {
+  let parts = smallStrokePartsByManifest.get(manifest);
+  if (!parts) {
+    parts = (manifest.counts ?? []).map((count, shard) => ({
+      key: shard, path: `/data/strokes/small/${smallStrokeShardFile(shard)}`, count, sha256: manifest.version,
+    }));
+    smallStrokePartsByManifest.set(manifest, parts);
+  }
+  return parts;
+}
 
 export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>> = {
   study: {
@@ -61,7 +76,7 @@ export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>>
         && new Set(p.items.map((row) => row?.key)).size === part.count
         && p.items.every((row) => isValidFlashcardExtrasRow(row) && flashcardExtrasShard(row.key) === part.key);
     },
-    transform: (pack) => new Map((pack as { items: FlashcardExtrasRow[] }).items.map(({ key, examples, wordHook }) => [key, { wordHook, examples }])),
+    transform: (pack) => new Map((pack as { items: FlashcardExtrasRow[] }).items.map(({ key, examples }) => [key, { examples }])),
   },
   vocabulary: {
     namespace: 'vocabulary',
@@ -144,16 +159,27 @@ export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>>
     },
     transform: (pack) => (pack as { records: unknown }).records,
   },
-  'memory-hooks': {
-    namespace: 'memory-hooks',
-    manifestPath: '/data/memory-hooks/manifest.json',
-    manifestLabel: 'memory hook manifest',
-    partPathPrefix: '/data/memory-hooks/',
-    partLabel: (bookId) => `memory hook pack book ${bookId}`,
-    validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && (m.totalCount ?? 0) > 0 && Array.isArray(m.books) && m.books.reduce((t, b) => t + b.count, 0) === m.totalCount,
-    getParts: getBookParts,
-    validatePack: (pack, part) => isValidMemoryHookPack(pack, part.key, part.count),
-    transform: (pack) => packItemsToMnemonicMap((pack as MemoryHookPack).items),
+  'hook-pieces': {
+    namespace: 'hook-pieces',
+    manifestPath: '/data/hook-pieces/manifest.json',
+    manifestLabel: 'Character hooks manifest',
+    partPathPrefix: '/data/hook-pieces/',
+    partLabel: () => 'Character hooks pack',
+    validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && (m.shards?.length ?? 0) === 1,
+    getParts: getShardParts,
+    validatePack: (pack, part) => isValidTeachHookPack(pack, part.count),
+    transform: (pack) => teachHookPackToIndex(pack as HookPack<TeachHook>),
+  },
+  'word-hooks': {
+    namespace: 'word-hooks',
+    manifestPath: '/data/word-hooks/manifest.json',
+    manifestLabel: 'Word hooks manifest',
+    partPathPrefix: '/data/word-hooks/',
+    partLabel: () => 'Word hooks pack',
+    validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && (m.shards?.length ?? 0) === 1,
+    getParts: getShardParts,
+    validatePack: (pack, part) => isValidWordHookPack(pack, part.count),
+    transform: (pack) => wordHookPackToIndex(pack as HookPack<WordHook>),
   },
   readings: {
     namespace: 'readings',
@@ -270,6 +296,22 @@ export const PACK_CONFIGS: Record<ContentPackKind, PackConfig<unknown, unknown>>
     partLabel: (shard) => `strokes shard ${shard}`,
     validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && m.shardStrategy === 'unicode-code-point-modulo' && (m.shardCount ?? 0) > 0 && (m.shards?.length ?? 0) === m.shardCount,
     getParts: getShardParts,
+    validatePack: (pack, part) => isValidStrokePack(pack, part.key, part.count),
+    transform: (pack) => new Map(Object.entries((pack as StrokePack).items)),
+  },
+  // 1024 small shards: the writing screen downloads about 3 characters per character it draws, not 11. `strokes`
+  // above is kept for app versions from before this (scripts/strokes/buildStrokePack.ts).
+  'strokes-small': {
+    namespace: 'strokes-small',
+    manifestPath: '/data/strokes/small/manifest.json',
+    manifestLabel: 'small strokes manifest',
+    partPathPrefix: '/data/strokes/small/',
+    maxCachedParts: 64,
+    partLabel: (shard) => `small strokes shard ${shard}`,
+    validateManifest: (m) => m.schemaVersion === 1 && typeof m.version === 'string' && m.version.length >= 16
+      && m.shardStrategy === 'unicode-code-point-modulo' && (m.shardCount ?? 0) > 0 && m.counts?.length === m.shardCount
+      && m.counts!.reduce((sum, count) => sum + count, 0) === m.totalCount,
+    getParts: smallStrokeParts,
     validatePack: (pack, part) => isValidStrokePack(pack, part.key, part.count),
     transform: (pack) => new Map(Object.entries((pack as StrokePack).items)),
   },

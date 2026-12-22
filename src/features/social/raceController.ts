@@ -129,7 +129,8 @@ function dropSettings() {
 /** My own answer counts over the room's: they show at once, and a room update that crossed my answer can't take them back. */
 const withMine = (race: RaceSnapshot, userId: string | null) => progress && userId
   ? applyRaceCounts(race, { round: progress.round, players: [[userId, progress.answered, progress.correct, progress.total]] }) : race;
-const sameSettings = (state: RaceSnapshot, frame: NonNullable<typeof settings>) => state.round === frame.round && state.open === frame.open && JSON.stringify(state.selection) === JSON.stringify(frame.selection);
+const sameSettings = (state: RaceSnapshot, frame: NonNullable<typeof settings>) => state.round === frame.round && state.open === frame.open && JSON.stringify(state.selection) === JSON.stringify(frame.selection)
+  && (frame.teams === undefined || frame.teams === !!state.teams);
 
 function onState(state: RaceSnapshot, userId: string) {
   const store = useAppStore.getState();
@@ -149,7 +150,7 @@ function onState(state: RaceSnapshot, userId: string) {
   if (state.phase !== 'lobby' || state.hostId !== userId || (settings && settings.round !== state.round)) settings = null;
   if (settings && sameSettings(state, settings)) settings = null;
   serverRace = state;
-  if (settings) state = { ...state, selection: settings.selection, open: settings.open };
+  if (settings) state = { ...state, selection: settings.selection, open: settings.open, ...(settings.teams !== undefined ? { teams: settings.teams } : {}) };
   if (before && JSON.stringify(before.selection) === JSON.stringify(state.selection)) state = { ...state, selection: before.selection };
   if (before?.round !== state.round) { progress = null; sentProgress = ''; }
   state = withMine(state, userId);
@@ -293,7 +294,7 @@ export function raceSend(action: RaceAction) {
   if (!state.race || state.raceStatus !== 'live') return;
   if (action.type === 'settings') {
     settings = { ...action, round: state.race.round };
-    state.setSocial({ race: { ...state.race, selection: action.selection, open: action.open } });
+    state.setSocial({ race: { ...state.race, selection: action.selection, open: action.open, ...(action.teams !== undefined ? { teams: action.teams } : {}) } });
     flushSettings(); return;
   }
   if (action.type === 'start') flushSettings();

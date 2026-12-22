@@ -12,7 +12,7 @@ import { PracticeSettingsScreen } from './PracticeSettingsScreen';
 import type { PracticeHeaderActions } from '../../../types/models';
 import { useAppStore } from '../../../store/useAppStore';
 import { SAMPLE_BOOKS } from '../../../data/books';
-import { ChallengeGhost, PracticeFaces, RaceBar, useChallengeRide, useRaceFill } from '../../social';
+import { ChallengeGhost, PracticeFaces, RaceBar, RaceTeamScore, useChallengeRide, useRaceFill, useTeamRacing } from '../../social';
 
 interface PracticeHeaderProps
   extends Omit<ScreenHeaderProps, 'rightAction' | 'variant' | 'tone'>,
@@ -74,6 +74,7 @@ export function PracticeHeader({
   };
 
   const racing = useRaceFill();
+  const teamRacing = useTeamRacing();
   // A challenge replays the sender's run against the clock: no shuffle or restart mid-run.
   const challenging = useChallengeRide();
   const hasSessionControls = !racing && !challenging && Boolean(onSettingsClick || onShuffleClick || onFlowClick || onRestartClick);
@@ -125,6 +126,7 @@ export function PracticeHeader({
         closeIconColor={iconColor}
         closeIconClassName={iconClassName}
         progressOverlay={racing ? <RaceBar /> : challenging ? <ChallengeGhost answered={currentIndex ?? 0} total={totalCount ?? 0} /> : undefined}
+        counter={teamRacing ? <RaceTeamScore /> : undefined}
         {...(racing ? { accentBgClassName: 'bg-transparent' } : {})}
         social={<PracticeFaces />}
         rightAction={
