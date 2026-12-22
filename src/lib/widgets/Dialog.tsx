@@ -24,9 +24,7 @@ export const DIALOG_DEPTHS = {
 
 export interface DialogRootProps {
   open: boolean;
-  onOpenChange?: (open: boolean) => void;
-  onClose?: () => void;
-  portalTarget?: HTMLElement | null;
+  onClose: () => void;
   zIndexClassName?: string;
   children: ReactNode;
 }
@@ -59,24 +57,18 @@ function useDialogContext() {
 
 export function DialogRoot({
   open,
-  onOpenChange,
   onClose,
-  portalTarget,
   zIndexClassName = 'z-dialog',
   children,
 }: DialogRootProps) {
   const titleId = useId();
   const descriptionId = useId();
-  const handleClose = () => {
-    onOpenChange?.(false);
-    onClose?.();
-  };
   const [portalNode] = useState<HTMLElement | null>(() =>
-    typeof document !== 'undefined' ? portalTarget ?? document.body : null
+    typeof document !== 'undefined' ? document.body : null
   );
 
   const output = (
-    <DialogContext.Provider value={{ open, onClose: handleClose, titleId, descriptionId }}>
+    <DialogContext.Provider value={{ open, onClose, titleId, descriptionId }}>
       <AnimatePresence>
         {open && (
           <div
@@ -219,114 +211,13 @@ export function DialogBody({ className, children }: { className?: string; childr
   return <div className={cn('flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col', className)}>{children}</div>;
 }
 
-export function DialogFooter({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('pt-4 mt-2 border-t-2 border-ui-divider shrink-0', className)}>{children}</div>;
-}
-
-export interface DialogProps {
-  isOpen: boolean;
-  onClose: () => void;
-  title?: ReactNode;
-  description?: ReactNode;
-  ariaLabel?: string;
-  role?: 'dialog' | 'alertdialog';
-  size?: keyof typeof DIALOG_SIZES;
-  depth?: keyof typeof DIALOG_DEPTHS;
-  showCloseButton?: boolean;
-  closeLabel?: string;
-  headerAccessory?: ReactNode;
-  headerClassName?: string;
-  initialFocusRef?: RefObject<HTMLElement | null>;
-  closeOnBackdropClick?: boolean;
-  closeOnEscape?: boolean;
-  portalTarget?: HTMLElement | null;
-  zIndexClassName?: string;
-  className?: string;
-  bodyClassName?: string;
-  footer?: ReactNode;
-  children?: ReactNode;
-}
-
-/**
- * Unified Dialog component: can be used as a simple single-tag modal
- * `<Dialog isOpen={open} onClose={close} title="...">...</Dialog>`
- * OR composed using subcomponents:
- * `<Dialog.Root> <Dialog.Backdrop /> <Dialog.Content> ... </Dialog.Root>`
- */
-export function Dialog({
-  isOpen,
-  onClose,
-  title,
-  description,
-  ariaLabel,
-  role = 'dialog',
-  size = 'md',
-  depth = 'md',
-  showCloseButton = true,
-  closeLabel = 'Close dialog',
-  headerAccessory,
-  headerClassName,
-  initialFocusRef,
-  closeOnBackdropClick = true,
-  closeOnEscape = true,
-  portalTarget,
-  zIndexClassName = 'z-dialog',
-  className,
-  bodyClassName,
-  footer,
-  children,
-}: DialogProps) {
-  const hasHeader = Boolean(title || showCloseButton || headerAccessory);
-
-  return (
-    <DialogRoot
-      open={isOpen}
-      onClose={onClose}
-      portalTarget={portalTarget}
-      zIndexClassName={zIndexClassName}
-    >
-      <DialogBackdrop closeOnClick={closeOnBackdropClick} />
-      <DialogContent
-        role={role}
-        size={size}
-        depth={depth}
-        ariaLabel={title ? undefined : (ariaLabel ?? 'Modal dialog')}
-        initialFocusRef={initialFocusRef}
-        closeOnEscape={closeOnEscape}
-        className={className}
-      >
-        {hasHeader && (
-          <DialogHeader className={headerClassName}>
-            <div className="flex items-center gap-2 min-w-0 pr-2">
-              {title && (typeof title === 'string' ? <DialogTitle>{title}</DialogTitle> : title)}
-              {headerAccessory}
-            </div>
-            {showCloseButton && <DialogClose label={closeLabel} />}
-          </DialogHeader>
-        )}
-
-        {description &&
-          (typeof description === 'string' ? (
-            <DialogDescription>{description}</DialogDescription>
-          ) : (
-            <div className="mb-4 text-sm font-bold leading-relaxed text-ui-muted-strong">{description}</div>
-          ))}
-
-        <DialogBody className={bodyClassName}>{children}</DialogBody>
-
-        {footer && <DialogFooter>{footer}</DialogFooter>}
-      </DialogContent>
-    </DialogRoot>
-  );
-}
-
-// Attach subcomponents directly to Dialog
-Dialog.Root = DialogRoot;
-Dialog.Backdrop = DialogBackdrop;
-Dialog.Content = DialogContent;
-Dialog.Header = DialogHeader;
-Dialog.Title = DialogTitle;
-Dialog.Description = DialogDescription;
-Dialog.Close = DialogClose;
-Dialog.Body = DialogBody;
-Dialog.Footer = DialogFooter;
+export const Dialog = {
+  Root: DialogRoot,
+  Backdrop: DialogBackdrop,
+  Content: DialogContent,
+  Header: DialogHeader,
+  Title: DialogTitle,
+  Description: DialogDescription,
+  Close: DialogClose,
+  Body: DialogBody,
+};

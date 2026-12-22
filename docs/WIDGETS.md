@@ -9,7 +9,7 @@
 - Never hand-roll what a widget owns: `fixed inset-0` + nav padding (use `WorkspaceWindow`), the popover surface (`popover-surface` in `src/index.css`), on/off rows (`SwitchRow`), header fade recipes (`ScreenHeader` `variant` + `tone`).
 - Canvas ownership: `LayoutShell` paints the workspace canvas. Route containers and in-flow headers stay transparent; only full-screen windows and sticky fades reference canvas tokens. Loading/empty/error surfaces inherit the tone of the window they live in (`LoadingScreen` `tone`).
 - Icons: add a semantic name to `AppIcon` rather than importing another icon set.
-- Compound widgets (`Dialog`, `Drawer`, `DetailShell`, `FloatingDock`) also accept single-tag usage.
+- Compound widgets `Drawer` and `DetailShell` also accept single-tag usage; `Dialog` and `FloatingDock` are compound only.
 
 ## Actions and selectors
 
@@ -44,7 +44,7 @@
 | Widget | File | Purpose / notes |
 | --- | --- | --- |
 | ActivityModalWrapper | `ActivityModalWrapper.tsx` | Workspace-bounded activity dialog; requires `id`, `ariaLabel`, `onClose`. |
-| Dialog | `Dialog.tsx` | Modal primitive; `Dialog.Root/Backdrop/Content/Header/Title/Description/Close/Body/Footer`; `size` and `depth` tiers, focus trap, portal. |
+| Dialog | `Dialog.tsx` | Modal primitive; `Dialog.Root/Backdrop/Content/Header/Title/Description/Close/Body`; `size` and `depth` tiers, focus trap, portal. |
 | Drawer | `Drawer.tsx` | Bottom sheet below `md` (drag-dismiss), floating card at `md+`, or a full-height, square right dock flush with the screen edge via `mdPlacement="side"` (add `phoneSheet` to keep the bottom sheet below `md`); opens and closes instantly; `tone` `surface`/`practice`/`canvas`; `Drawer.Root/Backdrop/Content/Title/Close/Body`. |
 | WorkspaceWindow | `WorkspaceWindow.tsx` | Frame for any surface taking over the workspace (Reader, Grammar, details, settings). `tone`; `layer` `overlay`/`window`/`window-detail`. Open/close motion comes from `windowMotion.ts` (`sheet`/`focus`/`pop`/`rise` all use a 120ms fade; reduced motion is instant). The frame owns the open motion: content inside mounts without its own entrance, defaulted by layer; never pass raw motion props. |
 | DetailShell | `DetailShell.tsx` | Workspace-bounded detail view; `.Root/.Scroller/.Content/.Floating`. `windowed` opens it as its own `WorkspaceWindow`. |
