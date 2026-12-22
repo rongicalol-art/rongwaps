@@ -20,6 +20,7 @@ import {
 } from '../utils/sync/cloudMetadata';
 import { mergeLessonProgress } from '../utils/lesson/lessonCompletion';
 import { mergeLessonTests } from '../store/slices/lessonTestSlice';
+import { mergeMockTests } from '../store/slices/mockTestSlice';
 
 export interface UseCloudSyncFetchOptions {
   currentUser: User | null;
@@ -99,6 +100,7 @@ export function useCloudSyncFetch({
         useAppStore.getState().resetGrammarProgress();
         useAppStore.getState().resetLessonProgress();
         useAppStore.getState().resetLessonTests();
+        useAppStore.getState().resetMockTests();
         // No local progress is known to be on the server any more. Saved words are: a reset keeps them.
         const favorites = checkpointForUser(useAppStore.getState().syncCheckpoint, currentUser.id)?.favorites;
         setSyncCheckpoint({ userId: currentUser.id, cursor: null, srs: {}, ...(favorites ? { favorites } : {}) });
@@ -174,6 +176,11 @@ export function useCloudSyncFetch({
         cloudLessonProgress && typeof cloudLessonProgress === 'object' ? (cloudLessonProgress as { lessonTests?: unknown }).lessonTests : null,
       );
       if (testPatch.lessonTests) useAppStore.setState(testPatch);
+      const mockPatch = mergeMockTests(
+        useAppStore.getState().mockTests,
+        cloudLessonProgress && typeof cloudLessonProgress === 'object' ? (cloudLessonProgress as { mockTests?: unknown }).mockTests : null,
+      );
+      if (mockPatch.mockTests) useAppStore.setState(mockPatch);
 
       useAppStore.getState().mergeReviewHistory(
         cloudData.reviewEvents,
