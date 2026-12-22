@@ -9,6 +9,10 @@ const tones = [1, 2, 3, 4] as const;
 
 type Chart = Extract<StartHereScreen, { k: 'chart' }>;
 const standalone: Record<string, string> = { i: 'yi', u: 'wu', ü: 'yu' };
+/** Falling-tone word recordings for syllables whose chart recordings are wrong. */
+const verifiedWords: Record<string, string> = { e: 'w:e', lu: 'w:lu' };
+/** A real syllable with no good recording yet: its box shows, so it doesn't look like a missing sound. */
+const unrecorded = new Set(['nu']);
 
 export function PinyinChartView({ chart, onPlayAudio, onComplete }: {
   chart: Chart;
@@ -70,25 +74,26 @@ export function PinyinChartView({ chart, onPlayAudio, onComplete }: {
             <tbody>
               {chart.rows.map((initial) => (
                 <tr key={initial}>
-                  <th scope="row" className="sticky left-0 z-[5] bg-ui-hover px-2">{initial || 'None'}</th>
+                  <th scope="row" className="sticky left-0 z-[5] bg-ui-hover px-2">{initial || <span className="sr-only">None</span>}</th>
                   {chart.cols.map((final) => {
                     const joined = initial + final;
                     const syllable = chart.spellOverrides?.[joined] ?? (initial ? joined : standalone[final] ?? final);
                     const valid = !(/^[jqx]$/.test(initial) && final.startsWith('u'));
                     const key = valid && [tone, ...tones.filter((value) => value !== tone)].map((value) => syllable + value)
                       .find((candidate) => index.has(candidate) && !EXCLUDED_CNS_KEYS.has(candidate));
-                    const verified = joined === 'e' ? 'w:e' : joined === 'lü' ? 'w:lu' : undefined;
-                    const audio = key || (valid ? verified : undefined);
+                    const verified = valid ? verifiedWords[joined] : undefined;
+                    const audio = key || verified;
+                    const inTone = key ? key === syllable + tone : tone === 4;
                     const recording = target?.syllable === syllable ? target.audio
-                      : chart.fullChart && key !== syllable + tone ? undefined : audio;
+                      : chart.fullChart && !inTone ? undefined : audio;
                     return (
                       <td key={final} className="border-b border-r border-ui-divider p-0.5">
-                        {audio && (
+                        {(audio || unrecorded.has(joined)) && (
                           <button
                             type="button"
                             aria-pressed={heard === syllable}
                             disabled={!recording}
-                            title={recording ? undefined : `No tone ${tone} recording`}
+                            title={recording ? undefined : audio ? `No tone ${tone} recording` : 'No recording yet'}
                             className={cn('min-h-9 min-w-10 rounded-sm px-1 font-extrabold hover:bg-ui-hover disabled:opacity-45 focus-ring',
                               heard === syllable ? 'bg-brand-primary-soft text-brand-primary-deep' :
                               (chart.fresh.includes(initial) || chart.fresh.includes(final)) ? 'text-brand-primary-deep' : 'text-ui-ink-strong')}

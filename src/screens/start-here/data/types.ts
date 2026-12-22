@@ -150,6 +150,7 @@ export type StartHereScreen =
       final: string;
       tone: ToneMark;
       audio: string;
+      displayPinyin?: string;
     }
   | {
       k: 'build';

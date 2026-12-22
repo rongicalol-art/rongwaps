@@ -215,7 +215,7 @@ export function SpellingView({ rows, onPlayAudio }: SpellingViewProps) {
               {row.addedPrefix && <span style={{ color: 'var(--sh-ini)' }}>{row.addedPrefix}</span>}
               {row.droppedDots ? (
                 <span>
-                  {rest.slice(0, -1)}
+                  {rest.slice(0, rest.indexOf('u'))}
                   <span className="relative inline-block">
                     u
                     <span
@@ -225,6 +225,7 @@ export function SpellingView({ rows, onPlayAudio }: SpellingViewProps) {
                       ¨
                     </span>
                   </span>
+                  {rest.slice(rest.indexOf('u') + 1)}
                 </span>
               ) : (
                 rest

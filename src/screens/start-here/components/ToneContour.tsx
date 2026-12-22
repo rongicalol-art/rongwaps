@@ -11,7 +11,8 @@ export const TONE_NAMES: Record<ToneMark, string> = {
 export const TONE_PATHS: Record<ToneMark, string> = {
   1: 'M14 15H86',
   2: 'M14 45Q56 32 86 14',
-  3: 'M14 38C40 52 62 54 86 28',
+  // Stays low, as the lessons teach it (no rise at the end).
+  3: 'M14 38C34 50 60 51 86 47',
   4: 'M14 14L86 48',
 };
 
@@ -81,9 +82,9 @@ export function applyToneToFinal(finalPart: string, tone: ToneMark): string {
   if (targetIdx === -1) targetIdx = lower.indexOf('o');
   if (targetIdx === -1) targetIdx = lower.indexOf('e');
   if (targetIdx === -1) {
-    const iu = lower.indexOf('iu');
-    if (iu !== -1) {
-      targetIdx = iu + 1;
+    const pair = lower.search(/iu|ui/);
+    if (pair !== -1) {
+      targetIdx = pair + 1;
     } else {
       for (let i = 0; i < lower.length; i += 1) {
         if ('iuü'.includes(lower[i])) {
@@ -106,8 +107,8 @@ export function findToneVowelIndex(finalPart: string): number {
     const idx = lower.indexOf(v);
     if (idx !== -1) return idx;
   }
-  const iu = lower.indexOf('iu');
-  if (iu !== -1) return iu + 1;
+  const pair = lower.search(/iu|ui/);
+  if (pair !== -1) return pair + 1;
   for (let i = 0; i < lower.length; i += 1) {
     if ('iuü'.includes(lower[i])) return i;
   }
@@ -186,7 +187,7 @@ export function DecomposedSyllable({
                   style={{ color: litFin ? 'var(--sh-fin)' : undefined }}
                   className={cn('transition-colors duration-200', onTapPart && 'cursor-pointer')}
                 >
-                  {ch === 'i' ? 'ı' : ch}
+                  {ch}
                 </span>
               );
             }

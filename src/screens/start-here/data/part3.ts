@@ -196,7 +196,7 @@ export const PART_3_LESSONS: StartHereLesson[] = [
         layout: 'two',
         isPinyinChoices: true,
         choices: [ { label: 'u', correct: false }, { label: 'ü', correct: true } ],
-        feedback: { hanzi: '去', pinyin: 'qù', meaning: 'to go. Only the rounded sound can follow q, so the dots are left off.' }
+        feedback: { hanzi: '去', pinyin: 'qù', meaning: 'to go. Only ü can follow q, so the dots are left off.' }
       },
       {
         k: 'chart',

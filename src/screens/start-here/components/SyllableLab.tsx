@@ -113,16 +113,21 @@ export function PiecesView({ initial, finalPart, tone, audio, noAuto, lines, onP
   );
 }
 
+/** Pinyin letters without the tone mark: wǒ → wo (ü keeps its dots). */
+const withoutToneMarks = (pinyin: string) => pinyin.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC');
+
 interface SplitViewProps {
   initial: string;
   finalPart: string;
   tone: ToneMark;
   audio: string;
+  /** How a syllable without an initial is written (wǒ for uo), so the final isn't given away. */
+  displayPinyin?: string;
   onPlayAudio: (audioKey: string) => void;
   onComplete: () => void;
 }
 
-export function SplitView({ initial, finalPart, tone, audio, onPlayAudio, onComplete }: SplitViewProps) {
+export function SplitView({ initial, finalPart, tone, audio, displayPinyin, onPlayAudio, onComplete }: SplitViewProps) {
   const [found, setFound] = useState<Set<SlotPart>>(() => new Set());
   const allFound = found.size === 3;
 
@@ -147,7 +152,7 @@ export function SplitView({ initial, finalPart, tone, audio, onPlayAudio, onComp
         <CornerSpeaker onClick={() => onPlayAudio(audio)} label="Hear syllable" />
         <DecomposedSyllable
           initial={initial}
-          finalPart={finalPart}
+          finalPart={displayPinyin ? withoutToneMarks(displayPinyin) : finalPart}
           tone={tone}
           litIni={found.has('ini')}
           litFin={found.has('fin')}
@@ -256,7 +261,7 @@ export function BuildView({
         ) : (
           <DecomposedSyllable
             initial={step >= 1 ? targetIni : ''}
-            finalPart={step >= 2 ? targetFin : ''}
+            finalPart={step < 2 ? '' : step >= 3 && !targetIni && displayPinyin ? withoutToneMarks(displayPinyin) : targetFin}
             tone={step >= 3 ? targetTone : null}
             litIni={step >= 1}
             litFin={step >= 2}

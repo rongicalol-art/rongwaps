@@ -274,7 +274,7 @@ export const PART_2_LESSONS: StartHereLesson[] = [
         k: 'chart', title: 'Finals with nasal endings', talk: ['Find two boxes that differ only in their ending.'],
         rows: ['', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h'],
         cols: ['an', 'en', 'in', 'ang', 'eng', 'ing', 'ong'],
-        fresh: ['an', 'en', 'in', 'ang', 'eng', 'ing', 'ong'],
+        fresh: ['an', 'en', 'in', 'ang', 'eng', 'ing', 'ong'], spellOverrides: { in: 'yin', ing: 'ying' },
       },
     ],
   },

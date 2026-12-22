@@ -53,10 +53,10 @@ const FLIP_DATA: Record<'bu' | 'yi' | 't3t3', { baseHanzi: string; basePinyin: s
     baseAudio: 'w:ni',
     hint: 'Tap a pair to hear how two 3rd tones sound together',
     options: [
-      { id: 'nihao', chipPinyin: 'hǎo', chipHanzi: '好', changed: true, firstTone: 2, firstPinyin: 'ní', firstHanzi: '你', secondTone: 3, secondPinyin: 'hǎo', secondHanzi: '好', meaning: 'hello', audio: 'ni2+w:hao', note: 'Two 3rd tones in a row: the first rises to a 2nd tone (ní hǎo).' },
-      { id: 'keyi', chipPinyin: 'yǐ', chipHanzi: '以', changed: true, firstTone: 2, firstPinyin: 'ké', firstHanzi: '可', secondTone: 3, secondPinyin: 'yǐ', secondHanzi: '以', meaning: 'can / may', audio: 'w:keyi', note: 'Two 3rd tones: kě yǐ sounds like ké yǐ.' },
-      { id: 'shuiguo', chipPinyin: 'guǒ', chipHanzi: '果', changed: true, firstTone: 2, firstPinyin: 'shuí', firstHanzi: '水', secondTone: 3, secondPinyin: 'guǒ', secondHanzi: '果', meaning: 'fruit', audio: 'w:shuiguo', note: 'shuǐ guǒ sounds like shuí guǒ.' },
-      { id: 'laoshi', chipPinyin: 'shī', chipHanzi: '師', changed: false, firstTone: 3, firstPinyin: 'lǎo', firstHanzi: '老', secondTone: 1, secondPinyin: 'shī', secondHanzi: '師', meaning: 'teacher', audio: 'w:laoshi', note: 'Before a 1st tone, lǎo stays low (half 3rd tone).' },
+      { id: 'nihao', chipPinyin: 'nǐhǎo', chipHanzi: '你好', changed: true, firstTone: 2, firstPinyin: 'nǐ', firstHanzi: '你', secondTone: 3, secondPinyin: 'hǎo', secondHanzi: '好', meaning: 'hello', audio: 'ni2+w:hao', note: 'Two 3rd tones in a row: the first rises, so nǐ hǎo sounds like ní hǎo.' },
+      { id: 'keyi', chipPinyin: 'kěyǐ', chipHanzi: '可以', changed: true, firstTone: 2, firstPinyin: 'kě', firstHanzi: '可', secondTone: 3, secondPinyin: 'yǐ', secondHanzi: '以', meaning: 'can / may', audio: 'w:keyi', note: 'Two 3rd tones: kě yǐ sounds like ké yǐ.' },
+      { id: 'shuiguo', chipPinyin: 'shuǐguǒ', chipHanzi: '水果', changed: true, firstTone: 2, firstPinyin: 'shuǐ', firstHanzi: '水', secondTone: 3, secondPinyin: 'guǒ', secondHanzi: '果', meaning: 'fruit', audio: 'w:shuiguo', note: 'shuǐ guǒ sounds like shuí guǒ.' },
+      { id: 'laoshi', chipPinyin: 'lǎoshī', chipHanzi: '老師', changed: false, firstTone: 3, firstPinyin: 'lǎo', firstHanzi: '老', secondTone: 1, secondPinyin: 'shī', secondHanzi: '師', meaning: 'teacher', audio: 'w:laoshi', note: 'Before a 1st tone, lǎo stays low (half 3rd tone).' },
     ],
   },
 };

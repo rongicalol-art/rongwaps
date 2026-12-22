@@ -198,7 +198,7 @@ export const PART_4_LESSONS: StartHereLesson[] = [
         ],
       },
       { k: 'split', title: 'Find the pieces in shēng', initial: 'sh', final: 'eng', tone: 1, audio: 'sheng1' },
-      { k: 'split', title: 'Find the pieces in wǒ', initial: '', final: 'uo', tone: 3, audio: 'w:wo' },
+      { k: 'split', title: 'Find the pieces in wǒ', initial: '', final: 'uo', tone: 3, audio: 'w:wo', displayPinyin: 'wǒ' },
       { k: 'split', title: 'Find the pieces in liù', initial: 'l', final: 'iu', tone: 4, audio: 'liu4' },
     ],
   },
