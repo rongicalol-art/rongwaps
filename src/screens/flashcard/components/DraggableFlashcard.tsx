@@ -1,12 +1,12 @@
 import React, { useEffect, useLayoutEffect, useState, useRef } from 'react';
 import { motion, useIsPresent, useReducedMotion } from 'motion/react';
 import type { Flashcard } from '../../../data/flashcards';
-import { useCardHook } from '../../../features/character-memory-hooks';
+import { shouldShowWordHook } from '../../../features/character-memory-hooks';
 import { AppIcon, DropdownMenu, DropdownMenuItem, IconActionButton } from '../../../lib/widgets';
 import type { RankedExample } from '../../../utils/vocabulary/courseExamples';
 import { cn } from '../../../utils/cn';
 import { isHanziChar } from '../../../utils/characters/hanzi';
-import { FlashcardBackFace } from '../../../features/flashcards';
+import { FlashcardBackFace, useFlashcardExtras } from '../../../features/flashcards';
 import { useIsWordSaved } from '../../../features/library';
 import { useAppStore } from '../../../store/useAppStore';
 import { isReportableCard } from '../../../utils/vocabulary/activityDataDerivations';
@@ -108,8 +108,9 @@ export const DraggableFlashcard = React.memo(function DraggableFlashcard({
 
   const isInteractive = isPresent && !isSwiped;
 
-  const cardHook = useCardHook(card.front);
-  const hasHook = Boolean(cardHook.word || cardHook.char);
+  const showWordHookChip = shouldShowWordHook(card.front);
+  const { extras } = useFlashcardExtras(card);
+  const wordHook = extras.wordHook;
   const [internalShowHook, setInternalShowHook] = useState(false);
   const showHook = controlledShowHook !== undefined ? controlledShowHook : internalShowHook;
   // The hint only belongs to the answer side. Hide it synchronously on the
@@ -166,6 +167,7 @@ export const DraggableFlashcard = React.memo(function DraggableFlashcard({
 
   // One quiet menu replaces the icon row: it sits top-right and the question side stays clean.
   const renderCardActions = () => {
+    const hasHook = showWordHookChip && Boolean(wordHook);
     const canWrite = Boolean(onOpenWriting) && Array.from(card.front).some(isHanziChar);
     const run = (action: () => void) => () => {
       setIsMenuOpen(false);
@@ -410,7 +412,8 @@ export const DraggableFlashcard = React.memo(function DraggableFlashcard({
               isDragging={isDragging}
               scrollRef={backScrollRef}
               showHook={isHookOpen}
-              hook={cardHook}
+              hook={wordHook}
+              hookLoaded
               answerHidden={!isFlipped}
               wordInk={!isFlipped}
             />
