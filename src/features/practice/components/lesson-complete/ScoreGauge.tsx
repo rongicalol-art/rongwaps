@@ -1,42 +1,28 @@
 import { motion } from 'motion/react';
 
+export interface GaugeSegment {
+  /** Share of the ring, 0-1. Segments follow each other clockwise from the top. */
+  ratio: number;
+  className: string;
+}
+
 export interface ScoreGaugeProps {
   displayPct: number;
   animatedPct: number;
-  isCardSession: boolean;
-  isFlawless: boolean;
-  isQuiz: boolean;
-  learnedCount?: number;
-  unlearnedCount?: number;
-  learnedRatio: number;
-  unlearnedRatio: number;
-  quizAccuracyRatio: number;
+  label: string;
+  segments: GaugeSegment[];
   reduceMotion: boolean | null;
 }
 
-export function ScoreGauge({
-  displayPct,
-  animatedPct,
-  isCardSession,
-  isFlawless,
-  isQuiz,
-  learnedCount,
-  unlearnedCount,
-  learnedRatio,
-  unlearnedRatio,
-  quizAccuracyRatio,
-  reduceMotion,
-}: ScoreGaugeProps) {
-  const radius = 56;
-  const circumference = 2 * Math.PI * radius;
-  const totalCards = isCardSession ? (learnedCount ?? 0) + (unlearnedCount ?? 0) : 0;
-  const hasBothCardSegments =
-    totalCards > 1 && (learnedCount ?? 0) > 0 && (unlearnedCount ?? 0) > 0;
-  const segmentGap = hasBothCardSegments ? 5 : 0;
+const RADIUS = 56;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-  const learnedStrokeLength = Math.max(0, learnedRatio * circumference - segmentGap);
-  const unlearnedStrokeLength = Math.max(0, unlearnedRatio * circumference - segmentGap);
-  const quizStrokeLength = quizAccuracyRatio * circumference;
+export function ScoreGauge({ displayPct, animatedPct, label, segments, reduceMotion }: ScoreGaugeProps) {
+  // Two segments side by side get a small gap so their round caps don't touch.
+  const segmentGap = segments.length > 1 ? 5 : 0;
+  const starts = segments.map((_, index) =>
+    segments.slice(0, index).reduce((sum, segment) => sum + segment.ratio, 0),
+  );
 
   return (
     <div className="relative my-5 flex items-center justify-center">
@@ -49,83 +35,39 @@ export function ScoreGauge({
         role="img"
       >
         {/* Soft inner canvas disc */}
-        <circle cx="74" cy="74" r={radius - 6} className="fill-ui-canvas/50" />
+        <circle cx="74" cy="74" r={RADIUS - 6} className="fill-ui-canvas/50" />
 
         {/* Background track circle */}
         <circle
           cx="74"
           cy="74"
-          r={radius}
+          r={RADIUS}
           fill="none"
           strokeWidth="11"
           className="stroke-ui-border/40"
         />
 
-        {/* Card session: Learned arc */}
-        {isCardSession && (learnedCount ?? 0) > 0 && (
+        {segments.map((segment, index) => (
           <motion.circle
+            key={index}
             cx="74"
             cy="74"
-            r={radius}
+            r={RADIUS}
             fill="none"
             strokeWidth="11"
             strokeLinecap="round"
-            className={isFlawless ? 'stroke-feedback-success' : 'stroke-brand-primary'}
-            strokeDasharray={`${learnedStrokeLength} ${circumference}`}
-            initial={{ strokeDashoffset: circumference }}
+            className={segment.className}
+            strokeDasharray={`${Math.max(0, segment.ratio * CIRCUMFERENCE - segmentGap)} ${CIRCUMFERENCE}`}
+            initial={{ strokeDashoffset: CIRCUMFERENCE }}
             animate={{ strokeDashoffset: 0 }}
             transition={
               reduceMotion
                 ? { duration: 0 }
-                : { duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
+                : { duration: 0.85, delay: 0.1 * (index + 1), ease: [0.16, 1, 0.3, 1] }
             }
-            transform="rotate(-90 74 74)"
+            transform={`rotate(${-90 + starts[index] * 360} 74 74)`}
           />
-        )}
-
-        {/* Card session: Mistakes/Unlearned arc */}
-        {isCardSession && (unlearnedCount ?? 0) > 0 && (
-          <motion.circle
-            cx="74"
-            cy="74"
-            r={radius}
-            fill="none"
-            strokeWidth="11"
-            strokeLinecap="round"
-            className="stroke-brand-secondary"
-            strokeDasharray={`${unlearnedStrokeLength} ${circumference}`}
-            initial={{ strokeDashoffset: circumference }}
-            animate={{ strokeDashoffset: 0 }}
-            transition={
-              reduceMotion
-                ? { duration: 0 }
-                : { duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }
-            }
-            transform={`rotate(${-90 + learnedRatio * 360} 74 74)`}
-          />
-        )}
-
-        {/* Quiz session: Accuracy arc */}
-        {isQuiz && (
-          <motion.circle
-            cx="74"
-            cy="74"
-            r={radius}
-            fill="none"
-            strokeWidth="11"
-            strokeLinecap="round"
-            className={isFlawless ? 'stroke-feedback-success' : 'stroke-brand-primary'}
-            strokeDasharray={`${quizStrokeLength} ${circumference}`}
-            initial={{ strokeDashoffset: circumference }}
-            animate={{ strokeDashoffset: 0 }}
-            transition={
-              reduceMotion
-                ? { duration: 0 }
-                : { duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
-            }
-            transform="rotate(-90 74 74)"
-          />
-        )}
+        ))}
       </svg>
 
       {/* Inside the pie: animated percentage + small label */}
@@ -134,7 +76,7 @@ export function ScoreGauge({
           {animatedPct}%
         </span>
         <span className="mt-1 text-[10px] font-black uppercase tracking-wider text-ui-muted-strong">
-          {isCardSession ? 'Mastery' : 'Accuracy'}
+          {label}
         </span>
       </div>
     </div>

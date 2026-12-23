@@ -5,6 +5,7 @@ import { AppOverlays } from './components/AppOverlays';
 import { LegalUpdateNotice } from './components/LegalUpdateNotice';
 import { LocalSaveNotice } from './components/LocalSaveNotice';
 import { PwaUpdatePrompt } from './components/PwaUpdatePrompt';
+import { SurveyLauncher } from './components/SurveyLauncher';
 import { ResumeLaunch } from '../features/practice';
 import { useAppShell } from './hooks/useAppShell';
 import { LazyLandingPage } from '../screens/landing/LazyLandingPage';
@@ -151,6 +152,7 @@ export default function AppShell() {
         </Suspense>
       )}
 
+      <SurveyLauncher isBusy={nav.activeTab !== 'path' || Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending)} />
       <PwaUpdatePrompt />
       <LegalUpdateNotice />
       <LocalSaveNotice />

@@ -56,3 +56,24 @@ test('stroke pack: Taiwan forms and directions', () => {
   assert.equal(pack.get('草')!.strokes.length, 10, '艹 has four strokes');
   for (const char of '嚐溼汙') assert.ok(pack.has(char));
 });
+
+test('stroke pack: the small shards hold the same characters as the shards', () => {
+  const smallManifest = readJson<GenericContentManifest>('public/data/strokes/small/manifest.json');
+  const smallConfig = PACK_CONFIGS['strokes-small'];
+  assert.equal(smallConfig.validateManifest(smallManifest), true);
+  const seen = new Map<string, CharacterStrokes>();
+  const hashes: string[] = [];
+  for (const part of smallConfig.getParts(smallManifest)) {
+    const text = readFileSync(`public${part.path}`, 'utf8');
+    hashes.push(createHash('sha256').update(text).digest('hex'));
+    const shard = JSON.parse(text) as StrokePack;
+    assert.equal(smallConfig.validatePack(shard, part, smallManifest), true, part.path);
+    for (const [char, strokes] of Object.entries(shard.items)) {
+      assert.equal(char.codePointAt(0)! % smallManifest.shardCount!, part.key, `${char} in the wrong shard`);
+      seen.set(char, strokes);
+    }
+  }
+  assert.deepEqual(seen, pack);
+  // The shards share the manifest's version, so a changed shard changes every address.
+  assert.equal(createHash('sha256').update(hashes.join('')).digest('hex'), smallManifest.version);
+});

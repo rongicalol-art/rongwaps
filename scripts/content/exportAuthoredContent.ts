@@ -27,7 +27,8 @@ async function exportPack<T>(
     count: items.length,
     items,
   };
-  const packJson = `${JSON.stringify(pack, null, 2)}\n`;
+  // No indentation: a phone keeps the pack as text, and the spaces were about half of it.
+  const packJson = `${JSON.stringify(pack)}\n`;
   const filename = `book-${bookId}.json`;
   const packHash = sha256(packJson);
   const packBytes = Buffer.byteLength(packJson);
@@ -97,7 +98,7 @@ async function exportDialogueAlignment(bookId: number) {
     count: keys.length,
     items: filteredMap,
   };
-  const packJson = `${JSON.stringify(pack, null, 2)}\n`;
+  const packJson = `${JSON.stringify(pack)}\n`;
   const filename = `book-${bookId}.json`;
   const packHash = sha256(packJson);
   const packBytes = Buffer.byteLength(packJson);

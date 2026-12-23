@@ -41,6 +41,16 @@ const storedWords = (page: Page) => page.evaluate(() => new Promise<{ words: str
 
 const blockServer = (context: BrowserContext) => context.route(`${stack().apiUrl}/**`, (route) => route.abort('internetdisconnected'));
 
+/**
+ * Closes the app while the server is blocked. The app tries one last save as its page goes away; closing the tab
+ * straight away takes Playwright's block down with it, and now and then that save got through (about 1 run in 8).
+ * Leaving the page first keeps the block in place until the app is gone.
+ */
+async function closeOffline(page: Page): Promise<void> {
+  await page.goto('about:blank');
+  await page.close();
+}
+
 const STARTER = ['你好', '謝謝', '請問', '可以', '多少錢'];
 
 test('words saved and removed offline survive closing the app, even when another device saved first', async ({ browser }) => {
@@ -57,7 +67,7 @@ test('words saved and removed offline survive closing the app, even when another
   await toggleWord(page, '老師');
   await toggleWord(page, '可以');
   await expect.poll(async () => (await storedWords(page)).words).toEqual(sorted('你好', '謝謝', '請問', '多少錢', '老師'));
-  await page.close();
+  await closeOffline(page);
   expect(serverWords(learner)).toEqual(sorted(...STARTER));
 
   // Meanwhile the laptop saves a word and removes one.
@@ -98,7 +108,7 @@ test('the next account on the same device keeps exactly its own saved words', as
   await toggleWord(page, '你好');
   await toggleWord(page, '老師');
   await expect.poll(async () => (await storedWords(page)).words).toEqual(sorted('謝謝', '請問', '可以', '多少錢', '老師'));
-  await page.close();
+  await closeOffline(page);
   await device.unroute(`${stack().apiUrl}/**`);
 
   // Same browser, next account: init scripts run in order, so this session replaces the first one.

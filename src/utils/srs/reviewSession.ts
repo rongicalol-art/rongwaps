@@ -139,6 +139,15 @@ export function dailyReviewGoal(events: readonly import('./reviewEvents').Review
 }
 
 /**
+ * Today's review once a session of it ends with nothing left to fix, or null when it can't count as done yet: a word
+ * whose book couldn't load (offline) was left out of the session, so the review stays open for it.
+ */
+export function finishedDailyReview(plan: DailyReviewPlan | null): DailyReviewPlan | null {
+  if (!plan || plan.completed || plan.cardIds.some(id => !(id in plan.answers))) return null;
+  return { ...plan, completed: true };
+}
+
+/**
  * "Review 10 more" after today's review is done: the pinned words differ from today's plan. Such a pass is extra
  * and doesn't count toward the daily goal (its answers are still logged as daily review); any other review deck does.
  */

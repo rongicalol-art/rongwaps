@@ -7,6 +7,7 @@ const SUMMARY = [
   '蒐集項目：Google 電子郵件、帳號名稱與頭像、年齡確認紀錄、學習紀錄、您設定的個人檔案（名稱、顏色、上傳的照片與封面）、您建立的資料夾與字卡、封鎖名單與檢舉紀錄、好友名單與私人訊息、您分享的挑戰連結、用戶名與離線時顯示的個人檔案，以及基本技術資料。',
   '「一起學習」中，其他已登入的學習者（包括樹德以外的人）會看到您的顯示名稱、照片或姓名縮寫，以及您正在學的課；可在 Settings → Show me online 關閉（每台裝置分別設定）。您會有一個依名稱產生的用戶名（每週可修改一次）；同學可在 Add friends 以名稱或用戶名搜尋到您，可在 Settings → Let classmates find me 關閉。',
   '目的：提供與同步學習服務、帳號管理、防止濫用、改善教材（僅使用匿名統計）。',
+  '問卷：App 內的問卷答案與您的帳號分開保存，不記錄姓名或帳號；帳號只記錄您已填過問卷。我們可能將合計數字提供給課本的製作者；您自己寫的文字，只有在您同意時才會（不具名）提供。',
   '期間與地區：保存至您刪除帳號，或連續 12 個月未登入為止；加密備份最多保留 90 天；7 天內未完成年齡確認的新帳號會被刪除；因違規停權的帳號，其 Google 帳號的單向代碼保存 2 年。資料存放於印度（Supabase），並由下列服務商處理。',
   '學習提醒（僅在您開啟時）：我們保存該裝置的推播位址，以及您的 App 寫好的未來一週提醒（時間，以及一個待複習的字、字數或連續天數）；提醒經加密後由 Apple、Google 等推播服務傳送。關閉提醒、登出或刪除帳號即刪除，App 30 天未更新提醒時也會刪除。',
   '我們不販售資料、不投放廣告，未經您同意不會將個人資料提供給學校或老師。',
@@ -105,6 +106,12 @@ export function PrivacyPolicyContent() {
               your account ID, the current screen path, app version and browser details so we can investigate.
             </>,
             <>
+              <strong>Survey:</strong> if you answer a survey in the app, your answers are saved apart from your
+              account, with only the week they came in: no name, email or account ID. Your account keeps only that
+              you answered, so we do not ask again. Please leave names and contact details out of anything you write
+              there. Because the answers are not linked to you, we cannot find, change or delete them for you later.
+            </>,
+            <>
               <strong>Technical data:</strong> like any website, our servers and hosting providers see your IP
               address and basic device and browser details. If error monitoring is on, Sentry receives technical
               error messages and stack traces with browser context. Our reports leave out request URLs, headers,
@@ -144,6 +151,9 @@ export function PrivacyPolicyContent() {
         <LegalParagraph>
           We do not sell your data, show ads, or share it for marketing. We do not give your individual data to
           Shu-Te University, your teachers, or the textbook publisher unless you ask us to or the law requires it.
+          We may show the people who make the textbooks combined numbers, such as how many learners study a lesson,
+          which words are missed most, or how many gave each survey answer. These never identify you. Words you write
+          in a survey are shown to them only if you say yes there, without your name.
           These providers process data for us, only to run the app:
         </LegalParagraph>
         <LegalList
@@ -220,7 +230,7 @@ export function PrivacyPolicyContent() {
             'Study reminders: each message is deleted once it is sent. A device is removed when you turn reminders off, sign out or delete your account, when its browser stops accepting them, or 30 days after your app last updated your reminders.',
             'Reports you send, or that name you, are kept for 12 months and then deleted. Your block list is kept until you unblock or delete your account.',
             'In-app feedback is removed when you delete your account. Emails and feedback notifications are kept only as long as needed to handle your request.',
-            'Anonymous statistics contain no personal data and may be kept.',
+            'Anonymous statistics and survey answers contain no account details and may be kept.',
             'Cached audio is stored by text, not by user, so it is not linked to you.',
           ]}
         />

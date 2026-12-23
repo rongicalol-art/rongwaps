@@ -1,0 +1,136 @@
+{
+  "id": "book-2026",
+  "questions": [
+    {
+      "id": "book", "text": "Which book are you using now?", "hint": "Picked from your lessons", "known": true,
+      "options": [
+        { "id": "book-1", "label": "Book 1", "icon": "book-1" },
+        { "id": "book-2", "label": "Book 2", "icon": "book-2" },
+        { "id": "book-3", "label": "Book 3", "icon": "book-3" },
+        { "id": "book-4", "label": "Book 4 or higher", "icon": "book-4" },
+        { "id": "none", "label": "I don’t use this book", "icon": "no-book", "quiet": true }
+      ]
+    },
+    {
+      "id": "own-copy", "text": "Do you have your own copy of the book?",
+      "options": [
+        { "id": "printed", "label": "Yes, a printed book", "icon": "book-gold" },
+        { "id": "e-book", "label": "Yes, an e-book", "icon": "device-tablet" },
+        { "id": "shared", "label": "I borrow or share one", "icon": "share-book" },
+        { "id": "no", "label": "No", "icon": "no-copy" }
+      ]
+    },
+    {
+      "id": "before", "text": "How did you review before this app?", "hint": "Choose all that fit", "max": 5, "tiles": true,
+      "options": [
+        { "id": "book-only", "label": "The book only", "icon": "book-gold" },
+        { "id": "slides", "label": "My teacher’s slides", "icon": "slides" },
+        { "id": "quizlet", "label": "Quizlet", "icon": "quizlet" },
+        { "id": "other-app", "label": "Another app", "icon": "device-mobile-phone" },
+        { "id": "not-much", "label": "I didn’t review much", "icon": "zzz" }
+      ]
+    },
+    {
+      "id": "hardest", "text": "What is hardest when you study with the book?", "hint": "Choose up to 2", "max": 2, "tiles": true,
+      "options": [
+        { "id": "words", "label": "New words", "icon": "word-card" },
+        { "id": "characters", "label": "Characters", "icon": "profile-characters" },
+        { "id": "grammar", "label": "Grammar", "icon": "book-bookmark" },
+        { "id": "readings", "label": "Dialogues and readings", "icon": "bubbles-alt" },
+        { "id": "listening", "label": "Listening", "icon": "headphone" },
+        { "id": "speaking", "label": "Speaking", "icon": "microphone" },
+        { "id": "nothing", "label": "Nothing is hard", "icon": "face-3", "alone": true, "quiet": true }
+      ]
+    },
+    {
+      "id": "useful", "text": "How useful is the app for studying your book?",
+      "options": [
+        { "id": "very", "label": "Very useful", "icon": "face-4" },
+        { "id": "useful", "label": "Useful", "icon": "face-3" },
+        { "id": "a-little", "label": "A little useful", "icon": "face-2" },
+        { "id": "not", "label": "Not useful", "icon": "face-1" }
+      ]
+    },
+    {
+      "id": "ready", "text": "Since you started the app, how ready do you feel for class?",
+      "options": [
+        { "id": "more", "label": "More ready", "icon": "sign-up" },
+        { "id": "same", "label": "About the same", "icon": "sign-right" },
+        { "id": "less", "label": "Less ready", "icon": "sign-down" },
+        { "id": "no-class", "label": "I study on my own", "icon": "alone", "quiet": true }
+      ]
+    },
+    {
+      "id": "next-book", "text": "Will you go on to the next book?",
+      "options": [
+        { "id": "app-helped", "label": "Yes, the app is one reason", "icon": "book-app" },
+        { "id": "anyway", "label": "Yes, with or without the app", "icon": "book-next" },
+        { "id": "not-sure", "label": "Not sure yet", "icon": "sign-question" },
+        { "id": "no", "label": "No", "icon": "no" }
+      ]
+    },
+    {
+      "id": "most-used", "text": "What do you use most in the app?", "hint": "Choose up to 3", "max": 3, "tiles": true,
+      "options": [
+        { "id": "flashcards", "label": "Flashcards", "icon": "layers" },
+        { "id": "quiz", "label": "Quiz and practice", "icon": "puzzle" },
+        { "id": "tests", "label": "Lesson tests", "icon": "test-paper" },
+        { "id": "grammar", "label": "Grammar", "icon": "book-bookmark" },
+        { "id": "reading", "label": "Reading", "icon": "bubbles-alt" },
+        { "id": "dictionary", "label": "Dictionary", "icon": "dictionary" }
+      ]
+    },
+    {
+      "id": "want", "text": "What would help you most with the book?", "hint": "Choose up to 2", "max": 2, "tiles": true,
+      "options": [
+        { "id": "my-language", "label": "Help in my language", "icon": "translate" },
+        { "id": "exercises", "label": "More exercises", "icon": "pencil" },
+        { "id": "listening", "label": "More listening", "icon": "headphone" },
+        { "id": "tests", "label": "More test practice", "icon": "test-paper" },
+        { "id": "homework", "label": "Homework from my teacher", "icon": "homework" },
+        { "id": "nothing", "label": "Nothing more", "icon": "face-3", "alone": true, "quiet": true }
+      ]
+    },
+    {
+      "id": "price", "text": "What would feel fair per month for extra tools?", "hint": "The app is free now. I’m only asking.",
+      "options": [
+        { "id": "nothing", "label": "I would not pay", "icon": "zero" },
+        { "id": "to-50", "label": "Up to NT$50", "icon": "coins-1" },
+        { "id": "to-100", "label": "Up to NT$100", "icon": "coins-2" },
+        { "id": "to-150", "label": "Up to NT$150", "icon": "coins-3" },
+        { "id": "over-150", "label": "More than NT$150", "icon": "coins-4" }
+      ]
+    },
+    {
+      "id": "easier", "text": "What does the app make easier for you?", "hint": "Choose any", "max": 7, "tiles": true, "write": true,
+      "options": [
+        { "id": "words", "label": "Remembering words", "icon": "word-card" },
+        { "id": "characters", "label": "Knowing characters", "icon": "profile-characters" },
+        { "id": "class", "label": "Getting ready for class", "icon": "backpack" },
+        { "id": "anywhere", "label": "Studying anywhere", "icon": "bus" },
+        { "id": "listening", "label": "Listening and tones", "icon": "headphone" },
+        { "id": "every-day", "label": "Studying every day", "icon": "flame" },
+        { "id": "nothing", "label": "Nothing yet", "icon": "face-2", "alone": true }
+      ]
+    },
+    {
+      "id": "missing", "text": "What is confusing or missing?", "hint": "Choose any", "max": 7, "tiles": true, "write": true,
+      "options": [
+        { "id": "finding", "label": "Finding things", "icon": "search" },
+        { "id": "mistakes", "label": "Mistakes in the words", "icon": "word-wrong" },
+        { "id": "sound", "label": "Problems with sound", "icon": "sound-off" },
+        { "id": "slow", "label": "Slow loading", "icon": "hourglass" },
+        { "id": "language", "label": "Not in my language", "icon": "translate" },
+        { "id": "lessons", "label": "More lessons", "icon": "book-stack" },
+        { "id": "nothing", "label": "Nothing", "icon": "face-3", "alone": true, "quiet": true }
+      ]
+    },
+    {
+      "id": "quote", "text": "May I show your words to the people who made the book?", "hint": "Without your name", "needsWords": true,
+      "options": [
+        { "id": "yes", "label": "Yes, that’s fine", "icon": "ok-show" },
+        { "id": "no", "label": "No, keep them private", "icon": "lock" }
+      ]
+    }
+  ]
+}

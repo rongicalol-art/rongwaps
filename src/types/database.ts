@@ -329,9 +329,14 @@ export interface Database {
       add_friend: { Args: { p_user: string }; Returns: string };
       /** Challenge links (20261123130000): share a lesson quiz run, read it by code, befriend its sender in one tap. */
       create_challenge: { Args: { p_code: string; p_selection: Json; p_correct: number; p_total: number; p_run: number[] }; Returns: undefined };
+      /** The learner survey (20261223120000): whether to ask, and the one way in for the answers (kept without the account). */
+      survey_due: { Args: { p_survey: string }; Returns: boolean };
+      submit_survey: { Args: { p_survey: string; p_answers: Json; p_notes?: Json; p_may_quote?: boolean | null }; Returns: boolean };
       record_lesson_test_answers: { Args: { p_lesson: string; p_answers: Json }; Returns: undefined };
       /** Called by the server for each new cloud voice clip (20261201120000); false when a daily limit is reached. */
       take_speech_allowance: { Args: { p_characters: number }; Returns: boolean };
+      /** Settings save that refuses a write based on an older copy (20261217120000); see userService.syncSettings. */
+      save_profile_settings: { Args: { p_settings: Json; p_expected_updated_at: string | null }; Returns: { saved: boolean; updated_at: string | null } };
       challenge_card: { Args: { p_code: string }; Returns: Json | null };
       accept_challenge_friend: { Args: { p_code: string }; Returns: string };
       remove_friend: { Args: { p_user: string }; Returns: undefined };

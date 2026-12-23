@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import { cn } from '../../utils/cn';
 import { chineseLang } from '../../utils/characters/chineseLang';
 import { useSentenceSegments, useSentenceWordHover, sentenceLookupHandlers, type HoveredWordState } from './useSentenceLookup';
-import type { SentenceWordContext, SentenceWordLookupResult } from '../../types/sentenceLookup';
 export { registerSentenceLookupHandlers } from './useSentenceLookup';
 export { useSentenceSegments, useSentenceWordHover, sentenceLookupHandlers } from './useSentenceLookup';
 export type { HoveredWordState } from './useSentenceLookup';
@@ -19,18 +18,12 @@ const CLOSING_MARK = /^[，。、；：？！」』）,.;:?!)]+$/;
 export interface SmartSentenceProps {
   text: string;
   className?: string;
-  bookAccent?: string;
   highlightTerms?: string[];
   highlightClassName?: (term: string) => string;
   onWordClick?: (word: string) => void;
-  validateWords?: (words: string[]) => Promise<Map<string, unknown> | Set<string>>;
-  lookupWord?: (word: string, context?: SentenceWordContext) => Promise<SentenceWordLookupResult | null>;
   tokens?: Array<{ traditional: string; simplified?: string; pinyin?: string; meaning?: string }>;
   characterPreference?: 'traditional' | 'simplified';
   wordClassName?: string;
-  onPlayAudio?: (word: string, pinyin?: string) => void;
-  /** Whether to show definition tooltips on hover (desktop). Defaults to true. */
-  enableHoverTooltip?: boolean;
   /** One syllable per character of `text` (see alignWordSyllables): each hanzi shows its pinyin above it. */
   syllables?: (WordSyllable | null)[] | null;
   /** Course examples: each "A："/"B：" turn on its own line with a hanging label, and long lines wrap at the commas. */
@@ -104,23 +97,19 @@ export function SmartSentence({
   className = '',
   highlightTerms = NO_HIGHLIGHTS,
   highlightClassName,
-  validateWords,
   onWordClick,
-  lookupWord,
   tokens = NO_TOKENS,
   characterPreference = 'traditional',
   wordClassName,
-  onPlayAudio,
-  enableHoverTooltip = true,
   syllables,
   exampleLayout = false,
 }: SmartSentenceProps) {
   const authoredWords = useMemo(() => tokens.map(token =>
     characterPreference === 'simplified' && token.simplified ? token.simplified : token.traditional,
   ), [tokens, characterPreference]);
-  const displaySegments = useSentenceSegments(text, authoredWords, validateWords);
-  const { hoveredWord, activeWordKey, enter, leave, keepOpen, closeTooltip } = useSentenceWordHover(lookupWord);
-  const activePlayAudio = onPlayAudio || sentenceLookupHandlers.playAudio;
+  const displaySegments = useSentenceSegments(text, authoredWords);
+  const { hoveredWord, activeWordKey, enter, leave, keepOpen, closeTooltip } = useSentenceWordHover();
+  const activePlayAudio = sentenceLookupHandlers.playAudio;
   const reduceMotion = useReducedMotion();
   const turns = useMemo(() => (exampleLayout ? splitDialogueTurns(text) : null), [exampleLayout, text]);
   const highlightRanges = useMemo(() => findHighlightRanges(text, highlightTerms, highlightClassName), [highlightTerms, text, highlightClassName]);
@@ -141,9 +130,9 @@ export function SmartSentence({
           type="button"
           // Named by the word itself (not an English label), so it is read in the sentence's Chinese voice.
           aria-description="Open in the dictionary"
-          onPointerEnter={(e) => { if (e.pointerType !== 'touch' && enableHoverTooltip) enter(e.currentTarget, seg.segment, wordKey, contextFor(seg.segment)); }}
+          onPointerEnter={(e) => { if (e.pointerType !== 'touch') enter(e.currentTarget, seg.segment, wordKey, contextFor(seg.segment)); }}
           onPointerLeave={leave}
-          onFocus={(e) => { if (enableHoverTooltip) enter(e.currentTarget, seg.segment, wordKey, contextFor(seg.segment)); }}
+          onFocus={(e) => enter(e.currentTarget, seg.segment, wordKey, contextFor(seg.segment))}
           onBlur={leave}
           onClick={(e) => {
             e.stopPropagation();

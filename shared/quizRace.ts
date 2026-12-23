@@ -75,6 +75,8 @@ export interface RacePlayer {
   leftReason?: 'left' | 'disconnected' | 'preparation-timeout' | 'removed';
   /** Null while connected; persisted so eviction cannot reset a disconnected seat's grace period. */
   disconnectedAt?: number | null;
+  /** In a team race: which of the two teams (`TEAM_COLORS`) this seat plays for. */
+  team?: TeamId;
 }
 export interface RaceRoomState {
   code: string; hostId: string; open: boolean; announced: boolean; selection: RaceSelection; seed: string;
@@ -83,6 +85,8 @@ export interface RaceRoomState {
   revision?: number;
   /** Players the host removed; they cannot rejoin this room. */
   removed?: string[];
+  /** Team race: the room plays as two even teams, scored by right answers. Absent = everyone for themselves. */
+  teams?: boolean;
 }
 export type RaceSnapshot = RaceRoomState & { serverTime: number; connected: string[] };
 /**
@@ -91,8 +95,8 @@ export type RaceSnapshot = RaceRoomState & { serverTime: number; connected: stri
  */
 export interface RaceCounts { type: 'counts'; round: number; players: Array<[id: string, answered: number, correct: number, total: number]> }
 export type RaceAction =
-  | { type: 'settings'; selection: RaceSelection; open: boolean }
-  | { type: 'start' | 'rematch' | 'leave' }
+  | { type: 'settings'; selection: RaceSelection; open: boolean; teams?: boolean }
+  | { type: 'start' | 'rematch' | 'leave' | 'shuffle' }
   | { type: 'remove'; id: string }
   | { type: 'ready'; planHash: string; reviewFlow: 0 | 1 }
   | { type: 'progress'; answered: number; total: number; correct: number; reviewComplete: boolean };
@@ -104,6 +108,8 @@ export interface RaceRoomSummary {
   /** Players in the room; `players` holds only the first few faces. Absent from older rooms. */
   count?: number;
   selection: RaceSelection; open: boolean; joinable: boolean;
+  /** A team race room. */
+  teams?: boolean;
   expiresAt?: number; revision?: number;
 }
 
@@ -132,10 +138,11 @@ export function parseRaceAction(value: unknown): RaceFrame {
   const data = value as Record<string, unknown>;
   if (!Number.isSafeInteger(data.round) || Number(data.round) < 1) throw new Error('Rejoin the room to update your connection.');
   const round = Number(data.round);
-  if (data.type === 'start' || data.type === 'rematch' || data.type === 'leave') return { type: data.type, round };
+  if (data.type === 'start' || data.type === 'rematch' || data.type === 'leave' || data.type === 'shuffle') return { type: data.type, round };
   if (data.type === 'remove' && typeof data.id === 'string' && data.id.length > 0 && data.id.length <= 64) return { type: 'remove', id: data.id, round };
   if (data.type === 'ready' && typeof data.planHash === 'string' && /^[a-f\d]{64}$/i.test(data.planHash)) return { type: 'ready', planHash: data.planHash.toLowerCase(), reviewFlow: data.reviewFlow === 1 ? 1 : 0, round };
-  if (data.type === 'settings') return { type: 'settings', selection: parseSelection(data.selection), open: data.open === true, round };
+  // Older apps send no `teams`: their host's change keeps the room's mode.
+  if (data.type === 'settings') return { type: 'settings', selection: parseSelection(data.selection), open: data.open === true, ...(typeof data.teams === 'boolean' ? { teams: data.teams } : {}), round };
   if (data.type === 'progress' && isCount(data.answered) && isCount(data.total) && isCount(data.correct)) {
     return { type: 'progress', answered: data.answered, total: data.total, correct: Math.min(data.correct, data.answered), reviewComplete: data.reviewComplete === true, round };
   }
@@ -177,6 +184,7 @@ export function enterRace(room: RaceRoomState, id: string, name: string, color: 
   const player: RacePlayer = fresh({ id, name, color: seatColor(room, color), image, answered: 0, total: 0, correct: 0, finishedAt: null, place: null, left: false, disconnectedAt: null });
   room.players.push(player);
   if (!room.hostId) room.hostId = id;
+  balanceTeams(room);
   return player;
 }
 
@@ -205,7 +213,7 @@ function beginRace(room: RaceRoomState, now: number) {
 }
 
 /** Applies one validated action from `userId`; throws a readable error for the client. */
-export function applyRaceAction(room: RaceRoomState, userId: string, action: RaceAction & { round?: number }, now: number, newSeed: () => string) {
+export function applyRaceAction(room: RaceRoomState, userId: string, action: RaceAction & { round?: number }, now: number, newSeed: () => string, random: () => number = Math.random) {
   advanceRace(room, now);
   if (now >= room.expiresAt) throw new Error('This room has expired.');
   if (action.type !== 'leave' && action.round !== room.round) throw new Error('This round has ended.');
@@ -215,6 +223,13 @@ export function applyRaceAction(room: RaceRoomState, userId: string, action: Rac
   if (action.type === 'settings') {
     if (!isHost || room.phase !== 'lobby') throw new Error('Only the host can change the quiz.');
     room.selection = action.selection; room.open = action.open;
+    if (action.teams !== undefined && action.teams !== !!room.teams) {
+      if (action.teams) room.teams = true; else delete room.teams;
+      balanceTeams(room, random);
+    }
+  } else if (action.type === 'shuffle') {
+    if (!isHost || room.phase !== 'lobby' || !room.teams) throw new Error('Only the host can shuffle the teams.');
+    shuffleTeams(room, random);
   } else if (action.type === 'start') {
     if (!isHost || room.phase !== 'lobby') throw new Error('Only the host can start.');
     if (room.players.filter(entry => entry.disconnectedAt == null).length < 2) throw new Error('Wait for at least two players to connect.');
@@ -222,6 +237,7 @@ export function applyRaceAction(room: RaceRoomState, userId: string, action: Rac
     if (room.players.some(entry => entry.disconnectedAt != null && now - entry.disconnectedAt < CONNECT_GRACE_MS)) throw new Error('Someone is still connecting. Try again in a few seconds.');
     // In a big room someone is always offline: the round starts without them instead of waiting out their minute.
     for (const entry of [...room.players]) if (entry.disconnectedAt != null) depart(room, entry.id, now, 'disconnected');
+    balanceTeams(room);
     room.phase = 'preparing'; room.prepareError = undefined; room.startedAt = null; room.deadline = 0; room.reviewDeadline = 0; room.prepareDeadline = now + PREPARATION_TIMEOUT_MS;
     for (const entry of room.players) if (!entry.left) { entry.preparedAt = null; entry.planHash = undefined; entry.reviewFlow = undefined; }
   } else if (action.type === 'ready') {
@@ -263,12 +279,13 @@ export function applyRaceAction(room: RaceRoomState, userId: string, action: Rac
     if (!isHost || room.phase !== 'results') throw new Error('Only the host can start a rematch.');
     room.players = room.players.filter(entry => !entry.left).map(fresh);
     room.phase = 'lobby'; room.prepareError = undefined; room.startedAt = null; room.deadline = 0; room.reviewDeadline = 0; room.prepareDeadline = 0; room.round += 1; room.seed = newSeed();
+    balanceTeams(room);
     room.expiresAt = now + ROOM_TTL_MS;
   }
 }
 
 function depart(room: RaceRoomState, userId: string, now: number, reason: RacePlayer['leftReason'] = 'left') {
-  if (room.phase === 'lobby') room.players = room.players.filter(entry => entry.id !== userId);
+  if (room.phase === 'lobby') { room.players = room.players.filter(entry => entry.id !== userId); balanceTeams(room); }
   else { const player = room.players.find(entry => entry.id === userId); if (player) { player.left = true; player.leftReason = reason; } }
   if (room.hostId === userId) room.hostId = room.players.find(entry => !entry.left && entry.disconnectedAt == null)?.id
     ?? room.players.find(entry => !entry.left)?.id ?? '';
@@ -301,10 +318,96 @@ export function applyRaceCounts<T extends RaceRoomState>(race: T, counts: Pick<R
   return changed ? { ...race, players } : race;
 }
 
+/** The two teams' colours, from the profile palette (fixed across book themes, never answer-feedback green or amber). */
+export const TEAM_COLORS = ['blue', 'plum'] as const satisfies readonly SocialColor[];
+export type TeamId = 0 | 1;
+export const TEAM_NAMES = ['Blue', 'Plum'] as const;
+
+/**
+ * Before a round every seat has a team and the two differ by at most one player: a newcomer joins the smaller team
+ * (Blue on a tie), and when someone leaves, the newest player of the bigger team moves over. During a round nobody
+ * moves. Without team race the seats carry no team.
+ */
+function balanceTeams(room: RaceRoomState, random: () => number = Math.random) {
+  if (!room.teams) { for (const player of room.players) delete player.team; return; }
+  if (room.phase !== 'lobby') return;
+  const present = room.players.filter(player => !player.left);
+  const size = (team: TeamId) => present.filter(player => player.team === team).length;
+  const unplaced = present.filter(player => player.team !== 0 && player.team !== 1);
+  // Turning team race on deals everyone at random; a single newcomer just fills the smaller side.
+  if (unplaced.length > 1) shuffleInPlace(unplaced, random);
+  for (const player of unplaced) player.team = size(1) < size(0) ? 1 : 0;
+  for (;;) {
+    const [small, big]: TeamId[] = size(0) < size(1) ? [0, 1] : [1, 0];
+    if (size(big) - size(small) <= 1) return;
+    const newest = present.filter(player => player.team === big).at(-1);
+    if (!newest) return;
+    newest.team = small;
+  }
+}
+
+function shuffleInPlace<T>(items: T[], random: () => number) {
+  for (let index = items.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1));
+    [items[index], items[other]] = [items[other], items[index]];
+  }
+  return items;
+}
+
+/** The host's Shuffle: a fresh even split, and a different one whenever the room has more than one way to split. */
+function shuffleTeams(room: RaceRoomState, random: () => number) {
+  const present = room.players.filter(player => !player.left);
+  const before = present.map(player => player.team).join();
+  const order = shuffleInPlace([...present], random);
+  const half = Math.ceil(order.length / 2);
+  // On an odd count the extra player lands on either side.
+  const firstTeam: TeamId = random() < 0.5 ? 0 : 1;
+  order.forEach((player, index) => { player.team = (index < half ? firstTeam : 1 - firstTeam) as TeamId; });
+  if (present.map(player => player.team).join() !== before) return;
+  // The deal came out the same: two players swap sides, so Shuffle always visibly does something.
+  const a = order.find(player => player.team === 0);
+  const b = order.find(player => player.team === 1);
+  if (a && b) { a.team = 1; b.team = 0; }
+}
+
+export interface TeamScore {
+  team: TeamId;
+  /** Players who raced for this team, including any who left during the round. */
+  size: number;
+  /** Right answers of the team's players added up. */
+  correct: number;
+  /** What the teams are compared by: right answers, evened out when this team had fewer players. */
+  score: number;
+}
+
+/**
+ * A team's score is its right answers; speed earns nothing. When one team has fewer players (an odd room, or a seat
+ * that never loaded the round) each of its answers counts a little more, so both teams can reach the same score.
+ * A player who leaves mid-round keeps the answers already given, and the team plays on a player short; one who left
+ * before a first answer (or never loaded the round) counts as never having played.
+ */
+export function teamScores(room: Pick<RaceRoomState, 'players'>): [TeamScore, TeamScore] {
+  const racing = room.players.filter(player => (player.team === 0 || player.team === 1) && (!player.left || (player.leftReason !== 'preparation-timeout' && player.leftReason !== 'removed' && player.total > 0)));
+  const sizes = ([0, 1] as const).map(team => racing.filter(player => player.team === team).length);
+  const largest = Math.max(...sizes);
+  return ([0, 1] as const).map(team => {
+    const correct = racing.filter(player => player.team === team).reduce((sum, player) => sum + player.correct, 0);
+    const size = sizes[team];
+    return { team, size, correct, score: size && size < largest ? Math.round(correct * largest / size) : correct };
+  }) as [TeamScore, TeamScore];
+}
+
+/** The winning team, or null for a tie. */
+export function winningTeam(scores: readonly [TeamScore, TeamScore]): TeamId | null {
+  return scores[0].score === scores[1].score ? null : scores[0].score > scores[1].score ? 0 : 1;
+}
+
 /** One quiz party round for the owner's play counts: no names, account IDs or answers. */
 export interface RaceTally {
   code: string; round: number; startedAt: number; players: number; finished: number; ended: boolean;
   book: number; mixed: boolean; open: boolean;
+  /** A team race round. */
+  teams?: boolean;
 }
 
 /** What a change from `previous` to `room` adds to the play counts: a round that began racing or reached its results. */
@@ -323,7 +426,7 @@ function tallyOf(room: RaceRoomState, ended: boolean): RaceTally {
   return {
     code: room.code, round: room.round, startedAt: room.startedAt ?? 0, players: room.players.filter(player => !player.left).length, ended,
     finished: room.players.filter(player => player.finishedAt !== null).length,
-    book: room.selection.book, mixed: room.selection.types.length === 0, open: room.open,
+    book: room.selection.book, mixed: room.selection.types.length === 0, open: room.open, ...(room.teams ? { teams: true } : {}),
   };
 }
 
@@ -351,7 +454,7 @@ export function summarizeRoom(room: RaceRoomState): RaceRoomSummary {
     code: room.code, host: host?.name ?? '', hostColor: host?.color ?? '', hostImage: host?.image,
     players: present.slice(0, SUMMARY_FACES).map(player => ({ name: player.name, color: player.color, image: player.image })),
     count: present.length,
-    selection: room.selection, open: room.open,
+    selection: room.selection, open: room.open, ...(room.teams ? { teams: true } : {}),
     joinable: room.phase === 'lobby' && present.length > 0 && present.length < MAX_PLAYERS,
     expiresAt: room.expiresAt, revision: room.revision ?? 0,
   };

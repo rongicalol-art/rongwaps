@@ -448,7 +448,7 @@ try {
   const rows = await tallied();
   assert.equal(rows.length, 1, 'one row per round');
   const [game] = rows;
-  assert.deepEqual([game.round, game.players, game.finished, game.ended, game.started], [1, 2, 2, 1, host.state.startedAt]);
+  assert.deepEqual([game.round, game.players, game.finished, game.ended, game.started, game.teams], [1, 2, 2, 1, host.state.startedAt, 0]);
   assert.ok(!JSON.stringify(game).includes('alice') && !JSON.stringify(game).includes('bob'));
   const seed = host.state.seed;
   await delay(60);
@@ -456,6 +456,37 @@ try {
   await until(() => guest.state.phase === 'lobby');
   assert.notEqual(guest.state.seed, seed);
   assert.ok(guest.state.players.every(p => p.answered === 0 && p.place === null));
+  // Team race: the host turns it on, the two players land on opposite teams, Shuffle swaps them, and a team scores
+  // its right answers. Settings from an older app (no `teams`) keep the mode.
+  send(guest, { type: 'shuffle' });
+  await until(() => guest.errors.length === 2);
+  assert.match(guest.errors.at(-1), /host/);
+  send(host, { type: 'settings', selection: { lessons: { 1: [1] }, types: [] }, open: false, teams: true });
+  await until(() => guest.state.teams === true && guest.state.players.every(p => p.team === 0 || p.team === 1));
+  assert.notEqual(guest.state.players[0].team, guest.state.players[1].team, 'two players play on two teams');
+  const dealt = guest.state.players.find(p => p.id === 'bob').team;
+  send(host, { type: 'shuffle' });
+  await until(() => guest.state.players.find(p => p.id === 'bob').team !== dealt);
+  send(host, { type: 'settings', selection: { lessons: { 1: [1] }, types: [] }, open: false });
+  await delay(60);
+  assert.equal(guest.state.teams, true);
+  send(host, { type: 'start' });
+  await until(() => guest.state.phase === 'preparing');
+  send(host, { type: 'ready', planHash, reviewFlow: 1 });
+  send(guest, { type: 'ready', planHash, reviewFlow: 1 });
+  await until(() => guest.state.phase === 'race');
+  send(guest, { type: 'progress', answered: 4, total: 4, correct: 3, reviewComplete: true });
+  send(host, { type: 'progress', answered: 4, total: 4, correct: 2, reviewComplete: true });
+  await until(() => host.state.phase === 'results');
+  assert.deepEqual(host.state.players.map(p => [p.id, p.correct]).sort(), [['alice', 2], ['bob', 3]]);
+  for (const end = Date.now() + 10_000; !(await tallied()).some(row => row.round === 2 && row.ended === 1); await delay(20)) assert.ok(Date.now() < end, 'Timed out waiting for the team round count');
+  assert.equal((await tallied()).find(row => row.round === 2).teams, 1, 'play counts mark a team round');
+  await delay(60);
+  send(host, { type: 'rematch' });
+  await until(() => guest.state.phase === 'lobby' && guest.state.round === 3);
+  assert.ok(guest.state.players.every(p => p.team === 0 || p.team === 1), 'a rematch keeps the teams');
+  send(host, { type: 'settings', selection: { lessons: { 1: [1] }, types: [] }, open: false, teams: false });
+  await until(() => guest.state.teams === undefined && guest.state.players.every(p => p.team === undefined));
 
   // Ticket replay and foreign origins are refused.
   const replay = await mf.dispatchFetch(`https://games.test/rooms/${created.code}/socket`, { headers: { Origin: origin, Upgrade: 'websocket', 'Sec-WebSocket-Protocol': `quiz-race, ticket.${created.ticket}` } });

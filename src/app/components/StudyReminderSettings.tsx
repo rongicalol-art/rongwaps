@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { SettingsDropdownPicker } from '../../lib/widgets';
 import { SettingsPageSection, SettingsToggleRow } from '../../features/practice';
 import { currentReminderDraft } from '../../hooks/useStudyReminders';
-import { loadReminderSetup, reminderSupport, turnOffReminders, turnOnReminders } from '../../services/reminderService';
+import { loadReminderSetup, reminderSupport, turnOffReminders, turnOnReminders, type TurnOnResult } from '../../services/reminderService';
 import { useAppStore } from '../../store/useAppStore';
 import { REMINDER_HOURS, reminderHourLabel } from '../../utils/srs/reminderPlan';
 
@@ -12,6 +12,12 @@ const DESCRIPTIONS = {
   blocked: 'Notifications are blocked. Allow them in your browser’s site settings to turn this on.',
 } as const;
 const FAILED = 'Reminders didn’t turn on. Check your connection and try again.';
+const DISMISSED = 'Reminders stay off. Turn them on any time.';
+
+/** What the row says after turning on didn't work: only a real network failure asks to check the connection. */
+export function turnOnProblem(outcome: Exclude<TurnOnResult, 'on'>): string {
+  return outcome === 'blocked' ? DESCRIPTIONS.blocked : outcome === 'dismissed' ? DISMISSED : FAILED;
+}
 const HOUR_OPTIONS = REMINDER_HOURS.map((hour) => ({ value: String(hour), label: reminderHourLabel(hour) }));
 
 /** Settings → Reminders: this device's evening study reminder and its time. Left out where Web Push can't work. */
@@ -41,7 +47,7 @@ export function StudyReminderSettings() {
     // The permission question first, straight from the tap (Safari asks only then).
     void turnOnReminders(() => currentReminderDraft()).then((outcome) => {
       if (outcome === 'on') setStudyReminder({ on: true, asked: true, sentFor: null });
-      else setProblem(outcome === 'failed' ? FAILED : DESCRIPTIONS.blocked);
+      else setProblem(turnOnProblem(outcome));
     }).finally(() => setBusy(false));
   };
 
@@ -54,7 +60,8 @@ export function StudyReminderSettings() {
         aria-busy={busy || undefined}
         onClick={toggle}
         label="Study reminder"
-        description={problem === FAILED ? FAILED : DESCRIPTIONS[support]}
+        // Blocked shows through `support` (the browser now reports it); the others are this tap's own outcome.
+        description={problem && problem !== DESCRIPTIONS.blocked ? problem : DESCRIPTIONS[support]}
         className="border-b-0"
       />
       <p role="status" className="sr-only">{problem}</p>

@@ -129,7 +129,8 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     !primaryBook1Keys.has(`${record.sourceCardId}:${hanOnly(record.traditional)}`)
   ));
   assert.equal(courseVocabularyExamples.length, 189, 'Book 1 vocabulary-page course examples');
-  assert.equal(extraCourseExamples.length, 26, 'additional Book 1 vocabulary-page examples');
+  // B1L02-1-19's card example now uses the book page's A-then-B order, so that page example is no longer extra.
+  assert.equal(extraCourseExamples.length, 25, 'additional Book 1 vocabulary-page examples');
 
   for (const record of courseVocabularyExamples) {
     const key = `${record.sourceCardId}:${hanOnly(record.traditional)}`;

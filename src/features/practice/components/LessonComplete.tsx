@@ -35,12 +35,20 @@ export const LessonComplete = ({
   const cardMasteryPct = Math.round(learnedRatio * 100);
 
   const isQuiz = !isCardSession && accuracy !== undefined;
-  const quizAccuracyRatio = isQuiz ? Math.min(100, Math.max(0, accuracy ?? 0)) / 100 : 0;
 
   const displayPct = isCardSession ? cardMasteryPct : (accuracy ?? 100);
   const isFlawless = isCardSession
     ? unlearnedCount === 0 && totalCards > 0
     : (accuracy ?? 0) >= 100;
+  const scoreStroke = isFlawless ? 'stroke-feedback-success' : 'stroke-brand-primary';
+  const gaugeSegments = isCardSession
+    ? [
+        { ratio: learnedRatio, className: scoreStroke },
+        { ratio: unlearnedRatio, className: 'stroke-brand-secondary' },
+      ].filter((segment) => segment.ratio > 0)
+    : isQuiz
+      ? [{ ratio: Math.min(100, Math.max(0, accuracy ?? 0)) / 100, className: scoreStroke }]
+      : [];
 
   // Animated percentage counter
   const [animatedPct, setAnimatedPct] = useState(reduceMotion ? displayPct : 0);
@@ -112,14 +120,8 @@ export const LessonComplete = ({
         <ScoreGauge
           displayPct={displayPct}
           animatedPct={animatedPct}
-          isCardSession={isCardSession}
-          isFlawless={isFlawless}
-          isQuiz={isQuiz}
-          learnedCount={learnedCount}
-          unlearnedCount={unlearnedCount}
-          learnedRatio={learnedRatio}
-          unlearnedRatio={unlearnedRatio}
-          quizAccuracyRatio={quizAccuracyRatio}
+          label={isCardSession ? 'Mastery' : 'Accuracy'}
+          segments={gaugeSegments}
           reduceMotion={reduceMotion}
         />
 

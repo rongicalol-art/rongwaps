@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "151933979ffd1404",
+  "version": "fda229fdff9ddeab",
   "totalCount": 1826,
   "shardCount": 64,
   "shardStrategy": "word-hash-modulo",
@@ -233,8 +233,8 @@
       "shard": 32,
       "count": 44,
       "path": "/data/dictionary-examples/shard-32.json",
-      "sha256": "dd198f35cab2e01ef1b8ae387e522daafc34fd0b120fb42ec6fdcc2ee433640d",
-      "bytes": 13486
+      "sha256": "088db1aaccf4b055438ddc7b4faec0c1650677cc1f8d506eba6b67ef850ef73e",
+      "bytes": 13476
     },
     {
       "shard": 33,

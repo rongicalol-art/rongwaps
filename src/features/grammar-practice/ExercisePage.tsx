@@ -5,6 +5,7 @@ import { useNumberKeySelection } from '../../hooks/useNumberKeySelection';
 import type { GrammarPractice, GrammarWordToken, SlotBuildItem } from '../../types/models';
 import { checkSlotBuild, practiceRuns, practiceSlots, slotBuildResult, slotBuildSolutions } from '../../utils/grammar/grammarPracticeCheck';
 import { shuffleItems } from '../../utils/srs/sessionOrder';
+import { withLiveAge } from '../../utils/grammar/liveAge';
 import { ExerciseItem, type ExerciseItemState } from './components/ExerciseItem';
 import { textIn, type PracticeScript } from './practiceTypes';
 import { PracticeScene } from './components/PracticeScene';
@@ -47,7 +48,7 @@ export function ExercisePage({ practice, script, showPinyin, contextTokens, onOp
   }, [practice]);
   // Tiles are mixed once per visit; every occurrence keeps its own index.
   const items = useMemo(() => practice.items.flatMap((item) => (item.kind === 'slot-build'
-    ? [{ ...item, scene: shared ? undefined : item.scene, tiles: shuffleItems(item.tiles, sameText) }]
+    ? [withLiveAge({ ...item, scene: shared ? undefined : item.scene })].map((live) => ({ ...live, tiles: shuffleItems(live.tiles, sameText) }))
     : [])), [practice, shared]);
   const [states, setStates] = useState<ExerciseItemState[]>(() => items.map(fresh));
   // Every change goes through `commit`, so timers and scrolling read the latest state and run once.

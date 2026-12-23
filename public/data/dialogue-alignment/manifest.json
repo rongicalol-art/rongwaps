@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "version": "85192de4229d86a6",
-  "generatedAt": "2026-11-23T15:17:49.752Z",
+  "version": "610a9a9ce9eb3b5c",
+  "generatedAt": "2026-12-22T05:20:49.547Z",
   "totalCount": 112,
   "books": [
     {
       "bookId": 1,
       "count": 48,
       "path": "/data/dialogue-alignment/book-1.json",
-      "sha256": "53d90410f3741e7c0151e3d631393e0ad9532c06eaefe1bcc5cbc19e6400fd3d",
-      "bytes": 1238481
+      "sha256": "bea469260c8fdfc370e83fe5c5f84c37ac5799a4a35ddac0bb9ab02510b652da",
+      "bytes": 507988
     },
     {
       "bookId": 2,
       "count": 32,
       "path": "/data/dialogue-alignment/book-2.json",
-      "sha256": "4f90b9712916226961ece05f68a80f51c05ad200cbceca405758344dd586329b",
-      "bytes": 2498520
+      "sha256": "7d54f59b148b5e9d240a4f82ba653ae94af029d7dc50e114e3efd6c8551226b6",
+      "bytes": 1031370
     },
     {
       "bookId": 3,
       "count": 32,
       "path": "/data/dialogue-alignment/book-3.json",
-      "sha256": "85192de4229d86a6dd65fde5bb551b9e45d0dc767de6d3276c88b91738bf488c",
-      "bytes": 3361873
+      "sha256": "610a9a9ce9eb3b5c3bbc57f800d87ff823139aaba2a03838073d8791eb860c99",
+      "bytes": 1386073
     }
   ]
 }

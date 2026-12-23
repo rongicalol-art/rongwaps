@@ -44,6 +44,7 @@ const SCREEN_SLICES = [
   'quiz',
   'reader',
   'search',
+  'survey',
   'writing',
 ];
 
