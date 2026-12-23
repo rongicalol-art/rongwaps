@@ -65,6 +65,9 @@
   unicode-range: U+0101, U+0113, U+011B, U+012B, U+014D, U+016B, U+01CD-01DC, U+0261;
 }
 
+/* Room to breathe: `tall:` styles apply on screens at least 720px high; without it, small phones. */
+@custom-variant tall (@media (min-height: 720px));
+
 /* Approved profile cover palette: fixed across book themes. Plain :root (not @theme) because the
    preset is picked at runtime via inline var(), which Tailwind's unused-theme-var pruning can't see. */
 :root {
@@ -95,6 +98,10 @@
   --color-streak-core: #fdebb3;
   --color-streak-text: var(--color-streak-edge);
   --color-streak-shine: rgba(255, 255, 255, .85);
+  /* The survey's quiet picture: pale sky, one soft sun, one bank of cloud. */
+  --color-survey-sky: #fbeed8;
+  --color-survey-sun: #f9d9a8;
+  --color-survey-cloud: #fdf6ea;
 
   --font-sans: "Nunito", "RW-Pinyin", "RW-Extras", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-chinese-sans: "Nunito", "RW-Pinyin", "PingFang TC", "PingFang SC", "Microsoft YaHei", "Microsoft JhengHei", "Heiti TC", "Noto Sans CJK TC", "Noto Sans CJK SC", "RW-Extras", ui-sans-serif, system-ui, sans-serif;
@@ -779,6 +786,9 @@ body {
   --color-streak-core: #fdebb3;
   --color-streak-text: var(--color-streak);
   --color-streak-shine: rgba(255, 255, 255, .14);
+  --color-survey-sky: #2f2831;
+  --color-survey-sun: #4b3f4a;
+  --color-survey-cloud: #383039;
   --color-ui-canvas: #241e18;
   --color-ui-practice-canvas: #241e18;
   --color-ui-surface: #2c251e;
