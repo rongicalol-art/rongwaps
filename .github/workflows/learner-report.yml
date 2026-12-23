@@ -42,6 +42,7 @@ jobs:
             scripts/release
             public/data/vocabulary
             public/data/lesson-tests
+            shared/learnerSurvey.json
       - name: Install age
         run: |
           sudo apt-get update -qq
@@ -68,9 +69,20 @@ jobs:
           # A JSON error quotes the data, so Node's own message stays out of the log.
           node scripts/release/learnerReport.mjs "$plain/report.json" "$questions" > "$plain/learner-report.md" 2> /dev/null ||
             { echo "::error::learnerReport.mjs failed (its message is hidden because this log is public)."; exit 1; }
+          # The survey's answers (once the 20261223120000 migration is on this database) and the numbers for the book's
+          # makers: both for the owner's eyes first, so they travel in the same encrypted file.
+          echo '[]' > "$plain/survey-answers.json"
+          if [ "$(q -c "select to_regclass('private.survey_responses') is not null")" = t ]; then
+            q -c 'begin transaction read only' -f scripts/release/survey-answers.sql -c 'commit' > "$plain/survey-answers.json"
+          fi
+          q -c 'begin transaction read only' -f scripts/release/book-report.sql -c 'commit' > "$plain/book-report.json"
+          node scripts/release/surveyReport.mjs "$plain/survey-answers.json" > "$plain/survey-answers.md" 2> /dev/null ||
+            { echo "::error::surveyReport.mjs failed (its message is hidden because this log is public)."; exit 1; }
+          node scripts/release/bookReport.mjs "$plain/book-report.json" > "$plain/book-report.md" 2> /dev/null ||
+            { echo "::error::bookReport.mjs failed (its message is hidden because this log is public)."; exit 1; }
           sealed="$RUNNER_TEMP/sealed/learner-report.tar.age"
           mkdir -p "$RUNNER_TEMP/sealed"
-          tar -C "$plain" -cf - report.json learner-report.md | age -r "$RECIPIENT" > "$sealed"
+          tar -C "$plain" -cf - report.json learner-report.md survey-answers.json survey-answers.md book-report.json book-report.md | age -r "$RECIPIENT" > "$sealed"
           rm -rf "$plain" "$questions"
           head -c 64 "$sealed" | grep -q '^age-encryption.org/v1'
       - uses: actions/upload-artifact@v4
