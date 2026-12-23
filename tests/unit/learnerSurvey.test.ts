@@ -3,9 +3,7 @@ import { existsSync } from 'node:fs';
 import test from 'node:test';
 import { SURVEY_QUESTIONS, newSurveyDraft, pickSurveyOption, readSurveyDraft, surveyAnswered, surveyPayload, surveySteps } from '../../shared/learnerSurvey';
 import { SURVEY_LATER_MS, surveyMayAsk } from '../../src/utils/survey/surveyRecord';
-// @ts-expect-error plain JS report scripts
 import { surveyReport } from '../../scripts/release/surveyReport.mjs';
-// @ts-expect-error plain JS report scripts
 import { bookReport } from '../../scripts/release/bookReport.mjs';
 
 const question = (id: string) => SURVEY_QUESTIONS.find((q) => q.id === id)!;
