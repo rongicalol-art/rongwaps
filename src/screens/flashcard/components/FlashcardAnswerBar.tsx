@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ActionButton, KeyChip } from '../../../lib/widgets';
 import { DOCK_SWAP, usePracticeDockSlot } from '../../../features/practice';
 import { cn } from '../../../utils/cn';
+import { say } from '../../../utils/interfaceText';
 
 interface FlashcardAnswerBarProps {
   isFlipped: boolean;
@@ -76,7 +77,7 @@ export function FlashcardAnswerBar({
         className="!text-feedback-danger-text/80 max-sm:!text-sm max-sm:!px-3"
       >
         <span className={hintedLabelClass}>
-          Again
+          {say('Again', 'card')}
           <KeyChip visible={hintsVisible} className="border-ui-border text-ui-muted">1</KeyChip>
         </span>
       </ActionButton>
@@ -102,7 +103,7 @@ export function FlashcardAnswerBar({
         className="!text-feedback-success-text/80 max-sm:!text-sm max-sm:!px-3"
       >
         <span className={hintedLabelClass}>
-          Got it
+          {say('Got it', 'card')}
           <KeyChip visible={hintsVisible} className="border-ui-border text-ui-muted">3</KeyChip>
         </span>
       </ActionButton>

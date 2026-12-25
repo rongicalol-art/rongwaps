@@ -1,6 +1,7 @@
 import { AppIcon } from '../../../lib/widgets';
 import { LOCKED_BOOK_LESSON_TITLES, SAMPLE_LESSONS } from '../../../data/books';
 import { LESSON_LANDSCAPE_ART } from '../../../data/lessonLandscapeArt';
+import { weekdayLetters } from '../../../utils/interfaceText';
 import type { useProfileData } from '../hooks/useProfileData';
 export const flameArt = new URL('../../../assets/icons/flat/flame.svg', import.meta.url).href;
 const wordsArt = new URL('../../../assets/icons/flat/profile-words.svg', import.meta.url).href;
@@ -39,11 +40,12 @@ export function ProfileTopics({ data }: { data: Data }) {
   </section>;
 }
 export function ProfileStreak({ data }: { data: Data }) {
+  const letters = weekdayLetters();
   return <section className="profile-card profile-streak" aria-label="Study streak">
     <div className="profile-streak-top"><img src={flameArt} alt="" /><b>{data.streak}</b><div><span>day streak</span><small>{data.studiedToday ? 'Kept today' : `Review today to make it ${data.streak + 1}`}</small></div></div>
     <div className="profile-week">{['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day, i) =>
       <div key={day} className={`profile-day ${data.week[i] ? 'studied' : ''} ${data.rests[i] ? 'rested' : ''} ${data.todayIndex === i ? 'today' : ''}`} role="img" aria-label={`${day}${data.week[i] ? ', studied' : data.rests[i] ? ', rest day, streak kept' : ''}${data.todayIndex === i ? ', today' : ''}`}>
-        <i>{data.week[i] ? <AppIcon name="check" size={16} /> : data.rests[i] && <AppIcon name="moon" size={17} />}</i>{day[0]}
+        <i>{data.week[i] ? <AppIcon name="check" size={16} /> : data.rests[i] && <AppIcon name="moon" size={17} />}</i>{letters[i]}
       </div>)}</div>
   </section>;
 }

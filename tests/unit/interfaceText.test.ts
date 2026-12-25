@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inLearnerLanguage } from '../../src/lib/interface/inLearnerLanguage';
-import { interfaceKey, interfaceLocale, say, sayAll, setInterfaceTable } from '../../src/utils/interfaceText';
+import { interfaceKey, interfaceLocale, say, sayAll, setInterfaceTable, weekdayLetters } from '../../src/utils/interfaceText';
 
 const table = {
   Start: 'Mulai', words: 'kata', Vocabulary: 'Kosakata', Quiz: 'Kuis', Noun: 'Kata benda', 'Measure word': 'Kata satuan', Normal: 'Biasa',
@@ -64,3 +64,19 @@ test('an element shows its text and labels in the learner’s language, but not 
   const line = { translate: 'no', children: 'Start' };
   assert.equal(inLearnerLanguage('span', line), line);
 }));
+
+test('one English text can have a second translation where it means something else', () => {
+  setInterfaceTable({ 'Got it': 'Mengerti', 'Got it (card)': 'Ingat' }, 'id');
+  assert.equal(say('Got it'), 'Mengerti');
+  assert.equal(say('Got it', 'card'), 'Ingat');
+  assert.equal(say('Got it', 'somewhere else'), 'Mengerti');
+  setInterfaceTable(null);
+  assert.equal(say('Got it', 'card'), 'Got it');
+});
+
+test('the week starts on Monday and is written as the language writes it', () => {
+  setInterfaceTable({ Learn: 'Học' }, 'vi');
+  assert.deepEqual(weekdayLetters(), ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']);
+  setInterfaceTable(null);
+  assert.equal(weekdayLetters().join(''), 'MTWTFSS');
+});

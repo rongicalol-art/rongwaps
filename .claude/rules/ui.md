@@ -11,6 +11,10 @@ paths:
 
 How the look is built. The look itself (taste, motion, pictures) is `.claude/OWNER_PREFERENCES.md`: read it before design work. Token values: `docs/DESIGN_TOKENS.md`. Widget catalog: `docs/WIDGETS.md` (add a row when you add a shared widget).
 
+## Text
+- Write interface text in English, as plain JSX text or a literal prop. It is shown in Indonesian and Vietnamese by itself, once it is in both `src/data/interface/id.json` and `vi.json`; `npm test` lists what is missing. How to write a key, and when to use `say()` or `translate="no"`: `content/help/README.md`.
+- Build a sentence whole ("{count} words left" in one element), never from words glued together, because the other languages order them differently. Leave room: Indonesian and Vietnamese run about a third longer.
+
 ## Components and tokens
 - Shared widgets first: `ActionButton`, `IconActionButton`, `SegmentedControl`, `KeyChip` (key hints), `AppIcon` (Phosphor only; `PlayfulNavIcon` for navigation and modes), `CountryFlag` (no flag emoji). One dominant primary action per surface.
 - Colour only through tokens (`ui-*`, `brand-*`, `feedback-*`; text on fills: `brand-on-primary`, `ui-on-solid`, `ui-on-inverse`), because literals don't follow dark mode. A test rejects hex, `text-white` and `bg-white`; Tailwind palette classes (`bg-amber-500`) slip past it, so watch for them. A new token is defined in both the light and dark blocks of `src/index.css` (`docs/DESIGN_TOKENS.md` §5a).

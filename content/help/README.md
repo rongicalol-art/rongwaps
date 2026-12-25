@@ -1,11 +1,32 @@
-# Meanings and explanations in the learner's language
+# The app in the learner's language
 
-A learner can choose Bahasa Indonesia or Tiếng Việt instead of English (Settings → Language). The packs stay English; `src/services/helpLanguage.ts` puts these files' text in its place while a pack loads. Without a translation the English stays.
+A learner can choose Bahasa Indonesia or Tiếng Việt instead of English (Settings → App language; a device set to one of them is asked once). Everything is written in English first, and a text without a translation stays English. There are three parts:
+
+| Part | Its translations | How it gets there |
+| --- | --- | --- |
+| Lessons: word meanings, sentences, explanations | `<language>/book-N.json` here | `src/services/helpLanguage.ts` changes a pack as it loads |
+| Dictionary | `<language>/dictionary*.tsv`, `characters*.tsv`, `dictionary-examples.json` here | the build makes a second set of dictionary files, `/data/help/<language>/` |
+| Buttons, menus, messages | `src/data/interface/<language>.json` | `src/lib/interface/` changes a text as React shows it |
+
+## Lessons
 
 - `<language>/book-N.json`: `words` (course word id → meaning, without the measure word, which the exporter adds) and `text` (English → translation, exactly as it stands in the pack). Titles like "Reading · Meeting New Friends" are looked up part by part.
 - After a change to Book 2's English, or here: `npm run help:export`. It writes `public/data/help/` and lists what is still in English and what is no longer used. `tests/content/helpLanguages.test.ts` keeps the gap small.
-- Book 2 is covered completely; Book 1 only with its words, so a quiz that mixes both books never gives an answer away by its language.
-- The short phrases an exercise says beside a translated line are in `src/utils/helpPhrases.ts`.
+- Book 2 is covered completely; Books 1, 3 and 4 only with their words, so a quiz never gives an answer away by its language. Still in English everywhere: explanations after a lesson test, memory hooks, long picture descriptions.
+
+## Dictionary
+
+- `dictionary.tsv` (one line per dictionary row, one field per English sense) and `characters.tsv` are made by `scripts/dictionary/alignDictionaryHelp.py` from two free dictionaries, CC-CIDICT for Indonesian and CVDICT for Vietnamese (both CC BY-SA 4.0, like CC-CEDICT, so these files are too; credited in `SourcesContent.tsx`). Don't edit them by hand.
+- `dictionary-own.tsv` and `characters-own.tsv` are ours and win: corrections, and what the free dictionaries lack. A sense is named by row id, place and English text; when that English changes, the line is no longer used and `tests/content/dictionaryHelp.test.ts` says so.
+- `dictionary-examples.json`: example sentences and grammar titles on the word page that are not already in a book file.
+- `scripts/performance/dictionaryHelp.ts` builds the files the app reads. Nothing built is committed.
+
+## Buttons, menus and messages
+
+- Write the English in the component as always. Then add it to both `src/data/interface/id.json` and `vi.json`, in alphabetical order. `tests/unit/interfaceLanguages.test.ts` lists what is missing.
+- A key is the English text with places for what changes: `#` a number, `字` Chinese, `*` anything else (a name, a date), `<a>` an element inside the sentence. "Lesson # test", "Remove *?", "Type <a> or <b>". The translation has the same places, in any order.
+- One English text that needs a second translation somewhere: `say('Got it', 'card')`, key `Got it (card)`.
+- `say()` also for text React never shows (a page title, a share message). `translate="no"` on an element with a person's own words (a chat line, a name), so they are never looked up.
 
 ## How it should read
 

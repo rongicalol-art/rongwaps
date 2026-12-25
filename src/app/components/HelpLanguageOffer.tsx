@@ -3,8 +3,8 @@ import { chooseHelpLanguage, offeredLanguage } from '../../services/helpLanguage
 
 /** Asked in the language itself: whoever needs it can read it. */
 const OFFERS = {
-  id: { title: 'Pakai aplikasi ini dalam bahasa Indonesia?', message: 'Menu, kamus, arti kata, dan penjelasan di Buku 2. Bisa diubah di Settings.', yes: 'Indonesia' },
-  vi: { title: 'Dùng ứng dụng bằng tiếng Việt?', message: 'Menu, từ điển, nghĩa của từ và phần giải thích trong Quyển 2. Có thể đổi trong Settings.', yes: 'Tiếng Việt' },
+  id: { title: 'Pakai aplikasi ini dalam bahasa Indonesia?', message: 'Menu, kamus, arti kata, dan penjelasan di Buku 2. Bisa diubah di Pengaturan.', yes: 'Indonesia' },
+  vi: { title: 'Dùng ứng dụng bằng tiếng Việt?', message: 'Menu, từ điển, nghĩa của từ và phần giải thích trong Quyển 2. Có thể đổi trong Cài đặt.', yes: 'Tiếng Việt' },
 };
 
 /**

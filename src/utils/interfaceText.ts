@@ -42,6 +42,10 @@ export const hasInterfaceTable = (): boolean => table !== null;
 /** For dates and numbers in interface texts: the learner's language, or the English the text was written for. */
 export const interfaceLocale = (english = 'en'): string => locale ?? english;
 
+/** Monday to Sunday, as short as a calendar has them: M T W … , T2 T3 T4 …. */
+export const weekdayLetters = (): string[] => Array.from({ length: 7 }, (_, day) =>
+  new Intl.DateTimeFormat(interfaceLocale(), { weekday: 'narrow', timeZone: 'UTC' }).format(Date.UTC(2024, 0, day + 1)));
+
 /** The table key of an English text, and the numbers and Chinese taken out of it. */
 export function interfaceKey(text: string): { key: string; values: string[] } {
   const values: string[] = [];

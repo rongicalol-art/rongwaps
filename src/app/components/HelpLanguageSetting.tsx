@@ -13,7 +13,7 @@ export function HelpLanguageSetting() {
         options={HELP_LANGUAGES.map(({ value, label }) => ({ value, label }))}
         onChange={chooseHelpLanguage}
       />
-      <p className="mt-2 text-xs font-bold text-ui-muted-strong">Indonesian, Vietnamese: menus, dictionary, words and Book 2. Explanations in the other books are still in English.</p>
+      <p className="mt-2 text-xs font-bold text-ui-muted-strong">Indonesian, Vietnamese: menus, dictionary, words and Book 2. Test explanations and the lessons of the other books are still in English.</p>
     </div>
   );
 }
