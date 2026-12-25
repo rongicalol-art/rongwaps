@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "a1d1b5217f5546e0",
-  "generatedAt": "2026-12-25T12:26:39.256Z",
+  "generatedAt": "2026-12-25T15:21:56.231Z",
   "totalCount": 112,
   "books": [
     {
@@ -15,8 +15,8 @@
       "bookId": 2,
       "count": 32,
       "path": "/data/dialogue-alignment/book-2.json",
-      "sha256": "6c75509fd961b84c105de978bf9b5f2c161747f48354c055baf15227fc5de0b9",
-      "bytes": 1032983
+      "sha256": "cc799da7264fb82f713fc97d50ee94c7d4e992aa120dc55cefe7e779b8fe1219",
+      "bytes": 1038069
     },
     {
       "bookId": 3,

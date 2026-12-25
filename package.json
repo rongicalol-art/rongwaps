@@ -35,6 +35,7 @@
     "test:e2e": "playwright test",
     "gate": "scripts/release/gate.sh",
     "content:export": "tsx scripts/content/exportAuthoredContent.ts",
+    "help:export": "tsx scripts/content/exportHelp.ts",
     "content:validate": "tsx scripts/content/validateLessons.ts",
     "lesson-tests:export": "tsx scripts/content/exportLessonTests.ts",
     "lesson-tests:audio:publish": "node --import tsx scripts/audio/publishLessonTestAudio.ts",

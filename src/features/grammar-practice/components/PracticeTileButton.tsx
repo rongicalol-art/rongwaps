@@ -30,7 +30,7 @@ export function PracticeTileButton({ tile, script, layoutId, drag, carried, disa
   const text = textIn(tile, script);
   return (
     <motion.div layout="position" layoutId={layoutId} transition={WORD_FLIGHT} {...drag} className={carried ? 'shrink-0 select-none opacity-30' : 'shrink-0 select-none'}>
-      <PracticeChoiceButton compact disabled={disabled} state={selected ? 'selected' : 'idle'} onClick={onClick} aria-label={`Use ${text}`} className="w-auto" idleClassName={slim ? SLIM : undefined} selectedClassName={slim ? SLIM : undefined}>
+      <PracticeChoiceButton compact disabled={disabled} state={selected ? 'selected' : 'idle'} onClick={onClick} aria-label={`Use ${text}`} className="w-auto" faceClassName={slim ? SLIM : undefined}>
         <span className={cn('min-w-6 font-chinese font-semibold leading-none text-ui-ink-strong', slim ? 'text-lg sm:text-xl' : 'text-xl')}>{text}</span>
       </PracticeChoiceButton>
     </motion.div>

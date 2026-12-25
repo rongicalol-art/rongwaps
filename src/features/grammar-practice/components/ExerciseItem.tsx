@@ -1,14 +1,16 @@
 import { memo, type Ref } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { AppIcon, ContextualChineseText, IconActionButton } from '../../../lib/widgets';
+import { ContextualChineseText } from '../../../lib/widgets';
 import type { GrammarWordToken, PracticeLine, PracticeSentence, SlotBuildItem } from '../../../types/models';
 import { practiceSlots } from '../../../utils/grammar/grammarPracticeCheck';
 import { cn } from '../../../utils/cn';
 import { LEADING_CLOSING, textIn, type PracticeScript } from '../practiceTypes';
 import { BookBlank, type BookBlankState } from './BookBlank';
+import { ExerciseFrame, ExerciseResult, LINE_SIZE, SHAKE } from './ExerciseFrame';
+import { NoteText } from './NoteText';
 import { PracticeScene } from './PracticeScene';
 import { PracticeTileButton } from './PracticeTileButton';
-import { SentencePlayButton } from './SentencePlayButton';
+import { VoiceMessage } from './VoiceMessage';
 
 export interface ExerciseItemState {
   /** Slot id → tile index. */
@@ -39,18 +41,14 @@ interface ExerciseItemProps {
   onReport?: (index: number) => void;
 }
 
-/** Chinese line size; the badge and feedback indents are measured in it. */
-const LINE_SIZE = 'text-xl sm:text-2xl lg:text-3xl';
-const SHAKE = { x: [0, -6, 5, -4, 2, 0], transition: { duration: 0.36, ease: 'easeOut' as const } };
-
 /**
- * One numbered item on a Book 1 exercise page: its lines with blanks, the book picture beside it, and (while active) its words.
+ * One numbered fill-the-blank item: its lines with blanks, the book picture beside it, and (while active) its words. A
+ * listening item has a recording to play instead of printed text around the line.
  * Memoised: answering one item re-renders only that item.
  */
 export const ExerciseItem = memo(function ExerciseItem({
   ref, item, index, state, active, script, showPinyin, contextTokens, onOpenWord, onActivate, onPlace, onTakeBack, onReport,
 }: ExerciseItemProps) {
-  const number = index + 1;
   const reduceMotion = useReducedMotion();
   const slots = practiceSlots(item);
   const finished = state.status === 'correct' || state.status === 'revealed';
@@ -68,7 +66,9 @@ export const ExerciseItem = memo(function ExerciseItem({
   // A row of people always goes above. Columns are explicit ranges: `cn` drops a start when a span follows it.
   const scene = item.scene;
   const above = scene?.type === 'cast' || scene?.type === 'change';
-  const layout = !scene
+  const layout = item.listen
+    ? { badge: 'row-start-1', body: 'col-[2/4] row-start-3', bank: 'col-[2/4] row-start-4' }
+    : !scene
     ? { badge: 'row-start-1', body: 'col-[2/4] row-start-1', bank: 'col-[2/4] row-start-2' }
     : above
       ? { badge: 'row-start-2', scene: 'col-[2/4] row-start-1 mb-4 max-w-md', body: 'col-[2/4] row-start-2', bank: 'col-[2/4] row-start-3' }
@@ -116,29 +116,17 @@ export const ExerciseItem = memo(function ExerciseItem({
   });
 
   return (
-    <li
+    <ExerciseFrame
       ref={ref}
-      aria-current={answering ? 'step' : undefined}
-      onClick={answering || finished ? undefined : () => onActivate(index)}
-      className={cn(
-        'relative grid scroll-mt-[22vh] grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3.5 rounded-feature border-2 border-b-4 border-transparent px-3 pb-4 pt-3.5 transition-colors duration-200 motion-reduce:transition-none sm:gap-x-5 sm:px-[18px] sm:pb-5.5 sm:pt-4.5',
-        // A hairline after every numbered item, the active one included; the line above the active band would touch it, so it hides.
-        'after:pointer-events-none after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-ui-divider last:after:hidden sm:after:inset-x-5 [&:has(+[aria-current=step])]:after:hidden',
-        answering && 'border-ui-border bg-ui-surface after:hidden',
-        !finished && !answering && 'cursor-pointer',
-      )}
+      index={index}
+      answering={answering}
+      finished={finished}
+      correct={state.status === 'correct'}
+      onActivate={onActivate}
+      numberRow={layout.badge}
+      task={item.listen && item.prompt}
     >
-      <span className={cn('col-[1/2] flex h-[1.75em] items-center', LINE_SIZE, layout.badge)}>
-        <span
-          aria-label={`Item ${number}${state.status === 'correct' ? ', correct' : ''}`}
-          className={cn(
-            'flex w-[30px] items-center justify-center font-sans text-lg font-black transition-colors duration-200 sm:w-[34px] sm:text-xl lg:w-9',
-            answering ? 'text-brand-primary' : state.status === 'correct' ? 'text-ui-muted' : 'text-ui-muted-strong',
-          )}
-        >
-          {number}
-        </span>
-      </span>
+      {item.listen && <div className="col-[2/4] row-start-2 mb-3 mt-1"><VoiceMessage clip={item.listen.clip} who={item.listen.who} /></div>}
 
       <motion.div animate={state.status === 'wrong' && !reduceMotion ? SHAKE : { x: 0 }} className={cn('min-w-0', layout.body)}>
         {item.lines.map((line, at) => (
@@ -150,27 +138,9 @@ export const ExerciseItem = memo(function ExerciseItem({
         {(state.note || state.sentence) && (
           <div style={dialogue ? { paddingLeft: `${speakerEms * 0.75}em` } : undefined} className={LINE_SIZE}>
             {state.note && (
-              <p className={cn('mt-1 text-base font-extrabold leading-snug sm:text-lg', state.status === 'revealed' ? 'text-ui-ink' : 'text-feedback-danger-text')}>{state.note}</p>
+              <p className={cn('mt-1 text-base font-extrabold leading-snug sm:text-lg', state.status === 'revealed' ? 'text-ui-ink' : 'text-feedback-danger-text')}><NoteText>{state.note}</NoteText></p>
             )}
-            {state.sentence && (
-              <div>
-                {showPinyin && <p className="mt-1 text-base font-bold text-ui-muted-strong sm:text-lg">{state.sentence.pinyin}</p>}
-                <div className="mt-1 flex items-start gap-2">
-                  <p className="min-w-0 text-base font-bold leading-snug text-ui-muted-strong sm:text-lg">{state.sentence.english}</p>
-                  <SentencePlayButton sentence={state.sentence} script={script} />
-                  {onReport && finished && (
-                    <IconActionButton
-                      onClick={() => onReport(index)}
-                      size="sm"
-                      variant="quiet"
-                      icon={<AppIcon name="report" size={18} />}
-                      label="Something wrong with this item?"
-                      className="-my-1 shrink-0 text-ui-muted hover:text-ui-ink"
-                    />
-                  )}
-                </div>
-              </div>
-            )}
+            {state.sentence && <ExerciseResult sentence={state.sentence} script={script} showPinyin={showPinyin} onReport={onReport && finished ? () => onReport(index) : undefined} />}
           </div>
         )}
       </motion.div>
@@ -203,6 +173,6 @@ export const ExerciseItem = memo(function ExerciseItem({
           ))}
         </div>
       )}
-    </li>
+    </ExerciseFrame>
   );
 });

@@ -6,6 +6,7 @@ import { recordedOnly } from '../../../services/audio/recordingFile';
 import { playFlowSentence } from '../../../services/audio/sentenceAudio';
 import { unlockSpeech } from '../../../services/audio/speechEngine';
 import { fetchPackedFlashcardExtras } from '../../../services/contentPacks';
+import { helpSpeech } from '../../../services/helpLanguage';
 import { useAppStore } from '../../../store/useAppStore';
 import { getCardMeaning } from '../../../utils/vocabulary/meaningChoices';
 
@@ -110,7 +111,7 @@ export function useCardFlow({
 
       const definition = getCardMeaning(currentCard, simpleDefinitions);
       if (speakDefinition && definition) {
-        await audioService.speakText(definition, 'en-US', Math.min(pronunciationRate, 1.1));
+        await audioService.speakText(definition, helpSpeech, Math.min(pronunciationRate, 1.1));
       }
       if (isCancelled()) return;
 

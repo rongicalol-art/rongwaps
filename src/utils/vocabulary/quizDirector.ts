@@ -67,6 +67,12 @@ export interface QuizBeat {
   tiles?: string[];
 }
 
+/** A beat that names its words by id, to come back from the planning worker. */
+export interface PlannedBeat extends Omit<QuizBeat, 'cards' | 'options'> {
+  cards: string[];
+  options?: string[];
+}
+
 export interface PlanOptions {
   seed: string;
   /** The learner's past mix-ups (card id -> card ids), used as wrong choices first. */
@@ -86,6 +92,8 @@ export interface PlanOptions {
    * A word missing from the map counts as growing.
    */
   strength?: Readonly<Record<string, WordStrength>>;
+  /** Several people play this round (a race, a challenge link), each in their own help language: `prepareQuizPlan` plans it on the English. */
+  shared?: boolean;
 }
 
 export type QuizRng = () => number;
@@ -444,6 +452,11 @@ export function planQuizRound(
     }
     return beat;
   });
+}
+
+export function planQuizIds(cards: readonly Flashcard[], options: PlanOptions): PlannedBeat[] {
+  const ids = (list: readonly Flashcard[]) => list.map((card) => card.id);
+  return planQuizRound(cards, options).map((beat) => ({ ...beat, cards: ids(beat.cards), options: beat.options && ids(beat.options) }));
 }
 
 // ---------------------------------------------------------------- measure words

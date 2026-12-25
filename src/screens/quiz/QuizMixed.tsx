@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SAMPLE_BOOKS } from '../../data/books';
-import type { Flashcard } from '../../data/flashcards';
 import { useAppStore } from '../../store/useAppStore';
 import { buildMeasureWordChoices, createQuizRng, parseMeasureWord, type QuizFormat, type QuizTypeId } from '../../utils/vocabulary/quizDirector';
+import { sharedQuizText } from '../../utils/vocabulary/sharedQuiz';
 import { useQuizMixed } from './hooks/useQuizMixed';
 import { QuizShell, type QuizModeProps } from './QuizShell';
 import { MeasureWordFollowUp } from './formats/MeasureWordFollowUp';
@@ -52,18 +52,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
   const audio = useQuizAudioPreparation(session.audioBeats, session.audioPreparationKey, session.completed, race?.phase === 'preparing');
   const racePlanSource = useMemo(() => {
     if (!seed || session.planning.pending || session.planning.error || !session.planning.beats.length) return '';
-    const describeCard = (card: Flashcard) => [card.id, card.bookId, card.lessonId, card.partId ?? null, card.front, card.back, card.simple ?? null, card.pinyin ?? null, card.audio ?? null, card.traditional ?? null, card.simplified ?? null];
-    return JSON.stringify({
-      seed,
-      types: types ?? [],
-      deck: [...cards].sort((a, b) => a.id.localeCompare(b.id)).map(describeCard),
-      beats: session.planning.beats.map((question) => ({
-        format: question.format,
-        cards: question.cards.map(describeCard),
-        options: question.options?.map(describeCard),
-        tiles: question.tiles ?? null,
-      })),
-    });
+    return sharedQuizText(seed, types ?? [], cards, session.planning.beats);
   }, [seed, types, cards, session.planning.beats, session.planning.pending, session.planning.error]);
   const [racePlanDigest, setRacePlanDigest] = useState<{ source: string; hash: string; error?: boolean } | null>(null);
   useEffect(() => {

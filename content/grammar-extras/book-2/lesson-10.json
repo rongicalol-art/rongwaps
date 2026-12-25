@@ -1,0 +1,1855 @@
+{
+  "B2L10-G01-P231": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不但",
+          "pinyin": "búdàn"
+        },
+        {
+          "traditional": "會說中文",
+          "simplified": "会说中文",
+          "pinyin": "huì shuō Zhōngwén"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "會說",
+          "simplified": "会说",
+          "pinyin": "huì shuō"
+        },
+        {
+          "traditional": "台灣話",
+          "simplified": "台湾话",
+          "pinyin": "Táiwān huà"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不但",
+          "pinyin": "búdàn"
+        },
+        {
+          "traditional": "會說中文",
+          "simplified": "会说中文",
+          "pinyin": "huì shuō Zhōngwén"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "而且",
+          "pinyin": "érqiě"
+        },
+        {
+          "traditional": "會說",
+          "simplified": "会说",
+          "pinyin": "huì shuō"
+        },
+        {
+          "traditional": "台灣話",
+          "simplified": "台湾话",
+          "pinyin": "Táiwān huà"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "rightAt": 4,
+      "english": "I can speak not only Chinese but also Taiwanese.",
+      "why": "不但 needs a partner. Put 而且 before the second point."
+    },
+    "items": [
+      {
+        "id": "b2l10g1-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "這個公寓",
+            "simplified": "这个公寓",
+            "pinyin": "zhège gōngyù"
+          },
+          {
+            "traditional": "不但",
+            "pinyin": "búdàn"
+          },
+          {
+            "traditional": "房租",
+            "pinyin": "fángzū"
+          },
+          {
+            "traditional": "便宜",
+            "pinyin": "piányí"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "環境",
+            "simplified": "环境",
+            "pinyin": "huánjìng"
+          },
+          {
+            "traditional": "而且",
+            "pinyin": "érqiě"
+          },
+          {
+            "traditional": "很安靜",
+            "simplified": "很安静",
+            "pinyin": "hěn ānjìng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "這個公寓",
+            "simplified": "这个公寓",
+            "pinyin": "zhège gōngyù"
+          },
+          {
+            "traditional": "不但",
+            "pinyin": "búdàn"
+          },
+          {
+            "traditional": "房租",
+            "pinyin": "fángzū"
+          },
+          {
+            "traditional": "便宜",
+            "pinyin": "piányí"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "而且",
+            "pinyin": "érqiě"
+          },
+          {
+            "traditional": "環境",
+            "simplified": "环境",
+            "pinyin": "huánjìng"
+          },
+          {
+            "traditional": "很安靜",
+            "simplified": "很安静",
+            "pinyin": "hěn ānjìng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 6,
+        "rightAt": 5,
+        "hint": "“And also” opens the second half, before its subject.",
+        "result": {
+          "traditional": "這個公寓不但房租便宜，而且環境很安靜。",
+          "simplified": "这个公寓不但房租便宜，而且环境很安静。",
+          "pinyin": "Zhège gōngyù búdàn fángzū piányí, érqiě huánjìng hěn ānjìng.",
+          "english": "This apartment not only has cheap rent, the surroundings are quiet too."
+        },
+        "successNote": "With two subjects, 而且 comes before the second one: 而且環境很安靜."
+      },
+      {
+        "id": "b2l10g1-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-10-1-1.mp3",
+            "start": 28.51,
+            "end": 31.23
+          },
+          "who": "美心"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "不但"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "頭痛"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "，"
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "而且"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "還"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "拉肚子"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "不但",
+            "pinyin": "búdàn"
+          },
+          {
+            "traditional": "頭痛",
+            "simplified": "头痛",
+            "pinyin": "tóutòng"
+          },
+          {
+            "traditional": "而且",
+            "pinyin": "érqiě"
+          },
+          {
+            "traditional": "還",
+            "simplified": "还",
+            "pinyin": "hái"
+          },
+          {
+            "traditional": "拉肚子",
+            "pinyin": "lādùzi"
+          },
+          {
+            "traditional": "也",
+            "pinyin": "yě"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "也"
+            ],
+            "mark": [
+              "也"
+            ],
+            "note": "You hear hái, “also”. 也 (yě) means nearly the same, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "不但頭痛，而且還拉肚子。",
+          "simplified": "不但头痛，而且还拉肚子。",
+          "pinyin": "Búdàn tóutòng, érqiě hái lādùzi.",
+          "english": "Not only do I have a headache, I also have diarrhea.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-10-1-1.mp3",
+            "start": 28.51,
+            "end": 31.23
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L10-G02-P232": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "百貨公司的",
+          "simplified": "百货公司的",
+          "pinyin": "bǎihuò gōngsī de"
+        },
+        {
+          "traditional": "大衣",
+          "pinyin": "dàyī"
+        },
+        {
+          "traditional": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "traditional": "貴死了",
+          "simplified": "贵死了",
+          "pinyin": "guì sǐ le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "百貨公司的",
+          "simplified": "百货公司的",
+          "pinyin": "bǎihuò gōngsī de"
+        },
+        {
+          "traditional": "大衣",
+          "pinyin": "dàyī"
+        },
+        {
+          "traditional": "貴死了",
+          "simplified": "贵死了",
+          "pinyin": "guì sǐ le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "english": "The coats at the department store are incredibly expensive.",
+      "why": "死了 already says “extremely”, so leave out 很."
+    },
+    "items": [
+      {
+        "id": "b2l10g2-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "這個菜",
+            "simplified": "这个菜",
+            "pinyin": "zhège cài"
+          },
+          {
+            "traditional": "放了",
+            "pinyin": "fàng le"
+          },
+          {
+            "traditional": "太多鹽",
+            "simplified": "太多盐",
+            "pinyin": "tài duō yán"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "死了",
+            "pinyin": "sǐ le"
+          },
+          {
+            "traditional": "鹹",
+            "simplified": "咸",
+            "pinyin": "xián"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "這個菜",
+            "simplified": "这个菜",
+            "pinyin": "zhège cài"
+          },
+          {
+            "traditional": "放了",
+            "pinyin": "fàng le"
+          },
+          {
+            "traditional": "太多鹽",
+            "simplified": "太多盐",
+            "pinyin": "tài duō yán"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "鹹",
+            "simplified": "咸",
+            "pinyin": "xián"
+          },
+          {
+            "traditional": "死了",
+            "pinyin": "sǐ le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 5,
+        "hint": "“Extremely” comes right after the describing word here.",
+        "result": {
+          "traditional": "這個菜放了太多鹽，鹹死了。",
+          "simplified": "这个菜放了太多盐，咸死了。",
+          "pinyin": "Zhège cài fàng le tài duō yán, xián sǐ le.",
+          "english": "This dish has too much salt in it. It's terribly salty.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-10-1-2.mp3",
+            "start": 312.06,
+            "end": 315.74
+          }
+        },
+        "successNote": "死了 follows the describing word: 鹹死了, terribly salty."
+      },
+      {
+        "id": "b2l10g2-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-10-1-1.mp3",
+            "start": 61.88,
+            "end": 64.83
+          },
+          "who": "美心"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "我的腿"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "跟脖子"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "都"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "痛"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "死了"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "我的腿",
+            "pinyin": "wǒ de tuǐ"
+          },
+          {
+            "traditional": "跟脖子",
+            "pinyin": "gēn bózi"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "痛",
+            "pinyin": "tòng"
+          },
+          {
+            "traditional": "死了",
+            "pinyin": "sǐ le"
+          },
+          {
+            "traditional": "極了",
+            "simplified": "极了",
+            "pinyin": "jíle"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "極了"
+            ],
+            "mark": [
+              "極了"
+            ],
+            "note": "You hear sǐ le. 極了 (jí le) also means “extremely”, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "我的腿跟脖子都痛死了。",
+          "pinyin": "Wǒ de tuǐ gēn bózi dōu tòng sǐ le.",
+          "english": "My legs and neck both hurt terribly.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-10-1-1.mp3",
+            "start": 61.88,
+            "end": 64.83
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L10-G03-P232": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "越",
+          "pinyin": "yuè"
+        },
+        {
+          "traditional": "老師",
+          "simplified": "老师",
+          "pinyin": "lǎoshī"
+        },
+        {
+          "traditional": "說",
+          "simplified": "说",
+          "pinyin": "shuō"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "越",
+          "pinyin": "yuè"
+        },
+        {
+          "traditional": "不懂",
+          "pinyin": "bù dǒng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "老師",
+          "simplified": "老师",
+          "pinyin": "lǎoshī"
+        },
+        {
+          "traditional": "越",
+          "pinyin": "yuè"
+        },
+        {
+          "traditional": "說",
+          "simplified": "说",
+          "pinyin": "shuō"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "越",
+          "pinyin": "yuè"
+        },
+        {
+          "traditional": "不懂",
+          "pinyin": "bù dǒng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 0,
+      "rightAt": 1,
+      "english": "The more the teacher explains, the less I understand.",
+      "why": "Say who first, then 越 and what changes."
+    },
+    "items": [
+      {
+        "id": "b2l10g3-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "這本",
+            "simplified": "这本",
+            "pinyin": "zhè běn"
+          },
+          {
+            "traditional": "小說",
+            "simplified": "小说",
+            "pinyin": "xiǎoshuō"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "越",
+            "pinyin": "yuè"
+          },
+          {
+            "traditional": "看",
+            "pinyin": "kàn"
+          },
+          {
+            "traditional": "很",
+            "pinyin": "hěn"
+          },
+          {
+            "traditional": "喜歡",
+            "simplified": "喜欢",
+            "pinyin": "xǐhuān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "這本",
+            "simplified": "这本",
+            "pinyin": "zhè běn"
+          },
+          {
+            "traditional": "小說",
+            "simplified": "小说",
+            "pinyin": "xiǎoshuō"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "越",
+            "pinyin": "yuè"
+          },
+          {
+            "traditional": "看",
+            "pinyin": "kàn"
+          },
+          {
+            "traditional": "越",
+            "pinyin": "yuè"
+          },
+          {
+            "traditional": "喜歡",
+            "simplified": "喜欢",
+            "pinyin": "xǐhuān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "越",
+            "pinyin": "yuè"
+          },
+          {
+            "traditional": "更",
+            "pinyin": "gèng"
+          },
+          {
+            "traditional": "最",
+            "pinyin": "zuì"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "更"
+            ],
+            "mark": [
+              "更"
+            ],
+            "note": "更 is “even more” when you compare. It doesn't pair up with 越."
+          },
+          {
+            "placed": [
+              "最"
+            ],
+            "mark": [
+              "最"
+            ],
+            "note": "最 is “the most”. Here the feeling is still growing."
+          }
+        ],
+        "hint": "“The more” is said twice, once before each part.",
+        "result": {
+          "traditional": "這本小說我越看越喜歡。",
+          "simplified": "这本小说我越看越喜欢。",
+          "pinyin": "Zhè běn xiǎoshuō wǒ yuè kàn yuè xǐhuān.",
+          "english": "The more I read this novel, the more I like it."
+        },
+        "successNote": "越 comes in pairs: 越看越喜歡, the more I read, the more I like it."
+      },
+      {
+        "id": "b2l10g3-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-10-1-1.mp3",
+            "start": 101.95,
+            "end": 104.44
+          },
+          "who": "良介"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "就會"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "越做"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "越輕鬆"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "的"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "就會",
+            "simplified": "就会",
+            "pinyin": "jiù huì"
+          },
+          {
+            "traditional": "越做",
+            "pinyin": "yuè zuò"
+          },
+          {
+            "traditional": "越輕鬆",
+            "simplified": "越轻松",
+            "pinyin": "yuè qīngsōng"
+          },
+          {
+            "traditional": "的",
+            "pinyin": "de"
+          },
+          {
+            "traditional": "越走",
+            "pinyin": "yuèzǒu"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "越走"
+            ],
+            "mark": [
+              "越走"
+            ],
+            "note": "You hear yuè zuò, “the more you do it”. 越走 (yuè zǒu) is “the more you walk”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "就會越做越輕鬆的。",
+          "simplified": "就会越做越轻松的。",
+          "pinyin": "Jiù huì yuè zuò yuè qīngsōng de.",
+          "english": "The more you do it, the easier it will get.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-10-1-1.mp3",
+            "start": 101.95,
+            "end": 104.44
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L10-G04-P233": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "誰",
+          "simplified": "谁",
+          "pinyin": "shéi"
+        },
+        {
+          "traditional": "到底",
+          "pinyin": "dàodǐ"
+        },
+        {
+          "traditional": "會贏",
+          "simplified": "会赢",
+          "pinyin": "huì yíng"
+        },
+        {
+          "traditional": "這場",
+          "simplified": "这场",
+          "pinyin": "zhè chǎng"
+        },
+        {
+          "traditional": "比賽",
+          "simplified": "比赛",
+          "pinyin": "bǐsài"
+        },
+        {
+          "traditional": "？"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "到底",
+          "pinyin": "dàodǐ"
+        },
+        {
+          "traditional": "誰",
+          "simplified": "谁",
+          "pinyin": "shéi"
+        },
+        {
+          "traditional": "會贏",
+          "simplified": "会赢",
+          "pinyin": "huì yíng"
+        },
+        {
+          "traditional": "這場",
+          "simplified": "这场",
+          "pinyin": "zhè chǎng"
+        },
+        {
+          "traditional": "比賽",
+          "simplified": "比赛",
+          "pinyin": "bǐsài"
+        },
+        {
+          "traditional": "？"
+        }
+      ],
+      "wrongAt": 1,
+      "rightAt": 0,
+      "english": "Who on earth is going to win this game?",
+      "why": "When the subject is a question word like 誰, 到底 goes before it."
+    },
+    "items": [
+      {
+        "id": "b2l10g4-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "到底",
+            "pinyin": "dàodǐ"
+          },
+          {
+            "traditional": "喜不喜歡",
+            "simplified": "喜不喜欢",
+            "pinyin": "xǐ bù xǐhuān"
+          },
+          {
+            "traditional": "這份",
+            "simplified": "这份",
+            "pinyin": "zhè fèn"
+          },
+          {
+            "traditional": "工作",
+            "pinyin": "gōngzuò"
+          },
+          {
+            "traditional": "嗎",
+            "simplified": "吗",
+            "pinyin": "ma"
+          },
+          {
+            "traditional": "？"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "到底",
+            "pinyin": "dàodǐ"
+          },
+          {
+            "traditional": "喜不喜歡",
+            "simplified": "喜不喜欢",
+            "pinyin": "xǐ bù xǐhuān"
+          },
+          {
+            "traditional": "這份",
+            "simplified": "这份",
+            "pinyin": "zhè fèn"
+          },
+          {
+            "traditional": "工作",
+            "pinyin": "gōngzuò"
+          },
+          {
+            "traditional": "？"
+          }
+        ],
+        "wrongAt": 5,
+        "hint": "“Like or not like” already asks the question.",
+        "result": {
+          "traditional": "你到底喜不喜歡這份工作？",
+          "simplified": "你到底喜不喜欢这份工作？",
+          "pinyin": "Nǐ dàodǐ xǐ bù xǐhuān zhè fèn gōngzuò?",
+          "english": "Do you actually like this job or not?"
+        },
+        "successNote": "到底 goes with a choice like 喜不喜歡, and never needs 嗎."
+      },
+      {
+        "id": "b2l10g4-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-10-1-1.mp3",
+            "start": 212.01,
+            "end": 214.81
+          },
+          "who": "可欣"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "妳"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "到底"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "要不要"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "跟我們去"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "健身呢"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "？"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "妳",
+            "simplified": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "到底",
+            "pinyin": "dàodǐ"
+          },
+          {
+            "traditional": "要不要",
+            "pinyin": "yào búyào"
+          },
+          {
+            "traditional": "跟我們去",
+            "simplified": "跟我们去",
+            "pinyin": "gēn wǒmen qù"
+          },
+          {
+            "traditional": "健身呢",
+            "pinyin": "jiànshēn ne"
+          },
+          {
+            "traditional": "想不想",
+            "pinyin": "xiǎngbùxiǎng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "想不想"
+            ],
+            "mark": [
+              "想不想"
+            ],
+            "note": "You hear yào búyào, “are you going to or not”. 想不想 (xiǎng bù xiǎng) is “do you feel like it or not”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "妳到底要不要跟我們去健身呢？",
+          "simplified": "你到底要不要跟我们去健身呢？",
+          "pinyin": "Nǐ dàodǐ yào búyào gēn wǒmen qù jiànshēn ne?",
+          "english": "Are you actually going to work out with us or not?",
+          "audio": {
+            "voice": "book",
+            "file": "B2-10-1-1.mp3",
+            "start": 212.01,
+            "end": 214.81
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L10-G01-P239": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "對",
+          "simplified": "对",
+          "pinyin": "duì"
+        },
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "這件外套太貴了",
+          "simplified": "这件外套太贵了",
+          "pinyin": "zhè jiàn wàitào tài guì le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "對",
+          "simplified": "对",
+          "pinyin": "duì"
+        },
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "來說",
+          "simplified": "来说",
+          "pinyin": "lái shuō"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "這件外套太貴了",
+          "simplified": "这件外套太贵了",
+          "pinyin": "zhè jiàn wàitào tài guì le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "rightAt": 2,
+      "english": "For him, this coat is too expensive.",
+      "why": "English says only “for”. Chinese closes it with 來說."
+    },
+    "items": [
+      {
+        "id": "b2l10g5-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "給",
+            "simplified": "给",
+            "pinyin": "gěi"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "來說",
+            "simplified": "来说",
+            "pinyin": "lái shuō"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "中文的",
+            "pinyin": "Zhōngwén de"
+          },
+          {
+            "traditional": "聲調",
+            "simplified": "声调",
+            "pinyin": "shēngdiào"
+          },
+          {
+            "traditional": "很難",
+            "simplified": "很难",
+            "pinyin": "hěn nán"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "來說",
+            "simplified": "来说",
+            "pinyin": "lái shuō"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "中文的",
+            "pinyin": "Zhōngwén de"
+          },
+          {
+            "traditional": "聲調",
+            "simplified": "声调",
+            "pinyin": "shēngdiào"
+          },
+          {
+            "traditional": "很難",
+            "simplified": "很难",
+            "pinyin": "hěn nán"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 0,
+        "rightAt": 0,
+        "tiles": [
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "跟",
+            "pinyin": "gēn"
+          },
+          {
+            "traditional": "把",
+            "pinyin": "bǎ"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "跟"
+            ],
+            "mark": [
+              "跟"
+            ],
+            "note": "跟 is “with”. Here you say whose opinion it is."
+          },
+          {
+            "placed": [
+              "把"
+            ],
+            "mark": [
+              "把"
+            ],
+            "note": "把 is for doing something to a thing. Here you give an opinion."
+          }
+        ],
+        "hint": "This “for” gives someone's opinion. Nobody receives anything.",
+        "result": {
+          "traditional": "對我來說，中文的聲調很難。",
+          "simplified": "对我来说，中文的声调很难。",
+          "pinyin": "Duì wǒ lái shuō, Zhōngwén de shēngdiào hěn nán.",
+          "english": "For me, Chinese tones are hard."
+        },
+        "successNote": "對 + person + 來說 gives that person's view: 對我來說, for me."
+      },
+      {
+        "id": "b2l10g5-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-10-2-1.mp3",
+            "start": 5.64,
+            "end": 7.67
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "對"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "不運動的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "人"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "來說"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "不運動的",
+            "simplified": "不运动的",
+            "pinyin": "bú yùndòng de"
+          },
+          {
+            "traditional": "人",
+            "pinyin": "rén"
+          },
+          {
+            "traditional": "來說",
+            "simplified": "来说",
+            "pinyin": "lái shuō"
+          },
+          {
+            "traditional": "常運動的",
+            "simplified": "常运动的",
+            "pinyin": "chángyùndòngde"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "常運動的"
+            ],
+            "mark": [
+              "常運動的"
+            ],
+            "note": "You hear bú yùndòng de, “who don't exercise”. 常運動的 (cháng yùndòng de) is “who often exercise”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "對不運動的人來說。",
+          "simplified": "对不运动的人来说。",
+          "pinyin": "Duì bú yùndòng de rén lái shuō.",
+          "english": "For people who don't exercise",
+          "audio": {
+            "voice": "book",
+            "file": "B2-10-2-1.mp3",
+            "start": 5.64,
+            "end": 7.67
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L10-G02-P240": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "的話",
+          "simplified": "的话",
+          "pinyin": "dehuà"
+        },
+        {
+          "traditional": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "traditional": "明天",
+          "pinyin": "míngtiān"
+        },
+        {
+          "traditional": "不來",
+          "simplified": "不来",
+          "pinyin": "bù lái"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "要",
+          "pinyin": "yào"
+        },
+        {
+          "traditional": "先",
+          "pinyin": "xiān"
+        },
+        {
+          "traditional": "告訴我",
+          "simplified": "告诉我",
+          "pinyin": "gàosu wǒ"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "traditional": "明天",
+          "pinyin": "míngtiān"
+        },
+        {
+          "traditional": "不來",
+          "simplified": "不来",
+          "pinyin": "bù lái"
+        },
+        {
+          "traditional": "的話",
+          "simplified": "的话",
+          "pinyin": "dehuà"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "要",
+          "pinyin": "yào"
+        },
+        {
+          "traditional": "先",
+          "pinyin": "xiān"
+        },
+        {
+          "traditional": "告訴我",
+          "simplified": "告诉我",
+          "pinyin": "gàosu wǒ"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 0,
+      "rightAt": 3,
+      "english": "If you aren't coming tomorrow, tell me first.",
+      "why": "English starts with “if”. 的話 goes at the end of the “if” part."
+    },
+    "items": [
+      {
+        "id": "b2l10g6-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "明天",
+            "pinyin": "míngtiān"
+          },
+          {
+            "traditional": "下雨",
+            "pinyin": "xiàyǔ"
+          },
+          {
+            "traditional": "的時候",
+            "simplified": "的时候",
+            "pinyin": "deshíhòu"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "我們",
+            "simplified": "我们",
+            "pinyin": "wǒmen"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "不去",
+            "pinyin": "bú qù"
+          },
+          {
+            "traditional": "海邊",
+            "simplified": "海边",
+            "pinyin": "hǎibiān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "明天",
+            "pinyin": "míngtiān"
+          },
+          {
+            "traditional": "下雨",
+            "pinyin": "xiàyǔ"
+          },
+          {
+            "traditional": "的話",
+            "simplified": "的话",
+            "pinyin": "dehuà"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "我們",
+            "simplified": "我们",
+            "pinyin": "wǒmen"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "不去",
+            "pinyin": "bú qù"
+          },
+          {
+            "traditional": "海邊",
+            "simplified": "海边",
+            "pinyin": "hǎibiān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 2,
+        "rightAt": 2,
+        "tiles": [
+          {
+            "traditional": "的話",
+            "simplified": "的话",
+            "pinyin": "dehuà"
+          },
+          {
+            "traditional": "以後",
+            "simplified": "以后",
+            "pinyin": "yǐhòu"
+          },
+          {
+            "traditional": "以前",
+            "pinyin": "yǐqián"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "以後"
+            ],
+            "mark": [
+              "以後"
+            ],
+            "note": "以後 is “after”. Nobody knows yet if it will rain."
+          },
+          {
+            "placed": [
+              "以前"
+            ],
+            "mark": [
+              "以前"
+            ],
+            "note": "以前 is “before”. The plan depends on the rain."
+          }
+        ],
+        "hint": "The rain is only possible. You want “if”, not “when”.",
+        "result": {
+          "traditional": "明天下雨的話，我們就不去海邊。",
+          "simplified": "明天下雨的话，我们就不去海边。",
+          "pinyin": "Míngtiān xiàyǔ dehuà, wǒmen jiù bú qù hǎibiān.",
+          "english": "If it rains tomorrow, we won't go to the beach."
+        },
+        "successNote": "的話 closes the “if” part: 明天下雨的話, if it rains tomorrow."
+      }
+    ]
+  },
+  "B2L10-G03-P241": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "運動",
+          "simplified": "运动",
+          "pinyin": "yùndòng"
+        },
+        {
+          "traditional": "很有幫助",
+          "simplified": "很有帮助",
+          "pinyin": "hěn yǒu bāngzhù"
+        },
+        {
+          "traditional": "對健康",
+          "simplified": "对健康",
+          "pinyin": "duì jiànkāng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "運動",
+          "simplified": "运动",
+          "pinyin": "yùndòng"
+        },
+        {
+          "traditional": "對健康",
+          "simplified": "对健康",
+          "pinyin": "duì jiànkāng"
+        },
+        {
+          "traditional": "很有幫助",
+          "simplified": "很有帮助",
+          "pinyin": "hěn yǒu bāngzhù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 1,
+      "english": "Exercise is very helpful for your health.",
+      "why": "Say what it helps first, with 對. Then say 有幫助."
+    },
+    "items": [
+      {
+        "id": "b2l10g7-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "看中文電影",
+            "simplified": "看中文电影",
+            "pinyin": "kàn Zhōngwén diànyǐng"
+          },
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "學中文",
+            "simplified": "学中文",
+            "pinyin": "xué Zhōngwén"
+          },
+          {
+            "traditional": "很",
+            "pinyin": "hěn"
+          },
+          {
+            "traditional": "幫助",
+            "simplified": "帮助",
+            "pinyin": "bāngzhù"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "看中文電影",
+            "simplified": "看中文电影",
+            "pinyin": "kàn Zhōngwén diànyǐng"
+          },
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "學中文",
+            "simplified": "学中文",
+            "pinyin": "xué Zhōngwén"
+          },
+          {
+            "traditional": "有",
+            "pinyin": "yǒu"
+          },
+          {
+            "traditional": "幫助",
+            "simplified": "帮助",
+            "pinyin": "bāngzhù"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 3,
+        "tiles": [
+          {
+            "traditional": "有",
+            "pinyin": "yǒu"
+          },
+          {
+            "traditional": "會",
+            "simplified": "会",
+            "pinyin": "huì"
+          },
+          {
+            "traditional": "給",
+            "simplified": "给",
+            "pinyin": "gěi"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "會"
+            ],
+            "mark": [
+              "會"
+            ],
+            "note": "會 can't stand right before 幫助 here. You would still need “have”."
+          },
+          {
+            "placed": [
+              "給"
+            ],
+            "mark": [
+              "給"
+            ],
+            "note": "給 is “give”. In this pattern the movies “have” help."
+          }
+        ],
+        "hint": "In Chinese, something “has” help for you.",
+        "result": {
+          "traditional": "看中文電影對學中文有幫助。",
+          "simplified": "看中文电影对学中文有帮助。",
+          "pinyin": "Kàn Zhōngwén diànyǐng duì xué Zhōngwén yǒu bāngzhù.",
+          "english": "Watching Chinese movies helps with learning Chinese."
+        },
+        "successNote": "對 + thing + 有幫助: it helps with that thing."
+      },
+      {
+        "id": "b2l10g7-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-10-2-1.mp3",
+            "start": 39.73,
+            "end": 42.82
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "運動"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "對"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "學習"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "也有"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "很大的幫助"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "運動",
+            "simplified": "运动",
+            "pinyin": "yùndòng"
+          },
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "學習",
+            "simplified": "学习",
+            "pinyin": "xuéxí"
+          },
+          {
+            "traditional": "也有",
+            "pinyin": "yě yǒu"
+          },
+          {
+            "traditional": "很大的幫助",
+            "simplified": "很大的帮助",
+            "pinyin": "hěn dà de bāngzhù"
+          },
+          {
+            "traditional": "很大的影響",
+            "simplified": "很大的影响",
+            "pinyin": "hěndàdeyǐngxiǎng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "很大的影響"
+            ],
+            "mark": [
+              "很大的影響"
+            ],
+            "note": "You hear bāngzhù, “help”. 影響 (yǐngxiǎng) is “influence”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "運動對學習也有很大的幫助。",
+          "simplified": "运动对学习也有很大的帮助。",
+          "pinyin": "Yùndòng duì xuéxí yě yǒu hěn dà de bāngzhù.",
+          "english": "Exercise is also a big help for learning.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-10-2-1.mp3",
+            "start": 39.73,
+            "end": 42.82
+          }
+        },
+        "free": true
+      }
+    ]
+  }
+}

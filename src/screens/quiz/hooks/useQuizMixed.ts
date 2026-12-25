@@ -112,7 +112,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   const planning = useQuizPlan(activeCards, {
     seed: `${sessionKey}|${snapshotRef.current.value.nonce}|${pass}`,
     reviewPass: isReviewPass, extraCards: review.extraCards?.length ? [...orderedCards, ...review.extraCards] : orderedCards, confusions: seed ? {} : useAppStore.getState().wordConfusions,
-    types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType, strength,
+    types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType, strength, shared: Boolean(seed),
   }, planKey, !completed);
   const { beats } = planning;
 

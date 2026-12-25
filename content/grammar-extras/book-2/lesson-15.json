@@ -1,0 +1,1454 @@
+{
+  "B2L15-G01-P341": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "traditional": "別",
+          "simplified": "别",
+          "pinyin": "bié"
+        },
+        {
+          "traditional": "可",
+          "pinyin": "kě"
+        },
+        {
+          "traditional": "忘了",
+          "pinyin": "wàngle"
+        },
+        {
+          "traditional": "帶",
+          "simplified": "带",
+          "pinyin": "dài"
+        },
+        {
+          "traditional": "護照",
+          "simplified": "护照",
+          "pinyin": "hùzhào"
+        },
+        {
+          "traditional": "！"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "traditional": "可",
+          "pinyin": "kě"
+        },
+        {
+          "traditional": "別",
+          "simplified": "别",
+          "pinyin": "bié"
+        },
+        {
+          "traditional": "忘了",
+          "pinyin": "wàngle"
+        },
+        {
+          "traditional": "帶",
+          "simplified": "带",
+          "pinyin": "dài"
+        },
+        {
+          "traditional": "護照",
+          "simplified": "护照",
+          "pinyin": "hùzhào"
+        },
+        {
+          "traditional": "！"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 1,
+      "english": "Be sure not to forget your passport!",
+      "why": "可 comes before 別: 可別忘了, be sure not to forget."
+    },
+    "items": [
+      {
+        "id": "b2l15g1-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "過年的時候",
+            "simplified": "过年的时候",
+            "pinyin": "guònián de shíhòu"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "這裡",
+            "simplified": "这里",
+            "pinyin": "zhèlǐ"
+          },
+          {
+            "traditional": "可以",
+            "pinyin": "kěyǐ"
+          },
+          {
+            "traditional": "熱鬧",
+            "simplified": "热闹",
+            "pinyin": "rènao"
+          },
+          {
+            "traditional": "呢",
+            "pinyin": "ne"
+          },
+          {
+            "traditional": "！"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "過年的時候",
+            "simplified": "过年的时候",
+            "pinyin": "guònián de shíhòu"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "這裡",
+            "simplified": "这里",
+            "pinyin": "zhèlǐ"
+          },
+          {
+            "traditional": "可",
+            "pinyin": "kě"
+          },
+          {
+            "traditional": "熱鬧",
+            "simplified": "热闹",
+            "pinyin": "rènao"
+          },
+          {
+            "traditional": "呢",
+            "pinyin": "ne"
+          },
+          {
+            "traditional": "！"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 3,
+        "tiles": [
+          {
+            "traditional": "可",
+            "pinyin": "kě"
+          },
+          {
+            "traditional": "太",
+            "pinyin": "tài"
+          },
+          {
+            "traditional": "比",
+            "pinyin": "bǐ"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "太"
+            ],
+            "mark": [
+              "太"
+            ],
+            "note": "太 goes with 了, not with 呢: 太熱鬧了."
+          },
+          {
+            "placed": [
+              "比"
+            ],
+            "mark": [
+              "比"
+            ],
+            "note": "比 needs something to compare with: 比那裡熱鬧."
+          }
+        ],
+        "hint": "You want to stress how lively it is.",
+        "result": {
+          "traditional": "過年的時候，這裡可熱鬧呢！",
+          "simplified": "过年的时候，这里可热闹呢！",
+          "pinyin": "Guònián de shíhòu, zhèlǐ kě rènao ne!",
+          "english": "It's really lively here at New Year!"
+        },
+        "successNote": "可 + 熱鬧 + 呢 stresses it: really lively."
+      },
+      {
+        "id": "b2l15g1-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-15-1-1.mp3",
+            "start": 52.34,
+            "end": 56.16
+          },
+          "who": "良介"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "但是"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "對中國文化"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "可"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "有興趣"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "了"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "但是",
+            "pinyin": "dànshì"
+          },
+          {
+            "traditional": "對中國文化",
+            "simplified": "对中国文化",
+            "pinyin": "duì Zhōngguó wénhuà"
+          },
+          {
+            "traditional": "可",
+            "pinyin": "kě"
+          },
+          {
+            "traditional": "有興趣",
+            "simplified": "有兴趣",
+            "pinyin": "yǒu xìngqù"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "很",
+            "pinyin": "hěn"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "很"
+            ],
+            "mark": [
+              "很"
+            ],
+            "note": "You hear kě, “really”. 很 (hěn) is “very”, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "但是對中國文化可有興趣了。",
+          "simplified": "但是对中国文化可有兴趣了。",
+          "pinyin": "Dànshì duì Zhōngguó wénhuà kě yǒu xìngqù le.",
+          "english": "But I'm really interested in Chinese culture.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-15-1-1.mp3",
+            "start": 52.34,
+            "end": 56.16
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L15-G02-P342": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "一眼",
+          "pinyin": "yì yǎn"
+        },
+        {
+          "traditional": "看了",
+          "pinyin": "kàn le"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "看了",
+          "pinyin": "kàn le"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "一眼",
+          "pinyin": "yì yǎn"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 1,
+      "rightAt": 3,
+      "english": "He glanced at me.",
+      "why": "Verb first, then the person, then 一眼."
+    },
+    "items": [
+      {
+        "id": "b2l15g2-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "這篇",
+            "simplified": "这篇",
+            "pinyin": "zhè piān"
+          },
+          {
+            "traditional": "課文",
+            "simplified": "课文",
+            "pinyin": "kèwén"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "一遍",
+            "pinyin": "yí biàn"
+          },
+          {
+            "traditional": "念了",
+            "pinyin": "niàn le"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "還是",
+            "simplified": "还是",
+            "pinyin": "háishì"
+          },
+          {
+            "traditional": "不懂",
+            "pinyin": "bù dǒng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "這篇",
+            "simplified": "这篇",
+            "pinyin": "zhè piān"
+          },
+          {
+            "traditional": "課文",
+            "simplified": "课文",
+            "pinyin": "kèwén"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "念了",
+            "pinyin": "niàn le"
+          },
+          {
+            "traditional": "一遍",
+            "pinyin": "yí biàn"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "還是",
+            "simplified": "还是",
+            "pinyin": "háishì"
+          },
+          {
+            "traditional": "不懂",
+            "pinyin": "bù dǒng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 4,
+        "hint": "First the action, then how many times.",
+        "result": {
+          "traditional": "這篇課文我念了一遍，還是不懂。",
+          "simplified": "这篇课文我念了一遍，还是不懂。",
+          "pinyin": "Zhè piān kèwén wǒ niàn le yí biàn, háishì bù dǒng.",
+          "english": "I read this text through once, and I still don't understand it."
+        },
+        "successNote": "Verb + 了 + 一遍: 念了一遍, read it through once."
+      },
+      {
+        "id": "b2l15g2-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-15-1-1.mp3",
+            "start": 91.0,
+            "end": 92.48
+          },
+          "who": "子路"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "我"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "踢"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "你"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "一腳"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "踢",
+            "pinyin": "tī"
+          },
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "一腳",
+            "simplified": "一脚",
+            "pinyin": "yì jiǎo"
+          },
+          {
+            "traditional": "一眼",
+            "pinyin": "yìyǎn"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "一眼"
+            ],
+            "mark": [
+              "一眼"
+            ],
+            "note": "You hear yì jiǎo, a kick. 一眼 (yì yǎn) is a glance."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "我踢你一腳。",
+          "simplified": "我踢你一脚。",
+          "pinyin": "Wǒ tī nǐ yì jiǎo.",
+          "english": "I give you a kick.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-15-1-1.mp3",
+            "start": 91.0,
+            "end": 92.48
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L15-G03-P343": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "前面",
+          "pinyin": "qiánmiàn"
+        },
+        {
+          "traditional": "有人",
+          "pinyin": "yǒu rén"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "快",
+          "pinyin": "kuài"
+        },
+        {
+          "traditional": "把",
+          "pinyin": "bǎ"
+        },
+        {
+          "traditional": "車",
+          "simplified": "车",
+          "pinyin": "chē"
+        },
+        {
+          "traditional": "停",
+          "pinyin": "tíng"
+        },
+        {
+          "traditional": "！"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "前面",
+          "pinyin": "qiánmiàn"
+        },
+        {
+          "traditional": "有人",
+          "pinyin": "yǒu rén"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "快",
+          "pinyin": "kuài"
+        },
+        {
+          "traditional": "把",
+          "pinyin": "bǎ"
+        },
+        {
+          "traditional": "車",
+          "simplified": "车",
+          "pinyin": "chē"
+        },
+        {
+          "traditional": "停",
+          "pinyin": "tíng"
+        },
+        {
+          "traditional": "下來",
+          "simplified": "下来",
+          "pinyin": "xiàlái"
+        },
+        {
+          "traditional": "！"
+        }
+      ],
+      "rightAt": 7,
+      "english": "There's someone ahead. Stop the car, quick!",
+      "why": "After 把, the verb can't stand alone. Say 停下來, come to a stop."
+    },
+    "items": [
+      {
+        "id": "b2l15g3-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "請",
+            "simplified": "请",
+            "pinyin": "qǐng"
+          },
+          {
+            "traditional": "把",
+            "pinyin": "bǎ"
+          },
+          {
+            "traditional": "你的",
+            "pinyin": "nǐ de"
+          },
+          {
+            "traditional": "地址",
+            "pinyin": "dìzhǐ"
+          },
+          {
+            "traditional": "下來",
+            "simplified": "下来",
+            "pinyin": "xiàlái"
+          },
+          {
+            "traditional": "寫",
+            "simplified": "写",
+            "pinyin": "xiě"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "請",
+            "simplified": "请",
+            "pinyin": "qǐng"
+          },
+          {
+            "traditional": "把",
+            "pinyin": "bǎ"
+          },
+          {
+            "traditional": "你的",
+            "pinyin": "nǐ de"
+          },
+          {
+            "traditional": "地址",
+            "pinyin": "dìzhǐ"
+          },
+          {
+            "traditional": "寫",
+            "simplified": "写",
+            "pinyin": "xiě"
+          },
+          {
+            "traditional": "下來",
+            "simplified": "下来",
+            "pinyin": "xiàlái"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 5,
+        "hint": "First the action, then “down”.",
+        "result": {
+          "traditional": "請把你的地址寫下來。",
+          "simplified": "请把你的地址写下来。",
+          "pinyin": "Qǐng bǎ nǐ de dìzhǐ xiě xiàlái.",
+          "english": "Please write down your address."
+        },
+        "successNote": "Verb + 下來: 寫下來, write down."
+      },
+      {
+        "id": "b2l15g3-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-15-1-1.mp3",
+            "start": 175.55,
+            "end": 177.31
+          },
+          "who": "良介"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "我"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "一定要"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "記"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "下來"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "一定要",
+            "pinyin": "yídìng yào"
+          },
+          {
+            "traditional": "記",
+            "simplified": "记",
+            "pinyin": "jì"
+          },
+          {
+            "traditional": "下來",
+            "simplified": "下来",
+            "pinyin": "xiàlái"
+          },
+          {
+            "traditional": "起來",
+            "simplified": "起来",
+            "pinyin": "qǐlái"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "起來"
+            ],
+            "mark": [
+              "起來"
+            ],
+            "note": "You hear xiàlái: 記下來 is “note it down”. 記起來 (jì qǐlái) is “memorize it”, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "我一定要記下來。",
+          "simplified": "我一定要记下来。",
+          "pinyin": "Wǒ yídìng yào jìxiàlái.",
+          "english": "I must note it down.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-15-1-1.mp3",
+            "start": 175.55,
+            "end": 177.31
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L15-G04-P343": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "弟弟",
+          "pinyin": "dìdi"
+        },
+        {
+          "traditional": "常常",
+          "pinyin": "chángcháng"
+        },
+        {
+          "traditional": "一",
+          "pinyin": "yī"
+        },
+        {
+          "traditional": "哭",
+          "pinyin": "kū"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "哭",
+          "pinyin": "kū"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "弟弟",
+          "pinyin": "dìdi"
+        },
+        {
+          "traditional": "常常",
+          "pinyin": "chángcháng"
+        },
+        {
+          "traditional": "說",
+          "simplified": "说",
+          "pinyin": "shuō"
+        },
+        {
+          "traditional": "哭",
+          "pinyin": "kū"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "哭",
+          "pinyin": "kū"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 2,
+      "english": "My little brother often bursts into tears just like that.",
+      "why": "一…就 joins two different actions. For one sudden action, use 說…就."
+    },
+    "items": [
+      {
+        "id": "b2l15g4-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "說",
+            "simplified": "说",
+            "pinyin": "shuō"
+          },
+          {
+            "traditional": "請假",
+            "simplified": "请假",
+            "pinyin": "qǐngjià"
+          },
+          {
+            "traditional": "也",
+            "pinyin": "yě"
+          },
+          {
+            "traditional": "請假",
+            "simplified": "请假",
+            "pinyin": "qǐngjià"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "老闆",
+            "simplified": "老板",
+            "pinyin": "lǎobǎn"
+          },
+          {
+            "traditional": "很生氣",
+            "simplified": "很生气",
+            "pinyin": "hěn shēngqì"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "說",
+            "simplified": "说",
+            "pinyin": "shuō"
+          },
+          {
+            "traditional": "請假",
+            "simplified": "请假",
+            "pinyin": "qǐngjià"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "請假",
+            "simplified": "请假",
+            "pinyin": "qǐngjià"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "老闆",
+            "simplified": "老板",
+            "pinyin": "lǎobǎn"
+          },
+          {
+            "traditional": "很生氣",
+            "simplified": "很生气",
+            "pinyin": "hěn shēngqì"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 4,
+        "tiles": [
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "才",
+            "pinyin": "cái"
+          },
+          {
+            "traditional": "又",
+            "pinyin": "yòu"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "才"
+            ],
+            "mark": [
+              "才"
+            ],
+            "note": "才 is “only then”, so it sounds late. This happened right away."
+          },
+          {
+            "placed": [
+              "又"
+            ],
+            "mark": [
+              "又"
+            ],
+            "note": "又 is “again”. He took the day off once, right away."
+          }
+        ],
+        "hint": "He did it right away, without thinking.",
+        "result": {
+          "traditional": "他今天說請假就請假，老闆很生氣。",
+          "simplified": "他今天说请假就请假，老板很生气。",
+          "pinyin": "Tā jīntiān shuō qǐngjià jiù qǐngjià, lǎobǎn hěn shēngqì.",
+          "english": "He took today off just like that, and the boss is angry."
+        },
+        "successNote": "說請假就請假: he took the day off just like that."
+      },
+      {
+        "id": "b2l15g4-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-15-1-1.mp3",
+            "start": 211.61,
+            "end": 214.24
+          },
+          "who": "良介"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "沒問題"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "，"
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "說"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "走"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "就"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "走"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "！"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "沒問題",
+            "simplified": "没问题",
+            "pinyin": "méi wèntí"
+          },
+          {
+            "traditional": "說",
+            "simplified": "说",
+            "pinyin": "shuō"
+          },
+          {
+            "traditional": "走",
+            "pinyin": "zǒu"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "走",
+            "pinyin": "zǒu"
+          },
+          {
+            "traditional": "坐",
+            "pinyin": "zuò"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "坐"
+            ],
+            "mark": [
+              "坐"
+            ],
+            "note": "You hear zǒu, “go”. 坐 (zuò) is “sit”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "沒問題，說走就走！",
+          "simplified": "没问题，说走就走！",
+          "pinyin": "Méi wèntí, shuō zǒu jiù zǒu!",
+          "english": "No problem, let's go right now!",
+          "audio": {
+            "voice": "book",
+            "file": "B2-15-1-1.mp3",
+            "start": 211.61,
+            "end": 214.24
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L15-G05-P351": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "以為",
+          "simplified": "以为",
+          "pinyin": "yǐwéi"
+        },
+        {
+          "traditional": "很難",
+          "simplified": "很难",
+          "pinyin": "hěn nán"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "誰知道",
+          "simplified": "谁知道",
+          "pinyin": "shéi zhīdào"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "這麼",
+          "simplified": "这么",
+          "pinyin": "zhème"
+        },
+        {
+          "traditional": "簡單",
+          "simplified": "简单",
+          "pinyin": "jiǎndān"
+        },
+        {
+          "traditional": "！"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "以為",
+          "simplified": "以为",
+          "pinyin": "yǐwéi"
+        },
+        {
+          "traditional": "很難",
+          "simplified": "很难",
+          "pinyin": "hěn nán"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "誰知道",
+          "simplified": "谁知道",
+          "pinyin": "shéi zhīdào"
+        },
+        {
+          "traditional": "這麼",
+          "simplified": "这么",
+          "pinyin": "zhème"
+        },
+        {
+          "traditional": "簡單",
+          "simplified": "简单",
+          "pinyin": "jiǎndān"
+        },
+        {
+          "traditional": "！"
+        }
+      ],
+      "wrongAt": 5,
+      "english": "I thought it would be hard. Who knew it was this easy!",
+      "why": "誰知道 never changes, even for “who knew”. Leave out 了."
+    },
+    "items": [
+      {
+        "id": "b2l15g5-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "沒帶",
+            "simplified": "没带",
+            "pinyin": "méi dài"
+          },
+          {
+            "traditional": "大衣",
+            "pinyin": "dàyī"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "誰",
+            "simplified": "谁",
+            "pinyin": "shéi"
+          },
+          {
+            "traditional": "認識",
+            "simplified": "认识",
+            "pinyin": "rènshí"
+          },
+          {
+            "traditional": "晚上",
+            "pinyin": "wǎnshàng"
+          },
+          {
+            "traditional": "會",
+            "simplified": "会",
+            "pinyin": "huì"
+          },
+          {
+            "traditional": "這麼冷",
+            "simplified": "这么冷",
+            "pinyin": "zhème lěng"
+          },
+          {
+            "traditional": "！"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "沒帶",
+            "simplified": "没带",
+            "pinyin": "méi dài"
+          },
+          {
+            "traditional": "大衣",
+            "pinyin": "dàyī"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "誰",
+            "simplified": "谁",
+            "pinyin": "shéi"
+          },
+          {
+            "traditional": "知道",
+            "pinyin": "zhīdào"
+          },
+          {
+            "traditional": "晚上",
+            "pinyin": "wǎnshàng"
+          },
+          {
+            "traditional": "會",
+            "simplified": "会",
+            "pinyin": "huì"
+          },
+          {
+            "traditional": "這麼冷",
+            "simplified": "这么冷",
+            "pinyin": "zhème lěng"
+          },
+          {
+            "traditional": "！"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "知道",
+            "pinyin": "zhīdào"
+          },
+          {
+            "traditional": "了解",
+            "pinyin": "liǎojiě"
+          },
+          {
+            "traditional": "明白",
+            "pinyin": "míngbái"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "了解"
+            ],
+            "mark": [
+              "了解"
+            ],
+            "note": "了解 is to understand something well. This is about a surprise."
+          },
+          {
+            "placed": [
+              "明白"
+            ],
+            "mark": [
+              "明白"
+            ],
+            "note": "明白 is to see the point of something. This is just a fact nobody knew."
+          }
+        ],
+        "hint": "You know a person with one word and a fact with another.",
+        "result": {
+          "traditional": "我沒帶大衣，誰知道晚上會這麼冷！",
+          "simplified": "我没带大衣，谁知道晚上会这么冷！",
+          "pinyin": "Wǒ méi dài dàyī, shéi zhīdào wǎnshàng huì zhème lěng!",
+          "english": "I didn't bring a coat. Who knew it would be this cold at night!"
+        },
+        "successNote": "誰知道 + the surprise: who would have thought."
+      },
+      {
+        "id": "b2l15g5-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-15-2-1.mp3",
+            "start": 56.33,
+            "end": 58.91
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "誰"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "知道"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "過了"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "十三年"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "誰",
+            "simplified": "谁",
+            "pinyin": "shéi"
+          },
+          {
+            "traditional": "知道",
+            "pinyin": "zhīdào"
+          },
+          {
+            "traditional": "過了",
+            "simplified": "过了",
+            "pinyin": "guò le"
+          },
+          {
+            "traditional": "十三年",
+            "pinyin": "shísān nián"
+          },
+          {
+            "traditional": "三十年",
+            "pinyin": "sānshínián"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "三十年"
+            ],
+            "mark": [
+              "三十年"
+            ],
+            "note": "You hear shísān nián, thirteen years. 三十年 (sānshí nián) is thirty years."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "誰知道過了十三年。",
+          "simplified": "谁知道过了十三年。",
+          "pinyin": "Shéi zhīdào guò le shísān nián.",
+          "english": "Who would have thought that after thirteen years…",
+          "audio": {
+            "voice": "book",
+            "file": "B2-15-2-1.mp3",
+            "start": 56.33,
+            "end": 58.91
+          }
+        },
+        "free": true
+      }
+    ]
+  }
+}

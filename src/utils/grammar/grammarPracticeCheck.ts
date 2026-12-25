@@ -22,9 +22,9 @@ export interface PracticeVerdict {
   mark: string[];
 }
 
-/** A page made only of fill-the-blank items is shown as one scrolling exercise page (the Book 1 redo). */
+/** A page of fill-the-blank items, with the point's own `fix` and listening items after them, is one scrolling exercise page. */
 export const isExercisePage = (practice: GrammarPractice) =>
-  practice.items.length > 0 && practice.items.every((item) => item.kind === 'slot-build' && !item.gaps);
+  practice.items.length > 0 && practice.items.every((item) => item.kind === 'fix' || (item.kind === 'slot-build' && !item.gaps));
 
 export function practiceSlots(item: SlotBuildItem) {
   return item.lines.flatMap((line) => line.segments.flatMap((segment) => (segment.type === 'slot' ? [segment] : [])));

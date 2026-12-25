@@ -1,4 +1,5 @@
-import type { GrammarPractice, ReplyPickItem, ListenBuildItem, ListenClip, ListenPickItem, MatchPairsItem, PracticeItem, PracticeSentence, SortGroupsItem, SpotFixItem, StoryOrderItem } from '../../types/models';
+import type { FixItem, GrammarPractice, ReplyPickItem, ListenBuildItem, ListenClip, ListenPickItem, MatchPairsItem, PracticeItem, PracticeSentence, SlotBuildItem, SortGroupsItem, StoryOrderItem } from '../../types/models';
+import { correctedIssues, correctionOf, isMark, plainText } from './correctedSentence';
 import { practiceRuns, practiceSlots, slotBuildSolutions } from './grammarPracticeCheck';
 import { replyFills } from './grammarPracticePicks';
 import type { LessonValidationIssue } from './validateInteractiveLessons';
@@ -26,6 +27,7 @@ const sentenceIssues = (sentence: PracticeSentence | undefined, where: string): 
 function itemIssues(item: PracticeItem, bookId: number): string[] {
   const problems: string[] = [];
   if (!item.source?.trim()) problems.push('source missing: the book item ("p.81 #3") or "own".');
+  if (item.kind === 'fix') return [...problems, ...fixIssues(item)];
   const tileNames = 'tiles' in item ? item.tiles.map((tile) => tile.traditional) : [];
   if ('tiles' in item) {
     // A pattern like 熱不熱 needs the same word twice: a tile may repeat only as often as slots use it.
@@ -42,9 +44,7 @@ function itemIssues(item: PracticeItem, bookId: number): string[] {
     tileNames.forEach((tile) => { if (hanCount(tile) > maxTileHan(bookId)) problems.push(`tile ${tile} is longer than ${maxTileHan(bookId)} characters.`); });
     const right = new Set(item.kind === 'slot-build'
       ? practiceSlots(item).flatMap((slot) => slot.answers)
-      : item.kind === 'spot-fix'
-        ? (item.fix === undefined ? [] : [item.fix])
-        : item.accepted.flatMap((answer) => answer.order));
+      : item.accepted.flatMap((answer) => answer.order));
     if (!('gaps' in item && item.gaps) && tileNames.every((tile) => right.has(tile))) problems.push('every tile is right; add one tempting wrong tile.');
     item.tiles.forEach((tile) => { if (!tile.pinyin.trim()) problems.push(`tile ${tile.traditional} has no pinyin.`); });
   }
@@ -73,6 +73,7 @@ function itemIssues(item: PracticeItem, bookId: number): string[] {
       const solutions = slotBuildSolutions(item).length;
       const expected = 1 + (item.alternatives?.length ?? 0);
       if (solutions !== expected) problems.push(`has ${solutions} right answers; it lists ${expected} (result plus alternatives).`);
+      if (item.listen) problems.push(...voiceIssues(item));
       break;
     }
     case 'chat-build':
@@ -94,9 +95,6 @@ function itemIssues(item: PracticeItem, bookId: number): string[] {
         problems.push(...sentenceIssues(answer.sentence, `answer ${index + 1}`));
       });
       if (item.kind === 'listen-build') problems.push(...listenIssues(item));
-      break;
-    case 'spot-fix':
-      problems.push(...spotIssues(item));
       break;
     case 'reply-pick':
       problems.push(...replyPickIssues(item));
@@ -159,26 +157,47 @@ function clipIssues(clip: ListenClip, item: ListenBuildItem | ListenPickItem): s
   return problems;
 }
 
-/** The written sentence with its wrong word swapped for `fix` (or removed), as plain Han text. */
-const repairedText = (item: SpotFixItem) => item.chunks.map((chunk, index) => (index === item.wrong ? item.fix ?? '' : chunk.traditional) + (chunk.tail ?? '')).join('');
+/** The longest sentence that still reads as one row or two of word tiles on a phone. */
+const MAX_FIX_WORDS = 8;
 
-function spotIssues(item: SpotFixItem): string[] {
-  const problems: string[] = [];
-  const wrong = item.chunks[item.wrong];
-  if (item.chunks.length < 3) problems.push('a sentence to fix needs at least 3 words.');
-  if (!wrong) return [...problems, `wrong is ${item.wrong}, but there are ${item.chunks.length} words.`];
-  const tileNames = item.tiles.map((tile) => tile.traditional);
-  if (tileNames.length < 2) problems.push('offer at least 2 replacements (Take it out is the third option).');
-  if (item.fix !== undefined && !tileNames.includes(item.fix)) problems.push(`fix ${item.fix} is not a tile.`);
-  if (item.fix !== undefined && !item.takeOutNote?.trim()) problems.push('takeOutNote is required: say why the word is swapped, not taken out.');
-  if (item.fix === wrong.traditional) problems.push('the fix is the word that was written.');
-  if (!item.hint.trim()) problems.push('hint is required.');
-  if (item.hint.includes(wrong.traditional)) problems.push(`hint names the wrong word ${wrong.traditional}; give the rule without it.`);
-  tileNames.filter((name) => name !== item.fix).forEach((name) => {
-    if (!item.repairs?.some((repair) => repair.placed?.includes(name))) problems.push(`replacement ${name} needs a repair saying why it is wrong.`);
-  });
-  if (plain(repairedText(item)) !== plain(item.result.traditional)) problems.push(`result ${item.result.traditional} is not the sentence with the fix applied (${repairedText(item)}).`);
+/** Fix the mistake: one word changes, every wrong step has something to say, and the tiles hold the right word once. */
+function fixIssues(item: FixItem): string[] {
+  const problems = correctedIssues(item);
+  if (problems.length) return problems;
+  const kind = correctionOf(item);
+  const words = item.wrong.filter((word) => !isMark(word)).length;
+  if (words < 3 || words > MAX_FIX_WORDS) problems.push(`${words} words; a sentence to fix has 3 to ${MAX_FIX_WORDS}.`);
+  if (kind === 'in') problems.push('a missing word cannot be tapped: mark a word that is wrong instead.');
+  const wrongWord = item.wrongAt === undefined ? '' : item.wrong[item.wrongAt].traditional;
+  if (item.wrong.filter((word) => word.traditional === wrongWord).length > 1) problems.push(`${wrongWord} stands in the sentence twice, so tapping the other one would look wrong too.`);
+  if (!item.hint.trim() || !item.successNote.trim()) problems.push('hint and successNote are required.');
+  if (item.hint.includes(wrongWord)) problems.push(`hint names the wrong word ${wrongWord}; give the rule without it.`);
+  const tiles = (item.tiles ?? []).map((tile) => tile.traditional);
+  if (kind === 'swap') {
+    const right = item.right[item.rightAt ?? 0].traditional;
+    if (item.rightAt !== item.wrongAt) problems.push('a swapped word stays in its place; move a word or swap it, not both.');
+    if (tiles.length < 2 || tiles.length > 4) problems.push('offer 2 to 4 words to swap in.');
+    if (tiles.filter((tile) => tile === right).length !== 1) problems.push(`${right} must be one of the tiles, once.`);
+    if (tiles.includes(wrongWord)) problems.push(`${wrongWord} is the word being replaced; offer another trap.`);
+    tiles.filter((tile) => tile !== right).forEach((tile) => {
+      if (!item.repairs?.some((repair) => repair.placed?.includes(tile))) problems.push(`${tile} needs a repair saying why it is wrong.`);
+    });
+  } else if (tiles.length) problems.push('tiles are only for a word that is swapped.');
+  if (plain(plainText(item.right)) !== plain(item.result.traditional)) problems.push(`result ${item.result.traditional} is not the right sentence (${plainText(item.right)}).`);
   return [...problems, ...sentenceIssues(item.result, 'result')];
+}
+
+/** A listening item: one short clip of a book track, one build line, and no Chinese before the answer. */
+function voiceIssues(item: SlotBuildItem): string[] {
+  const problems: string[] = [];
+  const clip = item.listen!.clip;
+  if (!/^B\d-\d{2}-\d-\d\.mp3$/.test(clip.file)) problems.push(`clip file ${clip.file} is not a book track (B2-02-1-1.mp3).`);
+  if (!(clip.start >= 0 && clip.end > clip.start && clip.end - clip.start <= MAX_CLIP_SECONDS + 1)) problems.push(`clip ${clip.start}–${clip.end}s must be a stretch of at most ${MAX_CLIP_SECONDS + 1}s.`);
+  if (!item.prompt?.trim()) problems.push('prompt is required: "Play it, then tap what you hear."');
+  if (HAN.test(item.prompt ?? '')) problems.push('the prompt must not show Chinese: it would give the answer away.');
+  if (item.source !== 'own') problems.push('a listening item is an own item, after the book’s.');
+  if (item.lines.length !== 1 || item.lines[0].segments.some((segment) => segment.type === 'text' && HAN.test(segment.traditional))) problems.push('a listening item is one line of blanks, with no Chinese printed.');
+  return problems;
 }
 
 /** Match, sort and story: sentences need Chinese, pinyin and English, and every explanation must exist. */

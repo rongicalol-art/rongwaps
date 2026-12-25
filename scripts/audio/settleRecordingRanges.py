@@ -81,6 +81,8 @@ def cards(book, apply):
         audio = entry.get('audio')
         if not audio or (book and entry['bookId'] != book):
             continue
+        if entry['alignment'].get('source') == 'dialogue':
+            continue  # cut from a dialogue line, maybe at a comma: the next clause follows after a short break
         track = entry['alignment']['track']
         if track not in checked:
             path = ROOT / TRACKS[entry['bookId']] / track

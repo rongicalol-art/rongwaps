@@ -166,6 +166,11 @@ export interface SlotBuildItem extends PracticeItemBase {
    * the book asks for a clause or a whole sentence; a blank on its own stays one word.
    */
   free?: boolean;
+  /**
+   * A listening item: the recording is the question, so `lines` is one build line and no Chinese shows before the
+   * answer. `who` is the speaker in the book's dialogue, for the portrait; a narrator or a word-page sentence has none.
+   */
+  listen?: { clip: Pick<DialogueClip, 'file' | 'start' | 'end'>; who?: string };
   successNote?: string;
   /**
    * The answer is someone's age today (N歲多), worked out from this birth date (YYYY-MM-DD) when the
@@ -293,33 +298,46 @@ export interface SameMeaningItem extends PracticeItemBase {
   note: string;
 }
 
-/** One tappable word of a sentence a friend wrote; `tail` is punctuation that stays after it. */
-export interface SpotChunk extends PracticeText {
-  tail?: string;
+/** A word of a sentence, or one punctuation mark (which has no reading). */
+export interface SentenceEntry extends PracticeText {
+  pinyin?: string;
 }
 
 /**
- * Spot the mistake: tap the wrong word in a written sentence, then choose its fix from the
- * dock (a replacement tile, or "Take it out", which is always offered so it never hints).
- * Wrong replacements explain themselves through `placed` repairs.
+ * A sentence shown wrong and put right. Its words are in reading order and a punctuation mark is an entry of its
+ * own, so a word can move past it. One word changes: `wrongAt` is its place in `wrong` (left out when the word is
+ * missing there) and `rightAt` its place in `right` (left out when the word is taken out). Every other entry is the
+ * same in both.
  */
-export interface SpotFixItem extends PracticeItemBase {
-  kind: 'spot-fix';
-  chunks: SpotChunk[];
-  /** Index of the wrong chunk. */
-  wrong: number;
-  /** The replacement that fixes it (a tile's `traditional`). Leave out when the fix is taking the word out. */
-  fix?: string;
-  /** Replacements offered, the right one included when `fix` is set. */
-  tiles: PracticeTile[];
+export interface CorrectedSentence {
+  wrong: SentenceEntry[];
+  right: SentenceEntry[];
+  wrongAt?: number;
+  rightAt?: number;
+}
+
+/** A mistake learners often make with a grammar point ("Watch out", under its examples), with the reason in one line. */
+export interface GrammarMistake extends CorrectedSentence {
+  /** What the right sentence means. */
+  english: string;
+  why: string;
+}
+
+/**
+ * Fix the mistake, on an exercise page after the book's items: tap the word that is wrong, then put it where it
+ * belongs. The sentence says which: the same word in both places is moved, another word in `right` is picked from
+ * `tiles`, and a word with no place in `right` just leaves.
+ */
+export interface FixItem extends PracticeItemBase, CorrectedSentence {
+  kind: 'fix';
+  /** The words offered for a swap, the right one included. */
+  tiles?: PracticeTile[];
+  /** Why each wrong tile does not fit (`placed`). */
   repairs?: PracticeRepair[];
-  /** Said when the learner takes out a word that needed swapping (required when `fix` is set). */
-  takeOutNote?: string;
-  /** Said when the learner taps a word that is fine: the rule, without naming the wrong word. */
+  /** The rule in one line, said after a second miss; it never names the wrong word. */
   hint: string;
-  /** The corrected sentence, shown on a right answer. */
   result: PracticeSentence;
-  successNote?: string;
+  successNote: string;
 }
 
 /** A line to answer, with what its reply needs (said when a wrong reply is picked). */
@@ -396,7 +414,7 @@ export interface ReplyPickItem extends PracticeItemBase {
 
 export type PracticeItem =
   | SlotBuildItem | SlotReelsItem | ChatBuildItem
-  | ReplyPickItem | OrderBuildItem | ListenBuildItem | ListenPickItem | SameMeaningItem | SpotFixItem | MatchPairsItem | SortGroupsItem | StoryOrderItem;
+  | ReplyPickItem | OrderBuildItem | ListenBuildItem | ListenPickItem | SameMeaningItem | FixItem | MatchPairsItem | SortGroupsItem | StoryOrderItem;
 export type PracticeKind = PracticeItem['kind'];
 
 export interface GrammarPractice {

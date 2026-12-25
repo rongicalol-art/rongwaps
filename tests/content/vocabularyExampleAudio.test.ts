@@ -26,6 +26,8 @@ type AudioEntry = {
     trackSha256: string;
     driveFileId: string;
     locatedBy?: 'asr';
+    /** Borrowed: cut from a dialogue or text, or the sentence recorded for another word of the lesson. */
+    source?: 'dialogue' | 'card';
   };
 };
 
@@ -42,14 +44,16 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
   const book1Manifest = json<{ files: Array<{ file: string; sha256: string; durationSec: number }> }>(
     'content/audio/audio_manifest_book1.json',
   );
-  const book2Index = json<{ vocabularyTracks: Array<{ file: string; id: string }> }>(
+  const book2Index = json<Record<'vocabularyTracks' | 'dialogueTracks' | 'readingTracks', Array<{ file: string; id: string }>>>(
     'content/audio/audio_index_book2.json',
   );
   const book3Index = json<{ vocabularyTracks: Array<{ file: string; id: string }> }>(
     'content/audio/audio_index_book3.json',
   );
   const book1Tracks = new Map(book1Manifest.files.map((track) => [track.file, track]));
-  const book2Tracks = new Map(book2Index.vocabularyTracks.map((track) => [track.file, track]));
+  // A word the vocabulary page gives no sentence borrows one, often from its lesson's dialogue or text.
+  const book2Tracks = new Map([...book2Index.vocabularyTracks, ...book2Index.dialogueTracks, ...book2Index.readingTracks]
+    .map((track) => [track.file, track]));
   const book3Tracks = new Map(book3Index.vocabularyTracks.map((track) => [track.file, track]));
   let expectedCount = 0;
 
@@ -150,7 +154,7 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     }
   }
 
-  assert.equal(expectedCount, 2012, 'authored vocabulary sentences, second ones included');
+  assert.equal(expectedCount, 2334, 'authored vocabulary sentences, second ones included');
   assert.equal(
     Object.keys(audioManifest.examples).length,
     expectedCount + extraCourseExamples.length,

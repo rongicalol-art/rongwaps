@@ -5,9 +5,8 @@ import test from 'node:test';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'esbuild';
-import type { GrammarPractice, SpotFixItem } from '../../src/types/models';
+import type { FixItem, GrammarPractice } from '../../src/types/models';
 import type { GrammarPracticeViewProps } from '../../src/features/grammar-practice/GrammarPracticeView';
-import type { PracticeExerciseProps } from '../../src/features/grammar-practice/practiceTypes';
 
 /** Render the real presentation owners, isolating their dock and unrelated exercise dependencies. */
 async function renderer(entry: string, exported: string) {
@@ -16,11 +15,12 @@ async function renderer(entry: string, exported: string) {
     entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', write: false,
     plugins: [{ name: 'practice-presentation', setup(plugin) {
       plugin.onResolve({ filter: /^react(?:-dom)?(?:\/.*)?$/ }, ({ path }) => ({ path: pathToFileURL(resolve(path)).href, external: true }));
-      plugin.onResolve({ filter: /^(\.\/exercises|\.\/components\/PracticeDock|\.\.\/\.\.\/practice)$/ }, ({ path }) => ({ path, namespace: 'presentation-fixture' }));
+      plugin.onResolve({ filter: /^(\.\/exercises|\.\/components\/PracticeDock|\.\/ExerciseFrame|\.\.\/\.\.\/practice)$/ }, ({ path }) => ({ path, namespace: 'presentation-fixture' }));
       plugin.onLoad({ filter: /.*/, namespace: 'presentation-fixture' }, ({ path }) => ({ contents: path === './exercises'
         ? 'import {createElement as h} from "react"; const Exercise=({item})=>h("output",null,JSON.stringify(item)); export const PRACTICE_EXERCISES={"order-build":Exercise,"match-pairs":Exercise};'
         : path === './components/PracticeDock' ? 'export const PracticeDock=()=>null;'
-          : 'import {createElement as h} from "react"; export const PracticeChoiceButton=({children,onClick})=>h("button",{onClick},children);' }));
+          : path === './ExerciseFrame' ? 'import {createElement as h} from "react"; export const ExerciseFrame=({task,children})=>h("li",null,h("p",null,task),children); export const ExerciseResult=({sentence})=>h("output",null,sentence.english);'
+            : 'import {createElement as h} from "react"; export const PracticeChoiceButton=({children,onClick,"aria-label":label})=>h("button",{onClick,"aria-label":label},children);' }));
     } }],
   });
   const module = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
@@ -28,7 +28,7 @@ async function renderer(entry: string, exported: string) {
 }
 
 const view = renderer('src/features/grammar-practice/GrammarPracticeView.tsx', 'GrammarPracticeView') as Promise<ComponentType<GrammarPracticeViewProps>>;
-const spot = renderer('src/features/grammar-practice/exercises/SpotFixExercise.tsx', 'SpotFixExercise') as Promise<ComponentType<PracticeExerciseProps<SpotFixItem>>>;
+const fix = renderer('src/features/grammar-practice/components/FixExerciseItem.tsx', 'FixExerciseItem') as Promise<ComponentType<Record<string, unknown>>>;
 const noop = () => {};
 
 async function renderPractice(practice: GrammarPractice) {
@@ -63,21 +63,18 @@ test('the rendered bank is mixed without losing repeated words or changing the a
   assert.deepEqual(rendered.accepted, practice.items[0].kind === 'order-build' && practice.items[0].accepted);
 });
 
-test('repair starts with the mistaken chunks, never the corrected sentence as a choice', async () => {
-  const item: SpotFixItem = {
-    id: 'repair-fixture', source: 'own', kind: 'spot-fix', prompt: 'Fix the past negative.',
-    chunks: [{ traditional: '他' }, { traditional: '沒' }, { traditional: '來' }, { traditional: '了', tail: '。' }],
-    wrong: 3, tiles: [{ traditional: '都', pinyin: 'dōu' }], hint: 'Check the past negative.',
-    result: { traditional: '他沒來。', pinyin: 'Tā méi lái.', english: 'He did not come.' },
+test('fixing starts with the mistaken sentence: no gap, no choice and no corrected sentence before the wrong word is found', async () => {
+  const words = (text: string) => text.split(' ').map((word) => ({ traditional: word }));
+  const item: FixItem = {
+    id: 'fix-fixture', source: 'own', kind: 'fix', wrong: words('我 吃 飯 完 了 。'), right: words('我 吃 完 飯 了 。'), wrongAt: 3, rightAt: 2,
+    hint: 'It stays with its verb.', successNote: '吃完 is finished eating.',
+    result: { traditional: '我吃完飯了。', pinyin: 'Wǒ chīwán fàn le.', english: 'I have finished eating.' },
   };
-  const html = renderToStaticMarkup(createElement(await spot, {
-    item, script: 'traditional', status: 'idle', retryKey: 0, showPinyin: false, showTranslation: false,
-    contextTokens: [], onOpenWord: noop, shortcutsDisabled: false, trayHost: null,
-    onReadyChange: noop, checkRef: { current: null }, onResult: noop,
+  const html = renderToStaticMarkup(createElement(await fix, {
+    item, index: 3, active: true, script: 'traditional', showPinyin: false, shortcutsDisabled: false, onActivate: noop, onDone: noop,
   }));
-  assert.match(html, /Tap the word that needs fixing/);
-  for (const chunk of item.chunks) assert.ok(html.includes(`aria-label="Fix ${chunk.traditional}"`));
-  assert.ok(!html.includes(item.result.traditional));
-  assert.ok(!html.includes(item.result.english));
-  assert.ok(!html.includes('Take it out'), 'repair options follow identification, not precede it');
+  assert.match(html, /Tap the word in the wrong place/);
+  for (const word of ['我', '吃', '飯', '完', '了']) assert.ok(html.includes(`aria-label="Fix ${word}"`));
+  assert.ok(!html.includes('Put it'), 'the gaps open once the word is found');
+  assert.ok(!html.includes(item.result.english) && !html.includes(item.successNote) && !html.includes(item.hint));
 });

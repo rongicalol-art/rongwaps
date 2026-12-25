@@ -1,0 +1,1619 @@
+{
+  "B2L13-G01-P293": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "不管",
+          "pinyin": "bùguǎn"
+        },
+        {
+          "traditional": "很貴",
+          "simplified": "很贵",
+          "pinyin": "hěnguì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "要",
+          "pinyin": "yào"
+        },
+        {
+          "traditional": "買",
+          "simplified": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "不管",
+          "pinyin": "bùguǎn"
+        },
+        {
+          "traditional": "貴不貴",
+          "simplified": "贵不贵",
+          "pinyin": "guì bú guì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "要",
+          "pinyin": "yào"
+        },
+        {
+          "traditional": "買",
+          "simplified": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 1,
+      "rightAt": 1,
+      "english": "Whether it's expensive or not, I still want to buy it.",
+      "why": "After 不管 put a question, like 貴不貴, not a plain fact."
+    },
+    "items": [
+      {
+        "id": "b2l13g1-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "不管",
+            "pinyin": "bùguǎn"
+          },
+          {
+            "traditional": "天氣",
+            "simplified": "天气",
+            "pinyin": "tiānqì"
+          },
+          {
+            "traditional": "好不好",
+            "pinyin": "hǎo bù hǎo"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "會",
+            "simplified": "会",
+            "pinyin": "huì"
+          },
+          {
+            "traditional": "去慢跑",
+            "pinyin": "qù mànpǎo"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "不管",
+            "pinyin": "bùguǎn"
+          },
+          {
+            "traditional": "天氣",
+            "simplified": "天气",
+            "pinyin": "tiānqì"
+          },
+          {
+            "traditional": "好不好",
+            "pinyin": "hǎo bù hǎo"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "會",
+            "simplified": "会",
+            "pinyin": "huì"
+          },
+          {
+            "traditional": "去慢跑",
+            "pinyin": "qù mànpǎo"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "才",
+            "pinyin": "cái"
+          },
+          {
+            "traditional": "再",
+            "pinyin": "zài"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "才"
+            ],
+            "mark": [
+              "才"
+            ],
+            "note": "才 is “only then”. He goes in any weather."
+          },
+          {
+            "placed": [
+              "再"
+            ],
+            "mark": [
+              "再"
+            ],
+            "note": "再 is “again” or “later”. It can't say “in every case”."
+          }
+        ],
+        "hint": "Good weather or bad, the result is the same every time.",
+        "result": {
+          "traditional": "不管天氣好不好，他都會去慢跑。",
+          "simplified": "不管天气好不好，他都会去慢跑。",
+          "pinyin": "Bùguǎn tiānqì hǎo bù hǎo, tā dōu huì qù mànpǎo.",
+          "english": "Whether the weather is good or not, he goes jogging."
+        },
+        "successNote": "不管 gives the choices, 都 says the result stays the same."
+      },
+      {
+        "id": "b2l13g1-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-13-1-1.mp3",
+            "start": 56.31,
+            "end": 59.17
+          },
+          "who": "店員"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "不管"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "去"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "圖書館"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "還是"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "咖啡廳"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "不管",
+            "pinyin": "bùguǎn"
+          },
+          {
+            "traditional": "去",
+            "pinyin": "qù"
+          },
+          {
+            "traditional": "圖書館",
+            "simplified": "图书馆",
+            "pinyin": "túshūguǎn"
+          },
+          {
+            "traditional": "還是",
+            "simplified": "还是",
+            "pinyin": "háishì"
+          },
+          {
+            "traditional": "咖啡廳",
+            "simplified": "咖啡厅",
+            "pinyin": "kāfēitīng"
+          },
+          {
+            "traditional": "或是",
+            "pinyin": "huòshì"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "或是"
+            ],
+            "mark": [
+              "或是"
+            ],
+            "note": "You hear háishì. 或是 (huòshì) is “or” too, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "不管去圖書館還是咖啡廳。",
+          "simplified": "不管去图书馆还是咖啡厅。",
+          "pinyin": "Bùguǎn qù túshūguǎn háishì kāfēitīng.",
+          "english": "Whether they go to the library or a café",
+          "audio": {
+            "voice": "book",
+            "file": "B2-13-1-1.mp3",
+            "start": 56.31,
+            "end": 59.17
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L13-G02-P294": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "修理",
+          "pinyin": "xiūlǐ"
+        },
+        {
+          "traditional": "很貴",
+          "simplified": "很贵",
+          "pinyin": "hěn guì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "比較",
+          "simplified": "比较",
+          "pinyin": "bǐjiào"
+        },
+        {
+          "traditional": "買",
+          "simplified": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "traditional": "新的",
+          "pinyin": "xīn de"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "修理",
+          "pinyin": "xiūlǐ"
+        },
+        {
+          "traditional": "很貴",
+          "simplified": "很贵",
+          "pinyin": "hěn guì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "不如",
+          "pinyin": "bùrú"
+        },
+        {
+          "traditional": "買",
+          "simplified": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "traditional": "新的",
+          "pinyin": "xīn de"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 3,
+      "rightAt": 3,
+      "english": "Repairs are expensive. It's better to buy a new one.",
+      "why": "比較 only compares. To offer a better idea, start it with 不如."
+    },
+    "items": [
+      {
+        "id": "b2l13g2-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "那家餐廳",
+            "simplified": "那家餐厅",
+            "pinyin": "nà jiā cāntīng"
+          },
+          {
+            "traditional": "太遠了",
+            "simplified": "太远了",
+            "pinyin": "tài yuǎn le"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "不但",
+            "pinyin": "búdàn"
+          },
+          {
+            "traditional": "在家",
+            "pinyin": "zài jiā"
+          },
+          {
+            "traditional": "吃",
+            "pinyin": "chī"
+          },
+          {
+            "traditional": "吧",
+            "pinyin": "ba"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "那家餐廳",
+            "simplified": "那家餐厅",
+            "pinyin": "nà jiā cāntīng"
+          },
+          {
+            "traditional": "太遠了",
+            "simplified": "太远了",
+            "pinyin": "tài yuǎn le"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "不如",
+            "pinyin": "bùrú"
+          },
+          {
+            "traditional": "在家",
+            "pinyin": "zài jiā"
+          },
+          {
+            "traditional": "吃",
+            "pinyin": "chī"
+          },
+          {
+            "traditional": "吧",
+            "pinyin": "ba"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 3,
+        "tiles": [
+          {
+            "traditional": "不如",
+            "pinyin": "bùrú"
+          },
+          {
+            "traditional": "不像",
+            "pinyin": "búxiàng"
+          },
+          {
+            "traditional": "不用",
+            "pinyin": "búyòng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "不像"
+            ],
+            "mark": [
+              "不像"
+            ],
+            "note": "不像 is “not like”. It compares, but it can't suggest a plan."
+          },
+          {
+            "placed": [
+              "不用"
+            ],
+            "mark": [
+              "不用"
+            ],
+            "note": "不用 is “no need to”. You do want to eat at home."
+          }
+        ],
+        "hint": "The second part is a better idea than the first.",
+        "result": {
+          "traditional": "那家餐廳太遠了，不如在家吃吧。",
+          "simplified": "那家餐厅太远了，不如在家吃吧。",
+          "pinyin": "Nà jiā cāntīng tài yuǎn le, bùrú zài jiā chī ba.",
+          "english": "That restaurant is too far. Better to eat at home."
+        },
+        "successNote": "不如 opens the better idea: 不如在家吃."
+      },
+      {
+        "id": "b2l13g2-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-13-1-1.mp3",
+            "start": 49.09,
+            "end": 50.4
+          },
+          "who": "良介"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "不如"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "買"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "平板"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "？"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "不如",
+            "pinyin": "bùrú"
+          },
+          {
+            "traditional": "買",
+            "simplified": "买",
+            "pinyin": "mǎi"
+          },
+          {
+            "traditional": "平板",
+            "pinyin": "píngbǎn"
+          },
+          {
+            "traditional": "不必",
+            "pinyin": "búbì"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "不必"
+            ],
+            "mark": [
+              "不必"
+            ],
+            "note": "You hear bùrú, “better to”. 不必 (búbì) is “no need to”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "不如買平板？",
+          "simplified": "不如买平板？",
+          "pinyin": "Bùrú mǎi píngbǎn?",
+          "english": "Better to buy a tablet?",
+          "audio": {
+            "voice": "book",
+            "file": "B2-13-1-1.mp3",
+            "start": 49.09,
+            "end": 50.4
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L13-G03-P294": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "這支",
+          "simplified": "这支",
+          "pinyin": "zhè zhī"
+        },
+        {
+          "traditional": "手機",
+          "simplified": "手机",
+          "pinyin": "shǒujī"
+        },
+        {
+          "traditional": "一點兒",
+          "simplified": "一点儿",
+          "pinyin": "yìdiǎnr"
+        },
+        {
+          "traditional": "貴",
+          "simplified": "贵",
+          "pinyin": "guì"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "這支",
+          "simplified": "这支",
+          "pinyin": "zhè zhī"
+        },
+        {
+          "traditional": "手機",
+          "simplified": "手机",
+          "pinyin": "shǒujī"
+        },
+        {
+          "traditional": "貴",
+          "simplified": "贵",
+          "pinyin": "guì"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "一點兒",
+          "simplified": "一点儿",
+          "pinyin": "yìdiǎnr"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 4,
+      "english": "This phone is a little too expensive.",
+      "why": "English says “a little” first. Here 一點兒 comes last: 貴了一點兒."
+    },
+    "items": [
+      {
+        "id": "b2l13g3-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "這件",
+            "simplified": "这件",
+            "pinyin": "zhè jiàn"
+          },
+          {
+            "traditional": "襯衫",
+            "simplified": "衬衫",
+            "pinyin": "chènshān"
+          },
+          {
+            "traditional": "不錯",
+            "simplified": "不错",
+            "pinyin": "búcuò"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "可是",
+            "pinyin": "kěshì"
+          },
+          {
+            "traditional": "很",
+            "pinyin": "hěn"
+          },
+          {
+            "traditional": "短",
+            "pinyin": "duǎn"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "一點兒",
+            "simplified": "一点儿",
+            "pinyin": "yìdiǎnr"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "這件",
+            "simplified": "这件",
+            "pinyin": "zhè jiàn"
+          },
+          {
+            "traditional": "襯衫",
+            "simplified": "衬衫",
+            "pinyin": "chènshān"
+          },
+          {
+            "traditional": "不錯",
+            "simplified": "不错",
+            "pinyin": "búcuò"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "可是",
+            "pinyin": "kěshì"
+          },
+          {
+            "traditional": "短",
+            "pinyin": "duǎn"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "一點兒",
+            "simplified": "一点儿",
+            "pinyin": "yìdiǎnr"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "hint": "It's only a little too short, so “very” has no place here.",
+        "result": {
+          "traditional": "這件襯衫不錯，可是短了一點兒。",
+          "simplified": "这件衬衫不错，可是短了一点儿。",
+          "pinyin": "Zhè jiàn chènshān búcuò, kěshì duǎn le yìdiǎnr.",
+          "english": "This shirt is nice, but it's a little too short."
+        },
+        "successNote": "短了一點兒 is “a little too short”, a mild complaint."
+      },
+      {
+        "id": "b2l13g3-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-13-1-1.mp3",
+            "start": 105.51,
+            "end": 108.9
+          },
+          "who": "良介"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "不過"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "三萬六千塊"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "貴了"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "一點兒"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "不過",
+            "simplified": "不过",
+            "pinyin": "búguò"
+          },
+          {
+            "traditional": "三萬六千塊",
+            "simplified": "三万六千块",
+            "pinyin": "sānwànliùqiān kuài"
+          },
+          {
+            "traditional": "貴了",
+            "simplified": "贵了",
+            "pinyin": "guì le"
+          },
+          {
+            "traditional": "一點兒",
+            "simplified": "一点儿",
+            "pinyin": "yìdiǎnr"
+          },
+          {
+            "traditional": "一下",
+            "pinyin": "yíxià"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "一下"
+            ],
+            "mark": [
+              "一下"
+            ],
+            "note": "You hear yìdiǎnr, “a little”. 一下 (yíxià) is “for a bit”, after an action."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "不過三萬六千塊貴了一點兒。",
+          "simplified": "不过三万六千块贵了一点儿。",
+          "pinyin": "Búguò sānwànliùqiān kuài guì le yìdiǎnr.",
+          "english": "But 36,000 dollars is a little too expensive.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-13-1-1.mp3",
+            "start": 105.51,
+            "end": 108.9
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L13-G04-P301": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "平板",
+          "pinyin": "píngbǎn"
+        },
+        {
+          "traditional": "比",
+          "pinyin": "bǐ"
+        },
+        {
+          "traditional": "筆電",
+          "simplified": "笔电",
+          "pinyin": "bǐdiàn"
+        },
+        {
+          "traditional": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "traditional": "便宜",
+          "pinyin": "piányí"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "平板",
+          "pinyin": "píngbǎn"
+        },
+        {
+          "traditional": "比",
+          "pinyin": "bǐ"
+        },
+        {
+          "traditional": "筆電",
+          "simplified": "笔电",
+          "pinyin": "bǐdiàn"
+        },
+        {
+          "traditional": "便宜",
+          "pinyin": "piányí"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 3,
+      "english": "Tablets are cheaper than laptops.",
+      "why": "With 比, don't put 很 before 便宜. 比 already says “more”."
+    },
+    "items": [
+      {
+        "id": "b2l13g4-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "這台筆電",
+            "simplified": "这台笔电",
+            "pinyin": "zhè tái bǐdiàn"
+          },
+          {
+            "traditional": "比較",
+            "simplified": "比较",
+            "pinyin": "bǐjiào"
+          },
+          {
+            "traditional": "那台平板",
+            "pinyin": "nà tái píngbǎn"
+          },
+          {
+            "traditional": "好用",
+            "pinyin": "hǎoyòng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "這台筆電",
+            "simplified": "这台笔电",
+            "pinyin": "zhè tái bǐdiàn"
+          },
+          {
+            "traditional": "比",
+            "pinyin": "bǐ"
+          },
+          {
+            "traditional": "那台平板",
+            "pinyin": "nà tái píngbǎn"
+          },
+          {
+            "traditional": "好用",
+            "pinyin": "hǎoyòng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 1,
+        "rightAt": 1,
+        "tiles": [
+          {
+            "traditional": "比",
+            "pinyin": "bǐ"
+          },
+          {
+            "traditional": "跟",
+            "pinyin": "gēn"
+          },
+          {
+            "traditional": "最",
+            "pinyin": "zuì"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "跟"
+            ],
+            "mark": [
+              "跟"
+            ],
+            "note": "跟 needs a partner after the tablet, like 比起來 or 一樣."
+          },
+          {
+            "placed": [
+              "最"
+            ],
+            "mark": [
+              "最"
+            ],
+            "note": "最 is “the most”. It can't stand between two things."
+          }
+        ],
+        "hint": "You need “than”, right before the second thing.",
+        "result": {
+          "traditional": "這台筆電比那台平板好用。",
+          "simplified": "这台笔电比那台平板好用。",
+          "pinyin": "Zhè tái bǐdiàn bǐ nà tái píngbǎn hǎoyòng.",
+          "english": "This laptop is handier than that tablet."
+        },
+        "successNote": "A 比 B + how it is: 比那台平板好用."
+      },
+      {
+        "id": "b2l13g4-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-13-1-2.mp3",
+            "start": 115.96,
+            "end": 119.07
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "我覺得"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "電腦"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "不比"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "手機"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "好用"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "我覺得",
+            "simplified": "我觉得",
+            "pinyin": "wǒ juéde"
+          },
+          {
+            "traditional": "電腦",
+            "simplified": "电脑",
+            "pinyin": "diànnǎo"
+          },
+          {
+            "traditional": "不比",
+            "pinyin": "bù bǐ"
+          },
+          {
+            "traditional": "手機",
+            "simplified": "手机",
+            "pinyin": "shǒujī"
+          },
+          {
+            "traditional": "好用",
+            "pinyin": "hǎoyòng"
+          },
+          {
+            "traditional": "不必",
+            "pinyin": "búbì"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "不必"
+            ],
+            "mark": [
+              "不必"
+            ],
+            "note": "You hear bù bǐ, “not more than”. 不必 (búbì) is “no need to”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "我覺得電腦不比手機好用。",
+          "simplified": "我觉得电脑不比手机好用。",
+          "pinyin": "Wǒ juéde diànnǎo bù bǐ shǒujī hǎoyòng.",
+          "english": "I don't think computers are any handier than cell phones.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-13-1-2.mp3",
+            "start": 115.96,
+            "end": 119.07
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L13-G05-P302": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "有一點兒",
+          "simplified": "有一点儿",
+          "pinyin": "yǒuyìdiǎnr"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "忘了",
+          "pinyin": "wàngle"
+        },
+        {
+          "traditional": "考試",
+          "simplified": "考试",
+          "pinyin": "kǎoshì"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "差一點兒",
+          "simplified": "差一点儿",
+          "pinyin": "chàyìdiǎnr"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "忘了",
+          "pinyin": "wàngle"
+        },
+        {
+          "traditional": "考試",
+          "simplified": "考试",
+          "pinyin": "kǎoshì"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 1,
+      "rightAt": 1,
+      "english": "I almost forgot about the exam.",
+      "why": "有一點兒 is “a little”. When something almost happened, say 差一點兒."
+    },
+    "items": [
+      {
+        "id": "b2l13g5-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "差不多",
+            "pinyin": "chàbuduō"
+          },
+          {
+            "traditional": "從樓梯上",
+            "simplified": "从楼梯上",
+            "pinyin": "cóng lóutī shàng"
+          },
+          {
+            "traditional": "掉下來",
+            "simplified": "掉下来",
+            "pinyin": "diào xiàlái"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "差一點兒",
+            "simplified": "差一点儿",
+            "pinyin": "chàyìdiǎnr"
+          },
+          {
+            "traditional": "從樓梯上",
+            "simplified": "从楼梯上",
+            "pinyin": "cóng lóutī shàng"
+          },
+          {
+            "traditional": "掉下來",
+            "simplified": "掉下来",
+            "pinyin": "diào xiàlái"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 1,
+        "rightAt": 1,
+        "tiles": [
+          {
+            "traditional": "差一點兒",
+            "simplified": "差一点儿",
+            "pinyin": "chàyìdiǎnr"
+          },
+          {
+            "traditional": "大約",
+            "simplified": "大约",
+            "pinyin": "dàyuē"
+          },
+          {
+            "traditional": "比較",
+            "simplified": "比较",
+            "pinyin": "bǐjiào"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "大約"
+            ],
+            "mark": [
+              "大約"
+            ],
+            "note": "大約 is “about”, for numbers: 大約兩萬八."
+          },
+          {
+            "placed": [
+              "比較"
+            ],
+            "mark": [
+              "比較"
+            ],
+            "note": "比較 is “more”, for comparing. Nothing is compared here."
+          }
+        ],
+        "hint": "It nearly happened, but he didn't fall.",
+        "result": {
+          "traditional": "他差一點兒從樓梯上掉下來了。",
+          "simplified": "他差一点儿从楼梯上掉下来了。",
+          "pinyin": "Tā chàyìdiǎnr cóng lóutī shàng diào xiàlái le.",
+          "english": "He almost fell down the stairs."
+        },
+        "successNote": "差一點兒 + what nearly happened. He didn't fall."
+      }
+    ]
+  },
+  "B2L13-G06-P303": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "朋友",
+          "pinyin": "péngyǒu"
+        },
+        {
+          "traditional": "不來了",
+          "simplified": "不来了",
+          "pinyin": "bù lái le"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "準備",
+          "simplified": "准备",
+          "pinyin": "zhǔnbèi"
+        },
+        {
+          "traditional": "白",
+          "pinyin": "bái"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "朋友",
+          "pinyin": "péngyǒu"
+        },
+        {
+          "traditional": "不來了",
+          "simplified": "不来了",
+          "pinyin": "bù lái le"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "白",
+          "pinyin": "bái"
+        },
+        {
+          "traditional": "準備",
+          "simplified": "准备",
+          "pinyin": "zhǔnbèi"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 5,
+      "rightAt": 4,
+      "english": "My friends aren't coming. I got everything ready for nothing.",
+      "why": "English says “for nothing” last. In Chinese 白 goes before the verb."
+    },
+    "items": [
+      {
+        "id": "b2l13g6-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "圖書館",
+            "simplified": "图书馆",
+            "pinyin": "túshūguǎn"
+          },
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "沒開",
+            "simplified": "没开",
+            "pinyin": "méi kāi"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "沒用",
+            "simplified": "没用",
+            "pinyin": "méiyòng"
+          },
+          {
+            "traditional": "來",
+            "simplified": "来",
+            "pinyin": "lái"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "圖書館",
+            "simplified": "图书馆",
+            "pinyin": "túshūguǎn"
+          },
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "沒開",
+            "simplified": "没开",
+            "pinyin": "méi kāi"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "白",
+            "pinyin": "bái"
+          },
+          {
+            "traditional": "來",
+            "simplified": "来",
+            "pinyin": "lái"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "白",
+            "pinyin": "bái"
+          },
+          {
+            "traditional": "免費",
+            "simplified": "免费",
+            "pinyin": "miǎnfèi"
+          },
+          {
+            "traditional": "可惜",
+            "pinyin": "kěxī"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "免費"
+            ],
+            "mark": [
+              "免費"
+            ],
+            "note": "免費 is “free of charge”. Coming here costs nothing anyway."
+          },
+          {
+            "placed": [
+              "可惜"
+            ],
+            "mark": [
+              "可惜"
+            ],
+            "note": "可惜 is “too bad”. It goes before the whole sentence, not after 我."
+          }
+        ],
+        "hint": "One short word before the verb says it did no good.",
+        "result": {
+          "traditional": "圖書館今天沒開，我白來了。",
+          "simplified": "图书馆今天没开，我白来了。",
+          "pinyin": "Túshūguǎn jīntiān méi kāi, wǒ bái lái le.",
+          "english": "The library isn't open today. I came for nothing."
+        },
+        "successNote": "白 + verb is “for nothing”: 白來了."
+      },
+      {
+        "id": "b2l13g6-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-13-2-1.mp3",
+            "start": 124.53,
+            "end": 128.42
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "我很高興"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "這次去"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "光華商場"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "沒"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "白跑"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "我很高興",
+            "simplified": "我很高兴",
+            "pinyin": "wǒ hěn gāoxìng"
+          },
+          {
+            "traditional": "這次去",
+            "simplified": "这次去",
+            "pinyin": "zhè cì qù"
+          },
+          {
+            "traditional": "光華商場",
+            "simplified": "光华商场",
+            "pinyin": "Guānghuá Shāngchǎng"
+          },
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "白跑",
+            "pinyin": "bái pǎo"
+          },
+          {
+            "traditional": "別",
+            "simplified": "别",
+            "pinyin": "bié"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "別"
+            ],
+            "mark": [
+              "別"
+            ],
+            "note": "You hear méi, “didn't”. 別 (bié) is “don't”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "我很高興這次去光華商場沒白跑。",
+          "simplified": "我很高兴这次去光华商场没白跑。",
+          "pinyin": "Wǒ hěn gāoxìng zhè cì qù Guānghuá Shāngchǎng méi bái pǎo.",
+          "english": "I'm glad that this time I didn't go to Guanghua Digital Plaza for nothing.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-13-2-1.mp3",
+            "start": 124.53,
+            "end": 128.42
+          }
+        },
+        "free": true
+      }
+    ]
+  }
+}
