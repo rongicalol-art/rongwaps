@@ -10,8 +10,8 @@ The dictionary in Indonesian and Vietnamese, from two free dictionaries made fro
 writes content/help/<language>/dictionary.tsv: one line per row of public/data/dictionary/ (row id, word, then one
 field per English sense). `=` stays as it is in English (measure words, "Taiwan pr.", surnames, or not translated);
 an empty field is a sense that a neighbour's text already says. And characters.tsv: the short meaning of each character
-in public/data/breakdowns/. Run it again only for a newer dictionary: corrections and our own translations belong in
-dictionary-own.tsv, which is laid over these files when the app is built (scripts/performance/dictionaryHelp.ts).
+in public/data/breakdowns/. Corrections and our own translations belong in dictionary-own.tsv, which is laid over these
+files when the app is built (scripts/performance/dictionaryHelp.ts); run it again after a change there, for the characters.
 
 Their entries mostly have the same senses in the same order. Where they do not, words that go together ("to calculate"
 and "tính toán"), learned from the rows that do line up, decide which text belongs to which sense.
@@ -365,7 +365,7 @@ def character_meanings(aligner, texts, index):
             if not found and senses:
                 found = [max(senses, key=lambda pair: len(english_words(pair[0]) & english_words(meaning)))[1]]
             if found:
-                out[character] = re.sub(r'\s*\([^)]*\)', '', '; '.join(found[:3])).strip() or found[0]
+                out[character] = '; '.join(dict.fromkeys(parts_of(re.sub(r'\s*\([^)]*\)', '', '; '.join(found[:3]))))) or found[0]
     return out
 
 
@@ -377,6 +377,10 @@ if __name__ == '__main__':
         for row in sorted(texts):
             if any(text is not None for text in texts[row]):
                 file.write('\t'.join([str(row), aligner.rows[row][0], *('=' if text is None else text for text in texts[row])]) + '\n')
+    # Our own translations count for the characters too.
+    for line in open(f'content/help/{language}/dictionary-own.tsv', encoding='utf-8'):
+        row, place, _, _, text = line.rstrip('\n').split('\t')
+        texts[int(row)][int(place)] = text
     characters = character_meanings(aligner, texts, index)
     with open(f'content/help/{language}/characters.tsv', 'w', encoding='utf-8') as file:
         for character in sorted(characters):
