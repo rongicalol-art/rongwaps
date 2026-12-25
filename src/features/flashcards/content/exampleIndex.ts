@@ -7,6 +7,7 @@ import {
 } from '../../../utils/vocabulary/courseExamples';
 import { recordsToExampleCards } from '../../../utils/packValidators';
 import { extractSearchVariants, sentenceMatchesForms } from '../../../utils/vocabulary/wordForms';
+import { englishMeaning } from '../../../utils/vocabulary/meaningChoices';
 import { createOtherWordFinder } from '../../../utils/vocabulary/otherWords';
 
 type Postings = Map<string, number[]>;
@@ -108,7 +109,7 @@ export function buildExampleIndex(records: CourseExampleRecord[], vocab: Flashca
         ? includeVocabularyAudioExamples(rich, vocabularyMatches, card.id)
         : vocabularyMatches;
 
-      return findSmartExamplesForWord(matching, searchWords, card.id, card.pos, { containingWords: otherWords(terms, card.back) });
+      return findSmartExamplesForWord(matching, searchWords, card.id, card.pos, { containingWords: otherWords(terms, englishMeaning(card)) });
     },
   };
 }

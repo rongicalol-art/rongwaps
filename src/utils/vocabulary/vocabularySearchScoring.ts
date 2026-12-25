@@ -17,7 +17,8 @@ export function getSmartScore(
 
   const frontVariations = expandSlashAndOptionalVariants(card.front || '');
   const pinyinVariations = expandSlashAndOptionalVariants(card.pinyin || '');
-  const definitions = (card.back || '').toLowerCase();
+  // A word that shows a translation is found by its English too.
+  const definitions = [card.back, card.authored?.back].filter(Boolean).join('; ').toLowerCase();
   const cleanQuery = lowerQuery.trim().replace(/^(?:to |an? |the )/, '');
   const queryStem = stemEnglishPhrase(cleanQuery);
   const singleStem = !cleanQuery.includes(' ') ? stemEnglishWord(cleanQuery) : '';

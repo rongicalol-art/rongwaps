@@ -1,4 +1,5 @@
 import type { Flashcard } from '../../data/flashcards';
+import { englishMeaning } from './meaningChoices';
 import { extractSearchVariants } from './wordForms';
 
 // Gloss words that say nothing about the meaning itself.
@@ -34,7 +35,7 @@ export function createOtherWordFinder(vocab: readonly Flashcard[]): (forms: read
   const byChar = new Map<string, Map<string, LongerWord>>();
   for (const entry of vocab) {
     const keepsMeaning = entry.pos === 'Ph' || /-sep/.test(entry.pos ?? '');
-    const gloss = meaningWords(entry.back);
+    const gloss = meaningWords(englishMeaning(entry));
     const variants = new Set<string>();
     for (const form of [entry.front, entry.traditional, entry.simplified]) {
       if (form) for (const variant of extractSearchVariants(form.trim())) variants.add(variant);

@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { languageToOffer, textKey, translateContent, type HelpSource } from '../../src/utils/helpText';
 import { phraseIn } from '../../src/utils/helpPhrases';
+import { createOtherWordFinder } from '../../src/utils/vocabulary/otherWords';
+import { prepareVocabulary } from '../../src/utils/vocabulary/vocabularyMapping';
+import { getSmartScore } from '../../src/utils/vocabulary/vocabularySearchScoring';
 
 const TEXT: Record<string, string> = { 'Come in!': 'Silakan masuk!', Reading: 'Bacaan', 'At home': 'Di rumah', Subject: 'Subjek', 'Put it last.': 'Letakkan di akhir.' };
 const help: HelpSource = { word: (id) => (id === 'B2L01-1-01' ? 'bangun tidur' : undefined), text: (english) => TEXT[english] };
@@ -33,6 +36,22 @@ test('the sentences a word card keeps as JSON text are translated too', () => {
   const card = { id: 'x', examples: JSON.stringify([{ chinese: '請進！', english: 'Come in!' }]) };
   translateContent(card, help);
   assert.deepEqual(card.examples, [{ chinese: '請進！', english: 'Silakan masuk!' }] as unknown);
+});
+
+test('a translated word keeps its English: search finds it by both, and words are told apart by it', () => {
+  const rows = [
+    { id: 'B2L01-1-01', traditional: '盤', meaning: 'plate of', simple: 'plate' },
+    { id: 'B2L01-1-02', traditional: '盤子', meaning: 'plate' },
+    { id: 'B2L01-1-03', traditional: '鍵盤', meaning: 'keyboard' },
+  ];
+  const words: Record<string, string> = { 'B2L01-1-01': 'piring (kata satuan)', 'B2L01-1-02': 'pinggan', 'B2L01-1-03': 'papan tombol' };
+  translateContent(rows, { word: (id) => words[id], text: () => undefined });
+  const cards = prepareVocabulary(rows);
+  assert.deepEqual([cards[0].back, cards[0].simple, cards[0].authored], ['piring (kata satuan)', undefined, { back: 'plate of', simple: 'plate' }]);
+  for (const query of ['keyboard', 'papan tombol']) {
+    assert.deepEqual(cards.filter((card) => getSmartScore(card, query, query, query) > 0).map(({ front }) => front), ['鍵盤']);
+  }
+  assert.deepEqual(createOtherWordFinder(cards)(['盤'], 'plate of'), ['鍵盤']);
 });
 
 test('a text keeps its key, and near twins have different ones', () => {

@@ -1,10 +1,12 @@
 import type { Flashcard } from '../data/flashcards';
+import { englishMeaning } from '../utils/vocabulary/meaningChoices';
 import type { PlannedBeat, PlanOptions, QuizBeat } from '../utils/vocabulary/quizDirector';
 
 // Only quiz fields cross the worker boundary; examples, images and breakdowns stay on the UI thread.
 // The planner tells words apart by their meaning: on the English, a shared round is the same in every help language.
-function compactCard({ id, front, back, authored, pinyin, audio, traditional, simplified, bookId, lessonId }: Flashcard, shared = false): Flashcard {
-  return { id, front, back: shared && authored ? authored.back : back, pinyin, audio, traditional, simplified, bookId, lessonId };
+function compactCard(card: Flashcard, shared = false): Flashcard {
+  const { id, front, back, pinyin, audio, traditional, simplified, bookId, lessonId } = card;
+  return { id, front, back: shared ? englishMeaning(card) : back, pinyin, audio, traditional, simplified, bookId, lessonId };
 }
 
 /** One short-lived worker per round; cancellation releases its deck and heap immediately. */
