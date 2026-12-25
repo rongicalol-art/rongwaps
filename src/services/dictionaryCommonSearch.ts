@@ -1,12 +1,14 @@
 import { fetchContentOrSavedCopy } from './staticContentService';
 import { debugLogger } from '../utils/debug/debugLogger';
+import { dictionaryFolder } from '../utils/helpText';
+import { helpLanguage } from './helpLanguage';
 import type { SearchResult } from '../../shared/dictionarySearch';
 
 /**
  * Instant first results from the most common words, searched on the device in a worker.
  * Best effort: any failure resolves to [] and the server's full answer still arrives.
  */
-const PACK_PATH = '/data/search/common-words.json';
+const PACK_PATH = `${dictionaryFolder(helpLanguage)}/search/common-words.json`;
 const IDLE_MS = 5 * 60_000;
 let worker: Worker | null = null;
 let ready: Promise<void> | null = null;
@@ -51,7 +53,7 @@ function start(): Promise<void> {
     if (!response.ok) throw new Error(`Common words returned ${response.status}`);
     const buffer = await response.arrayBuffer();
     if (worker !== instance) throw new Error('Common words search closed');
-    await call({ buffer }, [buffer]);
+    await call({ buffer, language: helpLanguage }, [buffer]);
   })().catch(error => { if (worker === instance) dispose(error); throw error; });
   return ready;
 }

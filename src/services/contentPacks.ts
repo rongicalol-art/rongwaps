@@ -7,7 +7,8 @@ import type { Flashcard } from '../data/flashcards';
 import type { CourseExampleRecord, ReadingRecord, InteractiveGrammarPart, DialogueAlignment } from '../types/models';
 import type { LessonTestFile, LessonTestPack } from '../types/lessonTest';
 import { createPackLoader, type PackLoader } from './packLoader';
-import { toLearnerLanguage } from './helpLanguage';
+import { dictionaryFolder } from '../utils/helpText';
+import { helpLanguage, toLearnerLanguage } from './helpLanguage';
 import { fetchContent, fetchStaticJson } from './staticContentService';
 import {
   type ContentPackKind,
@@ -30,14 +31,19 @@ import { getDictionaryShard } from '../utils/vocabulary/dictionaryShard';
 export * from '../utils/packValidators';
 
 const loaders = new Map<ContentPackKind, PackLoader<GenericContentManifest, unknown>>();
+/** Part of the dictionary, which has files of its own in every language (`dictionaryFolder`). */
+const DICTIONARY_PACKS = new Set<ContentPackKind>(['dictionary', 'dictionary-examples', 'dictionary-usage']);
 /** Packs with meanings and explanations a learner reads, shown in the language they chose (`helpLanguage.ts`). */
 const EXPLAINED_PACKS = new Set<ContentPackKind>(['study', 'flashcard-extras', 'vocabulary', 'course-examples', 'readings', 'grammar']);
 
 function getLoader<TLoaded = unknown>(kind: ContentPackKind): PackLoader<GenericContentManifest, TLoaded> {
   let loader = loaders.get(kind);
   if (!loader) {
+    const config = PACK_CONFIGS[kind] as unknown as Parameters<typeof createPackLoader<GenericContentManifest, unknown, TLoaded>>[0];
+    const inFolder = (path: string) => path.replace(/^\/data/, dictionaryFolder(helpLanguage));
     loader = createPackLoader<GenericContentManifest, unknown, TLoaded>({
-      ...PACK_CONFIGS[kind] as unknown as Parameters<typeof createPackLoader<GenericContentManifest, unknown, TLoaded>>[0],
+      ...config,
+      ...(DICTIONARY_PACKS.has(kind) ? { manifestPath: inFolder(config.manifestPath), partPathPrefix: inFolder(config.partPathPrefix) } : {}),
       ...(EXPLAINED_PACKS.has(kind) ? { prepare: toLearnerLanguage } : {}),
     });
     loaders.set(kind, loader);
@@ -204,10 +210,22 @@ export function fetchAllVocabularyPacks(): Promise<DBVocabularyRow[] | null> {
   return allVocabRowsPromise;
 }
 
+let characterMeanings: Promise<Record<string, string>> | null = null;
+/** Short character meanings in the learner's language, for the English of a breakdown; none without the file. */
+function fetchCharacterMeanings(): Promise<Record<string, string>> {
+  if (helpLanguage === 'en') return Promise.resolve({});
+  characterMeanings ??= fetchStaticJson<Record<string, string>>(`${dictionaryFolder(helpLanguage)}/characters.json`, 'Character meanings').catch(error => {
+    debugLogger.warn('Cache', 'Character meanings unavailable; showing English.', error);
+    characterMeanings = null;
+    return {};
+  });
+  return characterMeanings;
+}
+
 export async function fetchBreakdownsFromPacks(characters: string[]): Promise<Record<string, DBCharacterBreakdown>> {
   const results: Record<string, DBCharacterBreakdown> = {};
   try {
-    const manifest = await getPackManifest('breakdowns');
+    const [manifest, meanings] = await Promise.all([getPackManifest('breakdowns'), fetchCharacterMeanings()]);
     const shardCount = manifest.shardCount || 1;
     const charactersByShard = new Map<number, Set<string>>();
     const uniqueCharacters = [...new Set(characters.filter(Boolean))];
@@ -226,7 +244,7 @@ export async function fetchBreakdownsFromPacks(characters: string[]): Promise<Re
       if (!indexed) return;
       for (const character of shardCharacters) {
         const breakdown = indexed.get(character);
-        if (breakdown) results[character] = breakdown;
+        if (breakdown) results[character] = meanings[character] ? { ...breakdown, definition: meanings[character] } : breakdown;
       }
     }));
   } catch (error) {
@@ -235,9 +253,24 @@ export async function fetchBreakdownsFromPacks(characters: string[]): Promise<Re
   return results;
 }
 
-/** Exact lesson definitions resolve locally; other words return only matching rows from the API. */
+/**
+ * Exact lesson definitions resolve locally; other words return only matching rows from the API. A lesson pack carries
+ * its rows in English: in another language they only stand in when the dictionary cannot be reached.
+ */
 export async function fetchDictionaryRowsFromPacks(words: string[], signal?: AbortSignal): Promise<Map<string, DBDictionaryRow[]>> {
   signal?.throwIfAborted();
+  if (helpLanguage !== 'en') {
+    const asked = [...new Set(words.map(word => word.trim()).filter(Boolean))];
+    try {
+      return new Map(asked.length ? await lookupDictionaryApi(asked, signal) : []);
+    } catch (error) {
+      signal?.throwIfAborted();
+      const packs = [...getLoader<LoadedStudyPack>('study').loadedParts()];
+      const known = asked.flatMap(word => { const rows = packs.map(pack => pack.dictionary.get(word)).find(Boolean); return rows ? [[word, rows] as const] : []; });
+      if (!known.length) throw error;
+      return new Map(known);
+    }
+  }
   const results = new Map<string, DBDictionaryRow[]>();
   const missing: string[] = [];
   for (const word of new Set(words.map(word => word.trim()).filter(Boolean))) {

@@ -36,7 +36,7 @@ export function DictionaryRow({ glyph, pinyin, meaning, pos, trailing, action, o
         <span lang="zh-Hant" className="font-chinese text-3xl leading-none text-ui-ink-strong transition-colors group-hover:text-brand-primary-text">{glyph}</span>
         <span className="min-w-0">
           <span className="flex min-w-0 items-baseline gap-2">
-            <span className="truncate text-sm font-extrabold leading-tight text-brand-primary-text">{pinyin || ' '}</span>
+            <span className="max-w-full shrink-0 truncate text-sm font-extrabold leading-tight text-brand-primary-text">{pinyin || ' '}</span>
             {posLabel && <span className="truncate text-xs font-black uppercase tracking-wider text-ui-muted-strong sm:hidden">{posLabel}</span>}
           </span>
           <span className="line-clamp-2 text-base font-extrabold leading-snug text-ui-ink-strong sm:line-clamp-1">{meaning || ' '}</span>

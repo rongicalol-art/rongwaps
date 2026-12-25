@@ -1,6 +1,6 @@
 import { extractSearchVariants, sentenceMatchesForms } from '../../shared/wordForms';
 import { createDictionaryIndex } from '../../shared/dictionaryIndex';
-import { sanitizeDictionaryDefinitions } from '../../shared/dictionaryDefinitions';
+import { definitionStrings, sanitizeDictionaryDefinitions } from '../../shared/dictionaryDefinitions';
 import { getDictionaryShard } from '../../shared/dictionaryShard';
 import { parseMembers, type PartsIndex } from '../../shared/parts';
 import { courseFields, firstPosTag, posTagsKey, rankExactRows, searchByCharacterComponents, searchEntryKey, segmentChineseQuery, segmentPinyinQuery, type CompactSearchEntry, type SearchResult } from '../../shared/dictionarySearch';
@@ -8,12 +8,14 @@ import type { Flashcard } from '../data/flashcards';
 import type { CourseExampleRecord, WordExample } from '../types/models';
 import type { StudyPack, StudyPart } from '../utils/vocabulary/studyPack';
 import type { DBDictionaryRow } from '../types/database';
+import { dictionaryFolder, type HelpLanguage } from '../utils/helpText';
 
 /**
  * The whole dictionary (search, exact rows, lesson cards, example sentences) over the content packs.
  * It runs on the learner's device in a worker (dictionary.worker.ts), so searching costs the host nothing
  * and keeps working offline once the packs are in the browser cache. Each part loads on first use:
- * tapping a word never waits for the search index.
+ * tapping a word never waits for the search index. In another language than English the same files are
+ * read from that language's folder, and a search with no good answer there is tried in English.
  */
 export type DictionaryLoader = <T>(path: string) => Promise<T>;
 export interface DictionaryEngine {
@@ -35,15 +37,26 @@ function once<T>(load: () => Promise<T>): () => Promise<T> {
   };
 }
 
-export function createDictionaryEngine(json: DictionaryLoader): DictionaryEngine {
+/** Two ranked lists as one, each keeping its own order. */
+function mergeRanked(a: SearchResult[], b: SearchResult[]): SearchResult[] {
+  const rows: SearchResult[] = [];
+  for (let i = 0, j = 0; i < a.length || j < b.length;) {
+    rows.push(j >= b.length || (i < a.length && a[i].total_score >= b[j].total_score) ? a[i++] : b[j++]);
+  }
+  return rows;
+}
+
+export function createDictionaryEngine(json: DictionaryLoader, language: HelpLanguage = 'en'): DictionaryEngine {
+  const isEnglish = language === 'en';
+  const folder = dictionaryFolder(language);
   /** `shard.json?v=<hash>` is content-addressed: the browser keeps it without asking again. */
-  const shardPaths = (name: string) => once(async () => {
-    const manifest = await json<ShardManifest>(`/data/${name}/manifest.json`);
+  const shardPaths = (directory: string) => once(async () => {
+    const manifest = await json<ShardManifest>(`${directory}/manifest.json`);
     return new Map(manifest.shards.map(({ shard, path, sha256 }) => [shard, sha256 ? `${path}?v=${sha256.slice(0, 16)}` : path]));
   });
-  const fallbackPath = (name: string, shard: number) => `/data/${name}/shard-${String(shard).padStart(2, '0')}.json`;
-  const dictionaryPaths = shardPaths('dictionary');
-  const posPaths = shardPaths('dictionary-pos');
+  const fallbackPath = (directory: string, shard: number) => `${directory}/shard-${String(shard).padStart(2, '0')}.json`;
+  const dictionaryPaths = shardPaths(`${folder}/dictionary`);
+  const posPaths = shardPaths('/data/dictionary-pos');
 
   const shards = new Map<number, Promise<DictionaryShard>>();
   /** Word types of rows the search index leaves out (it carries the others' itself); loaded shards stay cached. */
@@ -52,7 +65,7 @@ export function createDictionaryEngine(json: DictionaryLoader): DictionaryEngine
     const shard = getDictionaryShard(row.traditional);
     let pack = posShards.get(shard);
     if (!pack) {
-      pack = posPaths().then(paths => json<{ items: Record<string, string> }>(paths.get(shard) ?? fallbackPath('dictionary-pos', shard)))
+      pack = posPaths().then(paths => json<{ items: Record<string, string> }>(paths.get(shard) ?? fallbackPath('/data/dictionary-pos', shard)))
         .then(data => data.items).catch(() => ({}));
       posShards.set(shard, pack);
     }
@@ -72,7 +85,7 @@ export function createDictionaryEngine(json: DictionaryLoader): DictionaryEngine
     await Promise.all([...byShard].map(async ([key, group]) => {
       let promise = shards.get(key);
       if (!promise) {
-        const loading = dictionaryPaths().then(paths => json<DictionaryShard>(paths.get(key) ?? fallbackPath('dictionary', key)));
+        const loading = dictionaryPaths().then(paths => json<DictionaryShard>(paths.get(key) ?? fallbackPath(`${folder}/dictionary`, key)));
         loading.catch(() => { if (shards.get(key) === loading) shards.delete(key); });
         promise = loading;
         shards.set(key, promise);
@@ -80,12 +93,13 @@ export function createDictionaryEngine(json: DictionaryLoader): DictionaryEngine
       }
       const pack = await promise;
       if (pack.schemaVersion === 2) {
-        for (const [id, simplified, rawTraditional, pinyin_accented, definitions] of pack.items as [number, string, string, string, DBDictionaryRow['definitions']][]) {
+        for (const [id, simplified, rawTraditional, pinyin_accented, english, translated] of pack.items as [number, string, string, string, string[], (string | null)[]?][]) {
           const traditional = rawTraditional || simplified;
           const matchTrad = group.has(traditional);
           const matchSimp = simplified !== traditional && group.has(simplified);
           if (!matchTrad && !matchSimp) continue;
-          const row: DBDictionaryRow = { id, simplified, traditional, pinyin_accented, pinyin_flat: null, definitions };
+          const row: DBDictionaryRow = { id, simplified, traditional, pinyin_accented, pinyin_flat: null,
+            definitions: translated ? english.map((sense, place) => translated[place] ?? sense) : english, ...(translated ? { english } : {}) };
           if (matchTrad) result[traditional].push(row);
           if (matchSimp) result[simplified].push(row);
         }
@@ -100,7 +114,7 @@ export function createDictionaryEngine(json: DictionaryLoader): DictionaryEngine
   }
 
   const courseData = once(async () => {
-    const pack = await json<{ cards: Flashcard[]; entries: [string, number][]; rows: [number, number][] }>('/data/search/course-lookup.json');
+    const pack = await json<{ cards: Flashcard[]; entries: [string, number][]; rows: [number, number][] }>(`${folder}/search/course-lookup.json`);
     const byKey = new Map(pack.entries.map(([key, id]) => [key, pack.cards[id]]));
     // The lesson card of each dictionary row's own reading (built with the wordEntry rules).
     const byRow = new Map(pack.rows.map(([rowId, id]) => [rowId, pack.cards[id]]));
@@ -174,27 +188,46 @@ export function createDictionaryEngine(json: DictionaryLoader): DictionaryEngine
 
   const searchData = once(async () => {
     const [{ items }, pack] = await Promise.all([
-      json<{ items: CompactSearchEntry[] }>('/data/search/dictionary-search-index.json'),
+      json<{ items: CompactSearchEntry[] }>(`${folder}/search/dictionary-search-index.json`),
       json<{ parents: Record<string, string>; phonetic: Record<string, string> }>('/data/relations/parts.json'),
     ]);
     const parts: PartsIndex = { parents: new Map(Object.entries(pack.parents).map(([key, value]) => [key, parseMembers(value)])), phonetic: new Map(Object.entries(pack.phonetic)) };
-    return { items, parts, index: createDictionaryIndex(items), scoreById: new Map(items.map(item => [item[0], item[6]])), posById: new Map(items.map(item => [item[0], item[7]])) };
+    return { items, parts, index: createDictionaryIndex(items, isEnglish ? 'english' : 'other'), byId: new Map(items.map(item => [item[0], item])) };
   });
+  /** The most common words in English: enough to answer an English word, and a fifth of the whole index. */
+  const commonEnglish = once(async () => createDictionaryIndex((await json<{ items: CompactSearchEntry[] }>('/data/search/common-words.json')).items));
+
+  /**
+   * In another language: plain letters that are no whole meaning there may be English ("water", "sun"), so the common
+   * words are searched in English too, and shown with their meanings in the learner's language. A spelling mistake is
+   * only looked for when neither has the word.
+   */
+  async function searchBoth(query: string, limit: number): Promise<SearchResult[]> {
+    const { index, byId } = await searchData();
+    const own = index.search(query, limit, false);
+    const typed = query.trim().toLowerCase();
+    const isMeaning = own.some(row => definitionStrings(row.definitions).some(text => text.toLowerCase().split(/[;,]/).some(part => part.trim() === typed)));
+    if (isMeaning || /\p{Script=Han}/u.test(query)) return own;
+    const english = await commonEnglish().catch(() => null);
+    const found = mergeRanked(own, english?.search(query, limit, false) ?? []);
+    return (found.length ? found : mergeRanked(index.search(query, limit), english?.search(query, limit) ?? []))
+      .map(row => ({ ...row, ...sanitizeDictionaryDefinitions(byId.get(row.id)?.[5] ?? []) }));
+  }
   const cache = new Map<string, SearchResult[]>();
 
   async function search(query: string, limit: number): Promise<SearchResult[]> {
     const key = `${query}:${limit}`;
     const cached = cache.get(key);
     if (cached) return cached;
-    const [{ items, parts, index, scoreById, posById }, { byRow }] = await Promise.all([searchData(), courseData()]);
+    const [{ items, parts, index, byId }, { byRow }] = await Promise.all([searchData(), courseData()]);
     let results = searchByCharacterComponents(items, parts, query, limit);
-    if (!results.length) results = index.search(query, limit);
+    if (!results.length) results = isEnglish ? index.search(query, limit) : await searchBoth(query, limit);
     if (!results.length) results = /\p{Script=Han}/u.test(query) ? segmentChineseQuery(items, query, limit) : segmentPinyinQuery(items, query, limit);
     // The compact search corpus excludes rare stubs; exact dictionary entries still lead.
-    const exactRows = !/[\s+＋*?＊？a-z]/i.test(query) && /\p{Script=Han}/u.test(query) ? rankExactRows((await lookup([query]))[query], query, row => scoreById.get(row.id)) : [];
+    const exactRows = !/[\s+＋*?＊？a-z]/i.test(query) && /\p{Script=Han}/u.test(query) ? rankExactRows((await lookup([query]))[query], query, row => byId.get(row.id)?.[6]) : [];
     const exact = exactRows.map((row): SearchResult => ({
       id: row.id, simplified: row.simplified, traditional: row.traditional, pinyin_accented: row.pinyin_accented ?? '',
-      ...sanitizeDictionaryDefinitions(row.definitions), match_type: 'exact', total_score: 6200 + (scoreById.get(row.id) ?? 0),
+      ...sanitizeDictionaryDefinitions(row.definitions), match_type: 'exact', total_score: 6200 + (byId.get(row.id)?.[6] ?? 0),
     }));
     // One row per word and reading.
     const seen = new Set<string>();
@@ -204,11 +237,17 @@ export function createDictionaryEngine(json: DictionaryLoader): DictionaryEngine
       seen.add(entry);
       return true;
     }).slice(0, limit);
+    // A rare word whose meanings nobody translated yet has none in this language's index: the shard still has its English.
+    const bare = isEnglish ? [] : results.filter(row => !row.definitions.length);
+    if (bare.length) {
+      const rows = new Map(Object.values(await lookup([...new Set(bare.map(row => row.traditional))])).flat().map(row => [row.id, row]));
+      results = results.map(row => (row.definitions.length ? row : { ...row, ...sanitizeDictionaryDefinitions(rows.get(row.id)?.definitions) }));
+    }
     // The lesson's meaning and tag, else the word type of the dictionary's first sense.
     results = await Promise.all(results.map(async row => {
       const card = byRow.get(row.id);
       if (card) return { ...row, ...courseFields(row, card) };
-      const pos = posById.has(row.id) ? posById.get(row.id) : await wordTypeOf(row);
+      const pos = byId.has(row.id) ? byId.get(row.id)![7] : await wordTypeOf(row);
       return pos ? { ...row, pos } : row;
     }));
     cache.set(key, results);

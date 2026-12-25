@@ -11,6 +11,9 @@ export const HELP_LANGUAGES: ReadonlyArray<{ value: HelpLanguage; label: string;
   { value: 'vi', label: 'Tiếng Việt', speech: 'vi-VN' },
 ];
 
+/** Where a language's dictionary lies: files with the same names as the English ones (scripts/performance/dictionaryHelp.ts). */
+export const dictionaryFolder = (language: HelpLanguage): string => (language === 'en' ? '/data' : `/data/help/${language}`);
+
 /** A help language the device is set to, to be asked about once: null when it has none, or when the learner already chose. */
 export function languageToOffer(saved: string | null, deviceLanguages: readonly string[]): Exclude<HelpLanguage, 'en'> | null {
   if (saved !== null) return null;
