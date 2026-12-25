@@ -154,7 +154,7 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     }
   }
 
-  assert.equal(expectedCount, 2334, 'authored vocabulary sentences, second ones included');
+  assert.equal(expectedCount, 2360, 'authored vocabulary sentences, second ones included');
   assert.equal(
     Object.keys(audioManifest.examples).length,
     expectedCount + extraCourseExamples.length,
