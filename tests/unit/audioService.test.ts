@@ -104,6 +104,7 @@ Object.defineProperty(globalThis, 'window', {
   value: {
     AudioContext: undefined,
     webkitAudioContext: undefined,
+    navigator: { userAgent: '', platform: '', maxTouchPoints: 0 },
     speechSynthesis: {
       cancel: () => {
         speechState.cancelCount += 1;
@@ -471,19 +472,19 @@ test('playRange resolves when paused mid-range without resetting currentTime', a
   assert.equal(audio.currentTime, 4.8, 'pause() must keep position');
 });
 
-test('slow remote audio falls back to local speech instead of holding the quiz', async () => {
-  const service = new AudioService();
-  const playback = service.play('https://audio.example.test/slow.mp3', 1, '美國');
-
-  const started = Date.now();
-  while (!speechState.spoken.some((utterance) => utterance.text === '美國') && Date.now() - started < 3500) {
-    await new Promise((resolve) => setTimeout(resolve, 20));
-  }
-  const utterance = speechState.spoken.filter((item) => item.text === '美國').at(-1);
-  assert.ok(utterance, 'local speech should start after the remote audio timeout');
-  utterance.onend?.();
-  await playback;
-  service.stop();
+test('a recording still downloading gets 8 seconds before the voice takes over; one on the device gets 2.5', async (context) => {
+  const { playHtmlAudio } = await import('../../src/services/audio/playbackEngine');
+  context.mock.timers.enable({ apis: ['setTimeout'] });
+  const gaveUpAfter = (src: string) => {
+    let gaveUp = false;
+    const stop = playHtmlAudio(new FakeAudio() as unknown as HTMLAudioElement, src, 1, () => {}, () => { gaveUp = true; });
+    let waited = 0;
+    while (!gaveUp && waited < 20_000) { context.mock.timers.tick(500); waited += 500; }
+    stop();
+    return waited;
+  };
+  assert.equal(gaveUpAfter('https://audio.example.test/slow.mp3'), 8000);
+  assert.equal(gaveUpAfter('blob:kept-on-device'), 2500);
 });
 
 test('setPlaybackRate enforces pitch preservation and updates rate', async () => {

@@ -9,8 +9,11 @@ export interface PlayRangeOptions {
   cacheOnComplete?: boolean;
 }
 
-const AUDIO_START_TIMEOUT_MS = 2500;
-const AUDIO_STALL_TIMEOUT_MS = 2500;
+/** A clip already on the device starts at once or not at all. */
+const LOCAL_WAIT_MS = 2500;
+/** A clip still downloading: on a weak signal 2.5 s gave up on most words, and threw away what had arrived. */
+const DOWNLOAD_WAIT_MS = 8000;
+const waitFor = (src: string) => (/^(?:blob|data):/.test(src) ? LOCAL_WAIT_MS : DOWNLOAD_WAIT_MS);
 
 function recordingError(audio: HTMLAudioElement): DOMException {
   const code = audio.error?.code;
@@ -54,12 +57,12 @@ interface AudioProgressWatch {
   stop: () => void;
 }
 
-/** Give remote audio a short chance to start, then release the caller to fallback audio. */
+/** Give audio a bounded chance to start, then release the caller to fallback audio. */
 function watchAudioProgress(
   audio: HTMLAudioElement,
   onTimeout: () => void,
-  startTimeoutMs = AUDIO_START_TIMEOUT_MS,
-  stallTimeoutMs = AUDIO_STALL_TIMEOUT_MS,
+  startTimeoutMs: number,
+  stallTimeoutMs: number,
 ): AudioProgressWatch {
   let started = false;
   let waiting = false;
@@ -215,7 +218,7 @@ export function playHtmlAudio(
     // Replacing src queues abort/emptied for the previous resource. Those
     // events are not failures of this play; actual cancellation rejects play().
 
-    progressWatch = watchAudioProgress(audio, () => fail(playbackTimeoutError()));
+    progressWatch = watchAudioProgress(audio, () => fail(playbackTimeoutError()), waitFor(src), waitFor(src));
 
     const playPromise = audio.play();
     playPromise?.then(() => progressWatch?.markStarted()).catch((err: unknown) => {
@@ -333,8 +336,7 @@ export function playRangeOnAudioElement(
     audio.onerror = fail;
     audio.onended = () => cleanup(true);
 
-    // Long official book tracks may have a slow first byte over CDN/mobile
-    // networks; vocabulary clips keep the shorter fallback deadline.
+    // Long official book tracks may have a slow first byte over CDN/mobile networks.
     progressWatch = watchAudioProgress(audio, () => {
       try {
         audio.pause();
