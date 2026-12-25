@@ -216,7 +216,7 @@ class Aligner:
             out[row] = dict(zip(places, option))
         return out
 
-    def spread(self, senses, texts):
+    def spread(self, senses, texts, enough):
         """Another number of senses: each of their texts goes, in order, to the sense it is most like. A sense left without one is covered (''), or None."""
         near = lambda at, place: 0.05 if min(place / len(senses), 1) <= (at + 1) / len(texts) and (place + 1) / len(senses) >= at / len(texts) else 0
         table = [[self.alike(sense, text) + near(at, place) for place, sense in enumerate(senses)] for at, text in enumerate(texts)]
@@ -238,7 +238,7 @@ class Aligner:
         given = collections.defaultdict(list)
         for text, place in zip(texts, path[::-1]):
             given[place].append(text)
-        covered = lambda at: max(line[at] for line in table) >= 0.28 or len(texts) >= len(senses)
+        covered = lambda at: enough or max(line[at] for line in table) >= 0.28
         return ['; '.join(given[at]) if at in given else '' if covered(at) else None for at in range(len(senses))]
 
     def reference(self, sense):
@@ -284,7 +284,12 @@ class Aligner:
                 entries = self.entries_of(row)
                 ours = [senses[place] for place in places]
                 if entries:
-                    texts = dict(zip(places, self.spread(ours, max(entries, key=len))))
+                    theirs = max(entries, key=len)
+                    enough = len(theirs) >= len(ours)
+                    if len(theirs) * 2 <= len(ours):
+                        # Several meanings run together in one text ("menendang; bermain (sepak bola)") are shared out over our senses.
+                        theirs = [part.strip() for text in theirs for part in re.split(r';(?![^(]*\))', text) if part.strip()]
+                    texts = dict(zip(places, self.spread(ours, theirs, enough)))
                 for place in places:
                     texts[place] = self.reference(senses[place]) or (texts[place] if texts.get(place) is not None else self.remembered(senses[place]))
                 # A rare word whose main meaning is there does not get a leftover in English beside it.

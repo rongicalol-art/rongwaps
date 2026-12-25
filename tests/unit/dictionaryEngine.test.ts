@@ -83,8 +83,12 @@ test('a learner searches the dictionary in Indonesian, in English, by pinyin or 
 });
 
 test('Vietnamese is found with or without its marks, and marks that were typed count', async () => {
-  const { engine } = openDictionary('vi');
-  for (const query of ['bạn bè', 'ban be', 'BẠN BÈ']) assert.deepEqual((await found(engine, query, 1))[0], { word: '朋友', meaning: 'bạn bè' });
+  const { engine, loaded } = openDictionary('vi');
+  const friend = { word: '朋友', meaning: 'bạn bè' };
+  for (const query of ['bạn bè', 'BẠN BÈ']) assert.deepEqual((await found(engine, query, 1))[0], friend);
+  await engine.search('nướ', 5);
+  assert.ok(!loaded.includes('/data/search/common-words.json'), 'a word with marks is never English');
+  assert.deepEqual((await found(engine, 'ban be', 1))[0], friend);
   const table = await found(engine, 'bàn', 12);
   assert.ok(table.some(({ word }) => word === '桌子'));
   assert.ok(!table.some(({ word }) => word === '朋友'), 'bàn is not bạn');

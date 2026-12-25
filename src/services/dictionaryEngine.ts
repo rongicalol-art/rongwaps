@@ -15,7 +15,7 @@ import { dictionaryFolder, type HelpLanguage } from '../utils/helpText';
  * It runs on the learner's device in a worker (dictionary.worker.ts), so searching costs the host nothing
  * and keeps working offline once the packs are in the browser cache. Each part loads on first use:
  * tapping a word never waits for the search index. In another language than English the same files are
- * read from that language's folder, and a search with no good answer there is tried in English.
+ * read from that language's folder, and a word that means nothing there is looked for in English.
  */
 export type DictionaryLoader = <T>(path: string) => Promise<T>;
 export interface DictionaryEngine {
@@ -205,10 +205,10 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
   async function searchBoth(query: string, limit: number): Promise<SearchResult[]> {
     const { index, byId } = await searchData();
     const own = index.search(query, limit, false);
-    const typed = query.trim().toLowerCase();
+    const typed = query.trim().toLowerCase().normalize('NFC');
     const isMeaning = own.some(row => definitionStrings(row.definitions).some(text => text.toLowerCase().split(/[;,]/).some(part => part.trim() === typed)));
     if (isMeaning || /\p{Script=Han}/u.test(query)) return own;
-    const english = await commonEnglish().catch(() => null);
+    const english = /^[ -~]+$/.test(typed) ? await commonEnglish().catch(() => null) : null;
     const found = mergeRanked(own, english?.search(query, limit, false) ?? []);
     return (found.length ? found : mergeRanked(index.search(query, limit), english?.search(query, limit) ?? []))
       .map(row => ({ ...row, ...sanitizeDictionaryDefinitions(byId.get(row.id)?.[5] ?? []) }));
