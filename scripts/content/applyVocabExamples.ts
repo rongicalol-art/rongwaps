@@ -4,6 +4,9 @@
  * Merges authored example sentences with tone-marked Pinyin and English from
  * `content/vocabulary/book-*-examples.json` into `public/data/vocabulary/book-*.json`,
  * updates `public/data/vocabulary/manifest.json`; run flashcard-extras:export after this.
+ *
+ * A card's first sentence sits under its id; a second one (the book gives two for some words) under
+ * `<card id>-E02`. The flashcard shows the first with the word and lists the second below it.
  */
 
 import { createHash } from 'node:crypto';
@@ -76,20 +79,14 @@ function main() {
     let updatedCount = 0;
     let audioCount = 0;
     for (const item of pack.items) {
-      const entry = examplesMap[item.id];
-      if (entry && entry.chinese) {
+      const entries = [examplesMap[item.id], examplesMap[`${item.id}-E02`]].filter((entry) => entry?.chinese);
+      if (entries.length === 0) continue;
+      item.examples = JSON.stringify(entries.map((entry) => {
         const audio = audioBySentence.get(vocabularyExampleKey(item.id, entry.chinese));
         if (audio) audioCount++;
-        item.examples = JSON.stringify([
-          {
-            chinese: entry.chinese,
-            pinyin: entry.pinyin || '',
-            english: entry.english || '',
-            ...(audio ? { audio } : {}),
-          },
-        ]);
         updatedCount++;
-      }
+        return { chinese: entry.chinese, pinyin: entry.pinyin || '', english: entry.english || '', ...(audio ? { audio } : {}) };
+      }));
     }
 
     const updatedJson = JSON.stringify(pack);

@@ -488,7 +488,7 @@
             "mark": [
               "比較"
             ],
-            "note": "比較 means \"rather\" and only describes (比較忙). Advice puts 最好 before the action."
+            "note": "比較 means \"rather\" (比較忙) and gives no advice. Advice puts 最好 before the action."
           }
         ],
         "fallbackRepair": "最好 first, then how to do it: 最好早一點兒來.",
@@ -942,7 +942,7 @@
           "traditional": "因為我不但要上課，也要工作，所以比較忙。",
           "simplified": "因为我不但要上课，也要工作，所以比较忙。",
           "pinyin": "Yīnwèi wǒ búdàn yào shàngkè, yě yào gōngzuò, suǒyǐ bǐjiào máng.",
-          "english": "Because I not only have classes but also have to work, so I am rather busy."
+          "english": "I don't just have classes, I also have to work, so I'm rather busy."
         },
         "free": true
       }
@@ -1212,10 +1212,6 @@
             "pinyin": "le"
           },
           {
-            "traditional": "不",
-            "pinyin": "bù"
-          },
-          {
             "traditional": "吃",
             "pinyin": "chī"
           }
@@ -1229,15 +1225,6 @@
               "了"
             ],
             "note": "If the milk were finished, they would buy more now. 明天再買 means some is left: 還沒喝完."
-          },
-          {
-            "placed": [
-              "不"
-            ],
-            "mark": [
-              "不"
-            ],
-            "note": "Something not finished yet is 還沒 + V完. 不 does not go with a result that has not happened."
           },
           {
             "placed": [
@@ -2713,7 +2700,7 @@
           "traditional": "他在睡覺呢！你等一下再來找他吧。",
           "simplified": "他在睡觉呢！你等一下再来找他吧。",
           "pinyin": "Tā zài shuìjiào ne! Nǐ děng yíxià zài lái zhǎo tā ba.",
-          "english": "He is sleeping! Come back for him a bit later."
+          "english": "He's sleeping! Come and find him again a bit later."
         },
         "free": true
       },

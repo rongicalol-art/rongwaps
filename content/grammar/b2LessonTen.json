@@ -26,7 +26,7 @@
         "explanation": "This pattern connects two short sentences. The latter sentence shows a higher degree than the former. (1) If the two sentences have the same Subject, the Subject is placed before “不但”, and the Subject in the second sentence can be omitted. (2) If the two sentences have different Subjects, the Subjects should be placed after “不但” and “而且” respectively, e.g., “我做的菜，不但爸爸喜歡，而且媽媽也喜歡。”",
         "explanationEnglish": "This pattern connects two short sentences. The latter sentence shows a higher degree than the former. (1) If the two sentences have the same Subject, the Subject is placed before “不但”, and the Subject in the second sentence can be omitted. (2) If the two sentences have different Subjects, the Subjects should be placed after “不但” and “而且” respectively, e.g., “我做的菜，不但爸爸喜歡，而且媽媽也喜歡。”",
         "sourceExplanationEnglish": "This pattern connects two short sentences. The latter sentence shows a higher degree than the former. (1) If the two sentences have the same Subject, the Subject is placed before “不但”, and the Subject in the second sentence can be omitted. (2) If the two sentences have different Subjects, the Subjects should be placed after “不但” and “而且” respectively, e.g., “我做的菜，不但爸爸喜歡，而且媽媽也喜歡。”",
-        "pattern": "S + 不但 + clause，(而且) + clause",
+        "pattern": "S + 不但 + A，而且 + B ／ 不但 + S₁ + A，而且 + S₂ + B",
         "patternColumns": [
           "Subject",
           "不但",
@@ -1027,7 +1027,7 @@
         "explanation": "When the subject does the first action, the situation changes accordingly with the increase or decrease in the degree or number. The structure is “S 越 V₁/Vs₁ 越 V₂/Vs₂”. Besides, this pattern can have a second subject. When the first subject does something more frequently, the state of the second subject will change accordingly. The pattern is “S₁ 越 V₁/Vs₁，S₂ 越 V₂/Vs₂”.",
         "explanationEnglish": "When the subject does the first action, the situation changes accordingly with the increase or decrease in the degree or number. The structure is “S 越 V₁/Vs₁ 越 V₂/Vs₂”. Besides, this pattern can have a second subject. When the first subject does something more frequently, the state of the second subject will change accordingly. The pattern is “S₁ 越 V₁/Vs₁，S₂ 越 V₂/Vs₂”.",
         "sourceExplanationEnglish": "When the subject does the first action, the situation changes accordingly with the increase or decrease in the degree or number. The structure is “S 越 V₁/Vs₁ 越 V₂/Vs₂”. Besides, this pattern can have a second subject. When the first subject does something more frequently, the state of the second subject will change accordingly. The pattern is “S₁ 越 V₁/Vs₁，S₂ 越 V₂/Vs₂”.",
-        "pattern": "S + 越 + V₁/Vs₁，(S₂) + 越 + V₂/Vs₂",
+        "pattern": "S + 越 + A + 越 + B ／ S₁ + 越 + A，S₂ + 越 + B",
         "patternColumns": [
           "Subject",
           "越 + Change",
@@ -2095,7 +2095,7 @@
             "traditional": "我鼻子很不舒服，感冒一個星期了。不但頭痛，而且還拉肚子。等一下要去看病。",
             "simplified": "我鼻子很不舒服，感冒一个星期了。不但头痛，而且还拉肚子。等一下要去看病。",
             "pinyin": "Wǒ bízi hěn bù shūfu, gǎnmào yíge xīngqí le. Búdàn tóutòng, érqiě hái lādùzi. Děng yíxià yào qù kànbìng.",
-            "english": "There’s something weird with my nose. I caught a cold for a week. I not only have a headache, but also have diarrhea. I’m going to see a doctor later."
+            "english": "My nose feels terrible. I've had a cold for a week. I not only have a headache, but also have diarrhea. I’m going to see a doctor later."
           }
         },
         {
@@ -2272,10 +2272,10 @@
           "id": "b2l10d1-l21",
           "speaker": "可欣",
           "text": {
-            "traditional": "好的生活習慣也是很重要的，像我哥哥常常開夜車，早上來不及吃早餐就去上班了。",
-            "simplified": "好的生活习惯也是很重要的，像我哥哥常常开夜车，早上来不及吃早餐就去上班了。",
-            "pinyin": "Hǎo de shēnghuó xíguàn yě shì hěn zhòngyào de, xiàng wǒ gēge chángcháng kāiyèchē, zǎoshàng láibùjí chī zǎocān jiù qù shàngbān le.",
-            "english": "Good living habits are also important. For example, my elder brother often burns the midnight oil. In the morning he has little time to have breakfast before going to work."
+            "traditional": "好的生活習慣也是很重要的，像我哥哥常開夜車，早上就起不來，有時候來不及吃早餐就去上班了。",
+            "simplified": "好的生活习惯也是很重要的，像我哥哥常开夜车，早上就起不来，有时候来不及吃早餐就去上班了。",
+            "pinyin": "Hǎo de shēnghuó xíguàn yě shì hěn zhòngyào de, xiàng wǒ gēge cháng kāiyèchē, zǎoshàng jiù qǐ bù lái, yǒushíhòu láibùjí chī zǎocān jiù qù shàngbān le.",
+            "english": "Good living habits are also very important. My older brother, for example, often stays up all night, so he can't get up in the morning, and sometimes he goes to work without having time for breakfast."
           }
         },
         {

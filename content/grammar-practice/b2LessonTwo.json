@@ -79,20 +79,19 @@
             "pinyin": "mài le"
           },
           {
-            "traditional": "給",
-            "simplified": "给",
-            "pinyin": "gěi"
+            "traditional": "在",
+            "pinyin": "zài"
           }
         ],
         "repairs": [
           {
             "placed": [
-              "給"
+              "在"
             ],
             "mark": [
-              "給"
+              "在"
             ],
-            "note": "給 marks the one who receives something. The thing that is dealt with comes after 把."
+            "note": "在 marks a place. The thing that is dealt with comes after 把."
           }
         ],
         "fallbackRepair": "Who, then 把, then the thing, then what was done to it: 我把舊的字典賣了.",
@@ -268,25 +267,11 @@
             "pinyin": "diū le"
           },
           {
-            "traditional": "給",
-            "simplified": "给",
-            "pinyin": "gěi"
-          },
-          {
             "traditional": "在",
             "pinyin": "zài"
           }
         ],
         "repairs": [
-          {
-            "placed": [
-              "給"
-            ],
-            "mark": [
-              "給"
-            ],
-            "note": "給 marks the one who receives something. The thing that is dealt with comes after 把."
-          },
           {
             "placed": [
               "在"
@@ -1969,21 +1954,24 @@
                 "type": "slot",
                 "id": "s1",
                 "answers": [
-                  "一個星期"
+                  "一個星期",
+                  "沒"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s2",
                 "answers": [
-                  "沒"
+                  "沒",
+                  "運動"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s3",
                 "answers": [
-                  "運動"
+                  "運動",
+                  "一個星期"
                 ]
               },
               {
@@ -2056,6 +2044,14 @@
           "pinyin": "Yīnwèi wǒ yǐjīng yí ge xīngqí méi yùndòng le.",
           "english": "Because I haven't exercised for a week already."
         },
+        "alternatives": [
+          {
+            "traditional": "因為我已經沒運動一個星期了。",
+            "simplified": "因为我已经没运动一个星期了。",
+            "pinyin": "Yīnwèi wǒ yǐjīng méi yùndòng yí ge xīngqí le.",
+            "english": "Because I haven't exercised for a week already."
+          }
+        ],
         "free": true
       }
     ]
@@ -3771,7 +3767,7 @@
             "mark": [
               "再"
             ],
-            "note": "Here 再 would only put one action after another. Going in is possible only after buying the ticket: 才可以進去."
+            "note": "再 does not fit before 可以 here. Going in is possible only after buying the ticket: 才可以進去."
           },
           {
             "placed": [
@@ -3887,7 +3883,7 @@
             "mark": [
               "再"
             ],
-            "note": "Here 再 would only put one action after another. Sleeping early is what keeps you from being late: 才不會遲到."
+            "note": "再 does not fit here. Only going to bed early keeps you from being late: 才不會遲到."
           },
           {
             "placed": [

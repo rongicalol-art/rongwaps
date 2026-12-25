@@ -5,6 +5,7 @@ import { GrammarExamplesSection } from './GrammarExamplesSection';
 import { GrammarExplanation } from './GrammarExplanation';
 
 import { GrammarFocusText } from './GrammarFocusText';
+import { GrammarMistakeSection } from './GrammarMistakeSection';
 import { GrammarPatternSection } from './GrammarPatternSection';
 
 /** Which explanation the page shows (picked in the lesson menu). */
@@ -39,6 +40,18 @@ export function GrammarStudyPage({
   const rowExampleIds = new Set([...page.patternRows, ...(page.subsections ?? []).flatMap((s) => s.patternRows ?? [])]
     .flatMap((row) => row.exampleId ?? []));
   const listed = (examples: InteractiveGrammarPage['examples']) => examples.filter((e) => !rowExampleIds.has(e.id));
+  const mistake = page.mistake && (
+    <GrammarMistakeSection
+      pageId={page.id}
+      mistake={page.mistake}
+      characterPreference={characterPreference}
+      showPinyin={showPinyin}
+      showTranslation={showTranslation}
+      focusTerms={page.focusTerms}
+      contextTokens={teachingTokens}
+      onOpenWord={onOpenWord}
+    />
+  );
 
   return (
     <article className="w-full max-w-3xl sm:max-w-4xl mx-auto">
@@ -156,6 +169,7 @@ export function GrammarStudyPage({
               </section>
             );
           })}
+          {mistake}
         </div>
       ) : (
         <div className="mt-8 space-y-8 sm:mt-10 sm:space-y-10">
@@ -177,6 +191,7 @@ export function GrammarStudyPage({
             onOpenWord={onOpenWord}
             contextTokens={teachingTokens}
           />
+          {mistake}
         </div>
       )}
 

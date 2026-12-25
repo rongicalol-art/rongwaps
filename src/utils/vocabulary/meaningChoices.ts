@@ -14,6 +14,11 @@ export function getCardMeaning(
   return card.back;
 }
 
+/** The English a meaning was written in, for code that compares meanings with English ones: a card may show a translation. */
+export function englishMeaning(card: { back: string; authored?: { back: string } }): string {
+  return (card.authored ?? card).back;
+}
+
 export type ChoiceAttribute = 'meaning' | 'hanzi' | 'pinyin';
 
 export interface MultiAttributeChoiceSource {

@@ -177,7 +177,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
             ? "px-2 sm:px-4 pt-12 pb-1 sm:pb-2"
             : cn(
                 "px-4 sm:px-8",
-                withExample ? "pt-10" : "pt-12",
+                withExample ? "pt-6" : "pt-12",
                 // No example under the word: mirror the top inset so it sits dead centre.
                 primaryExamples.length > 0 || resolvedLoading ? "pb-3" : "pb-14 sm:pb-15",
               ),

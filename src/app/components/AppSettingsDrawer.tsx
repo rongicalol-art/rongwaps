@@ -10,6 +10,7 @@ import {
   SettingsToggleRow,
   normalizePronunciationRate,
 } from '../../features/practice';
+import { HelpLanguageSetting } from './HelpLanguageSetting';
 import { SettingsAccountSection } from './SettingsAccountSection';
 import { StudyReminderSettings } from './StudyReminderSettings';
 import { BlockedPeople, StudyTogetherSettings } from '../../features/social';
@@ -83,6 +84,10 @@ export function AppSettingsDrawer({ isOpen, onClose, onResetProgress }: AppSetti
                   label="Dark mode"
                   className="border-b-0"
                 />
+              </SettingsPageSection>
+
+              <SettingsPageSection title="Language">
+                <HelpLanguageSetting />
               </SettingsPageSection>
 
               <StudyReminderSettings />

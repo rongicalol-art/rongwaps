@@ -2297,7 +2297,7 @@
           "text": {
             "traditional": "我下個月也要在華語文中心學中文，希望能把中文學得更好，這樣才能更加了解中華文化。",
             "simplified": "我下个月也要在华语文中心学中文，希望能把中文学得更好，这样才能更加了解中华文化。",
-            "pinyin": "Wǒ xià ge yuè yě yào zài Huáyǔwén Zhōngxīn xué Zhōngwén, xīwàng néng bǎ Zhōngwén xué de gèng hǎo, zhèyàng cáinéng gèngjiā liǎojiě Zhōnghuá wénhuà.",
+            "pinyin": "Wǒ xià ge yuè yě yào zài Huáyǔwén Zhōngxīn xué Zhōngwén, xīwàng néng bǎ Zhōngwén xué de gèng hǎo, zhèyàng cái néng gèngjiā liǎojiě Zhōnghuá wénhuà.",
             "english": "I will also study Chinese at the Center of Chinese Language and Culture next month, hoping to improve my Chinese and in this way, I can understand more about Chinese culture."
           }
         },
@@ -2308,7 +2308,7 @@
             "traditional": "太好了！歡迎你來。每個國家都有特別的風俗習慣，我的同學有亞洲人、歐洲人、非洲人，大家互相交流、學習，就像是一個熱鬧的大家庭。",
             "simplified": "太好了！欢迎你来。每个国家都有特别的风俗习惯，我的同学有亚洲人、欧洲人、非洲人，大家互相交流、学习，就像是一个热闹的大家庭。",
             "pinyin": "Tài hǎo le! Huānyíng nǐ lái. Měi ge guójiā dōu yǒu tèbié de fēngsú xíguàn, wǒ de tóngxué yǒu Yàzhōu rén, Ōuzhōu rén, Fēizhōu rén, dàjiā hùxiāng jiāoliú, xuéxí, jiù xiàng shì yíge rènao de dà jiātíng.",
-            "english": "Every country has its own special customs. I have Asian, European and African classmates. We share and learn with each other, just like a big and lively family."
+            "english": "Great! Welcome. Every country has its own special customs. I have Asian, European and African classmates. We share and learn with each other, just like a big and lively family."
           }
         },
         {
@@ -2361,7 +2361,7 @@
         "pattern": "A + 比得上／比不上 + B",
         "patternColumns": [
           "Subject",
-          "Can compare"
+          "Can or can’t"
         ],
         "patternRows": [
           {
@@ -2874,34 +2874,41 @@
               [
                 {
                   "id": "b2l16-g06-p371-r1-c2-w1",
-                  "traditional": "才能",
-                  "simplified": "才能",
-                  "pinyin": "cáinéng",
+                  "traditional": "才",
+                  "simplified": "才",
+                  "pinyin": "cái",
                   "meaning": ""
                 },
                 {
                   "id": "b2l16-g06-p371-r1-c2-w2",
+                  "traditional": "能",
+                  "simplified": "能",
+                  "pinyin": "néng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l16-g06-p371-r1-c2-w3",
                   "traditional": "得到",
                   "simplified": "得到",
                   "pinyin": "dédào",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l16-g06-p371-r1-c2-w3",
+                  "id": "b2l16-g06-p371-r1-c2-w4",
                   "traditional": "一",
                   "simplified": "一",
                   "pinyin": "yì",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l16-g06-p371-r1-c2-w4",
+                  "id": "b2l16-g06-p371-r1-c2-w5",
                   "traditional": "張",
                   "simplified": "张",
                   "pinyin": "zhāng",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l16-g06-p371-r1-c2-w5",
+                  "id": "b2l16-g06-p371-r1-c2-w6",
                   "traditional": "貼紙",
                   "simplified": "贴纸",
                   "pinyin": "tiēzhǐ",
@@ -3014,7 +3021,7 @@
             "text": {
               "traditional": "在便利商店買東西，只有滿七十九元，才能得到一張貼紙。",
               "simplified": "在便利商店买东西，只有满七十九元，才能得到一张贴纸。",
-              "pinyin": "Zài biànlì shāngdiàn mǎi dōngxi, zhǐyǒu mǎn qīshíjiǔ yuán, cáinéng dédào yì zhāng tiēzhǐ.",
+              "pinyin": "Zài biànlì shāngdiàn mǎi dōngxi, zhǐyǒu mǎn qīshíjiǔ yuán, cái néng dédào yì zhāng tiēzhǐ.",
               "english": "At a convenience store, you can get a sticker only when you spend at least 79 dollars.",
               "words": [
                 {
@@ -3077,34 +3084,41 @@
                 },
                 {
                   "id": "b2l16-g06-p371-ex1-w9",
-                  "traditional": "才能",
-                  "simplified": "才能",
-                  "pinyin": "cáinéng",
+                  "traditional": "才",
+                  "simplified": "才",
+                  "pinyin": "cái",
                   "meaning": ""
                 },
                 {
                   "id": "b2l16-g06-p371-ex1-w10",
+                  "traditional": "能",
+                  "simplified": "能",
+                  "pinyin": "néng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l16-g06-p371-ex1-w11",
                   "traditional": "得到",
                   "simplified": "得到",
                   "pinyin": "dédào",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l16-g06-p371-ex1-w11",
+                  "id": "b2l16-g06-p371-ex1-w12",
                   "traditional": "一",
                   "simplified": "一",
                   "pinyin": "yì",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l16-g06-p371-ex1-w12",
+                  "id": "b2l16-g06-p371-ex1-w13",
                   "traditional": "張",
                   "simplified": "张",
                   "pinyin": "zhāng",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l16-g06-p371-ex1-w13",
+                  "id": "b2l16-g06-p371-ex1-w14",
                   "traditional": "貼紙",
                   "simplified": "贴纸",
                   "pinyin": "tiēzhǐ",
@@ -3218,7 +3232,7 @@
             "text": {
               "traditional": "外國人：聽說孔子的知識很豐富，他的哲學思想大家都懂嗎？中國人：我想只有認真研究過他的思想，才能了解那些道理吧。",
               "simplified": "外国人：听说孔子的知识很丰富，他的哲学思想大家都懂吗？中国人：我想只有认真研究过他的思想，才能了解那些道理吧。",
-              "pinyin": "Wàiguórén: Tīngshuō Kǒngzǐ de zhīshì hěn fēngfù, tā de zhéxué sīxiǎng dàjiā dōu dǒng ma? Zhōngguó rén: Wǒ xiǎng zhǐyǒu rènzhēn yánjiù guo tā de sīxiǎng, cáinéng liǎojiě nàxiē dàolǐ ba.",
+              "pinyin": "Wàiguórén: Tīngshuō Kǒngzǐ de zhīshì hěn fēngfù, tā de zhéxué sīxiǎng dàjiā dōu dǒng ma? Zhōngguó rén: Wǒ xiǎng zhǐyǒu rènzhēn yánjiù guò tā de sīxiǎng, cái néng liǎojiě nàxiē dàolǐ ba.",
               "english": "Foreigner: I heard Confucius was very knowledgeable. Does everyone understand his philosophical ideas? Chinese person: I think only by seriously studying his ideas can people understand those principles.",
               "words": [
                 {
@@ -3383,7 +3397,7 @@
                   "id": "b2l16-g06-p371-ex3-w23",
                   "traditional": "過",
                   "simplified": "过",
-                  "pinyin": "guo",
+                  "pinyin": "guò",
                   "meaning": ""
                 },
                 {
@@ -3410,34 +3424,41 @@
                 },
                 {
                   "id": "b2l16-g06-p371-ex3-w27",
-                  "traditional": "才能",
-                  "simplified": "才能",
-                  "pinyin": "cáinéng",
+                  "traditional": "才",
+                  "simplified": "才",
+                  "pinyin": "cái",
                   "meaning": ""
                 },
                 {
                   "id": "b2l16-g06-p371-ex3-w28",
+                  "traditional": "能",
+                  "simplified": "能",
+                  "pinyin": "néng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l16-g06-p371-ex3-w29",
                   "traditional": "了解",
                   "simplified": "了解",
                   "pinyin": "liǎojiě",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l16-g06-p371-ex3-w29",
+                  "id": "b2l16-g06-p371-ex3-w30",
                   "traditional": "那些",
                   "simplified": "那些",
                   "pinyin": "nàxiē",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l16-g06-p371-ex3-w30",
+                  "id": "b2l16-g06-p371-ex3-w31",
                   "traditional": "道理",
                   "simplified": "道理",
                   "pinyin": "dàolǐ",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l16-g06-p371-ex3-w31",
+                  "id": "b2l16-g06-p371-ex3-w32",
                   "traditional": "吧",
                   "simplified": "吧",
                   "pinyin": "ba",
@@ -3474,7 +3495,7 @@
             "traditional": "華語文中心要舉辦世界文化日，邀請所有的老師、學生來參加。各國學生要照中心的安排，表演有特色的節目。學校也會準備一些簡單的食物，像三明治、水餃等等，歡迎大家來看表演、吃小吃。",
             "simplified": "华语文中心要举办世界文化日，邀请所有的老师、学生来参加。各国学生要照中心的安排，表演有特色的节目。学校也会准备一些简单的食物，像三明治、水饺等等，欢迎大家来看表演、吃小吃。",
             "pinyin": "Huáyǔwén Zhōngxīn yào jǔbàn Shìjiè Wénhuàrì, yāoqǐng suǒyǒu de lǎoshī, xuéshēng lái cānjiā. Gè guó xuéshēng yào zhào Zhōngxīn de ānpái, biǎoyǎn yǒu tèsè de jiémù. Xuéxiào yě huì zhǔnbèi yìxiē jiǎndān de shíwù, xiàng sānmíngzhì, shuǐjiǎo děngděng, huānyíng dàjiā lái kàn biǎoyǎn, chī xiǎochī.",
-            "english": "The Center of Chinese Language and Culture held the World Culture Appreciation Day and all teachers and students were invited to participate. Students from various countries had to give special performances according to the arrangement of the Center. The Center also provided some simple food, such as sandwiches, dumplings, and so on. Everybody was welcome to watch the performances and have some snacks."
+            "english": "The Center of Chinese Language and Culture is going to hold World Culture Day and is inviting all teachers and students to take part. Students from various countries will give special performances as arranged by the Center. The school will also prepare some simple food, such as sandwiches, dumplings, and so on. Everybody is welcome to watch the performances and have some snacks."
           }
         },
         {
@@ -3484,7 +3505,7 @@
             "traditional": "良介要用跳舞的方式，表演日本東北的傳統歌曲；荷蘭同學要介紹鬆餅和啤酒的做法；越南同學想做影片來介紹他們的文化。一開始，良介很擔心跳不好，常常留在學校練習，後來就越跳越好了。",
             "simplified": "良介要用跳舞的方式，表演日本东北的传统歌曲；荷兰同学要介绍松饼和啤酒的做法；越南同学想做影片来介绍他们的文化。一开始，良介很担心跳不好，常常留在学校练习，后来就越跳越好了。",
             "pinyin": "Liángjiè yào yòng tiàowǔ de fāngshì, biǎoyǎn Rìběn Dōngběi de chuántǒng gēqǔ; Hélán tóngxué yào jièshào sōngbǐng hé píjiǔ de zuòfǎ; Yuènán tóngxué xiǎng zuò yǐngpiàn lái jièshào tāmen de wénhuà. Yìkāishǐ, Liángjiè hěn dānxīn tiào bùhǎo, chángcháng liú zài xuéxiào liànxí, hòulái jiù yuè tiào yuè hǎo le.",
-            "english": "Ryosuke was planning to perform traditional songs from northeastern Japan by dancing. Classmates from the Netherlands would introduce how to make Dutch baby pancake and beer. The Vietnamese classmates wanted to produce a video introducing their culture. In the beginning, Ryosuke worried that he could not dance well, so he often stayed in school to practice. Afterwards, he danced better and better."
+            "english": "Ryosuke was planning to perform traditional songs from northeastern Japan by dancing. Classmates from the Netherlands would introduce how to make pancakes and beer. The Vietnamese classmates wanted to produce a video introducing their culture. In the beginning, Ryosuke worried that he could not dance well, so he often stayed in school to practice. Afterwards, he danced better and better."
           }
         },
         {
@@ -3503,7 +3524,7 @@
           "text": {
             "traditional": "良介在日本不曾參加過這類的活動，對他來說，這個世界文化日極有意義。除了讓他有機會表現自己，也讓他明白，來台灣不只是學習中文，每個國家、地區的民族都有自己的特色，都有值得學習的地方。只有多看、多聽、多學習，才會發現自己的問題，才有機會讓自己更進步。",
             "simplified": "良介在日本不曾参加过这类的活动，对他来说，这个世界文化日极有意义。除了让他有机会表现自己，也让他明白，来台湾不只是学习中文，每个国家、地区的民族都有自己的特色，都有值得学习的地方。只有多看、多听、多学习，才会发现自己的问题，才有机会让自己更进步。",
-            "pinyin": "Liángjiè zài Rìběn bùcéng cānjiā guo zhè lèi de huódòng, duì tā lái shuō, zhège Shìjiè Wénhuàrì jí yǒu yìyì. Chúle ràng tā yǒu jīhuì biǎoxiàn zìjǐ, yě ràng tā míngbái, lái Táiwān bù zhǐ shì xuéxí Zhōngwén, měi ge guójiā, dìqū de mínzú dōu yǒu zìjǐ de tèsè, dōu yǒu zhídé xuéxí de dìfāng. Zhǐyǒu duō kàn, duō tīng, duō xuéxí, cái huì fāxiàn zìjǐ de wèntí, cái yǒu jīhuì ràng zìjǐ gèng jìnbù.",
+            "pinyin": "Liángjiè zài Rìběn bùcéng cānjiā guò zhè lèi de huódòng, duì tā lái shuō, zhège Shìjiè Wénhuàrì jí yǒu yìyì. Chúle ràng tā yǒu jīhuì biǎoxiàn zìjǐ, yě ràng tā míngbái, lái Táiwān bù zhǐ shì xuéxí Zhōngwén, měi ge guójiā, dìqū de mínzú dōu yǒu zìjǐ de tèsè, dōu yǒu zhídé xuéxí de dìfāng. Zhǐyǒu duō kàn, duō tīng, duō xuéxí, cái huì fāxiàn zìjǐ de wèntí, cái yǒu jīhuì ràng zìjǐ gèng jìnbù.",
             "english": "Ryosuke never participated in such event in Japan. To him, this World Culture Appreciation Day was extremely meaningful. It gave him a chance to show himself and made him understand that coming to Taiwan is more than just learning Chinese. The ethnic groups from every country and region have their own characteristics and all are worth learning. The most important thing is that only by watching more, listening more and learning more can we find out our own problems and have the opportunity to make more progress."
           }
         }

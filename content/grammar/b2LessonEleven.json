@@ -1171,7 +1171,7 @@
             "number": 4,
             "text": {
               "traditional": "這句義大利文的中文翻譯很難，我想了很久，才想出來怎麼翻譯。",
-              "simplified": "这句义大利文的中文翻译很难，我想了很久，才想出来怎么翻译。",
+              "simplified": "这句意大利文的中文翻译很难，我想了很久，才想出来怎么翻译。",
               "english": "The Chinese translation of this Italian sentence is difficult. I thought for a long time before figuring out how to translate it.",
               "pinyin": "Zhè jù Yìdàlì wén de Zhōngwén fānyì hěn nán, wǒ xiǎng le hěn jiǔ, cái xiǎng chū lái zěnme fānyì.",
               "words": [
@@ -1192,7 +1192,7 @@
                 {
                   "id": "b2l11-g3-ex4-w3",
                   "traditional": "義大利",
-                  "simplified": "义大利",
+                  "simplified": "意大利",
                   "pinyin": "Yìdàlì",
                   "meaning": ""
                 },
@@ -2335,7 +2335,7 @@
           "text": {
             "traditional": "我以前學過吉他，但是太久沒練習，很多技巧都忘了，我想複習複習。愛心服務社嘛……",
             "simplified": "我以前学过吉他，但是太久没练习，很多技巧都忘了，我想复习复习。爱心服务社嘛……",
-            "pinyin": "Wǒ yǐqián xué guo jítā, dànshì tài jiǔ méi liànxí, hěn duō jìqiǎo dōu wàngle, wǒ xiǎng fùxí fùxí. Àixīn fúwù shè ma…",
+            "pinyin": "Wǒ yǐqián xué guò jítā, dànshì tài jiǔ méi liànxí, hěn duō jìqiǎo dōu wàngle, wǒ xiǎng fùxí fùxí. Àixīn fúwù shè ma…",
             "english": "I used to learn how to play the guitar, but I haven’t practiced it for too long. I’ve already forgotten a lot of skills, so I want to review them a bit. As for the charity service club…"
           }
         },
@@ -2412,11 +2412,11 @@
         "explanation": "In Chinese, the word “等” has two functions. Firstly, it can be placed before a number that marks the total of items mentioned, or before a word that is the hypernym (category) for the items mentioned. On the other hand, it can be used at the end of a list to show there are still a lot of examples of the same kind.",
         "explanationEnglish": "In Chinese, the word “等” has two functions. Firstly, it can be placed before a number that marks the total of items mentioned, or before a word that is the hypernym (category) for the items mentioned. On the other hand, it can be used at the end of a list to show there are still a lot of examples of the same kind.",
         "sourceExplanationEnglish": "In Chinese, the word “等” has two functions. Firstly, it can be placed before a number that marks the total of items mentioned, or before a word that is the hypernym (category) for the items mentioned. On the other hand, it can be used at the end of a list to show there are still a lot of examples of the same kind.",
-        "pattern": "Examples + 等 +（total / category / etc.）",
+        "pattern": "Examples + 等 (+ total / category)",
         "patternColumns": [
           "Examples",
           "等",
-          "Total / category / etc."
+          "Total / category"
         ],
         "patternRows": [],
         "examples": [
@@ -2526,7 +2526,7 @@
               "traditional": "我哥哥喜愛旅遊，他去過日本、英國、法國等三個國家。",
               "simplified": "我哥哥喜爱旅游，他去过日本、英国、法国等三个国家。",
               "english": "My older brother loves traveling. He has visited three countries: Japan, the UK, and France.",
-              "pinyin": "Wǒ gēge xǐ'ài lǚyóu, tā qù guo Rìběn, Yīngguó, Fǎguó děng sān ge guójiā.",
+              "pinyin": "Wǒ gēge xǐ'ài lǚyóu, tā qù guò Rìběn, Yīngguó, Fǎguó děng sān ge guójiā.",
               "words": [
                 {
                   "id": "b2l11-g6-ex2-w1",
@@ -2575,7 +2575,7 @@
                   "id": "b2l11-g6-ex2-w7",
                   "traditional": "過",
                   "simplified": "过",
-                  "pinyin": "guo",
+                  "pinyin": "guò",
                   "meaning": ""
                 },
                 {
@@ -3118,7 +3118,7 @@
           "text": {
             "traditional": "社員們會到安養院去幫老人打掃環境、擦窗戶、洗廁所、刷馬桶，然後再陪他們聊聊天。他們也會到育幼院去照顧孩子，教比較小的孩子刷牙、穿衣服，陪比較大的孩子讀書、做功課。有時候也給他們上美術課，或是帶他們到外邊運動。上過護理課的社員，就可以到醫院去陪病人檢查身體，幫他們處理掛號、住院、出院等問題，或是到病房關心病人和他們的家人。這些經驗讓良介有不少收穫。",
             "simplified": "社员们会到安养院去帮老人打扫环境、擦窗户、洗厕所、刷马桶，然后再陪他们聊聊天。他们也会到育幼院去照顾孩子，教比较小的孩子刷牙、穿衣服，陪比较大的孩子读书、做功课。有时候也给他们上美术课，或是带他们到外边运动。上过护理课的社员，就可以到医院去陪病人检查身体，帮他们处理挂号、住院、出院等问题，或是到病房关心病人和他们的家人。这些经验让良介有不少收获。",
-            "pinyin": "Shèyuán men huì dào ānyǎng yuàn qù bāng lǎorén dǎsǎo huánjìng, cā chuānghù, xǐ cèsuǒ, shuā mǎtǒng, ránhòu zài péi tāmen liáo liáotiān. Tāmen yě huì dào yùyòuyuàn qù zhàogù háizi, jiāo bǐjiào xiǎo de háizi shuāyá, chuān yīfu, péi bǐjiào dà de háizi dúshū, zuò gōngkè. Yǒushíhòu yě gěi tāmen shàng měishù kè, huòshì dài tāmen dào wàibiān yùndòng. Shàng guo hùlǐ kè de shèyuán, jiù kěyǐ dào yīyuàn qù péi bìngrén jiǎnchá shēntǐ, bāng tāmen chǔlǐ guàhào, zhùyuàn, chūyuàn děng wèntí, huòshì dào bìngfáng guānxīn bìngrén hé tāmen de jiārén. Zhèxiē jīngyàn ràng Liángjiè yǒu bùshǎo shōuhuò.",
+            "pinyin": "Shèyuán men huì dào ānyǎng yuàn qù bāng lǎorén dǎsǎo huánjìng, cā chuānghù, xǐ cèsuǒ, shuā mǎtǒng, ránhòu zài péi tāmen liáo liáotiān. Tāmen yě huì dào yùyòuyuàn qù zhàogù háizi, jiāo bǐjiào xiǎo de háizi shuāyá, chuān yīfu, péi bǐjiào dà de háizi dúshū, zuò gōngkè. Yǒushíhòu yě gěi tāmen shàng měishù kè, huòshì dài tāmen dào wàibiān yùndòng. Shàng guò hùlǐ kè de shèyuán, jiù kěyǐ dào yīyuàn qù péi bìngrén jiǎnchá shēntǐ, bāng tāmen chǔlǐ guàhào, zhùyuàn, chūyuàn děng wèntí, huòshì dào bìngfáng guānxīn bìngrén hé tāmen de jiārén. Zhèxiē jīngyàn ràng Liángjiè yǒu bùshǎo shōuhuò.",
             "english": "Members of the club would go to elderly nursing homes to help the elderly clean up the environment, wipe windows, wash the bathrooms, brush the toilets, and then chat with them. They would also go to children’s homes to look after the children. They teach the younger children how to brush their teeth or put on their clothes, and accompany the older children in studying or doing homework. Sometimes they organize fine art lessons for them, or take them outside to exercise. Furthermore, members who have attended nursing courses can go to hospitals to accompany patients in medical examinations and help them handle issues such as registration, hospitalization and discharge, or go into wards to show concern for patients and their relatives. These experiences benefit Ryosuke a lot."
           }
         },

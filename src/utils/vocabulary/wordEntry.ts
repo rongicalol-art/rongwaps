@@ -10,6 +10,7 @@ import { pronunciationKey } from '../pinyin/pronunciationMatching';
 import { characterReadings } from '../pinyin/characterReadings';
 import { numberToToneMarks } from '../pinyin/pinyin';
 import { cleanVocabText } from './vocabCleaner';
+import { englishMeaning } from './meaningChoices';
 import { splitCourseMeasureWords } from './measureWords';
 import {
   definitionStrings,
@@ -385,7 +386,7 @@ function buildReading(key: string, rows: readonly DictionaryRowLike[], cards: re
   for (const card of cards) {
     const split = splitCourseMeasureWords(card.back.trim());
     split.measureWords.forEach(addMeasure);
-    glossParts(split.meaning).forEach((part) => taught.add(part));
+    glossParts(splitCourseMeasureWords(englishMeaning(card)).meaning).forEach((part) => taught.add(part));
     const pos = card.pos?.trim() || null;
     const group = groups.find((item) => item.pos === pos) ?? (() => {
       const created: EntrySenseGroup = { pos, senses: [] };

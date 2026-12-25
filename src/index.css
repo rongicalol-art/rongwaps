@@ -44,6 +44,25 @@
   font-display: swap;
 }
 
+/* The same font's Vietnamese letters (ă đ ơ ư ạ ế …); downloaded only when a page shows one. */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito-vietnamese.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito-vietnamese.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+}
+
 /* Nunito (latin subset) lacks tone-marked pinyin vowels and its latin-ext slice misses ǐ ǒ ǖ ǚ ǜ.
    Noto Sans subset, scoped by unicode-range, keeps every pinyin tone mark in one consistent face.
    Nunito semibold (600) is lighter than Noto bold, so the bold face starts at 700 to keep ǒ ě ǎ matching their neighbours. */

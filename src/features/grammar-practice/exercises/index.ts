@@ -11,15 +11,14 @@ import { SameMeaningExercise } from './SameMeaningExercise';
 import { SlotBuildExercise } from './SlotBuildExercise';
 import { SlotReelsExercise } from './SlotReelsExercise';
 import { SortGroupsExercise } from './SortGroupsExercise';
-import { SpotFixExercise } from './SpotFixExercise';
 import { StoryOrderExercise } from './StoryOrderExercise';
 
 /**
- * One component per exercise kind. A new kind = its item type in `src/types/grammarPractice.ts`,
+ * One component per exercise kind shown one at a time. A new kind = its item type in `src/types/grammarPractice.ts`,
  * its check in `utils/grammar/` (`grammarPracticeCheck`, `…Sequence` or `…Picks`), a component here,
- * its structural rules in `validateGrammarPractice.ts`, and a UI Preview entry.
+ * its structural rules in `validateGrammarPractice.ts`, and a UI Preview entry. `fix` lives on the exercise page only.
  */
-export const PRACTICE_EXERCISES: { [K in PracticeKind]: ComponentType<PracticeExerciseProps<Extract<PracticeItem, { kind: K }>>> } = {
+export const PRACTICE_EXERCISES: { [K in Exclude<PracticeKind, 'fix'>]: ComponentType<PracticeExerciseProps<Extract<PracticeItem, { kind: K }>>> } = {
   'reply-pick': ReplyPickExercise,
   'slot-build': SlotBuildExercise,
   'slot-reels': SlotReelsExercise,
@@ -28,7 +27,6 @@ export const PRACTICE_EXERCISES: { [K in PracticeKind]: ComponentType<PracticeEx
   'listen-build': ListenBuildExercise,
   'listen-pick': ListenPickExercise,
   'same-meaning': SameMeaningExercise,
-  'spot-fix': SpotFixExercise,
   'match-pairs': MatchPairsExercise,
   'sort-groups': SortGroupsExercise,
   'story-order': StoryOrderExercise,

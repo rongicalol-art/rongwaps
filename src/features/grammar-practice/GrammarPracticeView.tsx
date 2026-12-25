@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState, type ComponentType } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { GrammarPractice, GrammarWordToken } from '../../types/models';
+import type { GrammarPractice, GrammarWordToken, PracticeKind } from '../../types/models';
 import { PracticeDock } from './components/PracticeDock';
 import { PRACTICE_EXERCISES } from './exercises';
 import { ITEM_FADE } from './practiceMotion';
@@ -49,8 +49,8 @@ export function GrammarPracticeView({
   const source = useMemo(() => withLiveAge(practice.items[index]), [practice, index]);
   // Mix once on entry, not on each pick or retry. Every occurrence keeps its own identity,
   // and the bank never shows the authored order (repeated words compared by what they show).
-  const item = useMemo(() => 'tiles' in source ? { ...source, tiles: shuffleItems(source.tiles, (a, b) => a.traditional === b.traditional) } : source, [source]);
-  const Exercise = PRACTICE_EXERCISES[item.kind] as ComponentType<PracticeExerciseProps>;
+  const item = useMemo(() => 'tiles' in source && source.tiles ? { ...source, tiles: shuffleItems(source.tiles, (a, b) => a.traditional === b.traditional) } : source, [source]);
+  const Exercise = PRACTICE_EXERCISES[item.kind as Exclude<PracticeKind, 'fix'>] as ComponentType<PracticeExerciseProps>;
   const needsInstruction = item.kind === 'reply-pick' || item.kind === 'match-pairs' || (item.kind === 'slot-build' && item.gaps);
   const title = item.quiet && !needsInstruction ? null : item.prompt ?? practice.title;
   const inlineBank = item.kind === 'reply-pick' || item.kind === 'order-build' || item.kind === 'listen-build' || item.kind === 'chat-build' || item.kind === 'slot-build' || item.kind === 'slot-reels';
@@ -126,7 +126,7 @@ export function GrammarPracticeView({
         host={barHost}
         status={status}
         ready={ready}
-        hasCheck={item.kind !== 'match-pairs' && item.kind !== 'listen-pick' && item.kind !== 'same-meaning' && item.kind !== 'sort-groups' && item.kind !== 'spot-fix'}
+        hasCheck={item.kind !== 'match-pairs' && item.kind !== 'listen-pick' && item.kind !== 'same-meaning' && item.kind !== 'sort-groups'}
         checking={checking}
         result={result}
         script={script}

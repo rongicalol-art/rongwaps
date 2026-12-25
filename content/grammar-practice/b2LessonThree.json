@@ -17,7 +17,7 @@
             0.262,
             0.187
           ],
-          "alt": "A woman opens a door and steps out of a room."
+          "alt": "A woman outside a house walks in through the open front door."
         },
         "lines": [
           {
@@ -31,8 +31,7 @@
                 "type": "slot",
                 "id": "s1",
                 "answers": [
-                  "出去",
-                  "出來"
+                  "進去"
                 ]
               },
               {
@@ -44,15 +43,6 @@
         ],
         "tiles": [
           {
-            "traditional": "出去",
-            "pinyin": "chūqù"
-          },
-          {
-            "traditional": "出來",
-            "simplified": "出来",
-            "pinyin": "chūlái"
-          },
-          {
             "traditional": "進去",
             "simplified": "进去",
             "pinyin": "jìnqù"
@@ -63,6 +53,15 @@
             "pinyin": "jìnlái"
           },
           {
+            "traditional": "出去",
+            "pinyin": "chūqù"
+          },
+          {
+            "traditional": "出來",
+            "simplified": "出来",
+            "pinyin": "chūlái"
+          },
+          {
             "traditional": "上去",
             "pinyin": "shàngqù"
           }
@@ -70,21 +69,30 @@
         "repairs": [
           {
             "placed": [
-              "進去"
+              "進來"
             ],
             "mark": [
-              "進去"
+              "進來"
             ],
-            "note": "Look at the picture: she is leaving the room, not entering it."
+            "note": "We watch her from outside, and she moves away from us: 去, not 來."
           },
           {
             "placed": [
-              "進來"
+              "出去"
             ],
             "mark": [
-              "進來"
+              "出去"
             ],
-            "note": "Look at the picture: she is leaving the room, not entering it."
+            "note": "Look at the picture: she is outside and walks into the room, so it is 進, not 出."
+          },
+          {
+            "placed": [
+              "出來"
+            ],
+            "mark": [
+              "出來"
+            ],
+            "note": "Look at the picture: she is outside and walks into the room, so it is 進, not 出."
           },
           {
             "placed": [
@@ -93,24 +101,16 @@
             "mark": [
               "上去"
             ],
-            "note": "Look at the picture: there are no stairs. She is going out through a door."
+            "note": "Look at the picture: there are no stairs. She is going in through a door."
           }
         ],
-        "fallbackRepair": "She is leaving the room through the door: 出去.",
+        "fallbackRepair": "She walks into the room, away from us: 進去.",
         "result": {
-          "traditional": "這個人要出去。",
-          "simplified": "这个人要出去。",
-          "pinyin": "Zhège rén yào chūqù.",
-          "english": "This person is about to go out."
-        },
-        "alternatives": [
-          {
-            "traditional": "這個人要出來。",
-            "simplified": "这个人要出来。",
-            "pinyin": "Zhège rén yào chūlái.",
-            "english": "This person is about to come out."
-          }
-        ]
+          "traditional": "這個人要進去。",
+          "simplified": "这个人要进去。",
+          "pinyin": "Zhège rén yào jìnqù.",
+          "english": "This person is about to go in."
+        }
       },
       {
         "id": "b2l3g1-2",
@@ -2350,7 +2350,7 @@
         "result": {
           "traditional": "我沒做過你的工作，沒辦法替你上班。",
           "simplified": "我没做过你的工作，没办法替你上班。",
-          "pinyin": "Wǒ méi zuòguo nǐ de gōngzuò, méibànfǎ tì nǐ shàngbān.",
+          "pinyin": "Wǒ méi zuòguò nǐ de gōngzuò, méibànfǎ tì nǐ shàngbān.",
           "english": "I've never done your job, so I can't go to work in your place."
         },
         "free": true
@@ -2790,8 +2790,8 @@
             "pinyin": "hěn kèqì"
           },
           {
-            "traditional": "都",
-            "pinyin": "dōu"
+            "traditional": "才",
+            "pinyin": "cái"
           }
         ],
         "repairs": [
@@ -2806,12 +2806,12 @@
           },
           {
             "placed": [
-              "都"
+              "才"
             ],
             "mark": [
-              "都"
+              "才"
             ],
-            "note": "都 does not add anything new. After 除了, a second problem is added with 還."
+            "note": "才 means \"only then\" or \"only that much\". After 除了, a second problem is added with 還."
           }
         ],
         "fallbackRepair": "除了 before the first problem, then 還 before the second.",

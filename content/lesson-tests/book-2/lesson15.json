@@ -30,7 +30,7 @@
                 "speaker": "N",
                 "traditional": "穿紅衣服的小朋友在做什麼？",
                 "simplified": "穿红衣服的小朋友在做什么？",
-                "pinyin": "Chuān hóng yīfú de xiǎopéngyǒu zài zuò shénme?",
+                "pinyin": "Chuān hóng yīfu de xiǎopéngyǒu zài zuò shénme?",
                 "english": "What is the child in red doing?"
               },
               "choices": [
@@ -147,7 +147,7 @@
               "speaker": "M",
               "traditional": "我剛才在捷運上遇到我小學的老師。我們十五年沒見了，我以為她早就不記得我了。",
               "simplified": "我刚才在捷运上遇到我小学的老师。我们十五年没见了，我以为她早就不记得我了。",
-              "pinyin": "Wǒ gāngcái zài jiéyùn shàng yùdào wǒ xiǎoxué de lǎoshī. Wǒmen shíwǔ nián méi jiàn le, wǒ yǐwéi tā zǎo jiù bú jìdé wǒ le.",
+              "pinyin": "Wǒ gāngcái zài jiéyùn shàng yùdào wǒ xiǎoxué de lǎoshī. Wǒmen shíwǔ nián méi jiàn le, wǒ yǐwéi tā zǎo jiù bú jìde wǒ le.",
               "english": "I just ran into my primary-school teacher on the MRT. We hadn't seen each other for fifteen years, and I thought she'd long forgotten me."
             },
             {
@@ -448,14 +448,14 @@
               "speaker": "M",
               "traditional": "山上現在就很舒服啊，說走就走吧！",
               "simplified": "山上现在就很舒服啊，说走就走吧！",
-              "pinyin": "Shān shàng xiànzài jiù hěn shūfú a, shuō zǒu jiù zǒu ba!",
+              "pinyin": "Shān shàng xiànzài jiù hěn shūfu a, shuō zǒu jiù zǒu ba!",
               "english": "It's lovely up there right now. Let's just go!"
             },
             {
               "speaker": "F",
               "traditional": "好吧，不過我得先回家換衣服，我們一點在捷運站見。",
               "simplified": "好吧，不过我得先回家换衣服，我们一点在捷运站见。",
-              "pinyin": "Hǎo ba, búguò wǒ děi xiān huí jiā huàn yīfú, wǒmen yī diǎn zài jiéyùn zhàn jiàn.",
+              "pinyin": "Hǎo ba, búguò wǒ děi xiān huí jiā huàn yīfu, wǒmen yī diǎn zài jiéyùn zhàn jiàn.",
               "english": "All right, but I have to go home and change first. Let's meet at the MRT station at one."
             }
           ],
@@ -498,7 +498,7 @@
                   "speaker": "N",
                   "traditional": "女的換好衣服以後",
                   "simplified": "女的换好衣服以后",
-                  "pinyin": "Nǚ de huàn hǎo yīfú yǐhòu.",
+                  "pinyin": "Nǚ de huàn hǎo yīfu yǐhòu.",
                   "english": "After the woman has changed her clothes."
                 }
               ],
@@ -1076,14 +1076,14 @@
               "speaker": "F",
               "traditional": "大家早安，來看看今天的天氣。",
               "simplified": "大家早安，来看看今天的天气。",
-              "pinyin": "Dàjiā zǎo ān, lái kànkàn jīntiān de tiānqì.",
+              "pinyin": "Dàjiā zǎo ān, lái kànkan jīntiān de tiānqì.",
               "english": "Good morning, everyone. Here is today's weather."
             },
             {
               "speaker": "F",
               "traditional": "因為北方來的冷空氣，北部今天的溫度只有十五度，感覺比昨天冷了不少，出門記得多穿一件外套。",
               "simplified": "因为北方来的冷空气，北部今天的温度只有十五度，感觉比昨天冷了不少，出门记得多穿一件外套。",
-              "pinyin": "Yīnwèi běifāng lái de lěng kōngqì, běibù jīntiān de wēndù zhǐ yǒu shíwǔ dù, gǎnjué bǐ zuótiān lěng le bù shǎo, chūmén jìdé duō chuān yí jiàn wàitào.",
+              "pinyin": "Yīnwèi běifāng lái de lěng kōngqì, běibù jīntiān de wēndù zhǐ yǒu shíwǔ dù, gǎnjué bǐ zuótiān lěng le bù shǎo, chūmén jìde duō chuān yí jiàn wàitào.",
               "english": "Because of cold air coming from the north, the temperature in northern Taiwan today is only fifteen degrees. It will feel a good deal colder than yesterday, so remember to wear an extra jacket when you go out."
             },
             {
@@ -1356,7 +1356,7 @@
                   "speaker": "N",
                   "traditional": "教孩子怎麼在孔廟拜拜",
                   "simplified": "教孩子怎么在孔庙拜拜",
-                  "pinyin": "Jiāo háizi zěnme zài Kǒngmiào bàibai.",
+                  "pinyin": "Jiāo háizi zěnme zài Kǒngmiào bàibài.",
                   "english": "Showing children how to worship at the temple."
                 },
                 {
@@ -1848,7 +1848,7 @@
           "passage": {
             "traditional": "小時候吃飯，我老是{1}。有一次，爺爺還沒坐下，我就吃了好幾口魚。爺爺沒說我沒有禮貌，只問我：「要是大家都這樣，最後來的人可能就{2}了吧？」他又說：「做人做事，必須先{3}別人。」我當時沒放在心上。上大學後，我本來想住家裡，可是搭最早的車也會遲到，所以我{4}搬出去跟同學住。有好吃的，我會先留一些給他們。原來爺爺的話{5}了我這麼多年。",
             "simplified": "小时候吃饭，我老是{1}。有一次，爷爷还没坐下，我就吃了好几口鱼。爷爷没说我没有礼貌，只问我：「要是大家都这样，最后来的人可能就{2}了吧？」他又说：「做人做事，必须先{3}别人。」我当时没放在心上。上大学后，我本来想住家里，可是搭最早的车也会迟到，所以我{4}搬出去跟同学住。有好吃的，我会先留一些给他们。原来爷爷的话{5}了我这么多年。",
-            "pinyin": "Xiǎoshíhòu chīfàn, wǒ lǎoshì zìjǐ xiān chī. Yǒu yí cì, yéye hái méi zuò xià, wǒ jiù chī le hǎo jǐ kǒu yú. Yéye méi shuō wǒ méiyǒu lǐmào, zhǐ wèn wǒ: “Yàoshi dàjiā dōu zhèyàng, zuìhòu lái de rén kěnéng jiù méi yú chī le ba?” Tā yòu shuō: “Zuòrén zuòshì, bìxū xiān xiǎngdào biérén.” Wǒ dāngshí méi fàng zài xīn shàng. Shàng dàxué hòu, wǒ běnlái xiǎng zhù jiālǐ, kěshì dā zuì zǎo de chē yě huì chídào, suǒyǐ wǒ bùdébù bān chūqù gēn tóngxué zhù. Yǒu hǎochī de, wǒ huì xiān liú yìxiē gěi tāmen. Yuánlái yéye de huà yǐngxiǎng le wǒ zhème duō nián.",
+            "pinyin": "Xiǎoshíhòu chīfàn, wǒ lǎoshì zìjǐ xiān chī. Yǒu yí cì, yéye hái méi zuò xià, wǒ jiù chī le hǎo jǐ kǒu yú. Yéye méi shuō wǒ méiyǒu lǐmào, zhǐ wèn wǒ: “Yàoshì dàjiā dōu zhèyàng, zuìhòu lái de rén kěnéng jiù méi yú chī le ba?” Tā yòu shuō: “Zuòrén zuòshì, bìxū xiān xiǎngdào biérén.” Wǒ dāngshí méi fàng zài xīn shàng. Shàng dàxué hòu, wǒ běnlái xiǎng zhù jiālǐ, kěshì dā zuì zǎo de chē yě huì chídào, suǒyǐ wǒ bùdébù bān chūqù gēn tóngxué zhù. Yǒu hǎochī de, wǒ huì xiān liú yìxiē gěi tāmen. Yuánlái yéye de huà yǐngxiǎng le wǒ zhème duō nián.",
             "english": "When I was little, I always started eating without waiting for anyone else. Once, I took several bites of fish before Grandpa had even sat down. He didn’t tell me I was being rude. He just asked, “If everyone did that, the last person to arrive might not get any fish, right?” He added, “Whatever you do, you must think of others first.” I didn’t take it to heart at the time. When I started university, I wanted to live at home, but even the earliest ride would get me there late. I had to move out and live with classmates. Whenever I had anything good to eat, I would save some for them first. Grandpa’s words had been influencing me all those years."
           },
           "questions": [
@@ -2069,7 +2069,7 @@
           "text": {
             "traditional": "住在我家對面的張爺爺今年七十歲，上個月開始到社區大學學英文。他告訴我，他小時候家裡很窮，十二歲就不得不離開學校，到工廠去工作。這一輩子，他最大的希望就是再回到教室念書。\n退休以後，他曾經想去上課，可是一直覺得自己年紀太大，又笨，學不會新東西，所以一直不敢去。後來，他的小兒子對他說：「只有開始學，才知道自己學不學得會。」他想了很久，最後決定試試看。\n班上同學的背景和程度不同，老師常用生活中的例子教會話。大家互相幫忙，慢慢學會用英文表達自己的想法。張爺爺每次都很認真地回答問題，表現比很多年輕人還好。他說，這個機會他等待了五十多年，所以到現在每次都準時到教室。",
             "simplified": "住在我家对面的张爷爷今年七十岁，上个月开始到社区大学学英文。他告诉我，他小时候家里很穷，十二岁就不得不离开学校，到工厂去工作。这一辈子，他最大的希望就是再回到教室念书。\n退休以后，他曾经想去上课，可是一直觉得自己年纪太大，又笨，学不会新东西，所以一直不敢去。后来，他的小儿子对他说：「只有开始学，才知道自己学不学得会。」他想了很久，最后决定试试看。\n班上同学的背景和程度不同，老师常用生活中的例子教会话。大家互相帮忙，慢慢学会用英文表达自己的想法。张爷爷每次都很认真地回答问题，表现比很多年轻人还好。他说，这个机会他等待了五十多年，所以到现在每次都准时到教室。",
-            "pinyin": "Zhù zài wǒ jiā duìmiàn de Zhāng yéye jīnnián qīshí suì, shàng ge yuè kāishǐ dào shèqū dàxué xué Yīngwén. Tā gàosù wǒ, tā xiǎoshíhòu jiālǐ hěn qióng, shí'èr suì jiù bùdébù líkāi xuéxiào, dào gōngchǎng qù gōngzuò. Zhè yíbèizi, tā zuì dà de xīwàng jiù shì zài huí dào jiàoshì niànshū.\nTuìxiū yǐhòu, tā céngjīng xiǎng qù shàngkè, kěshì yìzhí juéde zìjǐ niánjì tài dà, yòu bèn, xué bú huì xīn dōngxi, suǒyǐ yìzhí bù gǎn qù. Hòulái, tā de xiǎo érzi duì tā shuō: “Zhǐyǒu kāishǐ xué, cái zhīdào zìjǐ xué bù xué de huì.” Tā xiǎng le hěn jiǔ, zuìhòu juédìng shìshì kàn.\nBān shàng tóngxué de bèijǐng hé chéngdù bùtóng, lǎoshī cháng yòng shēnghuó zhōng de lìzi jiāo huìhuà. Dàjiā hùxiāng bāngmáng, mànmàn xuéhuì yòng Yīngwén biǎodá zìjǐ de xiǎngfǎ. Zhāng yéye měi cì dōu hěn rènzhēn de huídá wèntí, biǎoxiàn bǐ hěn duō niánqīng rén hái hǎo. Tā shuō, zhège jīhuì tā děngdài le wǔshí duō nián, suǒyǐ dào xiànzài měi cì dōu zhǔnshí dào jiàoshì.",
+            "pinyin": "Zhù zài wǒ jiā duìmiàn de Zhāng yéye jīnnián qīshí suì, shàng ge yuè kāishǐ dào shèqū dàxué xué Yīngwén. Tā gàosu wǒ, tā xiǎoshíhòu jiālǐ hěn qióng, shí'èr suì jiù bùdébù líkāi xuéxiào, dào gōngchǎng qù gōngzuò. Zhè yíbèizi, tā zuì dà de xīwàng jiù shì zài huí dào jiàoshì niànshū.\nTuìxiū yǐhòu, tā céngjīng xiǎng qù shàngkè, kěshì yìzhí juéde zìjǐ niánjì tài dà, yòu bèn, xué bú huì xīn dōngxi, suǒyǐ yìzhí bù gǎn qù. Hòulái, tā de xiǎo érzi duì tā shuō: “Zhǐyǒu kāishǐ xué, cái zhīdào zìjǐ xué bù xué de huì.” Tā xiǎng le hěn jiǔ, zuìhòu juédìng shìshì kàn.\nBān shàng tóngxué de bèijǐng hé chéngdù bùtóng, lǎoshī cháng yòng shēnghuó zhōng de lìzi jiāo huìhuà. Dàjiā hùxiāng bāngmáng, mànmàn xuéhuì yòng Yīngwén biǎodá zìjǐ de xiǎngfǎ. Zhāng yéye měi cì dōu hěn rènzhēn de huídá wèntí, biǎoxiàn bǐ hěn duō niánqīng rén hái hǎo. Tā shuō, zhège jīhuì tā děngdài le wǔshí duō nián, suǒyǐ dào xiànzài měi cì dōu zhǔnshí dào jiàoshì.",
             "english": "Grandpa Zhang, who lives across from me, is seventy this year, and last month he started learning English at the community college. He told me his family was very poor when he was a boy, and at twelve he had no choice but to leave school and go to work in a factory. All his life, his greatest hope was to go back to a classroom and study.\nAfter he retired he once thought of taking classes, but he kept thinking he was too old and too stupid to learn anything new, so he never dared to go. Then his youngest son said to him, “Only when you start learning will you know whether you can learn it.” He thought about it for a long time and eventually decided to give it a try.\nThe students have different backgrounds and levels. The teacher uses examples from daily life to teach conversation. The students help each other and slowly learn to express their ideas in English. Grandpa Zhang always answers questions carefully and does better than many young people. He says he waited more than fifty years for this chance, so he gets to class on time every time."
           },
           "questions": [
@@ -2294,7 +2294,7 @@
           "text": {
             "traditional": "除夕前一天，公司通知我們晚上還要加班。我本來打算留在台北。下班後，媽媽打電話給我。她說：「你以前不是想學煎蘿蔔糕嗎？明天回來，我教你。」我改坐除夕早上的高鐵回南部。\n媽媽在廚房裡準備年夜飯。媽媽說，她跟爸爸結婚以後，就跟奶奶學會了做蘿蔔糕，以前都是奶奶一個人做。這幾年奶奶的手常常痛，現在是媽媽負責這一部分。她叫我先用小火煎一塊。等我學會了，才讓我煎給家人吃。\n吃年夜飯的時候，奶奶吃了一口，笑著說：「我從來沒吃過你做的蘿蔔糕，今天可吃到了！」要不是媽媽打來，我大概還在台北呢。",
             "simplified": "除夕前一天，公司通知我们晚上还要加班。我本来打算留在台北。下班后，妈妈打电话给我。她说：「你以前不是想学煎萝卜糕吗？明天回来，我教你。」我改坐除夕早上的高铁回南部。\n妈妈在厨房里准备年夜饭。妈妈说，她跟爸爸结婚以后，就跟奶奶学会了做萝卜糕，以前都是奶奶一个人做。这几年奶奶的手常常痛，现在是妈妈负责这一部分。她叫我先用小火煎一块。等我学会了，才让我煎给家人吃。\n吃年夜饭的时候，奶奶吃了一口，笑着说：「我从来没吃过你做的萝卜糕，今天可吃到了！」要不是妈妈打来，我大概还在台北呢。",
-            "pinyin": "Chúxì qián yì tiān, gōngsī tōngzhī wǒmen wǎnshàng hái yào jiābān. Wǒ běnlái dǎsuàn liú zài Táiběi. Xiàbān hòu, māma dǎ diànhuà gěi wǒ. Tā shuō: “Nǐ yǐqián bú shì xiǎng xué jiān luóbogāo ma? Míngtiān huílái, wǒ jiāo nǐ.” Wǒ gǎi zuò chúxì zǎoshàng de gāotiě huí nánbù.\nMāma zài chúfáng lǐ zhǔnbèi niányèfàn. Māma shuō, tā gēn bàba jiéhūn yǐhòu, jiù gēn nǎinai xuéhuì le zuò luóbogāo, yǐqián dōu shì nǎinai yí ge rén zuò. Zhè jǐ nián nǎinai de shǒu chángcháng tòng, xiànzài shì māma fùzé zhè yí bùfen. Tā jiào wǒ xiān yòng xiǎo huǒ jiān yí kuài. Děng wǒ xuéhuì le, cái ràng wǒ jiān gěi jiārén chī.\nChī niányèfàn de shíhòu, nǎinai chī le yì kǒu, xiào zhe shuō: “Wǒ cónglái méi chī guo nǐ zuò de luóbogāo, jīntiān kě chī dào le!” Yàobúshì māma dǎ lái, wǒ dàgài hái zài Táiběi ne.",
+            "pinyin": "Chúxì qián yì tiān, gōngsī tōngzhī wǒmen wǎnshàng hái yào jiābān. Wǒ běnlái dǎsuàn liú zài Táiběi. Xiàbān hòu, māma dǎ diànhuà gěi wǒ. Tā shuō: “Nǐ yǐqián bú shì xiǎng xué jiān luóbogāo ma? Míngtiān huílái, wǒ jiāo nǐ.” Wǒ gǎi zuò chúxì zǎoshàng de gāotiě huí nánbù.\nMāma zài chúfáng lǐ zhǔnbèi niányèfàn. Māma shuō, tā gēn bàba jiéhūn yǐhòu, jiù gēn nǎinai xuéhuì le zuò luóbogāo, yǐqián dōu shì nǎinai yí ge rén zuò. Zhè jǐ nián nǎinai de shǒu chángcháng tòng, xiànzài shì māma fùzé zhè yí bùfèn. Tā jiào wǒ xiān yòng xiǎo huǒ jiān yí kuài. Děng wǒ xuéhuì le, cái ràng wǒ jiān gěi jiārén chī.\nChī niányèfàn de shíhòu, nǎinai chī le yì kǒu, xiào zhe shuō: “Wǒ cónglái méi chī guò nǐ zuò de luóbogāo, jīntiān kě chī dào le!” Yàobúshì māma dǎ lái, wǒ dàgài hái zài Táiběi ne.",
             "english": "The day before Lunar New Year’s Eve, the company told us we had to work overtime that evening. I had planned to stay in Taipei. After work my mother called. “Haven’t you been wanting to learn to pan-fry radish cake? Come home tomorrow and I’ll teach you.” I changed my plans and took the high-speed train south the next morning.\nMy mother was getting New Year’s Eve dinner ready in the kitchen. She said Grandma taught her to make radish cake after she married my father. Grandma used to do it herself. Her hands have often hurt these past few years, so my mother now takes care of that part. She had me fry one piece over low heat first. Once I got the hang of it, she let me cook for the family.\nAt dinner Grandma took a bite and smiled. “I’d never had radish cake made by you before. Today I finally got to try it!” If my mother hadn’t called, I’d probably still be in Taipei."
           },
           "questions": [
@@ -2453,7 +2453,7 @@
           "text": {
             "traditional": "大一的時候，我對好幾個社團都感興趣，一下子就參加了四個。下課後，有時得去學吉他，有時得去打籃球。我連功課都來不及寫，考試成績也越來越差。\n一位大三的同學看出我有煩惱，問我平常怎麼安排時間。我說，四個社團的活動我都想去。他告訴我，自己以前也遇到過這種情況，後來發現光是上課就很忙。他說：「每個社團都去，不如只留下你最喜歡的一個。」我想了幾天，決定只留在吉他社。\n現在我有時間複習功課，也可以跟社員互相學習。上個月，我還跟他們一起上台表演。原來少參加幾個社團，收穫比以前更多。",
             "simplified": "大一的时候，我对好几个社团都感兴趣，一下子就参加了四个。下课后，有时得去学吉他，有时得去打篮球。我连功课都来不及写，考试成绩也越来越差。\n一位大三的同学看出我有烦恼，问我平常怎么安排时间。我说，四个社团的活动我都想去。他告诉我，自己以前也遇到过这种情况，后来发现光是上课就很忙。他说：「每个社团都去，不如只留下你最喜欢的一个。」我想了几天，决定只留在吉他社。\n现在我有时间复习功课，也可以跟社员互相学习。上个月，我还跟他们一起上台表演。原来少参加几个社团，收获比以前更多。",
-            "pinyin": "Dà yī de shíhòu, wǒ duì hǎo jǐ ge shètuán dōu gǎn xìngqù, yíxiàzi jiù cānjiā le sì ge. Xiàkè hòu, yǒushí děi qù xué jítā, yǒushí děi qù dǎ lánqiú. Wǒ lián gōngkè dōu láibùjí xiě, kǎoshì chéngjī yě yuè lái yuè chà.\nYí wèi dà sān de tóngxué kàn chū wǒ yǒu fánnǎo, wèn wǒ píngcháng zěnme ānpái shíjiān. Wǒ shuō, sì ge shètuán de huódòng wǒ dōu xiǎng qù. Tā gàosù wǒ, zìjǐ yǐqián yě yùdào guo zhè zhǒng qíngkuàng, hòulái fāxiàn guāng shì shàngkè jiù hěn máng. Tā shuō: “Měi ge shètuán dōu qù, bùrú zhǐ liú xià nǐ zuì xǐhuān de yí ge.” Wǒ xiǎng le jǐ tiān, juédìng zhǐ liú zài jítā shè.\nXiànzài wǒ yǒu shíjiān fùxí gōngkè, yě kěyǐ gēn shèyuán hùxiāng xuéxí. Shàng ge yuè, wǒ hái gēn tāmen yìqǐ shàng tái biǎoyǎn. Yuánlái shǎo cānjiā jǐ ge shètuán, shōuhuò bǐ yǐqián gèng duō.",
+            "pinyin": "Dà yī de shíhòu, wǒ duì hǎo jǐ ge shètuán dōu gǎn xìngqù, yíxiàzi jiù cānjiā le sì ge. Xiàkè hòu, yǒushí děi qù xué jítā, yǒushí děi qù dǎ lánqiú. Wǒ lián gōngkè dōu láibùjí xiě, kǎoshì chéngjī yě yuè lái yuè chà.\nYí wèi dà sān de tóngxué kàn chū wǒ yǒu fánnǎo, wèn wǒ píngcháng zěnme ānpái shíjiān. Wǒ shuō, sì ge shètuán de huódòng wǒ dōu xiǎng qù. Tā gàosu wǒ, zìjǐ yǐqián yě yùdào guò zhè zhǒng qíngkuàng, hòulái fāxiàn guāng shì shàngkè jiù hěn máng. Tā shuō: “Měi ge shètuán dōu qù, bùrú zhǐ liú xià nǐ zuì xǐhuān de yí ge.” Wǒ xiǎng le jǐ tiān, juédìng zhǐ liú zài jítā shè.\nXiànzài wǒ yǒu shíjiān fùxí gōngkè, yě kěyǐ gēn shèyuán hùxiāng xuéxí. Shàng ge yuè, wǒ hái gēn tāmen yìqǐ shàng tái biǎoyǎn. Yuánlái shǎo cānjiā jǐ ge shètuán, shōuhuò bǐ yǐqián gèng duō.",
             "english": "In my first year of university I was interested in several clubs and joined four straight away. After class I sometimes had to go play guitar and sometimes had to play basketball. I didn’t even have time for my homework, and my grades got worse and worse.\nA third-year student noticed I was worried and asked how I usually planned my time. I said I wanted to attend all four clubs’ activities. He had been in the same situation and had found that classes alone kept him quite busy. “Instead of going to every club, you’d be better off staying in just your favorite one,” he said. I thought about it for a few days and decided to stay in the guitar club alone.\nNow I have time to review my schoolwork and learn with the other members. Last month I even performed onstage with them. It turns out that I got more out of joining fewer clubs."
           },
           "questions": [

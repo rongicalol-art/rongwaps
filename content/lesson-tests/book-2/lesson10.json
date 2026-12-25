@@ -665,7 +665,7 @@
               "speaker": "M",
               "traditional": "沒關係，你家就在附近，我先送你回去換衣服吧。",
               "simplified": "没关系，你家就在附近，我先送你回去换衣服吧。",
-              "pinyin": "Méi guānxì, nǐ jiā jiù zài fùjìn, wǒ xiān sòng nǐ huíqù huàn yīfú ba.",
+              "pinyin": "Méiguānxi, nǐ jiā jiù zài fùjìn, wǒ xiān sòng nǐ huíqù huàn yīfu ba.",
               "english": "No problem. Your place is close by; I'll take you back to change first."
             }
           ],
@@ -1133,7 +1133,7 @@
                   "speaker": "N",
                   "traditional": "每天走一會兒就休息",
                   "simplified": "每天走一会儿就休息",
-                  "pinyin": "Měi tiān zǒu yíhuìr jiù xiūxí",
+                  "pinyin": "Měi tiān zǒu yìhuǐr jiù xiūxí",
                   "english": "Walk a little each day, then rest."
                 },
                 {
@@ -1175,7 +1175,7 @@
                 "speaker": "N",
                 "traditional": "林醫生留這段話，最想告訴陳太太什麼？",
                 "simplified": "林医生留这段话，最想告诉陈太太什么？",
-                "pinyin": "Lín yīshēng liú zhè duàn huà, zuì xiǎng gàosù Chén tàitai shénme?",
+                "pinyin": "Lín yīshēng liú zhè duàn huà, zuì xiǎng gàosu Chén tàitai shénme?",
                 "english": "What does Dr. Lin most want to tell Mrs. Chen in this message?"
               },
               "choices": [
@@ -1419,7 +1419,7 @@
               "prompt": {
                 "traditional": "這個星期，小林星期一到星期三中午、星期四和星期五晚上，都在學生餐廳吃健康餐。他可以得到什麼？",
                 "simplified": "这个星期，小林星期一到星期三中午、星期四和星期五晚上，都在学生餐厅吃健康餐。他可以得到什么？",
-                "pinyin": "Zhège xīngqí, Xiǎo Lín xīngqíyī dào xīngqísān zhōngwǔ, xīngqísì hàn xīngqíwǔ wǎnshàng, dōu zài xuéshēng cāntīng chī jiànkāng cān. Tā kěyǐ dédào shénme?",
+                "pinyin": "Zhège xīngqí, Xiǎo Lín xīngqíyī dào xīngqísān zhōngwǔ, xīngqísì hé xīngqíwǔ wǎnshàng, dōu zài xuéshēng cāntīng chī jiànkāng cān. Tā kěyǐ dédào shénme?",
                 "english": "This week Xiao Lin eats a healthy meal at the student cafeteria at lunch Monday to Wednesday and at dinner on Thursday and Friday. What can he get?"
               },
               "choices": [
@@ -1522,7 +1522,7 @@
           "text": {
             "traditional": "課｜時間｜地點｜請注意\n慢跑訓練｜一、三 7:00–8:00｜操場｜下雨的話，改在體育館\n脖子和腿部運動｜二、四 12:10–12:40｜健身房｜請穿運動服，別穿牛仔褲\n老人健身｜六 9:00–10:00｜活動中心｜滿六十歲才能參加，請家人陪著來",
             "simplified": "课｜时间｜地点｜请注意\n慢跑训练｜一、三 7:00–8:00｜操场｜下雨的话，改在体育馆\n脖子和腿部运动｜二、四 12:10–12:40｜健身房｜请穿运动服，别穿牛仔裤\n老人健身｜六 9:00–10:00｜活动中心｜满六十岁才能参加，请家人陪着来",
-            "pinyin": "Kè｜Shíjiān｜Dìdiǎn｜Qǐng zhùyì\nMànpǎo xùnliàn｜Yī, sān 7:00–8:00｜Cāochǎng｜Xiàyǔ dehuà, gǎi zài tǐyùguǎn\nBózi hàn tuǐbù yùndòng｜Èr, sì 12:10–12:40｜Jiànshēnfáng｜Qǐng chuān yùndòngfú, bié chuān niúzǎikù\nLǎorén jiànshēn｜Liù 9:00–10:00｜Huódòng zhōngxīn｜Mǎn liùshí suì cái néng cānjiā, qǐng jiārén péi zhe lái",
+            "pinyin": "Kè｜Shíjiān｜Dìdiǎn｜Qǐng zhùyì\nMànpǎo xùnliàn｜Yī, sān 7:00–8:00｜Cāochǎng｜Xiàyǔ dehuà, gǎi zài tǐyùguǎn\nBózi hé tuǐbù yùndòng｜Èr, sì 12:10–12:40｜Jiànshēnfáng｜Qǐng chuān yùndòngfú, bié chuān niúzǎikù\nLǎorén jiànshēn｜Liù 9:00–10:00｜Huódòng zhōngxīn｜Mǎn liùshí suì cái néng cānjiā, qǐng jiārén péi zhe lái",
             "english": "Class｜Time｜Place｜Please note\nJogging training｜Mon, Wed 7:00–8:00｜Sports field｜If it rains, in the gymnasium\nNeck and leg exercises｜Tue, Thu 12:10–12:40｜Gym｜Wear sportswear, no jeans\nFitness for older people｜Sat 9:00–10:00｜Activity center｜Only for those aged 60 or over; please come with a family member"
           },
           "picture": "b2l10-reading-card-2",
@@ -2160,7 +2160,7 @@
                 {
                   "traditional": "上課的醫生救過很多人",
                   "simplified": "上课的医生救过很多人",
-                  "pinyin": "Shàngkè de yīshēng jiù guo hěn duō rén",
+                  "pinyin": "Shàngkè de yīshēng jiù guò hěn duō rén",
                   "english": "The doctor who taught has saved many people."
                 },
                 {
@@ -2313,7 +2313,7 @@
           "text": {
             "traditional": "上個月我跟三個同學趁著春假去國家公園爬山。我們早上六點就從民宿出發，太陽出來以後越來越熱，大家都把外套脫下來，拿在手上。爬到一半，一個同學的腿忽然痛得走不動，我們只好在路邊休息了一個小時。後來大家怕回去的時候天黑了會迷路，決定不爬了，慢慢走下山。回到民宿，老闆已經替我們準備好熱湯，還說明天可以帶我們去附近的森林走走。雖然這次沒爬到最上面，可是大家都覺得很值得，打算明年春假再來一次。",
             "simplified": "上个月我跟三个同学趁着春假去国家公园爬山。我们早上六点就从民宿出发，太阳出来以后越来越热，大家都把外套脱下来，拿在手上。爬到一半，一个同学的腿忽然痛得走不动，我们只好在路边休息了一个小时。后来大家怕回去的时候天黑了会迷路，决定不爬了，慢慢走下山。回到民宿，老板已经替我们准备好热汤，还说明天可以带我们去附近的森林走走。虽然这次没爬到最上面，可是大家都觉得很值得，打算明年春假再来一次。",
-            "pinyin": "Shàng ge yuè wǒ gēn sān ge tóngxué chèn zhe chūnjià qù guójiā gōngyuán páshān. Wǒmen zǎoshàng liù diǎn jiù cóng mínsù chūfā, tàiyáng chūlái yǐhòu yuè lái yuè rè, dàjiā dōu bǎ wàitào tuō xiàlái, ná zài shǒu shàng. Pá dào yíbàn, yí ge tóngxué de tuǐ hūrán tòng de zǒu bú dòng, wǒmen zhǐhǎo zài lùbiān xiūxí le yí ge xiǎoshí. Hòulái dàjiā pà huíqù de shíhòu tiān hēi le huì mílù, juédìng bù pá le, mànmàn zǒu xià shān. Huí dào mínsù, lǎobǎn yǐjīng tì wǒmen zhǔnbèi hǎo rè tāng, hái shuō míngtiān kěyǐ dài wǒmen qù fùjìn de sēnlín zǒuzou. Suīrán zhè cì méi pá dào zuì shàngmiàn, kěshì dàjiā dōu juéde hěn zhíde, dǎsuàn míngnián chūnjià zài lái yí cì.",
+            "pinyin": "Shàng ge yuè wǒ gēn sān ge tóngxué chèn zhe chūnjià qù guójiā gōngyuán páshān. Wǒmen zǎoshàng liù diǎn jiù cóng mínsù chūfā, tàiyáng chūlái yǐhòu yuè lái yuè rè, dàjiā dōu bǎ wàitào tuō xiàlái, ná zài shǒu shàng. Pá dào yíbàn, yí ge tóngxué de tuǐ hūrán tòng de zǒu bú dòng, wǒmen zhǐhǎo zài lùbiān xiūxí le yí ge xiǎoshí. Hòulái dàjiā pà huíqù de shíhòu tiān hēi le huì mílù, juédìng bù pá le, mànmàn zǒu xià shān. Huí dào mínsù, lǎobǎn yǐjīng tì wǒmen zhǔnbèi hǎo rè tāng, hái shuō míngtiān kěyǐ dài wǒmen qù fùjìn de sēnlín zǒuzǒu. Suīrán zhè cì méi pá dào zuì shàngmiàn, kěshì dàjiā dōu juéde hěn zhídé, dǎsuàn míngnián chūnjià zài lái yí cì.",
             "english": "Last month three classmates and I used the spring break to go hiking in a national park. We set off from our B&B at six in the morning; once the sun was up it got hotter and hotter, and we all took off our jackets and carried them. Halfway up, one classmate's leg suddenly hurt so much he couldn't walk, so we had to rest by the path for an hour. Then, afraid we would get lost if it was dark on the way back, we decided to stop climbing and walked slowly down. Back at the B&B, the owner already had hot soup ready for us and said he could take us for a walk in the nearby forest the next day. Although we didn't reach the top this time, we all felt it was worth it, and we plan to come again next spring break."
           },
           "questions": [
@@ -2438,7 +2438,7 @@
                 {
                   "traditional": "沒爬完，還是很值得",
                   "simplified": "没爬完，还是很值得",
-                  "pinyin": "Méi pá wán, háishì hěn zhíde",
+                  "pinyin": "Méi pá wán, háishì hěn zhídé",
                   "english": "They didn't finish, but it was still worth it."
                 },
                 {
@@ -2471,7 +2471,7 @@
           "text": {
             "traditional": "期末考快到了，我的室友為了準備考試，每天在圖書館念到很晚才回來，連週末都不休息。上個星期她要交三份報告，忙得連飯都沒時間吃。星期四早上的口試，她因為太緊張，說錯了好幾個字，也沒辦法把自己的意思表達清楚。回家以後她很難過，一直說不是因為緊張，是自己不夠用功。我告訴她，努力很重要，可是休息也一樣重要。那天晚上我帶她去夜市吃了一碗牛肉麵，又逛了一個小時。第二天她睡到九點才起床，精神好多了，下午的筆試也考得很順利。",
             "simplified": "期末考快到了，我的室友为了准备考试，每天在图书馆念到很晚才回来，连周末都不休息。上个星期她要交三份报告，忙得连饭都没时间吃。星期四早上的口试，她因为太紧张，说错了好几个字，也没办法把自己的意思表达清楚。回家以后她很难过，一直说不是因为紧张，是自己不够用功。我告诉她，努力很重要，可是休息也一样重要。那天晚上我带她去夜市吃了一碗牛肉面，又逛了一个小时。第二天她睡到九点才起床，精神好多了，下午的笔试也考得很顺利。",
-            "pinyin": "Qímòkǎo kuài dào le, wǒ de shìyǒu wèile zhǔnbèi kǎoshì, měi tiān zài túshūguǎn niàn dào hěn wǎn cái huílái, lián zhōumò dōu bù xiūxí. Shàng ge xīngqí tā yào jiāo sān fèn bàogào, máng de lián fàn dōu méi shíjiān chī. Xīngqísì zǎoshàng de kǒushì, tā yīnwèi tài jǐnzhāng, shuō cuò le hǎo jǐ ge zì, yě méi bànfǎ bǎ zìjǐ de yìsi biǎodá qīngchǔ. Huíjiā yǐhòu tā hěn nánguò, yìzhí shuō bú shì yīnwèi jǐnzhāng, shì zìjǐ bú gòu yònggōng. Wǒ gàosù tā, nǔlì hěn zhòngyào, kěshì xiūxí yě yíyàng zhòngyào. Nà tiān wǎnshàng wǒ dài tā qù yèshì chī le yì wǎn niúròu miàn, yòu guàng le yí ge xiǎoshí. Dì èr tiān tā shuì dào jiǔ diǎn cái qǐchuáng, jīngshén hǎo duō le, xiàwǔ de bǐshì yě kǎo de hěn shùnlì.",
+            "pinyin": "Qímòkǎo kuài dào le, wǒ de shìyǒu wèile zhǔnbèi kǎoshì, měi tiān zài túshūguǎn niàn dào hěn wǎn cái huílái, lián zhōumò dōu bù xiūxí. Shàng ge xīngqí tā yào jiāo sān fèn bàogào, máng de lián fàn dōu méi shíjiān chī. Xīngqísì zǎoshàng de kǒushì, tā yīnwèi tài jǐnzhāng, shuō cuò le hǎo jǐ ge zì, yě méi bànfǎ bǎ zìjǐ de yìsi biǎodá qīngchǔ. Huíjiā yǐhòu tā hěn nánguò, yìzhí shuō bú shì yīnwèi jǐnzhāng, shì zìjǐ bú gòu yònggōng. Wǒ gàosu tā, nǔlì hěn zhòngyào, kěshì xiūxí yě yíyàng zhòngyào. Nà tiān wǎnshàng wǒ dài tā qù yèshì chī le yì wǎn niúròu miàn, yòu guàng le yí ge xiǎoshí. Dì èr tiān tā shuì dào jiǔ diǎn cái qǐchuáng, jīngshén hǎo duō le, xiàwǔ de bǐshì yě kǎo de hěn shùnlì.",
             "english": "Finals are coming. To prepare, my roommate studies at the library until late every day and doesn't rest even at weekends. Last week she had three reports to hand in and was so busy she had no time even to eat. In Thursday morning's oral exam she was so nervous that she said several words wrong and couldn't express herself clearly. Back home she was very upset and kept saying it wasn't nerves, it was that she hadn't studied hard enough. I told her that hard work matters, but rest matters just as much. That evening I took her to the night market for a bowl of beef noodles and we strolled for an hour. The next day she slept until nine, had much more energy, and the written exam that afternoon went smoothly."
           },
           "questions": [

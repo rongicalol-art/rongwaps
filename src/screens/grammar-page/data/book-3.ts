@@ -315,7 +315,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     pattern: ["Subject","V來V去，還是","Result"],
     rule: "V 來 V 去，還是…… says someone did an action again and again, spent time, and nothing changed. After 還是, the speaker gives an opinion, a feeling or a decision. 想來想去 shows long thinking before the answer. 想想 is only a short thought.",
     examples: [
-      { tokens: [["我","wǒ","I"], ["找","zhǎo","to look for"], ["來","lái","to come",1], ["找","zhǎo","to look for"], ["去","qù","to go",1], "，", ["還是","háishì","still",1], ["找","zhǎo","to look for"], ["不","bú","not"], ["到","dào","to (a destination)"], ["我","wǒ","I"], ["的","de","possessive particle"], ["傘","sǎn","umbrella"], "。"],
+      { tokens: [["我","wǒ","I"], ["找","zhǎo","to look for"], ["來","lái","to come",1], ["找","zhǎo","to look for"], ["去","qù","to go",1], "，", ["還是","háishì","still",1], ["找","zhǎo","to look for"], ["不","bú","not"], ["到","dào","to; until"], ["我","wǒ","I"], ["的","de","possessive particle"], ["傘","sǎn","umbrella"], "。"],
         pinyin: "Wǒ zhǎo lái zhǎo qù, háishì zhǎo bú dào wǒ de sǎn.", english: "I looked everywhere, but I still couldn't find my umbrella." },
       { tokens: [["她","tā","she"], ["看","kàn","to read"], ["來","lái","to come",1], ["看","kàn","to read"], ["去","qù","to go",1], "，", ["還是","háishì","still",1], ["買","mǎi","to buy"], ["了","le","completion particle"], ["那","nà","that"], ["件","jiàn","measure word (clothes)"], ["紅色","hóngsè","red color"], ["的","de","possessive particle"], "。"],
         pinyin: "Tā kàn lái kàn qù, háishì mǎi le nà jiàn hóngsè de.", english: "She looked and looked, and still bought the red one." },
@@ -332,7 +332,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     examples: [
       { tokens: [["我","wǒ","I"], ["等","děng","to wait"], ["了","le","completion particle",1], ["一","yí","one"], ["個","ge","verb particle (個)"], ["小時","xiǎoshí","hour"], "，", ["公車","gōngchē","bus"], ["終於","zhōngyú","finally",1], ["來","lái","to come"], ["了","le","completion particle",1], "。"],
         pinyin: "Wǒ děng le yí ge xiǎoshí, gōngchē zhōngyú lái le.", english: "I waited an hour, and the bus finally came." },
-      { tokens: [["她","tā","she"], ["終於","zhōngyú","finally",1], ["找","zhǎo","to look for"], ["到","dào","to (a destination)"], ["合適","héshì","fitting"], ["的","de","possessive particle"], ["工作","gōngzuò","to work; job"], ["了","le","completion particle",1], "。"],
+      { tokens: [["她","tā","she"], ["終於","zhōngyú","finally",1], ["找","zhǎo","to look for"], ["到","dào","to; until"], ["合適","héshì","fitting"], ["的","de","possessive particle"], ["工作","gōngzuò","to work; job"], ["了","le","completion particle",1], "。"],
         pinyin: "Tā zhōngyú zhǎo dào héshì de gōngzuò le.", english: "She finally found a suitable job." },
     ],
     exercise: { tokens: [["考試","kǎoshì","to take an exam"], ["終於","zhōngyú","finally",1], ["結束","jiéshù","to end"], ["了","le","completion particle",1], "。"],
@@ -934,7 +934,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     pattern: ["Cause / Subject","害","Victim / Object","Negative Result"],
     rule: "害 means to cause someone a bad result, like 讓 or 使 but stronger. It puts the blame on the cause. Put cause, 害, person, then bad result: 他死也不肯去，害我擔心得不得了. Use 害 only for bad results. For good or neutral ones, use 讓 or 使.",
     examples: [
-      { tokens: [["他","tā","he"], ["一直","yìzhí","all the time"], ["說話","shuōhuà","to speak; to talk"], "，", ["害","hài","to cause",1], ["我","wǒ","I"], ["沒","méi","did not"], ["聽","tīng","to listen"], ["到","dào","to (a destination)"], ["老師","lǎoshī","teacher"], ["的","de","possessive particle"], ["問題","wèntí","question"], "。"],
+      { tokens: [["他","tā","he"], ["一直","yìzhí","all the time"], ["說話","shuōhuà","to speak; to talk"], "，", ["害","hài","to cause",1], ["我","wǒ","I"], ["沒","méi","did not"], ["聽","tīng","to listen"], ["到","dào","to; until"], ["老師","lǎoshī","teacher"], ["的","de","possessive particle"], ["問題","wèntí","question"], "。"],
         pinyin: "Tā yìzhí shuōhuà, hài wǒ méi tīng dào lǎoshī de wèntí.", english: "He kept talking, so I missed the teacher's question." },
       { tokens: [["公車","gōngchē","bus"], ["晚","wǎn","late"], ["了","le","completion particle"], ["半","bàn","half"], ["個","ge","verb particle (個)"], ["小時","xiǎoshí","hour"], "，", ["害","hài","to cause",1], ["我","wǒ","I"], ["遲到","chídào","to come late"], ["了","le","completion particle"], "。"],
         pinyin: "Gōngchē wǎn le bàn ge xiǎoshí, hài wǒ chídào le.", english: "The bus was half an hour late, which made me late." },
@@ -979,7 +979,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     pattern: ["假如","Condition","(Subject)","就 / 恐怕","Result"],
     rule: "假如, 如果 and 要是 all set up a condition. The result often follows with 就. 假如 goes before the subject and is mostly used in writing. 如果 works in writing or speech. 要是 is mostly used in speech. Both can go before or after the subject.",
     examples: [
-      { tokens: [["假如","jiǎrú","if",1], ["明天","míngtiān","tomorrow"], ["下雨","xiàyǔ","to rain"], "，", ["比賽","bǐsài","to compete"], ["就","jiù","then",1], ["改","gǎi","to change"], ["到","dào","to (a destination)"], ["下","xià","next"], ["星期","xīngqí","week"], "。"],
+      { tokens: [["假如","jiǎrú","if",1], ["明天","míngtiān","tomorrow"], ["下雨","xiàyǔ","to rain"], "，", ["比賽","bǐsài","to compete"], ["就","jiù","then",1], ["改","gǎi","to change"], ["到","dào","to; until"], ["下","xià","next"], ["星期","xīngqí","week"], "。"],
         pinyin: "Jiǎrú míngtiān xiàyǔ, bǐsài jiù gǎi dào xià xīngqí.", english: "If it rains tomorrow, the competition will move to next week." },
       { tokens: [["假如","jiǎrú","if",1], ["你","nǐ","you"], ["有","yǒu","there is"], ["任何","rènhé","any"], ["問題","wèntí","question"], "，", ["可以","kěyǐ","can; may"], ["隨時","suíshí","anytime"], ["告訴","gàosu","to tell"], ["我","wǒ","I"], "。"],
         pinyin: "Jiǎrú nǐ yǒu rènhé wèntí, kěyǐ suíshí gàosu wǒ.", english: "If you have any questions, you can tell me any time." },
@@ -994,7 +994,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     pattern: ["Subject","為了","Goal","而","Action"],
     rule: "為了……而…… links a goal with what someone does to reach it. Put the goal after 為了 and the action after 而: 他為了挑戰臺灣最高的高山，而每天慢跑一小時. The subject goes before 為了: 林伯伯為了健康而努力. Lesson 1's 因為……而…… gives cause and result. 為了……而…… gives a goal and the action for it.",
     examples: [
-      { tokens: [["很","hěn","very"], ["多","duō","more"], ["人","rén","person"], ["為了","wèile","in order to",1], ["工作","gōngzuò","to work; job"], ["而","ér","and so",1], ["搬","bān","to move (relocate)"], ["到","dào","to (a destination)"], ["都市","dūshì","city"], "。"],
+      { tokens: [["很","hěn","very"], ["多","duō","more"], ["人","rén","person"], ["為了","wèile","in order to",1], ["工作","gōngzuò","to work; job"], ["而","ér","and so",1], ["搬","bān","to move (relocate)"], ["到","dào","to; until"], ["都市","dūshì","city"], "。"],
         pinyin: "Hěn duō rén wèile gōngzuò ér bān dào dūshì.", english: "Many people move to the city for work." },
       { tokens: [["她","tā","she"], ["為了","wèile","in order to",1], ["照顧","zhàogù","to take care of"], ["孩子","háizi","child"], ["而","ér","and so",1], ["不","bù","not"], ["工作","gōngzuò","to work; job"], ["了","le","completion particle"], "。"],
         pinyin: "Tā wèile zhàogù háizi ér bù gōngzuò le.", english: "She stopped working to take care of her children." },
@@ -1014,7 +1014,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
       { tokens: [["我們","wǒmen","we"], ["可以","kěyǐ","can; may"], ["透過","tòuguò","through",1], ["這","zhè","this"], ["個","ge","verb particle (個)"], ["活動","huódòng","activity"], ["了解","liǎojiě","to understand"], ["台灣","Táiwān","Taiwan"], ["文化","wénhuà","culture"], "。"],
         pinyin: "Wǒmen kěyǐ tòuguò zhè ge huódòng liǎojiě Táiwān wénhuà.", english: "Through this event, we can learn about Taiwanese culture." },
     ],
-    exercise: { tokens: [["他","tā","he"], ["透過","tòuguò","through",1], ["朋友","péngyǒu","friend"], ["找","zhǎo","to look for"], ["到","dào","to (a destination)"], ["工作","gōngzuò","to work; job"], "。"],
+    exercise: { tokens: [["他","tā","he"], ["透過","tòuguò","through",1], ["朋友","péngyǒu","friend"], ["找","zhǎo","to look for"], ["到","dào","to; until"], ["工作","gōngzuò","to work; job"], "。"],
       pinyin: "Tā tòuguò péngyǒu zhǎo dào gōngzuò.", english: "He found a job through a friend." },
   },
   "yishang-yixia-above-below": {
@@ -1340,7 +1340,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     pattern: ["Subject","簡直","Comparison"],
     rule: "簡直 means practically or simply. The speaker exaggerates on purpose to paint a vivid picture. Put it after the subject, before the verb or description: 那幾條龍簡直快飛起來了 (those dragons look practically ready to fly off). It often comes before 像, 就像, 是 or 就是: 簡直像個仙女一樣 (just like a fairy). 很 and 非常 only say how much. 簡直 shows the speaker's own strong reaction.",
     examples: [
-      { tokens: [["他","tā","he"], ["畫","huà","to draw"], ["的","de","possessive particle"], ["龍","lóng","dragon"], ["簡直","jiǎnzhí","simply",1], ["像","xiàng","to look like"], ["真","zhēn","real"], ["的","de","possessive particle"], ["一樣","yíyàng","same"], "。"],
+      { tokens: [["他","tā","he"], ["畫","huà","to draw"], ["的","de","possessive particle"], ["龍","lóng","dragon"], ["簡直","jiǎnzhí","simply",1], ["像","xiàng","to be like"], ["真","zhēn","real"], ["的","de","possessive particle"], ["一樣","yíyàng","same"], "。"],
         pinyin: "Tā huà de lóng jiǎnzhí xiàng zhēn de yíyàng.", english: "The dragon he painted looks practically real." },
       { tokens: [["今天","jīntiān","today"], ["熱","rè","hot"], ["得","de","complement particle"], ["簡直","jiǎnzhí","simply",1], ["受不了","shòubùliǎo","cannot bear"], "。"],
         pinyin: "Jīntiān rè de jiǎnzhí shòubùliǎo.", english: "It's so hot today it's simply unbearable." },
@@ -1370,9 +1370,9 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     pattern: ["Subject","同時","Verb phrase / Clause，同時（也）","Clause"],
     rule: "同時 has two uses: two things happen at the same time, or a second, equal point is added. For the same time, put it after the subject and before the verb: 我們同時完成了 (we finished at the same time). To add a point, start the second part with 同時, often with 也: 孔子是哲學方面的代表人物，同時也是華人最尊敬的老師. 一邊……一邊…… is one person doing two actions at once. 同時 also works for two people or two roles.",
     examples: [
-      { tokens: [["我們","wǒmen","we"], ["兩","liǎng","two"], ["個","ge","verb particle (個)"], ["人","rén","person"], ["同時","tóngshí","at the same time",1], ["到","dào","to (a destination)"], ["了","le","completion particle"], "。"],
+      { tokens: [["我們","wǒmen","we"], ["兩","liǎng","two"], ["個","ge","verb particle (個)"], ["人","rén","person"], ["同時","tóngshí","at the same time",1], ["到","dào","to; until"], ["了","le","completion particle"], "。"],
         pinyin: "Wǒmen liǎng ge rén tóngshí dào le.", english: "The two of us arrived at the same time." },
-      { tokens: [["他","tā","he"], ["在","zài","in the middle of"], ["工作","gōngzuò","to work; job"], "，", ["同時","tóngshí","at the same time",1], ["也","yě","also",1], ["在","zài","in the middle of"], ["念","niàn","to read aloud"], ["研究所","yánjiùsuǒ","graduate school"], "。"],
+      { tokens: [["他","tā","he"], ["在","zài","in the middle of"], ["工作","gōngzuò","to work; job"], "，", ["同時","tóngshí","at the same time",1], ["也","yě","also",1], ["在","zài","in the middle of"], ["念","niàn","to study; to read aloud"], ["研究所","yánjiùsuǒ","graduate school"], "。"],
         pinyin: "Tā zài gōngzuò, tóngshí yě zài niàn yánjiùsuǒ.", english: "He's working and, at the same time, doing a graduate degree." },
     ],
     exercise: { tokens: [["他們","tāmen","they"], ["同時","tóngshí","at the same time",1], ["笑","xiào","to smile"], ["了","le","completion particle"], "。"],
@@ -1402,7 +1402,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     examples: [
       { tokens: [["這裡","zhèlǐ","here"], ["交通","jiāotōng","transportation"], ["方便","fāngbiàn","convenient"], "，", ["東西","dōngxi","thing"], ["便宜","piányí","cheap"], "，", ["總而言之","zǒng'ér yánzhī","in a word",1], "，", ["很","hěn","very"], ["適合","shìhé","to suit"], ["居住","jūzhù","to live"], "。"],
         pinyin: "Zhèlǐ jiāotōng fāngbiàn, dōngxi piányí, zǒng'ér yánzhī, hěn shìhé jūzhù.", english: "Transportation here is convenient and things are cheap. In short, it's a great place to live." },
-      { tokens: [["總之","zǒngzhī","in short",1], "，", ["我們","wǒmen","we"], ["明天","míngtiān","tomorrow"], ["一定","yídìng","definitely"], ["得","děi","have to"], ["準時","zhǔnshí","on time"], ["到","dào","to (a destination)"], "。"],
+      { tokens: [["總之","zǒngzhī","in short",1], "，", ["我們","wǒmen","we"], ["明天","míngtiān","tomorrow"], ["一定","yídìng","definitely"], ["得","děi","have to"], ["準時","zhǔnshí","on time"], ["到","dào","to; until"], "。"],
         pinyin: "Zǒngzhī, wǒmen míngtiān yídìng děi zhǔnshí dào.", english: "In short, we must be on time tomorrow." },
     ],
     exercise: { tokens: [["總之","zǒngzhī","in short",1], "，", ["謝謝","xièxie","thank you"], ["大家","dàjiā","everyone"], "。"],
@@ -1445,7 +1445,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     pattern: ["由於","Cause，（因此）","Result"],
     rule: "由於 gives the cause, and 因此 gives the result. It means the same as 因為……，所以……, but sounds more formal. 由於 starts the first part. 因此 before the result can be left out: 由於這個都市規劃得不理想，商業活動增加後，交通就變得又擠又亂. 因為 can start either part, but if the cause comes second, write 是由於, not just 由於.",
     examples: [
-      { tokens: [["由於","yóuyú","due to",1], ["颱風","táifēng","typhoon"], ["快要","kuàiyào","about to"], ["來","lái","to come"], ["了","le","completion particle"], "，", ["因此","yīncǐ","therefore",1], ["比賽","bǐsài","to compete"], ["改","gǎi","to change"], ["到","dào","to (a destination)"], ["下","xià","next"], ["星期","xīngqí","week"], "。"],
+      { tokens: [["由於","yóuyú","due to",1], ["颱風","táifēng","typhoon"], ["快要","kuàiyào","about to"], ["來","lái","to come"], ["了","le","completion particle"], "，", ["因此","yīncǐ","therefore",1], ["比賽","bǐsài","to compete"], ["改","gǎi","to change"], ["到","dào","to; until"], ["下","xià","next"], ["星期","xīngqí","week"], "。"],
         pinyin: "Yóuyú táifēng kuàiyào lái le, yīncǐ bǐsài gǎi dào xià xīngqí.", english: "Because a typhoon is coming, the competition has moved to next week." },
       { tokens: [["由於","yóuyú","due to",1], ["他","tā","he"], ["很","hěn","very"], ["努力","nǔlì","to work hard"], "，", ["因此","yīncǐ","therefore",1], ["成績","chéngjī","grades"], ["進步","jìnbù","progress"], ["了","le","completion particle"], ["很","hěn","very"], ["多","duō","more"], "。"],
         pinyin: "Yóuyú tā hěn nǔlì, yīncǐ chéngjī jìnbù le hěn duō.", english: "Because he worked hard, his grades improved a lot." },

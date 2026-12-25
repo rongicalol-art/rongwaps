@@ -681,7 +681,8 @@ function build(
     if (!isName && !cards.has(piece.text) && chars.length > 2) syllables = overlayCardWords(piece.text, syllables);
     const fromCard = !isName && cards.has(piece.text);
     const oldSimp = simpAt ? simpAt.slice(start, start + chars.length).join('') : undefined;
-    const simplified = isName ? chars.map(simplifiedChar).join('') : simplifiedOf(piece.text, oldSimp);
+    // A name that is also a word card (義大利 → 意大利) takes the card's simplified form.
+    const simplified = isName && !cards.has(piece.text) ? chars.map(simplifiedChar).join('') : simplifiedOf(piece.text, oldSimp);
     // Proper nouns: names, a capital the old pinyin gave mid-sentence, or, where the old pinyin can't tell
     // (sentence start, no pinyin), a word the dictionary only knows as one (春節).
     const entries = dictionary.get(piece.text) ?? [];
@@ -979,7 +980,7 @@ if (args.includes('--vocab-examples')) {
     const lesson = Number(id.match(/^B\dL(\d+)/)?.[1]);
     if (ONLY_LESSON && lesson !== ONLY_LESSON) continue;
     // The card's own word stays one block, so it reads exactly as the card.
-    const whole = (wordOf.get(id) ?? []).filter((form) => example.chinese.includes(form));
+    const whole = (wordOf.get(id.replace(/-E\d\d$/, '')) ?? []).filter((form) => example.chinese.includes(form));
     // Cards keep both turns on one line ("A:… B:…"); the builder reads a label only at the start of a line.
     const turns = example.chinese.replace(/\s+(?=[A-D][:：])/g, '\n');
     const built = build(turns, example.pinyin ?? '', '', id, { whole, single: new Set() });

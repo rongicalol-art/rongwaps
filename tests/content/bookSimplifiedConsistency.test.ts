@@ -8,7 +8,7 @@ import { readJson } from '../acceptance_helpers';
  */
 const REDONE = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
 /** Traditional characters that genuinely have more than one simplified form. */
-const ONE_TO_MANY = new Set(['著', '乾', '藉', '瞭', '覆', '餘', '麼', '幹', '徵', '於', '甚', '畫']);
+const ONE_TO_MANY = new Set(['著', '乾', '藉', '瞭', '覆', '餘', '麼', '幹', '徵', '於', '甚', '畫', '像', '義']); // 想像 → 想象, 義大利 → 意大利
 
 function pairs(value: unknown, out: [string, string][] = []): [string, string][] {
   if (Array.isArray(value)) value.forEach((entry) => pairs(entry, out));
@@ -45,7 +45,7 @@ test('simplified is consistent within each Book 2 and Book 3 lesson', () => {
   assert.deepEqual(problems, []);
 });
 
-test('Book 2 simplified writes 你 for 妳 and converts the book\'s own words (义大利, 想像)', () => {
+test('Book 2 simplified writes 你 for 妳 and follows the book\'s own simplified pages (意大利, 想象)', () => {
   const problems: string[] = [];
   const texts = [
     ...pairs(readJson('content/readings/book-2.json')),
@@ -53,8 +53,8 @@ test('Book 2 simplified writes 你 for 妳 and converts the book\'s own words (�
   ];
   for (const [traditional, simplified] of texts) {
     if (simplified.includes('妳')) problems.push(`妳 in simplified: ${simplified.slice(0, 30)}`);
-    if (traditional.includes('義大利') && simplified.includes('意大利')) problems.push(`意大利: ${simplified.slice(0, 30)}`);
-    if (traditional.includes('想像') && simplified.includes('想象')) problems.push(`想象: ${simplified.slice(0, 30)}`);
+    if (traditional.includes('義大利') && !simplified.includes('意大利')) problems.push(`義大利 is not 意大利: ${simplified.slice(0, 30)}`);
+    if (traditional.includes('想像') && !simplified.includes('想象')) problems.push(`想像 is not 想象: ${simplified.slice(0, 30)}`);
   }
   assert.deepEqual(problems, []);
 });

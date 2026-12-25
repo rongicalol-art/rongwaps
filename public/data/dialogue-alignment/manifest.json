@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "610a9a9ce9eb3b5c",
-  "generatedAt": "2026-12-22T05:20:49.547Z",
+  "version": "a1d1b5217f5546e0",
+  "generatedAt": "2026-12-25T15:21:56.231Z",
   "totalCount": 112,
   "books": [
     {
@@ -15,15 +15,15 @@
       "bookId": 2,
       "count": 32,
       "path": "/data/dialogue-alignment/book-2.json",
-      "sha256": "7d54f59b148b5e9d240a4f82ba653ae94af029d7dc50e114e3efd6c8551226b6",
-      "bytes": 1031370
+      "sha256": "cc799da7264fb82f713fc97d50ee94c7d4e992aa120dc55cefe7e779b8fe1219",
+      "bytes": 1038069
     },
     {
       "bookId": 3,
       "count": 32,
       "path": "/data/dialogue-alignment/book-3.json",
-      "sha256": "610a9a9ce9eb3b5c3bbc57f800d87ff823139aaba2a03838073d8791eb860c99",
-      "bytes": 1386073
+      "sha256": "a1d1b5217f5546e0505539a71cca88c86f3084e6d825aadf7f655d49a81573a4",
+      "bytes": 1386111
     }
   ]
 }

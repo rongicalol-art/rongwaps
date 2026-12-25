@@ -245,7 +245,7 @@
           "text": {
             "traditional": "這種味道我不討厭。其實我什麼小吃都想試試，特別是炸雞排，聽說又大又好吃。",
             "simplified": "这种味道我不讨厌。其实我什么小吃都想试试，特别是炸鸡排，听说又大又好吃。",
-            "pinyin": "Zhè zhǒng wèidào wǒ bù tǎoyàn. Qíshí wǒ shénme xiǎochī dōu xiǎng shì shì, tèbié shì zhá jī pái, tīngshuō yòu dà yòu hǎochī.",
+            "pinyin": "Zhè zhǒng wèidào wǒ bù tǎoyàn. Qíshí wǒ shénme xiǎochī dōu xiǎng shìshi, tèbié shì zhá jī pái, tīngshuō yòu dà yòu hǎochī.",
             "english": "I don't dislike this smell. Actually, I want to try every snack, especially the fried chicken cutlet. I heard it's big and delicious."
           }
         },
@@ -1348,7 +1348,7 @@
                       "id": "b2l04g2-s1-r1-c1w1",
                       "traditional": "李先生",
                       "simplified": "李先生",
-                      "pinyin": "Lǐ xiānsheng",
+                      "pinyin": "Lǐ xiānshēng",
                       "meaning": "Mr. Li"
                     }
                   ],
@@ -1439,7 +1439,7 @@
                       "id": "b2l04g2-s2-r1-c2w1",
                       "traditional": "找不到",
                       "simplified": "找不到",
-                      "pinyin": "zhǎo bu dào",
+                      "pinyin": "zhǎo bú dào",
                       "meaning": "cannot find"
                     }
                   ],
@@ -1459,20 +1459,34 @@
                 "columns": [
                   [
                     {
-                      "id": "b2l04g2-s2-r2-c1w1",
-                      "traditional": "到處都",
-                      "simplified": "到处都",
-                      "pinyin": "dàochù dōu",
-                      "meaning": "everywhere"
+                      "id": "b2l04g2-s2-r2-c1-w1",
+                      "traditional": "你",
+                      "simplified": "你",
+                      "pinyin": "nǐ",
+                      "meaning": ""
                     }
                   ],
                   [
                     {
-                      "id": "b2l04g2-s2-r2-c2w1",
+                      "id": "b2l04g2-s2-r2-c2-w1",
+                      "traditional": "到處",
+                      "simplified": "到处",
+                      "pinyin": "dàochù",
+                      "meaning": ""
+                    },
+                    {
+                      "id": "b2l04g2-s2-r2-c2-w2",
+                      "traditional": "都",
+                      "simplified": "都",
+                      "pinyin": "dōu",
+                      "meaning": ""
+                    },
+                    {
+                      "id": "b2l04g2-s2-r2-c2-w3",
                       "traditional": "吃得到",
                       "simplified": "吃得到",
                       "pinyin": "chī de dào",
-                      "meaning": "can get to eat"
+                      "meaning": ""
                     }
                   ],
                   [
@@ -2557,7 +2571,7 @@
         "titleEnglish": "越來越……: more and more",
         "learnerPromise": "Say that something changes more and more over time.",
         "explanation": "The “越來越……” pattern is used to express the level of changes or the amount increasing or decreasing with time. It also includes “S+越來越+Vs / Vst+O / Vaux+V+O.”",
-        "pattern": "Subject + 越來越 + Verb / Adjective",
+        "pattern": "Subject + 越來越 + Adjective / State verb (+ Object)",
         "patternColumns": [
           "Subject",
           "越來越",
@@ -2967,23 +2981,9 @@
               [
                 {
                   "id": "b2l04g6-r1-c1-w1",
-                  "traditional": "那",
-                  "simplified": "那",
-                  "pinyin": "nà",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l04g6-r1-c1-w2",
-                  "traditional": "件",
-                  "simplified": "件",
-                  "pinyin": "jiàn",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l04g6-r1-c1-w3",
-                  "traditional": "衣服",
-                  "simplified": "衣服",
-                  "pinyin": "yīfu",
+                  "traditional": "我",
+                  "simplified": "我",
+                  "pinyin": "wǒ",
                   "meaning": ""
                 }
               ],
@@ -2997,9 +2997,9 @@
                 },
                 {
                   "id": "b2l04g6-r1-c2-w2",
-                  "traditional": "得",
-                  "simplified": "得",
-                  "pinyin": "de",
+                  "traditional": "不",
+                  "simplified": "不",
+                  "pinyin": "bù",
                   "meaning": ""
                 },
                 {
@@ -3007,6 +3007,27 @@
                   "traditional": "起",
                   "simplified": "起",
                   "pinyin": "qǐ",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l04g6-r1-c2-w4",
+                  "traditional": "那",
+                  "simplified": "那",
+                  "pinyin": "nà",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l04g6-r1-c2-w5",
+                  "traditional": "件",
+                  "simplified": "件",
+                  "pinyin": "jiàn",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l04g6-r1-c2-w6",
+                  "traditional": "衣服",
+                  "simplified": "衣服",
+                  "pinyin": "yīfu",
                   "meaning": ""
                 }
               ]
@@ -3051,6 +3072,13 @@
                   "traditional": "看不起",
                   "simplified": "看不起",
                   "pinyin": "kànbùqǐ",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l04g6-r2-c2-w2",
+                  "traditional": "醫生",
+                  "simplified": "医生",
+                  "pinyin": "yīshēng",
                   "meaning": ""
                 }
               ]
@@ -3458,7 +3486,7 @@
         "audioReference": "04-3",
         "titleTraditional": "V飽：V飽了／沒V飽／V得飽／V不飽",
         "titleSimplified": "V饱：V饱了／没V饱／V得饱／V不饱",
-        "titleEnglish": "V飽: full after eating or sleeping",
+        "titleEnglish": "V飽: full, or having had enough",
         "learnerPromise": "Say whether you got enough to eat or enough sleep.",
         "explanation": "The resultative complement “飽” implies that the subject feels fully satisfied or has enough. Thus, “飽” often comes after “吃 (eat)” and “睡 (sleep)”. The “V得飽/V不飽” pattern indicates whether something is potentially enough to satisfy the subject, while the “V飽了” and “沒V飽” patterns indicates whether the subject feels fully satisfied at last or not.",
         "pattern": "Verb + 飽 (result) / Verb + 得 / 不 + 飽 (potential)",

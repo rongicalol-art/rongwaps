@@ -92,10 +92,10 @@ export function extractWordVariants(front: string, traditional?: string, simplif
 
 /**
  * True when the sentence uses the word: it contains one of the expanded forms,
- * or — for separable verb-object cards (`pos` = `V-sep`, e.g. 找錢, 放假) — the
- * verb and the object appear in order, as in 找您七百八十五塊錢 and 放四天假.
- * The split form is only tried for V-sep cards, so ordinary words keep exact
- * block matching.
+ * or — for separable verb-object cards (`pos` has `-sep`: V-sep 找錢, Vs-sep 傷心,
+ * Vp-sep 發財) — the verb and the object appear in order, as in 找您七百八十五塊錢
+ * and 放四天假. The split form is only tried for those cards, so ordinary words
+ * keep exact block matching.
  */
 export function sentenceMatchesForms(
   sentence: string | undefined,
@@ -104,7 +104,7 @@ export function sentenceMatchesForms(
 ): boolean {
   if (!sentence) return false;
   if (forms.some((form) => form && sentence.includes(form))) return true;
-  if (pos !== 'V-sep') return false;
+  if (!pos?.includes('-sep')) return false;
   return forms.some((form) => {
     if (form.length < 2) return false;
     const verb = form.slice(0, 1);
@@ -112,4 +112,24 @@ export function sentenceMatchesForms(
     const verbIndex = sentence.indexOf(verb);
     return verbIndex !== -1 && sentence.indexOf(object, verbIndex + verb.length) !== -1;
   });
+}
+
+/**
+ * Where a separable word stands when the sentence splits it: [start, end] of the verb and of the object in
+ * 媽媽生他的氣. The closest pair wins (救護車要救人一命: the second 救). Empty when no form is split here.
+ */
+export function splitWordRanges(sentence: string, forms: readonly string[]): Array<[number, number]> {
+  let best: Array<[number, number]> = [];
+  let gap = Infinity;
+  for (const form of forms) {
+    const [verb, object] = [form.slice(0, 1), form.slice(1)];
+    if (!object) continue;
+    for (let at = sentence.indexOf(object); at !== -1; at = sentence.indexOf(object, at + 1)) {
+      const verbAt = at > 0 ? sentence.lastIndexOf(verb, at - 1) : -1;
+      if (verbAt === -1 || at - verbAt >= gap) continue;
+      gap = at - verbAt;
+      best = [[verbAt, verbAt + 1], [at, at + object.length]];
+    }
+  }
+  return best;
 }

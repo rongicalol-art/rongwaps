@@ -11,9 +11,15 @@ import { calculateTooltipPlacement, type TooltipPlacement } from '../../utils/br
 import { AppIcon } from './AppIcon';
 import type { WordSyllable } from '../../utils/pinyin/pinyinTones';
 import { splitDialogueTurns } from '../../utils/lesson/dialogueTurns';
+import { splitWordRanges } from '../../utils/vocabulary/wordForms';
 
 /** Punctuation that must stay on the same line as the word before it. */
 const CLOSING_MARK = /^[，。、；：？！」』）,.;:?!)]+$/;
+/** The end of a clause or sentence, with any closing quote after the mark. 、 lists things inside a clause (碗筷、刀叉), so it is none. */
+const CLAUSE_END = /[，；：。？！,;?!][」』）)]*$/;
+/** Characters that fit on a phone's flashcard line: beside the play button (first line), and on the lines below it. */
+const FIRST_LINE = 12;
+const FULL_LINE = 15;
 
 export interface SmartSentenceProps {
   text: string;
@@ -26,7 +32,10 @@ export interface SmartSentenceProps {
   wordClassName?: string;
   /** One syllable per character of `text` (see alignWordSyllables): each hanzi shows its pinyin above it. */
   syllables?: (WordSyllable | null)[] | null;
-  /** Course examples: each "A："/"B：" turn on its own line with a hanging label, and long lines wrap at the commas. */
+  /**
+   * Course examples: each "A："/"B：" turn on its own line with a hanging label, and long lines wrap at the commas.
+   * An example always uses its word, so a word the sentence splits (生他的氣) is highlighted in its two parts.
+   */
   exampleLayout?: boolean;
 }
 
@@ -36,7 +45,7 @@ interface HighlightRange {
   className?: string;
 }
 
-function findHighlightRanges(text: string, highlightTerms: string[], highlightClassName?: (term: string) => string): HighlightRange[] {
+function findHighlightRanges(text: string, highlightTerms: string[], highlightClassName: ((term: string) => string) | undefined, splitWords: boolean): HighlightRange[] {
   const terms = Array.from(new Set(highlightTerms.filter(Boolean)))
     .sort((a, b) => b.length - a.length);
   const ranges: HighlightRange[] = [];
@@ -49,6 +58,7 @@ function findHighlightRanges(text: string, highlightTerms: string[], highlightCl
     }
   });
 
+  if (ranges.length === 0 && splitWords) return splitWordRanges(text, terms).map(([start, end]) => ({ start, end }));
   return ranges;
 }
 
@@ -104,15 +114,19 @@ export function SmartSentence({
   syllables,
   exampleLayout = false,
 }: SmartSentenceProps) {
-  const authoredWords = useMemo(() => tokens.map(token =>
+  // An example's own word (豆花) is one word in it, however the browser would cut the line.
+  const authoredWords = useMemo(() => [...tokens.map(token =>
     characterPreference === 'simplified' && token.simplified ? token.simplified : token.traditional,
-  ), [tokens, characterPreference]);
+  ), ...(exampleLayout ? highlightTerms : [])], [tokens, characterPreference, exampleLayout, highlightTerms]);
   const displaySegments = useSentenceSegments(text, authoredWords);
   const { hoveredWord, activeWordKey, enter, leave, keepOpen, closeTooltip } = useSentenceWordHover();
   const activePlayAudio = sentenceLookupHandlers.playAudio;
   const reduceMotion = useReducedMotion();
   const turns = useMemo(() => (exampleLayout ? splitDialogueTurns(text) : null), [exampleLayout, text]);
-  const highlightRanges = useMemo(() => findHighlightRanges(text, highlightTerms, highlightClassName), [highlightTerms, text, highlightClassName]);
+  const highlightRanges = useMemo(
+    () => findHighlightRanges(text, highlightTerms, highlightClassName, exampleLayout),
+    [highlightTerms, text, highlightClassName, exampleLayout],
+  );
   useEffect(() => { closeTooltip(); }, [text, characterPreference, closeTooltip]);
   const contextFor = (word: string) => tokens.find(token => (
     characterPreference === 'simplified' && token.simplified ? token.simplified : token.traditional
@@ -164,19 +178,31 @@ export function SmartSentence({
     );
   };
 
-  // Wrap at clause punctuation: a clause moves to the next line whole (comma attached), so punctuation never starts a line.
+  // Closing marks never start a line: they ride with the word before them.
+  const renderGlued = (segments: typeof displaySegments) => segments.map((seg, i) => {
+    if (i > 0 && CLOSING_MARK.test(seg.segment)) return null;
+    let end = i + 1;
+    while (end < segments.length && CLOSING_MARK.test(segments[end].segment)) end += 1;
+    return end > i + 1
+      ? <span key={`glue-${seg.index}`} className="whitespace-nowrap">{segments.slice(i, end).map((part) => renderSegment(part, displaySegments.indexOf(part)))}</span>
+      : renderSegment(seg, displaySegments.indexOf(seg));
+  });
+
+  // Wrap at clause punctuation: a clause moves to the next line whole. A long one flows like plain text, so it can
+  // share a phone's line with the play button instead of leaving the button on a line of its own.
   const renderRange = (start: number, end: number) => {
     const clauses: (typeof displaySegments)[] = [[]];
     displaySegments.forEach((seg) => {
       if (seg.index < start || seg.index >= end) return;
-      clauses.at(-1)!.push(seg);
-      if (/[，、；：,;]/.test(seg.segment.at(-1) ?? '')) clauses.push([]);
+      const clause = clauses.at(-1)!;
+      const ended = CLAUSE_END.test(clause.map((part) => part.segment).join(''));
+      if (ended && !CLOSING_MARK.test(seg.segment)) clauses.push([seg]); else clause.push(seg);
     });
-    return clauses.filter((c) => c.length > 0).map((clause, i) => (
-      <span key={i} className="inline-block max-w-full">
-        {clause.map((seg) => renderSegment(seg, displaySegments.indexOf(seg)))}
-      </span>
-    ));
+    return clauses.filter((c) => c.length > 0).map((clause, i) => {
+      const last = clause.at(-1)!;
+      const fits = last.index + last.segment.length - clause[0].index <= (clause[0].index === 0 ? FIRST_LINE : FULL_LINE);
+      return <span key={i} className={fits ? 'inline-block max-w-full' : undefined}>{renderGlued(clause)}</span>;
+    });
   };
 
   return (
@@ -207,15 +233,7 @@ export function SmartSentence({
               </span>
             );
           })
-        : displaySegments.map((seg, i) => {
-            // Closing marks never start a line: they ride with the word before them.
-            if (i > 0 && CLOSING_MARK.test(seg.segment)) return null;
-            let end = i + 1;
-            while (end < displaySegments.length && CLOSING_MARK.test(displaySegments[end].segment)) end += 1;
-            return end > i + 1
-              ? <span key={`glue-${i}`} className="whitespace-nowrap">{displaySegments.slice(i, end).map((part, at) => renderSegment(part, i + at))}</span>
-              : renderSegment(seg, i);
-          })}
+        : renderGlued(displaySegments)}
 
       {hoveredWord && typeof document !== 'undefined' && (
         <SentenceWordTooltipPortal

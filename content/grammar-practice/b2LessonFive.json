@@ -2111,11 +2111,6 @@
           {
             "traditional": "去",
             "pinyin": "qù"
-          },
-          {
-            "traditional": "風",
-            "simplified": "风",
-            "pinyin": "fēng"
           }
         ],
         "repairs": [
@@ -2127,15 +2122,6 @@
               "去"
             ],
             "note": "An action that begins takes 起…來, never 起…去."
-          },
-          {
-            "placed": [
-              "風"
-            ],
-            "mark": [
-              "風"
-            ],
-            "note": "Wind is not said with 下. What \"falls\" from the sky here is rain: 下起雨來."
           }
         ],
         "fallbackRepair": "雨 goes between 起 and 來: 下起雨來.",
@@ -2752,7 +2738,7 @@
             "mark": [
               "三天"
             ],
-            "note": "Tuesday, Thursday, Saturday: that is once every two days."
+            "note": "Tuesday, Thursday, Saturday: that is about every two days."
           }
         ],
         "fallbackRepair": "每 + the length of time, then 就, then the verb, then 一次.",

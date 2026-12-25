@@ -67,7 +67,7 @@
           "text": {
             "traditional": "我聽過孔子，可是知道的不多。",
             "simplified": "我听过孔子，可是知道的不多。",
-            "pinyin": "Wǒ tīng guo Kǒngzǐ, kěshì zhīdào de bù duō.",
+            "pinyin": "Wǒ tīng guò Kǒngzǐ, kěshì zhīdào de bù duō.",
             "english": "I've heard about Confucius, but I don't know much about him."
           }
         },
@@ -218,7 +218,7 @@
             "traditional": "不對！不對！早上太陽剛出來的時候離我們比較近，因為太陽比較大；中午的時候比較遠，因為太陽比較小。",
             "simplified": "不对！不对！早上太阳刚出来的时候离我们比较近，因为太阳比较大；中午的时候比较远，因为太阳比较小。",
             "pinyin": "Bú duì! Bú duì! Zǎoshàng tàiyáng gāng chūlái de shíhòu lí wǒmen bǐjiào jìn, yīnwèi tàiyáng bǐjiào dà; zhōngwǔ de shíhòu bǐjiào yuǎn, yīnwèi tàiyáng bǐjiào xiǎo.",
-            "english": "Wrong! Wrong! It is closer to us when it just rises from the east in the morning, because it's bigger then. At noon it's farther because it's smaller."
+            "english": "Wrong! Wrong! It is closer to us when it just comes up in the morning, because it's bigger then. At noon it's farther because it's smaller."
           }
         },
         {
@@ -815,7 +815,7 @@
         "titleTraditional": "V（+了）+ 一 + M",
         "titleEnglish": "Counting Actions: V + 一 + M",
         "learnerPromise": "Count an action with a measure word such as 拳, 眼, or 口.",
-        "pattern": "V（+了）+ 一 + M",
+        "pattern": "V（+了）(+ Object) + 一 + M",
         "patternColumns": [],
         "patternRows": [],
         "explanation": "The measure word in this pattern, referred to as MV, “Measure word for verbs”, is used to indicate the unit of times of actions, such as “眼”, “腳”, “拳(quán, fist)”, “口”, “次”, “遍”, etc.",
@@ -1922,7 +1922,7 @@
           "text": {
             "traditional": "孔子曾經和學生們去過很多國家，讓大家了解他的政治理想。雖然辛苦，可是這是他的選擇，因為他一輩子就是希望有君王能接受他的建議，用他的方法來管理國家。誰知道過了十三年，也等待了十三年，都沒有任何一位君王信他的話、明白他的想法。最後，孔子不得不回到自己的國家。那個時候，他已經六十八歲了。",
             "simplified": "孔子曾经和学生们去过很多国家，让大家了解他的政治理想。虽然辛苦，可是这是他的选择，因为他一辈子就是希望有君王能接受他的建议，用他的方法来管理国家。谁知道过了十三年，也等待了十三年，都没有任何一位君王信他的话、明白他的想法。最后，孔子不得不回到自己的国家。那个时候，他已经六十八岁了。",
-            "pinyin": "Kǒngzǐ céngjīng hé xuéshēng men qù guo hěn duō guójiā, ràng dàjiā liǎojiě tā de zhèngzhì lǐxiǎng. Suīrán xīnkǔ, kěshì zhè shì tā de xuǎnzé, yīnwèi tā yíbèizi jiùshì xīwàng yǒu jūnwáng néng jiēshòu tā de jiànyì, yòng tā de fāngfǎ lái guǎnlǐ guójiā. Shéi zhīdào guò le shísān nián, yě děngdài le shísān nián, dōu méiyǒu rènhé yí wèi jūnwáng xìn tā de huà, míngbái tā de xiǎngfǎ. Zuìhòu, Kǒngzǐ bùdébù huídào zìjǐ de guójiā. Nàge shíhòu, tā yǐjīng liùshíbā suì le.",
+            "pinyin": "Kǒngzǐ céngjīng hé xuéshēng men qù guò hěn duō guójiā, ràng dàjiā liǎojiě tā de zhèngzhì lǐxiǎng. Suīrán xīnkǔ, kěshì zhè shì tā de xuǎnzé, yīnwèi tā yíbèizi jiùshì xīwàng yǒu jūnwáng néng jiēshòu tā de jiànyì, yòng tā de fāngfǎ lái guǎnlǐ guójiā. Shéi zhīdào guò le shísān nián, yě děngdài le shísān nián, dōu méiyǒu rènhé yí wèi jūnwáng xìn tā de huà, míngbái tā de xiǎngfǎ. Zuìhòu, Kǒngzǐ bùdébù huídào zìjǐ de guójiā. Nàge shíhòu, tā yǐjīng liùshíbā suì le.",
             "english": "Confucius had taken his students to many different countries, so that everyone could understand his political ideals. It was tough, but that was his choice, because throughout his life, he always hoped there would be a king who could take his advice and rule the country with his methods. Nobody had expected that after 13 years, and he had also been waiting for 13 years, none of the kings believed him and understood his thoughts. At last, Confucius had no choice but to return to his own country. At that time, he was already 68 years old."
           }
         },
@@ -1932,7 +1932,7 @@
           "text": {
             "traditional": "中國古代的思想很保守，有錢、有背景的人才可以去學校讀書，一般人是沒辦法的。可是對孔子來說，不管年紀大或是小、笨或是聰明、有錢或是沒有錢，只要想學習，他都願意教他們，讓大家都有念書和學習的機會。孔子也認為，必須先看學生的個性、表現和程度等等，再用不同的方法來教他們做人做事的道理。這樣，學生才能學得好、學得快。",
             "simplified": "中国古代的思想很保守，有钱、有背景的人才可以去学校读书，一般人是没办法的。可是对孔子来说，不管年纪大或是小、笨或是聪明、有钱或是没有钱，只要想学习，他都愿意教他们，让大家都有念书和学习的机会。孔子也认为，必须先看学生的个性、表现和程度等等，再用不同的方法来教他们做人做事的道理。这样，学生才能学得好、学得快。",
-            "pinyin": "Zhōngguó gǔdài de sīxiǎng hěn bǎoshǒu, yǒu qián, yǒu bèijǐng de rén cái kěyǐ qù xuéxiào dúshū, yìbān rén shì méibànfǎ de. Kěshì duì Kǒngzǐ lái shuō, bùguǎn niánjì dà huòshì xiǎo, bèn huòshì cōngmíng, yǒu qián huòshì méiyǒu qián, zhǐyào xiǎng xuéxí, tā dōu yuànyì jiāo tāmen, ràng dàjiā dōu yǒu niànshū hé xuéxí de jīhuì. Kǒngzǐ yě rènwéi, bìxū xiān kàn xuéshēng de gèxìng, biǎoxiàn hé chéngdù děngděng, zài yòng bùtóng de fāngfǎ lái jiāo tāmen zuòrénzuòshì de dàolǐ. Zhèyàng, xuéshēng cáinéng xué de hǎo, xué de kuài.",
+            "pinyin": "Zhōngguó gǔdài de sīxiǎng hěn bǎoshǒu, yǒu qián, yǒu bèijǐng de rén cái kěyǐ qù xuéxiào dúshū, yìbān rén shì méibànfǎ de. Kěshì duì Kǒngzǐ lái shuō, bùguǎn niánjì dà huòshì xiǎo, bèn huòshì cōngmíng, yǒu qián huòshì méiyǒu qián, zhǐyào xiǎng xuéxí, tā dōu yuànyì jiāo tāmen, ràng dàjiā dōu yǒu niànshū hé xuéxí de jīhuì. Kǒngzǐ yě rènwéi, bìxū xiān kàn xuéshēng de gèxìng, biǎoxiàn hé chéngdù děngděng, zài yòng bùtóng de fāngfǎ lái jiāo tāmen zuòrénzuòshì de dàolǐ. Zhèyàng, xuéshēng cái néng xué de hǎo, xué de kuài.",
             "english": "The thoughts in ancient China were very conservative. The rich and people with a privileged background could go to school while ordinary people were not allowed to. But for Confucius, no matter how old or young, stupid or clever, rich or poor, as long as they want to learn, he is willing to teach them, so that everyone has the opportunity to study and learn. Confucius also believes that we have to first identify students' personalities, performances and levels, and so on, and then use different methods to teach them the truth of conducting oneself and doing things. In this way, students can learn well and learn quickly."
           }
         },
@@ -1940,9 +1940,9 @@
           "id": "b2l15d2-l4",
           "speaker": "旁白",
           "text": {
-            "traditional": "孔子用他的教育方法成功地教育了不少學生，他的政治、哲學思想不但影響了中國歷史和文化，而且也影響了日本、韓國、越南等國家。所以從以前到現在，大家都認為孔子是中國最偉大的老師。",
-            "simplified": "孔子用他的教育方法成功地教育了不少学生，他的政治、哲学思想不但影响了中国历史和文化，而且也影响了日本、韩国、越南等国家。所以从以前到现在，大家都认为孔子是中国最伟大的老师。",
-            "pinyin": "Kǒngzǐ yòng tā de jiàoyù fāngfǎ chénggōng de jiàoyù le bùshǎo xuéshēng, tā de zhèngzhì, zhéxué sīxiǎng búdàn yǐngxiǎng le Zhōngguó lìshǐ hé wénhuà, érqiě yě yǐngxiǎng le Rìběn, Hánguó, Yuènán děng guójiā. Suǒyǐ cóng yǐqián dào xiànzài, dàjiā dōu rènwéi Kǒngzǐ shì Zhōngguó zuì wěidà de lǎoshī.",
+            "traditional": "孔子用他的教育方法成功地教育了不少學生，他的政治、哲學思想不但影響了中國的歷史和文化，而且也影響了日本、韓國、越南等國家。所以從以前到現在，大家都認為孔子是中國最偉大的老師。",
+            "simplified": "孔子用他的教育方法成功地教育了不少学生，他的政治、哲学思想不但影响了中国的历史和文化，而且也影响了日本、韩国、越南等国家。所以从以前到现在，大家都认为孔子是中国最伟大的老师。",
+            "pinyin": "Kǒngzǐ yòng tā de jiàoyù fāngfǎ chénggōng de jiàoyù le bùshǎo xuéshēng, tā de zhèngzhì, zhéxué sīxiǎng búdàn yǐngxiǎng le Zhōngguó de lìshǐ hé wénhuà, érqiě yě yǐngxiǎng le Rìběn, Hánguó, Yuènán děng guójiā. Suǒyǐ cóng yǐqián dào xiànzài, dàjiā dōu rènwéi Kǒngzǐ shì Zhōngguó zuì wěidà de lǎoshī.",
             "english": "Confucius successfully educated many students with his educational methods. His political and philosophical thoughts not only affected the history and culture of China, but also affected countries such as Japan, South Korea, Vietnam, etc. So from the past to the present, everyone thinks that Confucius is the greatest teacher of China."
           }
         }
@@ -2006,27 +2006,34 @@
                 },
                 {
                   "id": "b2l15-g05-p351-ex1-w4",
-                  "traditional": "早就",
-                  "simplified": "早就",
-                  "pinyin": "zǎo jiù",
+                  "traditional": "早",
+                  "simplified": "早",
+                  "pinyin": "zǎo",
                   "meaning": ""
                 },
                 {
                   "id": "b2l15-g05-p351-ex1-w5",
+                  "traditional": "就",
+                  "simplified": "就",
+                  "pinyin": "jiù",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l15-g05-p351-ex1-w6",
                   "traditional": "出門",
                   "simplified": "出门",
                   "pinyin": "chūmén",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w6",
+                  "id": "b2l15-g05-p351-ex1-w7",
                   "traditional": "了",
                   "simplified": "了",
                   "pinyin": "le",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w7",
+                  "id": "b2l15-g05-p351-ex1-w8",
                   "traditional": "嗎",
                   "simplified": "吗",
                   "pinyin": "ma",
@@ -2034,21 +2041,21 @@
                   "suffix": "？"
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w8",
+                  "id": "b2l15-g05-p351-ex1-w9",
                   "traditional": "為什麼",
                   "simplified": "为什么",
                   "pinyin": "wèishénme",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w9",
+                  "id": "b2l15-g05-p351-ex1-w10",
                   "traditional": "遲到",
                   "simplified": "迟到",
                   "pinyin": "chídào",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w10",
+                  "id": "b2l15-g05-p351-ex1-w11",
                   "traditional": "了",
                   "simplified": "了",
                   "pinyin": "le",
@@ -2056,7 +2063,7 @@
                   "suffix": "？"
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w11",
+                  "id": "b2l15-g05-p351-ex1-w12",
                   "traditional": "我",
                   "simplified": "我",
                   "pinyin": "wǒ",
@@ -2064,35 +2071,35 @@
                   "prefix": "B："
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w12",
+                  "id": "b2l15-g05-p351-ex1-w13",
                   "traditional": "七",
                   "simplified": "七",
                   "pinyin": "qī",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w13",
+                  "id": "b2l15-g05-p351-ex1-w14",
                   "traditional": "點",
                   "simplified": "点",
                   "pinyin": "diǎn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w14",
+                  "id": "b2l15-g05-p351-ex1-w15",
                   "traditional": "就",
                   "simplified": "就",
                   "pinyin": "jiù",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w15",
+                  "id": "b2l15-g05-p351-ex1-w16",
                   "traditional": "出門",
                   "simplified": "出门",
                   "pinyin": "chūmén",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w16",
+                  "id": "b2l15-g05-p351-ex1-w17",
                   "traditional": "了",
                   "simplified": "了",
                   "pinyin": "le",
@@ -2100,42 +2107,42 @@
                   "suffix": "，"
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w17",
+                  "id": "b2l15-g05-p351-ex1-w18",
                   "traditional": "誰",
                   "simplified": "谁",
                   "pinyin": "shéi",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w18",
+                  "id": "b2l15-g05-p351-ex1-w19",
                   "traditional": "知道",
                   "simplified": "知道",
                   "pinyin": "zhīdào",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w19",
+                  "id": "b2l15-g05-p351-ex1-w20",
                   "traditional": "路上",
                   "simplified": "路上",
                   "pinyin": "lùshang",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w20",
+                  "id": "b2l15-g05-p351-ex1-w21",
                   "traditional": "車",
                   "simplified": "车",
                   "pinyin": "chē",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w21",
+                  "id": "b2l15-g05-p351-ex1-w22",
                   "traditional": "那麼",
                   "simplified": "那么",
                   "pinyin": "nàme",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l15-g05-p351-ex1-w22",
+                  "id": "b2l15-g05-p351-ex1-w23",
                   "traditional": "多",
                   "simplified": "多",
                   "pinyin": "duō",

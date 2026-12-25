@@ -123,7 +123,7 @@ export const PAGES: Readonly<Record<number, LessonPageData>> = {
       ["Vs得不得了 / Vs極了: extreme degree","Vs得不得了／Vs極了"],
       ["越來越……: more and more","越來越……"],
       ["V起: can or cannot afford","V起：V得起／V不起"],
-      ["V飽: full after eating or sleeping","V飽：V飽了／沒V飽／V得飽／V不飽"],
+      ["V飽: full, or having had enough","V飽：V飽了／沒V飽／V得飽／V不飽"],
       ["對……有（沒）興趣: to be interested in","S+對NP/VP(+Adv)+有/沒（有）興趣"],
     ],
   },
@@ -229,7 +229,7 @@ export const PAGES: Readonly<Record<number, LessonPageData>> = {
     lines: [
       [["你","nǐ","you","B1L00-1-03-a4c8ecf72b8d.mp3"], ["為什麼","wèishénme","why","B1L08-1-11-ad7b9a6f162e.mp3"], ["買","mǎi","to buy","B1L03-1-01-38aaeb554f14.mp3"], ["這麼","zhème/nàme","so (this much)","B1L14-2-14-7f48125ecb85.mp3"], ["多","duō","many; much","B1L04-1-15-1a7444bf7b7e.mp3"], ["豆漿","dòujiāng","soy milk","B2L08-1-03-8c02219f78cb.mp3"], "？"],
       [["為了","wèile","in order to","B2L08-1-28-69283a8fe38d.mp3"], ["得到","dédào","to get","B2L08-1-13-1f8332ac6067.mp3"], ["史努比","Shǐnǔbǐ","Snoopy","B2L08-1-38-fd491dfe4a38.mp3"], ["的","de","possessive particle","B1L02-2-07-88806bd64291.mp3"], ["貼紙","tiēzhǐ","sticker","B2L08-1-01-7ff6759ea30f.mp3"], "！"],
-      [["貼紙","tiēzhǐ","sticker","B2L08-1-01-7ff6759ea30f.mp3"], ["滿","mǎn","full (capacity)","B2L08-1-11-d35f9f9cd855.mp3"], "十", ["張","zhāng","measure word (tables, chairs)","B1L05-2-12-e19594f5de45.mp3"], "，", ["可以","kěyǐ","can; may","B1L06-2-14-8f0310fdbdab.mp3"], ["換","huàn","to change; exchange","B1L16-2-08-9718b172503d.mp3"], ["什麼","shénme","what","B1L01-2-01-6470d8b83220.mp3"], "？"],
+      [["貼紙","tiēzhǐ","sticker","B2L08-1-01-7ff6759ea30f.mp3"], ["滿","mǎn","to reach (an amount)","B2L08-1-11-d35f9f9cd855.mp3"], "十", ["張","zhāng","measure word (tables, chairs)","B1L05-2-12-e19594f5de45.mp3"], "，", ["可以","kěyǐ","can; may","B1L06-2-14-8f0310fdbdab.mp3"], ["換","huàn","to change; exchange","B1L16-2-08-9718b172503d.mp3"], ["什麼","shénme","what","B1L01-2-01-6470d8b83220.mp3"], "？"],
       [["可以","kěyǐ","can; may","B1L06-2-14-8f0310fdbdab.mp3"], ["換","huàn","to change; exchange","B1L16-2-08-9718b172503d.mp3"], "一", ["個","ge","general measure word","B1L03-1-05-10972e30d09b.mp3"], ["史努比","Shǐnǔbǐ","Snoopy","B2L08-1-38-fd491dfe4a38.mp3"], ["娃娃","wáwa","doll","B2L08-1-08-93a50124dce6.mp3"], "。"],
     ],
     grammar: [
@@ -247,7 +247,7 @@ export const PAGES: Readonly<Record<number, LessonPageData>> = {
     wordCount: 57,
     words: [
       ["鐘","zhōng","clock","B2L09-1-01-933e4872ad20.mp3"],
-      ["到","dào","to (a destination)","B2L09-1-02-2ab6eec2c136.mp3"],
+      ["到","dào","to; until","B2L09-1-02-2ab6eec2c136.mp3"],
       ["翻","fān","to turn (pages)","B2L09-1-03-ef7629455551.mp3"],
       ["頁","yè","measure word (pages)","B2L09-1-04-066af9b43b78.mp3"],
       ["三明治","sānmíngzhì","sandwich","B2L09-1-05-086bd27774c8.mp3"],
@@ -285,7 +285,7 @@ export const PAGES: Readonly<Record<number, LessonPageData>> = {
     lines: [
       [["下課","xiàkè","to finish class","B1L02-1-27-b9e5479b04cd.mp3"], ["後","hòu","after","B2L06-2-04-85f018dcd58b.mp3"], ["一起","yìqǐ","together","B1L03-1-20-b8fcdd1b1a98.mp3"], ["去","qù","to go","B1L02-1-05-6c6957833e0c.mp3"], ["健身房","jiànshēnfáng","gym","B2L10-1-07-983954a1faaf.mp3"], ["吧","ba","tag question particle","B1L08-2-03-56868630f4e3.mp3"], "！"],
       [["我","wǒ","I","B1L00-1-04-ffdd2c389999.mp3"], ["今天","jīntiān","today","B1L02-1-10-e30694d6e32f.mp3"], ["頭痛","tóutòng","to have a headache","B2L10-1-02-2fb5b7db0d42.mp3"], "，", "不", ["想","xiǎng(yào)","would like to","B1L03-1-03-5a4b8960715c.mp3"], ["去","qù","to go","B1L02-1-05-6c6957833e0c.mp3"], "。"],
-      [["你","nǐ","you","B1L00-1-03-a4c8ecf72b8d.mp3"], ["老是","lǎoshì","always","B2L10-1-05-a070f1ba26e2.mp3"], "不", ["運動","yùndòng","to exercise","B1L06-2-13-a25e884e8f88.mp3"], "，", ["體重","tǐzhòng","body weight","B2L10-1-23-cdf9498c0a1a.mp3"], ["怎麼","zěnme","how","B1L07-1-01-d0b5a423b84a.mp3"], ["減","jiǎn","to lose","B2L10-1-24-7f389d7f6d70.mp3"], "？"],
+      [["你","nǐ","you","B1L00-1-03-a4c8ecf72b8d.mp3"], ["老是","lǎoshì","always","B2L10-1-05-a070f1ba26e2.mp3"], "不", ["運動","yùndòng","to exercise","B1L06-2-13-a25e884e8f88.mp3"], "，", ["體重","tǐzhòng","body weight","B2L10-1-23-cdf9498c0a1a.mp3"], ["怎麼","zěnme","how","B1L07-1-01-d0b5a423b84a.mp3"], ["減","jiǎn","to lose (weight)","B2L10-1-24-7f389d7f6d70.mp3"], "？"],
       [["好","hǎo","good","B1L01-2-08-6167db404de6.mp3"], ["吧","ba","tag question particle","B1L08-2-03-56868630f4e3.mp3"], "！", ["我","wǒ","I","B1L00-1-04-ffdd2c389999.mp3"], ["明天","míngtiān","tomorrow","B1L02-2-01-65a63936040b.mp3"], ["一定","yídìng","definitely","B1L07-2-13-d3b1d852423e.mp3"], ["去","qù","to go","B1L02-1-05-6c6957833e0c.mp3"], ["慢跑","mànpǎo","to jog","B2L10-1-47-7a1ff674f25b.mp3"], "。"],
     ],
     grammar: [
@@ -365,7 +365,7 @@ export const PAGES: Readonly<Record<number, LessonPageData>> = {
       ["功能","gōngnéng","function","B2L13-1-06-a89b91d4a899.mp3"],
       ["輕","qīng","light (weight)","B2L13-1-07-42bc773bdca6.mp3"],
       ["出差","chūchāi","to go on a business trip","B2L13-1-08-b76012b454f5.mp3"],
-      ["不如","bùrú","not as good as","B2L13-1-09-1810113cb69f.mp3"],
+      ["不如","bùrú","it's better to","B2L13-1-09-1810113cb69f.mp3"],
     ],
     lines: [
       [["我","wǒ","I","B1L00-1-04-ffdd2c389999.mp3"], ["要","yào","to want","B1L02-2-04-38330a253728.mp3"], ["買","mǎi","to buy","B1L03-1-01-38aaeb554f14.mp3"], ["筆電","bǐdiàn (bǐjìxíng diànnǎo)","laptop","B2L13-1-01-a152fdcbfae5.mp3"], "，", ["你","nǐ","you","B1L00-1-03-a4c8ecf72b8d.mp3"], ["有","yǒu","there is","B1L05-2-14-137bcf715171.mp3"], ["什麼","shénme","what","B1L01-2-01-6470d8b83220.mp3"], ["建議","jiànyì","advice","B2L09-2-21-3351cbd03d55.mp3"], "？"],
@@ -392,16 +392,16 @@ export const PAGES: Readonly<Record<number, LessonPageData>> = {
       ["完成","wánchéng","to finish","B2L14-1-04-f875aa02cee1.mp3"],
       ["寒假","hánjià","winter break","B2L14-1-05-7e1ebc8bed1e.mp3"],
       ["過年","guònián","to celebrate Lunar New Year","B2L14-1-06-7c46e7fb0aaf.mp3"],
-      ["除夕","chúxī","Chinese New Year's Eve","B2L14-1-07-430507899e51.mp3"],
+      ["除夕","chúxì","Chinese New Year's Eve","B2L14-1-07-430507899e51.mp3"],
     ],
     lines: [
       [["春節","chūnjié","Spring Festival","B2L14-1-01-324c69552e6a.mp3"], ["你","nǐ","you","B1L00-1-03-a4c8ecf72b8d.mp3"], ["回","huí","to return","B1L02-1-22-5c2ee2f9dc75.mp3"], ["家","jiā","home","B1L02-1-23-d8516e2c1e5a.mp3"], ["過年","guònián","to celebrate Lunar New Year","B2L14-1-06-7c46e7fb0aaf.mp3"], ["嗎","ma","yes-no particle","B1L01-1-13-fe305216a421.mp3"], "？"],
-      [["回","huí","to return","B1L02-1-22-5c2ee2f9dc75.mp3"], "，", ["除夕","chúxī","Chinese New Year's Eve","B2L14-1-07-430507899e51.mp3"], ["我","wǒ","I","B1L00-1-04-ffdd2c389999.mp3"], ["跟","gēn","with (someone)","B1L08-1-23-148a7fc8bd3b.mp3"], ["家人","jiārén","family members","B1L02-1-24-025a7ec2b93c.mp3"], ["一起","yìqǐ","together","B1L03-1-20-b8fcdd1b1a98.mp3"], ["吃","chī","to eat","B1L01-3-04-17e602d35d67.mp3"], ["年夜飯","niányèfàn","Chinese New Year's Eve dinner","B2L14-1-33-f4eda1a6dcb7.mp3"], "。"],
+      [["回","huí","to return","B1L02-1-22-5c2ee2f9dc75.mp3"], "，", ["除夕","chúxì","Chinese New Year's Eve","B2L14-1-07-430507899e51.mp3"], ["我","wǒ","I","B1L00-1-04-ffdd2c389999.mp3"], ["跟","gēn","with (someone)","B1L08-1-23-148a7fc8bd3b.mp3"], ["家人","jiārén","family members","B1L02-1-24-025a7ec2b93c.mp3"], ["一起","yìqǐ","together","B1L03-1-20-b8fcdd1b1a98.mp3"], ["吃","chī","to eat","B1L01-3-04-17e602d35d67.mp3"], ["年夜飯","niányèfàn","Chinese New Year's Eve dinner","B2L14-1-33-f4eda1a6dcb7.mp3"], "。"],
       [["你們","nǐmen","you all","B1L00-1-07-23e8f7080c04.mp3"], ["吃","chī","to eat","B1L01-3-04-17e602d35d67.mp3"], ["什麼","shénme","what","B1L01-2-01-6470d8b83220.mp3"], "？"],
       [["一定","yídìng","definitely","B1L07-2-13-d3b1d852423e.mp3"], ["有","yǒu","there is","B1L05-2-14-137bcf715171.mp3"], ["魚","yú","fish","B1L14-2-12-00acb01e1241.mp3"], "，", ["因為","yīnwèi","because","B1L08-1-07-4a9f12306bc5.mp3"], ["年年有餘","niánnián yǒuyú","to have plenty every year","B2L14-1-37-aea4a0eb897c.mp3"], "！"],
     ],
     grammar: [
-      ["Now Remember / Can or Can’t Remember","想起來：想起來了／沒想起來／想得起來／想不起來"],
+      ["Remembered / Didn’t Remember / Can or Can’t Remember","想起來：想起來了／沒想起來／想得起來／想不起來"],
       ["Have Never / Never","從來＋沒／不"],
       ["Examples… and So On","例子＋等等"],
       ["When… Then…","當……，就……"],
