@@ -37073,6 +37073,28 @@
       "lessonId": 9,
       "partId": 1,
       "sourceCardId": "B2L09-1-26",
+      "traditional": "我每次翻譯日文小說的時候，都要查字典。",
+      "audio": {
+        "voice": "book",
+        "file": "B2-09-1-2.mp3",
+        "start": 256.29,
+        "end": 261.95
+      },
+      "alignment": {
+        "score": 0.987,
+        "pinyinSource": "textbook",
+        "alignedSyllables": 17,
+        "syllableCount": 17,
+        "track": "B2-09-1-2.mp3",
+        "trackSha256": "b4d7a5eee18691b984f8088b784866bf4ab9f6e412a969928476b879cee92317",
+        "driveFileId": "1jqXHjrZGX8QMKbu-j_Y9qsqkvnJCBdMh"
+      }
+    },
+    "B2L09-1-27-E01": {
+      "bookId": 2,
+      "lessonId": 9,
+      "partId": 1,
+      "sourceCardId": "B2L09-1-27",
       "traditional": "這篇文章的中文翻譯翻得很好。",
       "audio": {
         "voice": "book",
@@ -37089,28 +37111,6 @@
         "trackSha256": "b4d7a5eee18691b984f8088b784866bf4ab9f6e412a969928476b879cee92317",
         "driveFileId": "1jqXHjrZGX8QMKbu-j_Y9qsqkvnJCBdMh",
         "locatedBy": "asr"
-      }
-    },
-    "B2L09-1-27-E01": {
-      "bookId": 2,
-      "lessonId": 9,
-      "partId": 1,
-      "sourceCardId": "B2L09-1-27",
-      "traditional": "我每次翻譯日文小說的時候，都要查字典。",
-      "audio": {
-        "voice": "book",
-        "file": "B2-09-1-2.mp3",
-        "start": 256.29,
-        "end": 261.95
-      },
-      "alignment": {
-        "score": 0.987,
-        "pinyinSource": "textbook",
-        "alignedSyllables": 17,
-        "syllableCount": 17,
-        "track": "B2-09-1-2.mp3",
-        "trackSha256": "b4d7a5eee18691b984f8088b784866bf4ab9f6e412a969928476b879cee92317",
-        "driveFileId": "1jqXHjrZGX8QMKbu-j_Y9qsqkvnJCBdMh"
       }
     },
     "B2L09-1-28-E01": {
@@ -38571,18 +38571,23 @@
       "lessonId": 10,
       "partId": 2,
       "sourceCardId": "B2L10-2-14",
-      "traditional": "醫生建議這個病人每天跑步三十分鐘，這樣體力、精神就會越來越好的。",
-      "audio": null,
+      "traditional": "醫生建議這個病人每天游泳游三十分鐘，這樣體力、精神就會越來越好的。",
+      "audio": {
+        "voice": "book",
+        "file": "B2-10-2-2.mp3",
+        "start": 129.03,
+        "end": 140.13
+      },
       "alignment": {
-        "score": 0.112,
+        "score": 0.928,
         "pinyinSource": "textbook",
-        "alignedSyllables": 29,
-        "syllableCount": 29,
+        "alignedSyllables": 30,
+        "syllableCount": 30,
         "track": "B2-10-2-2.mp3",
         "trackSha256": "28a0f926b43224905d92f2e71c1d478c47db98b89b6f1027ecef54a76dc34f77",
-        "driveFileId": "1YCfdkDgecAdFab8G1ptltIJVwVroJFAR"
-      },
-      "issue": "alignment confidence 0.112 is below 0.64"
+        "driveFileId": "1YCfdkDgecAdFab8G1ptltIJVwVroJFAR",
+        "locatedBy": "asr"
+      }
     },
     "B2L10-2-15-E01": {
       "bookId": 2,

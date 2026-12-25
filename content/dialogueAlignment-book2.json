@@ -11712,7 +11712,7 @@
       {
         "index": 0,
         "speaker": "旁白",
-        "text": "在台灣，KTV是一個吃喝玩樂的好地方。很多人會到KTV過生日、辦活動；不少學生一考完試就去KTV唱歌、吃東西，讓自己輕鬆一下。有人家裡有卡拉OK的機器，不但想唱的時候隨時都能唱，也可以請朋友、鄰居一起來唱。",
+        "text": "在台灣，KTV是一個吃喝玩樂的好地方。很多人會到KTV過生日、辦活動；不少學生一考完試就去KTV唱歌、吃東西，讓自己輕鬆一下。有的人家裡有卡拉OK的機器，不但想唱的時候隨時都能唱，也可以請朋友、鄰居一起來唱。",
         "start": 7.21,
         "end": 36.83,
         "score": 0.904,
@@ -12050,236 +12050,243 @@
             "charStart": 63,
             "charEnd": 64,
             "start": 25.12,
-            "end": 25.38,
+            "end": 25.25,
             "score": 0.999
           },
           {
             "charStart": 64,
             "charEnd": 65,
+            "start": 25.25,
+            "end": 25.38,
+            "score": 0.999
+          },
+          {
+            "charStart": 65,
+            "charEnd": 66,
             "start": 25.38,
             "end": 25.58,
             "score": 1.0
           },
           {
-            "charStart": 65,
-            "charEnd": 66,
+            "charStart": 66,
+            "charEnd": 67,
             "start": 25.58,
             "end": 25.82,
             "score": 0.999
           },
           {
-            "charStart": 66,
-            "charEnd": 67,
+            "charStart": 67,
+            "charEnd": 68,
             "start": 25.82,
             "end": 26.16,
             "score": 0.999
           },
           {
-            "charStart": 67,
-            "charEnd": 68,
+            "charStart": 68,
+            "charEnd": 69,
             "start": 26.16,
             "end": 26.46,
             "score": 0.999
           },
           {
-            "charStart": 68,
-            "charEnd": 69,
+            "charStart": 69,
+            "charEnd": 70,
             "start": 26.46,
             "end": 26.66,
             "score": 0.995
           },
           {
-            "charStart": 69,
-            "charEnd": 70,
+            "charStart": 70,
+            "charEnd": 71,
             "start": 26.66,
             "end": 27.24,
             "score": 0.99
           },
           {
-            "charStart": 72,
-            "charEnd": 73,
+            "charStart": 73,
+            "charEnd": 74,
             "start": 27.24,
             "end": 27.4,
             "score": 0.983
           },
           {
-            "charStart": 73,
-            "charEnd": 74,
+            "charStart": 74,
+            "charEnd": 75,
             "start": 27.4,
             "end": 27.62,
             "score": 0.987
           },
           {
-            "charStart": 74,
-            "charEnd": 75,
+            "charStart": 75,
+            "charEnd": 76,
             "start": 27.62,
             "end": 28.86,
             "score": 0.991
           },
           {
-            "charStart": 76,
-            "charEnd": 77,
+            "charStart": 77,
+            "charEnd": 78,
             "start": 28.86,
             "end": 28.98,
             "score": 0.081
           },
           {
-            "charStart": 77,
-            "charEnd": 78,
+            "charStart": 78,
+            "charEnd": 79,
             "start": 28.98,
             "end": 29.32,
             "score": 0.689
           },
           {
-            "charStart": 78,
-            "charEnd": 79,
+            "charStart": 79,
+            "charEnd": 80,
             "start": 29.32,
             "end": 29.58,
             "score": 0.999
           },
           {
-            "charStart": 79,
-            "charEnd": 80,
+            "charStart": 80,
+            "charEnd": 81,
             "start": 29.58,
             "end": 29.82,
             "score": 0.987
           },
           {
-            "charStart": 80,
-            "charEnd": 81,
+            "charStart": 81,
+            "charEnd": 82,
             "start": 29.82,
             "end": 29.98,
             "score": 0.998
           },
           {
-            "charStart": 81,
-            "charEnd": 82,
+            "charStart": 82,
+            "charEnd": 83,
             "start": 29.98,
             "end": 30.16,
             "score": 0.997
           },
           {
-            "charStart": 82,
-            "charEnd": 83,
+            "charStart": 83,
+            "charEnd": 84,
             "start": 30.16,
             "end": 30.66,
             "score": 0.989
           },
           {
-            "charStart": 83,
-            "charEnd": 84,
+            "charStart": 84,
+            "charEnd": 85,
             "start": 30.66,
             "end": 30.96,
             "score": 0.92
           },
           {
-            "charStart": 84,
-            "charEnd": 85,
+            "charStart": 85,
+            "charEnd": 86,
             "start": 30.96,
             "end": 31.28,
             "score": 0.98
           },
           {
-            "charStart": 85,
-            "charEnd": 86,
+            "charStart": 86,
+            "charEnd": 87,
             "start": 31.28,
             "end": 31.5,
             "score": 0.981
           },
           {
-            "charStart": 86,
-            "charEnd": 87,
+            "charStart": 87,
+            "charEnd": 88,
             "start": 31.5,
             "end": 31.78,
             "score": 0.982
           },
           {
-            "charStart": 87,
-            "charEnd": 88,
+            "charStart": 88,
+            "charEnd": 89,
             "start": 31.78,
             "end": 32.86,
             "score": 0.969
           },
           {
-            "charStart": 89,
-            "charEnd": 90,
+            "charStart": 90,
+            "charEnd": 91,
             "start": 32.86,
             "end": 33.02,
             "score": 0.999
           },
           {
-            "charStart": 90,
-            "charEnd": 91,
+            "charStart": 91,
+            "charEnd": 92,
             "start": 33.02,
             "end": 33.22,
             "score": 1.0
           },
           {
-            "charStart": 91,
-            "charEnd": 92,
+            "charStart": 92,
+            "charEnd": 93,
             "start": 33.22,
             "end": 33.48,
             "score": 0.999
           },
           {
-            "charStart": 92,
-            "charEnd": 93,
+            "charStart": 93,
+            "charEnd": 94,
             "start": 33.48,
             "end": 33.78,
             "score": 0.951
           },
           {
-            "charStart": 93,
-            "charEnd": 94,
+            "charStart": 94,
+            "charEnd": 95,
             "start": 33.78,
             "end": 34.09,
             "score": 0.978
           },
           {
-            "charStart": 94,
-            "charEnd": 95,
+            "charStart": 95,
+            "charEnd": 96,
             "start": 34.09,
             "end": 34.93,
             "score": 0.999
           },
           {
-            "charStart": 96,
-            "charEnd": 97,
+            "charStart": 97,
+            "charEnd": 98,
             "start": 34.93,
             "end": 35.17,
             "score": 0.995
           },
           {
-            "charStart": 97,
-            "charEnd": 98,
+            "charStart": 98,
+            "charEnd": 99,
             "start": 35.17,
             "end": 35.81,
             "score": 0.996
           },
           {
-            "charStart": 98,
-            "charEnd": 99,
+            "charStart": 99,
+            "charEnd": 100,
             "start": 35.81,
             "end": 35.97,
             "score": 0.071
           },
           {
-            "charStart": 99,
-            "charEnd": 100,
+            "charStart": 100,
+            "charEnd": 101,
             "start": 35.97,
             "end": 36.17,
             "score": 0.945
           },
           {
-            "charStart": 100,
-            "charEnd": 101,
+            "charStart": 101,
+            "charEnd": 102,
             "start": 36.17,
             "end": 36.39,
             "score": 0.997
           },
           {
-            "charStart": 101,
-            "charEnd": 102,
+            "charStart": 102,
+            "charEnd": 103,
             "start": 36.39,
             "end": 36.83,
             "score": 0.986
@@ -20032,7 +20039,7 @@
       {
         "index": 9,
         "speaker": "美心",
-        "text": "也許她覺得一個人跟你見面不安全。這個禮拜六學校有舞會，你要不要請她跟她朋友一起來參加？",
+        "text": "也許她覺得一個人跟你見面不安全。這個禮拜六學校有舞會，你要不要請她跟她的朋友一起來參加？",
         "start": 77.36,
         "end": 90.31,
         "score": 0.895,
@@ -20265,54 +20272,61 @@
             "charStart": 34,
             "charEnd": 35,
             "start": 88.11,
-            "end": 88.43,
+            "end": 88.27,
             "score": 0.991
           },
           {
             "charStart": 35,
             "charEnd": 36,
+            "start": 88.27,
+            "end": 88.43,
+            "score": 0.991
+          },
+          {
+            "charStart": 36,
+            "charEnd": 37,
             "start": 88.43,
             "end": 88.71,
             "score": 0.998
           },
           {
-            "charStart": 36,
-            "charEnd": 37,
+            "charStart": 37,
+            "charEnd": 38,
             "start": 88.71,
             "end": 89.21,
             "score": 0.999
           },
           {
-            "charStart": 37,
-            "charEnd": 38,
+            "charStart": 38,
+            "charEnd": 39,
             "start": 89.21,
             "end": 89.39,
             "score": 0.047
           },
           {
-            "charStart": 38,
-            "charEnd": 39,
+            "charStart": 39,
+            "charEnd": 40,
             "start": 89.39,
             "end": 89.57,
             "score": 0.853
           },
           {
-            "charStart": 39,
-            "charEnd": 40,
+            "charStart": 40,
+            "charEnd": 41,
             "start": 89.57,
             "end": 89.77,
             "score": 0.987
           },
           {
-            "charStart": 40,
-            "charEnd": 41,
+            "charStart": 41,
+            "charEnd": 42,
             "start": 89.77,
             "end": 90.05,
             "score": 0.96
           },
           {
-            "charStart": 41,
-            "charEnd": 42,
+            "charStart": 42,
+            "charEnd": 43,
             "start": 90.05,
             "end": 90.31,
             "score": 0.949
@@ -35307,7 +35321,7 @@
       {
         "index": 2,
         "speaker": "良介",
-        "text": "太好了！我很想看看台灣的KTV，聽說跟日本的有點兒不同。",
+        "text": "太好了！我很想看看台灣的KTV，聽說跟日本的有一點兒不同。",
         "start": 34.25,
         "end": 42.61,
         "score": 0.956,
@@ -35435,33 +35449,40 @@
             "charStart": 22,
             "charEnd": 23,
             "start": 41.25,
-            "end": 41.59,
+            "end": 41.42,
             "score": 0.997
           },
           {
             "charStart": 23,
             "charEnd": 24,
+            "start": 41.42,
+            "end": 41.59,
+            "score": 0.997
+          },
+          {
+            "charStart": 24,
+            "charEnd": 25,
             "start": 41.59,
             "end": 41.79,
             "score": 0.388
           },
           {
-            "charStart": 24,
-            "charEnd": 25,
+            "charStart": 25,
+            "charEnd": 26,
             "start": 41.79,
             "end": 41.91,
             "score": 0.839
           },
           {
-            "charStart": 25,
-            "charEnd": 26,
+            "charStart": 26,
+            "charEnd": 27,
             "start": 41.91,
             "end": 42.05,
             "score": 0.994
           },
           {
-            "charStart": 26,
-            "charEnd": 27,
+            "charStart": 27,
+            "charEnd": 28,
             "start": 42.05,
             "end": 42.61,
             "score": 0.954
@@ -46077,7 +46098,7 @@
       {
         "index": 12,
         "speaker": "以凡",
-        "text": "台灣所有便利商店都有這樣的活動嗎？",
+        "text": "台灣所有的便利商店都有這樣的活動嗎？",
         "start": 144.85,
         "end": 148.97,
         "score": 0.984,
@@ -46107,89 +46128,96 @@
             "charStart": 3,
             "charEnd": 4,
             "start": 145.45,
-            "end": 145.69,
+            "end": 145.57,
             "score": 0.999
           },
           {
             "charStart": 4,
             "charEnd": 5,
+            "start": 145.57,
+            "end": 145.69,
+            "score": 0.999
+          },
+          {
+            "charStart": 5,
+            "charEnd": 6,
             "start": 145.69,
             "end": 145.85,
             "score": 0.955
           },
           {
-            "charStart": 5,
-            "charEnd": 6,
+            "charStart": 6,
+            "charEnd": 7,
             "start": 145.85,
             "end": 146.03,
             "score": 0.998
           },
           {
-            "charStart": 6,
-            "charEnd": 7,
+            "charStart": 7,
+            "charEnd": 8,
             "start": 146.03,
             "end": 146.29,
             "score": 0.957
           },
           {
-            "charStart": 7,
-            "charEnd": 8,
+            "charStart": 8,
+            "charEnd": 9,
             "start": 146.29,
             "end": 146.73,
             "score": 0.999
           },
           {
-            "charStart": 8,
-            "charEnd": 9,
+            "charStart": 9,
+            "charEnd": 10,
             "start": 146.73,
             "end": 146.91,
             "score": 0.999
           },
           {
-            "charStart": 9,
-            "charEnd": 10,
+            "charStart": 10,
+            "charEnd": 11,
             "start": 146.91,
             "end": 147.09,
             "score": 1.0
           },
           {
-            "charStart": 10,
-            "charEnd": 11,
+            "charStart": 11,
+            "charEnd": 12,
             "start": 147.09,
             "end": 147.27,
             "score": 0.999
           },
           {
-            "charStart": 11,
-            "charEnd": 12,
+            "charStart": 12,
+            "charEnd": 13,
             "start": 147.27,
             "end": 148.17,
             "score": 0.998
           },
           {
-            "charStart": 12,
-            "charEnd": 13,
+            "charStart": 13,
+            "charEnd": 14,
             "start": 148.17,
             "end": 148.31,
             "score": 0.999
           },
           {
-            "charStart": 13,
-            "charEnd": 14,
+            "charStart": 14,
+            "charEnd": 15,
             "start": 148.31,
             "end": 148.53,
             "score": 0.997
           },
           {
-            "charStart": 14,
-            "charEnd": 15,
+            "charStart": 15,
+            "charEnd": 16,
             "start": 148.53,
             "end": 148.73,
             "score": 0.98
           },
           {
-            "charStart": 15,
-            "charEnd": 16,
+            "charStart": 16,
+            "charEnd": 17,
             "start": 148.73,
             "end": 148.97,
             "score": 0.941
@@ -47069,7 +47097,7 @@
       {
         "index": 1,
         "speaker": "可欣",
-        "text": "我還不能睡。後天日本歷史考試要從第五課考到第八課，（她翻了翻書）我還有十幾頁沒念完。",
+        "text": "我還不能睡。後天日本歷史的考試要從第五課考到第八課，（她翻了翻書）我還有十幾頁沒念完。",
         "start": 29.42,
         "end": 38.39,
         "score": 0.94,
@@ -47148,152 +47176,159 @@
             "charStart": 11,
             "charEnd": 12,
             "start": 32.18,
-            "end": 32.42,
+            "end": 32.3,
             "score": 0.988
           },
           {
             "charStart": 12,
             "charEnd": 13,
+            "start": 32.3,
+            "end": 32.42,
+            "score": 0.988
+          },
+          {
+            "charStart": 13,
+            "charEnd": 14,
             "start": 32.42,
             "end": 32.74,
             "score": 0.996
           },
           {
-            "charStart": 13,
-            "charEnd": 14,
+            "charStart": 14,
+            "charEnd": 15,
             "start": 32.74,
             "end": 33.34,
             "score": 0.993
           },
           {
-            "charStart": 14,
-            "charEnd": 15,
+            "charStart": 15,
+            "charEnd": 16,
             "start": 33.34,
             "end": 33.5,
             "score": 0.998
           },
           {
-            "charStart": 15,
-            "charEnd": 16,
+            "charStart": 16,
+            "charEnd": 17,
             "start": 33.5,
             "end": 33.76,
             "score": 0.999
           },
           {
-            "charStart": 16,
-            "charEnd": 17,
+            "charStart": 17,
+            "charEnd": 18,
             "start": 33.76,
             "end": 33.94,
             "score": 0.579
           },
           {
-            "charStart": 17,
-            "charEnd": 18,
+            "charStart": 18,
+            "charEnd": 19,
             "start": 33.94,
             "end": 34.12,
             "score": 0.709
           },
           {
-            "charStart": 18,
-            "charEnd": 19,
+            "charStart": 19,
+            "charEnd": 20,
             "start": 34.12,
             "end": 34.62,
             "score": 0.998
           },
           {
-            "charStart": 19,
-            "charEnd": 20,
+            "charStart": 20,
+            "charEnd": 21,
             "start": 34.62,
             "end": 34.84,
             "score": 0.998
           },
           {
-            "charStart": 20,
-            "charEnd": 21,
+            "charStart": 21,
+            "charEnd": 22,
             "start": 34.84,
             "end": 35.06,
             "score": 0.996
           },
           {
-            "charStart": 21,
-            "charEnd": 22,
+            "charStart": 22,
+            "charEnd": 23,
             "start": 35.06,
             "end": 35.22,
             "score": 0.581
           },
           {
-            "charStart": 22,
-            "charEnd": 23,
+            "charStart": 23,
+            "charEnd": 24,
             "start": 35.22,
             "end": 35.44,
             "score": 0.738
           },
           {
-            "charStart": 23,
-            "charEnd": 24,
+            "charStart": 24,
+            "charEnd": 25,
             "start": 35.44,
             "end": 36.48,
             "score": 0.999
           },
           {
-            "charStart": 32,
-            "charEnd": 33,
+            "charStart": 33,
+            "charEnd": 34,
             "start": 36.48,
             "end": 36.6,
             "score": 0.999
           },
           {
-            "charStart": 33,
-            "charEnd": 34,
+            "charStart": 34,
+            "charEnd": 35,
             "start": 36.6,
             "end": 36.78,
             "score": 0.999
           },
           {
-            "charStart": 34,
-            "charEnd": 35,
+            "charStart": 35,
+            "charEnd": 36,
             "start": 36.78,
             "end": 36.98,
             "score": 0.998
           },
           {
-            "charStart": 35,
-            "charEnd": 36,
+            "charStart": 36,
+            "charEnd": 37,
             "start": 36.98,
             "end": 37.16,
             "score": 0.765
           },
           {
-            "charStart": 36,
-            "charEnd": 37,
+            "charStart": 37,
+            "charEnd": 38,
             "start": 37.16,
             "end": 37.34,
             "score": 0.975
           },
           {
-            "charStart": 37,
-            "charEnd": 38,
+            "charStart": 38,
+            "charEnd": 39,
             "start": 37.34,
             "end": 37.6,
             "score": 0.975
           },
           {
-            "charStart": 38,
-            "charEnd": 39,
+            "charStart": 39,
+            "charEnd": 40,
             "start": 37.6,
             "end": 37.77,
             "score": 0.918
           },
           {
-            "charStart": 39,
-            "charEnd": 40,
+            "charStart": 40,
+            "charEnd": 41,
             "start": 37.77,
             "end": 38.01,
             "score": 0.991
           },
           {
-            "charStart": 40,
-            "charEnd": 41,
+            "charStart": 41,
+            "charEnd": 42,
             "start": 38.01,
             "end": 38.39,
             "score": 0.992
@@ -47894,7 +47929,7 @@
       {
         "index": 5,
         "speaker": "可欣",
-        "text": "因為那位教授知識很豐富，教法也很好。",
+        "text": "因為那位教授的知識很豐富，教法也很好。",
         "start": 64.04,
         "end": 69.09,
         "score": 0.985,
@@ -47938,75 +47973,82 @@
             "charStart": 5,
             "charEnd": 6,
             "start": 65.16,
-            "end": 65.5,
+            "end": 65.33,
             "score": 0.999
           },
           {
             "charStart": 6,
             "charEnd": 7,
+            "start": 65.33,
+            "end": 65.5,
+            "score": 0.999
+          },
+          {
+            "charStart": 7,
+            "charEnd": 8,
             "start": 65.5,
             "end": 65.76,
             "score": 0.99
           },
           {
-            "charStart": 7,
-            "charEnd": 8,
+            "charStart": 8,
+            "charEnd": 9,
             "start": 65.76,
             "end": 66.14,
             "score": 0.956
           },
           {
-            "charStart": 8,
-            "charEnd": 9,
+            "charStart": 9,
+            "charEnd": 10,
             "start": 66.14,
             "end": 66.38,
             "score": 0.922
           },
           {
-            "charStart": 9,
-            "charEnd": 10,
+            "charStart": 10,
+            "charEnd": 11,
             "start": 66.38,
             "end": 66.64,
             "score": 0.948
           },
           {
-            "charStart": 10,
-            "charEnd": 11,
+            "charStart": 11,
+            "charEnd": 12,
             "start": 66.64,
             "end": 67.46,
             "score": 0.998
           },
           {
-            "charStart": 12,
-            "charEnd": 13,
+            "charStart": 13,
+            "charEnd": 14,
             "start": 67.46,
             "end": 67.73,
             "score": 0.998
           },
           {
-            "charStart": 13,
-            "charEnd": 14,
+            "charStart": 14,
+            "charEnd": 15,
             "start": 67.73,
             "end": 68.33,
             "score": 0.997
           },
           {
-            "charStart": 14,
-            "charEnd": 15,
+            "charStart": 15,
+            "charEnd": 16,
             "start": 68.33,
             "end": 68.51,
             "score": 0.998
           },
           {
-            "charStart": 15,
-            "charEnd": 16,
+            "charStart": 16,
+            "charEnd": 17,
             "start": 68.51,
             "end": 68.75,
             "score": 0.998
           },
           {
-            "charStart": 16,
-            "charEnd": 17,
+            "charStart": 17,
+            "charEnd": 18,
             "start": 68.75,
             "end": 69.09,
             "score": 0.959
@@ -49400,7 +49442,7 @@
       {
         "index": 12,
         "speaker": "美心",
-        "text": "念書當然很重要，可是妳今天念的書已經夠多了，現在最重要是睡覺喔！",
+        "text": "念書當然很重要，可是妳今天念的書已經夠多了，現在最重要的是睡覺喔！",
         "start": 128.35,
         "end": 136.73,
         "score": 0.957,
@@ -49577,33 +49619,40 @@
             "charStart": 26,
             "charEnd": 27,
             "start": 135.33,
-            "end": 135.75,
+            "end": 135.54,
             "score": 0.988
           },
           {
             "charStart": 27,
             "charEnd": 28,
+            "start": 135.54,
+            "end": 135.75,
+            "score": 0.988
+          },
+          {
+            "charStart": 28,
+            "charEnd": 29,
             "start": 135.75,
             "end": 135.93,
             "score": 0.878
           },
           {
-            "charStart": 28,
-            "charEnd": 29,
+            "charStart": 29,
+            "charEnd": 30,
             "start": 135.93,
             "end": 136.17,
             "score": 0.964
           },
           {
-            "charStart": 29,
-            "charEnd": 30,
+            "charStart": 30,
+            "charEnd": 31,
             "start": 136.17,
             "end": 136.49,
             "score": 0.333
           },
           {
-            "charStart": 30,
-            "charEnd": 31,
+            "charStart": 31,
+            "charEnd": 32,
             "start": 136.49,
             "end": 136.73,
             "score": 0.965
@@ -50543,7 +50592,7 @@
       {
         "index": 1,
         "speaker": "旁白",
-        "text": "良介的中文老師很好，總是把生字、課文意思說得清清楚楚。不但要他們用文法造句，還要用中文報告，讓他們練習表達自己意見。期末考有筆試和作文，如果文章錯字太多或是文法不對，成績就比較差。",
+        "text": "良介的中文老師很好，總是把生字、課文的意思說得清清楚楚的。不但要他們用文法造句，還要用中文報告，讓他們練習表達自己的意見。期末考有筆試和作文，如果文章的錯字太多或是文法不對，成績就比較差。",
         "start": 44.37,
         "end": 74.86,
         "score": 0.973,
@@ -50657,460 +50706,488 @@
             "charStart": 17,
             "charEnd": 18,
             "start": 49.48,
-            "end": 49.88,
+            "end": 49.68,
             "score": 0.997
           },
           {
             "charStart": 18,
             "charEnd": 19,
+            "start": 49.68,
+            "end": 49.88,
+            "score": 0.997
+          },
+          {
+            "charStart": 19,
+            "charEnd": 20,
             "start": 49.88,
             "end": 50.12,
             "score": 0.954
           },
           {
-            "charStart": 19,
-            "charEnd": 20,
+            "charStart": 20,
+            "charEnd": 21,
             "start": 50.12,
             "end": 50.68,
             "score": 0.989
           },
           {
-            "charStart": 20,
-            "charEnd": 21,
+            "charStart": 21,
+            "charEnd": 22,
             "start": 50.68,
             "end": 50.88,
             "score": 0.993
           },
           {
-            "charStart": 21,
-            "charEnd": 22,
+            "charStart": 22,
+            "charEnd": 23,
             "start": 50.88,
             "end": 51.06,
             "score": 0.998
           },
           {
-            "charStart": 22,
-            "charEnd": 23,
+            "charStart": 23,
+            "charEnd": 24,
             "start": 51.06,
             "end": 51.38,
             "score": 0.98
           },
           {
-            "charStart": 23,
-            "charEnd": 24,
+            "charStart": 24,
+            "charEnd": 25,
             "start": 51.38,
             "end": 51.66,
             "score": 0.942
           },
           {
-            "charStart": 24,
-            "charEnd": 25,
+            "charStart": 25,
+            "charEnd": 26,
             "start": 51.66,
             "end": 51.96,
             "score": 0.989
           },
           {
-            "charStart": 25,
-            "charEnd": 26,
+            "charStart": 26,
+            "charEnd": 27,
             "start": 51.96,
-            "end": 53.76,
+            "end": 52.86,
             "score": 0.974
           },
           {
             "charStart": 27,
             "charEnd": 28,
+            "start": 52.86,
+            "end": 53.76,
+            "score": 0.974
+          },
+          {
+            "charStart": 29,
+            "charEnd": 30,
             "start": 53.76,
             "end": 53.92,
             "score": 0.999
           },
           {
-            "charStart": 28,
-            "charEnd": 29,
+            "charStart": 30,
+            "charEnd": 31,
             "start": 53.92,
             "end": 54.2,
             "score": 0.998
           },
           {
-            "charStart": 29,
-            "charEnd": 30,
+            "charStart": 31,
+            "charEnd": 32,
             "start": 54.2,
             "end": 54.42,
             "score": 0.994
           },
           {
-            "charStart": 30,
-            "charEnd": 31,
+            "charStart": 32,
+            "charEnd": 33,
             "start": 54.42,
             "end": 54.62,
             "score": 0.997
           },
           {
-            "charStart": 31,
-            "charEnd": 32,
+            "charStart": 33,
+            "charEnd": 34,
             "start": 54.62,
             "end": 54.8,
             "score": 0.999
           },
           {
-            "charStart": 32,
-            "charEnd": 33,
+            "charStart": 34,
+            "charEnd": 35,
             "start": 54.8,
             "end": 55.06,
             "score": 0.996
           },
           {
-            "charStart": 33,
-            "charEnd": 34,
+            "charStart": 35,
+            "charEnd": 36,
             "start": 55.06,
             "end": 55.32,
             "score": 0.998
           },
           {
-            "charStart": 34,
-            "charEnd": 35,
+            "charStart": 36,
+            "charEnd": 37,
             "start": 55.32,
             "end": 55.64,
             "score": 0.999
           },
           {
-            "charStart": 35,
-            "charEnd": 36,
+            "charStart": 37,
+            "charEnd": 38,
             "start": 55.64,
             "end": 55.94,
             "score": 0.997
           },
           {
-            "charStart": 36,
-            "charEnd": 37,
+            "charStart": 38,
+            "charEnd": 39,
             "start": 55.94,
             "end": 57.02,
             "score": 0.992
           },
           {
-            "charStart": 38,
-            "charEnd": 39,
+            "charStart": 40,
+            "charEnd": 41,
             "start": 57.02,
             "end": 57.22,
             "score": 0.996
           },
           {
-            "charStart": 39,
-            "charEnd": 40,
+            "charStart": 41,
+            "charEnd": 42,
             "start": 57.22,
             "end": 57.46,
             "score": 0.996
           },
           {
-            "charStart": 40,
-            "charEnd": 41,
+            "charStart": 42,
+            "charEnd": 43,
             "start": 57.46,
             "end": 57.7,
             "score": 0.999
           },
           {
-            "charStart": 41,
-            "charEnd": 42,
+            "charStart": 43,
+            "charEnd": 44,
             "start": 57.7,
             "end": 57.98,
             "score": 0.917
           },
           {
-            "charStart": 42,
-            "charEnd": 43,
+            "charStart": 44,
+            "charEnd": 45,
             "start": 57.98,
             "end": 58.4,
             "score": 0.997
           },
           {
-            "charStart": 43,
-            "charEnd": 44,
+            "charStart": 45,
+            "charEnd": 46,
             "start": 58.4,
             "end": 58.68,
             "score": 0.996
           },
           {
-            "charStart": 44,
-            "charEnd": 45,
+            "charStart": 46,
+            "charEnd": 47,
             "start": 58.68,
             "end": 59.86,
             "score": 0.998
           },
           {
-            "charStart": 46,
-            "charEnd": 47,
+            "charStart": 48,
+            "charEnd": 49,
             "start": 59.86,
             "end": 60.08,
             "score": 0.999
           },
           {
-            "charStart": 47,
-            "charEnd": 48,
+            "charStart": 49,
+            "charEnd": 50,
             "start": 60.08,
             "end": 60.22,
             "score": 0.995
           },
           {
-            "charStart": 48,
-            "charEnd": 49,
+            "charStart": 50,
+            "charEnd": 51,
             "start": 60.22,
             "end": 60.4,
             "score": 0.999
           },
           {
-            "charStart": 49,
-            "charEnd": 50,
+            "charStart": 51,
+            "charEnd": 52,
             "start": 60.4,
             "end": 60.7,
             "score": 0.961
           },
           {
-            "charStart": 50,
-            "charEnd": 51,
+            "charStart": 52,
+            "charEnd": 53,
             "start": 60.7,
             "end": 61.17,
             "score": 0.997
           },
           {
-            "charStart": 51,
-            "charEnd": 52,
+            "charStart": 53,
+            "charEnd": 54,
             "start": 61.17,
             "end": 61.45,
             "score": 0.997
           },
           {
-            "charStart": 52,
-            "charEnd": 53,
+            "charStart": 54,
+            "charEnd": 55,
             "start": 61.45,
             "end": 61.81,
             "score": 0.997
           },
           {
-            "charStart": 53,
-            "charEnd": 54,
+            "charStart": 55,
+            "charEnd": 56,
             "start": 61.81,
             "end": 62.03,
             "score": 0.999
           },
           {
-            "charStart": 54,
-            "charEnd": 55,
+            "charStart": 56,
+            "charEnd": 57,
             "start": 62.03,
+            "end": 62.18,
+            "score": 0.996
+          },
+          {
+            "charStart": 57,
+            "charEnd": 58,
+            "start": 62.18,
             "end": 62.33,
             "score": 0.996
           },
           {
-            "charStart": 55,
-            "charEnd": 56,
+            "charStart": 58,
+            "charEnd": 59,
             "start": 62.33,
             "end": 62.57,
             "score": 0.077
           },
           {
-            "charStart": 56,
-            "charEnd": 57,
+            "charStart": 59,
+            "charEnd": 60,
             "start": 62.57,
             "end": 64.37,
             "score": 0.987
           },
           {
-            "charStart": 58,
-            "charEnd": 59,
+            "charStart": 61,
+            "charEnd": 62,
             "start": 64.49,
             "end": 64.73,
             "score": 0.931
           },
           {
-            "charStart": 59,
-            "charEnd": 60,
+            "charStart": 62,
+            "charEnd": 63,
             "start": 64.73,
             "end": 64.93,
             "score": 0.991
           },
           {
-            "charStart": 60,
-            "charEnd": 61,
+            "charStart": 63,
+            "charEnd": 64,
             "start": 64.93,
             "end": 65.37,
             "score": 0.995
           },
           {
-            "charStart": 61,
-            "charEnd": 62,
+            "charStart": 64,
+            "charEnd": 65,
             "start": 65.37,
             "end": 65.69,
             "score": 0.996
           },
           {
-            "charStart": 62,
-            "charEnd": 63,
+            "charStart": 65,
+            "charEnd": 66,
             "start": 65.69,
             "end": 66.03,
             "score": 0.976
           },
           {
-            "charStart": 63,
-            "charEnd": 64,
+            "charStart": 66,
+            "charEnd": 67,
             "start": 66.03,
             "end": 66.45,
             "score": 0.937
           },
           {
-            "charStart": 64,
-            "charEnd": 65,
+            "charStart": 67,
+            "charEnd": 68,
             "start": 66.45,
             "end": 66.69,
             "score": 0.999
           },
           {
-            "charStart": 65,
-            "charEnd": 66,
+            "charStart": 68,
+            "charEnd": 69,
             "start": 66.69,
             "end": 66.97,
             "score": 0.891
           },
           {
-            "charStart": 66,
-            "charEnd": 67,
+            "charStart": 69,
+            "charEnd": 70,
             "start": 66.97,
             "end": 68.19,
             "score": 0.963
           },
           {
-            "charStart": 68,
-            "charEnd": 69,
+            "charStart": 71,
+            "charEnd": 72,
             "start": 68.19,
             "end": 68.41,
             "score": 1.0
           },
           {
-            "charStart": 69,
-            "charEnd": 70,
+            "charStart": 72,
+            "charEnd": 73,
             "start": 68.41,
             "end": 68.75,
             "score": 0.936
           },
           {
-            "charStart": 70,
-            "charEnd": 71,
+            "charStart": 73,
+            "charEnd": 74,
             "start": 68.75,
             "end": 68.97,
             "score": 0.999
           },
           {
-            "charStart": 71,
-            "charEnd": 72,
+            "charStart": 74,
+            "charEnd": 75,
             "start": 68.97,
+            "end": 69.15,
+            "score": 0.987
+          },
+          {
+            "charStart": 75,
+            "charEnd": 76,
+            "start": 69.15,
             "end": 69.33,
             "score": 0.987
           },
           {
-            "charStart": 72,
-            "charEnd": 73,
+            "charStart": 76,
+            "charEnd": 77,
             "start": 69.33,
             "end": 69.61,
             "score": 0.98
           },
           {
-            "charStart": 73,
-            "charEnd": 74,
+            "charStart": 77,
+            "charEnd": 78,
             "start": 69.61,
             "end": 69.93,
             "score": 0.999
           },
           {
-            "charStart": 74,
-            "charEnd": 75,
+            "charStart": 78,
+            "charEnd": 79,
             "start": 69.93,
             "end": 70.21,
             "score": 0.969
           },
           {
-            "charStart": 75,
-            "charEnd": 76,
+            "charStart": 79,
+            "charEnd": 80,
             "start": 70.21,
             "end": 71.13,
             "score": 0.996
           },
           {
-            "charStart": 76,
-            "charEnd": 77,
+            "charStart": 80,
+            "charEnd": 81,
             "start": 71.13,
             "end": 71.31,
             "score": 0.997
           },
           {
-            "charStart": 77,
-            "charEnd": 78,
+            "charStart": 81,
+            "charEnd": 82,
             "start": 71.31,
             "end": 71.51,
             "score": 0.994
           },
           {
-            "charStart": 78,
-            "charEnd": 79,
+            "charStart": 82,
+            "charEnd": 83,
             "start": 71.51,
             "end": 71.75,
             "score": 0.999
           },
           {
-            "charStart": 79,
-            "charEnd": 80,
+            "charStart": 83,
+            "charEnd": 84,
             "start": 71.75,
             "end": 72.03,
             "score": 0.999
           },
           {
-            "charStart": 80,
-            "charEnd": 81,
+            "charStart": 84,
+            "charEnd": 85,
             "start": 72.03,
             "end": 72.31,
             "score": 0.997
           },
           {
-            "charStart": 81,
-            "charEnd": 82,
+            "charStart": 85,
+            "charEnd": 86,
             "start": 72.31,
             "end": 73.01,
             "score": 0.999
           },
           {
-            "charStart": 83,
-            "charEnd": 84,
+            "charStart": 87,
+            "charEnd": 88,
             "start": 73.01,
             "end": 73.35,
             "score": 0.968
           },
           {
-            "charStart": 84,
-            "charEnd": 85,
+            "charStart": 88,
+            "charEnd": 89,
             "start": 73.35,
             "end": 73.77,
             "score": 0.994
           },
           {
-            "charStart": 85,
-            "charEnd": 86,
+            "charStart": 89,
+            "charEnd": 90,
             "start": 73.77,
             "end": 74.11,
             "score": 0.973
           },
           {
-            "charStart": 86,
-            "charEnd": 87,
+            "charStart": 90,
+            "charEnd": 91,
             "start": 74.11,
             "end": 74.29,
             "score": 0.99
           },
           {
-            "charStart": 87,
-            "charEnd": 88,
+            "charStart": 91,
+            "charEnd": 92,
             "start": 74.29,
             "end": 74.52,
             "score": 0.995
           },
           {
-            "charStart": 88,
-            "charEnd": 89,
+            "charStart": 92,
+            "charEnd": 93,
             "start": 74.52,
             "end": 74.86,
             "score": 0.973
@@ -90831,7 +90908,7 @@
       {
         "index": 3,
         "speaker": "旁白",
-        "text": "孔子用他的教育方法成功地教育了不少學生，他的政治、哲學思想不但影響了中國歷史和文化，而且也影響了日本、韓國、越南等國家。所以從以前到現在，大家都認為孔子是中國最偉大的老師。",
+        "text": "孔子用他的教育方法成功地教育了不少學生，他的政治、哲學思想不但影響了中國的歷史和文化，而且也影響了日本、韓國、越南等國家。所以從以前到現在，大家都認為孔子是中國最偉大的老師。",
         "start": 128.13,
         "end": 154.55,
         "score": 0.976,
@@ -91071,313 +91148,320 @@
             "charStart": 35,
             "charEnd": 36,
             "start": 138.12,
-            "end": 138.42,
+            "end": 138.27,
             "score": 0.956
           },
           {
             "charStart": 36,
             "charEnd": 37,
+            "start": 138.27,
+            "end": 138.42,
+            "score": 0.956
+          },
+          {
+            "charStart": 37,
+            "charEnd": 38,
             "start": 138.42,
             "end": 138.72,
             "score": 0.997
           },
           {
-            "charStart": 37,
-            "charEnd": 38,
+            "charStart": 38,
+            "charEnd": 39,
             "start": 138.72,
             "end": 139.16,
             "score": 0.989
           },
           {
-            "charStart": 38,
-            "charEnd": 39,
+            "charStart": 39,
+            "charEnd": 40,
             "start": 139.16,
             "end": 139.4,
             "score": 0.999
           },
           {
-            "charStart": 39,
-            "charEnd": 40,
+            "charStart": 40,
+            "charEnd": 41,
             "start": 139.4,
             "end": 139.66,
             "score": 0.997
           },
           {
-            "charStart": 40,
-            "charEnd": 41,
+            "charStart": 41,
+            "charEnd": 42,
             "start": 139.66,
             "end": 140.74,
             "score": 0.99
           },
           {
-            "charStart": 42,
-            "charEnd": 43,
+            "charStart": 43,
+            "charEnd": 44,
             "start": 140.74,
             "end": 140.92,
             "score": 0.624
           },
           {
-            "charStart": 43,
-            "charEnd": 44,
+            "charStart": 44,
+            "charEnd": 45,
             "start": 140.92,
             "end": 141.36,
             "score": 0.872
           },
           {
-            "charStart": 44,
-            "charEnd": 45,
+            "charStart": 45,
+            "charEnd": 46,
             "start": 141.36,
             "end": 141.58,
             "score": 0.999
           },
           {
-            "charStart": 45,
-            "charEnd": 46,
+            "charStart": 46,
+            "charEnd": 47,
             "start": 141.58,
             "end": 141.88,
             "score": 0.964
           },
           {
-            "charStart": 46,
-            "charEnd": 47,
+            "charStart": 47,
+            "charEnd": 48,
             "start": 141.88,
             "end": 142.12,
             "score": 0.994
           },
           {
-            "charStart": 47,
-            "charEnd": 48,
+            "charStart": 48,
+            "charEnd": 49,
             "start": 142.12,
             "end": 142.28,
             "score": 0.997
           },
           {
-            "charStart": 48,
-            "charEnd": 49,
+            "charStart": 49,
+            "charEnd": 50,
             "start": 142.28,
             "end": 142.48,
             "score": 0.998
           },
           {
-            "charStart": 49,
-            "charEnd": 50,
+            "charStart": 50,
+            "charEnd": 51,
             "start": 142.48,
             "end": 143.12,
             "score": 0.999
           },
           {
-            "charStart": 51,
-            "charEnd": 52,
+            "charStart": 52,
+            "charEnd": 53,
             "start": 143.12,
             "end": 143.46,
             "score": 0.997
           },
           {
-            "charStart": 52,
-            "charEnd": 53,
+            "charStart": 53,
+            "charEnd": 54,
             "start": 143.46,
             "end": 144.08,
             "score": 0.995
           },
           {
-            "charStart": 54,
-            "charEnd": 55,
+            "charStart": 55,
+            "charEnd": 56,
             "start": 144.08,
             "end": 144.36,
             "score": 0.971
           },
           {
-            "charStart": 55,
-            "charEnd": 56,
+            "charStart": 56,
+            "charEnd": 57,
             "start": 144.36,
             "end": 144.96,
             "score": 0.996
           },
           {
-            "charStart": 56,
-            "charEnd": 57,
+            "charStart": 57,
+            "charEnd": 58,
             "start": 144.96,
             "end": 145.27,
             "score": 0.972
           },
           {
-            "charStart": 57,
-            "charEnd": 58,
+            "charStart": 58,
+            "charEnd": 59,
             "start": 145.27,
             "end": 145.53,
             "score": 0.991
           },
           {
-            "charStart": 58,
-            "charEnd": 59,
+            "charStart": 59,
+            "charEnd": 60,
             "start": 145.53,
             "end": 147.03,
             "score": 0.998
           },
           {
-            "charStart": 60,
-            "charEnd": 61,
+            "charStart": 61,
+            "charEnd": 62,
             "start": 147.03,
             "end": 147.25,
             "score": 0.933
           },
           {
-            "charStart": 61,
-            "charEnd": 62,
+            "charStart": 62,
+            "charEnd": 63,
             "start": 147.25,
             "end": 147.69,
             "score": 0.999
           },
           {
-            "charStart": 62,
-            "charEnd": 63,
+            "charStart": 63,
+            "charEnd": 64,
             "start": 147.69,
             "end": 147.95,
             "score": 0.998
           },
           {
-            "charStart": 63,
-            "charEnd": 64,
+            "charStart": 64,
+            "charEnd": 65,
             "start": 147.95,
             "end": 148.19,
             "score": 0.989
           },
           {
-            "charStart": 64,
-            "charEnd": 65,
+            "charStart": 65,
+            "charEnd": 66,
             "start": 148.19,
             "end": 148.61,
             "score": 0.994
           },
           {
-            "charStart": 65,
-            "charEnd": 66,
+            "charStart": 66,
+            "charEnd": 67,
             "start": 148.61,
             "end": 148.89,
             "score": 0.993
           },
           {
-            "charStart": 66,
-            "charEnd": 67,
+            "charStart": 67,
+            "charEnd": 68,
             "start": 148.89,
             "end": 149.15,
             "score": 0.997
           },
           {
-            "charStart": 67,
-            "charEnd": 68,
+            "charStart": 68,
+            "charEnd": 69,
             "start": 149.15,
             "end": 149.99,
             "score": 0.999
           },
           {
-            "charStart": 69,
-            "charEnd": 70,
+            "charStart": 70,
+            "charEnd": 71,
             "start": 149.99,
             "end": 150.23,
             "score": 0.999
           },
           {
-            "charStart": 70,
-            "charEnd": 71,
+            "charStart": 71,
+            "charEnd": 72,
             "start": 150.23,
             "end": 150.49,
             "score": 0.999
           },
           {
-            "charStart": 71,
-            "charEnd": 72,
+            "charStart": 72,
+            "charEnd": 73,
             "start": 150.49,
             "end": 150.71,
             "score": 0.999
           },
           {
-            "charStart": 72,
-            "charEnd": 73,
+            "charStart": 73,
+            "charEnd": 74,
             "start": 150.71,
             "end": 150.95,
             "score": 1.0
           },
           {
-            "charStart": 73,
-            "charEnd": 74,
+            "charStart": 74,
+            "charEnd": 75,
             "start": 150.95,
             "end": 151.43,
             "score": 0.999
           },
           {
-            "charStart": 74,
-            "charEnd": 75,
+            "charStart": 75,
+            "charEnd": 76,
             "start": 151.43,
             "end": 151.83,
             "score": 0.944
           },
           {
-            "charStart": 75,
-            "charEnd": 76,
+            "charStart": 76,
+            "charEnd": 77,
             "start": 151.83,
             "end": 152.35,
             "score": 1.0
           },
           {
-            "charStart": 76,
-            "charEnd": 77,
+            "charStart": 77,
+            "charEnd": 78,
             "start": 152.35,
             "end": 152.51,
             "score": 0.984
           },
           {
-            "charStart": 77,
-            "charEnd": 78,
+            "charStart": 78,
+            "charEnd": 79,
             "start": 152.51,
             "end": 152.79,
             "score": 0.979
           },
           {
-            "charStart": 78,
-            "charEnd": 79,
+            "charStart": 79,
+            "charEnd": 80,
             "start": 152.79,
             "end": 153.13,
             "score": 0.967
           },
           {
-            "charStart": 79,
-            "charEnd": 80,
+            "charStart": 80,
+            "charEnd": 81,
             "start": 153.13,
             "end": 153.45,
             "score": 0.999
           },
           {
-            "charStart": 80,
-            "charEnd": 81,
+            "charStart": 81,
+            "charEnd": 82,
             "start": 153.45,
             "end": 153.67,
             "score": 0.999
           },
           {
-            "charStart": 81,
-            "charEnd": 82,
+            "charStart": 82,
+            "charEnd": 83,
             "start": 153.67,
             "end": 153.85,
             "score": 0.997
           },
           {
-            "charStart": 82,
-            "charEnd": 83,
+            "charStart": 83,
+            "charEnd": 84,
             "start": 153.85,
             "end": 153.99,
             "score": 0.997
           },
           {
-            "charStart": 83,
-            "charEnd": 84,
+            "charStart": 84,
+            "charEnd": 85,
             "start": 153.99,
             "end": 154.31,
             "score": 0.994
           },
           {
-            "charStart": 84,
-            "charEnd": 85,
+            "charStart": 85,
+            "charEnd": 86,
             "start": 154.31,
             "end": 154.55,
             "score": 0.984

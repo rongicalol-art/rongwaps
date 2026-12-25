@@ -26,7 +26,7 @@
         "explanation": "This pattern connects two short sentences. The latter sentence shows a higher degree than the former. (1) If the two sentences have the same Subject, the Subject is placed before “不但”, and the Subject in the second sentence can be omitted. (2) If the two sentences have different Subjects, the Subjects should be placed after “不但” and “而且” respectively, e.g., “我做的菜，不但爸爸喜歡，而且媽媽也喜歡。”",
         "explanationEnglish": "This pattern connects two short sentences. The latter sentence shows a higher degree than the former. (1) If the two sentences have the same Subject, the Subject is placed before “不但”, and the Subject in the second sentence can be omitted. (2) If the two sentences have different Subjects, the Subjects should be placed after “不但” and “而且” respectively, e.g., “我做的菜，不但爸爸喜歡，而且媽媽也喜歡。”",
         "sourceExplanationEnglish": "This pattern connects two short sentences. The latter sentence shows a higher degree than the former. (1) If the two sentences have the same Subject, the Subject is placed before “不但”, and the Subject in the second sentence can be omitted. (2) If the two sentences have different Subjects, the Subjects should be placed after “不但” and “而且” respectively, e.g., “我做的菜，不但爸爸喜歡，而且媽媽也喜歡。”",
-        "pattern": "S + 不但 + clause，(而且) + clause",
+        "pattern": "S + 不但 + A，而且 + B ／ 不但 + S₁ + A，而且 + S₂ + B",
         "patternColumns": [
           "Subject",
           "不但",
@@ -1027,7 +1027,7 @@
         "explanation": "When the subject does the first action, the situation changes accordingly with the increase or decrease in the degree or number. The structure is “S 越 V₁/Vs₁ 越 V₂/Vs₂”. Besides, this pattern can have a second subject. When the first subject does something more frequently, the state of the second subject will change accordingly. The pattern is “S₁ 越 V₁/Vs₁，S₂ 越 V₂/Vs₂”.",
         "explanationEnglish": "When the subject does the first action, the situation changes accordingly with the increase or decrease in the degree or number. The structure is “S 越 V₁/Vs₁ 越 V₂/Vs₂”. Besides, this pattern can have a second subject. When the first subject does something more frequently, the state of the second subject will change accordingly. The pattern is “S₁ 越 V₁/Vs₁，S₂ 越 V₂/Vs₂”.",
         "sourceExplanationEnglish": "When the subject does the first action, the situation changes accordingly with the increase or decrease in the degree or number. The structure is “S 越 V₁/Vs₁ 越 V₂/Vs₂”. Besides, this pattern can have a second subject. When the first subject does something more frequently, the state of the second subject will change accordingly. The pattern is “S₁ 越 V₁/Vs₁，S₂ 越 V₂/Vs₂”.",
-        "pattern": "S + 越 + V₁/Vs₁，(S₂) + 越 + V₂/Vs₂",
+        "pattern": "S + 越 + A + 越 + B ／ S₁ + 越 + A，S₂ + 越 + B",
         "patternColumns": [
           "Subject",
           "越 + Change",

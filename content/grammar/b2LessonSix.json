@@ -29,7 +29,7 @@
             "traditional": "下星期六是可欣的生日，我們要怎麼慶祝呢？",
             "simplified": "下星期六是可欣的生日，我们要怎么庆祝呢？",
             "pinyin": "Xià xīngqíliù shì Kěxīn de shēngrì, wǒmen yào zěnme qìngzhù ne?",
-            "english": "Next week is Kexin's birthday. How are we going to celebrate it?"
+            "english": "Next Saturday is Kexin's birthday. How are we going to celebrate it?"
           }
         },
         {
@@ -46,9 +46,9 @@
           "id": "b2l06d1-l3",
           "speaker": "良介",
           "text": {
-            "traditional": "太好了！我很想看看台灣的KTV，聽說跟日本的有點兒不同。",
-            "simplified": "太好了！我很想看看台湾的KTV，听说跟日本的有点儿不同。",
-            "pinyin": "Tài hǎo le! Wǒ hěn xiǎng kànkan Táiwān de KTV, tīngshuō gēn Rìběn de yǒudiǎnr bùtóng.",
+            "traditional": "太好了！我很想看看台灣的KTV，聽說跟日本的有一點兒不同。",
+            "simplified": "太好了！我很想看看台湾的KTV，听说跟日本的有一点儿不同。",
+            "pinyin": "Tài hǎo le! Wǒ hěn xiǎng kànkan Táiwān de KTV, tīngshuō gēn Rìběn de yǒuyìdiǎnr bùtóng.",
             "english": "Great! I want to see the KTV in Taiwan. I heard it's a little bit different than in Japan."
           }
         },
@@ -99,7 +99,7 @@
             "traditional": "我們喜歡大家合唱，這樣比較熱鬧，唱錯了也沒關係。",
             "simplified": "我们喜欢大家合唱，这样比较热闹，唱错了也没关系。",
             "pinyin": "Wǒmen xǐhuān dàjiā héchàng, zhèyàng bǐjiào rènao, chàng cuò le yě méiguānxi.",
-            "english": "We like singing altogether. It's more lively that way and it doesn't matter if you sing it wrong."
+            "english": "We like singing all together. It's more lively that way and it doesn't matter if you sing it wrong."
           }
         },
         {
@@ -157,7 +157,7 @@
           "speaker": "美心",
           "text": {
             "traditional": "沒關係。我每次去KTV，總是把自己當歌星，想像那是我的演唱會，想唱什麼就唱什麼，自己開心最重要。",
-            "simplified": "没关系。我每次去KTV，总是把自己当歌星，想像那是我的演唱会，想唱什么就唱什么，自己开心最重要。",
+            "simplified": "没关系。我每次去KTV，总是把自己当歌星，想象那是我的演唱会，想唱什么就唱什么，自己开心最重要。",
             "pinyin": "Méiguānxi. Wǒ měi cì qù KTV, zǒngshì bǎ zìjǐ dāng gēxīng, xiǎngxiàng nà shì wǒ de yǎnchànghuì, xiǎng chàng shénme jiù chàng shénme, zìjǐ kāixīn zuì zhòngyào.",
             "english": "It doesn't matter. Every time I go to a KTV bar, I always act like a singer and imagine that was my concert. I sing what I want to sing. My own happiness is the most important."
           }
@@ -248,7 +248,7 @@
           "text": {
             "traditional": "我想到了！可欣很喜歡香水，我們送她一瓶香水吧。",
             "simplified": "我想到了！可欣很喜欢香水，我们送她一瓶香水吧。",
-            "pinyin": "Wǒ xiǎng dào le! Kěxīn hěn xǐhuān xiāngshuǐ, wǒmen sòng tā yì píng xiāngshuǐ ba.",
+            "pinyin": "Wǒ xiǎngdào le! Kěxīn hěn xǐhuān xiāngshuǐ, wǒmen sòng tā yì píng xiāngshuǐ ba.",
             "english": "I have an idea! Kexin likes perfume. Let's give her a bottle of perfume."
           }
         },
@@ -304,7 +304,7 @@
         "titleEnglish": "V好: all set and ready",
         "learnerPromise": "Say that something is finished and ready, or done well or badly.",
         "explanation": "「好」is placed after the verb and acts as a verb complement. When used together with a verb, 「好」serves as a verb complement denoting the action is finished with an ideal result.",
-        "pattern": "Subject + (還沒) + V + 好 (+ Object)",
+        "pattern": "V好了 / 還沒V好 / V得好 / V不好",
         "patternColumns": [
           "Topic",
           "V好"
@@ -1893,7 +1893,7 @@
         "titleEnglish": "V會: learning and teaching to mastery",
         "learnerPromise": "Say that someone learned or taught a skill successfully.",
         "explanation": "When used together with a verb, 「會」serves as a resultative complement. The verbs used in this pattern include 「學（learn）」 and 「教（teach）」, which indicate someone acquires certain techniques through learning or teaching.",
-        "pattern": "Subject + (沒 / V得 / V不) + 會 (+ Object)",
+        "pattern": "V會了 / 沒V會 / V得會 / V不會",
         "patternColumns": [
           "Topic",
           "V會"
@@ -2552,7 +2552,7 @@
         "titleEnglish": "QW…就…QW: whatever, whoever, wherever",
         "learnerPromise": "Say that any person, thing, place, or way will do.",
         "explanation": "The two question words, which show a tone of randomness, represent the same thing and indicate there is no special requirement or limitation as long as the requirement going before 「就」 is fulfilled. If the question word is 「誰（who）」, the second 「誰」 can be placed before 「就」, e.g., 「這個巧克力，誰想吃誰就吃。」 The question words include: 誰（who）, 什麼時候（when）, 哪裡／哪兒（where）, 什麼（what）, 幾＋M（＋N）（how many）, 哪＋M（＋N）（which）, 怎麼（how）, etc.",
-        "pattern": "QW + …… + 就 + QW + ……",
+        "pattern": "…… + Question word + …… + 就 + …… + the same question word",
         "patternColumns": [
           "Question word",
           "就",
@@ -4420,9 +4420,9 @@
           "id": "b2l06d2-l1",
           "speaker": "旁白",
           "text": {
-            "traditional": "在台灣，KTV是一個吃喝玩樂的好地方。很多人會到KTV過生日、辦活動；不少學生一考完試就去KTV唱歌、吃東西，讓自己輕鬆一下。有人家裡有卡拉OK的機器，不但想唱的時候隨時都能唱，也可以請朋友、鄰居一起來唱。",
-            "simplified": "在台湾，KTV是一个吃喝玩乐的好地方。很多人会到KTV过生日、办活动；不少学生一考完试就去KTV唱歌、吃东西，让自己轻松一下。有人家里有卡拉OK的机器，不但想唱的时候随时都能唱，也可以请朋友、邻居一起来唱。",
-            "pinyin": "Zài Táiwān, KTV shì yíge chīhēwánlè de hǎo dìfāng. Hěn duō rén huì dào KTV guò shēngrì, bàn huódòng; bùshǎo xuéshēng yì kǎo wán shì jiù qù KTV chànggē, chī dōngxi, ràng zìjǐ qīngsōng yíxià. Yǒu rén jiā lǐ yǒu kǎlā OK de jīqì, búdàn xiǎng chàng de shíhòu suíshí dōu néng chàng, yě kěyǐ qǐng péngyǒu, línjū yìqǐ lái chàng.",
+            "traditional": "在台灣，KTV是一個吃喝玩樂的好地方。很多人會到KTV過生日、辦活動；不少學生一考完試就去KTV唱歌、吃東西，讓自己輕鬆一下。有的人家裡有卡拉OK的機器，不但想唱的時候隨時都能唱，也可以請朋友、鄰居一起來唱。",
+            "simplified": "在台湾，KTV是一个吃喝玩乐的好地方。很多人会到KTV过生日、办活动；不少学生一考完试就去KTV唱歌、吃东西，让自己轻松一下。有的人家里有卡拉OK的机器，不但想唱的时候随时都能唱，也可以请朋友、邻居一起来唱。",
+            "pinyin": "Zài Táiwān, KTV shì yíge chīhēwánlè de hǎo dìfāng. Hěn duō rén huì dào KTV guò shēngrì, bàn huódòng; bùshǎo xuéshēng yì kǎo wán shì jiù qù KTV chànggē, chī dōngxi, ràng zìjǐ qīngsōng yíxià. Yǒude rén jiā lǐ yǒu kǎlā OK de jīqì, búdàn xiǎng chàng de shíhòu suíshí dōu néng chàng, yě kěyǐ qǐng péngyǒu, línjū yìqǐ lái chàng.",
             "english": "In Taiwan, KTV is a good place to eat, drink, and have fun. Many people will go to KTV bars to sing when they celebrate birthdays or organize activities. Many students go to KTV bars to sing, eat, and relax themselves right after exams. Some people also have karaoke sets at home. They can not only sing whenever they want but also invite their friends and neighbors to sing together."
           }
         },
@@ -4443,7 +4443,7 @@
             "traditional": "台灣的KTV還有一個特色，就是有各式各樣的食物和飲料。只要你多付一點兒錢，就可以吃到飽，不必擔心唱著唱著就餓了。有的KTV還有好玩的樂器，讓客人唱得更開心。其實，也有人生氣或是傷心的時候，會自己一個人去KTV，一邊唱、一邊哭，等唱完以後，心情就好多了。",
             "simplified": "台湾的KTV还有一个特色，就是有各式各样的食物和饮料。只要你多付一点儿钱，就可以吃到饱，不必担心唱着唱着就饿了。有的KTV还有好玩的乐器，让客人唱得更开心。其实，也有人生气或是伤心的时候，会自己一个人去KTV，一边唱、一边哭，等唱完以后，心情就好多了。",
             "pinyin": "Táiwān de KTV háiyǒu yíge tèsè, jiùshì yǒu gèshìgèyàng de shíwù hé yǐnliào. Zhǐyào nǐ duō fù yìdiǎnr qián, jiù kěyǐ chīdàobǎo, búbì dānxīn chàng zhe chàng zhe jiù è le. Yǒude KTV háiyǒu hǎowán de yuèqì, ràng kèrén chàng de gèng kāixīn. Qíshí, yě yǒu rén shēngqì huòshì shāngxīn de shíhòu, huì zìjǐ yígerén qù KTV, yìbiān chàng, yìbiān kū, děng chàng wán yǐhòu, xīnqíng jiù hǎo duō le.",
-            "english": "Taiwanese KTV bars have another special feature—that is, a wide range of food and beverages. As long as you pay a little more, you can eat as much as you want. You do not have to worry that you'll get hungry while singing. Some KTV bars also have funny musical instruments, so that the guests can enjoy their singing more. Actually, there are also some people who go alone to a KTV bar when they are angry or sad. They cry while singing. When they finish singing, their moods become much better."
+            "english": "Taiwanese KTV bars have another special feature—that is, a wide range of food and beverages. As long as you pay a little more, you can eat as much as you want. You do not have to worry that you'll get hungry while singing. Some KTV bars also have fun musical instruments, so that the guests can enjoy their singing more. Actually, there are also some people who go alone to a KTV bar when they are angry or sad. They cry while singing. When they finish singing, their moods become much better."
           }
         },
         {
@@ -4478,7 +4478,7 @@
         "titleEnglish": "才: fewer than expected",
         "learnerPromise": "Stress that a number is smaller than expected.",
         "explanation": "This pattern indicates the number is fewer than the speaker's expectation, different from the usage of 「才」 in Lesson Two. Both 「才」 and 「只」 imply a small number. However, 「才」 emphasizes the small number is the speaker's subjective opinion. Also, 「才」 can be followed directly with number words; 「只」 is placed before the verb and cannot be followed with number words, e.g., 「＊這件衣服只一百塊錢。」",
-        "pattern": "Subject + 才 + Number (+ Measure word) + …",
+        "pattern": "Subject + 才 (+ Verb) + Number (+ Measure word) + …",
         "patternColumns": [
           "Subject",
           "才 + Number",
@@ -4694,7 +4694,7 @@
                   "id": "b2l06g7-r3-c3-w2",
                   "traditional": "教會",
                   "simplified": "教会",
-                  "pinyin": "jiàohuì",
+                  "pinyin": "jiāohuì",
                   "meaning": ""
                 },
                 {

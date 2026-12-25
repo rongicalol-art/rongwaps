@@ -259,7 +259,7 @@
               {
                 "type": "text",
                 "traditional": "莫以凡是義大利人，他的中國功夫學得怎麼樣？",
-                "simplified": "莫以凡是义大利人，他的中国功夫学得怎么样？"
+                "simplified": "莫以凡是意大利人，他的中国功夫学得怎么样？"
               }
             ]
           },
@@ -837,11 +837,6 @@
           {
             "traditional": "走",
             "pinyin": "zǒu"
-          },
-          {
-            "traditional": "起來",
-            "simplified": "起来",
-            "pinyin": "qǐlái"
           }
         ],
         "repairs": [
@@ -862,15 +857,6 @@
               "走"
             ],
             "note": "走下來 is walking down. Getting the boss's words onto paper is 寫下來."
-          },
-          {
-            "placed": [
-              "起來"
-            ],
-            "mark": [
-              "起來"
-            ],
-            "note": "Getting something onto paper so that it stays there is 寫下來, not 寫起來."
           }
         ],
         "fallbackRepair": "The verb, then 下來: 寫下來.",
@@ -932,11 +918,6 @@
           {
             "traditional": "跑",
             "pinyin": "pǎo"
-          },
-          {
-            "traditional": "起來",
-            "simplified": "起来",
-            "pinyin": "qǐlái"
           }
         ],
         "repairs": [
@@ -957,15 +938,6 @@
               "跑"
             ],
             "note": "跑下來 is running down. Taking the apartment is 租下來."
-          },
-          {
-            "placed": [
-              "起來"
-            ],
-            "mark": [
-              "起來"
-            ],
-            "note": "Taking and keeping the apartment is 租下來, not 租起來."
           }
         ],
         "fallbackRepair": "The verb, then 下來: 租下來.",
@@ -1169,10 +1141,6 @@
           {
             "traditional": "就",
             "pinyin": "jiù"
-          },
-          {
-            "traditional": "等",
-            "pinyin": "děng"
           },
           {
             "traditional": "等",
@@ -1677,7 +1645,7 @@
         "result": {
           "traditional": "我十天前就上網訂過票了，誰知道早就賣光了。",
           "simplified": "我十天前就上网订过票了，谁知道早就卖光了。",
-          "pinyin": "Wǒ shí tiān qián jiù shàngwǎng dìngguo piào le, shéi zhīdào zǎojiù màiguāng le.",
+          "pinyin": "Wǒ shí tiān qián jiù shàngwǎng dìngguò piào le, shéi zhīdào zǎojiù màiguāng le.",
           "english": "I went online to book ten days ago; who knew they had long been sold out."
         },
         "free": true

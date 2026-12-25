@@ -114,9 +114,9 @@
           "id": "b2l01d1-l10",
           "speaker": "美心",
           "text": {
-            "traditional": "也許她覺得一個人跟你見面不安全。這個禮拜六學校有舞會，你要不要請她跟她朋友一起來參加？",
-            "simplified": "也许她觉得一个人跟你见面不安全。这个礼拜六学校有舞会，你要不要请她跟她朋友一起来参加？",
-            "pinyin": "Yěxǔ tā juéde yígerén gēn nǐ jiànmiàn bù ānquán. Zhège lǐbàiliù xuéxiào yǒu wǔhuì, nǐ yào búyào qǐng tā gēn tā péngyǒu yìqǐ lái cānjiā?",
+            "traditional": "也許她覺得一個人跟你見面不安全。這個禮拜六學校有舞會，你要不要請她跟她的朋友一起來參加？",
+            "simplified": "也许她觉得一个人跟你见面不安全。这个礼拜六学校有舞会，你要不要请她跟她的朋友一起来参加？",
+            "pinyin": "Yěxǔ tā juéde yígerén gēn nǐ jiànmiàn bù ānquán. Zhège lǐbàiliù xuéxiào yǒu wǔhuì, nǐ yào búyào qǐng tā gēn tā de péngyǒu yìqǐ lái cānjiā?",
             "english": "Perhaps she doesn't feel safe to meet you alone. There's going to be a dance party in the school this Saturday. Will you invite her and her friends?"
           }
         },
@@ -1194,7 +1194,7 @@
         "titleEnglish": "Not only … but also …",
         "learnerPromise": "Add a second true point with 也 instead of stopping after the first.",
         "explanation": "The “不但……，也……” pattern connects two phrases or clauses and indicates the two situations exist at the same time. If “不但” and “也” have the same topic, “不但” should come after the topic, connect with a phrase, and “也” connects with another phrase. If related to different aspects, “也” should come after the second aspect.",
-        "pattern": "Subject + 不但 + Clause 1 + 也 + Clause 2",
+        "pattern": "Subject + 不但 + Phrase 1，(Subject 2) + 也 + Phrase 2",
         "patternColumns": [
           "Subject",
           "不但",
@@ -2321,7 +2321,7 @@
           "text": {
             "traditional": "有一天，他在網路上認識了一個女生，她是台灣的大學生。因為她覺得跟不熟的男生約會很危險，所以一直不敢跟良介見面。後來良介寄給她一張卡片，請她跟她的朋友來學校參加舞會。不久，他們就在學校見面了。他們見面的時候，良介的心跳得很快。",
             "simplified": "有一天，他在网路上认识了一个女生，她是台湾的大学生。因为她觉得跟不熟的男生约会很危险，所以一直不敢跟良介见面。后来良介寄给她一张卡片，请她跟她的朋友来学校参加舞会。不久，他们就在学校见面了。他们见面的时候，良介的心跳得很快。",
-            "pinyin": "Yǒu yì tiān, tā zài wǎnglù shàng rènshì le yíge nǚshēng, tā shì Táiwān de dàxuéshēng. Yīnwèi tā juéde gēn bù shóu de nánshēng yuēhuì hěn wéixiǎn, suǒyǐ yìzhí bù gǎn gēn Liángjiè jiànmiàn. Hòulái Liángjiè jì gěi tā yì zhāng kǎpiàn, qǐng tā gēn tā de péngyǒu lái xuéxiào cānjiā wǔhuì. Bùjiǔ, tāmen jiù zài xuéxiào jiànmiàn le. Tāmen jiànmiàn de shíhòu, Liángjiè de xīntiào de hěn kuài.",
+            "pinyin": "Yǒu yì tiān, tā zài wǎnglù shàng rènshì le yíge nǚshēng, tā shì Táiwān de dàxuéshēng. Yīnwèi tā juéde gēn bù shóu de nánshēng yuēhuì hěn wéixiǎn, suǒyǐ yìzhí bù gǎn gēn Liángjiè jiànmiàn. Hòulái Liángjiè jì gěi tā yì zhāng kǎpiàn, qǐng tā gēn tā de péngyǒu lái xuéxiào cānjiā wǔhuì. Bùjiǔ, tāmen jiù zài xuéxiào jiànmiàn le. Tāmen jiànmiàn de shíhòu, Liángjiè de xīn tiào de hěn kuài.",
             "english": "One day, he met a girl on the Internet. She is a Taiwanese university student. She thought dating a guy she was not familiar with in person was dangerous, so she had never dared to date Ryosuke. Later on, Ryosuke sent her a card and invited her and her friends to the school to attend a dance party. Soon after, they met at the school. When they met each other, Ryosuke's heart beat so fast."
           }
         },
@@ -4407,7 +4407,7 @@
         ],
         "audioReference": "01-3",
         "titleTraditional": "……呢！",
-        "titleSimplified": "呢（句末语气词）",
+        "titleSimplified": "……呢！",
         "titleEnglish": "Sentence-final 呢 for emphasis",
         "learnerPromise": "Emphasize a fact politely, as if saying 'you know' or 'actually'.",
         "explanation": "This particle “呢”, often placed at the end of a sentence, is used to emphasize that the foregoing action or fact is based on the speaker’s personal opinion. It shows a tone of politeness. The “呢” used here is different from that used in an interrogative sentence.",

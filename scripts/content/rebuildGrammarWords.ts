@@ -681,7 +681,8 @@ function build(
     if (!isName && !cards.has(piece.text) && chars.length > 2) syllables = overlayCardWords(piece.text, syllables);
     const fromCard = !isName && cards.has(piece.text);
     const oldSimp = simpAt ? simpAt.slice(start, start + chars.length).join('') : undefined;
-    const simplified = isName ? chars.map(simplifiedChar).join('') : simplifiedOf(piece.text, oldSimp);
+    // A name that is also a word card (義大利 → 意大利) takes the card's simplified form.
+    const simplified = isName && !cards.has(piece.text) ? chars.map(simplifiedChar).join('') : simplifiedOf(piece.text, oldSimp);
     // Proper nouns: names, a capital the old pinyin gave mid-sentence, or, where the old pinyin can't tell
     // (sentence start, no pinyin), a word the dictionary only knows as one (春節).
     const entries = dictionary.get(piece.text) ?? [];
