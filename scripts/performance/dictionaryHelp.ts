@@ -19,9 +19,10 @@ type Senses = Array<string | null>;
 
 const hash = (text: string) => createHash('sha256').update(text).digest('hex');
 const toBytes = (value: unknown) => Buffer.from(JSON.stringify(value));
-/** Labels the English senses lose when they are shown (`sanitizeDictionaryDefinitions`), as these dictionaries write them. */
+/** Labels the English senses lose when they are shown (`sanitizeDictionaryDefinitions`, `withoutBoundForm`), as these dictionaries write them. */
 const LABELS = new RegExp(`\\(\\s*(?:${[
   'idiom', 'pepatah', 'slang', 'bahasa gaul', 'dialek', 'percakapan', 'cakapan', 'bahasa percakapan', 'ungkapan sehari-hari', 'pengucapan', 'kependekan', 'kiasan', 'harfiah',
+  'bentuk terikat', 'bentuk yang terikat', 'morfem terikat', 'dạng kết hợp', 'dạng ràng buộc', 'hình thức ràng buộc', 'hình thức liên kết', 'hình vị',
   'thành ngữ', 'tiếng lóng', 'lóng', 'từ lóng', 'phương ngữ', 'tiếng địa phương', 'thổ ngữ', 'khẩu ngữ', 'thông tục', 'thân mật', 'nghĩa bóng', 'bóng', 'ví von', 'ví dụ', 'ví', 'ẩn dụ', 'nghĩa đen',
 ].join('|')})\\s*\\)\\s*`, 'gi');
 const readable = (text: string) => text.replace(LABELS, '').trim() || text;
