@@ -23,6 +23,8 @@ interface PracticeChoiceButtonProps extends ButtonHTMLAttributes<HTMLButtonEleme
   pressed?: boolean;
   children: ReactNode;
   state?: PracticeChoiceState;
+  /** The front surface in every state (a slimmer tile keeps its size once it is right). */
+  faceClassName?: string;
   idleClassName?: string;
   idleEdgeColor?: string;
   selectedClassName?: string;
@@ -60,6 +62,7 @@ export function PracticeChoiceButton({
   pressed = false,
   children,
   state = 'idle',
+  faceClassName,
   idleClassName,
   idleEdgeColor,
   selectedClassName,
@@ -112,6 +115,7 @@ export function PracticeChoiceButton({
           'transition-[transform,background-color,border-color,color] duration-75',
           surfaceClasses[state],
           pressed && isRaised && 'translate-y-[length:var(--depth-md)]',
+          faceClassName,
           state === 'idle' && idleClassName,
           state === 'selected' && selectedClassName,
         )}

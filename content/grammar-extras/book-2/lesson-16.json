@@ -1,0 +1,1652 @@
+{
+  "B2L16-G01-P361": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "他的",
+          "pinyin": "tā de"
+        },
+        {
+          "traditional": "個性",
+          "simplified": "个性",
+          "pinyin": "gèxìng"
+        },
+        {
+          "traditional": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "traditional": "活潑",
+          "simplified": "活泼",
+          "pinyin": "huópō"
+        },
+        {
+          "traditional": "得很",
+          "pinyin": "de hěn"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "他的",
+          "pinyin": "tā de"
+        },
+        {
+          "traditional": "個性",
+          "simplified": "个性",
+          "pinyin": "gèxìng"
+        },
+        {
+          "traditional": "活潑",
+          "simplified": "活泼",
+          "pinyin": "huópō"
+        },
+        {
+          "traditional": "得很",
+          "pinyin": "de hěn"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "english": "His personality is very lively.",
+      "why": "得很 already says “very”. Don't put 很 in front as well."
+    },
+    "items": [
+      {
+        "id": "b2l16g1-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "週末",
+            "simplified": "周末",
+            "pinyin": "zhōumò"
+          },
+          {
+            "traditional": "晚上",
+            "pinyin": "wǎnshàng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "夜市",
+            "pinyin": "yèshì"
+          },
+          {
+            "traditional": "裡",
+            "simplified": "里",
+            "pinyin": "lǐ"
+          },
+          {
+            "traditional": "熱鬧",
+            "simplified": "热闹",
+            "pinyin": "rènao"
+          },
+          {
+            "traditional": "很",
+            "pinyin": "hěn"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "週末",
+            "simplified": "周末",
+            "pinyin": "zhōumò"
+          },
+          {
+            "traditional": "晚上",
+            "pinyin": "wǎnshàng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "夜市",
+            "pinyin": "yèshì"
+          },
+          {
+            "traditional": "裡",
+            "simplified": "里",
+            "pinyin": "lǐ"
+          },
+          {
+            "traditional": "熱鬧",
+            "simplified": "热闹",
+            "pinyin": "rènao"
+          },
+          {
+            "traditional": "得很",
+            "pinyin": "de hěn"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 6,
+        "rightAt": 6,
+        "tiles": [
+          {
+            "traditional": "得很",
+            "pinyin": "de hěn"
+          },
+          {
+            "traditional": "極",
+            "simplified": "极",
+            "pinyin": "jí"
+          },
+          {
+            "traditional": "太",
+            "pinyin": "tài"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "極"
+            ],
+            "mark": [
+              "極"
+            ],
+            "note": "極 at the end needs 了: 熱鬧極了."
+          },
+          {
+            "placed": [
+              "太"
+            ],
+            "mark": [
+              "太"
+            ],
+            "note": "太 goes in front: 太熱鬧了."
+          }
+        ],
+        "hint": "When “very” comes last, it takes two characters.",
+        "result": {
+          "traditional": "週末晚上，夜市裡熱鬧得很。",
+          "simplified": "周末晚上，夜市里热闹得很。",
+          "pinyin": "Zhōumò wǎnshàng, yèshì lǐ rènao de hěn.",
+          "english": "On weekend evenings, the night market is very lively."
+        },
+        "successNote": "得很 follows the describing word: 熱鬧得很, very lively."
+      },
+      {
+        "id": "b2l16g1-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-16-1-1.mp3",
+            "start": 96.44,
+            "end": 99.17
+          },
+          "who": "美心"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "你說"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "臭豆腐"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "臭"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "得很"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "你說",
+            "simplified": "你说",
+            "pinyin": "nǐ shuō"
+          },
+          {
+            "traditional": "臭豆腐",
+            "pinyin": "chòu dòufǔ"
+          },
+          {
+            "traditional": "臭",
+            "pinyin": "chòu"
+          },
+          {
+            "traditional": "得很",
+            "pinyin": "de hěn"
+          },
+          {
+            "traditional": "極了",
+            "simplified": "极了",
+            "pinyin": "jíle"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "極了"
+            ],
+            "mark": [
+              "極了"
+            ],
+            "note": "You hear de hěn, “very”. 極了 (jíle) is “extremely”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "你說臭豆腐臭得很。",
+          "simplified": "你说臭豆腐臭得很。",
+          "pinyin": "Nǐ shuō chòu dòufǔ chòu de hěn.",
+          "english": "You said stinky tofu is very smelly.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-16-1-1.mp3",
+            "start": 96.44,
+            "end": 99.17
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L16-G02-P362": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "得看",
+          "pinyin": "děi kàn"
+        },
+        {
+          "traditional": "老闆",
+          "simplified": "老板",
+          "pinyin": "lǎobǎn"
+        },
+        {
+          "traditional": "有空嗎",
+          "simplified": "有空吗",
+          "pinyin": "yǒu kòng ma"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "得看",
+          "pinyin": "děi kàn"
+        },
+        {
+          "traditional": "老闆",
+          "simplified": "老板",
+          "pinyin": "lǎobǎn"
+        },
+        {
+          "traditional": "有沒有空",
+          "simplified": "有没有空",
+          "pinyin": "yǒu méiyǒu kòng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 2,
+      "english": "It depends on whether the boss is free.",
+      "why": "After 得看, say 有沒有空 for “whether he is free”. 嗎 can't go here."
+    },
+    "items": [
+      {
+        "id": "b2l16g2-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "暑假",
+            "pinyin": "shǔjià"
+          },
+          {
+            "traditional": "去不去",
+            "pinyin": "qù bú qù"
+          },
+          {
+            "traditional": "歐洲",
+            "simplified": "欧洲",
+            "pinyin": "Ōuzhōu"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "看到",
+            "pinyin": "kàndào"
+          },
+          {
+            "traditional": "機票",
+            "simplified": "机票",
+            "pinyin": "jīpiào"
+          },
+          {
+            "traditional": "貴不貴",
+            "simplified": "贵不贵",
+            "pinyin": "guì bú guì"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "暑假",
+            "pinyin": "shǔjià"
+          },
+          {
+            "traditional": "去不去",
+            "pinyin": "qù bú qù"
+          },
+          {
+            "traditional": "歐洲",
+            "simplified": "欧洲",
+            "pinyin": "Ōuzhōu"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "得看",
+            "pinyin": "děi kàn"
+          },
+          {
+            "traditional": "機票",
+            "simplified": "机票",
+            "pinyin": "jīpiào"
+          },
+          {
+            "traditional": "貴不貴",
+            "simplified": "贵不贵",
+            "pinyin": "guì bú guì"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 4,
+        "tiles": [
+          {
+            "traditional": "得看",
+            "pinyin": "děi kàn"
+          },
+          {
+            "traditional": "看起來",
+            "simplified": "看起来",
+            "pinyin": "kànqǐlái"
+          },
+          {
+            "traditional": "覺得",
+            "simplified": "觉得",
+            "pinyin": "juéde"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "看起來"
+            ],
+            "mark": [
+              "看起來"
+            ],
+            "note": "看起來 is “it looks like”. Here one thing depends on another."
+          },
+          {
+            "placed": [
+              "覺得"
+            ],
+            "mark": [
+              "覺得"
+            ],
+            "note": "覺得 is “to think” or “to feel”. Here one thing depends on another."
+          }
+        ],
+        "hint": "You need the word for “depends on”.",
+        "result": {
+          "traditional": "暑假去不去歐洲，得看機票貴不貴。",
+          "simplified": "暑假去不去欧洲，得看机票贵不贵。",
+          "pinyin": "Shǔjià qù bú qù Ōuzhōu, děi kàn jīpiào guì bú guì.",
+          "english": "Whether I go to Europe this summer depends on how expensive the plane tickets are."
+        },
+        "successNote": "得看 + 貴不貴: it depends on the price."
+      },
+      {
+        "id": "b2l16g2-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-16-1-1.mp3",
+            "start": 105.51,
+            "end": 107.39
+          },
+          "who": "良介"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "得看"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "個人的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "口味"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "得看",
+            "pinyin": "děi kàn"
+          },
+          {
+            "traditional": "個人的",
+            "simplified": "个人的",
+            "pinyin": "gèrén de"
+          },
+          {
+            "traditional": "口味",
+            "pinyin": "kǒuwèi"
+          },
+          {
+            "traditional": "要看",
+            "pinyin": "yàokàn"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "要看"
+            ],
+            "mark": [
+              "要看"
+            ],
+            "note": "You hear děi kàn. 要看 (yào kàn) means the same, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "得看個人的口味。",
+          "simplified": "得看个人的口味。",
+          "pinyin": "Děi kàn gèrén de kǒuwèi.",
+          "english": "It depends on personal taste.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-16-1-1.mp3",
+            "start": 105.51,
+            "end": 107.39
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L16-G03-P363": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "他會",
+          "simplified": "他会",
+          "pinyin": "tā huì"
+        },
+        {
+          "traditional": "很多種",
+          "simplified": "很多种",
+          "pinyin": "hěn duō zhǒng"
+        },
+        {
+          "traditional": "樂器",
+          "simplified": "乐器",
+          "pinyin": "yuèqì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "像",
+          "pinyin": "xiàng"
+        },
+        {
+          "traditional": "鋼琴",
+          "simplified": "钢琴",
+          "pinyin": "gāngqín"
+        },
+        {
+          "traditional": "、"
+        },
+        {
+          "traditional": "吉他",
+          "pinyin": "jítā"
+        },
+        {
+          "traditional": "什麼",
+          "simplified": "什么",
+          "pinyin": "shénme"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "他會",
+          "simplified": "他会",
+          "pinyin": "tā huì"
+        },
+        {
+          "traditional": "很多種",
+          "simplified": "很多种",
+          "pinyin": "hěn duō zhǒng"
+        },
+        {
+          "traditional": "樂器",
+          "simplified": "乐器",
+          "pinyin": "yuèqì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "像",
+          "pinyin": "xiàng"
+        },
+        {
+          "traditional": "鋼琴",
+          "simplified": "钢琴",
+          "pinyin": "gāngqín"
+        },
+        {
+          "traditional": "、"
+        },
+        {
+          "traditional": "吉他",
+          "pinyin": "jítā"
+        },
+        {
+          "traditional": "什麼的",
+          "simplified": "什么的",
+          "pinyin": "shénme de"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 8,
+      "rightAt": 8,
+      "english": "He can play many instruments, such as piano, guitar, and so on.",
+      "why": "“And so on” is 什麼的. Without 的, 什麼 means “what”."
+    },
+    "items": [
+      {
+        "id": "b2l16g3-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "這個",
+            "simplified": "这个",
+            "pinyin": "zhège"
+          },
+          {
+            "traditional": "夜市",
+            "pinyin": "yèshì"
+          },
+          {
+            "traditional": "有",
+            "pinyin": "yǒu"
+          },
+          {
+            "traditional": "很多小吃",
+            "pinyin": "hěn duō xiǎochī"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "像",
+            "pinyin": "xiàng"
+          },
+          {
+            "traditional": "雞排",
+            "simplified": "鸡排",
+            "pinyin": "jīpái"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "豆花",
+            "pinyin": "dòuhuā"
+          },
+          {
+            "traditional": "一樣",
+            "simplified": "一样",
+            "pinyin": "yíyàng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "這個",
+            "simplified": "这个",
+            "pinyin": "zhège"
+          },
+          {
+            "traditional": "夜市",
+            "pinyin": "yèshì"
+          },
+          {
+            "traditional": "有",
+            "pinyin": "yǒu"
+          },
+          {
+            "traditional": "很多小吃",
+            "pinyin": "hěn duō xiǎochī"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "像",
+            "pinyin": "xiàng"
+          },
+          {
+            "traditional": "雞排",
+            "simplified": "鸡排",
+            "pinyin": "jīpái"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "豆花",
+            "pinyin": "dòuhuā"
+          },
+          {
+            "traditional": "什麼的",
+            "simplified": "什么的",
+            "pinyin": "shénme de"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 9,
+        "rightAt": 9,
+        "tiles": [
+          {
+            "traditional": "什麼的",
+            "simplified": "什么的",
+            "pinyin": "shénme de"
+          },
+          {
+            "traditional": "一些",
+            "pinyin": "yìxiē"
+          },
+          {
+            "traditional": "別的",
+            "simplified": "别的",
+            "pinyin": "biéde"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "一些"
+            ],
+            "mark": [
+              "一些"
+            ],
+            "note": "一些 is “some”. It goes before a thing, not after a list."
+          },
+          {
+            "placed": [
+              "別的"
+            ],
+            "mark": [
+              "別的"
+            ],
+            "note": "別的 is “other”. It goes before a thing: 別的小吃."
+          }
+        ],
+        "hint": "You are giving examples, and the list goes on.",
+        "result": {
+          "traditional": "這個夜市有很多小吃，像雞排、豆花什麼的。",
+          "simplified": "这个夜市有很多小吃，像鸡排、豆花什么的。",
+          "pinyin": "Zhège yèshì yǒu hěn duō xiǎochī, xiàng jīpái, dòuhuā shénme de.",
+          "english": "This night market has many snacks, such as fried chicken cutlets, tofu pudding, and so on."
+        },
+        "successNote": "像 opens the examples and 什麼的 closes them: such as… and so on."
+      },
+      {
+        "id": "b2l16g3-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-16-1-1.mp3",
+            "start": 122.55,
+            "end": 125.12
+          },
+          "who": "良介"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "像"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "唱歌"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "、"
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "跳舞"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "什麼的"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "像",
+            "pinyin": "xiàng"
+          },
+          {
+            "traditional": "唱歌",
+            "pinyin": "chànggē"
+          },
+          {
+            "traditional": "跳舞",
+            "pinyin": "tiàowǔ"
+          },
+          {
+            "traditional": "什麼的",
+            "simplified": "什么的",
+            "pinyin": "shénme de"
+          },
+          {
+            "traditional": "等等",
+            "pinyin": "děngděng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "等等"
+            ],
+            "mark": [
+              "等等"
+            ],
+            "note": "You hear shénme de. 等等 (děngděng) also means “and so on”, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "像唱歌、跳舞什麼的。",
+          "simplified": "像唱歌、跳舞什么的。",
+          "pinyin": "Xiàng chànggē, tiàowǔ shénme de.",
+          "english": "Like singing, dancing, and so on.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-16-1-1.mp3",
+            "start": 122.55,
+            "end": 125.12
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L16-G04-P364": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "在",
+          "pinyin": "zài"
+        },
+        {
+          "traditional": "門口",
+          "simplified": "门口",
+          "pinyin": "ménkǒu"
+        },
+        {
+          "traditional": "走來去",
+          "simplified": "走来去",
+          "pinyin": "zǒu lái qù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "在",
+          "pinyin": "zài"
+        },
+        {
+          "traditional": "門口",
+          "simplified": "门口",
+          "pinyin": "ménkǒu"
+        },
+        {
+          "traditional": "走來走去",
+          "simplified": "走来走去",
+          "pinyin": "zǒu lái zǒu qù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 3,
+      "rightAt": 3,
+      "english": "He is walking back and forth at the door.",
+      "why": "Say the verb twice, before 來 and before 去: 走來走去."
+    },
+    "items": [
+      {
+        "id": "b2l16g4-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "那些",
+            "pinyin": "nàxiē"
+          },
+          {
+            "traditional": "孩子",
+            "pinyin": "háizi"
+          },
+          {
+            "traditional": "跑來跑去",
+            "simplified": "跑来跑去",
+            "pinyin": "pǎo lái pǎo qù"
+          },
+          {
+            "traditional": "在",
+            "pinyin": "zài"
+          },
+          {
+            "traditional": "教室裡",
+            "simplified": "教室里",
+            "pinyin": "jiàoshì lǐ"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "那些",
+            "pinyin": "nàxiē"
+          },
+          {
+            "traditional": "孩子",
+            "pinyin": "háizi"
+          },
+          {
+            "traditional": "在",
+            "pinyin": "zài"
+          },
+          {
+            "traditional": "教室裡",
+            "simplified": "教室里",
+            "pinyin": "jiàoshì lǐ"
+          },
+          {
+            "traditional": "跑來跑去",
+            "simplified": "跑来跑去",
+            "pinyin": "pǎo lái pǎo qù"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 2,
+        "rightAt": 4,
+        "hint": "First say where they are, then what they do.",
+        "result": {
+          "traditional": "那些孩子在教室裡跑來跑去。",
+          "simplified": "那些孩子在教室里跑来跑去。",
+          "pinyin": "Nàxiē háizi zài jiàoshì lǐ pǎo lái pǎo qù.",
+          "english": "Those kids are running around in the classroom."
+        },
+        "successNote": "The place comes first, then 跑來跑去, run around."
+      },
+      {
+        "id": "b2l16g4-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-16-1-1.mp3",
+            "start": 136.53,
+            "end": 139.65
+          },
+          "who": "可欣"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "看到"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "很多"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "外國學生"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "走來走去"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "看到",
+            "pinyin": "kàndào"
+          },
+          {
+            "traditional": "很多",
+            "pinyin": "hěn duō"
+          },
+          {
+            "traditional": "外國學生",
+            "simplified": "外国学生",
+            "pinyin": "wàiguó xuéshēng"
+          },
+          {
+            "traditional": "走來走去",
+            "simplified": "走来走去",
+            "pinyin": "zǒu lái zǒu qù"
+          },
+          {
+            "traditional": "跑來跑去",
+            "simplified": "跑来跑去",
+            "pinyin": "pǎoláipǎoqù"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "跑來跑去"
+            ],
+            "mark": [
+              "跑來跑去"
+            ],
+            "note": "You hear zǒu lái zǒu qù, “walk around”. 跑來跑去 is “run around”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "看到很多外國學生走來走去。",
+          "simplified": "看到很多外国学生走来走去。",
+          "pinyin": "Kàndào hěn duō wàiguó xuéshēng zǒu lái zǒu qù.",
+          "english": "I saw many foreign students walking around.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-16-1-1.mp3",
+            "start": 136.53,
+            "end": 139.65
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L16-G05-P370": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "做的菜",
+          "pinyin": "zuò de cài"
+        },
+        {
+          "traditional": "不比得上",
+          "pinyin": "bù bǐ de shàng"
+        },
+        {
+          "traditional": "媽媽的",
+          "simplified": "妈妈的",
+          "pinyin": "māma de"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "做的菜",
+          "pinyin": "zuò de cài"
+        },
+        {
+          "traditional": "比不上",
+          "pinyin": "bǐ bú shàng"
+        },
+        {
+          "traditional": "媽媽的",
+          "simplified": "妈妈的",
+          "pinyin": "māma de"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 2,
+      "english": "The food I make can't compare with my mom's.",
+      "why": "“Can't compare” is 比不上: 不 goes in the middle and replaces 得."
+    },
+    "items": [
+      {
+        "id": "b2l16g5-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "弟弟",
+            "pinyin": "dìdi"
+          },
+          {
+            "traditional": "跑得",
+            "pinyin": "pǎo de"
+          },
+          {
+            "traditional": "最快",
+            "pinyin": "zuì kuài"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "班上",
+            "pinyin": "bān shàng"
+          },
+          {
+            "traditional": "沒有人",
+            "simplified": "没有人",
+            "pinyin": "méiyǒu rén"
+          },
+          {
+            "traditional": "比不上",
+            "pinyin": "bǐ bú shàng"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "弟弟",
+            "pinyin": "dìdi"
+          },
+          {
+            "traditional": "跑得",
+            "pinyin": "pǎo de"
+          },
+          {
+            "traditional": "最快",
+            "pinyin": "zuì kuài"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "班上",
+            "pinyin": "bān shàng"
+          },
+          {
+            "traditional": "沒有人",
+            "simplified": "没有人",
+            "pinyin": "méiyǒu rén"
+          },
+          {
+            "traditional": "比得上",
+            "pinyin": "bǐ de shàng"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 6,
+        "rightAt": 6,
+        "tiles": [
+          {
+            "traditional": "比得上",
+            "pinyin": "bǐ de shàng"
+          },
+          {
+            "traditional": "比",
+            "pinyin": "bǐ"
+          },
+          {
+            "traditional": "一樣",
+            "simplified": "一样",
+            "pinyin": "yíyàng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "比"
+            ],
+            "mark": [
+              "比"
+            ],
+            "note": "比 alone is not enough. It needs a word at the end: 比他快."
+          },
+          {
+            "placed": [
+              "一樣"
+            ],
+            "mark": [
+              "一樣"
+            ],
+            "note": "一樣 needs 跟 and comes after the person: 跟他一樣."
+          }
+        ],
+        "hint": "“No one” is already negative. Don't say “not” again.",
+        "result": {
+          "traditional": "弟弟跑得最快，班上沒有人比得上他。",
+          "simplified": "弟弟跑得最快，班上没有人比得上他。",
+          "pinyin": "Dìdi pǎo de zuì kuài, bān shàng méiyǒu rén bǐ de shàng tā.",
+          "english": "My little brother runs the fastest. No one in his class can compare with him."
+        },
+        "successNote": "沒有人比得上他: no one can compare with him."
+      },
+      {
+        "id": "b2l16g5-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-16-2-1.mp3",
+            "start": 114.52,
+            "end": 116.25
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "誰"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "都"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "比不上"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "他們"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "！"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "誰",
+            "simplified": "谁",
+            "pinyin": "shéi"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "比不上",
+            "pinyin": "bǐ bú shàng"
+          },
+          {
+            "traditional": "他們",
+            "simplified": "他们",
+            "pinyin": "tāmen"
+          },
+          {
+            "traditional": "不如",
+            "pinyin": "bùrú"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "不如"
+            ],
+            "mark": [
+              "不如"
+            ],
+            "note": "You hear bǐ bú shàng, “can't compare”. 不如 (bùrú) is “not as good as”, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "誰都比不上他們！",
+          "simplified": "谁都比不上他们！",
+          "pinyin": "Shéi dōu bǐ bú shàng tāmen!",
+          "english": "No one can compare with them!",
+          "audio": {
+            "voice": "book",
+            "file": "B2-16-2-1.mp3",
+            "start": 114.52,
+            "end": 116.25
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L16-G06-P371": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "只有",
+          "pinyin": "zhǐyǒu"
+        },
+        {
+          "traditional": "多練習",
+          "simplified": "多练习",
+          "pinyin": "duō liànxí"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "會",
+          "simplified": "会",
+          "pinyin": "huì"
+        },
+        {
+          "traditional": "進步",
+          "simplified": "进步",
+          "pinyin": "jìnbù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "只有",
+          "pinyin": "zhǐyǒu"
+        },
+        {
+          "traditional": "多練習",
+          "simplified": "多练习",
+          "pinyin": "duō liànxí"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "才",
+          "pinyin": "cái"
+        },
+        {
+          "traditional": "會",
+          "simplified": "会",
+          "pinyin": "huì"
+        },
+        {
+          "traditional": "進步",
+          "simplified": "进步",
+          "pinyin": "jìnbù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 3,
+      "rightAt": 3,
+      "english": "Only if you practice more will you improve.",
+      "why": "只有 pairs with 才. Don't use 就 for the result."
+    },
+    "items": [
+      {
+        "id": "b2l16g6-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "只有",
+            "pinyin": "zhǐyǒu"
+          },
+          {
+            "traditional": "星期天",
+            "pinyin": "xīngqítiān"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "才",
+            "pinyin": "cái"
+          },
+          {
+            "traditional": "我的",
+            "pinyin": "wǒ de"
+          },
+          {
+            "traditional": "父母",
+            "pinyin": "fùmǔ"
+          },
+          {
+            "traditional": "有空",
+            "pinyin": "yǒu kòng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "只有",
+            "pinyin": "zhǐyǒu"
+          },
+          {
+            "traditional": "星期天",
+            "pinyin": "xīngqítiān"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "我的",
+            "pinyin": "wǒ de"
+          },
+          {
+            "traditional": "父母",
+            "pinyin": "fùmǔ"
+          },
+          {
+            "traditional": "才",
+            "pinyin": "cái"
+          },
+          {
+            "traditional": "有空",
+            "pinyin": "yǒu kòng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 5,
+        "hint": "The word for “only then” comes after the people, not before them.",
+        "result": {
+          "traditional": "只有星期天，我的父母才有空。",
+          "pinyin": "Zhǐyǒu xīngqítiān, wǒ de fùmǔ cái yǒu kòng.",
+          "english": "My parents are free only on Sundays."
+        },
+        "successNote": "才 comes after the people: 我的父母才有空."
+      },
+      {
+        "id": "b2l16g6-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-16-2-1.mp3",
+            "start": 147.6,
+            "end": 149.92
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "才"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "會"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "發現"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "自己的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "問題"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "才",
+            "pinyin": "cái"
+          },
+          {
+            "traditional": "會",
+            "simplified": "会",
+            "pinyin": "huì"
+          },
+          {
+            "traditional": "發現",
+            "simplified": "发现",
+            "pinyin": "fāxiàn"
+          },
+          {
+            "traditional": "自己的",
+            "pinyin": "zìjǐ de"
+          },
+          {
+            "traditional": "問題",
+            "simplified": "问题",
+            "pinyin": "wèntí"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "就"
+            ],
+            "mark": [
+              "就"
+            ],
+            "note": "You hear cái, “only then”. 就 (jiù) is “then”, with no “only”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "才會發現自己的問題。",
+          "simplified": "才会发现自己的问题。",
+          "pinyin": "Cái huì fāxiàn zìjǐ de wèntí.",
+          "english": "Only then will you discover your own problems.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-16-2-1.mp3",
+            "start": 147.6,
+            "end": 149.92
+          }
+        },
+        "free": true
+      }
+    ]
+  }
+}

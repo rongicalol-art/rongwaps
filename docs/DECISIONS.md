@@ -10,6 +10,18 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-25 — Meanings and explanations in the learner's language instead of English
+
+- Chosen: Settings has one choice, English, Bahasa Indonesia or Tiếng Việt, kept on the device. Everything Book 2 says in English (word meanings, sentences, readings, grammar notes, hints) is then in that language, and so are the word meanings of Book 1; buttons and titles of the app stay English. The packs stay English: the help file of the language takes the English text's place as a pack is loaded (`translateContent`), so no screen knows about it, and a text without a translation stays English. Choosing a language starts the app again, because every card and page in memory holds the old one. Translations keep the English beside them in `content/help/`, so a changed English text shows up as missing in `npm run help:export`.
+- Reason: owner, 2026-12-25: many learners are Indonesian or Vietnamese, and a second line under the English would double every page. One place that swaps the text is cheaper and safer than a language switch in fifty components.
+- Affects: `src/utils/{helpText,helpPhrases}.ts`, `src/services/{helpLanguage,packLoader,contentPacks}.ts`, `src/app/components/HelpLanguageSetting.tsx`, `scripts/content/exportHelp.ts`, `content/help/`, `public/data/help/`, `public/fonts/nunito-vietnamese.woff2`.
+
+### 2026-12-25 — Book 2: a common mistake, a mistake to fix and a listening item on every point, questions after every reading
+
+- Chosen: each of Book 2's 122 grammar points shows a mistake learners really make (Watch out), and its exercise ends with a sentence to fix and, for 111 of them, a clause of the book's recording to build by ear; the 32 readings end with three of the book's own questions. The wrong sentence must be wrong for every teacher in Taiwan. `fix` replaces the unused `spot-fix`. Our own items stay behind the book's, and nothing plays by itself.
+- Reason: owner, 2026-12-25 (all four picked from a sample page). The pages explained a pattern but not where learners go wrong, exercises were nearly all fill-the-blank, and a reading ended without asking whether it was understood.
+- Affects: `content/grammar-extras/`, `content/reading-questions/`, `scripts/content/exportAuthoredContent.ts`, `src/features/grammar-practice/`, `src/screens/grammar-lesson/components/GrammarMistakeSection.tsx`, `src/screens/reader/components/ReadingQuestions.tsx`, `src/utils/grammar/correctedSentence.ts`, `src/hooks/useWordFlip.ts`, `tests/content/grammarExtras.test.ts`.
+
 ### 2026-12-25 — A card without a sentence borrows one the book already recorded
 
 - Chosen: 349 of Book 2's 967 cards showed no sentence, because the book's word page prints none for them. 322 now take one from their own lesson, in the book's voice: a line or one clause of the lesson's dialogue or text, or the sentence recorded for another word of the lesson. The shorter, self-contained one wins, so it fits a phone's card. The range is copied into `content/audio/vocabulary_example_audio.json` with `alignment.source` `dialogue` or `card`, and the aligner leaves those alone. 27 words no recording uses wait for a new sentence with a voice. A card always shows the sentence written for its own word, recorded or not (59 Book 4 cards hid theirs), a separable word of any kind counts when the sentence splits it, and both parts are highlighted (生他的氣).

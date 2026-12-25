@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { getPatternRowGroups } from '../../src/utils/grammar/grammarPatternLayout';
-import type { GrammarPatternRow, GrammarPractice, InteractiveGrammarPart, ReadingRecord, SentenceAudio } from '../../src/types/models';
+import type { GrammarMistake, GrammarPatternRow, GrammarPractice, InteractiveGrammarPart, PracticeItem, ReadingQuestion, ReadingRecord, SentenceAudio } from '../../src/types/models';
 
 const ROOT = process.cwd();
 const READINGS_DIR = resolve(ROOT, 'public/data/readings');
@@ -162,6 +162,7 @@ async function loadSourceGrammarParts(bookId: number): Promise<InteractiveGramma
   }
   parts.sort((a, b) => (a.lessonId - b.lessonId) || (a.partId - b.partId));
   await attachGrammarPractice(parts, bookId);
+  await attachGrammarExtras(parts, bookId);
   await attachGrammarSummaries(parts, bookId);
   await attachSentenceAudio(parts);
   return parts;
@@ -223,6 +224,25 @@ async function attachGrammarPractice(parts: InteractiveGrammarPart[], bookId: nu
   }
 }
 
+/**
+ * What a point has beyond the book: a common mistake for its page, and its own items (fix the mistake, listening)
+ * after the book's exercise. content/grammar-extras/book-N/lesson-NN.json, keyed by grammar page id.
+ */
+async function attachGrammarExtras(parts: InteractiveGrammarPart[], bookId: number) {
+  const dir = resolve(ROOT, `content/grammar-extras/book-${bookId}`);
+  const pages = new Map(parts.flatMap((part) => part.grammarPages.map((page) => [page.id, page] as const)));
+  for (const file of (await readdir(dir).catch(() => [])).filter((name) => name.endsWith('.json'))) {
+    const content = JSON.parse(await readFile(resolve(dir, file), 'utf8')) as Record<string, { mistake?: GrammarMistake; items?: PracticeItem[] }>;
+    for (const [pageId, { mistake, items = [] }] of Object.entries(content)) {
+      const page = pages.get(pageId);
+      if (!page) throw new Error(`grammar-extras/book-${bookId}/${file}: no grammar page "${pageId}".`);
+      if (mistake) page.mistake = mistake;
+      if (items.length && !page.practice) throw new Error(`grammar-extras/book-${bookId}/${file}: "${pageId}" has no exercise to add to.`);
+      page.practice?.items.push(...items);
+    }
+  }
+}
+
 /** Plain-English summaries live in content/grammar-summaries/book-N.json keyed by grammar page id. */
 async function attachGrammarSummaries(parts: InteractiveGrammarPart[], bookId: number) {
   const file = resolve(ROOT, `content/grammar-summaries/book-${bookId}.json`);
@@ -235,9 +255,17 @@ async function attachGrammarSummaries(parts: InteractiveGrammarPart[], bookId: n
   }
 }
 
+/** The readings, each with its questions (content/reading-questions/book-N.json, keyed by reading id). */
 async function loadSourceReadings(bookId: number): Promise<ReadingRecord[]> {
-  const readingsPath = resolve(ROOT, `content/readings/book-${bookId}.json`);
-  return JSON.parse(await readFile(readingsPath, 'utf8')) as ReadingRecord[];
+  const readings = JSON.parse(await readFile(resolve(ROOT, `content/readings/book-${bookId}.json`), 'utf8')) as ReadingRecord[];
+  const file = resolve(ROOT, `content/reading-questions/book-${bookId}.json`);
+  const questions = JSON.parse(await readFile(file, 'utf8').catch(() => '{}')) as Record<string, ReadingQuestion[]>;
+  for (const [readingId, list] of Object.entries(questions)) {
+    const reading = readings.find((record) => record.id === readingId);
+    if (!reading) throw new Error(`reading-questions/book-${bookId}.json: no reading "${readingId}".`);
+    reading.questions = list;
+  }
+  return readings;
 }
 
 interface AlignedLineSource { text: string; start: number; end: number; unmatched?: boolean }

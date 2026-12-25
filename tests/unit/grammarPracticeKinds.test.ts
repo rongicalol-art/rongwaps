@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { ListenBuildItem, MatchPairsItem, OrderBuildItem, PracticeSentence, SameMeaningItem, SortGroupsItem, SpotFixItem, StoryOrderItem } from '../../src/types/models';
-import { checkMatchPair, checkSortCard, checkSpotFix } from '../../src/utils/grammar/grammarPracticePicks';
+import type { FixItem, ListenBuildItem, MatchPairsItem, OrderBuildItem, PracticeSentence, SameMeaningItem, SlotBuildItem, SortGroupsItem, StoryOrderItem } from '../../src/types/models';
+import { checkMatchPair, checkSortCard } from '../../src/utils/grammar/grammarPracticePicks';
 import { checkOrderBuild, checkStoryOrder } from '../../src/utils/grammar/grammarPracticeSequence';
 import { validateGrammarPractice } from '../../src/utils/grammar/validateGrammarPractice';
 
@@ -191,52 +191,50 @@ test('listen-build validation: one right answer, no Chinese before the answer, a
   assert.ok(validate({ ...listen, tiles: listen.tiles.filter((entry) => entry.traditional !== '是' && entry.traditional !== '不') }).some((message) => /every tile is right/.test(message)));
 });
 
-const spot: SpotFixItem = {
-  id: 's', source: 'own', kind: 'spot-fix', prompt: 'Tap it.', sub: 'They mean: His surname is Li.',
-  chunks: [{ traditional: '他' }, { traditional: '是' }, { traditional: '姓' }, { traditional: '李', tail: '。' }],
-  wrong: 1,
-  tiles: [tile('叫'), tile('不')],
-  repairs: [{ placed: ['叫'], note: 'Two verbs.' }, { placed: ['不'], note: 'Negative.' }],
-  hint: 'Something repeats the verb.',
-  result: sentence('他姓李。'),
-  successNote: 'No 是.',
+const words = (text: string) => text.split(' ').map((word) => ({ traditional: word }));
+const move: FixItem = {
+  id: 'f', source: 'own', kind: 'fix',
+  wrong: words('我 吃 飯 完 了 。'), right: words('我 吃 完 飯 了 。'), wrongAt: 3, rightAt: 2,
+  hint: '“Finished” stays with its verb.', result: sentence('我吃完飯了。'), successNote: '完 follows its verb.',
 };
-const swap: SpotFixItem = {
-  ...spot,
-  chunks: [{ traditional: '你' }, { traditional: '喜歡' }, { traditional: '誰' }, { traditional: '嗎', tail: '？' }],
-  wrong: 2, fix: '李小姐',
-  tiles: [tile('李小姐'), tile('王小姐')],
-  repairs: [{ placed: ['王小姐'], note: 'Wrong person.' }],
-  takeOutNote: 'It still needs a name.',
-  hint: 'Yes/no question about one person.',
-  result: sentence('你喜歡李小姐嗎？'),
+const swap: FixItem = {
+  ...move,
+  wrong: words('雖然 很 貴 ， 所以 我 喜歡 。'), right: words('雖然 很 貴 ， 可是 我 喜歡 。'), wrongAt: 4, rightAt: 4,
+  tiles: [tile('可是'), tile('因為')], repairs: [{ placed: ['因為'], note: 'It is no reason.' }],
+  hint: 'The second part turns.', result: sentence('雖然很貴，可是我喜歡。'),
 };
 
-test('spot-fix: a wrong word that is fine says so, then a right word needs the right fix', () => {
-  assert.deepEqual(checkSpotFix(spot, 1, null).correct, true);
-  assert.equal(checkSpotFix(spot, 1, null).note, 'No 是.');
-  assert.equal(checkSpotFix(spot, 3, null).title, 'That word is fine');
-  assert.equal(checkSpotFix(spot, 3, null).note, 'Something repeats the verb.');
-  assert.equal(checkSpotFix(spot, 1, '叫').note, 'Two verbs.');
-  assert.equal(checkSpotFix(spot, 1, '不').correct, false);
-});
-
-test('spot-fix: when the fix is a swap, taking the word out has its own note', () => {
-  assert.equal(checkSpotFix(swap, 2, '李小姐').correct, true);
-  assert.equal(checkSpotFix(swap, 2, null).note, 'It still needs a name.');
-  assert.equal(checkSpotFix(swap, 2, '王小姐').note, 'Wrong person.');
-  assert.equal(checkSpotFix(swap, 3, null).correct, false);
-});
-
-test('spot-fix validation: hint never names the wrong word, result matches the fix, every wrong tile is explained', () => {
-  assert.deepEqual(validate(spot), []);
+test('fix: a word that moves, is swapped or leaves is a valid item', () => {
+  assert.deepEqual(validate(move), []);
   assert.deepEqual(validate(swap), []);
-  assert.ok(validate({ ...spot, hint: 'The 是 is extra.' }).some((message) => /hint names the wrong word/.test(message)));
-  assert.ok(validate({ ...spot, result: sentence('他是姓李。') }).some((message) => /not the sentence with the fix applied/.test(message)));
-  assert.ok(validate({ ...spot, repairs: [{ placed: ['叫'], note: 'x' }] }).some((message) => /replacement 不 needs a repair/.test(message)));
-  assert.ok(validate({ ...swap, takeOutNote: undefined }).some((message) => /takeOutNote is required/.test(message)));
-  assert.ok(validate({ ...swap, fix: '她' }).some((message) => /fix 她 is not a tile/.test(message)));
-  assert.ok(validate({ ...spot, tiles: [tile('叫')], repairs: [{ placed: ['叫'], note: 'x' }] }).some((message) => /at least 2 replacements/.test(message)));
+  assert.deepEqual(validate({ ...move, wrong: words('他 是 姓 李 。'), right: words('他 姓 李 。'), wrongAt: 1, rightAt: undefined, result: sentence('他姓李。') }), []);
+});
+
+test('fix validation: one word changes, the rule never names it, and every wrong word explains itself', () => {
+  const says = (item: FixItem, message: RegExp) => assert.match(validate(item).join('\n'), message);
+  says({ ...move, hint: '完 follows its verb.' }, /hint names the wrong word/);
+  says({ ...move, result: sentence('我吃飯完了。') }, /not the right sentence/);
+  says({ ...move, right: words('我 吃 完 麵 了 。') }, /differ in more than the marked word/);
+  says({ ...move, wrongAt: undefined, wrong: words('我 吃 飯 了 。') }, /missing word cannot be tapped/);
+  says({ ...move, tiles: [tile('完')] }, /only for a word that is swapped/);
+  says({ ...swap, repairs: [] }, /因為 needs a repair/);
+  says({ ...swap, tiles: [tile('因為'), tile('但是')] }, /可是 must be one of the tiles/);
+  says({ ...swap, tiles: [tile('可是'), tile('因為'), tile('所以')] }, /所以 is the word being replaced/);
+  says({ ...swap, wrong: words('所以 很 貴 ， 所以 我 喜歡 。'), right: words('所以 很 貴 ， 可是 我 喜歡 。') }, /stands in the sentence twice/);
+});
+
+test('a listening item plays a short book clip and prints no Chinese before the answer', () => {
+  const heard: SlotBuildItem = {
+    id: 'v', source: 'own', kind: 'slot-build', prompt: 'Play it, then tap what you hear.', free: true,
+    listen: { clip: { file: 'B2-01-1-1.mp3', start: 1, end: 3 }, who: '良介' },
+    lines: [{ segments: [{ type: 'slot', id: 's1', answers: ['我'] }, { type: 'slot', id: 's2', answers: ['想'] }, { type: 'text', traditional: '。' }] }],
+    tiles: [tile('我'), tile('想'), tile('要')], repairs: [{ placed: ['要'], note: 'You hear xiǎng.' }], fallbackRepair: 'Listen again.', result: sentence('我想。'),
+  };
+  assert.deepEqual(validate(heard), []);
+  assert.match(validate({ ...heard, listen: { clip: { file: 'tts.wav', start: 1, end: 3 } } }).join(), /not a book track/);
+  assert.match(validate({ ...heard, listen: { clip: { file: 'B2-01-1-1.mp3', start: 1, end: 12 } } }).join(), /at most 7s/);
+  assert.match(validate({ ...heard, prompt: '他說：我想' }).join(), /must not show Chinese/);
+  assert.match(validate({ ...heard, lines: [{ segments: [{ type: 'text', traditional: '今天' }, ...heard.lines[0].segments] }] }).join(), /no Chinese printed/);
 });
 
 const match: MatchPairsItem = {

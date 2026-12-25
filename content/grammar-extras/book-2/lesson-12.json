@@ -1,0 +1,2298 @@
+{
+  "B2L12-G01-P271": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "除了",
+          "pinyin": "chúle"
+        },
+        {
+          "traditional": "影集",
+          "pinyin": "yǐngjí"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不愛看",
+          "simplified": "不爱看",
+          "pinyin": "bú ài kàn"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "除了",
+          "pinyin": "chúle"
+        },
+        {
+          "traditional": "影集",
+          "pinyin": "yǐngjí"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "不愛看",
+          "simplified": "不爱看",
+          "pinyin": "bú ài kàn"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 3,
+      "rightAt": 4,
+      "english": "Except for TV series, I don't like watching anything.",
+      "why": "In the second part the subject comes first, then 都."
+    },
+    "items": [
+      {
+        "id": "b2l12g1-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "除了",
+            "pinyin": "chúle"
+          },
+          {
+            "traditional": "星期天",
+            "pinyin": "xīngqítiān"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "天天",
+            "pinyin": "tiāntiān"
+          },
+          {
+            "traditional": "也",
+            "pinyin": "yě"
+          },
+          {
+            "traditional": "加班",
+            "pinyin": "jiābān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "除了",
+            "pinyin": "chúle"
+          },
+          {
+            "traditional": "星期天",
+            "pinyin": "xīngqítiān"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "天天",
+            "pinyin": "tiāntiān"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "加班",
+            "pinyin": "jiābān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "才",
+            "pinyin": "cái"
+          },
+          {
+            "traditional": "再",
+            "pinyin": "zài"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "才"
+            ],
+            "mark": [
+              "才"
+            ],
+            "note": "才 is “only then”. Here every other day is the same."
+          },
+          {
+            "placed": [
+              "再"
+            ],
+            "mark": [
+              "再"
+            ],
+            "note": "再 is “again” or “later”. Here you talk about all the other days."
+          }
+        ],
+        "hint": "One day is left out, and all the others are the same.",
+        "result": {
+          "traditional": "除了星期天，他天天都加班。",
+          "pinyin": "Chúle xīngqítiān, tā tiāntiān dōu jiābān.",
+          "english": "Except on Sundays, he works overtime every day."
+        },
+        "successNote": "除了 names what is left out, 都 covers all the rest."
+      },
+      {
+        "id": "b2l12g1-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-12-1-1.mp3",
+            "start": 81.39,
+            "end": 83.44
+          },
+          "who": "美心"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "除了"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "翻譯課"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "比較"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "難"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "除了",
+            "pinyin": "chúle"
+          },
+          {
+            "traditional": "翻譯課",
+            "simplified": "翻译课",
+            "pinyin": "fānyì kè"
+          },
+          {
+            "traditional": "比較",
+            "simplified": "比较",
+            "pinyin": "bǐjiào"
+          },
+          {
+            "traditional": "難",
+            "simplified": "难",
+            "pinyin": "nán"
+          },
+          {
+            "traditional": "為了",
+            "simplified": "为了",
+            "pinyin": "wèile"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "為了"
+            ],
+            "mark": [
+              "為了"
+            ],
+            "note": "You hear chúle, “except”. 為了 (wèile) is “in order to”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "除了翻譯課比較難。",
+          "simplified": "除了翻译课比较难。",
+          "pinyin": "Chúle fānyì kè bǐjiào nán.",
+          "english": "Except that translation class is harder",
+          "audio": {
+            "voice": "book",
+            "file": "B2-12-1-1.mp3",
+            "start": 81.39,
+            "end": 83.44
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L12-G02-P272": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不像",
+          "pinyin": "bú xiàng"
+        },
+        {
+          "traditional": "那麼",
+          "simplified": "那么",
+          "pinyin": "nàme"
+        },
+        {
+          "traditional": "專業",
+          "simplified": "专业",
+          "pinyin": "zhuānyè"
+        },
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不像",
+          "pinyin": "bú xiàng"
+        },
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "那麼",
+          "simplified": "那么",
+          "pinyin": "nàme"
+        },
+        {
+          "traditional": "專業",
+          "simplified": "专业",
+          "pinyin": "zhuānyè"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 4,
+      "rightAt": 2,
+      "english": "I'm not as professional as he is.",
+      "why": "Name the other person right after 不像, then say 那麼專業."
+    },
+    "items": [
+      {
+        "id": "b2l12g2-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "不像",
+            "pinyin": "bú xiàng"
+          },
+          {
+            "traditional": "昨天",
+            "pinyin": "zuótiān"
+          },
+          {
+            "traditional": "更",
+            "pinyin": "gèng"
+          },
+          {
+            "traditional": "冷",
+            "pinyin": "lěng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "不像",
+            "pinyin": "bú xiàng"
+          },
+          {
+            "traditional": "昨天",
+            "pinyin": "zuótiān"
+          },
+          {
+            "traditional": "那麼",
+            "simplified": "那么",
+            "pinyin": "nàme"
+          },
+          {
+            "traditional": "冷",
+            "pinyin": "lěng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 3,
+        "tiles": [
+          {
+            "traditional": "那麼",
+            "simplified": "那么",
+            "pinyin": "nàme"
+          },
+          {
+            "traditional": "最",
+            "pinyin": "zuì"
+          },
+          {
+            "traditional": "越",
+            "pinyin": "yuè"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "最"
+            ],
+            "mark": [
+              "最"
+            ],
+            "note": "最 is “the most”. You are comparing only two days."
+          },
+          {
+            "placed": [
+              "越"
+            ],
+            "mark": [
+              "越"
+            ],
+            "note": "越 is “the more”, and it comes in pairs: 越來越冷."
+          }
+        ],
+        "hint": "After “not like yesterday” comes “that”, then cold.",
+        "result": {
+          "traditional": "今天不像昨天那麼冷。",
+          "simplified": "今天不像昨天那么冷。",
+          "pinyin": "Jīntiān bú xiàng zuótiān nàme lěng.",
+          "english": "Today isn't as cold as yesterday."
+        },
+        "successNote": "不像……那麼…… is “not as … as”: not as cold as yesterday."
+      },
+      {
+        "id": "b2l12g2-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-12-1-1.mp3",
+            "start": 96.51,
+            "end": 100.46
+          },
+          "who": "美心"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "也許"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "不像"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "念哲學"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "、"
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "歷史的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "那麼難"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "也許",
+            "simplified": "也许",
+            "pinyin": "yěxǔ"
+          },
+          {
+            "traditional": "不像",
+            "pinyin": "bú xiàng"
+          },
+          {
+            "traditional": "念哲學",
+            "simplified": "念哲学",
+            "pinyin": "niàn zhéxué"
+          },
+          {
+            "traditional": "歷史的",
+            "simplified": "历史的",
+            "pinyin": "lìshǐ de"
+          },
+          {
+            "traditional": "那麼難",
+            "simplified": "那么难",
+            "pinyin": "nàme nán"
+          },
+          {
+            "traditional": "好像",
+            "pinyin": "hǎoxiàng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "好像"
+            ],
+            "mark": [
+              "好像"
+            ],
+            "note": "You hear bú xiàng, “not like”. 好像 (hǎoxiàng) is “it seems”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "也許不像念哲學、歷史的那麼難。",
+          "simplified": "也许不像念哲学、历史的那么难。",
+          "pinyin": "Yěxǔ bú xiàng niàn zhéxué, lìshǐ de nàme nán.",
+          "english": "Maybe it's not as hard as for people who study philosophy or history.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-12-1-1.mp3",
+            "start": 96.51,
+            "end": 100.46
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L12-G03-P273": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "起",
+          "pinyin": "qǐ"
+        },
+        {
+          "traditional": "明天",
+          "pinyin": "míngtiān"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "天天",
+          "pinyin": "tiāntiān"
+        },
+        {
+          "traditional": "去",
+          "pinyin": "qù"
+        },
+        {
+          "traditional": "慢跑",
+          "pinyin": "mànpǎo"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "明天",
+          "pinyin": "míngtiān"
+        },
+        {
+          "traditional": "起",
+          "pinyin": "qǐ"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "天天",
+          "pinyin": "tiāntiān"
+        },
+        {
+          "traditional": "去",
+          "pinyin": "qù"
+        },
+        {
+          "traditional": "慢跑",
+          "pinyin": "mànpǎo"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 0,
+      "rightAt": 1,
+      "english": "Starting tomorrow, I'll go jogging every day.",
+      "why": "English says “starting” first. In Chinese 起 comes after the time."
+    },
+    "items": [
+      {
+        "id": "b2l12g3-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "從",
+            "simplified": "从",
+            "pinyin": "cóng"
+          },
+          {
+            "traditional": "起",
+            "pinyin": "qǐ"
+          },
+          {
+            "traditional": "認識",
+            "simplified": "认识",
+            "pinyin": "rènshì"
+          },
+          {
+            "traditional": "美心",
+            "pinyin": "Měixīn"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "天天",
+            "pinyin": "tiāntiān"
+          },
+          {
+            "traditional": "學中文",
+            "simplified": "学中文",
+            "pinyin": "xué Zhōngwén"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "從",
+            "simplified": "从",
+            "pinyin": "cóng"
+          },
+          {
+            "traditional": "認識",
+            "simplified": "认识",
+            "pinyin": "rènshì"
+          },
+          {
+            "traditional": "美心",
+            "pinyin": "Měixīn"
+          },
+          {
+            "traditional": "起",
+            "pinyin": "qǐ"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "天天",
+            "pinyin": "tiāntiān"
+          },
+          {
+            "traditional": "學中文",
+            "simplified": "学中文",
+            "pinyin": "xué Zhōngwén"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 1,
+        "rightAt": 3,
+        "hint": "“From” opens the starting point, and “on” closes it.",
+        "result": {
+          "traditional": "從認識美心起，他就天天學中文。",
+          "simplified": "从认识美心起，他就天天学中文。",
+          "pinyin": "Cóng rènshì Měixīn qǐ, tā jiù tiāntiān xué Zhōngwén.",
+          "english": "Ever since he met Meixin, he has studied Chinese every day."
+        },
+        "successNote": "從 opens and 起 closes: from meeting Meixin on."
+      },
+      {
+        "id": "b2l12g3-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-12-1-2.mp3",
+            "start": 189.51,
+            "end": 193.7
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "從"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "下個月"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "起"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "，"
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "飛機票"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "就變貴了"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "從",
+            "simplified": "从",
+            "pinyin": "cóng"
+          },
+          {
+            "traditional": "下個月",
+            "simplified": "下个月",
+            "pinyin": "xià ge yuè"
+          },
+          {
+            "traditional": "起",
+            "pinyin": "qǐ"
+          },
+          {
+            "traditional": "飛機票",
+            "simplified": "飞机票",
+            "pinyin": "fēijī piào"
+          },
+          {
+            "traditional": "就變貴了",
+            "simplified": "就变贵了",
+            "pinyin": "jiù biàn guì le"
+          },
+          {
+            "traditional": "上個月",
+            "simplified": "上个月",
+            "pinyin": "shànggèyuè"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "上個月"
+            ],
+            "mark": [
+              "上個月"
+            ],
+            "note": "You hear xià ge yuè, “next month”. 上個月 (shàng ge yuè) is “last month”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "從下個月起，飛機票就變貴了。",
+          "simplified": "从下个月起，飞机票就变贵了。",
+          "pinyin": "Cóng xià ge yuè qǐ, fēijī piào jiù biàn guì le.",
+          "english": "Starting next month, plane tickets will cost more.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-12-1-2.mp3",
+            "start": 189.51,
+            "end": 193.7
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L12-G04-P273": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "應該",
+          "simplified": "应该",
+          "pinyin": "yīnggāi"
+        },
+        {
+          "traditional": "報告",
+          "simplified": "报告",
+          "pinyin": "bàogào"
+        },
+        {
+          "traditional": "向教授",
+          "pinyin": "xiàng jiàoshòu"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "應該",
+          "simplified": "应该",
+          "pinyin": "yīnggāi"
+        },
+        {
+          "traditional": "向教授",
+          "pinyin": "xiàng jiàoshòu"
+        },
+        {
+          "traditional": "報告",
+          "simplified": "报告",
+          "pinyin": "bàogào"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 3,
+      "rightAt": 2,
+      "english": "I should report to the professor.",
+      "why": "向 and the person come before the verb."
+    },
+    "items": [
+      {
+        "id": "b2l12g4-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "在",
+            "pinyin": "zài"
+          },
+          {
+            "traditional": "李經理",
+            "simplified": "李经理",
+            "pinyin": "Lǐ jīnglǐ"
+          },
+          {
+            "traditional": "學習",
+            "simplified": "学习",
+            "pinyin": "xuéxí"
+          },
+          {
+            "traditional": "管理的",
+            "pinyin": "guǎnlǐ de"
+          },
+          {
+            "traditional": "方法",
+            "pinyin": "fāngfǎ"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "向",
+            "pinyin": "xiàng"
+          },
+          {
+            "traditional": "李經理",
+            "simplified": "李经理",
+            "pinyin": "Lǐ jīnglǐ"
+          },
+          {
+            "traditional": "學習",
+            "simplified": "学习",
+            "pinyin": "xuéxí"
+          },
+          {
+            "traditional": "管理的",
+            "pinyin": "guǎnlǐ de"
+          },
+          {
+            "traditional": "方法",
+            "pinyin": "fāngfǎ"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 1,
+        "rightAt": 1,
+        "tiles": [
+          {
+            "traditional": "向",
+            "pinyin": "xiàng"
+          },
+          {
+            "traditional": "給",
+            "simplified": "给",
+            "pinyin": "gěi"
+          },
+          {
+            "traditional": "往",
+            "pinyin": "wǎng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "給"
+            ],
+            "mark": [
+              "給"
+            ],
+            "note": "給 is for someone who gets something. Here you are the one who gets it."
+          },
+          {
+            "placed": [
+              "往"
+            ],
+            "mark": [
+              "往"
+            ],
+            "note": "往 is “toward” for places: 往右轉. Manager Li is a person."
+          }
+        ],
+        "hint": "You need the polite word that turns to a person.",
+        "result": {
+          "traditional": "我向李經理學習管理的方法。",
+          "simplified": "我向李经理学习管理的方法。",
+          "pinyin": "Wǒ xiàng Lǐ jīnglǐ xuéxí guǎnlǐ de fāngfǎ.",
+          "english": "I'm learning how to manage from Manager Li."
+        },
+        "successNote": "向 + person + 學習: learn from someone."
+      },
+      {
+        "id": "b2l12g4-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-12-1-1.mp3",
+            "start": 115.93,
+            "end": 118.1
+          },
+          "who": "可欣"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "向"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "他"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "學習"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "怎麼教"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "日文"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "向",
+            "pinyin": "xiàng"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "學習",
+            "simplified": "学习",
+            "pinyin": "xuéxí"
+          },
+          {
+            "traditional": "怎麼教",
+            "simplified": "怎么教",
+            "pinyin": "zěnme jiāo"
+          },
+          {
+            "traditional": "日文",
+            "pinyin": "Rìwén"
+          },
+          {
+            "traditional": "跟",
+            "pinyin": "gēn"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "跟"
+            ],
+            "mark": [
+              "跟"
+            ],
+            "note": "You hear xiàng. 跟 (gēn) fits too, but it's less formal and isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "向他學習怎麼教日文。",
+          "simplified": "向他学习怎么教日文。",
+          "pinyin": "Xiàng tā xuéxí zěnme jiāo Rìwén.",
+          "english": "Learn from him how to teach Japanese.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-12-1-1.mp3",
+            "start": 115.93,
+            "end": 118.1
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L12-G05-P274": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "去過",
+          "simplified": "去过",
+          "pinyin": "qù guò"
+        },
+        {
+          "traditional": "日本",
+          "pinyin": "Rìběn"
+        },
+        {
+          "traditional": "留學",
+          "simplified": "留学",
+          "pinyin": "liúxué"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "是",
+          "pinyin": "shì"
+        },
+        {
+          "traditional": "難怪",
+          "simplified": "难怪",
+          "pinyin": "nánguài"
+        },
+        {
+          "traditional": "會說",
+          "simplified": "会说",
+          "pinyin": "huì shuō"
+        },
+        {
+          "traditional": "日文",
+          "pinyin": "Rìwén"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "去過",
+          "simplified": "去过",
+          "pinyin": "qù guò"
+        },
+        {
+          "traditional": "日本",
+          "pinyin": "Rìběn"
+        },
+        {
+          "traditional": "留學",
+          "simplified": "留学",
+          "pinyin": "liúxué"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "難怪",
+          "simplified": "难怪",
+          "pinyin": "nánguài"
+        },
+        {
+          "traditional": "會說",
+          "simplified": "会说",
+          "pinyin": "huì shuō"
+        },
+        {
+          "traditional": "日文",
+          "pinyin": "Rìwén"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 5,
+      "english": "He studied abroad in Japan. It's no wonder he speaks Japanese.",
+      "why": "難怪 already says “it's no wonder”. Don't add 是."
+    },
+    "items": [
+      {
+        "id": "b2l12g5-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "她",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "每天",
+            "pinyin": "měitiān"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "練習",
+            "simplified": "练习",
+            "pinyin": "liànxí"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "奇怪",
+            "pinyin": "qíguài"
+          },
+          {
+            "traditional": "唱得",
+            "pinyin": "chàng de"
+          },
+          {
+            "traditional": "那麼好",
+            "simplified": "那么好",
+            "pinyin": "nàme hǎo"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "她",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "每天",
+            "pinyin": "měitiān"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "練習",
+            "simplified": "练习",
+            "pinyin": "liànxí"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "難怪",
+            "simplified": "难怪",
+            "pinyin": "nánguài"
+          },
+          {
+            "traditional": "唱得",
+            "pinyin": "chàng de"
+          },
+          {
+            "traditional": "那麼好",
+            "simplified": "那么好",
+            "pinyin": "nàme hǎo"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "難怪",
+            "simplified": "难怪",
+            "pinyin": "nánguài"
+          },
+          {
+            "traditional": "但是",
+            "pinyin": "dànshì"
+          },
+          {
+            "traditional": "可惜",
+            "pinyin": "kěxī"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "但是"
+            ],
+            "mark": [
+              "但是"
+            ],
+            "note": "但是 turns against the first part. Singing well is just what you expect."
+          },
+          {
+            "placed": [
+              "可惜"
+            ],
+            "mark": [
+              "可惜"
+            ],
+            "note": "可惜 is “too bad”. Singing well is a good thing."
+          }
+        ],
+        "hint": "You know the reason, so the result is no surprise.",
+        "result": {
+          "traditional": "她每天都練習，難怪唱得那麼好。",
+          "simplified": "她每天都练习，难怪唱得那么好。",
+          "pinyin": "Tā měitiān dōu liànxí, nánguài chàng de nàme hǎo.",
+          "english": "She practices every day. No wonder she sings so well."
+        },
+        "successNote": "Reason first, then 難怪 and the result."
+      },
+      {
+        "id": "b2l12g5-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-12-1-1.mp3",
+            "start": 150.0,
+            "end": 152.0
+          },
+          "who": "可欣"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "難怪"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "妳"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "不想"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "當"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "老闆"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "難怪",
+            "simplified": "难怪",
+            "pinyin": "nánguài"
+          },
+          {
+            "traditional": "妳",
+            "simplified": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "不想",
+            "pinyin": "bù xiǎng"
+          },
+          {
+            "traditional": "當",
+            "simplified": "当",
+            "pinyin": "dāng"
+          },
+          {
+            "traditional": "老闆",
+            "simplified": "老板",
+            "pinyin": "lǎobǎn"
+          },
+          {
+            "traditional": "難過",
+            "simplified": "难过",
+            "pinyin": "nánguò"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "難過"
+            ],
+            "mark": [
+              "難過"
+            ],
+            "note": "You hear nánguài, “no wonder”. 難過 (nánguò) is “sad”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "難怪妳不想當老闆。",
+          "simplified": "难怪你不想当老板。",
+          "pinyin": "Nánguài nǐ bù xiǎng dāng lǎobǎn.",
+          "english": "No wonder you don't want to be the boss.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-12-1-1.mp3",
+            "start": 150.0,
+            "end": 152.0
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L12-G06-P275": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我們",
+          "simplified": "我们",
+          "pinyin": "wǒmen"
+        },
+        {
+          "traditional": "不吃得了",
+          "pinyin": "bù chī de liǎo"
+        },
+        {
+          "traditional": "這麼多",
+          "simplified": "这么多",
+          "pinyin": "zhème duō"
+        },
+        {
+          "traditional": "菜",
+          "pinyin": "cài"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我們",
+          "simplified": "我们",
+          "pinyin": "wǒmen"
+        },
+        {
+          "traditional": "吃不了",
+          "pinyin": "chī bùliǎo"
+        },
+        {
+          "traditional": "這麼多",
+          "simplified": "这么多",
+          "pinyin": "zhème duō"
+        },
+        {
+          "traditional": "菜",
+          "pinyin": "cài"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 1,
+      "rightAt": 1,
+      "english": "We can't eat this many dishes.",
+      "why": "For “can't”, 不 takes the place of 得: 吃得了, 吃不了."
+    },
+    "items": [
+      {
+        "id": "b2l12g6-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "事情",
+            "pinyin": "shìqíng"
+          },
+          {
+            "traditional": "太多",
+            "pinyin": "tài duō"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "一個人",
+            "simplified": "一个人",
+            "pinyin": "yígerén"
+          },
+          {
+            "traditional": "做",
+            "pinyin": "zuò"
+          },
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "liǎo"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "事情",
+            "pinyin": "shìqíng"
+          },
+          {
+            "traditional": "太多",
+            "pinyin": "tài duō"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "一個人",
+            "simplified": "一个人",
+            "pinyin": "yígerén"
+          },
+          {
+            "traditional": "做",
+            "pinyin": "zuò"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "liǎo"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 6,
+        "rightAt": 6,
+        "tiles": [
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "完",
+            "pinyin": "wán"
+          },
+          {
+            "traditional": "別",
+            "simplified": "别",
+            "pinyin": "bié"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "完"
+            ],
+            "mark": [
+              "完"
+            ],
+            "note": "做完了 says it's all done. You want to say you can't."
+          },
+          {
+            "placed": [
+              "別"
+            ],
+            "mark": [
+              "別"
+            ],
+            "note": "別 is “don't”, and it goes before the verb."
+          }
+        ],
+        "hint": "“Can't manage” takes the everyday “not” between the verb and 了.",
+        "result": {
+          "traditional": "事情太多，我一個人做不了。",
+          "simplified": "事情太多，我一个人做不了。",
+          "pinyin": "Shìqíng tài duō, wǒ yígerén zuò bùliǎo.",
+          "english": "There's too much to do. I can't manage it alone."
+        },
+        "successNote": "Verb + 不了 is “can't manage”: 做不了."
+      },
+      {
+        "id": "b2l12g6-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-12-1-1.mp3",
+            "start": 155.9,
+            "end": 157.59
+          },
+          "who": "美心"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "做不了"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "那麼多"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "事"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "了"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "做不了",
+            "pinyin": "zuò bùliǎo"
+          },
+          {
+            "traditional": "那麼多",
+            "simplified": "那么多",
+            "pinyin": "nàme duō"
+          },
+          {
+            "traditional": "事",
+            "pinyin": "shì"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "做不完",
+            "pinyin": "zuòbùwán"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "做不完"
+            ],
+            "mark": [
+              "做不完"
+            ],
+            "note": "You hear zuò bùliǎo, “can't manage”. 做不完 (zuò bù wán) is “can't finish”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "做不了那麼多事了。",
+          "simplified": "做不了那么多事了。",
+          "pinyin": "Zuò bùliǎo nàme duō shì le.",
+          "english": "He can't manage to do so many things anymore.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-12-1-1.mp3",
+            "start": 155.9,
+            "end": 157.59
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L12-G07-P282": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "週末",
+          "simplified": "周末",
+          "pinyin": "zhōumò"
+        },
+        {
+          "traditional": "去",
+          "pinyin": "qù"
+        },
+        {
+          "traditional": "看",
+          "pinyin": "kàn"
+        },
+        {
+          "traditional": "電影",
+          "simplified": "电影",
+          "pinyin": "diànyǐng"
+        },
+        {
+          "traditional": "個",
+          "simplified": "个",
+          "pinyin": "ge"
+        },
+        {
+          "traditional": "吧",
+          "pinyin": "ba"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "週末",
+          "simplified": "周末",
+          "pinyin": "zhōumò"
+        },
+        {
+          "traditional": "去",
+          "pinyin": "qù"
+        },
+        {
+          "traditional": "看",
+          "pinyin": "kàn"
+        },
+        {
+          "traditional": "個",
+          "simplified": "个",
+          "pinyin": "ge"
+        },
+        {
+          "traditional": "電影",
+          "simplified": "电影",
+          "pinyin": "diànyǐng"
+        },
+        {
+          "traditional": "吧",
+          "pinyin": "ba"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 4,
+      "rightAt": 3,
+      "english": "Let's go see a movie this weekend.",
+      "why": "個 goes right behind the verb, before the object."
+    },
+    "items": [
+      {
+        "id": "b2l12g7-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "太累了",
+            "pinyin": "tài lèi le"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "先",
+            "pinyin": "xiān"
+          },
+          {
+            "traditional": "睡",
+            "pinyin": "shuì"
+          },
+          {
+            "traditional": "件",
+            "pinyin": "jiàn"
+          },
+          {
+            "traditional": "覺",
+            "simplified": "觉",
+            "pinyin": "jiào"
+          },
+          {
+            "traditional": "吧",
+            "pinyin": "ba"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "太累了",
+            "pinyin": "tài lèi le"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "先",
+            "pinyin": "xiān"
+          },
+          {
+            "traditional": "睡",
+            "pinyin": "shuì"
+          },
+          {
+            "traditional": "個",
+            "simplified": "个",
+            "pinyin": "ge"
+          },
+          {
+            "traditional": "覺",
+            "simplified": "觉",
+            "pinyin": "jiào"
+          },
+          {
+            "traditional": "吧",
+            "pinyin": "ba"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "個",
+            "simplified": "个",
+            "pinyin": "ge"
+          },
+          {
+            "traditional": "張",
+            "simplified": "张",
+            "pinyin": "zhāng"
+          },
+          {
+            "traditional": "位",
+            "pinyin": "wèi"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "張"
+            ],
+            "mark": [
+              "張"
+            ],
+            "note": "張 counts flat things, like tables and tickets."
+          },
+          {
+            "placed": [
+              "位"
+            ],
+            "mark": [
+              "位"
+            ],
+            "note": "位 counts people, politely."
+          }
+        ],
+        "hint": "The word that counts almost anything also makes an action sound easy.",
+        "result": {
+          "traditional": "你太累了，先睡個覺吧。",
+          "simplified": "你太累了，先睡个觉吧。",
+          "pinyin": "Nǐ tài lèi le, xiān shuì ge jiào ba.",
+          "english": "You're too tired. Get some sleep first."
+        },
+        "successNote": "睡個覺 sounds light and relaxed: get some sleep."
+      },
+      {
+        "id": "b2l12g7-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-12-2-1.mp3",
+            "start": 55.96,
+            "end": 59.93
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "還可以"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "坐在草地上"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "喝個茶"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "、"
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "聽個音樂"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "還可以",
+            "simplified": "还可以",
+            "pinyin": "hái kěyǐ"
+          },
+          {
+            "traditional": "坐在草地上",
+            "pinyin": "zuò zài cǎodì shàng"
+          },
+          {
+            "traditional": "喝個茶",
+            "simplified": "喝个茶",
+            "pinyin": "hē ge chá"
+          },
+          {
+            "traditional": "聽個音樂",
+            "simplified": "听个音乐",
+            "pinyin": "tīng ge yīnyuè"
+          },
+          {
+            "traditional": "喝杯茶",
+            "pinyin": "hēbēichá"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "喝杯茶"
+            ],
+            "mark": [
+              "喝杯茶"
+            ],
+            "note": "You hear hē ge chá. 喝杯茶 (hē bēi chá) is “have a cup of tea”, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "還可以坐在草地上喝個茶、聽個音樂。",
+          "simplified": "还可以坐在草地上喝个茶、听个音乐。",
+          "pinyin": "Hái kěyǐ zuò zài cǎodì shàng hē ge chá, tīng ge yīnyuè.",
+          "english": "You can also sit on the grass, have some tea, and listen to some music.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-12-2-1.mp3",
+            "start": 55.96,
+            "end": 59.93
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L12-G08-P283": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "謝謝",
+          "simplified": "谢谢",
+          "pinyin": "xièxie"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "來",
+          "simplified": "来",
+          "pinyin": "lái"
+        },
+        {
+          "traditional": "自己",
+          "pinyin": "zìjǐ"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "謝謝",
+          "simplified": "谢谢",
+          "pinyin": "xièxie"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "自己",
+          "pinyin": "zìjǐ"
+        },
+        {
+          "traditional": "來",
+          "simplified": "来",
+          "pinyin": "lái"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 3,
+      "rightAt": 4,
+      "english": "Thanks, I'll do it myself.",
+      "why": "English puts “myself” last. In Chinese 自己 comes before 來."
+    },
+    "items": [
+      {
+        "id": "b2l12g8-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "洗",
+            "pinyin": "xǐ"
+          },
+          {
+            "traditional": "碗",
+            "pinyin": "wǎn"
+          },
+          {
+            "traditional": "來",
+            "simplified": "来",
+            "pinyin": "lái"
+          },
+          {
+            "traditional": "吧",
+            "pinyin": "ba"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "來",
+            "simplified": "来",
+            "pinyin": "lái"
+          },
+          {
+            "traditional": "洗",
+            "pinyin": "xǐ"
+          },
+          {
+            "traditional": "碗",
+            "pinyin": "wǎn"
+          },
+          {
+            "traditional": "吧",
+            "pinyin": "ba"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 2,
+        "hint": "It stands between the person and the whole action.",
+        "result": {
+          "traditional": "今天我來洗碗吧。",
+          "simplified": "今天我来洗碗吧。",
+          "pinyin": "Jīntiān wǒ lái xǐ wǎn ba.",
+          "english": "Let me wash the dishes today."
+        },
+        "successNote": "Person + 來 + action says who will do it."
+      },
+      {
+        "id": "b2l12g8-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-12-2-1.mp3",
+            "start": 102.79,
+            "end": 104.17
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "我"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "都"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "自己"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "來"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "自己",
+            "pinyin": "zìjǐ"
+          },
+          {
+            "traditional": "來",
+            "simplified": "来",
+            "pinyin": "lái"
+          },
+          {
+            "traditional": "做",
+            "pinyin": "zuò"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "做"
+            ],
+            "mark": [
+              "做"
+            ],
+            "note": "You hear lái, which stands in for the action. 做 (zuò) is “do”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "我都自己來。",
+          "simplified": "我都自己来。",
+          "pinyin": "Wǒ dōu zìjǐ lái.",
+          "english": "I do it all myself.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-12-2-1.mp3",
+            "start": 102.79,
+            "end": 104.17
+          }
+        },
+        "free": true
+      }
+    ]
+  }
+}

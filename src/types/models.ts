@@ -121,79 +121,9 @@ export interface DictionarySavedPreview {
 export type PracticeActivityType = 'flashcards' | 'listening' | 'quiz' | 'writing' | 'tones' | 'sentences';
 export type ActivityType = PracticeActivityType | 'flashcards-review' | 'flashcards-library' | 'create-card' | null;
 
-
 export * from './grammar';
 export * from './grammarPractice';
-
-export interface AlignedWord {
-  w: string;
-  start: number;
-  end: number;
-  charStart?: number;
-  charEnd?: number;
-}
-
-/** One spoken syllable's timing from character-level forced alignment. */
-export interface AlignedChar {
-  charStart: number;
-  charEnd: number;
-  start: number;
-  end: number;
-  score?: number;
-}
-
-export interface AlignedLine {
-  index: number;
-  speaker: string;
-  text: string;
-  start: number;
-  end: number;
-  words: AlignedWord[];
-  chars?: AlignedChar[];
-  score?: number;
-  unmatched?: boolean;
-}
-
-export interface DialogueAlignment {
-  audioFile: string;
-  lessonId: number;
-  dialogueNumber: number;
-  trimSec: number;
-  lines: AlignedLine[];
-}
-
-/** One line of a dialogue, exposed as a flowing paragraph in readings. */
-export interface ReadingParagraph {
-  speaker: string;
-  traditional: string;
-  simplified: string;
-  pinyin: string;
-  english: string;
-  /** Recording of this line, used when the book has no hosted track. */
-  audio?: SentenceAudio;
-}
-
-/** Font size preference for reader mode */
-export type ReaderTextSize = 'normal' | 'large' | 'extra-large';
-
-/** A dialogue-as-reading, paragraph by paragraph. */
-export interface ReadingRecord {
-  id: string;
-  bookId: number;
-  lessonId: number;
-  dialogueNumber: number;
-  title: string;
-  setting: string;
-  printedPages: number[];
-  audioReference: string;
-  paragraphs: ReadingParagraph[];
-}
-
-/** An optional hero illustration shown at the top of a reading narrative. */
-export interface ReadingIllustration {
-  url: string;
-  alt: string;
-}
+export * from './reading';
 
 export interface CourseExampleRecord {
   id: string;
