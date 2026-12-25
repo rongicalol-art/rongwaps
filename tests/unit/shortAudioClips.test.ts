@@ -38,7 +38,7 @@ async function fixture(t: TestContext, run: () => Promise<void>) {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const windowDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
   const fetch = globalThis.fetch;
-  Object.defineProperty(globalThis, 'window', { configurable: true, value: { AudioContext: Context } });
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: { AudioContext: Context, navigator: { userAgent: '', platform: '', maxTouchPoints: 0 } } });
   globalThis.fetch = async () => new Response(new Blob(['clip'], { type: 'audio/mpeg' }));
   try { await run(); }
   finally {
@@ -201,4 +201,42 @@ test('failed context recovery releases the buffered source and hands playback to
   assert.ok(context.sources.at(-1)!.disconnected);
   t.mock.timers.tick(2500);
   assert.equal(fallback, 1);
+}));
+
+/** An iPhone as the app sees it; `audioSession` is missing before iOS had the API. */
+async function onIphone(audioSession: { type: string } | undefined, run: () => Promise<void>) {
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const iphone = { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)', platform: 'iPhone', maxTouchPoints: 5, ...(audioSession ? { audioSession } : {}) };
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: iphone });
+  Object.defineProperty((globalThis as { window?: object }).window!, 'navigator', { configurable: true, value: iphone });
+  try { await run(); }
+  finally { if (old) Object.defineProperty(globalThis, 'navigator', old); else Reflect.deleteProperty(globalThis, 'navigator'); }
+}
+
+test('a word clip is heard with the iPhone on silent, and other apps get the sound back afterwards', async (t) => fixture(t, async () => {
+  const session = { type: 'auto' };
+  await onIphone(session, async () => {
+    const clips = new ShortAudioClips();
+    clips.unlock();
+    await clips.prepare('blob:silent');
+    assert.equal(session.type, 'auto', 'a tap or a download alone never takes over the sound');
+    clips.play('blob:silent', 1, 0, () => {});
+    assert.equal(session.type, 'playback');
+    await new Promise((resolve) => setImmediate(resolve));
+    Context.latest.sources.at(-1)!.onended!();
+    assert.equal(session.type, 'playback', 'quick replays keep it');
+    t.mock.timers.tick(15_000);
+    assert.equal(Context.latest.state, 'suspended');
+    assert.equal(session.type, 'auto');
+  });
+}));
+
+test('an iPhone without the audio session API plays words through the media element, which silent mode leaves on', async (t) => fixture(t, async () => {
+  await onIphone(undefined, async () => {
+    const clips = new ShortAudioClips();
+    clips.unlock();
+    assert.equal(await clips.prepare('blob:old-iphone'), false);
+    assert.equal(clips.play('blob:old-iphone', 1, 0, () => {}), undefined);
+    assert.equal(clips.state(), 'none');
+  });
 }));
