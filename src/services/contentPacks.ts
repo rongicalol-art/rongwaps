@@ -7,6 +7,7 @@ import type { Flashcard } from '../data/flashcards';
 import type { CourseExampleRecord, ReadingRecord, InteractiveGrammarPart, DialogueAlignment } from '../types/models';
 import type { LessonTestFile, LessonTestPack } from '../types/lessonTest';
 import { createPackLoader, type PackLoader } from './packLoader';
+import { toLearnerLanguage } from './helpLanguage';
 import { fetchContent, fetchStaticJson } from './staticContentService';
 import {
   type ContentPackKind,
@@ -29,13 +30,16 @@ import { getDictionaryShard } from '../utils/vocabulary/dictionaryShard';
 export * from '../utils/packValidators';
 
 const loaders = new Map<ContentPackKind, PackLoader<GenericContentManifest, unknown>>();
+/** Packs with meanings and explanations a learner reads, shown in the language they chose (`helpLanguage.ts`). */
+const EXPLAINED_PACKS = new Set<ContentPackKind>(['study', 'flashcard-extras', 'vocabulary', 'course-examples', 'readings', 'grammar']);
 
 function getLoader<TLoaded = unknown>(kind: ContentPackKind): PackLoader<GenericContentManifest, TLoaded> {
   let loader = loaders.get(kind);
   if (!loader) {
-    loader = createPackLoader<GenericContentManifest, unknown, TLoaded>(
-      PACK_CONFIGS[kind] as unknown as Parameters<typeof createPackLoader<GenericContentManifest, unknown, TLoaded>>[0],
-    );
+    loader = createPackLoader<GenericContentManifest, unknown, TLoaded>({
+      ...PACK_CONFIGS[kind] as unknown as Parameters<typeof createPackLoader<GenericContentManifest, unknown, TLoaded>>[0],
+      ...(EXPLAINED_PACKS.has(kind) ? { prepare: toLearnerLanguage } : {}),
+    });
     loaders.set(kind, loader);
   }
   return loader as PackLoader<GenericContentManifest, TLoaded>;

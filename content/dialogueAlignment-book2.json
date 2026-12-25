@@ -11713,30 +11713,51 @@
         "index": 0,
         "speaker": "旁白",
         "text": "在台灣，KTV是一個吃喝玩樂的好地方。很多人會到KTV過生日、辦活動；不少學生一考完試就去KTV唱歌、吃東西，讓自己輕鬆一下。有的人家裡有卡拉OK的機器，不但想唱的時候隨時都能唱，也可以請朋友、鄰居一起來唱。",
-        "start": 7.12,
+        "start": 5.6,
         "end": 36.83,
-        "score": 0.904,
+        "score": 0.891,
         "chars": [
           {
             "charStart": 0,
             "charEnd": 1,
-            "start": 7.12,
-            "end": 7.37,
-            "score": 0.076
+            "start": 5.6,
+            "end": 5.88,
+            "score": 0.999
           },
           {
             "charStart": 1,
             "charEnd": 2,
-            "start": 7.37,
-            "end": 7.55,
-            "score": 0.483
+            "start": 5.88,
+            "end": 6.12,
+            "score": 0.993
           },
           {
             "charStart": 2,
             "charEnd": 3,
+            "start": 6.12,
+            "end": 7.21,
+            "score": 0.993
+          },
+          {
+            "charStart": 4,
+            "charEnd": 5,
+            "start": 7.21,
+            "end": 7.37,
+            "score": 0.467
+          },
+          {
+            "charStart": 5,
+            "charEnd": 6,
+            "start": 7.37,
+            "end": 7.55,
+            "score": 0.725
+          },
+          {
+            "charStart": 6,
+            "charEnd": 7,
             "start": 7.55,
             "end": 7.97,
-            "score": 0.039
+            "score": 0.153
           },
           {
             "charStart": 7,
@@ -11847,8 +11868,29 @@
             "charStart": 23,
             "charEnd": 24,
             "start": 12.61,
-            "end": 13.61,
+            "end": 12.89,
             "score": 0.997
+          },
+          {
+            "charStart": 24,
+            "charEnd": 25,
+            "start": 12.89,
+            "end": 13.09,
+            "score": 0.652
+          },
+          {
+            "charStart": 25,
+            "charEnd": 26,
+            "start": 13.09,
+            "end": 13.27,
+            "score": 0.925
+          },
+          {
+            "charStart": 26,
+            "charEnd": 27,
+            "start": 13.27,
+            "end": 13.61,
+            "score": 0.305
           },
           {
             "charStart": 27,
@@ -11959,8 +12001,29 @@
             "charStart": 44,
             "charEnd": 45,
             "start": 19.11,
-            "end": 19.95,
+            "end": 19.45,
             "score": 0.998
+          },
+          {
+            "charStart": 45,
+            "charEnd": 46,
+            "start": 19.45,
+            "end": 19.65,
+            "score": 0.683
+          },
+          {
+            "charStart": 46,
+            "charEnd": 47,
+            "start": 19.65,
+            "end": 19.79,
+            "score": 0.936
+          },
+          {
+            "charStart": 47,
+            "charEnd": 48,
+            "start": 19.79,
+            "end": 19.95,
+            "score": 0.267
           },
           {
             "charStart": 48,
@@ -12050,13 +12113,13 @@
             "charStart": 63,
             "charEnd": 64,
             "start": 25.12,
-            "end": 25.25,
+            "end": 25.26,
             "score": 0.999
           },
           {
             "charStart": 64,
             "charEnd": 65,
-            "start": 25.25,
+            "start": 25.26,
             "end": 25.38,
             "score": 0.999
           },
@@ -12099,8 +12162,22 @@
             "charStart": 70,
             "charEnd": 71,
             "start": 26.66,
-            "end": 27.24,
+            "end": 26.86,
             "score": 0.99
+          },
+          {
+            "charStart": 71,
+            "charEnd": 72,
+            "start": 26.86,
+            "end": 27.02,
+            "score": 0.543
+          },
+          {
+            "charStart": 72,
+            "charEnd": 73,
+            "start": 27.02,
+            "end": 27.24,
+            "score": 0.538
           },
           {
             "charStart": 73,
@@ -12301,7 +12378,7 @@
         "text": "台灣的KTV是二十四小時的，你想什麼時候去唱歌都可以。不同的時間，價錢也不同，早上六點到中午十二點前最便宜，一個人才兩百多塊錢。週末、假日比平日貴得多，還常常客滿，所以很多大學生利用沒課時去KTV，不但省錢，也不需要排隊。",
         "start": 37.85,
         "end": 72.91,
-        "score": 0.866,
+        "score": 0.841,
         "chars": [
           {
             "charStart": 0,
@@ -12325,25 +12402,46 @@
             "score": 0.997
           },
           {
+            "charStart": 3,
+            "charEnd": 4,
+            "start": 38.43,
+            "end": 38.63,
+            "score": 0.339
+          },
+          {
+            "charStart": 4,
+            "charEnd": 5,
+            "start": 38.63,
+            "end": 38.83,
+            "score": 0.548
+          },
+          {
+            "charStart": 5,
+            "charEnd": 6,
+            "start": 38.83,
+            "end": 39.43,
+            "score": 0.057
+          },
+          {
             "charStart": 6,
             "charEnd": 7,
-            "start": 38.43,
-            "end": 38.81,
-            "score": 0.034
+            "start": 39.43,
+            "end": 39.79,
+            "score": 0.954
           },
           {
             "charStart": 7,
             "charEnd": 8,
-            "start": 38.81,
-            "end": 39.43,
-            "score": 0.0
+            "start": 39.79,
+            "end": 39.95,
+            "score": 0.001
           },
           {
             "charStart": 8,
             "charEnd": 9,
-            "start": 39.43,
+            "start": 39.95,
             "end": 40.15,
-            "score": 0.954
+            "score": 0.003
           },
           {
             "charStart": 9,
@@ -12881,8 +12979,29 @@
             "charStart": 94,
             "charEnd": 95,
             "start": 67.63,
-            "end": 69.43,
+            "end": 67.93,
             "score": 0.987
+          },
+          {
+            "charStart": 95,
+            "charEnd": 96,
+            "start": 67.93,
+            "end": 68.13,
+            "score": 0.592
+          },
+          {
+            "charStart": 96,
+            "charEnd": 97,
+            "start": 68.13,
+            "end": 68.33,
+            "score": 0.916
+          },
+          {
+            "charStart": 97,
+            "charEnd": 98,
+            "start": 68.33,
+            "end": 69.61,
+            "score": 0.259
           },
           {
             "charStart": 99,
@@ -12964,7 +13083,7 @@
         "text": "台灣的KTV還有一個特色，就是有各式各樣的食物和飲料。只要你多付一點兒錢，就可以吃到飽，不必擔心唱著唱著就餓了。有的KTV還有好玩的樂器，讓客人唱得更開心。其實，也有人生氣或是傷心的時候，會自己一個人去KTV，一邊唱、一邊哭，等唱完以後，心情就好多了。",
         "start": 74.07,
         "end": 113.45,
-        "score": 0.924,
+        "score": 0.897,
         "chars": [
           {
             "charStart": 0,
@@ -12984,8 +13103,29 @@
             "charStart": 2,
             "charEnd": 3,
             "start": 74.49,
-            "end": 75.54,
+            "end": 74.61,
             "score": 0.994
+          },
+          {
+            "charStart": 3,
+            "charEnd": 4,
+            "start": 74.61,
+            "end": 74.81,
+            "score": 0.572
+          },
+          {
+            "charStart": 4,
+            "charEnd": 5,
+            "start": 74.81,
+            "end": 74.97,
+            "score": 0.931
+          },
+          {
+            "charStart": 5,
+            "charEnd": 6,
+            "start": 74.97,
+            "end": 75.54,
+            "score": 0.248
           },
           {
             "charStart": 6,
@@ -13313,8 +13453,29 @@
             "charStart": 57,
             "charEnd": 58,
             "start": 91.45,
-            "end": 92.65,
+            "end": 91.57,
             "score": 0.997
+          },
+          {
+            "charStart": 58,
+            "charEnd": 59,
+            "start": 91.57,
+            "end": 91.73,
+            "score": 0.677
+          },
+          {
+            "charStart": 59,
+            "charEnd": 60,
+            "start": 91.73,
+            "end": 91.89,
+            "score": 0.874
+          },
+          {
+            "charStart": 60,
+            "charEnd": 61,
+            "start": 91.89,
+            "end": 92.65,
+            "score": 0.295
           },
           {
             "charStart": 61,
@@ -13517,7 +13678,7 @@
             "charEnd": 93,
             "start": 102.82,
             "end": 103.74,
-            "score": 0.95
+            "score": 0.949
           },
           {
             "charStart": 94,
@@ -13565,8 +13726,29 @@
             "charStart": 100,
             "charEnd": 101,
             "start": 105.08,
-            "end": 106.74,
+            "end": 105.4,
             "score": 0.987
+          },
+          {
+            "charStart": 101,
+            "charEnd": 102,
+            "start": 105.4,
+            "end": 105.58,
+            "score": 0.657
+          },
+          {
+            "charStart": 102,
+            "charEnd": 103,
+            "start": 105.58,
+            "end": 105.8,
+            "score": 0.846
+          },
+          {
+            "charStart": 103,
+            "charEnd": 104,
+            "start": 105.8,
+            "end": 106.74,
+            "score": 0.281
           },
           {
             "charStart": 105,
@@ -13697,7 +13879,7 @@
         "text": "要是你想慶祝生日，去KTV跟大家合唱，一定會很開心的；如果心情不好，去KTV自己一個人唱歌，也能把不愉快的事情忘了，所以去KTV真是一個不錯的選擇。",
         "start": 114.6,
         "end": 136.41,
-        "score": 0.924,
+        "score": 0.853,
         "chars": [
           {
             "charStart": 0,
@@ -13759,8 +13941,29 @@
             "charStart": 9,
             "charEnd": 10,
             "start": 117.31,
-            "end": 118.45,
+            "end": 117.57,
             "score": 0.996
+          },
+          {
+            "charStart": 10,
+            "charEnd": 11,
+            "start": 117.57,
+            "end": 117.77,
+            "score": 0.373
+          },
+          {
+            "charStart": 11,
+            "charEnd": 12,
+            "start": 117.77,
+            "end": 117.95,
+            "score": 0.69
+          },
+          {
+            "charStart": 12,
+            "charEnd": 13,
+            "start": 117.95,
+            "end": 118.45,
+            "score": 0.111
           },
           {
             "charStart": 13,
@@ -13837,7 +14040,7 @@
             "charEnd": 25,
             "start": 121.71,
             "end": 121.97,
-            "score": 0.95
+            "score": 0.951
           },
           {
             "charStart": 25,
@@ -13892,8 +14095,29 @@
             "charStart": 34,
             "charEnd": 35,
             "start": 125.19,
-            "end": 126.25,
+            "end": 125.39,
             "score": 0.909
+          },
+          {
+            "charStart": 35,
+            "charEnd": 36,
+            "start": 125.39,
+            "end": 125.57,
+            "score": 0.395
+          },
+          {
+            "charStart": 36,
+            "charEnd": 37,
+            "start": 125.57,
+            "end": 125.75,
+            "score": 0.658
+          },
+          {
+            "charStart": 37,
+            "charEnd": 38,
+            "start": 125.75,
+            "end": 126.25,
+            "score": 0.144
           },
           {
             "charStart": 38,
@@ -14039,8 +14263,29 @@
             "charStart": 60,
             "charEnd": 61,
             "start": 132.74,
-            "end": 134.06,
+            "end": 133.02,
             "score": 0.906
+          },
+          {
+            "charStart": 61,
+            "charEnd": 62,
+            "start": 133.02,
+            "end": 133.22,
+            "score": 0.375
+          },
+          {
+            "charStart": 62,
+            "charEnd": 63,
+            "start": 133.22,
+            "end": 133.4,
+            "score": 0.724
+          },
+          {
+            "charStart": 63,
+            "charEnd": 64,
+            "start": 133.4,
+            "end": 134.06,
+            "score": 0.101
           },
           {
             "charStart": 64,
@@ -18354,7 +18599,7 @@
         "text": "其實，很多台灣人為了跟上流行，除了看韓劇，還會看日劇或是美國影集。去 KTV 唱日文歌、去美國餐廳吃飯，也都是很平常的活動。可欣想，原來流行會讓人的生活方式有這麼大的改變！現在有「韓流」，以後會有什麼呢？",
         "start": 76.91,
         "end": 106.78,
-        "score": 0.967,
+        "score": 0.949,
         "chars": [
           {
             "charStart": 0,
@@ -18563,8 +18808,29 @@
             "charStart": 33,
             "charEnd": 34,
             "start": 87.93,
-            "end": 89.01,
+            "end": 88.27,
             "score": 0.981
+          },
+          {
+            "charStart": 35,
+            "charEnd": 36,
+            "start": 88.27,
+            "end": 88.47,
+            "score": 0.478
+          },
+          {
+            "charStart": 36,
+            "charEnd": 37,
+            "start": 88.47,
+            "end": 88.65,
+            "score": 0.716
+          },
+          {
+            "charStart": 37,
+            "charEnd": 38,
+            "start": 88.65,
+            "end": 89.01,
+            "score": 0.141
           },
           {
             "charStart": 39,
@@ -31892,7 +32158,7 @@
         "text": "歡迎你們來，我就住在這個社區的A棟七樓。",
         "start": 22.07,
         "end": 26.67,
-        "score": 0.979,
+        "score": 0.977,
         "chars": [
           {
             "charStart": 0,
@@ -31989,8 +32255,15 @@
             "charStart": 14,
             "charEnd": 15,
             "start": 25.24,
-            "end": 25.7,
+            "end": 25.52,
             "score": 0.998
+          },
+          {
+            "charStart": 15,
+            "charEnd": 16,
+            "start": 25.52,
+            "end": 25.7,
+            "score": 0.95
           },
           {
             "charStart": 16,
@@ -35235,7 +35508,7 @@
         "text": "她愛唱歌，去KTV幫她過生日，好不好？",
         "start": 28.64,
         "end": 33.28,
-        "score": 0.952,
+        "score": 0.849,
         "chars": [
           {
             "charStart": 0,
@@ -35269,8 +35542,29 @@
             "charStart": 5,
             "charEnd": 6,
             "start": 30.3,
-            "end": 31.24,
+            "end": 30.58,
             "score": 0.998
+          },
+          {
+            "charStart": 6,
+            "charEnd": 7,
+            "start": 30.58,
+            "end": 30.8,
+            "score": 0.379
+          },
+          {
+            "charStart": 7,
+            "charEnd": 8,
+            "start": 30.8,
+            "end": 30.98,
+            "score": 0.609
+          },
+          {
+            "charStart": 8,
+            "charEnd": 9,
+            "start": 30.98,
+            "end": 31.24,
+            "score": 0.215
           },
           {
             "charStart": 9,
@@ -35338,7 +35632,7 @@
         "text": "太好了！我很想看看台灣的KTV，聽說跟日本的有一點兒不同。",
         "start": 34.17,
         "end": 42.69,
-        "score": 0.956,
+        "score": 0.854,
         "chars": [
           {
             "charStart": 0,
@@ -35414,8 +35708,29 @@
             "charStart": 11,
             "charEnd": 12,
             "start": 37.67,
-            "end": 39.43,
+            "end": 37.87,
             "score": 0.997
+          },
+          {
+            "charStart": 12,
+            "charEnd": 13,
+            "start": 37.87,
+            "end": 38.13,
+            "score": 0.33
+          },
+          {
+            "charStart": 13,
+            "charEnd": 14,
+            "start": 38.13,
+            "end": 38.37,
+            "score": 0.556
+          },
+          {
+            "charStart": 14,
+            "charEnd": 15,
+            "start": 38.37,
+            "end": 39.43,
+            "score": 0.211
           },
           {
             "charStart": 16,
@@ -35463,15 +35778,15 @@
             "charStart": 22,
             "charEnd": 23,
             "start": 41.25,
-            "end": 41.42,
+            "end": 41.45,
             "score": 0.997
           },
           {
             "charStart": 23,
             "charEnd": 24,
-            "start": 41.42,
+            "start": 41.45,
             "end": 41.59,
-            "score": 0.997
+            "score": 0.071
           },
           {
             "charStart": 24,
@@ -35511,7 +35826,7 @@
         "text": "我覺得都差不多，可是很多台灣的KTV可以吃到飽。",
         "start": 43.8,
         "end": 50.26,
-        "score": 0.991,
+        "score": 0.906,
         "chars": [
           {
             "charStart": 0,
@@ -35608,8 +35923,29 @@
             "charStart": 14,
             "charEnd": 15,
             "start": 48.1,
-            "end": 49.02,
+            "end": 48.26,
             "score": 0.997
+          },
+          {
+            "charStart": 15,
+            "charEnd": 16,
+            "start": 48.26,
+            "end": 48.5,
+            "score": 0.344
+          },
+          {
+            "charStart": 16,
+            "charEnd": 17,
+            "start": 48.5,
+            "end": 48.72,
+            "score": 0.558
+          },
+          {
+            "charStart": 17,
+            "charEnd": 18,
+            "start": 48.72,
+            "end": 49.02,
+            "score": 0.202
           },
           {
             "charStart": 18,
@@ -35656,7 +35992,7 @@
         "text": "真的嗎？我沒聽過日本有吃到飽的KTV，不過，我去KTV的目的不是吃東西，是唱歌。",
         "start": 51.48,
         "end": 62.91,
-        "score": 0.981,
+        "score": 0.889,
         "chars": [
           {
             "charStart": 0,
@@ -35677,7 +36013,7 @@
             "charEnd": 3,
             "start": 52.0,
             "end": 53.08,
-            "score": 0.828
+            "score": 0.829
           },
           {
             "charStart": 4,
@@ -35753,8 +36089,29 @@
             "charStart": 14,
             "charEnd": 15,
             "start": 55.6,
-            "end": 57.16,
+            "end": 55.78,
             "score": 0.996
+          },
+          {
+            "charStart": 15,
+            "charEnd": 16,
+            "start": 55.78,
+            "end": 56.0,
+            "score": 0.334
+          },
+          {
+            "charStart": 16,
+            "charEnd": 17,
+            "start": 56.0,
+            "end": 56.24,
+            "score": 0.545
+          },
+          {
+            "charStart": 17,
+            "charEnd": 18,
+            "start": 56.24,
+            "end": 57.16,
+            "score": 0.226
           },
           {
             "charStart": 19,
@@ -35781,8 +36138,29 @@
             "charStart": 23,
             "charEnd": 24,
             "start": 58.34,
-            "end": 59.18,
+            "end": 58.58,
             "score": 0.999
+          },
+          {
+            "charStart": 24,
+            "charEnd": 25,
+            "start": 58.58,
+            "end": 58.84,
+            "score": 0.474
+          },
+          {
+            "charStart": 25,
+            "charEnd": 26,
+            "start": 58.84,
+            "end": 58.98,
+            "score": 0.83
+          },
+          {
+            "charStart": 26,
+            "charEnd": 27,
+            "start": 58.98,
+            "end": 59.18,
+            "score": 0.251
           },
           {
             "charStart": 27,
@@ -35871,7 +36249,7 @@
         "text": "我聽說，日本人跟朋友去KTV的時候，每個人一次只能點一首歌，點好了就換下一個人，是真的嗎？",
         "start": 63.78,
         "end": 77.2,
-        "score": 0.944,
+        "score": 0.918,
         "chars": [
           {
             "charStart": 0,
@@ -35940,8 +36318,29 @@
             "charStart": 10,
             "charEnd": 11,
             "start": 66.99,
-            "end": 67.79,
+            "end": 67.23,
             "score": 0.999
+          },
+          {
+            "charStart": 11,
+            "charEnd": 12,
+            "start": 67.23,
+            "end": 67.43,
+            "score": 0.559
+          },
+          {
+            "charStart": 12,
+            "charEnd": 13,
+            "start": 67.43,
+            "end": 67.65,
+            "score": 0.875
+          },
+          {
+            "charStart": 13,
+            "charEnd": 14,
+            "start": 67.65,
+            "end": 67.79,
+            "score": 0.373
           },
           {
             "charStart": 14,
@@ -36376,7 +36775,7 @@
         "text": "有一次我們在KTV唱歌，隔壁的人唱得好開心，又唱又跳，感覺地板都動起來了。",
         "start": 90.6,
         "end": 101.09,
-        "score": 0.946,
+        "score": 0.887,
         "chars": [
           {
             "charStart": 0,
@@ -36417,8 +36816,29 @@
             "charStart": 5,
             "charEnd": 6,
             "start": 92.13,
-            "end": 92.91,
+            "end": 92.37,
             "score": 0.999
+          },
+          {
+            "charStart": 6,
+            "charEnd": 7,
+            "start": 92.37,
+            "end": 92.57,
+            "score": 0.317
+          },
+          {
+            "charStart": 7,
+            "charEnd": 8,
+            "start": 92.57,
+            "end": 92.73,
+            "score": 0.537
+          },
+          {
+            "charStart": 8,
+            "charEnd": 9,
+            "start": 92.73,
+            "end": 92.91,
+            "score": 0.031
           },
           {
             "charStart": 9,
@@ -36888,7 +37308,7 @@
         "text": "台灣的KTV也有很多日文歌曲，你可以選幾首拿手的，在可欣生日那天，唱給大家聽。",
         "start": 117.4,
         "end": 128.73,
-        "score": 0.982,
+        "score": 0.923,
         "chars": [
           {
             "charStart": 0,
@@ -36908,8 +37328,29 @@
             "charStart": 2,
             "charEnd": 3,
             "start": 118.03,
-            "end": 119.35,
+            "end": 118.17,
             "score": 0.996
+          },
+          {
+            "charStart": 3,
+            "charEnd": 4,
+            "start": 118.17,
+            "end": 118.39,
+            "score": 0.333
+          },
+          {
+            "charStart": 4,
+            "charEnd": 5,
+            "start": 118.39,
+            "end": 118.63,
+            "score": 0.533
+          },
+          {
+            "charStart": 5,
+            "charEnd": 6,
+            "start": 118.63,
+            "end": 119.35,
+            "score": 0.029
           },
           {
             "charStart": 6,
@@ -37248,7 +37689,7 @@
         "text": "沒關係。我每次去KTV，總是把自己當歌星，想像那是我的演唱會，想唱什麼就唱什麼，自己開心最重要。",
         "start": 135.6,
         "end": 151.47,
-        "score": 0.975,
+        "score": 0.929,
         "chars": [
           {
             "charStart": 0,
@@ -37296,8 +37737,29 @@
             "charStart": 7,
             "charEnd": 8,
             "start": 137.9,
-            "end": 139.44,
+            "end": 138.1,
             "score": 0.998
+          },
+          {
+            "charStart": 8,
+            "charEnd": 9,
+            "start": 138.1,
+            "end": 138.32,
+            "score": 0.387
+          },
+          {
+            "charStart": 9,
+            "charEnd": 10,
+            "start": 138.32,
+            "end": 138.54,
+            "score": 0.561
+          },
+          {
+            "charStart": 10,
+            "charEnd": 11,
+            "start": 138.54,
+            "end": 139.44,
+            "score": 0.046
           },
           {
             "charStart": 12,
@@ -37533,7 +37995,7 @@
         "text": "我看過一個日本的電視節目，在KTV唱歌的時候，用機器給唱歌的人打分數，這樣就可以知道自己唱得怎麼樣。",
         "start": 152.44,
         "end": 165.56,
-        "score": 0.968,
+        "score": 0.925,
         "chars": [
           {
             "charStart": 0,
@@ -37623,8 +38085,29 @@
             "charStart": 13,
             "charEnd": 14,
             "start": 155.86,
-            "end": 156.74,
+            "end": 156.12,
             "score": 0.995
+          },
+          {
+            "charStart": 14,
+            "charEnd": 15,
+            "start": 156.12,
+            "end": 156.36,
+            "score": 0.32
+          },
+          {
+            "charStart": 15,
+            "charEnd": 16,
+            "start": 156.36,
+            "end": 156.52,
+            "score": 0.599
+          },
+          {
+            "charStart": 16,
+            "charEnd": 17,
+            "start": 156.52,
+            "end": 156.74,
+            "score": 0.01
           },
           {
             "charStart": 17,
@@ -38149,7 +38632,7 @@
         "text": "我們去KTV那天，我教你一些唱歌的方法吧！",
         "start": 183.12,
         "end": 188.45,
-        "score": 0.922,
+        "score": 0.823,
         "chars": [
           {
             "charStart": 0,
@@ -38169,8 +38652,29 @@
             "charStart": 2,
             "charEnd": 3,
             "start": 183.56,
-            "end": 184.62,
+            "end": 183.9,
             "score": 1.0
+          },
+          {
+            "charStart": 3,
+            "charEnd": 4,
+            "start": 183.9,
+            "end": 184.16,
+            "score": 0.326
+          },
+          {
+            "charStart": 4,
+            "charEnd": 5,
+            "start": 184.16,
+            "end": 184.38,
+            "score": 0.536
+          },
+          {
+            "charStart": 5,
+            "charEnd": 6,
+            "start": 184.38,
+            "end": 184.62,
+            "score": 0.024
           },
           {
             "charStart": 6,
@@ -50804,14 +51308,14 @@
             "charStart": 26,
             "charEnd": 27,
             "start": 51.96,
-            "end": 52.86,
+            "end": 52.36,
             "score": 0.974
           },
           {
             "charStart": 27,
             "charEnd": 28,
-            "start": 52.86,
-            "end": 53.76,
+            "start": 52.36,
+            "end": 52.6,
             "score": 0.974
           },
           {
@@ -74217,7 +74721,7 @@
         "text": "我在台灣沒買過 3C 產品，所以買電腦以前，我看了好幾本電腦雜誌，也問了有經驗的朋友。朋友說他總是先上網打聽哪家店比較好、哪家店打折，或是哪家店的店員比較客氣。我覺得他說得很有道理，所以前兩天我也先上網找了一家不錯的商店。",
         "start": 6.73,
         "end": 40.01,
-        "score": 0.966,
+        "score": 0.96,
         "chars": [
           {
             "charStart": 0,
@@ -74272,8 +74776,15 @@
             "charStart": 8,
             "charEnd": 9,
             "start": 8.85,
-            "end": 9.39,
+            "end": 9.15,
             "score": 0.098
+          },
+          {
+            "charStart": 9,
+            "charEnd": 10,
+            "start": 9.15,
+            "end": 9.39,
+            "score": 0.324
           },
           {
             "charStart": 11,

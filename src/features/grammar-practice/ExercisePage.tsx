@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { ActionButton, AppIcon, ContextualChineseText } from '../../lib/widgets';
 import { useNumberKeySelection } from '../../hooks/useNumberKeySelection';
-import type { GrammarPractice, GrammarWordToken, SlotBuildItem } from '../../types/models';
+import type { FixItem, GrammarPractice, GrammarWordToken, SlotBuildItem } from '../../types/models';
 import { checkSlotBuild, practiceRuns, practiceSlots, slotBuildResult, slotBuildSolutions } from '../../utils/grammar/grammarPracticeCheck';
 import { shuffleItems } from '../../utils/srs/sessionOrder';
 import { withLiveAge } from '../../utils/grammar/liveAge';
 import { ExerciseItem, type ExerciseItemState } from './components/ExerciseItem';
+import { FixExerciseItem } from './components/FixExerciseItem';
 import { textIn, type PracticeScript } from './practiceTypes';
 import { PracticeScene } from './components/PracticeScene';
 
@@ -27,14 +28,15 @@ export interface ExercisePageProps {
 }
 
 /** How long a result shows before the page moves on (ms). */
-const PAUSE = { check: 320, correct: 650, retry: 1000, revealed: 1500 } as const;
+const PAUSE = { check: 320, correct: 650, retry: 1000, revealed: 1500, fixed: 1800 } as const;
 
 const fresh = (): ExerciseItemState => ({ placed: {}, status: 'idle', tries: 0, wrong: [] });
 const done = (state: ExerciseItemState) => state.status === 'correct' || state.status === 'revealed';
 const sameText = (a: { traditional: string }, b: { traditional: string }) => a.traditional === b.traditional;
 
 /**
- * A book exercise page: the book's instruction once, then every item in book order on one scroll.
+ * A book exercise page: the book's instruction once, then every item in book order on one scroll, then the point's own
+ * items (fix the mistake, listening), each with its own instruction.
  * The learner taps words into the blanks (or onto a build line, in order); an item checks itself when it is full.
  * Wrong: the why, wrong words go back, one retry. Wrong again: the answer fills in and the page moves on.
  */
@@ -42,14 +44,18 @@ export function ExercisePage({ practice, script, showPinyin, contextTokens, onOp
   const reduceMotion = useReducedMotion();
   // One picture for every item (the book's people row) shows once under the title, as the book prints it.
   const shared = useMemo(() => {
-    const scenes = practice.items.map((item) => ('scene' in item ? item.scene : undefined));
+    // The point's own items (fix, listening) come without one.
+    const scenes = practice.items.flatMap((item) => (item.kind === 'fix' || (item.kind === 'slot-build' && item.listen) ? [] : ['scene' in item ? item.scene : undefined]));
     const first = JSON.stringify(scenes[0] ?? null);
     return scenes.length > 1 && first !== 'null' && scenes.every((scene) => JSON.stringify(scene ?? null) === first) ? scenes[0] : undefined;
   }, [practice]);
   // Tiles are mixed once per visit; every occurrence keeps its own index.
-  const items = useMemo(() => practice.items.flatMap((item) => (item.kind === 'slot-build'
-    ? [withLiveAge({ ...item, scene: shared ? undefined : item.scene })].map((live) => ({ ...live, tiles: shuffleItems(live.tiles, sameText) }))
-    : [])), [practice, shared]);
+  const items = useMemo(() => practice.items.flatMap((item): Array<SlotBuildItem | FixItem> => {
+    if (item.kind === 'fix') return [item.tiles ? { ...item, tiles: shuffleItems(item.tiles, sameText) } : item];
+    if (item.kind !== 'slot-build') return [];
+    const live = withLiveAge({ ...item, scene: shared ? undefined : item.scene });
+    return [{ ...live, tiles: shuffleItems(live.tiles, sameText) }];
+  }), [practice, shared]);
   const [states, setStates] = useState<ExerciseItemState[]>(() => items.map(fresh));
   // Every change goes through `commit`, so timers and scrolling read the latest state and run once.
   const statesRef = useRef(states);
@@ -80,6 +86,7 @@ export function ExercisePage({ practice, script, showPinyin, contextTokens, onOp
 
   const check = useCallback((index: number) => {
     const item = items[index];
+    if (item.kind !== 'slot-build') return;
     const state = statesRef.current[index];
     const answer = Object.fromEntries(practiceSlots(item).map((slot) => [slot.id, state.placed[slot.id] === undefined ? undefined : item.tiles[state.placed[slot.id]].traditional]));
     const verdict = checkSlotBuild(item, answer);
@@ -123,9 +130,10 @@ export function ExercisePage({ practice, script, showPinyin, contextTokens, onOp
 
   /** Put a word in the next empty blank; a full item checks itself. */
   const place = useCallback((index: number, tile: number) => {
-    const slots = practiceSlots(items[index]);
+    const item = items[index];
     const state = statesRef.current[index];
-    if (!state || state.status !== 'idle') return;
+    if (item?.kind !== 'slot-build' || state?.status !== 'idle') return;
+    const slots = practiceSlots(item);
     const target = slots.find((slot) => state.placed[slot.id] === undefined)?.id;
     if (!target) return;
     const placed = Object.fromEntries(Object.entries(state.placed).filter(([, other]) => other !== tile));
@@ -146,7 +154,7 @@ export function ExercisePage({ practice, script, showPinyin, contextTokens, onOp
     const placed = { ...state.placed };
     delete placed[slotId];
     const item = items[index];
-    if (item.free) {
+    if (item.kind === 'slot-build' && item.free) {
       // The words after the one taken back close the gap.
       practiceRuns(item).forEach((run) => {
         const kept = run.flatMap((id) => (placed[id] === undefined ? [] : [placed[id]]));
@@ -155,6 +163,13 @@ export function ExercisePage({ practice, script, showPinyin, contextTokens, onOp
     }
     commit(index, { ...state, placed });
   }, [commit, items]);
+
+  const fixed = useCallback((index: number) => {
+    const item = items[index];
+    if (item.kind !== 'fix') return;
+    commit(index, { ...statesRef.current[index], status: 'correct', sentence: item.result });
+    later(PAUSE.fixed, () => advance(index));
+  }, [advance, commit, items, later]);
 
   const report = useCallback((index: number) => {
     const item = items[index];
@@ -167,8 +182,8 @@ export function ExercisePage({ practice, script, showPinyin, contextTokens, onOp
   }, [activate]);
 
   const activeState = active >= 0 ? states[active] : undefined;
-  const activeItem: SlotBuildItem | undefined = active >= 0 ? items[active] : undefined;
-  const bank = activeItem && activeState ? activeItem.tiles.map((_, tile) => tile).filter((tile) => !Object.values(activeState.placed).includes(tile)) : [];
+  const activeItem = active >= 0 ? items[active] : undefined;
+  const bank = activeItem?.kind === 'slot-build' && activeState ? activeItem.tiles.map((_, tile) => tile).filter((tile) => !Object.values(activeState.placed).includes(tile)) : [];
   useNumberKeySelection({ items: bank, onSelect: (tile) => place(active, tile), disabled: shortcutsDisabled || activeState?.status !== 'idle' });
 
   const finished = states.every(done);
@@ -193,7 +208,21 @@ export function ExercisePage({ practice, script, showPinyin, contextTokens, onOp
         </div>
       )}
       <ol className="flex flex-col gap-0.5">
-        {items.map((item, index) => (
+        {items.map((item, index) => (item.kind === 'fix' ? (
+          <FixExerciseItem
+            key={item.id}
+            ref={refs[index]}
+            item={item}
+            index={index}
+            active={index === active}
+            script={script}
+            showPinyin={showPinyin}
+            shortcutsDisabled={shortcutsDisabled}
+            onActivate={select}
+            onDone={fixed}
+            onReport={onReport ? report : undefined}
+          />
+        ) : (
           <ExerciseItem
             key={item.id}
             ref={refs[index]}
@@ -210,7 +239,7 @@ export function ExercisePage({ practice, script, showPinyin, contextTokens, onOp
             onTakeBack={takeBack}
             onReport={onReport ? report : undefined}
           />
-        ))}
+        )))}
       </ol>
       <div ref={endRef} className="flex scroll-mt-[30vh] items-center justify-center gap-3 px-1 pt-10 sm:px-2">
         {/* Always a way on: Skip while items are left, Continue once every item is done. */}

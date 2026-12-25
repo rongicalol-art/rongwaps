@@ -11,11 +11,12 @@ import { calculateTooltipPlacement, type TooltipPlacement } from '../../utils/br
 import { AppIcon } from './AppIcon';
 import type { WordSyllable } from '../../utils/pinyin/pinyinTones';
 import { splitDialogueTurns } from '../../utils/lesson/dialogueTurns';
+import { splitWordRanges } from '../../utils/vocabulary/wordForms';
 
 /** Punctuation that must stay on the same line as the word before it. */
 const CLOSING_MARK = /^[，。、；：？！」』）,.;:?!)]+$/;
-/** The end of a clause or sentence, with any closing quote after the mark. */
-const CLAUSE_END = /[，、；：。？！,;?!][」』）)]*$/;
+/** The end of a clause or sentence, with any closing quote after the mark. 、 lists things inside a clause (碗筷、刀叉), so it is none. */
+const CLAUSE_END = /[，；：。？！,;?!][」』）)]*$/;
 /** Characters that fit on a phone's flashcard line: beside the play button (first line), and on the lines below it. */
 const FIRST_LINE = 12;
 const FULL_LINE = 15;
@@ -31,7 +32,10 @@ export interface SmartSentenceProps {
   wordClassName?: string;
   /** One syllable per character of `text` (see alignWordSyllables): each hanzi shows its pinyin above it. */
   syllables?: (WordSyllable | null)[] | null;
-  /** Course examples: each "A："/"B：" turn on its own line with a hanging label, and long lines wrap at the commas. */
+  /**
+   * Course examples: each "A："/"B：" turn on its own line with a hanging label, and long lines wrap at the commas.
+   * An example always uses its word, so a word the sentence splits (生他的氣) is highlighted in its two parts.
+   */
   exampleLayout?: boolean;
 }
 
@@ -41,7 +45,7 @@ interface HighlightRange {
   className?: string;
 }
 
-function findHighlightRanges(text: string, highlightTerms: string[], highlightClassName?: (term: string) => string): HighlightRange[] {
+function findHighlightRanges(text: string, highlightTerms: string[], highlightClassName: ((term: string) => string) | undefined, splitWords: boolean): HighlightRange[] {
   const terms = Array.from(new Set(highlightTerms.filter(Boolean)))
     .sort((a, b) => b.length - a.length);
   const ranges: HighlightRange[] = [];
@@ -54,6 +58,7 @@ function findHighlightRanges(text: string, highlightTerms: string[], highlightCl
     }
   });
 
+  if (ranges.length === 0 && splitWords) return splitWordRanges(text, terms).map(([start, end]) => ({ start, end }));
   return ranges;
 }
 
@@ -109,15 +114,19 @@ export function SmartSentence({
   syllables,
   exampleLayout = false,
 }: SmartSentenceProps) {
-  const authoredWords = useMemo(() => tokens.map(token =>
+  // An example's own word (豆花) is one word in it, however the browser would cut the line.
+  const authoredWords = useMemo(() => [...tokens.map(token =>
     characterPreference === 'simplified' && token.simplified ? token.simplified : token.traditional,
-  ), [tokens, characterPreference]);
+  ), ...(exampleLayout ? highlightTerms : [])], [tokens, characterPreference, exampleLayout, highlightTerms]);
   const displaySegments = useSentenceSegments(text, authoredWords);
   const { hoveredWord, activeWordKey, enter, leave, keepOpen, closeTooltip } = useSentenceWordHover();
   const activePlayAudio = sentenceLookupHandlers.playAudio;
   const reduceMotion = useReducedMotion();
   const turns = useMemo(() => (exampleLayout ? splitDialogueTurns(text) : null), [exampleLayout, text]);
-  const highlightRanges = useMemo(() => findHighlightRanges(text, highlightTerms, highlightClassName), [highlightTerms, text, highlightClassName]);
+  const highlightRanges = useMemo(
+    () => findHighlightRanges(text, highlightTerms, highlightClassName, exampleLayout),
+    [highlightTerms, text, highlightClassName, exampleLayout],
+  );
   useEffect(() => { closeTooltip(); }, [text, characterPreference, closeTooltip]);
   const contextFor = (word: string) => tokens.find(token => (
     characterPreference === 'simplified' && token.simplified ? token.simplified : token.traditional

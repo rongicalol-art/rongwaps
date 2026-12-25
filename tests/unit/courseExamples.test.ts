@@ -7,7 +7,7 @@ import {
   onlyInsideOtherWords,
 } from '../../src/utils/vocabulary/courseExamples';
 import { createOtherWordFinder } from '../../src/utils/vocabulary/otherWords';
-import { extractSearchVariants, extractWordVariants } from '../../src/utils/vocabulary/wordForms';
+import { extractSearchVariants, extractWordVariants, sentenceMatchesForms, splitWordRanges } from '../../src/utils/vocabulary/wordForms';
 import { isExampleSourceAvailable } from '../../src/utils/lesson/curriculumPosition';
 
 const target: Flashcard = {
@@ -265,6 +265,18 @@ test('a sentence that has the character only inside another word is left out, ex
   ];
   const examples = findSmartExamplesForWord(cards, '盤', 'B1L11-3-06', 'M', { containingWords: ['鍵盤'] });
   assert.deepEqual(examples.map((example) => example.chinese), ['這個鍵盤是我的。', '鍵盤上有一盤水果。']);
+});
+
+test('every kind of separable word matches a sentence that splits it, and both parts are found', () => {
+  const sentence = '王小姐的男朋友不愛她了，真的傷了她的心。';
+  for (const pos of ['V-sep', 'Vs-sep', 'Vp-sep', 'Vi/V-sep']) assert.equal(sentenceMatchesForms(sentence, ['傷心'], pos), true, pos);
+  assert.equal(sentenceMatchesForms(sentence, ['傷心'], 'Vs'), false);
+  const parts = (text: string, form: string) => splitWordRanges(text, [form]).map(([start, end]) => text.slice(start, end));
+  assert.deepEqual(parts(sentence, '傷心'), ['傷', '心']);
+  assert.deepEqual(parts('媽媽把我嚇了一跳。', '嚇一跳'), ['嚇', '一跳']);
+  // The closest pair, not the 救 in 救護車.
+  assert.deepEqual(splitWordRanges('救護車要救人一命。', ['救命']), [[4, 5], [7, 8]]);
+  assert.deepEqual(splitWordRanges('我的頭很疼，你可以幫我去藥房買藥嗎？', ['藥局']), []);
 });
 
 test('onlyInsideOtherWords needs every use covered and at least one use', () => {

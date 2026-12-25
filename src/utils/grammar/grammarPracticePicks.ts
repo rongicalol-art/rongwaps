@@ -1,19 +1,10 @@
-import type { PracticeSentence, PracticeTile, ReplyPickItem, ListenPickItem, MatchPairsItem, SameMeaningItem, SortGroupsItem, SpotFixItem } from '../../types/models';
-import { matchRepair, type PracticeVerdict } from './grammarPracticeCheck';
+import type { PracticeSentence, PracticeTile, ReplyPickItem, ListenPickItem, MatchPairsItem, SameMeaningItem, SortGroupsItem } from '../../types/models';
+import type { PracticeVerdict } from './grammarPracticeCheck';
 
 /**
- * Answer checks for the kinds that are answered by choosing: spot the mistake, match the
- * pair, sort by use, compare meanings. Pure, like `grammarPracticeCheck.ts`.
+ * Answer checks for the kinds that are answered by choosing: match the pair, sort by use,
+ * compare meanings. Pure, like `grammarPracticeCheck.ts`.
  */
-
-/** `choice` is the replacement tile's `traditional`, or null for "Take it out". */
-export function checkSpotFix(item: SpotFixItem, pick: number, choice: string | null): PracticeVerdict {
-  if (pick !== item.wrong) return { correct: false, title: 'That word is fine', note: item.hint, mark: [] };
-  if (item.fix === undefined ? choice === null : choice === item.fix) return { correct: true, note: item.successNote, mark: [] };
-  if (choice === null) return { correct: false, note: item.takeOutNote ?? item.hint, mark: [] };
-  const repair = matchRepair(item.repairs, { order: [choice] });
-  return { correct: false, note: repair?.note ?? item.hint, title: repair?.title, mark: [choice] };
-}
 
 /** A reply picked for a line: right, or what the line needs (a trap reply says why it fits nothing). */
 export function checkMatchPair(item: MatchPairsItem, line: number, reply: number): PracticeVerdict {

@@ -75,6 +75,7 @@ Prototype to match: https://claude.ai/artifact/44QEgBfQtapzARTBjZe4hE
    - **Read:** a calendar, clock, route or before/now picture decides the answer.
    - **Spot, Match, Sort, Story:** noticing a real mistake, linking logic, sorting a word's two jobs, sequencing by connectors (own items only; see rule 8).
    - **Listen:** hearing a word that sounds like another or is its opposite, then building the clause (own items only; see rule 8).
+   - Book 2 onwards, the common mistake on the page, the mistake to fix and the listening item live in `content/grammar-extras/`; its README has their rules.
 4b. **No giveaways:** the answer must not be copyable from the context (B saying 她叫友美 gives away 叫, so B just says 友美。) or findable by elimination. All options look alike: same kind of word, similar length, all plausible here. If two options are obviously wrong, replace them.
 5. **Every wrong option teaches:** its own one-sentence "why", naming what the context shows ("16 is under 四, not 三").
 6. **3–5 items per grammar point**, mixing the forms. Later points in a lesson mix in earlier contrasts (嗎 vs 呢 once 呢 is taught).

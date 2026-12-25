@@ -32,11 +32,14 @@ export interface RankedExampleGroup {
   examples: RankedExample[];
 }
 
-/** Keep richer course sentences while adding official recordings from vocab packs. */
-export function includeVocabularyAudioExamples(primary: Flashcard[], vocabulary: Flashcard[]): Flashcard[] {
+/**
+ * Keep richer course sentences while adding official recordings from vocab packs. The word's own card
+ * (`ownCardId`) brings its sentences with or without a recording: they were written for this word.
+ */
+export function includeVocabularyAudioExamples(primary: Flashcard[], vocabulary: Flashcard[], ownCardId?: string): Flashcard[] {
   const merged = new Map(primary.map((card) => [card.id, card]));
   for (const source of vocabulary) {
-    const audioExamples = source.examples?.filter((example) => example.audio) ?? [];
+    const audioExamples = source.examples?.filter((example) => example.audio || source.id === ownCardId) ?? [];
     if (audioExamples.length === 0) continue;
 
     const existing = merged.get(source.id);
