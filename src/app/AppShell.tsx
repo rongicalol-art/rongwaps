@@ -3,6 +3,7 @@ import { HeaderSocialProvider, LoadingScreen, preloadPlayfulNavIcons } from '../
 import { AppWorkspace } from './components/AppWorkspace';
 import { AppOverlays } from './components/AppOverlays';
 import { LegalUpdateNotice } from './components/LegalUpdateNotice';
+import { HelpLanguageOffer } from './components/HelpLanguageOffer';
 import { LocalSaveNotice } from './components/LocalSaveNotice';
 import { PwaUpdatePrompt } from './components/PwaUpdatePrompt';
 import { SurveyLauncher } from './components/SurveyLauncher';
@@ -153,6 +154,7 @@ export default function AppShell() {
       )}
 
       <SurveyLauncher isBusy={nav.activeTab !== 'path' || Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending)} />
+      <HelpLanguageOffer isBusy={Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending)} />
       <PwaUpdatePrompt />
       <LegalUpdateNotice />
       <LocalSaveNotice />

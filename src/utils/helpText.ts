@@ -11,6 +11,13 @@ export const HELP_LANGUAGES: ReadonlyArray<{ value: HelpLanguage; label: string;
   { value: 'vi', label: 'Tiếng Việt', speech: 'vi-VN' },
 ];
 
+/** A help language the device is set to, to be asked about once: null when it has none, or when the learner already chose. */
+export function languageToOffer(saved: string | null, deviceLanguages: readonly string[]): Exclude<HelpLanguage, 'en'> | null {
+  if (saved !== null) return null;
+  const set = deviceLanguages.map((language) => language.toLowerCase().split('-')[0]);
+  return (['id', 'vi'] as const).find((language) => set.includes(language)) ?? null;
+}
+
 /** Where a translation comes from: the app looks it up, the exporter writes down what is asked for. */
 export interface HelpSource {
   /** A course word's meaning, by word id. */

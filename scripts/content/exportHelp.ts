@@ -28,25 +28,26 @@ const readJson = async <T>(file: string): Promise<T | null> =>
   JSON.parse(await readFile(resolve(ROOT, file), 'utf8').catch(() => 'null')) as T | null;
 export const readHelpFile = (language: string, bookId: number) => readJson<HelpFile>(`content/help/${language}/book-${bookId}.json`);
 
-const COURSE_WORD = /^B\d+L\d+-\d+-\d+/;
 /** Formulas name parts of speech by their letters (Vs, Neg, Vaux) and Chinese has words like KTV: neither is English to translate. */
 const isEnglish = (text: string) => /[a-z]{3}/.test(text.replace(/\bVaux\b/g, ''));
 
-/** Every word meaning and every other English text of a book that the app would translate, found by the app's own walk. */
-export async function englishOfBook(bookId: number): Promise<{ words: Map<string, string>; text: Set<string> }> {
-  const words = new Map<string, string>();
+/** "pharmacy (M: 家 jiā)" -> "(M: 家 jiā)": the measure word is the same in every language. */
+const measureWord = (meaning = '') => /\s*[;,]?\s*(\(M:[^()]*(?:\([^)]*\)[^()]*)*\))/.exec(meaning)?.[1];
+
+/** Every word (with its measure word, if a meaning names one) and every other English text of a book that the app would translate, found by the app's own walk. */
+export async function englishOfBook(bookId: number): Promise<{ words: Map<string, string | undefined>; text: Set<string> }> {
+  const words = new Map<string, string | undefined>();
   const text = new Set<string>();
   for (const kind of PACKS) {
-    translateContent(await readJson(`public/data/${kind}/book-${bookId}.json`), {
-      word: (id, meaning) => { if (COURSE_WORD.test(id)) words.set(id, meaning); return undefined; },
+    const pack = await readJson<{ items: Array<{ id: string; meaning: string; simple?: string }> }>(`public/data/${kind}/book-${bookId}.json`);
+    if (kind === 'vocabulary') pack?.items.forEach(({ id, meaning, simple }) => words.set(id, measureWord(meaning) ?? measureWord(simple)));
+    translateContent(pack, {
+      word: () => undefined,
       text: (english) => { if (isEnglish(english)) text.add(english); return undefined; },
     });
   }
   return { words, text };
 }
-
-/** "pharmacy (M: 家 jiā)" -> "(M: 家 jiā)": the measure word is the same in every language. */
-const measureWord = (meaning: string) => /\s*[;,]?\s*(\(M:[^()]*(?:\([^)]*\)[^()]*)*\))/.exec(meaning)?.[1];
 
 async function exportLanguage(language: string) {
   const directory = resolve(ROOT, 'public/data/help', language);
@@ -56,8 +57,7 @@ async function exportLanguage(language: string) {
     if (!source) continue;
     const english = await englishOfBook(bookId);
     const words: Record<string, string> = {};
-    for (const [id, meaning] of english.words) {
-      const measure = measureWord(meaning);
+    for (const [id, measure] of english.words) {
       if (source.words[id]) words[id] = measure ? `${source.words[id]} ${measure}` : source.words[id];
     }
     const text: Record<string, string> = {};

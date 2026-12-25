@@ -1,6 +1,6 @@
 import { debugLogger } from '../utils/debug/debugLogger';
 import { readString, writeString } from '../utils/browser/localStorage';
-import { HELP_LANGUAGES, textKey, translateContent, type HelpLanguage, type HelpSource } from '../utils/helpText';
+import { HELP_LANGUAGES, languageToOffer, textKey, translateContent, type HelpLanguage, type HelpSource } from '../utils/helpText';
 import { getBookParts, type GenericContentManifest } from '../utils/packValidators';
 import { createPackLoader, type PackLoader } from './packLoader';
 
@@ -19,10 +19,12 @@ export const helpLanguage = savedLanguage();
 /** The voice that reads a meaning aloud. */
 export const helpSpeech = HELP_LANGUAGES.find(({ value }) => value === helpLanguage)!.speech;
 
+/** Asked about once on this device (`HelpLanguageOffer`). */
+export const offeredLanguage = typeof window === 'undefined' ? null : languageToOffer(readString(STORAGE_KEY), navigator.languages ?? []);
+
 export function chooseHelpLanguage(next: HelpLanguage): void {
-  if (next === helpLanguage) return;
   writeString(STORAGE_KEY, next);
-  window.location.reload();
+  if (next !== helpLanguage) window.location.reload();
 }
 
 /** `words`: course word id → meaning. `text`: `textKey` of an English text → the same text in the learner's language. */

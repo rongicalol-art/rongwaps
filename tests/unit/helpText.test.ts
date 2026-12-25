@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { textKey, translateContent, type HelpSource } from '../../src/utils/helpText';
+import { languageToOffer, textKey, translateContent, type HelpSource } from '../../src/utils/helpText';
 import { phraseIn } from '../../src/utils/helpPhrases';
 
 const TEXT: Record<string, string> = { 'Come in!': 'Silakan masuk!', Reading: 'Bacaan', 'At home': 'Di rumah', Subject: 'Subjek', 'Put it last.': 'Letakkan di akhir.' };
@@ -44,4 +44,11 @@ test('an exercise speaks one language in one line', () => {
   assert.equal(phraseIn('en')('Not there.'), 'Not there.');
   assert.notEqual(phraseIn('id')('Not there.'), 'Not there.');
   assert.notEqual(phraseIn('vi')('Not there.'), phraseIn('id')('Not there.'));
+});
+
+test('a phone set to Indonesian or Vietnamese is asked once; a choice already made is respected', () => {
+  assert.equal(languageToOffer(null, ['id-ID', 'en-US']), 'id');
+  assert.equal(languageToOffer(null, ['zh-TW', 'vi']), 'vi');
+  assert.equal(languageToOffer(null, ['en-US', 'zh-TW']), null);
+  assert.equal(languageToOffer('en', ['id-ID']), null);
 });
