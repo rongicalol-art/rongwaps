@@ -11,7 +11,7 @@ A learner can choose Bahasa Indonesia or Tiếng Việt instead of English (Sett
 
 - Translate the Chinese; the English is a help. It must be what a native speaker would say in that situation.
 - An explanation that compares with English compares with the learner's language instead, or just gives the Chinese rule.
-- Word meanings are as short as the English; two words of a lesson never have the same meaning when a small addition can tell them apart, because the quiz shows meanings as answers.
+- Word meanings are as short as the English; two words of a book never have the same meaning when their English differs, because the quiz shows meanings as answers. A race is planned on the English meanings, so players who read in different languages get the same questions (`src/utils/vocabulary/sharedQuiz.ts`).
 - Chinese and pinyin inside a text, `A:` / `B:`, names and numbers stay.
 
 | | Indonesian | Vietnamese |

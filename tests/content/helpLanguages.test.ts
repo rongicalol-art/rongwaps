@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { englishOfBook, readHelpFile } from '../../scripts/content/exportHelp';
 import { HELP_LANGUAGES, textKey } from '../../src/utils/helpText';
+import { normalizeMeaning } from '../../src/utils/vocabulary/meaningChoices';
 import { readJson } from '../acceptance_helpers';
 
 /** content/help/: Book 2, and the words of Book 1, in the languages a learner can choose instead of English. */
@@ -20,6 +21,22 @@ for (const language of languages) {
       if (bookId === 1) continue;
       const missing = [...english.text].filter((text) => !source.text[text]);
       assert.ok(missing.length <= english.text.size * MAY_WAIT, `${missing.length} texts without a translation, first: ${missing.slice(0, 5).join(' | ')}`);
+    }
+  });
+
+  test(`${language}: two words of a book read the same only when their English does`, async () => {
+    // A race plans one quiz for all its players on the English meanings, so a translation must not make two answers look alike.
+    for (const bookId of [1, 2]) {
+      const { words } = (await readHelpFile(language, bookId))!;
+      const items = readJson<{ items: Array<{ id: string; traditional: string; meaning: string }> }>(`public/data/vocabulary/book-${bookId}.json`).items;
+      const english = new Map<string, { meaning: string; word: string }>();
+      const alike = items.flatMap(({ id, traditional, meaning }) => {
+        const [shown, authored] = [words[id], meaning.replace(/\s*[;,]?\s*\(M:.*$/, '')].map(normalizeMeaning);
+        const first = english.get(shown);
+        if (!first) english.set(shown, { meaning: authored, word: traditional });
+        return first && first.meaning !== authored ? [`${first.word} / ${traditional}: ${words[id]}`] : [];
+      });
+      assert.deepEqual(alike, []);
     }
   });
 

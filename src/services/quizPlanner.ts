@@ -1,26 +1,32 @@
 import type { Flashcard } from '../data/flashcards';
-import type { PlanOptions, QuizBeat } from '../utils/vocabulary/quizDirector';
-
-export interface PlannedBeat extends Omit<QuizBeat, 'cards' | 'options'> {
-  cards: string[];
-  options?: string[];
-}
+import type { PlannedBeat, PlanOptions, QuizBeat } from '../utils/vocabulary/quizDirector';
 
 // Only quiz fields cross the worker boundary; examples, images and breakdowns stay on the UI thread.
-function compactCard({ id, front, back, pinyin, audio, traditional, simplified, bookId, lessonId }: Flashcard): Flashcard {
-  return { id, front, back, pinyin, audio, traditional, simplified, bookId, lessonId };
+// The planner tells words apart by their meaning: on the English, a shared round is the same in every help language.
+function compactCard({ id, front, back, authored, pinyin, audio, traditional, simplified, bookId, lessonId }: Flashcard, shared = false): Flashcard {
+  return { id, front, back: shared && authored ? authored.back : back, pinyin, audio, traditional, simplified, bookId, lessonId };
 }
 
 /** One short-lived worker per round; cancellation releases its deck and heap immediately. */
 export async function prepareQuizPlan(cards: readonly Flashcard[], options: PlanOptions, signal: AbortSignal): Promise<QuizBeat[]> {
   signal.throwIfAborted();
+  const compact = (card: Flashcard) => compactCard(card, options.shared);
+  const payload = { cards: cards.map(compact), options: { ...options, extraCards: options.extraCards?.map(compact) } };
+  const byId = new Map([...(options.extraCards ?? []), ...cards].map((card) => [card.id, card]));
+  const cardFor = (id: string) => {
+    const card = byId.get(id);
+    if (!card) throw new Error('Unknown quiz word');
+    return card;
+  };
+  const withCards = (beats: PlannedBeat[]): QuizBeat[] => beats.map((beat) => ({
+    ...beat, cards: beat.cards.map(cardFor), options: beat.options?.map(cardFor),
+  }));
   if (typeof Worker === 'undefined') {
-    const { planQuizRound } = await import('../utils/vocabulary/quizDirector');
+    const { planQuizIds } = await import('../utils/vocabulary/quizDirector');
     await new Promise((resolve) => setTimeout(resolve, 0));
     signal.throwIfAborted();
-    return planQuizRound(cards, options);
+    return withCards(planQuizIds(payload.cards, payload.options));
   }
-  const byId = new Map([...(options.extraCards ?? []), ...cards].map((card) => [card.id, card]));
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./quizPlanner.worker.ts', import.meta.url), { type: 'module' });
     let settled = false;
@@ -43,18 +49,11 @@ export async function prepareQuizPlan(cards: readonly Flashcard[], options: Plan
       if (settled) return;
       try {
         if (!data.beats) throw new Error(data.error || 'Quiz preparation failed');
-        const cardFor = (id: string) => {
-          const card = byId.get(id);
-          if (!card) throw new Error('Unknown quiz word');
-          return card;
-        };
-        finish(undefined, data.beats.map((beat) => ({
-          ...beat, cards: beat.cards.map(cardFor), options: beat.options?.map(cardFor),
-        })));
+        finish(undefined, withCards(data.beats));
       } catch (error) { finish(error instanceof Error ? error : new Error('Invalid quiz plan')); }
     };
     try {
-      worker.postMessage({ cards: cards.map(compactCard), options: { ...options, extraCards: options.extraCards?.map(compactCard) } });
+      worker.postMessage(payload);
     } catch (error) { finish(error instanceof Error ? error : new Error('Quiz preparation failed')); }
     if (signal.aborted) abort();
   });

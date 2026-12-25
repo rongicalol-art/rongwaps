@@ -61,6 +61,8 @@ export function translateContent(node: unknown, help: HelpSource): void {
   for (const [id, meaning] of WORD_FIELDS) {
     const word = typeof record[id] === 'string' && typeof record[meaning] === 'string' ? help.word(record[id], record[meaning]) : undefined;
     if (!word) continue;
+    // Two players of a race may read in different languages: their shared quiz is planned and compared on the English.
+    record.authored = { back: record[meaning], simple: record.simple };
     record[meaning] = word;
     // The one-line English definition would show instead of the meaning; the translation is short already.
     delete record.simple;
