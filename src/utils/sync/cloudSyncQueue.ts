@@ -17,6 +17,8 @@ export interface CloudSyncFingerprintState extends Partial<ProfileSettings> {
   completedPartIds?: string[];
   readReadingIds?: string[];
   lessonDoneMarks?: Record<string, unknown>;
+  startHereCompletedLessons?: number[];
+  startHerePassed?: boolean;
   studyDays?: number[];
   lessonTests?: Record<string, unknown>;
 }
@@ -47,6 +49,7 @@ export function createCloudSyncFingerprint(
     state.displayName, state.avatarColor, state.coverPreset, state.avatarPath, state.coverPath, state.googlePhoto,
     state.startedPartIds ?? [], state.completedPageIds ?? [], state.completedPartIds ?? [],
     state.readReadingIds ?? [], state.lessonDoneMarks ?? {}, state.lessonTests ?? {}, state.studyDays ?? [],
+    state.startHereCompletedLessons ?? [], Boolean(state.startHerePassed),
   ]);
 }
 
