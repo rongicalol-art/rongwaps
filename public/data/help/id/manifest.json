@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "version": "0070268730908343",
+  "totalCount": 6963,
+  "books": [
+    {
+      "bookId": 1,
+      "count": 825,
+      "path": "/data/help/id/book-1.json",
+      "sha256": "92ee55bea919eca050ad900e4dd52d7f0c5973ae88ae6d717416afdde4eb6c4b",
+      "bytes": 24976
+    },
+    {
+      "bookId": 2,
+      "count": 6138,
+      "path": "/data/help/id/book-2.json",
+      "sha256": "6dbc7f40fe706c705f4a212922d802a800c752a32d55199d7e2217a57e580bf4",
+      "bytes": 517630
+    }
+  ]
+}

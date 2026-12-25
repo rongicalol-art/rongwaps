@@ -124,7 +124,7 @@ export function PracticeSettingsScreen({
               <SettingsToggleRow
                 checked={preferences.showTranslation}
                 onClick={toggle('showTranslation')}
-                label="English meaning"
+                label="Meaning"
                 className="border-b-0"
               />
               <SettingsToggleRow
@@ -170,7 +170,7 @@ export function PracticeSettingsScreen({
               <SettingsToggleRow
                 checked={preferences.speakDefinition}
                 onClick={toggle('speakDefinition')}
-                label="Speak English meaning"
+                label="Speak the meaning"
                 className="border-b-0"
               />
               <SettingsToggleRow
