@@ -1050,6 +1050,15 @@ def main():
 
     books = (args.book,) if args.book is not None else BOOKS
     groups = {book_id: get_book_items(book_id) for book_id in books}
+    # A sentence borrowed from a dialogue or from another word (`source`) keeps the range it has there: the
+    # vocabulary track does not say it after this word.
+    current = json.loads(CONTENT_PATH.read_text())
+    borrowed = {key: entry for key, entry in current['examples'].items() if entry['alignment'].get('source')}
+    taken = {(entry['sourceCardId'], han_only(entry['traditional'])) for entry in borrowed.values()}
+    for items in (items for lessons in groups.values() for items in lessons.values()):
+        for item in items:
+            item['_examples'] = [example for example in item['_examples']
+                                 if (item['id'], han_only(example['chinese'])) not in taken]
     book1_course_records = load_book1_course_examples() if 1 in books else []
     book1_candidates = load_book1_candidates()
     vocabulary_tracks = {2: load_vocabulary_tracks(BOOK2_INDEX), 3: load_vocabulary_tracks(BOOK3_INDEX)}
@@ -1341,9 +1350,11 @@ def main():
             raise ValueError('Cannot apply: every expected example needs an alignment result.')
         if report['coverage'] < 0.90:
             raise ValueError(f"Cannot apply: only {report['coverage']:.1%} of examples have verified recordings (90% required).")
+        kept_tracks = {entry['alignment']['track'] for entry in borrowed.values()}
+        draft['tracks'] = {**{name: track for name, track in current['tracks'].items() if name in kept_tracks}, **draft['tracks']}
+        draft['examples'] = {**borrowed, **draft['examples']}
         if args.book is not None:
             # One book re-aligned: keep every other book's reviewed clips as they are.
-            current = json.loads(CONTENT_PATH.read_text())
             prefix = f'B{args.book}-'
             draft['tracks'] = {**{name: track for name, track in current['tracks'].items()
                                   if not name.startswith(prefix)}, **draft['tracks']}

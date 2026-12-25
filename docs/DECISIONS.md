@@ -10,6 +10,12 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-25 — A card without a sentence borrows one the book already recorded
+
+- Chosen: 349 of Book 2's 967 cards showed no sentence, because the book's word page prints none for them. 322 now take one from their own lesson, in the book's voice: a line or one clause of the lesson's dialogue or text, or the sentence recorded for another word of the lesson. The shorter, self-contained one wins, so it fits a phone's card. The range is copied into `content/audio/vocabulary_example_audio.json` with `alignment.source` `dialogue` or `card`, and the aligner leaves those alone. 27 words no recording uses wait for a new sentence with a voice. A card always shows the sentence written for its own word, recorded or not (59 Book 4 cards hid theirs), a separable word of any kind counts when the sentence splits it, and both parts are highlighted (生他的氣).
+- Reason: a word is easier to remember in a sentence, and a sentence the learner just heard in the dialogue costs nothing new to learn.
+- Affects: `content/vocabulary/book-2-examples.json`, `content/audio/vocabulary_example_audio.json`, `shared/wordForms.ts`, `src/utils/vocabulary/courseExamples.ts`, `src/features/flashcards/content/exampleIndex.ts`, `src/lib/widgets/SmartSentence.tsx`, `scripts/audio/alignVocabularyExampleAudio.py`.
+
 ### 2026-12-25 — Where the printed page and the book's recording differ, the recording wins
 
 - Chosen: Book 2's scan is the first printing; the recordings (and the class's copy) follow a later one. Card sentences and dialogue lines that differ now say what the recording says, so they play in the book's own voice (26 cards, 3 dialogue lines). A card shows one sentence; where the book gives two, the second sits under `<card id>-E02` in `content/vocabulary/book-2-examples.json` and is listed below the first. Recorded ranges are settled on the pauses in the sound itself (`scripts/audio/settleRecordingRanges.py`), after the aligners.

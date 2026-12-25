@@ -25,12 +25,20 @@ const WHOLE = '見面 见面 看見 看见 下課 下课 生日 生字 日文 �
   + ' 背包客 史努比 三明治 芒果冰 部落格 隨身碟 随身碟 運動服 运动服 情侶裝 情侣装 日用品 快時尚 快时尚 掛號信'
   + ' 挂号信 抽號機 抽号机 重複性 重复性 3C產品 3C产品 台北101 百貨公司 百货公司 便利商店 超級市場 超级市场'
   + ' 珍珠奶茶 無線網路 无线网路 社群網站 社群网站 卡通人物 人工智慧 語言交換 语言交换 自我推薦 自我推荐 環島旅行'
+  + ' 進來 进来 筆電 笔电 韓劇 韩剧 韓流 韩流 豆花 哈哈哈 鹹酥雞 咸酥鸡 蘿蔔糕 萝卜糕 吃到飽 吃到饱 特別是 特别是 動手術 动手术'
+  + ' 租屋網站 租屋网站 華語中心 华语中心 太魯閣號 太鲁阁号 台灣鐵路局 台湾铁路局 阿里山小火車 阿里山小火车 年年高升'
   + ' 环岛旅行 食物銀行 食物银行 古人古事 世界文化日 人生地不熟 貨比三家不吃虧 货比三家不吃亏';
-const RESPLIT = new Map(`${CUTS} ${WHOLE}`.split(' ').map((cuts) => [cuts.replaceAll('|', ''), cuts.split('|')] as const));
+/** The people in the books' dialogues: a name is one word, and never breaks over two lines (良 + 介). */
+const NAMES = '宜文 友美 中明 國安 国安 元真 家樂 家乐 良介 龍介 龙介 美心 可欣 明生 以凡 靜文 静文 朋子 東賢 东贤 尚恩 瑪莉 玛莉 芳草'
+  + ' 佳琳 家豪 明哲 孔子 子路';
+const RESPLIT = new Map(`${CUTS} ${WHOLE} ${NAMES}`.split(' ').map((cuts) => [cuts.replaceAll('|', ''), cuts.split('|')] as const));
 const RESPLIT_MAX = Math.max(...[...RESPLIT.keys()].map((text) => text.length));
 
-/** Applies RESPLIT where a listed text starts and ends on the splitter's own cuts, longest first. */
-function resplit(parts: SentenceSegment[]): SentenceSegment[] {
+/**
+ * Applies RESPLIT where a listed text starts and ends on the splitter's own cuts, longest first.
+ * With `loose`, only where one of the parts starts at one of those places.
+ */
+function resplit(parts: SentenceSegment[], loose?: ReadonlySet<number>): SentenceSegment[] {
   const result: SentenceSegment[] = [];
   for (let at = 0; at < parts.length;) {
     let joined = '';
@@ -38,7 +46,7 @@ function resplit(parts: SentenceSegment[]): SentenceSegment[] {
     for (let end = at; end < parts.length && joined.length < RESPLIT_MAX; end++) {
       joined += parts[end].segment;
       const cuts = RESPLIT.get(joined);
-      if (cuts) match = { end, cuts };
+      if (cuts && (!loose || parts.slice(at, end + 1).some((part) => loose.has(part.index)))) match = { end, cuts };
     }
     if (!match) { result.push(parts[at++]); continue; }
     let index = parts[at].index;
@@ -104,7 +112,9 @@ export function sentenceCandidates(segments: SentenceSegment[]): string[] {
 }
 
 export function validatedSentenceSegments(segments: SentenceSegment[], valid: ReadonlySet<string>): SentenceSegment[] {
-  return segments.flatMap(part => {
+  // Where an unknown group was taken apart: its last piece may belong to the next word (很有 + 名 is 很 + 有名).
+  const loose = new Set<number>();
+  const parts = segments.flatMap(part => {
     if (!part.isWordLike || !HAN_CHARACTER.test(part.segment) || valid.has(part.segment)) return [part];
     const chars = Array.from(part.segment);
     const result: SentenceSegment[] = [];
@@ -114,9 +124,11 @@ export function validatedSentenceSegments(segments: SentenceSegment[], valid: Re
       while (length > 1 && !valid.has(chars.slice(start, start + length).join(''))) length--;
       const word = chars.slice(start, start + length).join('');
       result.push({ ...part, segment: word, index: offset });
+      loose.add(offset);
       offset += word.length;
       start += length;
     }
-    return resplit(result);
+    return result;
   });
+  return resplit(parts, loose);
 }

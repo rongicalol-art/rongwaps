@@ -102,10 +102,10 @@ export function buildExampleIndex(records: CourseExampleRecord[], vocab: Flashca
       const vocabularyMatches = candidates(vocabPostings, terms)
         .map((i) => vocabWithExamples[i])
         .filter((c) => c.examples?.some((e) => (
-          (!rich.length || e.audio) && sentenceMatchesForms(e.chinese, terms, card.pos)
+          (!rich.length || e.audio || c.id === card.id) && sentenceMatchesForms(e.chinese, terms, card.pos)
         )));
       const matching = rich.length > 0
-        ? includeVocabularyAudioExamples(rich, vocabularyMatches)
+        ? includeVocabularyAudioExamples(rich, vocabularyMatches, card.id)
         : vocabularyMatches;
 
       return findSmartExamplesForWord(matching, searchWords, card.id, card.pos, { containingWords: otherWords(terms, card.back) });

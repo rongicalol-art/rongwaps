@@ -78,6 +78,10 @@ PINYIN_VARIANTS = {
     'shei': 'shui', 'zhei': 'zhe', 'nei': 'na', 'dei': 'de',
     'liao': 'le', 'zhongming': 'zhouming',
 }
+# Capital letters are read by name (KTV, 3C, A棟). Left out, the words before them slide into their place: Book 2's
+# text about KTV began after its first two words, 在台灣.
+LETTER_NAMES = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', (
+    'ei bi xi di yi efu ji eiqu ai jie kei elo emu en ou pi kiu a esi ti you wei dabuliu ekesi wai zi').split()))
 PUNCT = r'[，。？！、：；“”‘’「」『』（）《》〈〉…—～∼\s,.?!:;"\'()\-]'
 # Mean char score below this → line marked `unmatched` → client falls back to
 # TTS (the recording diverges from the authored text, e.g. number readings).
@@ -171,7 +175,7 @@ def normalize_to_syllables(line_text: str):
                     syllables.append({'charStart': i, 'charEnd': j, 'pinyin': syl})
             i = j
             continue
-        syl = pinyin_syllable(c)
+        syl = LETTER_NAMES.get(c) or pinyin_syllable(c)
         if syl:
             syllables.append({'charStart': i, 'charEnd': i + 1, 'pinyin': syl})
         i += 1

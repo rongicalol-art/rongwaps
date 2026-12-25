@@ -61,3 +61,11 @@ test('course words the splitter takes apart stay whole, so a tap explains the wo
   // Only where the pieces are exactly the word: 所有 + 的 and 五千 + 萬 are something else.
   assert.ok(!words('請所有的同事吃披薩。').includes('有的'));
 });
+
+test("the names in the books' dialogues are one word, in both scripts", () => {
+  const words = (text: string) => sentenceSegments(text).filter((part) => part.isWordLike).map((part) => part.segment);
+  for (const [text, name] of [
+    ['除了生活習慣很不一樣，良介的室友還常常把房間弄得很髒。', '良介'], ['以凡，你貼在豆漿盒子上的那張貼紙，可以給我嗎？', '以凡'],
+    ['可欣很喜歡香水，我們送她一瓶香水吧。', '可欣'], ['国安跟家乐去打网球。', '国安'], ['国安跟家乐去打网球。', '家乐'],
+  ]) assert.ok(words(text).includes(name), `${text} → ${words(text).join('|')}`);
+});

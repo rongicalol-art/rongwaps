@@ -153,6 +153,9 @@ files. Grammar and dialogue tracks are separate. Options for other sentences:
   source example when verified range coverage is at least 90%. Entries that do
   not clear the alignment checks omit a recorded range and use the app's existing
   speech fallback, rather than publishing a guessed timestamp.
+- An entry with `alignment.source` borrows its range from a dialogue (`dialogue`) or from another
+  word of the lesson (`card`). `--apply` keeps it as it is: this word's place on the vocabulary
+  track does not say that sentence.
 - Then run `npm run vocab:examples`, `npm run course-examples:export`, and
   `npm run flashcard-extras:export` to regenerate the served packs and manifests.
 - Alignment requires the vocabulary-word originals in
