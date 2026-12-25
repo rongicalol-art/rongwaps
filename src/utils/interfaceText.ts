@@ -82,9 +82,17 @@ function partByPart(sentence: string, between: RegExp, whole = false): string | 
   return found.map((part, index) => (part ?? parts[index]) + (marks[index] ?? '')).join('');
 }
 
-/** An interface text in the learner's language. Called directly only for text React never shows: a page title, a share sheet. */
-export function say(text: string): string {
+/**
+ * An interface text in the learner's language. Called directly only for text React never shows (a page title, a share
+ * sheet), or with a `sense` for an English text that needs a second translation there: key "Got it (card)".
+ */
+export function say(text: string, sense?: string): string {
   if (!table || !/[A-Za-z]/.test(text)) return text;
+  const own = sense && table.get(`${text} (${sense})`);
+  if (own) {
+    known.set(own, own);
+    return own;
+  }
   const before = known.get(text);
   if (before !== undefined) return before;
   const found = translated(text);
