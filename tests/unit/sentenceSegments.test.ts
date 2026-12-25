@@ -51,3 +51,13 @@ test('pairs the dictionary would misread are cut the way the sentence means', ()
   assert.equal(parts.map((part) => part.segment).join(''), text);
   for (const part of parts) assert.equal(text.slice(part.index, part.index + part.segment.length), part.segment);
 });
+
+test('course words the splitter takes apart stay whole, so a tap explains the word', () => {
+  const words = (text: string) => sentenceSegments(text).filter((part) => part.isWordLike).map((part) => part.segment);
+  for (const [text, word] of [
+    ['我覺得你一個人跟不認識的人見面，不太安全。', '見面'], ['老師叫學生下課以後打掃一下。', '下課'], ['吃了藥還是不舒服。', '不舒服'],
+    ['我最近窮死了，連三明治也吃不起。', '三明治'], ['有的外國人吃了會生病。', '有的'], ['百货公司快要关了。', '百货公司'],
+  ]) assert.ok(words(text).includes(word), `${text} → ${words(text).join('|')}`);
+  // Only where the pieces are exactly the word: 所有 + 的 and 五千 + 萬 are something else.
+  assert.ok(!words('請所有的同事吃披薩。').includes('有的'));
+});

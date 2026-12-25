@@ -12,8 +12,8 @@ Record choices that should remain stable across tasks. Keep each entry short.
 
 ### 2026-12-25 — Words you tap are the words the sentence means, and Book 2's simplified text follows the book
 
-- Chosen: `sentenceSegments` takes single characters from borrowed word lists only in the sentence they spell (an exercise line uses its page's example words, so 在 used to cut 現在 in two). A short table (`RESPLIT`) cuts pairs the dictionary misreads in course sentences: 才能 "talent", 都會 "city", 不想 "unexpectedly", 我去 and 幾號 as slang. Simplified text writes 意大利 and 想象, as the book's own simplified pages do; 網路 stays 网路.
-- Reason: 129 of Book 2's 1,147 exercise lines had a course word cut in pieces, and in 12,069 course sentences 才能 meant "talent" once in 93.
+- Chosen: `sentenceSegments` takes single characters from borrowed word lists only in the sentence they spell (an exercise line uses its page's example words, so 在 used to cut 現在 in two). A short table (`RESPLIT`) cuts pairs the dictionary misreads in course sentences: 才能 "talent", 都會 "city", 不想 "unexpectedly", 我去 and 幾號 as slang. Simplified text writes 意大利 and 想象, as the book's own simplified pages do; 網路 stays 网路. The other way round, 138 course words the splitter takes apart (`WHOLE`: 見面, 下課, 不舒服, 有的) stay whole.
+- Reason: 129 of Book 2's 1,147 exercise lines had a course word cut in pieces, and in 12,069 course sentences 才能 meant "talent" once in 93. Course texts had 957 whole words cut in two, where a tap explained only half.
 - Affects: `src/utils/vocabulary/sentenceSegments.ts`, `scripts/content/{rebuildGrammarWords.ts,grammarFixes-book2.json}`, `content/vocabulary/book-2-card-fixes.json`, `tests/unit/sentenceSegments.test.ts`, `tests/content/{bookSimplifiedConsistency,grammarPracticePages}.test.ts`.
 
 ### 2026-12-01 — The cloud voice's daily limit is counted in the database, and refuses when it can't count

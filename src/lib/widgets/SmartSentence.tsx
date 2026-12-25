@@ -14,6 +14,11 @@ import { splitDialogueTurns } from '../../utils/lesson/dialogueTurns';
 
 /** Punctuation that must stay on the same line as the word before it. */
 const CLOSING_MARK = /^[，。、；：？！」』）,.;:?!)]+$/;
+/** The end of a clause or sentence, with any closing quote after the mark. */
+const CLAUSE_END = /[，、；：。？！,;?!][」』）)]*$/;
+/** Characters that fit on a phone's flashcard line: beside the play button (first line), and on the lines below it. */
+const FIRST_LINE = 12;
+const FULL_LINE = 15;
 
 export interface SmartSentenceProps {
   text: string;
@@ -164,19 +169,31 @@ export function SmartSentence({
     );
   };
 
-  // Wrap at clause punctuation: a clause moves to the next line whole (comma attached), so punctuation never starts a line.
+  // Closing marks never start a line: they ride with the word before them.
+  const renderGlued = (segments: typeof displaySegments) => segments.map((seg, i) => {
+    if (i > 0 && CLOSING_MARK.test(seg.segment)) return null;
+    let end = i + 1;
+    while (end < segments.length && CLOSING_MARK.test(segments[end].segment)) end += 1;
+    return end > i + 1
+      ? <span key={`glue-${seg.index}`} className="whitespace-nowrap">{segments.slice(i, end).map((part) => renderSegment(part, displaySegments.indexOf(part)))}</span>
+      : renderSegment(seg, displaySegments.indexOf(seg));
+  });
+
+  // Wrap at clause punctuation: a clause moves to the next line whole. A long one flows like plain text, so it can
+  // share a phone's line with the play button instead of leaving the button on a line of its own.
   const renderRange = (start: number, end: number) => {
     const clauses: (typeof displaySegments)[] = [[]];
     displaySegments.forEach((seg) => {
       if (seg.index < start || seg.index >= end) return;
-      clauses.at(-1)!.push(seg);
-      if (/[，、；：,;]/.test(seg.segment.at(-1) ?? '')) clauses.push([]);
+      const clause = clauses.at(-1)!;
+      const ended = CLAUSE_END.test(clause.map((part) => part.segment).join(''));
+      if (ended && !CLOSING_MARK.test(seg.segment)) clauses.push([seg]); else clause.push(seg);
     });
-    return clauses.filter((c) => c.length > 0).map((clause, i) => (
-      <span key={i} className="inline-block max-w-full">
-        {clause.map((seg) => renderSegment(seg, displaySegments.indexOf(seg)))}
-      </span>
-    ));
+    return clauses.filter((c) => c.length > 0).map((clause, i) => {
+      const last = clause.at(-1)!;
+      const fits = last.index + last.segment.length - clause[0].index <= (clause[0].index === 0 ? FIRST_LINE : FULL_LINE);
+      return <span key={i} className={fits ? 'inline-block max-w-full' : undefined}>{renderGlued(clause)}</span>;
+    });
   };
 
   return (
@@ -207,15 +224,7 @@ export function SmartSentence({
               </span>
             );
           })
-        : displaySegments.map((seg, i) => {
-            // Closing marks never start a line: they ride with the word before them.
-            if (i > 0 && CLOSING_MARK.test(seg.segment)) return null;
-            let end = i + 1;
-            while (end < displaySegments.length && CLOSING_MARK.test(displaySegments[end].segment)) end += 1;
-            return end > i + 1
-              ? <span key={`glue-${i}`} className="whitespace-nowrap">{displaySegments.slice(i, end).map((part, at) => renderSegment(part, i + at))}</span>
-              : renderSegment(seg, i);
-          })}
+        : renderGlued(displaySegments)}
 
       {hoveredWord && typeof document !== 'undefined' && (
         <SentenceWordTooltipPortal
