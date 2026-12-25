@@ -13,6 +13,7 @@ Usage:
   output/align-venv/bin/python scripts/audio/alignVocabularyExampleAudio.py --book 2 --apply
 
 --apply with --book replaces only that book's examples and keeps the others.
+Run settleRecordingRanges.py --cards after it: the model often ends a sentence before its last vowel does.
 Requires the existing audio alignment environment, ffmpeg, and downloaded
 Book 1 / 2 / 3 tracks (Book 2: npm run audio:book2:download). The first run downloads torchaudio's MMS_FA checkpoint
 to the user's normal Torch cache (not the repository).
@@ -565,6 +566,8 @@ def infer_emission(model, waveform, device):
             emission = emission[:max(1, emission.size(0) - half_overlap_frames)]
         chunks.append(emission)
         print(f"    audio model window {index + 1}: {start / ALIGN_SAMPLE_RATE:.0f}-{end / ALIGN_SAMPLE_RATE:.0f}s", flush=True)
+        if end == waveform.size(1):
+            break  # another window would repeat the last second and stretch the clock (see align_mms.py)
     if device.type == 'mps':
         torch.mps.empty_cache()
     return torch.cat(chunks, dim=0)

@@ -10,6 +10,12 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-25 — Where the printed page and the book's recording differ, the recording wins
+
+- Chosen: Book 2's scan is the first printing; the recordings (and the class's copy) follow a later one. Card sentences and dialogue lines that differ now say what the recording says, so they play in the book's own voice (26 cards, 3 dialogue lines). A card shows one sentence; where the book gives two, the second sits under `<card id>-E02` in `content/vocabulary/book-2-examples.json` and is listed below the first. Recorded ranges are settled on the pauses in the sound itself (`scripts/audio/settleRecordingRanges.py`), after the aligners.
+- Reason: a sentence the recording doesn't say falls back to a computer voice, and two long sentences ran off a phone's card. The aligners ended many ranges early: 279 card sentences in Books 1–3 lost 0.2 s or more of their last word, and one track's clock ran up to 0.9 s fast because the last window was read twice.
+- Affects: `content/vocabulary/book-{1,2}-examples.json`, `content/audio/vocabulary_example_audio.json`, `content/dialogueAlignment-book{2,3}.json`, `content/readings/book-2.json`, `scripts/audio/{align_mms,alignVocabularyExampleAudio,settleRecordingRanges}.py`, `scripts/content/applyVocabExamples.ts`.
+
 ### 2026-12-25 — Words you tap are the words the sentence means, and Book 2's simplified text follows the book
 
 - Chosen: `sentenceSegments` takes single characters from borrowed word lists only in the sentence they spell (an exercise line uses its page's example words, so 在 used to cut 現在 in two). A short table (`RESPLIT`) cuts pairs the dictionary misreads in course sentences: 才能 "talent", 都會 "city", 不想 "unexpectedly", 我去 and 幾號 as slang. Simplified text writes 意大利 and 想象, as the book's own simplified pages do; 網路 stays 网路. The other way round, 138 course words the splitter takes apart (`WHOLE`: 見面, 下課, 不舒服, 有的) stay whole.

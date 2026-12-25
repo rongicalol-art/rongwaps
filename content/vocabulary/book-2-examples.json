@@ -4,6 +4,11 @@
     "pinyin": "Nǐ dǎ diànhuà gěi wǒ de shíhòu, wǒ zài shuìjiào, háiméi qǐlái.",
     "english": "When you called me, I was sleeping and hadn't gotten up yet."
   },
+  "B2L01-1-01-E02": {
+    "chinese": "妹妹昨天太晚睡，今天起不來，所以上課遲到了。",
+    "pinyin": "Mèimei zuótiān tài wǎn shuì, jīntiān qǐ bù lái, suǒyǐ shàngkè chídào le.",
+    "english": "My little sister went to bed too late last night and couldn't get up today, so she was late for class."
+  },
   "B2L01-1-03": {
     "chinese": "我早上起來的時候，覺得頭很疼。",
     "pinyin": "Wǒ zǎoshàng qǐlái de shíhòu, juéde tóu hěn téng.",
@@ -75,9 +80,14 @@
     "english": "Today is my first day at work; of course I can't be late."
   },
   "B2L01-1-17": {
-    "chinese": "王小姐跟男朋友約會的時候，都穿著很漂亮的衣服。今天晚上哥哥跟女朋友有個約會。",
-    "pinyin": "Wáng xiǎojiě gēn nánpéngyǒu yuēhuì de shíhòu, dōu chuān zhe hěn piàoliàng de yīfu. Jīntiān wǎnshàng gēge gēn nǚpéngyǒu yǒu ge yuēhuì.",
-    "english": "When Miss Wang goes on a date with her boyfriend, she always wears very pretty clothes. Tonight my older brother has a date with his girlfriend."
+    "chinese": "王小姐跟男朋友約會的時候，都穿著很漂亮的衣服。",
+    "pinyin": "Wáng xiǎojiě gēn nánpéngyǒu yuēhuì de shíhòu, dōu chuān zhe hěn piàoliàng de yīfu.",
+    "english": "When Miss Wang goes on a date with her boyfriend, she always wears very pretty clothes."
+  },
+  "B2L01-1-17-E02": {
+    "chinese": "今天晚上哥哥跟女朋友有個約會。",
+    "pinyin": "Jīntiān wǎnshàng gēge gēn nǚpéngyǒu yǒu ge yuēhuì.",
+    "english": "My older brother has a date with his girlfriend tonight."
   },
   "B2L01-1-18": {
     "chinese": "天黑了，那個小孩子很害怕，不敢一個人去上廁所。",
@@ -195,14 +205,24 @@
     "english": "I haven't dried these bowls, chopsticks, knives and forks yet; they can't be given to customers to use."
   },
   "B2L02-1-15": {
-    "chinese": "昨天洗的衣服乾了沒有？這些碗筷、刀叉我都還沒擦乾，不可以給客人用。",
-    "pinyin": "Zuótiān xǐ de yīfu gān le méiyǒu? Zhèxiē wǎnkuài, dāochā wǒ dōu háiméi cāgān, bù kěyǐ gěi kèrén yòng.",
-    "english": "Are the clothes washed yesterday dry yet? I haven't dried these bowls, chopsticks, knives and forks yet; they can't be given to customers to use."
+    "chinese": "昨天洗的衣服乾了沒有？",
+    "pinyin": "Zuótiān xǐ de yīfu gān le méiyǒu?",
+    "english": "Are the clothes we washed yesterday dry yet?"
+  },
+  "B2L02-1-15-E02": {
+    "chinese": "這些碗筷、刀叉我都還沒擦乾，不可以給客人用。",
+    "pinyin": "Zhèxiē wǎnkuài, dāochā wǒ dōu háiméi cāgān, bù kěyǐ gěi kèrén yòng.",
+    "english": "I haven't dried these bowls, chopsticks, knives and forks yet; they can't be given to customers to use."
   },
   "B2L02-1-16": {
-    "chinese": "來台灣學中文以前，我把一些舊書丟了。聽說你的車子丟了。是在哪裡丟的？",
-    "pinyin": "Lái Táiwān xué Zhōngwén yǐqián, wǒ bǎ yìxiē jiù shū diū le. Tīngshuō nǐ de chēzi diū le. Shì zài nǎlǐ diū de?",
-    "english": "Before coming to Taiwan to study Chinese, I threw away some old books. I heard your car was lost. Where was it lost?"
+    "chinese": "來台灣學中文以前，我把一些舊書丟了。",
+    "pinyin": "Lái Táiwān xué Zhōngwén yǐqián, wǒ bǎ yìxiē jiù shū diū le.",
+    "english": "Before coming to Taiwan to study Chinese, I threw away some old books."
+  },
+  "B2L02-1-16-E02": {
+    "chinese": "聽說你的車子丟了。是在哪裡丟的？",
+    "pinyin": "Tīngshuō nǐ de chēzi diū le. Shì zài nǎlǐ diū de?",
+    "english": "I heard you lost your car. Where did you lose it?"
   },
   "B2L02-1-17": {
     "chinese": "那位客人的錢包丟了，非常著急。",
@@ -210,9 +230,9 @@
     "english": "That customer's wallet was lost, and he is very anxious."
   },
   "B2L02-1-19": {
-    "chinese": "教室很髒，老師叫學生下課以後打掃一下。",
-    "pinyin": "Jiàoshì hěn zāng, lǎoshī jiào xuéshēng xiàkè yǐhòu dǎsǎo yíxià.",
-    "english": "The classroom is very dirty, so the teacher told the students to clean it up after class."
+    "chinese": "弟弟的手很髒，我叫他先把手洗一洗，再吃晚飯。",
+    "pinyin": "Dìdi de shǒu hěn zāng, wǒ jiào tā xiān bǎ shǒu xǐ yì xǐ, zài chī wǎnfàn.",
+    "english": "My little brother's hands were dirty, so I told him to wash them first and then have dinner."
   },
   "B2L02-1-20": {
     "chinese": "你多久沒打掃房間了？真髒！",
@@ -225,9 +245,9 @@
     "english": "The train should be arriving soon; let's go line up in front."
   },
   "B2L02-1-24": {
-    "chinese": "我爺爺在鄉下有一塊地，他有時間就去那裡種花。",
-    "pinyin": "Wǒ yéye zài xiāngxià yǒu yíkuài dì, tā yǒu shíjiān jiù qù nàlǐ zhòng huā.",
-    "english": "My grandfather has a plot of land in the countryside; whenever he has time, he goes there to grow flowers."
+    "chinese": "我爸爸本來在車站旁邊有一塊地，後來他把那塊地賣了。",
+    "pinyin": "Wǒ bàba běnlái zài chēzhàn pángbiān yǒu yíkuài dì, hòulái tā bǎ nà kuài dì mài le.",
+    "english": "My dad used to own a piece of land next to the station, but later he sold it."
   },
   "B2L02-1-25": {
     "chinese": "暑假的時候，我跟弟弟一起做家事。我掃地，他洗碗筷。",
@@ -235,9 +255,14 @@
     "english": "During summer vacation, I do housework together with my younger brother. I sweep the floor, and he washes the dishes."
   },
   "B2L02-1-26": {
-    "chinese": "我現在還在上中文課，十二點才結束。",
-    "pinyin": "Wǒ xiànzài hái zài shàng Zhōngwén kè, shí'èr diǎn cái jiéshù.",
-    "english": "I'm still in Chinese class right now; it doesn't end until twelve o'clock."
+    "chinese": "山本良介還在台灣學中文，他的中文課明年二月才結束。",
+    "pinyin": "Shānběn Liángjiè hái zài Táiwān xué Zhōngwén, tā de Zhōngwén kè míngnián èryuè cái jiéshù.",
+    "english": "Ryosuke Yamamoto is still studying Chinese in Taiwan; his Chinese class doesn't end until next February."
+  },
+  "B2L02-1-26-E02": {
+    "chinese": "我今天有三個小時的數學課，剛剛才下課。",
+    "pinyin": "Wǒ jīntiān yǒu sān ge xiǎoshí de shùxué kè, gānggāng cái xiàkè.",
+    "english": "I had a three-hour math class today; it only just ended."
   },
   "B2L02-1-28": {
     "chinese": "念了一個小時的書以後，你最好休息十分鐘。",
@@ -245,9 +270,14 @@
     "english": "After studying for an hour, you had better rest for ten minutes."
   },
   "B2L02-1-29": {
-    "chinese": "昨天老師教的日本歷史，你念了嗎？這個字我沒學過，怎麼唸？",
-    "pinyin": "Zuótiān lǎoshī jiāo de Rìběn lìshǐ, nǐ niàn le ma? Zhège zì wǒ méi xué guò, zěnme niàn?",
-    "english": "Have you studied the Japanese history that the teacher taught yesterday? I haven't learned this character; how do you pronounce it?"
+    "chinese": "昨天老師教的日本歷史，你念了嗎？",
+    "pinyin": "Zuótiān lǎoshī jiāo de Rìběn lìshǐ, nǐ niàn le ma?",
+    "english": "Have you studied the Japanese history the teacher taught yesterday?"
+  },
+  "B2L02-1-29-E02": {
+    "chinese": "這個字我沒學過，怎麼唸？",
+    "pinyin": "Zhège zì wǒ méi xué guò, zěnme niàn?",
+    "english": "I haven't learned this character. How do you read it?"
   },
   "B2L02-1-31": {
     "chinese": "你要把這些小說都丟了？太可惜了！",
@@ -310,9 +340,14 @@
     "english": "He wiped all the bowls and chopsticks dry; they can be used for the guests now."
   },
   "B2L02-2-16": {
-    "chinese": "我忘了倒垃圾，所以家裡很臭。客人來的時候，我們要倒茶請他們喝。",
-    "pinyin": "Wǒ wàngle dào lèsè, suǒyǐ jiālǐ hěn chòu. Kèrén lái de shíhòu, wǒmen yào dào chá qǐng tāmen hē.",
-    "english": "I forgot to take out the garbage, so the house smells bad. When guests come, we should pour tea and invite them to drink."
+    "chinese": "我忘了倒垃圾，所以家裡很臭。",
+    "pinyin": "Wǒ wàngle dào lèsè, suǒyǐ jiālǐ hěn chòu.",
+    "english": "I forgot to take out the garbage, so the house smells bad."
+  },
+  "B2L02-2-16-E02": {
+    "chinese": "客人來的時候，我們要倒茶請他們喝。",
+    "pinyin": "Kèrén lái de shíhòu, wǒmen yào dào chá qǐng tāmen hē.",
+    "english": "When guests come, we should pour tea for them."
   },
   "B2L02-2-17": {
     "chinese": "我得寫完作業，才可以跟你去看電影。",
@@ -375,14 +410,19 @@
     "english": "My hand really hurts; can you wash the dishes for me?"
   },
   "B2L03-1-23": {
-    "chinese": "台灣的夏天很熱，所以很多人的家裡都裝了冷氣。這個袋子很大，可以裝很多東西。",
-    "pinyin": "Táiwān de xiàtiān hěn rè, suǒyǐ hěn duō rén de jiālǐ dōu zhuāng le lěngqì. Zhège dàizi hěn dà, kěyǐ zhuāng hěn duō dōngxi.",
-    "english": "Summers in Taiwan are very hot, so many people's homes have installed air conditioning. This bag is very big; it can pack a lot of things."
+    "chinese": "台灣的夏天很熱，所以很多人的家裡都裝了冷氣。",
+    "pinyin": "Táiwān de xiàtiān hěn rè, suǒyǐ hěn duō rén de jiālǐ dōu zhuāng le lěngqì.",
+    "english": "Summers in Taiwan are very hot, so many people have had air conditioning put in at home."
+  },
+  "B2L03-1-23-E02": {
+    "chinese": "這個袋子很大，可以裝很多東西。",
+    "pinyin": "Zhège dàizi hěn dà, kěyǐ zhuāng hěn duō dōngxi.",
+    "english": "This bag is very big; it can hold a lot of things."
   },
   "B2L03-1-24": {
-    "chinese": "這次旅行的費用很高，因為車票很貴。",
-    "pinyin": "Zhè cì lǚxíng de fèiyòng hěn gāo, yīnwèi chēpiào hěn guì.",
-    "english": "The cost of this trip is very high because the tickets are expensive."
+    "chinese": "這次去荷蘭旅行的費用很高，因為車票很貴。",
+    "pinyin": "Zhè cì qù Hélán lǚxíng de fèiyòng hěn gāo, yīnwèi chēpiào hěn guì.",
+    "english": "This trip to the Netherlands cost a lot because the train tickets were expensive."
   },
   "B2L03-1-25": {
     "chinese": "你唱的這首英文歌，聽起來真好聽，可以教我嗎？",
@@ -410,14 +450,24 @@
     "english": "Please put the washing machine here and the refrigerator there."
   },
   "B2L03-1-36": {
-    "chinese": "付了房租以後，你這個月的獎學金還剩多少？弟弟把菜都吃完了，什麼都沒剩。",
-    "pinyin": "Fù le fángzū yǐhòu, nǐ zhège yuè de jiǎngxuéjīn hái shèng duōshǎo? Dìdi bǎ cài dōu chī wán le, shénme dōu méi shèng.",
-    "english": "After paying the rent, how much of this month's scholarship do you still have left? My little brother ate all the food; nothing is left."
+    "chinese": "付了房租以後，你這個月的獎學金還剩多少？",
+    "pinyin": "Fù le fángzū yǐhòu, nǐ zhège yuè de jiǎngxuéjīn hái shèng duōshǎo?",
+    "english": "After paying the rent, how much of this month's scholarship do you have left?"
+  },
+  "B2L03-1-36-E02": {
+    "chinese": "弟弟把菜都吃完了，什麼都沒剩。",
+    "pinyin": "Dìdi bǎ cài dōu chī wán le, shénme dōu méi shèng.",
+    "english": "My little brother ate all the food; nothing is left."
   },
   "B2L03-1-37": {
-    "chinese": "老師很滿意大家這次期中考的成績。這次期中考，大家都考得很好，老師覺得很滿意。",
-    "pinyin": "Lǎoshī hěn mǎnyì dàjiā zhè cì qízhōngkǎo de chéngjī. Zhè cì qízhōngkǎo, dàjiā dōu kǎo de hěn hǎo, lǎoshī juéde hěn mǎnyì.",
-    "english": "The teacher is very satisfied with everyone's midterm exam results. On this midterm exam, everyone did very well, and the teacher feels very satisfied."
+    "chinese": "老師很滿意大家這次期中考的成績。",
+    "pinyin": "Lǎoshī hěn mǎnyì dàjiā zhè cì qízhōngkǎo de chéngjī.",
+    "english": "The teacher is very satisfied with everyone's midterm results."
+  },
+  "B2L03-1-37-E02": {
+    "chinese": "這次期中考，大家都考得很好，老師覺得很滿意。",
+    "pinyin": "Zhè cì qízhōngkǎo, dàjiā dōu kǎo de hěn hǎo, lǎoshī juéde hěn mǎnyì.",
+    "english": "Everyone did very well on this midterm, and the teacher is very pleased."
   },
   "B2L03-1-39": {
     "chinese": "我打算明年到美國去留學。",
@@ -450,9 +500,9 @@
     "english": "The landlord gave me the key, so I can move in tomorrow."
   },
   "B2L03-2-02": {
-    "chinese": "他家離公司不遠，所以總是走路去上班。",
-    "pinyin": "Tā jiā lí gōngsī bù yuǎn, suǒyǐ zǒngshì zǒulù qù shàngbān.",
-    "english": "His home is not far from the company, so he always walks to work."
+    "chinese": "王先生家離公司不遠，所以他總是走路去上班。",
+    "pinyin": "Wáng xiānshēng jiā lí gōngsī bù yuǎn, suǒyǐ tā zǒngshì zǒulù qù shàngbān.",
+    "english": "Mr. Wang's home isn't far from his company, so he always walks to work."
   },
   "B2L03-2-05": {
     "chinese": "弟弟半夜在房間聽音樂，聲音很吵。",
@@ -465,9 +515,14 @@
     "english": "In addition to Taipei 101, what other places have you been to?"
   },
   "B2L03-2-09": {
-    "chinese": "媽媽不在，晚飯我得自己弄。弟弟把房間弄得又髒又亂，誰也不想進去。",
-    "pinyin": "Māma bú zài, wǎnfàn wǒ děi zìjǐ nòng. Dìdi bǎ fángjiān nòng de yòu zāng yòu luàn, shéi yě bù xiǎng jìnqù.",
-    "english": "Mom isn't home, so I have to make dinner myself. My little brother made the room both dirty and messy; no one wants to go in."
+    "chinese": "媽媽不在，晚飯我得自己弄。",
+    "pinyin": "Māma bú zài, wǎnfàn wǒ děi zìjǐ nòng.",
+    "english": "Mom isn't home, so I have to make dinner myself."
+  },
+  "B2L03-2-09-E02": {
+    "chinese": "弟弟把房間弄得又髒又亂，誰也不想進去。",
+    "pinyin": "Dìdi bǎ fángjiān nòng de yòu zāng yòu luàn, shéi yě bù xiǎng jìnqù.",
+    "english": "My little brother has made his room so dirty and messy that nobody wants to go in."
   },
   "B2L03-2-10": {
     "chinese": "這次的旅行很順利，沒有什麼問題。",
@@ -475,14 +530,24 @@
     "english": "This trip was very smooth; there were no problems."
   },
   "B2L03-2-12": {
-    "chinese": "我父母這個週末都不在家，家裡只剩下我一個人。我已經把衣服洗完了，剩下的家事請你做。",
-    "pinyin": "Wǒ fùmǔ zhège zhōumò dōu bú zài jiā, jiālǐ zhǐ shèngxià wǒ yígerén. Wǒ yǐjīng bǎ yīfu xǐ wán le, shèngxià de jiāshì qǐng nǐ zuò.",
-    "english": "Neither of my parents is home this weekend, so I'm the only one left at home. I have already finished washing the clothes; please do the remaining housework."
+    "chinese": "我父母這個週末都不在家，家裡只剩下我一個人。",
+    "pinyin": "Wǒ fùmǔ zhège zhōumò dōu bú zài jiā, jiālǐ zhǐ shèngxià wǒ yígerén.",
+    "english": "Neither of my parents is home this weekend, so I'm the only one left at home."
+  },
+  "B2L03-2-12-E02": {
+    "chinese": "我已經把衣服洗完了，剩下的家事請你做。",
+    "pinyin": "Wǒ yǐjīng bǎ yīfu xǐ wán le, shèngxià de jiāshì qǐng nǐ zuò.",
+    "english": "I've already finished washing the clothes; please do the rest of the housework."
   },
   "B2L03-2-14": {
-    "chinese": "到國外生活以前，得先找租房子的資料。我覺得台灣的生活費不太高，日本的比較高。",
-    "pinyin": "Dào guówài shēnghuó yǐqián, děi xiān zhǎo zū fángzi de zīliào. Wǒ juéde Táiwān de shēnghuó fèi bú tài gāo, Rìběn de bǐjiào gāo.",
-    "english": "Before going abroad to live, you must first look for information about renting a place. I think the cost of living in Taiwan is not too high; Japan's is higher."
+    "chinese": "到國外生活以前，得先找租房子的資料。",
+    "pinyin": "Dào guówài shēnghuó yǐqián, děi xiān zhǎo zū fángzi de zīliào.",
+    "english": "Before you go to live abroad, you have to look for information about renting a place."
+  },
+  "B2L03-2-14-E02": {
+    "chinese": "山本良介覺得在台灣生活的費用不太高，日本的比較高。",
+    "pinyin": "Shānběn Liángjiè juéde zài Táiwān shēnghuó de fèiyòng bú tài gāo, Rìběn de bǐjiào gāo.",
+    "english": "Ryosuke Yamamoto thinks living in Taiwan doesn't cost too much; Japan costs more."
   },
   "B2L03-2-15": {
     "chinese": "我的房東都是每個月五號來收房租的。",
@@ -615,9 +680,14 @@
     "english": "Taiwan's summers are incredibly hot!"
   },
   "B2L04-2-07": {
-    "chinese": "暑假出國旅遊的人很多。這次的旅遊真有意思，我以後還想多去幾個地方玩。",
-    "pinyin": "Shǔjià chūguó lǚyóu de rén hěn duō. Zhè cì de lǚyóu zhēn yǒuyìsi, wǒ yǐhòu hái xiǎng duō qù jǐ ge dìfāng wán.",
-    "english": "Many people travel abroad during summer vacation. This trip is really interesting; in the future I want to go to more places to have fun."
+    "chinese": "暑假出國旅遊的人很多。",
+    "pinyin": "Shǔjià chūguó lǚyóu de rén hěn duō.",
+    "english": "A lot of people travel abroad during summer vacation."
+  },
+  "B2L04-2-07-E02": {
+    "chinese": "這次的旅遊真有意思，我以後還想多去幾個地方玩。",
+    "pinyin": "Zhè cì de lǚyóu zhēn yǒuyìsi, wǒ yǐhòu hái xiǎng duō qù jǐ ge dìfāng wán.",
+    "english": "This trip was really interesting; I'd like to visit more places in the future."
   },
   "B2L04-2-08": {
     "chinese": "最近天氣越來越熱了！",
@@ -680,14 +750,19 @@
     "english": "Longshan Temple is a very famous temple in Taipei; there are often many foreign tourists in the temple."
   },
   "B2L04-2-27": {
-    "chinese": "這本小說很有意思，值得推薦。雖然我排隊排了一個小時才買到跨年演唱會的票，可是很值得。",
-    "pinyin": "Zhè běn xiǎoshuō hěn yǒuyìsi, zhídé tuījiàn. Suīrán wǒ páiduì pái le yíge xiǎoshí cái mǎi dào kuànián yǎnchànghuì de piào, kěshì hěn zhídé.",
-    "english": "This novel is very interesting and worth recommending. Although I waited in line for an hour before I got tickets to the New Year's Eve concert, it was very worth it."
+    "chinese": "這本小說很有意思，值得推薦。",
+    "pinyin": "Zhè běn xiǎoshuō hěn yǒuyìsi, zhídé tuījiàn.",
+    "english": "This novel is very interesting and worth recommending."
+  },
+  "B2L04-2-27-E02": {
+    "chinese": "雖然我排隊排了一個小時才買到跨年演唱會的票，可是很值得。",
+    "pinyin": "Suīrán wǒ páiduì pái le yíge xiǎoshí cái mǎi dào kuànián yǎnchànghuì de piào, kěshì hěn zhídé.",
+    "english": "I stood in line for an hour to get tickets for the New Year's Eve concert, but it was well worth it."
   },
   "B2L05-1-03": {
-    "chinese": "我不知道我的書被誰拿走了。",
-    "pinyin": "Wǒ bù zhīdào wǒ de shū bèi shéi názǒu le.",
-    "english": "I don't know who took my book away."
+    "chinese": "放在衣櫃裡的衣服被孩子弄亂了。",
+    "pinyin": "Fàng zài yīguì lǐ de yīfu bèi háizi nòng luàn le.",
+    "english": "The clothes in the closet were messed up by the kids."
   },
   "B2L05-1-05": {
     "chinese": "這個社區很安全，不用擔心小偷來偷東西。",
@@ -720,9 +795,14 @@
     "english": "On weekends, I like to go picnicking or camping with friends."
   },
   "B2L05-1-18": {
-    "chinese": "第一次約會的時候，林先生感覺（到）自己很緊張。要是沒有安全人員，我感覺住在這個社區很不安全。",
-    "pinyin": "Dìyīcì yuēhuì de shíhòu, Lín xiānshēng gǎnjué (dào) zìjǐ hěn jǐnzhāng. Yàoshì méiyǒu ānquán rényuán, wǒ gǎnjué zhù zài zhège shèqū hěn bù ānquán.",
-    "english": "On his first date, Mr. Lin felt (that) he was very nervous. If there were no security staff, I would feel it is very unsafe living in this community."
+    "chinese": "第一次約會的時候，林先生感覺到自己很緊張。",
+    "pinyin": "Dìyī cì yuēhuì de shíhòu, Lín xiānshēng gǎnjué dào zìjǐ hěn jǐnzhāng.",
+    "english": "On his first date, Mr. Lin felt very nervous."
+  },
+  "B2L05-1-18-E02": {
+    "chinese": "這棟公寓除了環境不錯，家具還很新，感覺住起來會很舒服。",
+    "pinyin": "Zhè dòng gōngyù chúle huánjìng búcuò, jiājù hái hěn xīn, gǎnjué zhù qǐlái huì hěn shūfu.",
+    "english": "This apartment is in a nice area, and the furniture is new too. It feels like a comfortable place to live."
   },
   "B2L05-1-19": {
     "chinese": "林明生躺在草地上看星星，他感覺真輕鬆。",
@@ -809,6 +889,11 @@
     "pinyin": "Zhè zuò tíngchēchǎng hěn dà, kěyǐ tíng wǔbǎi liàng qìchē.",
     "english": "This parking lot is very big; it can hold five hundred cars."
   },
+  "B2L05-2-17-E02": {
+    "chinese": "雨停了，我們可以去公園野餐了。",
+    "pinyin": "Yǔ tíng le, wǒmen kěyǐ qù gōngyuán yěcān le.",
+    "english": "The rain has stopped; we can go for a picnic in the park now."
+  },
   "B2L05-2-19": {
     "chinese": "昨天晚上的月亮又大又圓，你看到了嗎？",
     "pinyin": "Zuótiān wǎnshàng de yuèliàng yòu dà yòu yuán, nǐ kàndào le ma?",
@@ -855,9 +940,14 @@
     "english": "They are celebrating a birthday at KTV, singing and dancing, and are extremely happy."
   },
   "B2L06-1-10": {
-    "chinese": "隔壁的人在跳舞，我房間的地板也動了。你只要身體動一動，就不覺得冷了。",
-    "pinyin": "Gébì de rén zài tiàowǔ, wǒ fángjiān de dìbǎn yě dòng le. Nǐ zhǐyào shēntǐ dòng yí dòng, jiù bù juéde lěng le.",
-    "english": "The people next door are dancing, and the floor in my room is moving too. | As long as you move your body a little, you won't feel cold."
+    "chinese": "隔壁的人在跳舞，我房間的地板也動了。",
+    "pinyin": "Gébì de rén zài tiàowǔ, wǒ fángjiān de dìbǎn yě dòng le.",
+    "english": "The people next door are dancing, and the floor in my room is shaking too."
+  },
+  "B2L06-1-10-E02": {
+    "chinese": "你只要身體動一動，就不覺得冷了。",
+    "pinyin": "Nǐ zhǐyào shēntǐ dòng yí dòng, jiù bù juéde lěng le.",
+    "english": "Just move your body a bit and you won't feel cold anymore."
   },
   "B2L06-1-11": {
     "chinese": "昨天朋友教我的那首英文歌，我已經學會了。",
@@ -880,9 +970,14 @@
     "english": "The wind outside is very strong; it sounds really scary."
   },
   "B2L06-1-19": {
-    "chinese": "林小姐弄錯了約會的時間，所以遲到了半個小時。我覺得「害怕」跟「可怕」的意思差不多，所以常弄錯。",
-    "pinyin": "Lín xiǎojiě nòngcuò le yuēhuì de shíjiān, suǒyǐ chídào le bàn ge xiǎoshí. Wǒ juéde “hàipà” gēn “kěpà” de yìsi chàbùduō, suǒyǐ cháng nòngcuò.",
-    "english": "Miss Lin made a mistake about the appointment time, so she was half an hour late. I think “afraid” and “scary” have similar meanings, so I often mix them up."
+    "chinese": "林小姐弄錯了約會的時間，所以遲到了半個小時。",
+    "pinyin": "Lín xiǎojiě nòngcuò le yuēhuì de shíjiān, suǒyǐ chídào le bàn ge xiǎoshí.",
+    "english": "Miss Lin got the time of the date wrong, so she was half an hour late."
+  },
+  "B2L06-1-19-E02": {
+    "chinese": "我覺得「害怕」跟「可怕」的意思差不多，所以常弄錯。",
+    "pinyin": "Wǒ juéde “hàipà” gēn “kěpà” de yìsi chàbùduō, suǒyǐ cháng nòngcuò.",
+    "english": "I think “afraid” and “scary” have similar meanings, so I often mix them up."
   },
   "B2L06-1-20": {
     "chinese": "這次考試的分數沒有我想的那麼差。",
@@ -1015,9 +1110,14 @@
     "english": "When they got married, her husband gave her a house, which made her extremely happy."
   },
   "B2L06-2-17": {
-    "chinese": "他常常遲到，讓老闆很生氣。弟弟的房間又髒又亂，已經三個月沒打掃了，所以媽媽生他的氣。",
-    "pinyin": "Tā chángcháng chídào, ràng lǎobǎn hěn shēngqì. Dìdi de fángjiān yòu zāng yòu luàn, yǐjīng sān ge yuè méi dǎsǎo le, suǒyǐ māma shēng tā de qì.",
-    "english": "He is often late, which makes his boss very angry. / Younger brother's room is both dirty and messy; it has been three months since it was cleaned, so mom is angry at him."
+    "chinese": "他常常遲到，讓老闆很生氣。",
+    "pinyin": "Tā chángcháng chídào, ràng lǎobǎn hěn shēngqì.",
+    "english": "He is often late, which makes his boss very angry."
+  },
+  "B2L06-2-17-E02": {
+    "chinese": "弟弟的房間又髒又亂，已經三個月沒打掃了，所以媽媽生他的氣。",
+    "pinyin": "Dìdi de fángjiān yòu zāng yòu luàn, yǐjīng sān ge yuè méi dǎsǎo le, suǒyǐ māma shēng tā de qì.",
+    "english": "My little brother's room is dirty and messy, and it hasn't been cleaned for three months, so Mom is angry with him."
   },
   "B2L06-2-18": {
     "chinese": "王小姐的男朋友不愛她了，真的傷了她的心。",
@@ -1065,9 +1165,14 @@
     "english": "One dime in the US is about three dollars in Taiwan."
   },
   "B2L07-1-12": {
-    "chinese": "今天是妹妹的生日，讓我們一起去 KTV 慶祝吧。弟弟還沒十八歲，爸爸不讓他喝酒。",
-    "pinyin": "Jīntiān shì mèimei de shēngrì, ràng wǒmen yìqǐ qù KTV qìngzhù ba. Dìdi háiméi shíbā suì, bàba bú ràng tā hē jiǔ.",
-    "english": "Today is younger sister's birthday; let's go to KTV to celebrate together. / Younger brother is not yet eighteen, so dad doesn't allow him to drink alcohol."
+    "chinese": "今天是妹妹的生日，讓我們一起去 KTV 慶祝吧。",
+    "pinyin": "Jīntiān shì mèimei de shēngrì, ràng wǒmen yìqǐ qù KTV qìngzhù ba.",
+    "english": "Today is my little sister's birthday; let's go to KTV to celebrate."
+  },
+  "B2L07-1-12-E02": {
+    "chinese": "弟弟還沒十八歲，爸爸不讓他喝酒。",
+    "pinyin": "Dìdi háiméi shíbā suì, bàba bú ràng tā hē jiǔ.",
+    "english": "My little brother isn't eighteen yet, so Dad doesn't let him drink."
   },
   "B2L07-1-13": {
     "chinese": "我們正在烤肉的時候，忽然下雨了。",
@@ -1105,9 +1210,14 @@
     "english": "This train leaves Taipei at seven in the morning and gets to Hualien after stopping at only three stations."
   },
   "B2L07-1-27": {
-    "chinese": "爬山是很好的運動。那個孩子還不會走路，只會在地上爬。",
-    "pinyin": "Pá shān shì hěn hǎo de yùndòng. Nàge háizi hái bú huì zǒulù, zhǐ huì zài dìshàng pá.",
-    "english": "Mountain climbing is a very good exercise. / That child can't walk yet; he can only crawl on the ground."
+    "chinese": "爬山是很好的運動。",
+    "pinyin": "Pá shān shì hěn hǎo de yùndòng.",
+    "english": "Climbing mountains is very good exercise."
+  },
+  "B2L07-1-27-E02": {
+    "chinese": "那個孩子還不會走路，只會在地上爬。",
+    "pinyin": "Nàge háizi hái bú huì zǒulù, zhǐ huì zài dìshàng pá.",
+    "english": "That child can't walk yet; he can only crawl on the floor."
   },
   "B2L07-1-28": {
     "chinese": "我要搭火車去東部，座位是3車16號。",
@@ -1185,14 +1295,24 @@
     "english": "Ms. Li, while taking advantage of going abroad, bought a bottle of famous perfume at the airport."
   },
   "B2L07-2-22": {
-    "chinese": "他在 KTV 唱歌的樣子，好像歌星一樣。那件外套的樣子是今年最流行的。",
-    "pinyin": "Tā zài KTV chànggē de yàngzi, hǎoxiàng gēxīng yíyàng. Nà jiàn wàitào de yàngzi shì jīnnián zuì liúxíng de.",
-    "english": "The way he sings at KTV is like a pop star. The style of that jacket is the most popular this year."
+    "chinese": "他在 KTV 唱歌的樣子，好像歌星一樣。",
+    "pinyin": "Tā zài KTV chànggē de yàngzi, hǎoxiàng gēxīng yíyàng.",
+    "english": "When he sings at KTV, he looks just like a pop star."
+  },
+  "B2L07-2-22-E02": {
+    "chinese": "那件外套的樣子是今年最流行的。",
+    "pinyin": "Nà jiàn wàitào de yàngzi shì jīnnián zuì liúxíng de.",
+    "english": "The style of that jacket is the most popular this year."
   },
   "B2L07-2-23": {
-    "chinese": "到東部的火車票很難訂，我訂了好幾次才成功。這次社區的中秋節活動辦得很成功，大家都玩得很開心。",
-    "pinyin": "Dào dōngbù de huǒchēpiào hěn nán dìng, wǒ dìng le hǎojǐ cì cái chénggōng. Zhè cì shèqū de Zhōngqiū Jié huódòng bàn de hěn chénggōng, dàjiā dōu wán de hěn kāixīn.",
-    "english": "Tickets for trains to the east are hard to book; I tried several times before succeeding. This time the community's Mid-Autumn Festival event was very successful, and everyone had a great time."
+    "chinese": "到東部的火車票很難訂，我訂了好幾次才成功。",
+    "pinyin": "Dào dōngbù de huǒchēpiào hěn nán dìng, wǒ dìng le hǎojǐ cì cái chénggōng.",
+    "english": "Train tickets to the east coast are hard to get; I tried several times before I managed to book one."
+  },
+  "B2L07-2-23-E02": {
+    "chinese": "這次社區的中秋節活動辦得很成功，大家都玩得很開心。",
+    "pinyin": "Zhè cì shèqū de Zhōngqiū Jié huódòng bàn de hěn chénggōng, dàjiā dōu wán de hěn kāixīn.",
+    "english": "The community's Mid-Autumn Festival event was a great success, and everyone had a good time."
   },
   "B2L08-1-01": {
     "chinese": "請不要把貼紙貼在教室的桌子上。",
@@ -1208,6 +1328,11 @@
     "chinese": "在這家餐廳吃飯，只要滿兩千塊，就送一盤水果。",
     "pinyin": "Zài zhè jiā cāntīng chīfàn, zhǐyào mǎn liǎngqiān kuài, jiù sòng yì pán shuǐguǒ.",
     "english": "When you eat at this restaurant, as soon as the bill reaches two thousand dollars, you get a plate of fruit free."
+  },
+  "B2L08-1-11-E02": {
+    "chinese": "那個杯子裡裝滿了水。",
+    "pinyin": "Nàge bēizi lǐ zhuāng mǎn le shuǐ.",
+    "english": "That glass is full of water."
   },
   "B2L08-1-12": {
     "chinese": "莫以凡覺得推薦的「薦」很難寫，連他的台灣朋友也常寫錯。",
@@ -1274,6 +1399,11 @@
     "pinyin": "Bùshǎo rén xǐhuān mǎi xiàng Shǐnǔbǐ nàyàng kě'ài de wáwa.",
     "english": "Many people like to buy cute dolls like Snoopy."
   },
+  "B2L08-1-33-E02": {
+    "chinese": "那樣好吃的甜點，其實一點兒都不難做。",
+    "pinyin": "Nàyàng hǎochī de tiándiǎn, qíshí yìdiǎnr dōu bù nán zuò.",
+    "english": "Desserts as good as that are actually not hard to make at all."
+  },
   "B2L08-1-34": {
     "chinese": "這一類的中文小說都放在圖書館的二樓。",
     "pinyin": "Zhè yí lèi de Zhōngwén xiǎoshuō dōu fàng zài túshūguǎn de èr lóu.",
@@ -1335,9 +1465,9 @@
     "english": "In Taiwan, going to KTV to sing is a very common activity."
   },
   "B2L08-2-19": {
-    "chinese": "你打算用什麼方式來慶祝父親六十歲的生日？",
-    "pinyin": "Nǐ dǎsuàn yòng shénme fāngshì lái qìngzhù fùqīn liùshí suì de shēngrì?",
-    "english": "In what way do you plan to celebrate your father's sixtieth birthday?"
+    "chinese": "你打算用什麼方式慶祝父親六十歲的生日？",
+    "pinyin": "Nǐ dǎsuàn yòng shénme fāngshì qìngzhù fùqīn liùshí suì de shēngrì?",
+    "english": "How do you plan to celebrate your father's sixtieth birthday?"
   },
   "B2L08-2-20": {
     "chinese": "這裡的交通有很大的改變，比以前方便多了。",
@@ -1380,14 +1510,14 @@
     "english": "I don't like compositions, because I often don't know what to write."
   },
   "B2L09-1-12": {
-    "chinese": "這門課很難，我得用功一點兒，要不然老師可能會當了我。",
-    "pinyin": "Zhè mén kè hěn nán, wǒ děi yònggōng yìdiǎnr, yàobùrán lǎoshī kěnéng huì dàng le wǒ.",
-    "english": "This course is very hard; I need to study a bit harder, otherwise the teacher might flunk me."
+    "chinese": "這門課很難，我得用功一點兒，要不然可能會被當。",
+    "pinyin": "Zhè mén kè hěn nán, wǒ děi yònggōng yìdiǎnr, yàobùrán kěnéng huì bèi dàng.",
+    "english": "This course is hard. I have to study harder, or I might fail it."
   },
   "B2L09-1-13": {
-    "chinese": "這門課很難，我得用功一點兒，要不然老師可能會當了我。",
-    "pinyin": "Zhè mén kè hěn nán, wǒ děi yònggōng yìdiǎnr, yàobùrán lǎoshī kěnéng huì dàng le wǒ.",
-    "english": "This course is hard. I have to study harder, or the teacher might fail me."
+    "chinese": "這門課很難，我得用功一點兒，要不然可能會被當。",
+    "pinyin": "Zhè mén kè hěn nán, wǒ děi yònggōng yìdiǎnr, yàobùrán kěnéng huì bèi dàng.",
+    "english": "This course is hard. I have to study harder, or I might fail it."
   },
   "B2L09-1-14": {
     "chinese": "聽說王教授的課很有意思，下學期我要修他的課。",
@@ -1415,9 +1545,14 @@
     "english": "That professor's teaching method is very good; many students want to take his course."
   },
   "B2L09-1-21": {
-    "chinese": "這次期末的筆試不太難，大家都考得不錯。今天早上筆試的時候，我寫得太慢了，所以沒寫完。",
-    "pinyin": "Zhè cì qímò de bǐshì bú tài nán, dàjiā dōu kǎo de búcuò. Jīntiān zǎoshàng bǐshì de shíhòu, wǒ xiě de tài màn le, suǒyǐ méi xiě wán.",
-    "english": "This final written exam wasn't too hard; everyone did pretty well. This morning when I took the written exam, I wrote too slowly, so I didn't finish."
+    "chinese": "這次期末的筆試不太難，大家都考得不錯。",
+    "pinyin": "Zhè cì qímò de bǐshì bú tài nán, dàjiā dōu kǎo de búcuò.",
+    "english": "This final written exam wasn't too hard; everyone did quite well."
+  },
+  "B2L09-1-21-E02": {
+    "chinese": "今天早上筆試的時候，我寫得太慢了，所以沒寫完。",
+    "pinyin": "Jīntiān zǎoshàng bǐshì de shíhòu, wǒ xiě de tài màn le, suǒyǐ méi xiě wán.",
+    "english": "I wrote too slowly in this morning's written exam, so I didn't finish."
   },
   "B2L09-1-22": {
     "chinese": "這篇作文明天得交給老師，今天晚上一定得寫完。",
@@ -1443,6 +1578,11 @@
     "chinese": "我每次翻譯日文小說的時候，都要查字典。",
     "pinyin": "Wǒ měi cì fānyì Rìwén xiǎoshuō de shíhòu, dōu yào chá zìdiǎn.",
     "english": "Every time I translate a Japanese novel, I have to look words up in a dictionary."
+  },
+  "B2L09-1-26-E02": {
+    "chinese": "他的英文、日文都很好，畢業以後想當翻譯。",
+    "pinyin": "Tā de Yīngwén, Rìwén dōu hěn hǎo, bìyè yǐhòu xiǎng dāng fānyì.",
+    "english": "His English and Japanese are both very good; he wants to be a translator after he graduates."
   },
   "B2L09-1-27": {
     "chinese": "這篇文章的中文翻譯翻得很好。",
@@ -1535,9 +1675,9 @@
     "english": "This essay has too many wrong characters, so the score is not high."
   },
   "B2L09-2-14": {
-    "chinese": "他在台灣交了很多朋友，每天都過得很開心。",
-    "pinyin": "Tā zài Táiwān jiāo le hěn duō péngyǒu, měitiān dōu guò de hěn kāixīn.",
-    "english": "He has made a lot of friends in Taiwan and is happy every day."
+    "chinese": "那個美國人在台灣交了很多朋友，每天都過得很開心。",
+    "pinyin": "Nàge Měiguó rén zài Táiwān jiāo le hěn duō péngyǒu, měitiān dōu guò de hěn kāixīn.",
+    "english": "That American has made a lot of friends in Taiwan and has a good time every day."
   },
   "B2L09-2-15": {
     "chinese": "我覺得「把」的語法很難，造句的時候常弄錯。",
@@ -1585,9 +1725,9 @@
     "english": "I ate something unclean, and today I have already had diarrhea three times."
   },
   "B2L10-1-04": {
-    "chinese": "我這幾天背很疼，看了兩次病了，還是不舒服。",
-    "pinyin": "Wǒ zhèjǐtiān bèi hěn téng, kàn le liǎng cì bìng le, háishì bù shūfu.",
-    "english": "My back has hurt a lot these past few days. I've seen a doctor twice and still don't feel well."
+    "chinese": "爸爸這幾天背很疼，看了兩次病了，還是不舒服。",
+    "pinyin": "Bàba zhèjǐtiān bèi hěn téng, kàn le liǎng cì bìng le, háishì bù shūfu.",
+    "english": "Dad's back has hurt for the past few days. He has seen a doctor twice, but he still doesn't feel well."
   },
   "B2L10-1-05": {
     "chinese": "你上班老是遲到，老闆不生氣嗎？",
@@ -1600,9 +1740,9 @@
     "english": "This piece of clothing is too big; please help me alter it to be a little smaller."
   },
   "B2L10-1-07": {
-    "chinese": "他每天都去健身房健身，所以身體很好。",
-    "pinyin": "Tā měitiān dōu qù jiànshēnfáng jiànshēn, suǒyǐ shēntǐ hěn hǎo.",
-    "english": "He works out at the gym every day, so he is in good health."
+    "chinese": "龍先生每天都去健身房健身，所以身體很好。",
+    "pinyin": "Lóng xiānshēng měitiān dōu qù jiànshēnfáng jiànshēn, suǒyǐ shēntǐ hěn hǎo.",
+    "english": "Mr. Long works out at the gym every day, so he's in good shape."
   },
   "B2L10-1-08": {
     "chinese": "陳小姐從小就愛史努比，所以臥房裡到處都是史努比的娃娃。",
@@ -1620,9 +1760,14 @@
     "english": "I heard you ate five plates of mango shaved ice yesterday. That's way too much!"
   },
   "B2L10-1-17": {
-    "chinese": "我沒點滷肉飯，他們送錯了。陳先生每天都開車送孩子去學校。",
-    "pinyin": "Wǒ méi diǎn lǔròu fàn, tāmen sòng cuò le. Chén xiānshēng měitiān dōu kāichē sòng háizi qù xuéxiào.",
-    "english": "I didn't order braised pork rice; they delivered the wrong order. Mr. Chen drives his children to school every day."
+    "chinese": "我沒點滷肉飯，他們送錯了。",
+    "pinyin": "Wǒ méi diǎn lǔròu fàn, tāmen sòng cuò le.",
+    "english": "I didn't order braised pork rice; they delivered the wrong order."
+  },
+  "B2L10-1-17-E02": {
+    "chinese": "陳先生每天都開車送孩子去學校。",
+    "pinyin": "Chén xiānshēng měitiān dōu kāichē sòng háizi qù xuéxiào.",
+    "english": "Mr. Chen drives his children to school every day."
   },
   "B2L10-1-18": {
     "chinese": "救護車開得很快，因為要救人一命。",
@@ -1650,9 +1795,9 @@
     "english": "I have been exercising every day recently, and I have lost two kilograms."
   },
   "B2L10-1-25": {
-    "chinese": "他身體不好，只跳了幾下就覺得好累。",
-    "pinyin": "Tā shēntǐ bùhǎo, zhǐ tiào le jǐ xià jiù juéde hǎo lèi.",
-    "english": "He is not in good health; after jumping only a few times he already felt very tired."
+    "chinese": "高小姐身體不好，只跳了幾下就覺得好累。",
+    "pinyin": "Gāo xiǎojiě shēntǐ bùhǎo, zhǐ tiào le jǐ xià jiù juéde hǎo lèi.",
+    "english": "Miss Gao isn't in good health; after just a few jumps she felt really tired."
   },
   "B2L10-1-26": {
     "chinese": "我大哥今年三十歲了，我們的年紀差了十歲。",
@@ -1665,9 +1810,9 @@
     "english": "That old man is too old; he has no way to live by himself."
   },
   "B2L10-1-34": {
-    "chinese": "張先生的飲食習慣很好，加上常運動，所以身體很健康。",
-    "pinyin": "Zhāng xiānshēng de yǐnshí xíguàn hěn hǎo, jiāshàng cháng yùndòng, suǒyǐ shēntǐ hěn jiànkāng.",
-    "english": "Mr. Zhang has very good eating habits, and he also exercises often, so he is very healthy."
+    "chinese": "張先生不但飲食習慣很好，而且每天運動，所以身體很健康。",
+    "pinyin": "Zhāng xiānshēng búdàn yǐnshí xíguàn hěn hǎo, érqiě měitiān yùndòng, suǒyǐ shēntǐ hěn jiànkāng.",
+    "english": "Mr. Zhang not only has good eating habits but also exercises every day, so he is very healthy."
   },
   "B2L10-1-36": {
     "chinese": "這個菜放了太多鹽，鹹死了。",
@@ -1750,9 +1895,14 @@
     "english": "Every day after getting up, I must drink a cup of coffee to have energy."
   },
   "B2L10-2-08": {
-    "chinese": "我剛去工作的時候，常常需要同事的幫助。幫助別人讓我覺得很快樂！",
-    "pinyin": "Wǒ gāng qù gōngzuò de shíhòu, chángcháng xūyào tóngshì de bāngzhù. Bāngzhù biérén ràng wǒ juéde hěn kuàilè!",
-    "english": "When I first started working, I often needed my colleagues' help. Helping others makes me feel very happy!"
+    "chinese": "我剛去工作的時候，常常需要同事的幫助。",
+    "pinyin": "Wǒ gāng qù gōngzuò de shíhòu, chángcháng xūyào tóngshì de bāngzhù.",
+    "english": "When I first started working, I often needed my colleagues' help."
+  },
+  "B2L10-2-08-E02": {
+    "chinese": "幫助別人讓我覺得很快樂！",
+    "pinyin": "Bāngzhù biérén ràng wǒ juéde hěn kuàilè!",
+    "english": "Helping others makes me feel very happy!"
   },
   "B2L10-2-09": {
     "chinese": "有了捷運以後，台北市的交通情況改善了很多。",
@@ -1775,9 +1925,14 @@
     "english": "In the afternoon I only have two PE classes; after class I can go home."
   },
   "B2L10-2-13": {
-    "chinese": "健身教練說，等我病好了，體力好一點兒了，就應該繼續慢跑。今天上課上到這裡，明天再繼續吧！",
-    "pinyin": "Jiànshēn jiàoliàn shuō, děng wǒ bìng hǎo le, tǐlì hǎo yìdiǎnr le, jiù yīnggāi jìxù mànpǎo. Jīntiān shàngkè shàng dào zhèlǐ, míngtiān zài jìxù ba!",
-    "english": "The fitness coach said that once I recover from my illness and my stamina is a bit better, I should continue jogging. Today's class will stop here; let's continue tomorrow!"
+    "chinese": "健身教練說，等我病好了，體力好一點兒了，就應該繼續慢跑。",
+    "pinyin": "Jiànshēn jiàoliàn shuō, děng wǒ bìng hǎo le, tǐlì hǎo yìdiǎnr le, jiù yīnggāi jìxù mànpǎo.",
+    "english": "The fitness coach said that once I'm over my illness and a bit stronger, I should keep on jogging."
+  },
+  "B2L10-2-13-E02": {
+    "chinese": "今天上課上到這裡，明天再繼續吧！",
+    "pinyin": "Jīntiān shàngkè shàng dào zhèlǐ, míngtiān zài jìxù ba!",
+    "english": "Let's stop here for today and continue tomorrow!"
   },
   "B2L10-2-14": {
     "chinese": "醫生建議這個病人每天游泳游三十分鐘，這樣體力、精神就會越來越好的。",
@@ -1795,9 +1950,9 @@
     "english": "The patient should rest more so that he can recover his health a bit sooner."
   },
   "B2L10-2-18": {
-    "chinese": "老人也需要運動，活動一下手跟腳。",
-    "pinyin": "Lǎorén yě xūyào yùndòng, huódòng yíxià shǒu gēn jiǎo.",
-    "english": "Older people also need exercise; they should move their hands and feet a bit."
+    "chinese": "老人一直坐著，對身體不好，應該站起來活動活動。",
+    "pinyin": "Lǎorén yìzhí zuò zhe, duì shēntǐ bùhǎo, yīnggāi zhàn qǐlái huódòng huódòng.",
+    "english": "Sitting all the time isn't good for older people; they should get up and move around."
   },
   "B2L10-2-19": {
     "chinese": "我剛買的皮包被小偷偷了，讓我又生氣又難過。",
@@ -1810,9 +1965,14 @@
     "english": "That child is too young to put on clothes or take off his pants by himself."
   },
   "B2L11-1-03": {
-    "chinese": "我把剛買回來的小說擺在書架上。準備吃飯了，快點兒把碗筷擺好！",
-    "pinyin": "Wǒ bǎ gāng mǎi huí lái de xiǎoshuō bǎi zài shūjià shàng. Zhǔnbèi chīfàn le, kuài diǎnr bǎ wǎnkuài bǎi hǎo!",
-    "english": "I placed the novel I just bought on the bookshelf. We're getting ready to eat; quickly set out the bowls and chopsticks!"
+    "chinese": "我把剛買回來的小說擺在書架上。",
+    "pinyin": "Wǒ bǎ gāng mǎi huí lái de xiǎoshuō bǎi zài shūjià shàng.",
+    "english": "I put the novel I just bought on the bookshelf."
+  },
+  "B2L11-1-03-E02": {
+    "chinese": "準備吃飯了，快點兒把碗筷擺好！",
+    "pinyin": "Zhǔnbèi chīfàn le, kuài diǎnr bǎ wǎnkuài bǎi hǎo!",
+    "english": "We're about to eat; quickly set out the bowls and chopsticks!"
   },
   "B2L11-1-06": {
     "chinese": "你唱的這首歌真好聽，可以請你再唱一遍嗎？",
@@ -1865,9 +2025,9 @@
     "english": "We are all good classmates; we should help each other and learn from each other."
   },
   "B2L11-1-25": {
-    "chinese": "我姐姐跟她先生戀愛了七年才結婚，現在他們的生活幸福極了。",
-    "pinyin": "Wǒ jiějie gēn tā xiānshēng liàn'ài le qī nián cái jiéhūn, xiànzài tāmen de shēnghuó xìngfú jíle.",
-    "english": "My older sister dated her husband for seven years before they married, and now their life is extremely happy."
+    "chinese": "我姐姐最近戀愛了，每個週末都跟男朋友約會。",
+    "pinyin": "Wǒ jiějie zuìjìn liàn'ài le, měi ge zhōumò dōu gēn nánpéngyǒu yuēhuì.",
+    "english": "My older sister is in love; she has been seeing her boyfriend every weekend lately."
   },
   "B2L11-2-06": {
     "chinese": "我週末都去育幼院照顧沒有父母的孩子。",
@@ -1890,14 +2050,24 @@
     "english": "A nurse's job is to help doctors deal with patients' problems."
   },
   "B2L11-2-12": {
-    "chinese": "看病以前要先掛號，再照號碼進去看醫生。病人得先掛了號才可以看病。",
-    "pinyin": "Kànbìng yǐqián yào xiān guàhào, zài zhào hàomǎ jìnqù kàn yīshēng. Bìngrén děi xiān guà le hào cái kěyǐ kànbìng.",
-    "english": "Before seeing a doctor, you must first register, then go in according to your number to see the doctor. Patients must first register before they can see a doctor."
+    "chinese": "看病以前要先掛號，再照號碼進去看醫生。",
+    "pinyin": "Kànbìng yǐqián yào xiān guàhào, zài zhào hàomǎ jìnqù kàn yīshēng.",
+    "english": "Before seeing a doctor, you have to register first, then go in when your number comes up."
+  },
+  "B2L11-2-12-E02": {
+    "chinese": "病人得先掛了號才可以看病。",
+    "pinyin": "Bìngrén děi xiān guà le hào cái kěyǐ kànbìng.",
+    "english": "Patients have to register before they can see a doctor."
   },
   "B2L11-2-15": {
-    "chinese": "大衣、毛衣、外套等服裝，這家店都賣。學中文，聽、說、讀、寫等四個部分，都需要多練習。",
-    "pinyin": "Dàyī, máoyī, wàitào děng fúzhuāng, zhè jiā diàn dōu mài. Xué Zhōngwén, tīng, shuō, dú, xiě děng sì ge bùfèn, dōu xūyào duō liànxí.",
-    "english": "This store sells clothing such as coats, sweaters, and jackets. In learning Chinese, the four parts—listening, speaking, reading, and writing—all require a lot of practice."
+    "chinese": "大衣、毛衣、外套等服裝，這家店都賣。",
+    "pinyin": "Dàyī, máoyī, wàitào děng fúzhuāng, zhè jiā diàn dōu mài.",
+    "english": "This shop sells clothing such as coats, sweaters and jackets."
+  },
+  "B2L11-2-15-E02": {
+    "chinese": "學中文，聽、說、讀、寫等四個部分，都需要多練習。",
+    "pinyin": "Xué Zhōngwén, tīng, shuō, dú, xiě děng sì ge bùfèn, dōu xūyào duō liànxí.",
+    "english": "In learning Chinese, listening, speaking, reading and writing all need a lot of practice."
   },
   "B2L11-2-17": {
     "chinese": "我的家人非常關心我在國外的生活。",
@@ -1920,9 +2090,14 @@
     "english": "My parents think that only by studying abroad will there be a bright future."
   },
   "B2L11-2-23": {
-    "chinese": "參加社團活動，是讓自己成長的好機會。孩子出國留學以後，父母發現孩子成長了不少。",
-    "pinyin": "Cānjiā shètuán huódòng, shì ràng zìjǐ chéngzhǎng de hǎo jīhuì. Háizi chūguó liúxué yǐhòu, fùmǔ fāxiàn háizi chéngzhǎng le bùshǎo.",
-    "english": "Participating in club activities is a good opportunity for personal growth. After their child went abroad to study, the parents found that the child had grown a lot."
+    "chinese": "參加社團活動，是讓自己成長的好機會。",
+    "pinyin": "Cānjiā shètuán huódòng, shì ràng zìjǐ chéngzhǎng de hǎo jīhuì.",
+    "english": "Taking part in club activities is a good chance to grow as a person."
+  },
+  "B2L11-2-23-E02": {
+    "chinese": "孩子出國留學以後，父母發現孩子成長了不少。",
+    "pinyin": "Háizi chūguó liúxué yǐhòu, fùmǔ fāxiàn háizi chéngzhǎng le bùshǎo.",
+    "english": "After their child went abroad to study, the parents noticed how much the child had grown up."
   },
   "B2L11-2-25": {
     "chinese": "時間很寶貴，我們應該要趁著年輕多讀書、多學習。",
@@ -1940,9 +2115,9 @@
     "english": "I thought Mr. Zhang was the big boss of that company, but actually he is just a small clerk."
   },
   "B2L12-1-02": {
-    "chinese": "我父親的職業是大學教授，母親是郵局的員工。",
-    "pinyin": "Wǒ fùqīn de zhíyè shì dàxué jiàoshòu, mǔqīn shì yóujú de yuángōng.",
-    "english": "My father's occupation is university professor, and my mother is an employee of the post office."
+    "chinese": "我父親的職業是大學教授，母親在郵局上班。",
+    "pinyin": "Wǒ fùqīn de zhíyè shì dàxué jiàoshòu, mǔqīn zài yóujú shàngbān.",
+    "english": "My father is a university professor, and my mother works at the post office."
   },
   "B2L12-1-04": {
     "chinese": "他為了研究環境和文化的關係，用了不少時間。",
@@ -1955,9 +2130,9 @@
     "english": "Professor Wang recommended that I go study the translation course at that graduate institute."
   },
   "B2L12-1-06": {
-    "chinese": "我接到了健身中心的通知，下個月就要去當健身教練了。",
-    "pinyin": "Wǒ jiēdào le jiànshēn zhōngxīn de tōngzhī, xià ge yuè jiùyào qù dāng jiànshēn jiàoliàn le.",
-    "english": "I received a notice from the fitness center; next month I will start working as a fitness coach."
+    "chinese": "我收到了健身中心的通知，下個月就要去當健身教練了。",
+    "pinyin": "Wǒ shōudào le jiànshēn zhōngxīn de tōngzhī, xià ge yuè jiùyào qù dāng jiànshēn jiàoliàn le.",
+    "english": "I've been notified by the fitness center: next month I start working as a fitness coach."
   },
   "B2L12-1-07": {
     "chinese": "那支新手機的廣告做得很好，很多人都被吸引了。",
@@ -1970,9 +2145,9 @@
     "english": "The design of this coat is very simple, but it looks good when you put it on."
   },
   "B2L12-1-09": {
-    "chinese": "開會的時候，老闆請大家把自己的想法說出來。",
-    "pinyin": "Kāihuì de shíhòu, lǎobǎn qǐng dàjiā bǎ zìjǐ de xiǎngfǎ shuōchū lái.",
-    "english": "During the meeting, the boss asked everyone to say what they think."
+    "chinese": "我跟教授對研究計畫的想法不同，所以我想跟他討論一下。",
+    "pinyin": "Wǒ gēn jiàoshòu duì yánjiù jìhuà de xiǎngfǎ bùtóng, suǒyǐ wǒ xiǎng gēn tā tǎolùn yíxià.",
+    "english": "The professor and I have different ideas about the research project, so I want to talk it over with him."
   },
   "B2L12-1-11": {
     "chinese": "為了練習英文的聽力和會話，我每天都跟美國朋友聊天。",
@@ -1990,9 +2165,9 @@
     "english": "This university's College of Foreign Languages has an English department, a Japanese department, a German department, and an Italian department."
   },
   "B2L12-1-17": {
-    "chinese": "沒有專業能力的人，想找到好職業是很困難的。",
-    "pinyin": "Méiyǒu zhuānyè nénglì de rén, xiǎng zhǎodào hǎo zhíyè shì hěn kùnnán de.",
-    "english": "For people without professional skills, finding a good job is very difficult."
+    "chinese": "沒有專業能力的人，想找到好工作是很困難的。",
+    "pinyin": "Méiyǒu zhuānyè nénglì de rén, xiǎng zhǎodào hǎo gōngzuò shì hěn kùnnán de.",
+    "english": "It is very hard for people without professional skills to find a good job."
   },
   "B2L12-1-18": {
     "chinese": "從下個月起，飛機票就變貴了。",
@@ -2020,14 +2195,14 @@
     "english": "In order to prepare this report, the manager has already had meetings with us three times."
   },
   "B2L12-1-28": {
-    "chinese": "這個星期有很多工作，每天下班後都得加三個小時的班。",
-    "pinyin": "Zhège xīngqí yǒu hěn duō gōngzuò, měitiān xiàbān hòu dōu děi jiā sān ge xiǎoshí de bān.",
-    "english": "There is a lot of work this week, so every day after work I have to work three hours of overtime."
+    "chinese": "我這個星期很忙，每天下班後都得加三個小時的班。",
+    "pinyin": "Wǒ zhège xīngqí hěn máng, měitiān xiàbān hòu dōu děi jiā sān ge xiǎoshí de bān.",
+    "english": "I'm very busy this week; I have to work three hours of overtime every day."
   },
   "B2L12-1-29": {
-    "chinese": "他的工作很忙，不但常常加班，還要做市場研究。",
-    "pinyin": "Tā de gōngzuò hěn máng, búdàn chángcháng jiābān, háiyào zuò shìchǎng yánjiù.",
-    "english": "His job is very busy; not only does he often work overtime, he also has to do market research."
+    "chinese": "張經理不但常加班，還要做市場研究，每天都忙得不得了。",
+    "pinyin": "Zhāng jīnglǐ búdàn cháng jiābān, háiyào zuò shìchǎng yánjiù, měitiān dōu máng de bùdéliǎo.",
+    "english": "Manager Zhang not only often works overtime but also has to do market research; he is extremely busy every day."
   },
   "B2L12-1-30": {
     "chinese": "他去過德國留學，難怪會說德文。",
@@ -2075,14 +2250,24 @@
     "english": "I think saving money in the bank is much safer than keeping it at home."
   },
   "B2L12-2-13": {
-    "chinese": "同事都走了，只剩下他一個人還在做事。他是廣告公司的經理，每天要做好多事，忙得不得了。",
-    "pinyin": "Tóngshì dōu zǒu le, zhǐ shèngxià tā yígerén hái zài zuòshì. Tā shì guǎnggào gōngsī de jīnglǐ, měitiān yào zuò hǎo duō shì, máng de bùdéliǎo.",
-    "english": "The colleagues have all left; only he is left still working. He is a manager at an advertising company; every day he has to do a lot of work and is incredibly busy."
+    "chinese": "同事都走了，只剩下他一個人還在做事。",
+    "pinyin": "Tóngshì dōu zǒu le, zhǐ shèngxià tā yígerén hái zài zuòshì.",
+    "english": "All his colleagues have left; he's the only one still working."
+  },
+  "B2L12-2-13-E02": {
+    "chinese": "他是廣告公司的經理，每天要做好多事，忙得不得了。",
+    "pinyin": "Tā shì guǎnggào gōngsī de jīnglǐ, měitiān yào zuò hǎo duō shì, máng de bùdéliǎo.",
+    "english": "He's the manager of an advertising company; he has so much to do every day that he's extremely busy."
   },
   "B2L12-2-14": {
-    "chinese": "我參加了愛心服務社以後，想法比以前更成熟了。香蕉還沒成熟的時候是綠色的，等變成黃色就熟了。",
-    "pinyin": "Wǒ cānjiā le àixīn fúwù shè yǐhòu, xiǎngfǎ bǐ yǐqián gèng chéngshú le. Xiāngjiāo háiméi chéngshú de shíhòu shì lǜsè de, děng biànchéng huángsè jiù shóu le.",
-    "english": "After I joined the volunteer service club, my thinking has become more mature than before. When bananas are not yet ripe, they are green; when they turn yellow, they are ripe."
+    "chinese": "我參加了愛心服務社以後，想法比以前更成熟了。",
+    "pinyin": "Wǒ cānjiā le àixīn fúwù shè yǐhòu, xiǎngfǎ bǐ yǐqián gèng chéngshú le.",
+    "english": "Since joining the volunteer club, I think more maturely than before."
+  },
+  "B2L12-2-14-E02": {
+    "chinese": "香蕉還沒成熟的時候是綠色的，等變成黃色就熟了。",
+    "pinyin": "Xiāngjiāo háiméi chéngshú de shíhòu shì lǜsè de, děng biànchéng huángsè jiù shóu le.",
+    "english": "Bananas are green before they're ripe; once they turn yellow, they're ripe."
   },
   "B2L12-2-15": {
     "chinese": "陳小姐的工作能力很強，難怪可以當老闆的助理。",
@@ -2130,9 +2315,9 @@
     "english": "He went on a business trip to the US this time and handled quite a few problems for the company."
   },
   "B2L13-1-09": {
-    "chinese": "A:我好渴，想喝可樂或是冰奶茶。 B:那些飲料都太甜了，不如喝水，這樣比較健康。",
-    "pinyin": "A: Wǒ hǎo kě, xiǎng hē kělè huòshì bīng nǎichá. B: Nàxiē yǐnliào dōu tài tián le, bùrú hē shuǐ, zhèyàng bǐjiào jiànkāng.",
-    "english": "A: I'm so thirsty. I want to drink cola or iced milk tea. B: Those drinks are all too sweet. We'd better drink water; that's healthier."
+    "chinese": "A:我好渴，想喝可樂或是奶茶。 B:那些飲料都太甜了，不如喝水，這樣比較健康。",
+    "pinyin": "A: Wǒ hǎo kě, xiǎng hē kělè huòshì nǎichá. B: Nàxiē yǐnliào dōu tài tián le, bùrú hē shuǐ, zhèyàng bǐjiào jiànkāng.",
+    "english": "A: I'm so thirsty. I want a cola or a milk tea. B: Those drinks are all too sweet. Why not have some water? It's healthier."
   },
   "B2L13-1-12": {
     "chinese": "不管大人還是小孩，大多數的人都喜歡流行的東西。",
@@ -2340,9 +2525,14 @@
     "english": "On New Year's Eve, you must finish worshipping the ancestors before you can eat the New Year's Eve dinner."
   },
   "B2L14-1-15": {
-    "chinese": "我喜歡週末跟家人聚在一起吃飯、聊天。愛心服務社把社員的愛心聚在一起，到安養院去幫助老人。",
-    "pinyin": "Wǒ xǐhuān zhōumò gēn jiārén jù zài yìqǐ chīfàn, liáotiān. Àixīn fúwù shè bǎ shèyuán de àixīn jù zài yìqǐ, dào ānyǎng yuàn qù bāngzhù lǎorén.",
-    "english": "I like to gather with my family on weekends to eat and chat. The Love Service Club gathers the members' love together and goes to the nursing home to help the elderly."
+    "chinese": "我喜歡週末跟家人聚在一起吃飯、聊天。",
+    "pinyin": "Wǒ xǐhuān zhōumò gēn jiārén jù zài yìqǐ chīfàn, liáotiān.",
+    "english": "I like getting together with my family on weekends to eat and chat."
+  },
+  "B2L14-1-15-E02": {
+    "chinese": "愛心服務社把社員的愛心聚在一起，到安養院去幫助老人。",
+    "pinyin": "Àixīn fúwù shè bǎ shèyuán de àixīn jù zài yìqǐ, dào ānyǎng yuàn qù bāngzhù lǎorén.",
+    "english": "The volunteer club brings its members' love together and goes to the nursing home to help the elderly."
   },
   "B2L14-1-16": {
     "chinese": "我餓的時候，會自己煮飯、煮水餃。",
@@ -2465,9 +2655,14 @@
     "english": "It's six o'clock; I need to wash the rice and cook it."
   },
   "B2L14-2-11": {
-    "chinese": "我家只有爸爸、媽媽和我三口人。臭豆腐太臭了，有的外國人吃了一口就不吃了。",
-    "pinyin": "Wǒ jiā zhǐyǒu bàba, māma hé wǒ sān kǒu rén. Chòu dòufǔ tài chòu le, yǒude wàiguó rén chī le yìkǒu jiù bù chī le.",
-    "english": "There are only three people in my family: Dad, Mom, and me. / Stinky tofu is too stinky; some foreigners take one bite and then don't eat any more."
+    "chinese": "我家只有爸爸、媽媽和我三口人。",
+    "pinyin": "Wǒ jiā zhǐyǒu bàba, māma hé wǒ sān kǒu rén.",
+    "english": "There are only three people in my family: Dad, Mom and me."
+  },
+  "B2L14-2-11-E02": {
+    "chinese": "臭豆腐太臭了，有的外國人吃了一口就不吃了。",
+    "pinyin": "Chòu dòufǔ tài chòu le, yǒude wàiguó rén chī le yìkǒu jiù bù chī le.",
+    "english": "Stinky tofu smells so strong that some foreigners stop after one bite."
   },
   "B2L14-2-12": {
     "chinese": "我在森林裡散步的時候，忽然出現了一隻可愛的兔子。",
@@ -2490,9 +2685,14 @@
     "english": "The appearance of the Taipei 101 building looks just like bamboo, rising higher section by section."
   },
   "B2L14-2-16": {
-    "chinese": "這班捷運一共有十節車廂（chēxiāng, railway carriage）。我們的中文課一節是五十分鐘。",
-    "pinyin": "Zhè bān jiéyùn yígòng yǒu shí jié chēxiāng. Wǒmen de Zhōngwén kè yì jié shì wǔshí fēnzhōng.",
-    "english": "This MRT train has ten cars in all. Each of our Chinese classes is fifty minutes."
+    "chinese": "這班捷運一共有十節車廂（chēxiāng, railway carriage）。",
+    "pinyin": "Zhè bān jiéyùn yígòng yǒu shí jié chēxiāng.",
+    "english": "This MRT train has ten cars in all."
+  },
+  "B2L14-2-16-E02": {
+    "chinese": "我們的中文課一節是五十分鐘。",
+    "pinyin": "Wǒmen de Zhōngwén kè yì jié shì wǔshí fēnzhōng.",
+    "english": "Each of our Chinese classes is fifty minutes."
   },
   "B2L14-2-17": {
     "chinese": "別在房子裡燒東西，要不然可能會把房子也燒了。",
@@ -2525,14 +2725,19 @@
     "english": "If it were not for the heavy rain, we would have gone to the zoo to have fun."
   },
   "B2L14-2-23": {
-    "chinese": "鞭炮的聲音很可怕，把孩子嚇得哭起來了。等半夜十二點的鐘聲一響，我們就要放鞭炮慶祝新年了。",
-    "pinyin": "Biānpào de shēngyīn hěn kěpà, bǎ háizi xià de kū qǐlái le. Děng bànyè shí'èr diǎn de zhōngshēng yì xiǎng, wǒmen jiùyào fàng biānpào qìngzhù xīnnián le.",
-    "english": "The sound of firecrackers is very scary; it scared the child to tears. When the midnight bell rings at twelve o'clock, we will set off firecrackers to celebrate the New Year."
+    "chinese": "等半夜十二點的鐘聲一響，我們就要放鞭炮慶祝新年了。",
+    "pinyin": "Děng bànyè shí'èr diǎn de zhōngshēng yì xiǎng, wǒmen jiùyào fàng biānpào qìngzhù xīnnián le.",
+    "english": "When the bell rings at midnight, we'll set off firecrackers to celebrate the New Year."
   },
   "B2L14-2-24": {
-    "chinese": "鞭炮的聲音很可怕，把孩子嚇得哭起來了。等半夜十二點的鐘聲一響，我們就要放鞭炮慶祝新年了。",
-    "pinyin": "Biānpào de shēngyīn hěn kěpà, bǎ háizi xià de kū qǐlái le. Děng bànyè shí'èr diǎn de zhōngshēng yì xiǎng, wǒmen jiùyào fàng biānpào qìngzhù xīnnián le.",
-    "english": "The sound of firecrackers is very scary; it scared the child to tears. When the midnight bell rings at twelve o'clock, we will set off firecrackers to celebrate the New Year."
+    "chinese": "鞭炮的聲音很可怕，把孩子嚇得哭起來了。",
+    "pinyin": "Biānpào de shēngyīn hěn kěpà, bǎ háizi xià de kū qǐlái le.",
+    "english": "The firecrackers sounded so scary that they made the child cry."
+  },
+  "B2L14-2-24-E02": {
+    "chinese": "等半夜十二點的鐘聲一響，我們就要放鞭炮慶祝新年了。",
+    "pinyin": "Děng bànyè shí'èr diǎn de zhōngshēng yì xiǎng, wǒmen jiùyào fàng biānpào qìngzhù xīnnián le.",
+    "english": "When the bell rings at midnight, we'll set off firecrackers to celebrate the New Year."
   },
   "B2L15-1-01": {
     "chinese": "那個孩子可真勇敢！連看到蛇也不害怕。",
@@ -2600,14 +2805,24 @@
     "english": "That student is very polite; as soon as he sees the teacher, he says, \"Hello, teacher!\""
   },
   "B2L15-1-14": {
-    "chinese": "太陽每天都是從東方出來，從西方下去的。莫以凡學了中文以後，他覺得東方文化和西方文化很不一樣。",
-    "pinyin": "Tàiyáng měitiān dōu shì cóng dōngfāng chūlái, cóng xīfāng xiàqù de. Mò Yǐfán xué le Zhōngwén yǐhòu, tā juéde dōngfāng wénhuà hé xīfāng wénhuà hěn bù yíyàng.",
-    "english": "The sun rises from the east and sets in the west every day. After Yifan Mo studied Chinese, he felt that Eastern culture and Western culture are very different."
+    "chinese": "太陽每天都是從東方出來，從西方下去的。",
+    "pinyin": "Tàiyáng měitiān dōu shì cóng dōngfāng chūlái, cóng xīfāng xiàqù de.",
+    "english": "The sun rises in the east and sets in the west every day."
+  },
+  "B2L15-1-14-E02": {
+    "chinese": "莫以凡學了中文以後，他覺得東方文化和西方文化很不一樣。",
+    "pinyin": "Mò Yǐfán xué le Zhōngwén yǐhòu, tā juéde dōngfāng wénhuà hé xīfāng wénhuà hěn bù yíyàng.",
+    "english": "Since learning Chinese, Yifan Mo has felt that Eastern and Western culture are very different."
   },
   "B2L15-1-15": {
-    "chinese": "太陽每天都是從東方出來，從西方下去的。莫以凡學了中文以後，他覺得東方文化和西方文化很不一樣。",
-    "pinyin": "Tàiyáng měitiān dōu shì cóng dōngfāng chūlái, cóng xīfāng xiàqù de. Mò Yǐfán xué le Zhōngwén yǐhòu, tā juéde dōngfāng wénhuà hé xīfāng wénhuà hěn bù yíyàng.",
-    "english": "The sun rises from the east and sets in the west every day. After Yifan Mo studied Chinese, he felt that Eastern culture and Western culture are very different."
+    "chinese": "太陽每天都是從東方出來，從西方下去的。",
+    "pinyin": "Tàiyáng měitiān dōu shì cóng dōngfāng chūlái, cóng xīfāng xiàqù de.",
+    "english": "The sun rises in the east and sets in the west every day."
+  },
+  "B2L15-1-15-E02": {
+    "chinese": "莫以凡學了中文以後，他覺得東方文化和西方文化很不一樣。",
+    "pinyin": "Mò Yǐfán xué le Zhōngwén yǐhòu, tā juéde dōngfāng wénhuà hé xīfāng wénhuà hěn bù yíyàng.",
+    "english": "Since learning Chinese, Yifan Mo has felt that Eastern and Western culture are very different."
   },
   "B2L15-1-16": {
     "chinese": "在中國，大多數南方人吃飯，北方人吃麵和水餃。",
@@ -2630,9 +2845,9 @@
     "english": "Last winter the temperature in Taiwan was very low, only five degrees. It was freezing!"
   },
   "B2L15-1-20": {
-    "chinese": "昨天晚上我發燒到三十九度，那種感覺非常不舒服。",
-    "pinyin": "Zuótiān wǎnshàng wǒ fāshāo dào sānshíjiǔ dù, nàzhǒng gǎnjué fēicháng bù shūfu.",
-    "english": "Last night my fever went up to thirty-nine degrees, and that feeling was extremely unpleasant."
+    "chinese": "昨天晚上我發燒，燒到三十九度，那種感覺非常不舒服。",
+    "pinyin": "Zuótiān wǎnshàng wǒ fāshāo, shāo dào sānshíjiǔ dù, nà zhǒng gǎnjué fēicháng bù shūfu.",
+    "english": "Last night I had a fever of 39 degrees, and it felt really awful."
   },
   "B2L15-1-21": {
     "chinese": "我喜歡夏天到鄉下去住幾天，那裡比都市涼快多了。",
@@ -2710,9 +2925,14 @@
     "english": "My ideal is to find a proper full-time job and live a happy life."
   },
   "B2L15-2-11": {
-    "chinese": "為了給孩子幸福的生活，很多父母一輩子都努力地工作。王先生這輩子沒結婚，他希望下輩子會有機會。",
-    "pinyin": "Wèile gěi háizi xìngfú de shēnghuó, hěn duō fùmǔ yí bèizi dōu nǔlì de gōngzuò. Wáng xiānshēng zhè bèizi méi jiéhūn, tā xīwàng xià bèizi huì yǒu jīhuì.",
-    "english": "In order to give their children a happy life, many parents work hard their whole life. Mr. Wang hasn't married in this lifetime; he hopes he will have a chance in the next life."
+    "chinese": "為了給孩子幸福的生活，很多父母一輩子都努力地工作。",
+    "pinyin": "Wèile gěi háizi xìngfú de shēnghuó, hěn duō fùmǔ yí bèizi dōu nǔlì de gōngzuò.",
+    "english": "To give their children a happy life, many parents work hard all their lives."
+  },
+  "B2L15-2-11-E02": {
+    "chinese": "王先生這輩子沒結婚，他希望下輩子會有機會。",
+    "pinyin": "Wáng xiānshēng zhè bèizi méi jiéhūn, tā xīwàng xià bèizi huì yǒu jīhuì.",
+    "english": "Mr. Wang never married in this life; he hopes to have the chance in the next one."
   },
   "B2L15-2-12": {
     "chinese": "孔子希望君王能夠接受他的建議來管理國家。",
@@ -2725,9 +2945,14 @@
     "english": "Confucius hoped that the king could accept his advice to govern the country."
   },
   "B2L15-2-14": {
-    "chinese": "陳先生在醫院裡著急地等待小孩出生。有些人等待了一輩子，都等不到高升的機會。",
-    "pinyin": "Chén xiānshēng zài yīyuàn lǐ zhāojí de děngdài xiǎohái chūshēng. Yǒuxiē rén děngdài le yíbèizi, dōu děng búdào gāoshēng de jīhuì.",
-    "english": "Mr. Chen is anxiously waiting in the hospital for his child to be born. Some people wait their whole life and never get a chance for promotion."
+    "chinese": "陳先生在醫院裡著急地等待小孩出生。",
+    "pinyin": "Chén xiānshēng zài yīyuàn lǐ zhāojí de děngdài xiǎohái chūshēng.",
+    "english": "Mr. Chen is waiting anxiously at the hospital for his child to be born."
+  },
+  "B2L15-2-14-E02": {
+    "chinese": "有些人等待了一輩子，都等不到高升的機會。",
+    "pinyin": "Yǒuxiē rén děngdài le yíbèizi, dōu děng búdào gāoshēng de jīhuì.",
+    "english": "Some people wait all their lives and never get the chance of a promotion."
   },
   "B2L15-2-15": {
     "chinese": "任何人跟他說話，他都不聽，怎麼這麼奇怪？",
@@ -2775,9 +3000,14 @@
     "english": "This child is very smart and not stupid at all."
   },
   "B2L15-2-24": {
-    "chinese": "老闆很滿意小陳的工作表現，明年要讓他當經理呢！這次的比賽很重要，大家一定要好好地表現。",
-    "pinyin": "Lǎobǎn hěn mǎnyì Xiǎo Chén de gōngzuò biǎoxiàn, míngnián yào ràng tā dāng jīnglǐ ne! Zhè cì de bǐsài hěn zhòngyào, dàjiā yídìng yào hǎohǎo de biǎoxiàn.",
-    "english": "The boss is very pleased with Xiao Chen's work performance and will make him manager next year! This competition is very important, so everyone must perform well."
+    "chinese": "老闆很滿意小陳的工作表現，明年要讓他當經理呢！",
+    "pinyin": "Lǎobǎn hěn mǎnyì Xiǎo Chén de gōngzuò biǎoxiàn, míngnián yào ràng tā dāng jīnglǐ ne!",
+    "english": "The boss is very pleased with Xiao Chen's work and will make him manager next year!"
+  },
+  "B2L15-2-24-E02": {
+    "chinese": "這次的比賽很重要，大家一定要好好地表現。",
+    "pinyin": "Zhè cì de bǐsài hěn zhòngyào, dàjiā yídìng yào hǎohǎo de biǎoxiàn.",
+    "english": "This competition is very important; everyone must do their best."
   },
   "B2L15-2-25": {
     "chinese": "因為每天跟台灣人練習說話，莫以凡的中文程度越來越好了。",
@@ -2965,9 +3195,14 @@
     "english": "Professor Zhang's teaching style is very lively, so many students want to take his class."
   },
   "B2L16-2-16": {
-    "chinese": "金小姐從來不請客，沒想到今天很大方，請所有的同事吃披薩呢！張先生的個性活潑大方，難怪有很多朋友。",
-    "pinyin": "Jīn xiǎojiě cóngláibù qǐngkè, méixiǎngdào jīntiān hěn dàfāng, qǐng suǒyǒu de tóngshì chī pīsà ne! Zhāng xiānshēng de gèxìng huópō dàfāng, nánguài yǒu hěn duō péngyǒu.",
-    "english": "Miss Jin never treats anyone, so it is surprising that today she was generous and treated all her colleagues to pizza! Mr. Zhang has a lively, natural and poised personality, no wonder he has many friends."
+    "chinese": "金小姐從來不請客，沒想到今天很大方，請所有的同事吃披薩呢！",
+    "pinyin": "Jīn xiǎojiě cóngláibù qǐngkè, méixiǎngdào jīntiān hěn dàfāng, qǐng suǒyǒu de tóngshì chī pīsà ne!",
+    "english": "Miss Jin never treats anyone, but today, to our surprise, she was generous and bought pizza for all her colleagues!"
+  },
+  "B2L16-2-16-E02": {
+    "chinese": "張先生的個性活潑大方，難怪有很多朋友。",
+    "pinyin": "Zhāng xiānshēng de gèxìng huópō dàfāng, nánguài yǒu hěn duō péngyǒu.",
+    "english": "Mr. Zhang is lively and at ease with people; no wonder he has many friends."
   },
   "B2L16-2-17": {
     "chinese": "我哥哥很喜歡說笑話，跟他在一起很開心。",
@@ -3083,5 +3318,10 @@
     "chinese": "這家商店的 3C 產品平常不打折，只有今天打九折。",
     "pinyin": "Zhè jiā shāngdiàn de 3C chǎnpǐn píngcháng bù dǎzhé, zhǐyǒu jīntiān dǎ jiǔzhé.",
     "english": "This store's 3C products are normally not discounted; only today they are 10% off."
+  },
+  "B2L05-1-12": {
+    "chinese": "雨停了，我們可以去公園野餐了。",
+    "pinyin": "Yǔ tíng le, wǒmen kěyǐ qù gōngyuán yěcān le.",
+    "english": "The rain has stopped; we can go for a picnic in the park now."
   }
 }

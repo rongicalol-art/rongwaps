@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "9b9b16ebbe7b242c",
-  "generatedAt": "2026-12-25T10:55:28.477Z",
+  "version": "07657e3317b84e74",
+  "generatedAt": "2026-12-25T12:26:39.219Z",
   "totalCount": 112,
   "books": [
     {
@@ -15,15 +15,15 @@
       "bookId": 2,
       "count": 32,
       "path": "/data/readings/book-2.json",
-      "sha256": "6380617db180acdb6b084ecb8b41f8934fea67f6291dc787827d5e4bba752078",
-      "bytes": 294405
+      "sha256": "80bd2770fa7293ee101b258c6315e7c20546f98577a88eb02a8c89ce12cc8b11",
+      "bytes": 294626
     },
     {
       "bookId": 3,
       "count": 32,
       "path": "/data/readings/book-3.json",
-      "sha256": "9b9b16ebbe7b242c77ae3ba1aa2a3331da7447abd6b1b7ce195b0e73e376de96",
-      "bytes": 345764
+      "sha256": "07657e3317b84e7478debc834e8a86365a2d0b0302869bddad7b8c336e2bdc58",
+      "bytes": 345783
     }
   ]
 }
