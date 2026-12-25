@@ -980,7 +980,7 @@ if (args.includes('--vocab-examples')) {
     const lesson = Number(id.match(/^B\dL(\d+)/)?.[1]);
     if (ONLY_LESSON && lesson !== ONLY_LESSON) continue;
     // The card's own word stays one block, so it reads exactly as the card.
-    const whole = (wordOf.get(id) ?? []).filter((form) => example.chinese.includes(form));
+    const whole = (wordOf.get(id.replace(/-E\d\d$/, '')) ?? []).filter((form) => example.chinese.includes(form));
     // Cards keep both turns on one line ("A:… B:…"); the builder reads a label only at the start of a line.
     const turns = example.chinese.replace(/\s+(?=[A-D][:：])/g, '\n');
     const built = build(turns, example.pinyin ?? '', '', id, { whole, single: new Set() });

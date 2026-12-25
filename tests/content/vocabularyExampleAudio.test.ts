@@ -61,7 +61,8 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     const packedItems = new Map(pack.items.map((item) => [item.id, item]));
     expectedCount += Object.keys(source).length;
 
-    for (const [sourceCardId, sourceExample] of Object.entries(source)) {
+    for (const [sourceId, sourceExample] of Object.entries(source)) {
+      const sourceCardId = sourceId.replace(/-E02$/, ''); // a card's second sentence
       const sentenceKey = `${sourceCardId}:${hanOnly(sourceExample.chinese)}`;
       const matches = Object.values(audioManifest.examples).filter((entry) => (
         `${entry.sourceCardId}:${hanOnly(entry.traditional)}` === sentenceKey
@@ -106,13 +107,15 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
 
       const packed = packedItems.get(sourceCardId);
       assert.ok(packed, `${sourceCardId} appears in Book ${bookId} vocabulary pack`);
-      const packedExamples = typeof packed.examples === 'string' ? JSON.parse(packed.examples) as Array<{ audio?: SentenceAudio }> : [];
-      assert.equal(packedExamples.length, 1, `${sourceCardId} has one packed vocabulary example`);
+      const packedExamples = typeof packed.examples === 'string' ? JSON.parse(packed.examples) as Array<{ chinese: string; audio?: SentenceAudio }> : [];
+      assert.equal(packedExamples.length, `${sourceCardId}-E02` in source ? 2 : 1, `${sourceCardId} has its authored sentences and no more`);
+      const packedExample = packedExamples[sourceId === sourceCardId ? 0 : 1];
+      assert.equal(packedExample.chinese, sourceExample.chinese, `${sourceId} is packed in order`);
       if (!entry.audio && (bookId <= 2 || (bookId === 3 && entry.lessonId <= 5))) {
         // The book's own recording first; Books 1–2 and Book 3 L1–5 fall back to our studio recording only without one.
-        assert.notEqual(packedExamples[0].audio?.voice, 'book', `${sourceCardId} has no book clip to pack`);
+        assert.notEqual(packedExample.audio?.voice, 'book', `${sourceId} has no book clip to pack`);
       } else {
-        assert.deepEqual(packedExamples[0].audio, entry.audio || undefined, `${sourceCardId} packed audio matches source manifest`);
+        assert.deepEqual(packedExample.audio, entry.audio || undefined, `${sourceId} packed audio matches source manifest`);
       }
     }
   }
@@ -147,7 +150,7 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     }
   }
 
-  assert.equal(expectedCount, 1964, 'primary vocabulary source corpus size');
+  assert.equal(expectedCount, 2012, 'authored vocabulary sentences, second ones included');
   assert.equal(
     Object.keys(audioManifest.examples).length,
     expectedCount + extraCourseExamples.length,
