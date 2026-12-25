@@ -91,7 +91,7 @@ export function ChatList() {
       <Row onOpen={() => open('class')} fresh={classUnread > 0}
         face={<GroupFace lines={lines} />}
         name="Everyone"
-        line={last ? <><span className="font-black">{last.u === me ? 'You' : last.n}:</span> <span className="font-chinese">{last.t}</span></> : 'Say hi to everyone'}
+        line={last ? <><span className="font-black">{last.u === me ? 'You' : last.n}:</span> <span translate="no" className="font-chinese">{last.t}</span></> : 'Say hi to everyone'}
         side={<>{last && <span>{listTime(last.ts)}</span>}{classUnread > 0 && <UnreadBadge count={classUnread} />}</>} />
       {requests.length > 0 && <h3 className="pb-1 pt-4 text-xs font-black text-ui-muted-strong">Friend requests</h3>}
       {requests.map(person => (
@@ -108,7 +108,7 @@ export function ChatList() {
         const unread = row.unread;
         return <Row key={row.u} onOpen={() => open(row.u)} fresh={unread > 0}
           face={face({ ...person, i: photo(row.u) }, online.has(row.u))} name={person.n}
-          line={<span className="font-chinese">{row.lastFrom === row.u ? '' : 'You: '}{row.last}</span>}
+          line={<span className="font-chinese">{row.lastFrom === row.u ? '' : 'You: '}<span translate="no">{row.last}</span></span>}
           side={<><span>{listTime(row.at)}</span>{unread > 0 && <UnreadBadge count={unread} />}</>} />;
       })}
       {quiet.map(person => <Row key={person.u} onOpen={() => open(person.u)} face={face({ ...person, i: photo(person.u) }, online.has(person.u))} name={person.n} line={status(person.u)} />)}

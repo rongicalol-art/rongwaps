@@ -3,6 +3,7 @@ import { useReducedMotion } from 'motion/react';
 import type { LottieRefCurrentProps } from 'lottie-react';
 import { ActionButton, AppIcon, LottiePlayer, PlayfulNavIcon, type AppIconName } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
+import { say } from '../../../utils/interfaceText';
 import { localDay, streakMomentDue } from '../../../utils/srs/profileStats';
 import { studyTimes } from '../../../utils/srs/studyDays';
 import type { Flashcard } from '../../../data/flashcards';
@@ -104,7 +105,7 @@ export function SessionComplete({ headline: customHeadline, words, pct, pctLabel
   const isPerfect = pct >= 100;
   const total = words.length;
   const chips = words.slice(0, MAX_CHIPS);
-  const headline = customHeadline ? [customHeadline] : isPerfect ? ['Perfect', 'session!'] : ['Session', 'complete!'];
+  const headline = customHeadline ? [customHeadline] : say(isPerfect ? 'Perfect session!' : 'Session complete!').split(' ');
   const [wordsShown, setWordsShown] = useState(reduceMotion ? total : 0);
   const [pctShown, setPctShown] = useState(reduceMotion ? pct : 0);
   const [secondsShown, setSecondsShown] = useState(reduceMotion ? seconds : 0);

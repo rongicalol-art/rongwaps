@@ -6,6 +6,7 @@ import { challengeLesson, challengePath, newChallengeCode, type ChallengeLink } 
 import { parseSelection, type RaceSelection } from '../../../shared/quizRace';
 import type { Flashcard } from '../../data/flashcards';
 import type { QuizTypeId } from '../../utils/vocabulary/quizDirector';
+import { say } from '../../utils/interfaceText';
 
 /**
  * Challenge links: the sender shares a finished lesson quiz from Session complete; a classmate opens the link,
@@ -61,7 +62,7 @@ export async function shareChallenge({ selection, correct, total, run }: Challen
   let shared = true;
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'Can you beat my score?', url });
+      await navigator.share({ title: say('Can you beat my score?'), url });
     } catch (error) {
       // Closing the share sheet is not a failure; a browser that refuses to share copies instead.
       shared = !(error instanceof DOMException && error.name === 'AbortError') && await copy(url);

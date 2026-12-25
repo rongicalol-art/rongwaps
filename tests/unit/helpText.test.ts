@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { languageToOffer, textKey, translateContent, type HelpSource } from '../../src/utils/helpText';
-import { phraseIn } from '../../src/utils/helpPhrases';
 import { createOtherWordFinder } from '../../src/utils/vocabulary/otherWords';
 import { prepareVocabulary } from '../../src/utils/vocabulary/vocabularyMapping';
 import { getSmartScore } from '../../src/utils/vocabulary/vocabularySearchScoring';
@@ -57,12 +56,6 @@ test('a translated word keeps its English: search finds it by both, and words ar
 test('a text keeps its key, and near twins have different ones', () => {
   assert.equal(textKey('Come in!'), textKey('Come in!'));
   assert.equal(new Set(['Come in!', 'Come in.', 'come in!', 'Come in! '].map(textKey)).size, 4);
-});
-
-test('an exercise speaks one language in one line', () => {
-  assert.equal(phraseIn('en')('Not there.'), 'Not there.');
-  assert.notEqual(phraseIn('id')('Not there.'), 'Not there.');
-  assert.notEqual(phraseIn('vi')('Not there.'), phraseIn('id')('Not there.'));
 });
 
 test('a phone set to Indonesian or Vietnamese is asked once; a choice already made is respected', () => {

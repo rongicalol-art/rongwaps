@@ -333,6 +333,7 @@ function MessageThread({ chat, ready, candidates, place = 'chat', everyone = fal
                         {mine ? time : face}
                         <button
                           type="button"
+                          translate="no"
                           onClick={() => setOpen(isOpen ? null : line.id)}
                           className={`min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere] text-left focus-ring font-chinese ${emoji ? 'px-0.5 text-4xl leading-tight' : `rounded-control ${tuck} border-2 border-b-4 px-3.5 py-1.5 text-base font-semibold leading-snug ${mine ? 'border-brand-primary-edge bg-brand-primary text-brand-on-primary' : 'border-ui-border bg-ui-surface text-ui-ink-strong'}`} ${targetLine?.id === line.id || flash === line.id ? 'rounded-control outline-2 outline-offset-2 outline-brand-primary' : 'outline-none'}`}
                         >

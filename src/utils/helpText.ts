@@ -41,7 +41,7 @@ export function textKey(text: string): string {
 }
 
 /** Fields that hold English a learner reads (a pattern or a title may mix it with Chinese). Ids, kinds, Chinese and pinyin are never touched. */
-const TEXT_FIELDS = new Set(['english', 'title', 'titleEnglish', 'titleTraditional', 'titleSimplified', 'pattern', 'prompt', 'note', 'why', 'hint', 'successNote', 'fallbackRepair']);
+const TEXT_FIELDS = new Set(['english', 'title', 'titleEnglish', 'titleTraditional', 'titleSimplified', 'setting', 'pattern', 'prompt', 'note', 'why', 'hint', 'successNote', 'fallbackRepair']);
 /** Lists of such texts. */
 const LIST_FIELDS = new Set(['summary', 'patternColumns']);
 const TITLE_PARTS = ' · ';
