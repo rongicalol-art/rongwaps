@@ -379,21 +379,24 @@
                 "type": "slot",
                 "id": "s1",
                 "answers": [
-                  "一"
+                  "一",
+                  "位子"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s2",
                 "answers": [
-                  "個"
+                  "個",
+                  "一"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s3",
                 "answers": [
-                  "位子"
+                  "位子",
+                  "個"
                 ]
               },
               {
@@ -468,6 +471,14 @@
           "pinyin": "Nà jiā cāntīng kèmǎn le, yí ge wèizi yě méiyǒu.",
           "english": "That restaurant is full; there isn't even one seat."
         },
+        "alternatives": [
+          {
+            "traditional": "那家餐廳客滿了，位子一個也沒有。",
+            "simplified": "那家餐厅客满了，位子一个也没有。",
+            "pinyin": "Nà jiā cāntīng kèmǎn le, wèizi yí ge yě méiyǒu.",
+            "english": "That restaurant is full; there isn't even one seat."
+          }
+        ],
         "free": true
       },
       {
@@ -486,21 +497,24 @@
                 "type": "slot",
                 "id": "s1",
                 "answers": [
-                  "一"
+                  "一",
+                  "便利商店"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s2",
                 "answers": [
-                  "家"
+                  "家",
+                  "一"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s3",
                 "answers": [
-                  "便利商店"
+                  "便利商店",
+                  "家"
                 ]
               },
               {
@@ -575,6 +589,14 @@
           "pinyin": "Zhù zài zhèlǐ zhēn bù fāngbiàn, yì jiā biànlì shāngdiàn dōu méiyǒu.",
           "english": "Living here is really inconvenient; there isn't even one convenience store."
         },
+        "alternatives": [
+          {
+            "traditional": "住在這裡真不方便，便利商店一家都沒有。",
+            "simplified": "住在这里真不方便，便利商店一家都没有。",
+            "pinyin": "Zhù zài zhèlǐ zhēn bù fāngbiàn, biànlì shāngdiàn yì jiā dōu méiyǒu.",
+            "english": "Living here is really inconvenient; there isn't even one convenience store."
+          }
+        ],
         "free": true
       },
       {
@@ -702,21 +724,24 @@
                 "type": "slot",
                 "id": "s1",
                 "answers": [
-                  "一"
+                  "一",
+                  "桌子"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s2",
                 "answers": [
-                  "張"
+                  "張",
+                  "一"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s3",
                 "answers": [
-                  "桌子"
+                  "桌子",
+                  "張"
                 ]
               },
               {
@@ -778,6 +803,14 @@
           "pinyin": "Nà dòng gōngyù de fángzū hěn piányí, kěshì lǐmiàn méiyǒu jiājù, yì zhāng zhuōzi yě méiyǒu.",
           "english": "The rent for that apartment is cheap, but there is no furniture inside, not even one table."
         },
+        "alternatives": [
+          {
+            "traditional": "那棟公寓的房租很便宜，可是裡面沒有家具，桌子一張也沒有。",
+            "simplified": "那栋公寓的房租很便宜，可是里面没有家具，桌子一张也没有。",
+            "pinyin": "Nà dòng gōngyù de fángzū hěn piányí, kěshì lǐmiàn méiyǒu jiājù, zhuōzi yì zhāng yě méiyǒu.",
+            "english": "The rent for that apartment is cheap, but there is no furniture inside, not even one table."
+          }
+        ],
         "free": true
       }
     ]
@@ -1249,7 +1282,7 @@
             "mark": [
               "我"
             ],
-            "note": "The doctor is the one who allows it, and the patient is the one who goes home: 讓你."
+            "note": "There is no room for 我 here. After 等…, the result starts with 就: 就讓你回家."
           },
           {
             "placed": [
@@ -2891,7 +2924,7 @@
             "mark": [
               "在"
             ],
-            "note": "在 marks a place or something going on right now. Using the time while you are young is 趁年輕."
+            "note": "在 would need 的時候 (在年輕的時候). Making use of the time while you are young is 趁年輕."
           }
         ],
         "fallbackRepair": "趁 before the chance (年輕), then 多 before what to do more of.",

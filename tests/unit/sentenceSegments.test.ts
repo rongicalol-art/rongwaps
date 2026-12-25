@@ -27,3 +27,27 @@ test('traditional and simplified compounds use the same validation rules', () =>
     assert.deepEqual(result.map(part => part.segment), ['也', '把', word]);
   }
 });
+
+test('a borrowed single character never cuts a longer word, but counts in its own sentence', () => {
+  const words = (text: string, authored: string[]) => sentenceSegments(text, authored).filter((part) => part.isWordLike).map((part) => part.segment);
+  // An exercise line borrows the words of the page's examples: 在 and 們 are among them.
+  const borrowed = words('我現在要出去。', ['房間', '在', '我', '出去']);
+  assert.ok(borrowed.includes('現在'), borrowed.join('|'));
+  assert.ok(borrowed.includes('出去'));
+  // The example itself: the words spell it, so 我 + 去 stays two words (我去 is slang in the dictionary).
+  assert.deepEqual(words('我去夜市。', ['我', '去', '夜市']), ['我', '去', '夜市']);
+});
+
+test('pairs the dictionary would misread are cut the way the sentence means', () => {
+  const words = (text: string) => sentenceSegments(text).filter((part) => part.isWordLike).map((part) => part.segment).join('|');
+  assert.match(words('你得先寫功課，才能看電視。'), /才\|能/);
+  assert.match(words('今天幾月幾號？'), /幾\|號$/);
+  assert.match(words('我不知道。'), /不\|知道/);
+  assert.match(words('他等了十分鐘。'), /十\|分鐘/);
+  assert.match(words('他们都会来。'), /都\|会/);
+  assert.match(words('他們是一家人。'), /一家人/);
+  const text = '我去等了三十分鐘，才能進去。';
+  const parts = sentenceSegments(text);
+  assert.equal(parts.map((part) => part.segment).join(''), text);
+  for (const part of parts) assert.equal(text.slice(part.index, part.index + part.segment.length), part.segment);
+});

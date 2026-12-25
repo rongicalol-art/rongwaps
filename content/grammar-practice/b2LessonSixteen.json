@@ -705,7 +705,7 @@
             "mark": [
               "嗎"
             ],
-            "note": "After 得看 the open question uses a question word (什麼), not 嗎."
+            "note": "The open question here already has 什麼, so it takes no 嗎."
           },
           {
             "placed": [
@@ -1922,27 +1922,23 @@
             "pinyin": "cái"
           },
           {
-            "traditional": "就",
-            "pinyin": "jiù"
+            "traditional": "只要",
+            "pinyin": "zhǐyào"
           },
           {
             "traditional": "只好",
             "pinyin": "zhǐhǎo"
-          },
-          {
-            "traditional": "都",
-            "pinyin": "dōu"
           }
         ],
         "repairs": [
           {
             "placed": [
-              "就"
+              "只要"
             ],
             "mark": [
-              "就"
+              "只要"
             ],
-            "note": "只有 names the one condition, and its result takes 才, not 就."
+            "note": "只要 means \"as long as\" and goes with 就. The one time B goes back is 只有…才…."
           },
           {
             "placed": [
@@ -1952,15 +1948,6 @@
               "只好"
             ],
             "note": "只好 means having no other choice. Naming the one time B goes is 只有."
-          },
-          {
-            "placed": [
-              "都"
-            ],
-            "mark": [
-              "都"
-            ],
-            "note": "B goes at one time only, so the result takes 才, not 都."
           }
         ],
         "fallbackRepair": "只有 before the one condition, 才 before the result.",

@@ -1204,14 +1204,16 @@
                 "id": "s2",
                 "answers": [
                   "到底",
-                  "她"
+                  "她",
+                  "唱得"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s3",
                 "answers": [
-                  "唱得"
+                  "唱得",
+                  "到底"
                 ]
               },
               {
@@ -1272,7 +1274,7 @@
             "mark": [
               "很好"
             ],
-            "note": "Nobody has heard her, so they do not know. After 不知道 comes a question: 好不好."
+            "note": "Nobody has heard her sing, so nobody knows. 到底 needs a question after it: 好不好."
           }
         ],
         "fallbackRepair": "到底 before the verb, and a choice question after it: 到底唱得好不好.",
@@ -1288,6 +1290,12 @@
             "simplified": "听说高小姐歌唱得很好，可是谁都没听过，我们都不知道到底她唱得好不好。",
             "pinyin": "Tīngshuō Gāo xiǎojiě gē chàng de hěn hǎo, kěshì shéi dōu méi tīng guò, wǒmen dōu bù zhīdào dàodǐ tā chàng de hǎo bù hǎo.",
             "english": "I hear Miss Gao sings very well, but nobody has heard her; none of us knows whether she really sings well or not."
+          },
+          {
+            "traditional": "聽說高小姐歌唱得很好，可是誰都沒聽過，我們都不知道她唱得到底好不好。",
+            "simplified": "听说高小姐歌唱得很好，可是谁都没听过，我们都不知道她唱得到底好不好。",
+            "pinyin": "Tīngshuō Gāo xiǎojiě gē chàng de hěn hǎo, kěshì shéi dōu méi tīng guò, wǒmen dōu bù zhīdào tā chàng de dàodǐ hǎo bù hǎo.",
+            "english": "I hear Miss Gao sings very well, but nobody has heard her, so none of us know whether she can actually sing well or not."
           }
         ],
         "free": true

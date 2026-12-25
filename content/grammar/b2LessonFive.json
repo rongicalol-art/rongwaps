@@ -46,7 +46,7 @@
           "text": {
             "traditional": "這個社區好大啊！比我住的大多了。",
             "simplified": "这个社区好大啊！比我住的大多了。",
-            "pinyin": "Zhège shèqū hǎo dà a! Bǐ wǒ zhù de dàduō le.",
+            "pinyin": "Zhège shèqū hǎo dà a! Bǐ wǒ zhù de dà duō le.",
             "english": "This complex is huge! It’s much bigger than the one I live in."
           }
         },
@@ -127,7 +127,7 @@
             "traditional": "歡迎，歡迎。這裡環境很好，還有兩座球場和游泳池。有一個校友也住在這個社區，我常跟他一起打網球呢！",
             "simplified": "欢迎，欢迎。这里环境很好，还有两座球场和游泳池。有一个校友也住在这个社区，我常跟他一起打网球呢！",
             "pinyin": "Huānyíng, huānyíng. Zhèlǐ huánjìng hěn hǎo, háiyǒu liǎng zuò qiúchǎng hé yóuyǒngchí. Yǒu yíge xiàoyǒu yě zhù zài zhège shèqū, wǒ cháng gēn tā yìqǐ dǎ wǎngqiú ne!",
-            "english": "Welcome, welcome. The environment here is good, and there are also two playgrounds and a swimming pool. There’s an alumnus that lives in this community, too. I often play tennis with him!"
+            "english": "Welcome, welcome. The environment here is good, and there are also two ball courts and a swimming pool. There’s an alumnus that lives in this community, too. I often play tennis with him!"
           }
         },
         {
@@ -403,7 +403,7 @@
                       "id": "b2l05g1-s2-r3-c1w1",
                       "traditional": "你那件漂亮的衣服",
                       "simplified": "你那件漂亮的衣服",
-                      "pinyin": "nǐ nà jiàn piàoliang de yīfu",
+                      "pinyin": "nǐ nà jiàn piàoliàng de yīfu",
                       "meaning": "that pretty outfit of yours"
                     }
                   ],
@@ -1249,6 +1249,13 @@
                   "traditional": "時間",
                   "simplified": "时间",
                   "pinyin": "shíjiān",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g2-r2-c3-w6",
+                  "traditional": "了",
+                  "simplified": "了",
+                  "pinyin": "le",
                   "meaning": ""
                 }
               ]
@@ -2534,13 +2541,20 @@
               [
                 {
                   "id": "b2l05g4-r1-c2-w1",
+                  "traditional": "有時候",
+                  "simplified": "有时候",
+                  "pinyin": "yǒushíhòu",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g4-r1-c2-w2",
                   "traditional": "吃",
                   "simplified": "吃",
                   "pinyin": "chī",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r1-c2-w2",
+                  "id": "b2l05g4-r1-c2-w3",
                   "traditional": "雞排",
                   "simplified": "鸡排",
                   "pinyin": "jīpái",
@@ -2550,20 +2564,27 @@
               [
                 {
                   "id": "b2l05g4-r1-c3-w1",
+                  "traditional": "有時候",
+                  "simplified": "有时候",
+                  "pinyin": "yǒushíhòu",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g4-r1-c3-w2",
                   "traditional": "吃",
                   "simplified": "吃",
                   "pinyin": "chī",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r1-c3-w2",
+                  "id": "b2l05g4-r1-c3-w3",
                   "traditional": "烤",
                   "simplified": "烤",
                   "pinyin": "kǎo",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r1-c3-w3",
+                  "id": "b2l05g4-r1-c3-w4",
                   "traditional": "魷魚",
                   "simplified": "鱿鱼",
                   "pinyin": "yóuyú",
@@ -2587,13 +2608,20 @@
               [
                 {
                   "id": "b2l05g4-r2-c2-w1",
+                  "traditional": "有時候",
+                  "simplified": "有时候",
+                  "pinyin": "yǒushíhòu",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g4-r2-c2-w2",
                   "traditional": "去",
                   "simplified": "去",
                   "pinyin": "qù",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r2-c2-w2",
+                  "id": "b2l05g4-r2-c2-w3",
                   "traditional": "旅行",
                   "simplified": "旅行",
                   "pinyin": "lǚxíng",
@@ -2603,13 +2631,20 @@
               [
                 {
                   "id": "b2l05g4-r2-c3-w1",
+                  "traditional": "有時候",
+                  "simplified": "有时候",
+                  "pinyin": "yǒushíhòu",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g4-r2-c3-w2",
                   "traditional": "在家",
                   "simplified": "在家",
                   "pinyin": "zài jiā",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r2-c3-w2",
+                  "id": "b2l05g4-r2-c3-w3",
                   "traditional": "休息",
                   "simplified": "休息",
                   "pinyin": "xiūxí",
@@ -2633,27 +2668,34 @@
               [
                 {
                   "id": "b2l05g4-r3-c2-w1",
+                  "traditional": "有時候",
+                  "simplified": "有时候",
+                  "pinyin": "yǒushíhòu",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g4-r3-c2-w2",
                   "traditional": "去",
                   "simplified": "去",
                   "pinyin": "qù",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r3-c2-w2",
+                  "id": "b2l05g4-r3-c2-w3",
                   "traditional": "圖書館",
                   "simplified": "图书馆",
                   "pinyin": "túshūguǎn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r3-c2-w3",
+                  "id": "b2l05g4-r3-c2-w4",
                   "traditional": "看",
                   "simplified": "看",
                   "pinyin": "kàn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r3-c2-w4",
+                  "id": "b2l05g4-r3-c2-w5",
                   "traditional": "書",
                   "simplified": "书",
                   "pinyin": "shū",
@@ -2663,20 +2705,27 @@
               [
                 {
                   "id": "b2l05g4-r3-c3-w1",
+                  "traditional": "有時候",
+                  "simplified": "有时候",
+                  "pinyin": "yǒushíhòu",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g4-r3-c3-w2",
                   "traditional": "回家",
                   "simplified": "回家",
                   "pinyin": "huí jiā",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r3-c3-w2",
+                  "id": "b2l05g4-r3-c3-w3",
                   "traditional": "寫",
                   "simplified": "写",
                   "pinyin": "xiě",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g4-r3-c3-w3",
+                  "id": "b2l05g4-r3-c3-w4",
                   "traditional": "功課",
                   "simplified": "功课",
                   "pinyin": "gōngkè",
@@ -3650,20 +3699,27 @@
               [
                 {
                   "id": "b2l05g6-r1-c1-w1",
+                  "traditional": "還好",
+                  "simplified": "还好",
+                  "pinyin": "háihǎo",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g6-r1-c1-w2",
                   "traditional": "今天",
                   "simplified": "今天",
                   "pinyin": "jīntiān",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g6-r1-c1-w2",
+                  "id": "b2l05g6-r1-c1-w3",
                   "traditional": "沒",
                   "simplified": "没",
                   "pinyin": "méi",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g6-r1-c1-w3",
+                  "id": "b2l05g6-r1-c1-w4",
                   "traditional": "下雨",
                   "simplified": "下雨",
                   "pinyin": "xiàyǔ",
@@ -3724,27 +3780,34 @@
               [
                 {
                   "id": "b2l05g6-r2-c1-w1",
+                  "traditional": "還好",
+                  "simplified": "还好",
+                  "pinyin": "háihǎo",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g6-r2-c1-w2",
                   "traditional": "我",
                   "simplified": "我",
                   "pinyin": "wǒ",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g6-r2-c1-w2",
+                  "id": "b2l05g6-r2-c1-w3",
                   "traditional": "帶",
                   "simplified": "带",
                   "pinyin": "dài",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g6-r2-c1-w3",
+                  "id": "b2l05g6-r2-c1-w4",
                   "traditional": "了",
                   "simplified": "了",
                   "pinyin": "le",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g6-r2-c1-w4",
+                  "id": "b2l05g6-r2-c1-w5",
                   "traditional": "錢",
                   "simplified": "钱",
                   "pinyin": "qián",
@@ -3812,34 +3875,41 @@
               [
                 {
                   "id": "b2l05g6-r3-c1-w1",
+                  "traditional": "還好",
+                  "simplified": "还好",
+                  "pinyin": "háihǎo",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l05g6-r3-c1-w2",
                   "traditional": "我",
                   "simplified": "我",
                   "pinyin": "wǒ",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g6-r3-c1-w2",
+                  "id": "b2l05g6-r3-c1-w3",
                   "traditional": "的",
                   "simplified": "的",
                   "pinyin": "de",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g6-r3-c1-w3",
+                  "id": "b2l05g6-r3-c1-w4",
                   "traditional": "期中考",
                   "simplified": "期中考",
                   "pinyin": "qízhōngkǎo",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g6-r3-c1-w4",
+                  "id": "b2l05g6-r3-c1-w5",
                   "traditional": "成績",
                   "simplified": "成绩",
                   "pinyin": "chéngjī",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l05g6-r3-c1-w5",
+                  "id": "b2l05g6-r3-c1-w6",
                   "traditional": "不錯",
                   "simplified": "不错",
                   "pinyin": "búcuò",

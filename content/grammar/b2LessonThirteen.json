@@ -2035,7 +2035,7 @@
             "traditional": "你的意思是，帶著筆電出門很麻煩，不如買平板？",
             "simplified": "你的意思是，带着笔电出门很麻烦，不如买平板？",
             "pinyin": "Nǐ de yìsi shì, dài zhe bǐdiàn chūmén hěn máfán, bùrú mǎi píngbǎn?",
-            "english": "You mean it is very troublesome to go out with a laptop, and it is better to buy a laptop, right?"
+            "english": "You mean it is very troublesome to go out with a laptop, and it is better to buy a tablet, right?"
           }
         },
         {
@@ -2105,7 +2105,7 @@
             "traditional": "請等一下！除了傳真機，我們的產品這個禮拜都打八五折，還有「滿三萬送三千」的活動。",
             "simplified": "请等一下！除了传真机，我们的产品这个礼拜都打八五折，还有「满三万送三千」的活动。",
             "pinyin": "Qǐng děng yíxià! Chúle chuánzhēnjī, wǒmen de chǎnpǐn zhège lǐbài dōu dǎ bāwǔ zhé, háiyǒu “mǎn sānwàn sòng sānqiān” de huódòng.",
-            "english": "Please wait a moment! In addition to fax machines, our products are 15% off this week. We are also having a sales promotion, which is “3,000-dollar cash rebate on every 30,000-dollar purchase”."
+            "english": "Please wait a moment! Except for fax machines, all our products are 15% off this week. We are also having a sales promotion, which is “3,000-dollar cash rebate on every 30,000-dollar purchase”."
           }
         },
         {
@@ -2669,7 +2669,7 @@
         "bookPage": 302,
         "bookPageAvailable": true,
         "audioReference": "13-3",
-        "pattern": "差（一）點兒 + verb phrase (+ 就 + result)",
+        "pattern": "Subject + 差（一）點兒 (+ 就) + Verb phrase",
         "patternColumns": [
           "Subject",
           "差（一）點兒",
@@ -3778,8 +3778,8 @@
           "text": {
             "traditional": "我在台灣沒買過 3C 產品，所以買電腦以前，我看了好幾本電腦雜誌，也問了有經驗的朋友。朋友說他總是先上網打聽哪家店比較好、哪家店打折，或是哪家店的店員比較客氣。我覺得他說得很有道理，所以前兩天我也先上網找了一家不錯的商店。",
             "simplified": "我在台湾没买过 3C 产品，所以买电脑以前，我看了好几本电脑杂志，也问了有经验的朋友。朋友说他总是先上网打听哪家店比较好、哪家店打折，或是哪家店的店员比较客气。我觉得他说得很有道理，所以前两天我也先上网找了一家不错的商店。",
-            "pinyin": "Wǒ zài Táiwān méi mǎi guò 3C chǎnpǐn, suǒyǐ mǎi diànnǎo yǐqián, wǒ kàn le hǎojǐ běn diànnǎo zázhì, yě wèn le yǒu jīngyàn de péngyǒu. Péngyǒu shuō tā zǒngshì xiān shàngwǎng dǎtīng nǎ jiā diàn bǐjiào hǎo, nǎ jiā diàn dǎzhé, huòshì nǎ jiā diàn de diànyuán bǐjiào kèqì. Wǒ juéde tā shuō de hěn yǒudàolǐ, suǒyǐ qián liǎng tiān wǒ yě xiān shàngwǎng zhǎo le yìjiā búcuò de shāngdiàn.",
-            "english": "I had never bought any electronic product in Taiwan before, so I read several computer magazines and asked an experienced friend before buying a computer. A friend told me that he would first inquire on the Internet about which store is better, which store gives discounts, or in which store the clerks are more polite. I thought that what he said made sense, so in the past two days, I also searched for a store on the Internet."
+            "pinyin": "Wǒ zài Táiwān méi mǎi guò 3C chǎnpǐn, suǒyǐ mǎi diànnǎo yǐqián, wǒ kàn le hǎojǐ běn diànnǎo zázhì, yě wèn le yǒu jīngyàn de péngyǒu. Péngyǒu shuō tā zǒngshì xiān shàngwǎng dǎtīng nǎ jiā diàn bǐjiào hǎo, nǎ jiā diàn dǎzhé, huòshì nǎ jiā diàn de diànyuán bǐjiào kèqì. Wǒ juéde tā shuō de hěn yǒudàolǐ, suǒyǐ qián liǎng tiān wǒ yě xiān shàngwǎng zhǎo le yì jiā búcuò de shāngdiàn.",
+            "english": "I had never bought any electronic product in Taiwan before, so I read several computer magazines and asked an experienced friend before buying a computer. A friend told me that he would first inquire on the Internet about which store is better, which store gives discounts, or in which store the clerks are more polite. I thought that what he said made sense, so a couple of days ago I also went online first and found a good store."
           }
         },
         {
@@ -3788,7 +3788,7 @@
           "text": {
             "traditional": "那家店在光華商場，昨天我一下課就去那裡看看。本來我想買平板，但是店員認為大學生用筆電比較方便，而且跟平板比起來，筆電還是比較好用的。",
             "simplified": "那家店在光华商场，昨天我一下课就去那里看看。本来我想买平板，但是店员认为大学生用笔电比较方便，而且跟平板比起来，笔电还是比较好用的。",
-            "pinyin": "Nà jiā diàn zài Guānghuá Shāngchǎng, zuótiān wǒ yíxià kè jiù qù nàlǐ kànkan. Běnlái wǒ xiǎng mǎi píngbǎn, dànshì diànyuán rènwéi dàxuéshēng yòng bǐdiàn bǐjiào fāngbiàn, érqiě gēn píngbǎn bǐqǐ lái, bǐdiàn háishì bǐjiào hǎoyòng de.",
+            "pinyin": "Nà jiā diàn zài Guānghuá Shāngchǎng, zuótiān wǒ yíxià kè jiù qù nàlǐ kànkan. Běnlái wǒ xiǎng mǎi píngbǎn, dànshì diànyuán rènwéi dàxuéshēng yòng bǐdiàn bǐjiào fāngbiàn, érqiě gēn píngbǎn bǐ qǐlái, bǐdiàn háishì bǐjiào hǎoyòng de.",
             "english": "The store was in Guanghua Digital Plaza. I went there and had a look right after class yesterday. Originally, I wanted to buy the tablet, but the clerk thought using a laptop is more convenient for university students. Besides, in comparison to a tablet, a laptop is still more useful."
           }
         },
@@ -3799,7 +3799,7 @@
             "traditional": "店員建議我買的那部筆電是最新的產品，拿起來很輕、看起來很好用，可是價格太高了。我最近窮死了，買不起那麼貴的電腦。因為上次搬家的時候手機不見了，父母說我不愛惜東西，這兩個月不給我零用錢，逼我省錢。還好店員告訴我，那部電腦打折以後能便宜八千塊錢，而且還答應我，要是電腦有問題，不超過一年都可以免費修理，所以我當天就把電腦買回家了。付了錢以後，我差一點兒就又忘了拿自己的手機，真糊塗！",
             "simplified": "店员建议我买的那部笔电是最新的产品，拿起来很轻、看起来很好用，可是价格太高了。我最近穷死了，买不起那么贵的电脑。因为上次搬家的时候手机不见了，父母说我不爱惜东西，这两个月不给我零用钱，逼我省钱。还好店员告诉我，那部电脑打折以后能便宜八千块钱，而且还答应我，要是电脑有问题，不超过一年都可以免费修理，所以我当天就把电脑买回家了。付了钱以后，我差一点儿就又忘了拿自己的手机，真糊涂！",
             "pinyin": "Diànyuán jiànyì wǒ mǎi de nà bù bǐdiàn shì zuìxīn de chǎnpǐn, ná qǐ lái hěn qīng, kànqǐlái hěn hǎoyòng, kěshì jiàgé tài gāo le. Wǒ zuìjìn qióng sǐ le, mǎi bù qǐ nàme guì de diànnǎo. Yīnwèi shàng cì bānjiā de shíhòu shǒujī bújiànle, fùmǔ shuō wǒ bú àixí dōngxi, zhè liǎng ge yuè bù gěi wǒ língyòngqián, bī wǒ shěngqián. Háihǎo diànyuán gàosu wǒ, nà bù diànnǎo dǎzhé yǐhòu néng piányí bāqiān kuài qián, érqiě hái dāyìng wǒ, yàoshì diànnǎo yǒu wèntí, bù chāoguò yì nián dōu kěyǐ miǎnfèi xiūlǐ, suǒyǐ wǒ dāngtiān jiù bǎ diànnǎo mǎi huí jiā le. Fù le qián yǐhòu, wǒ chàyìdiǎnr jiù yòu wàngle ná zìjǐ de shǒujī, zhēn hútú!",
-            "english": "The laptop the clerk suggested me to buy was the newest product. It was very light to carry and looked useful, but the price was too high. I was terribly poor recently, and I couldn’t afford such an expensive computer. Because my new cell phone was gone when I was moving house last time, my parents said that I didn’t cherish my stuff, so they didn’t give me pocket money these two months in order for me to save money. Fortunately, the clerk told me later that I could save 8,000 dollars after a discount, and he also promised me that if there were problems with the computer within a year, he would definitely help me repair it for free, so I brought the computer home on that same day. After paying the money, I almost forgot my cell phone again. How clumsy I was!"
+            "english": "The laptop the clerk suggested me to buy was the newest product. It was very light to carry and looked useful, but the price was too high. I was terribly poor recently, and I couldn’t afford such an expensive computer. Because I lost my cell phone when I moved last time, my parents said that I didn’t cherish my stuff, so they didn’t give me pocket money these two months in order for me to save money. Fortunately, the clerk told me later that I could save 8,000 dollars after a discount, and he also promised me that if there were problems with the computer within a year, he would definitely help me repair it for free, so I brought the computer home on that same day. After paying the money, I almost forgot my cell phone again. How clumsy I was!"
           }
         },
         {

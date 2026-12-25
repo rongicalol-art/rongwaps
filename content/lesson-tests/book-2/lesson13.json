@@ -584,7 +584,7 @@
                   "speaker": "N",
                   "traditional": "工作很累，也學不到東西",
                   "simplified": "工作很累，也学不到东西",
-                  "pinyin": "Gōngzuò hěn lèi, yě xué bu dào dōngxi.",
+                  "pinyin": "Gōngzuò hěn lèi, yě xué bú dào dōngxi.",
                   "english": "The work is tiring, and she can’t learn anything."
                 },
                 {
@@ -1178,7 +1178,7 @@
                   "speaker": "N",
                   "traditional": "星期五到店再決定修不修",
                   "simplified": "星期五到店再决定修不修",
-                  "pinyin": "Xīngqíwǔ dào diàn zài juédìng xiū bu xiū.",
+                  "pinyin": "Xīngqíwǔ dào diàn zài juédìng xiū bù xiū.",
                   "english": "Decide whether to get it repaired at the shop on Friday."
                 },
                 {
@@ -1501,7 +1501,7 @@
           "text": {
             "traditional": "我要賣一台用了一年半的平板。功能都很正常，電池能用八個小時。跟新的比起來，除了電池能用的時間短了一點，差別不大。保證書不見了。\n價格：6,000元（新的要15,000元），還送一個真皮的袋子裝平板。\n我下個月要帶筆電去日本交換，這台平板只賣到這個星期五。只賣給我們學校的學生，而且不管是誰，都得先來看過再決定。\n想看的人，請到女生宿舍門口找我。",
             "simplified": "我要卖一台用了一年半的平板。功能都很正常，电池能用八个小时。跟新的比起来，除了电池能用的时间短了一点，差别不大。保证书不见了。\n价格：6,000元（新的要15,000元），还送一个真皮的袋子装平板。\n我下个月要带笔电去日本交换，这台平板只卖到这个星期五。只卖给我们学校的学生，而且不管是谁，都得先来看过再决定。\n想看的人，请到女生宿舍门口找我。",
-            "pinyin": "Wǒ yào mài yì tái yòng le yì nián bàn de píngbǎn. Gōngnéng dōu hěn zhèngcháng, diànchí néng yòng bā ge xiǎoshí. Gēn xīn de bǐ qǐlái, chúle diànchí néng yòng de shíjiān duǎn le yìdiǎn, chābié bú dà. Bǎozhèngshū bújiàn le.\nJiàgé: 6,000 yuán (xīn de yào 15,000 yuán), hái sòng yí ge zhēnpí de dàizi zhuāng píngbǎn.\nWǒ xià ge yuè yào dài bǐdiàn qù Rìběn jiāohuàn, zhè tái píngbǎn zhǐ mài dào zhè ge xīngqíwǔ. Zhǐ mài gěi wǒmen xuéxiào de xuéshēng, érqiě bùguǎn shì shéi, dōu děi xiān lái kàn guo zài juédìng.\nXiǎng kàn de rén, qǐng dào nǚshēng sùshè ménkǒu zhǎo wǒ.",
+            "pinyin": "Wǒ yào mài yì tái yòng le yì nián bàn de píngbǎn. Gōngnéng dōu hěn zhèngcháng, diànchí néng yòng bā ge xiǎoshí. Gēn xīn de bǐ qǐlái, chúle diànchí néng yòng de shíjiān duǎn le yìdiǎn, chābié bú dà. Bǎozhèngshū bújiàn le.\nJiàgé: 6,000 yuán (xīn de yào 15,000 yuán), hái sòng yí ge zhēnpí de dàizi zhuāng píngbǎn.\nWǒ xià ge yuè yào dài bǐdiàn qù Rìběn jiāohuàn, zhè tái píngbǎn zhǐ mài dào zhè ge xīngqíwǔ. Zhǐ mài gěi wǒmen xuéxiào de xuéshēng, érqiě bùguǎn shì shéi, dōu děi xiān lái kàn guò zài juédìng.\nXiǎng kàn de rén, qǐng dào nǚshēng sùshè ménkǒu zhǎo wǒ.",
             "english": "I’m selling a tablet I’ve used for a year and a half. All its features work normally, and the battery lasts eight hours. It’s much like a new one except the battery doesn’t last quite as long. I’ve lost the warranty document.\nPrice: NT$6,000 (a new one costs NT$15,000). I’ll also throw in a genuine leather tablet case.\nI’m taking my laptop to Japan on exchange next month. This tablet is for sale only through Friday. I’ll sell only to students at my school, and everyone needs to come see it before deciding.\nIf you want to see it, find me at the entrance of the women’s dorm."
           },
           "questions": [
@@ -1517,7 +1517,7 @@
                 {
                   "traditional": "平板的功能是不是正常",
                   "simplified": "平板的功能是不是正常",
-                  "pinyin": "Píngbǎn de gōngnéng shì bu shì zhèngcháng.",
+                  "pinyin": "Píngbǎn de gōngnéng shì bú shì zhèngcháng.",
                   "english": "Whether the tablet’s features work normally."
                 },
                 {
@@ -1529,13 +1529,13 @@
                 {
                   "traditional": "電池能不能用到晚上",
                   "simplified": "电池能不能用到晚上",
-                  "pinyin": "Diànchí néng bu néng yòng dào wǎnshàng.",
+                  "pinyin": "Diànchí néng bù néng yòng dào wǎnshàng.",
                   "english": "Whether the battery will last until evening."
                 },
                 {
                   "traditional": "平板到底賣不賣給學生",
                   "simplified": "平板到底卖不卖给学生",
-                  "pinyin": "Píngbǎn dàodǐ mài bu mài gěi xuéshēng.",
+                  "pinyin": "Píngbǎn dàodǐ mài bú mài gěi xuéshēng.",
                   "english": "Whether the seller sells to students at all."
                 }
               ],
@@ -1622,7 +1622,7 @@
           "passage": {
             "traditional": "上個月我買了一支新手機，功能很多，可是電池{1}。早上帶出門，下午就沒電了。我上網{2}了一下，想知道這是不是只有我才有的問題。後來才知道，連新聞都在說這個問題。我拿去店裡問，店員說新手機都是這樣，很{3}。{4}我怎麼說明，他都不願意換。最後我把新聞拿給他看，他才{5}幫我換一支新的，說新手機明天才到，請我到時候來拿。",
             "simplified": "上个月我买了一支新手机，功能很多，可是电池{1}。早上带出门，下午就没电了。我上网{2}了一下，想知道这是不是只有我才有的问题。后来才知道，连新闻都在说这个问题。我拿去店里问，店员说新手机都是这样，很{3}。{4}我怎么说明，他都不愿意换。最后我把新闻拿给他看，他才{5}帮我换一支新的，说新手机明天才到，请我到时候来拿。",
-            "pinyin": "Shàng ge yuè wǒ mǎi le yì zhī xīn shǒujī, gōngnéng hěn duō, kěshì diànchí chà le yìdiǎnr. Zǎoshàng dài chūmén, xiàwǔ jiù méi diàn le. Wǒ shàngwǎng dǎtīng le yíxià, xiǎng zhīdào zhè shì bu shì zhǐ yǒu wǒ cái yǒu de wèntí. Hòulái cái zhīdào, lián xīnwén dōu zài shuō zhè ge wèntí. Wǒ ná qù diàn lǐ wèn, diànyuán shuō xīn shǒujī dōu shì zhèyàng, hěn zhèngcháng. Bùguǎn wǒ zěnme shuōmíng, tā dōu bú yuànyì huàn. Zuìhòu wǒ bǎ xīnwén ná gěi tā kàn, tā cái dāyìng bāng wǒ huàn yì zhī xīn de, shuō xīn shǒujī míngtiān cái dào, qǐng wǒ dàoshíhòu lái ná.",
+            "pinyin": "Shàng ge yuè wǒ mǎi le yì zhī xīn shǒujī, gōngnéng hěn duō, kěshì diànchí chà le yìdiǎnr. Zǎoshàng dài chūmén, xiàwǔ jiù méi diàn le. Wǒ shàngwǎng dǎtīng le yíxià, xiǎng zhīdào zhè shì bú shì zhǐ yǒu wǒ cái yǒu de wèntí. Hòulái cái zhīdào, lián xīnwén dōu zài shuō zhè ge wèntí. Wǒ ná qù diàn lǐ wèn, diànyuán shuō xīn shǒujī dōu shì zhèyàng, hěn zhèngcháng. Bùguǎn wǒ zěnme shuōmíng, tā dōu bú yuànyì huàn. Zuìhòu wǒ bǎ xīnwén ná gěi tā kàn, tā cái dāyìng bāng wǒ huàn yì zhī xīn de, shuō xīn shǒujī míngtiān cái dào, qǐng wǒ dàoshíhòu lái ná.",
             "english": "I bought a new phone last month. It has lots of features, but the battery is a little disappointing. I take it out in the morning, and by afternoon it’s dead. I asked around online to see if I was the only one with this problem and found out even the news was talking about it. I took it to the shop, where the clerk said all new phones did that and it was normal. No matter how I explained, he wouldn’t replace it. Only after I showed him the news did he agree to replace it. He said the new phone would arrive tomorrow and asked me to come pick it up then."
           },
           "questions": [
@@ -1840,7 +1840,7 @@
           "passage": {
             "traditional": "爸爸做生意常用傳真機。上個月機器壞了，我陪他去光華商場。店員說修好要三千多，{1}買台新的，才四千塊，爸爸就買了。我說現在{2}公司都用手機上網傳資料，只有幾家還在用傳真。爸爸說手機上的字{3}。我把字放大，他就看清楚了。我又教他傳資料，他覺得手機很{4}，現在自己傳得比以前快。新傳真機一次也沒用過，真是{5}花錢了。",
             "simplified": "爸爸做生意常用传真机。上个月机器坏了，我陪他去光华商场。店员说修好要三千多，{1}买台新的，才四千块，爸爸就买了。我说现在{2}公司都用手机上网传资料，只有几家还在用传真。爸爸说手机上的字{3}。我把字放大，他就看清楚了。我又教他传资料，他觉得手机很{4}，现在自己传得比以前快。新传真机一次也没用过，真是{5}花钱了。",
-            "pinyin": "Bàba zuò shēngyì cháng yòng chuánzhēnjī. Shàng ge yuè jīqì huài le, wǒ péi tā qù Guānghuá Shāngchǎng. Diànyuán shuō xiū hǎo yào sān qiān duō, bùrú mǎi tái xīn de, cái sì qiān kuài, bàba jiù mǎi le. Wǒ shuō xiànzài dàduōshù gōngsī dōu yòng shǒujī shàngwǎng chuán zīliào, zhǐ yǒu jǐ jiā hái zài yòng chuánzhēn. Bàba shuō shǒujī shàng de zì xiǎo le yìdiǎn. Wǒ bǎ zì fàng dà, tā jiù kàn qīngchǔ le. Wǒ yòu jiāo tā chuán zīliào, tā juéde shǒujī hěn hǎoyòng, xiànzài zìjǐ chuán de bǐ yǐqián kuài. Xīn chuánzhēnjī yí cì yě méi yòng guo, zhēn shì bái huā qián le.",
+            "pinyin": "Bàba zuò shēngyì cháng yòng chuánzhēnjī. Shàng ge yuè jīqì huài le, wǒ péi tā qù Guānghuá Shāngchǎng. Diànyuán shuō xiū hǎo yào sān qiān duō, bùrú mǎi tái xīn de, cái sì qiān kuài, bàba jiù mǎi le. Wǒ shuō xiànzài dàduōshù gōngsī dōu yòng shǒujī shàngwǎng chuán zīliào, zhǐ yǒu jǐ jiā hái zài yòng chuánzhēn. Bàba shuō shǒujī shàng de zì xiǎo le yìdiǎn. Wǒ bǎ zì fàng dà, tā jiù kàn qīngchǔ le. Wǒ yòu jiāo tā chuán zīliào, tā juéde shǒujī hěn hǎoyòng, xiànzài zìjǐ chuán de bǐ yǐqián kuài. Xīn chuánzhēnjī yí cì yě méi yòng guò, zhēn shì bái huā qián le.",
             "english": "Dad often used a fax machine for his business. The machine broke last month, so I went with him to Guanghua Digital Plaza. The clerk said it would cost over 3,000 to fix. Better to buy a new one, he said. It was only 4,000, so Dad bought it. I said most businesses now send documents online by phone. Only a few still use fax. Dad said the text on his phone was a little too small. I made it bigger and he could see it clearly. Then I showed him how to send documents. He found the phone handy and now sends them on his own faster than before. The new fax machine hasn’t been used once. What a waste of money."
           },
           "questions": [
@@ -2065,7 +2065,7 @@
           "text": {
             "traditional": "現在的科技產品功能越來越多，大多數的人買手機、筆電的時候，都想買功能最多的那一種。我以前也這麼想，前年花了四萬塊，買了一台最新的筆電。可是用了兩年我才發現，那些功能我只用過三、四種，其他的連怎麼用都不知道。今年妹妹上大學，也想買最貴的筆電，我就把我的經驗告訴她。她認為我說得很有道理，先想清楚自己要用電腦做什麼，再去店裡請店員說明不同產品的差別。最後她買的筆電比我的便宜一半，她需要的功能都有，而且輕多了，放在背包裡帶去上課也不麻煩。我覺得，買科技產品不是功能越多越好，能解決自己的問題才最重要。",
             "simplified": "现在的科技产品功能越来越多，大多数的人买手机、笔电的时候，都想买功能最多的那一种。我以前也这么想，前年花了四万块，买了一台最新的笔电。可是用了两年我才发现，那些功能我只用过三、四种，其他的连怎么用都不知道。今年妹妹上大学，也想买最贵的笔电，我就把我的经验告诉她。她认为我说得很有道理，先想清楚自己要用电脑做什么，再去店里请店员说明不同产品的差别。最后她买的笔电比我的便宜一半，她需要的功能都有，而且轻多了，放在背包里带去上课也不麻烦。我觉得，买科技产品不是功能越多越好，能解决自己的问题才最重要。",
-            "pinyin": "Xiànzài de kējì chǎnpǐn gōngnéng yuè lái yuè duō, dàduōshù de rén mǎi shǒujī, bǐdiàn de shíhòu, dōu xiǎng mǎi gōngnéng zuì duō de nà yì zhǒng. Wǒ yǐqián yě zhème xiǎng, qiánnián huā le sìwàn kuài, mǎi le yì tái zuì xīn de bǐdiàn. Kěshì yòng le liǎng nián wǒ cái fāxiàn, nàxiē gōngnéng wǒ zhǐ yòng guo sān, sì zhǒng, qítā de lián zěnme yòng dōu bù zhīdào. Jīnnián mèimei shàng dàxué, yě xiǎng mǎi zuì guì de bǐdiàn, wǒ jiù bǎ wǒ de jīngyàn gàosu tā. Tā rènwéi wǒ shuō de hěn yǒudàolǐ, xiān xiǎng qīngchǔ zìjǐ yào yòng diànnǎo zuò shénme, zài qù diàn lǐ qǐng diànyuán shuōmíng bùtóng chǎnpǐn de chābié. Zuìhòu tā mǎi de bǐdiàn bǐ wǒ de piányí yíbàn, tā xūyào de gōngnéng dōu yǒu, érqiě qīng duō le, fàng zài bēibāo lǐ dài qù shàngkè yě bù máfán. Wǒ juéde, mǎi kējì chǎnpǐn bú shì gōngnéng yuè duō yuè hǎo, néng jiějué zìjǐ de wèntí cái zuì zhòngyào.",
+            "pinyin": "Xiànzài de kējì chǎnpǐn gōngnéng yuè lái yuè duō, dàduōshù de rén mǎi shǒujī, bǐdiàn de shíhòu, dōu xiǎng mǎi gōngnéng zuì duō de nà yì zhǒng. Wǒ yǐqián yě zhème xiǎng, qiánnián huā le sìwàn kuài, mǎi le yì tái zuì xīn de bǐdiàn. Kěshì yòng le liǎng nián wǒ cái fāxiàn, nàxiē gōngnéng wǒ zhǐ yòng guò sān, sì zhǒng, qítā de lián zěnme yòng dōu bù zhīdào. Jīnnián mèimei shàng dàxué, yě xiǎng mǎi zuì guì de bǐdiàn, wǒ jiù bǎ wǒ de jīngyàn gàosu tā. Tā rènwéi wǒ shuō de hěn yǒudàolǐ, xiān xiǎng qīngchǔ zìjǐ yào yòng diànnǎo zuò shénme, zài qù diàn lǐ qǐng diànyuán shuōmíng bùtóng chǎnpǐn de chābié. Zuìhòu tā mǎi de bǐdiàn bǐ wǒ de piányí yíbàn, tā xūyào de gōngnéng dōu yǒu, érqiě qīng duō le, fàng zài bēibāo lǐ dài qù shàngkè yě bù máfán. Wǒ juéde, mǎi kējì chǎnpǐn bú shì gōngnéng yuè duō yuè hǎo, néng jiějué zìjǐ de wèntí cái zuì zhòngyào.",
             "english": "Today's technology products have more and more functions, and when most people buy a phone or a laptop, they want the kind with the most functions. I used to think so too: the year before last I spent forty thousand on the newest laptop. But only after two years of use did I find that I had used just three or four of those functions, and I did not even know how to use the rest. This year my younger sister started university and also wanted the most expensive laptop, so I told her about my experience. She thought I had a point: she first worked out what she would use a computer for, then went to a shop and asked the clerk to explain the differences between the models. In the end the laptop she bought cost half as much as mine, had every function she needed and was much lighter, so carrying it to class in her backpack is no trouble. I think that with technology products, more functions are not better; what matters most is that they solve your own problems."
           },
           "questions": [
@@ -2261,7 +2261,7 @@
                 {
                   "traditional": "以前覺得她很省，現在還是不懂",
                   "simplified": "以前觉得她很省，现在还是不懂",
-                  "pinyin": "Yǐqián juéde tā hěn shěng, xiànzài háishi bù dǒng.",
+                  "pinyin": "Yǐqián juéde tā hěn shěng, xiànzài háishì bù dǒng.",
                   "english": "He used to think she was thrifty; he still does not understand her."
                 }
               ],
@@ -2295,7 +2295,7 @@
           "text": {
             "traditional": "我從大二起就在光華商場的一家電腦店打工，每個星期六、星期日各工作八個小時。剛開始的時候，我對電腦一點兒也不懂，顧客問我問題，我常常回答不了，只好去請經理幫忙。為了不讓顧客等太久，我每天晚上都在宿舍看電腦雜誌，把每種產品的特色都記下來。三個月以後，我已經能自己向顧客介紹產品了。上個月，經理說我做事很認真，問我畢業後要不要留在店裡工作。我還沒決定，因為我也想念研究所。不過，這份工作不但讓我學到很多電腦知識，也讓我更敢跟人說話了。",
             "simplified": "我从大二起就在光华商场的一家电脑店打工，每个星期六、星期日各工作八个小时。刚开始的时候，我对电脑一点儿也不懂，顾客问我问题，我常常回答不了，只好去请经理帮忙。为了不让顾客等太久，我每天晚上都在宿舍看电脑杂志，把每种产品的特色都记下来。三个月以后，我已经能自己向顾客介绍产品了。上个月，经理说我做事很认真，问我毕业后要不要留在店里工作。我还没决定，因为我也想念研究所。不过，这份工作不但让我学到很多电脑知识，也让我更敢跟人说话了。",
-            "pinyin": "Wǒ cóng dà èr qǐ jiù zài Guānghuá Shāngchǎng de yì jiā diànnǎo diàn dǎgōng, měi ge xīngqíliù, xīngqírì gè gōngzuò bā ge xiǎoshí. Gāng kāishǐ de shíhòu, wǒ duì diànnǎo yìdiǎnr yě bù dǒng, gùkè wèn wǒ wèntí, wǒ chángcháng huídá bu liǎo, zhǐhǎo qù qǐng jīnglǐ bāngmáng. Wèile bú ràng gùkè děng tài jiǔ, wǒ měi tiān wǎnshàng dōu zài sùshè kàn diànnǎo zázhì, bǎ měi zhǒng chǎnpǐn de tèsè dōu jì xiàlái. Sān ge yuè yǐhòu, wǒ yǐjīng néng zìjǐ xiàng gùkè jièshào chǎnpǐn le. Shàng ge yuè, jīnglǐ shuō wǒ zuòshì hěn rènzhēn, wèn wǒ bìyè hòu yào bú yào liú zài diàn lǐ gōngzuò. Wǒ hái méi juédìng, yīnwèi wǒ yě xiǎng niàn yánjiūsuǒ. Búguò, zhè fèn gōngzuò búdàn ràng wǒ xué dào hěn duō diànnǎo zhīshì, yě ràng wǒ gèng gǎn gēn rén shuōhuà le.",
+            "pinyin": "Wǒ cóng dà èr qǐ jiù zài Guānghuá Shāngchǎng de yì jiā diànnǎo diàn dǎgōng, měi ge xīngqíliù, xīngqírì gè gōngzuò bā ge xiǎoshí. Gāng kāishǐ de shíhòu, wǒ duì diànnǎo yìdiǎnr yě bù dǒng, gùkè wèn wǒ wèntí, wǒ chángcháng huídá bùliǎo, zhǐhǎo qù qǐng jīnglǐ bāngmáng. Wèile bú ràng gùkè děng tài jiǔ, wǒ měi tiān wǎnshàng dōu zài sùshè kàn diànnǎo zázhì, bǎ měi zhǒng chǎnpǐn de tèsè dōu jì xiàlái. Sān ge yuè yǐhòu, wǒ yǐjīng néng zìjǐ xiàng gùkè jièshào chǎnpǐn le. Shàng ge yuè, jīnglǐ shuō wǒ zuòshì hěn rènzhēn, wèn wǒ bìyè hòu yào bú yào liú zài diàn lǐ gōngzuò. Wǒ hái méi juédìng, yīnwèi wǒ yě xiǎng niàn yánjiùsuǒ. Búguò, zhè fèn gōngzuò búdàn ràng wǒ xué dào hěn duō diànnǎo zhīshì, yě ràng wǒ gèng gǎn gēn rén shuōhuà le.",
             "english": "I’ve worked at a computer shop in Guanghua Digital Plaza since my second year of university, eight hours each Saturday and Sunday. At first I knew nothing about computers. I often couldn’t answer customers’ questions and had to ask my manager for help. So customers wouldn’t have to wait so long, I read computer magazines in my dorm every night and wrote down what was distinctive about each product. After three months, I could explain the products to customers on my own. Last month, my manager said I worked hard and asked if I wanted to stay at the shop full-time after graduation. I haven’t decided because I’m also thinking of graduate school. The job has taught me a lot about computers and made me more comfortable talking to people."
           },
           "questions": [

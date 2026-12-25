@@ -212,7 +212,7 @@
             "traditional": "哈哈哈！",
             "simplified": "哈哈哈！",
             "pinyin": "Hāhāhā!",
-            "english": "Hahaha!"
+            "english": "Hahaha! (laughing)"
           }
         }
       ]
@@ -1817,48 +1817,55 @@
                 },
                 {
                   "id": "b2l02g4-ex2-w3",
-                  "traditional": "不想",
-                  "simplified": "不想",
-                  "pinyin": "bù xiǎng",
+                  "traditional": "不",
+                  "simplified": "不",
+                  "pinyin": "bù",
                   "meaning": ""
                 },
                 {
                   "id": "b2l02g4-ex2-w4",
+                  "traditional": "想",
+                  "simplified": "想",
+                  "pinyin": "xiǎng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l02g4-ex2-w5",
                   "traditional": "把",
                   "simplified": "把",
                   "pinyin": "bǎ",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l02g4-ex2-w5",
+                  "id": "b2l02g4-ex2-w6",
                   "traditional": "舊",
                   "simplified": "旧",
                   "pinyin": "jiù",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l02g4-ex2-w6",
+                  "id": "b2l02g4-ex2-w7",
                   "traditional": "車",
                   "simplified": "车",
                   "pinyin": "chē",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l02g4-ex2-w7",
+                  "id": "b2l02g4-ex2-w8",
                   "traditional": "賣",
                   "simplified": "卖",
                   "pinyin": "mài",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l02g4-ex2-w8",
+                  "id": "b2l02g4-ex2-w9",
                   "traditional": "給",
                   "simplified": "给",
                   "pinyin": "gěi",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l02g4-ex2-w9",
+                  "id": "b2l02g4-ex2-w10",
                   "traditional": "你",
                   "simplified": "你",
                   "pinyin": "nǐ",
@@ -2996,13 +3003,20 @@
               [
                 {
                   "id": "b2l02g7-r1-c3-w1",
-                  "traditional": "不想",
-                  "simplified": "不想",
-                  "pinyin": "bù xiǎng",
+                  "traditional": "不",
+                  "simplified": "不",
+                  "pinyin": "bù",
                   "meaning": ""
                 },
                 {
                   "id": "b2l02g7-r1-c3-w2",
+                  "traditional": "想",
+                  "simplified": "想",
+                  "pinyin": "xiǎng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l02g7-r1-c3-w3",
                   "traditional": "吃",
                   "simplified": "吃",
                   "pinyin": "chī",
@@ -3154,13 +3168,20 @@
                 },
                 {
                   "id": "b2l02g7-ex2-w5",
-                  "traditional": "不想",
-                  "simplified": "不想",
-                  "pinyin": "bù xiǎng",
+                  "traditional": "不",
+                  "simplified": "不",
+                  "pinyin": "bù",
                   "meaning": ""
                 },
                 {
                   "id": "b2l02g7-ex2-w6",
+                  "traditional": "想",
+                  "simplified": "想",
+                  "pinyin": "xiǎng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l02g7-ex2-w7",
                   "traditional": "吃",
                   "simplified": "吃",
                   "pinyin": "chī",
@@ -4446,7 +4467,7 @@
             "traditional": "中午良介回去的時候，覺得宿舍裡的空氣很不好。因為垃圾的味道很臭，而且到處都有小蟲子在飛，他就趕快把全部的垃圾都丟了。良介記得小時候媽媽告訴過他，吃完飯以後要洗碗、倒垃圾。星期六起床以後，不但要打掃房間，也得把髒衣服洗一洗。這些家事做完了以後，住在房子裡的每一個人才會覺得舒服。要是客人或是鄰居要來，也不用擔心家裡太髒。",
             "simplified": "中午良介回去的时候，觉得宿舍里的空气很不好。因为垃圾的味道很臭，而且到处都有小虫子在飞，他就赶快把全部的垃圾都丢了。良介记得小时候妈妈告诉过他，吃完饭以后要洗碗、倒垃圾。星期六起床以后，不但要打扫房间，也得把脏衣服洗一洗。这些家事做完了以后，住在房子里的每一个人才会觉得舒服。要是客人或是邻居要来，也不用担心家里太脏。",
             "pinyin": "Zhōngwǔ Liángjiè huíqù de shíhòu, juéde sùshè lǐ de kōngqì hěn bùhǎo. Yīnwèi lèsè de wèidào hěn chòu, érqiě dàochù dōu yǒu xiǎo chóngzi zài fēi, tā jiù gǎnkuài bǎ quánbù de lèsè dōu diū le. Liángjiè jìde xiǎoshíhòu māma gàosu guò tā, chī wán fàn yǐhòu yào xǐ wǎn, dào lèsè. Xīngqíliù qǐchuáng yǐhòu, búdàn yào dǎsǎo fángjiān, yě děi bǎ zāng yīfu xǐ yì xǐ. Zhèxiē jiāshì zuò wán le yǐhòu, zhù zài fángzi lǐ de měi yíge rén cái huì juéde shūfu. Yàoshì kèrén huòshì línjū yào lái, yě búyòng dānxīn jiā lǐ tài zāng.",
-            "english": "At noon, when Ryosuke went back to the dorm, he felt that the air was not good, and that the smell of garbage was not good. What's more, there were insects flying everywhere. So he immediately threw all the garbage away. Ryosuke remembered as a child, his mother had taught him to do the dishes and take out the garbage after finishing a meal. On Saturday after waking up, in addition to cleaning up his room, he needed to wash dirty clothes. After the housework is done, everyone living in the house would feel comfortable. If a guest or a neighbor came to visit them, there was no need to worry that the house was too dirty, either."
+            "english": "At noon, when Ryosuke went back to the dorm, he felt that the air there was bad. The garbage stank, and there were little bugs flying everywhere, so he quickly threw all of it away. Ryosuke remembered as a child, his mother had taught him to do the dishes and take out the garbage after finishing a meal. On Saturday after waking up, in addition to cleaning up his room, he needed to wash dirty clothes. After the housework is done, everyone living in the house would feel comfortable. If a guest or a neighbor came to visit them, there was no need to worry that the house was too dirty, either."
           }
         },
         {
@@ -4456,7 +4477,7 @@
             "traditional": "晚上良介吃完飯，回宿舍的時候，他看見牆上寫著「不要亂丟垃圾」，可是地上還是有一些垃圾。他想，要是每個人都覺得打掃是別人的事，不久以後，這個地方就會又髒又亂，沒有人想住了。",
             "simplified": "晚上良介吃完饭，回宿舍的时候，他看见墙上写着「不要乱丢垃圾」，可是地上还是有一些垃圾。他想，要是每个人都觉得打扫是别人的事，不久以后，这个地方就会又脏又乱，没有人想住了。",
             "pinyin": "Wǎnshàng Liángjiè chī wán fàn, huí sùshè de shíhòu, tā kànjiàn qiángshàng xiě zhe “búyào luàn diū lèsè”, kěshì dìshàng háishì yǒu yìxiē lèsè. Tā xiǎng, yàoshì měi ge rén dōu juéde dǎsǎo shì biérén de shì, bùjiǔ yǐhòu, zhège dìfāng jiù huì yòu zāng yòu luàn, méiyǒu rén xiǎng zhù le.",
-            "english": "After eating in the evening, Ryosuke went back to school. He saw “No Littering” written on the wall. However, there was still some garbage on the ground. He thought that if everyone considers cleaning to be other people's business, this place would be dirty and messy soon after, and nobody wants to live in."
+            "english": "After eating in the evening, Ryosuke went back to the dorm. He saw “No Littering” written on the wall. However, there was still some garbage on the ground. He thought that if everyone considers cleaning to be other people's business, this place would be dirty and messy soon after, and nobody would want to live there."
           }
         }
       ]
@@ -5514,7 +5535,7 @@
             "text": {
               "traditional": "你得每天練習寫字，字才能寫得好看。",
               "simplified": "你得每天练习写字，字才能写得好看。",
-              "pinyin": "Nǐ děi měi tiān liànxí xiě zì, zì cáinéng xiě de hǎokàn.",
+              "pinyin": "Nǐ děi měi tiān liànxí xiě zì, zì cái néng xiě de hǎokàn.",
               "english": "You have to practice writing every day; only then can your characters look good.",
               "words": [
                 {
@@ -5562,27 +5583,34 @@
                 },
                 {
                   "id": "b2l02g11-ex3-w7",
-                  "traditional": "才能",
-                  "simplified": "才能",
-                  "pinyin": "cáinéng",
+                  "traditional": "才",
+                  "simplified": "才",
+                  "pinyin": "cái",
                   "meaning": ""
                 },
                 {
                   "id": "b2l02g11-ex3-w8",
+                  "traditional": "能",
+                  "simplified": "能",
+                  "pinyin": "néng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l02g11-ex3-w9",
                   "traditional": "寫",
                   "simplified": "写",
                   "pinyin": "xiě",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l02g11-ex3-w9",
+                  "id": "b2l02g11-ex3-w10",
                   "traditional": "得",
                   "simplified": "得",
                   "pinyin": "de",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l02g11-ex3-w10",
+                  "id": "b2l02g11-ex3-w11",
                   "traditional": "好看",
                   "simplified": "好看",
                   "pinyin": "hǎokàn",

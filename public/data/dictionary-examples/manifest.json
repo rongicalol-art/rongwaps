@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "fda229fdff9ddeab",
+  "version": "421e3833d8105626",
   "totalCount": 1826,
   "shardCount": 64,
   "shardStrategy": "word-hash-modulo",
@@ -58,7 +58,7 @@
       "shard": 7,
       "count": 33,
       "path": "/data/dictionary-examples/shard-07.json",
-      "sha256": "cdec0ac78a083b717869238d740f61ca31764d75175a667804d2d08eb5b99087",
+      "sha256": "7bca0e291c1aab949d963177f774b539b7d61b1a64c3f48a8d149a168aeabae6",
       "bytes": 12373
     },
     {
@@ -114,7 +114,7 @@
       "shard": 15,
       "count": 26,
       "path": "/data/dictionary-examples/shard-15.json",
-      "sha256": "0da8cfcdbe0235963fc408d27d8d4a7dd7ca108f946dab8bc15783f1151b3bb4",
+      "sha256": "4bac97e92aaa9cef66a6c19eab450b308aa796644bc0355539627754a976a498",
       "bytes": 10693
     },
     {
@@ -261,7 +261,7 @@
       "shard": 36,
       "count": 27,
       "path": "/data/dictionary-examples/shard-36.json",
-      "sha256": "ff861e61dd11ee6554516503367188143420d0e7246370f917cfb3cdedacdb8e",
+      "sha256": "da5bfa18c03eac425d15e71fae0ccea1f84ed39882f84a7b9d5c2724dcf40748",
       "bytes": 9237
     },
     {
@@ -303,7 +303,7 @@
       "shard": 42,
       "count": 27,
       "path": "/data/dictionary-examples/shard-42.json",
-      "sha256": "a0ca4ce08ce815498ba67107ce04b19ecfecc08cc1145d38375ef8a1db98b8dd",
+      "sha256": "fa5f7799e5f15196b9eacb3e409059c01782f85db30d97091ac668381f2652f7",
       "bytes": 8844
     },
     {
@@ -352,7 +352,7 @@
       "shard": 49,
       "count": 32,
       "path": "/data/dictionary-examples/shard-49.json",
-      "sha256": "3080d9f9564ba43b4f827354fbee5f37a077dbbf5a037b525e2aaf5461f6643a",
+      "sha256": "6a71636259e2c30a17781c5e3bc28c2f1f2fa85211c0286c31f0c6bf0585412f",
       "bytes": 8962
     },
     {

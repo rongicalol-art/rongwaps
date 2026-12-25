@@ -192,12 +192,12 @@
   "B2L02-1-14": {
     "chinese": "這些碗筷、刀叉我都還沒擦乾，不可以給客人用。",
     "pinyin": "Zhèxiē wǎnkuài, dāochā wǒ dōu háiméi cāgān, bù kěyǐ gěi kèrén yòng.",
-    "english": "I haven't dried these bowls, chopsticks, and cutlery yet; they can't be given to guests to use."
+    "english": "I haven't dried these bowls, chopsticks, knives and forks yet; they can't be given to customers to use."
   },
   "B2L02-1-15": {
     "chinese": "昨天洗的衣服乾了沒有？這些碗筷、刀叉我都還沒擦乾，不可以給客人用。",
     "pinyin": "Zuótiān xǐ de yīfu gān le méiyǒu? Zhèxiē wǎnkuài, dāochā wǒ dōu háiméi cāgān, bù kěyǐ gěi kèrén yòng.",
-    "english": "Are the clothes washed yesterday dry yet? I haven't dried these bowls, chopsticks, and cutlery yet; they can't be given to guests to use."
+    "english": "Are the clothes washed yesterday dry yet? I haven't dried these bowls, chopsticks, knives and forks yet; they can't be given to customers to use."
   },
   "B2L02-1-16": {
     "chinese": "來台灣學中文以前，我把一些舊書丟了。聽說你的車子丟了。是在哪裡丟的？",
@@ -461,7 +461,7 @@
   },
   "B2L03-2-08": {
     "chinese": "除了台北101，你還去過哪些地方？",
-    "pinyin": "Chúle Táiběi 101, nǐ hái qù guo nǎxiē dìfāng?",
+    "pinyin": "Chúle Táiběi 101, nǐ hái qù guò nǎxiē dìfāng?",
     "english": "In addition to Taipei 101, what other places have you been to?"
   },
   "B2L03-2-09": {
@@ -477,7 +477,7 @@
   "B2L03-2-12": {
     "chinese": "我父母這個週末都不在家，家裡只剩下我一個人。我已經把衣服洗完了，剩下的家事請你做。",
     "pinyin": "Wǒ fùmǔ zhège zhōumò dōu bú zài jiā, jiālǐ zhǐ shèngxià wǒ yígerén. Wǒ yǐjīng bǎ yīfu xǐ wán le, shèngxià de jiāshì qǐng nǐ zuò.",
-    "english": "My parents are both not at home this weekend; only I am left at home. I have already finished washing the clothes; please do the remaining housework."
+    "english": "Neither of my parents is home this weekend, so I'm the only one left at home. I have already finished washing the clothes; please do the remaining housework."
   },
   "B2L03-2-14": {
     "chinese": "到國外生活以前，得先找租房子的資料。我覺得台灣的生活費不太高，日本的比較高。",
@@ -586,7 +586,7 @@
   },
   "B2L04-1-33": {
     "chinese": "我以前沒做過蛋糕，所以想試試。",
-    "pinyin": "Wǒ yǐqián méi zuò guo dàngāo, suǒyǐ xiǎng shì shì.",
+    "pinyin": "Wǒ yǐqián méi zuò guò dàngāo, suǒyǐ xiǎng shìshi.",
     "english": "I have never made a cake before, so I want to try it."
   },
   "B2L04-2-02": {
@@ -657,7 +657,7 @@
   "B2L04-2-21": {
     "chinese": "你只買了一份雞排，吃得飽嗎？",
     "pinyin": "Nǐ zhǐ mǎi le yí fèn jīpái, chī de bǎo ma?",
-    "english": "You only bought one chicken cutlet; are you full from eating it?"
+    "english": "You only bought one chicken cutlet. Will that be enough to fill you up?"
   },
   "B2L04-2-22": {
     "chinese": "這個電視節目很無聊，我們去看電影吧！",
@@ -792,7 +792,7 @@
   "B2L05-2-11": {
     "chinese": "他是這個社區的安全人員，負責大家的安全。",
     "pinyin": "Tā shì zhège shèqū de ānquán rényuán, fùzé dàjiā de ānquán.",
-    "english": "He is the security staff of this community, responsible for everyone's safety."
+    "english": "He is a security guard in this community, responsible for everyone's safety."
   },
   "B2L05-2-13": {
     "chinese": "這家超市的水果不但很新鮮，也很便宜。",
@@ -877,12 +877,12 @@
   "B2L06-1-18": {
     "chinese": "外面的風很大，聲音聽起來很可怕。",
     "pinyin": "Wàimiàn de fēng hěn dà, shēngyīn tīngqǐlái hěn kěpà.",
-    "english": "The wind outside is very strong; the sound sounds very scary."
+    "english": "The wind outside is very strong; it sounds really scary."
   },
   "B2L06-1-19": {
     "chinese": "林小姐弄錯了約會的時間，所以遲到了半個小時。我覺得「害怕」跟「可怕」的意思差不多，所以常弄錯。",
     "pinyin": "Lín xiǎojiě nòngcuò le yuēhuì de shíjiān, suǒyǐ chídào le bàn ge xiǎoshí. Wǒ juéde “hàipà” gēn “kěpà” de yìsi chàbùduō, suǒyǐ cháng nòngcuò.",
-    "english": "Miss Lin made a mistake about the appointment time, so she was half an hour late. I think “afraid” and “scary” have similar meanings, so I often misunderstand."
+    "english": "Miss Lin made a mistake about the appointment time, so she was half an hour late. I think “afraid” and “scary” have similar meanings, so I often mix them up."
   },
   "B2L06-1-20": {
     "chinese": "這次考試的分數沒有我想的那麼差。",
@@ -916,7 +916,7 @@
   },
   "B2L06-1-26": {
     "chinese": "我要好好（兒）地練習唱歌，去 KTV 的時候才能唱給大家聽。",
-    "pinyin": "Wǒ yào hǎohǎo (r) de liànxí chànggē, qù KTV de shíhòu cáinéng chàng gěi dàjiā tīng.",
+    "pinyin": "Wǒ yào hǎohǎo (r) de liànxí chànggē, qù KTV de shíhòu cái néng chàng gěi dàjiā tīng.",
     "english": "I want to practice singing properly, so that when I go to KTV I can sing for everyone to hear."
   },
   "B2L06-1-27": {
@@ -1076,7 +1076,7 @@
   },
   "B2L07-1-17": {
     "chinese": "這條公路很危險，一下大雨，山上的石頭就會掉下來。",
-    "pinyin": "Zhè tiáo gōnglù hěn wéixiǎn, yíxià dà yǔ, shān shàng de shítou jiù huì diàoxiàlái.",
+    "pinyin": "Zhè tiáo gōnglù hěn wéixiǎn, yíxià dà yǔ, shān shàng de shítou jiù huì diàoxiàlai.",
     "english": "This road is very dangerous; whenever it rains heavily, rocks from the mountain will fall down."
   },
   "B2L07-1-19": {
@@ -1357,7 +1357,7 @@
   "B2L09-1-06": {
     "chinese": "這學期我選了三門課，聽說都不輕鬆！",
     "pinyin": "Zhè xuéqí wǒ xuǎn le sān mén kè, tīngshuō dōu bù qīngsōng!",
-    "english": "This semester I've chosen three courses; I've heard they're all not easy!"
+    "english": "This semester I've chosen three courses; I've heard none of them is easy!"
   },
   "B2L09-1-07": {
     "chinese": "下星期一有課堂小考和口試，我得好好準備。",
@@ -1381,12 +1381,12 @@
   },
   "B2L09-1-12": {
     "chinese": "這門課很難，我得用功一點兒，要不然老師可能會當了我。",
-    "pinyin": "Zhè mén kè hěn nán, wǒ děi yònggōng yìdiǎnr, yàobùrán lǎoshī kěnéng huì dāng le wǒ.",
+    "pinyin": "Zhè mén kè hěn nán, wǒ děi yònggōng yìdiǎnr, yàobùrán lǎoshī kěnéng huì dàng le wǒ.",
     "english": "This course is very hard; I need to study a bit harder, otherwise the teacher might flunk me."
   },
   "B2L09-1-13": {
     "chinese": "這門課很難，我得用功一點兒，要不然老師可能會當了我。",
-    "pinyin": "Zhè mén kè hěn nán, wǒ děi yònggōng yìdiǎnr, yàobùrán lǎoshī kěnéng huì dāng le wǒ.",
+    "pinyin": "Zhè mén kè hěn nán, wǒ děi yònggōng yìdiǎnr, yàobùrán lǎoshī kěnéng huì dàng le wǒ.",
     "english": "This course is hard. I have to study harder, or the teacher might fail me."
   },
   "B2L09-1-14": {
@@ -1407,7 +1407,7 @@
   "B2L09-1-17": {
     "chinese": "因為今天是爸爸的生日，所以晚餐非常豐富。",
     "pinyin": "Yīnwèi jīntiān shì bàba de shēngrì, suǒyǐ wǎncān fēicháng fēngfù.",
-    "english": "Because today is Dad's birthday, the dinner is very abundant."
+    "english": "Today is Dad's birthday, so dinner is a real feast."
   },
   "B2L09-1-18": {
     "chinese": "那位教授的教法很好，很多學生都想修他的課。",
@@ -1417,7 +1417,7 @@
   "B2L09-1-21": {
     "chinese": "這次期末的筆試不太難，大家都考得不錯。今天早上筆試的時候，我寫得太慢了，所以沒寫完。",
     "pinyin": "Zhè cì qímò de bǐshì bú tài nán, dàjiā dōu kǎo de búcuò. Jīntiān zǎoshàng bǐshì de shíhòu, wǒ xiě de tài màn le, suǒyǐ méi xiě wán.",
-    "english": "This final written exam is not too hard; everyone did pretty well. This morning when I took the written exam, I wrote too slowly, so I didn't finish."
+    "english": "This final written exam wasn't too hard; everyone did pretty well. This morning when I took the written exam, I wrote too slowly, so I didn't finish."
   },
   "B2L09-1-22": {
     "chinese": "這篇作文明天得交給老師，今天晚上一定得寫完。",
@@ -1440,14 +1440,14 @@
     "english": "Every time I translate Japanese novels, I need to look up words in the dictionary."
   },
   "B2L09-1-26": {
-    "chinese": "這篇文章的中文翻譯翻得很好。",
-    "pinyin": "Zhè piān wénzhāng de Zhōngwén fānyì fān de hěn hǎo.",
-    "english": "The Chinese translation of this article is translated very well."
-  },
-  "B2L09-1-27": {
     "chinese": "我每次翻譯日文小說的時候，都要查字典。",
     "pinyin": "Wǒ měi cì fānyì Rìwén xiǎoshuō de shíhòu, dōu yào chá zìdiǎn.",
     "english": "Every time I translate a Japanese novel, I have to look words up in a dictionary."
+  },
+  "B2L09-1-27": {
+    "chinese": "這篇文章的中文翻譯翻得很好。",
+    "pinyin": "Zhè piān wénzhāng de Zhōngwén fānyì fān de hěn hǎo.",
+    "english": "The Chinese translation of this article is very good."
   },
   "B2L09-1-28": {
     "chinese": "這次數學期末考的筆試很難，我有四題寫錯了。",
@@ -1457,7 +1457,7 @@
   "B2L09-1-29": {
     "chinese": "他一直很努力，所以現在當老闆了。",
     "pinyin": "Tā yìzhí hěn nǔlì, suǒyǐ xiànzài dāng lǎobǎn le.",
-    "english": "He has always made efforts, so now he has become a boss."
+    "english": "He has always worked hard, so now he's the boss."
   },
   "B2L09-1-30": {
     "chinese": "你得多念一點兒書，將來才有能力當教授。",
@@ -1507,7 +1507,7 @@
   "B2L09-2-08": {
     "chinese": "很多外國學生弄不清楚漢字的聲調。",
     "pinyin": "Hěn duō wàiguó xuéshēng nòng bù qīngchǔ Hànzì de shēngdiào.",
-    "english": "Many foreign students cannot get the tones of Chinese characters clear."
+    "english": "Many foreign students can't keep the tones of Chinese characters straight."
   },
   "B2L09-2-09": {
     "chinese": "老師說得寫了生字、造了句，才可以下課。",
@@ -1557,7 +1557,7 @@
   "B2L09-2-18": {
     "chinese": "外國人覺得台灣人很好，迷路時，都會有人告訴他們怎麼走。",
     "pinyin": "Wàiguórén juéde Táiwān rén hěn hǎo, mílù shí, dōu huì yǒu rén gàosu tāmen zěnme zǒu.",
-    "english": "Foreigners feel that Taiwanese people are very nice; when they get lost, there is always someone to tell them how to go."
+    "english": "Foreigners feel that Taiwanese people are very nice; when they get lost, there is always someone to tell them which way to go."
   },
   "B2L09-2-19": {
     "chinese": "黃小姐生日那天，男朋友送給她九百九十九朵玫瑰花，讓她感動得不得了。",
@@ -1732,7 +1732,7 @@
   "B2L10-2-04": {
     "chinese": "醫生說，經常運動的人，比較不容易生病。",
     "pinyin": "Yīshēng shuō, jīngcháng yùndòng de rén, bǐjiào bù róngyì shēngbìng.",
-    "english": "The doctor says that people who usually exercise are less likely to get sick."
+    "english": "The doctor says that people who exercise often are less likely to get sick."
   },
   "B2L10-2-05": {
     "chinese": "他的體力很好，每天工作十幾個小時也不累。",
@@ -1780,18 +1780,18 @@
     "english": "The fitness coach said that once I recover from my illness and my stamina is a bit better, I should continue jogging. Today's class will stop here; let's continue tomorrow!"
   },
   "B2L10-2-14": {
-    "chinese": "醫生建議這個病人每天跑步三十分鐘，這樣體力、精神就會越來越好的。",
-    "pinyin": "Yīshēng jiànyì zhège bìngrén měitiān pǎobù sān shífēn zhōng, zhèyàng tǐlì, jīngshén jiù huì yuèláiyuè hǎo de.",
-    "english": "The doctor suggests that this patient run for thirty minutes every day; this way, his stamina and spirit will get better and better."
+    "chinese": "醫生建議這個病人每天游泳游三十分鐘，這樣體力、精神就會越來越好的。",
+    "pinyin": "Yīshēng jiànyì zhège bìngrén měitiān yóuyǒng yóu sānshí fēnzhōng, zhèyàng tǐlì, jīngshén jiù huì yuèláiyuè hǎo de.",
+    "english": "The doctor suggests that this patient swim for thirty minutes every day, so that his strength and energy will get better and better."
   },
   "B2L10-2-15": {
     "chinese": "醫生建議這個病人每天游泳游三十分鐘，這樣體力、精神就會越來越好的。",
-    "pinyin": "Yīshēng jiànyì zhège bìngrén měitiān yóuyǒng yóu sān shífēn zhōng, zhèyàng tǐlì, jīngshén jiù huì yuèláiyuè hǎo de.",
+    "pinyin": "Yīshēng jiànyì zhège bìngrén měitiān yóuyǒng yóu sānshí fēnzhōng, zhèyàng tǐlì, jīngshén jiù huì yuèláiyuè hǎo de.",
     "english": "The doctor suggests that this patient swim for thirty minutes every day, so that his strength and energy will get better and better."
   },
   "B2L10-2-17": {
     "chinese": "病人應該多休息，才能早一點兒恢復健康。",
-    "pinyin": "Bìngrén yīnggāi duō xiūxí, cáinéng zǎo yìdiǎnr huīfù jiànkāng.",
+    "pinyin": "Bìngrén yīnggāi duō xiūxí, cái néng zǎo yìdiǎnr huīfù jiànkāng.",
     "english": "The patient should rest more so that he can recover his health a bit sooner."
   },
   "B2L10-2-18": {
@@ -2137,7 +2137,7 @@
   "B2L13-1-12": {
     "chinese": "不管大人還是小孩，大多數的人都喜歡流行的東西。",
     "pinyin": "Bùguǎn dàrén háishì xiǎohái, dàduōshù de rén dōu xǐhuān liúxíng de dōngxi.",
-    "english": "No matter adults or children, most people like trendy things."
+    "english": "Whether they're adults or children, most people like trendy things."
   },
   "B2L13-1-13": {
     "chinese": "那隻貓一直跟著我，真奇怪。",
@@ -2147,7 +2147,7 @@
   "B2L13-1-14": {
     "chinese": "我覺得電腦不比手機好用。",
     "pinyin": "Wǒ juéde diànnǎo bù bǐ shǒujī hǎoyòng.",
-    "english": "I think computers are not as useful as cell phones."
+    "english": "I don't think computers are any handier than cell phones."
   },
   "B2L13-1-17": {
     "chinese": "電視新聞說，最近有很多人抱怨手機的電池有問題。",
@@ -2166,7 +2166,7 @@
   },
   "B2L13-1-20": {
     "chinese": "你得把保證書帶來，我們才能幫你免費修理電腦。",
-    "pinyin": "Nǐ děi bǎ bǎozhèngshū dàilái, wǒmen cáinéng bāng nǐ miǎnfèi xiūlǐ diànnǎo.",
+    "pinyin": "Nǐ děi bǎ bǎozhèngshū dàilái, wǒmen cái néng bāng nǐ miǎnfèi xiūlǐ diànnǎo.",
     "english": "You have to bring the warranty, and only then can we help you repair the computer for free."
   },
   "B2L13-1-21": {
@@ -2197,7 +2197,7 @@
   "B2L13-2-01": {
     "chinese": "我跟朋友打聽附近有沒有房子出租。",
     "pinyin": "Wǒ gēn péngyǒu dǎtīng fùjìn yǒu méiyǒu fángzi chūzū.",
-    "english": "I asked my friend to inquire whether there are any houses for rent nearby."
+    "english": "I asked a friend whether there are any places for rent nearby."
   },
   "B2L13-2-02": {
     "chinese": "A:這麼晚了，你別喝咖啡，要不然會睡不著。 B:你說得很有道理，那我喝水吧。",
@@ -2221,7 +2221,7 @@
   },
   "B2L13-2-07": {
     "chinese": "我認為跟平板比起來，筆電的功能比較好。",
-    "pinyin": "Wǒ rènwéi gēn píngbǎn bǐ qǐlái, bǐdiàn de gōngnéng bǐ jiào hǎo.",
+    "pinyin": "Wǒ rènwéi gēn píngbǎn bǐ qǐlái, bǐdiàn de gōngnéng bǐjiào hǎo.",
     "english": "I think that compared with tablets, laptops have better functions."
   },
   "B2L13-2-08": {
@@ -2321,7 +2321,7 @@
   },
   "B2L14-1-06": {
     "chinese": "媽媽說要把房間打掃得乾乾淨淨的，這樣才能開開心心地過年。",
-    "pinyin": "Māma shuō yào bǎ fángjiān dǎsǎo de gāngānjìngjìng de, zhèyàng cáinéng kāikāixīnxīn de guònián.",
+    "pinyin": "Māma shuō yào bǎ fángjiān dǎsǎo de gāngānjìngjìng de, zhèyàng cái néng kāikāixīnxīn de guònián.",
     "english": "Mom said to clean the room spotlessly clean, so that we can celebrate the New Year happily."
   },
   "B2L14-1-08": {
@@ -2336,7 +2336,7 @@
   },
   "B2L14-1-14": {
     "chinese": "除夕那一天，要拜完祖先才能吃年夜飯。",
-    "pinyin": "Chúxī nà yì tiān, yào bài wán zǔxiān cáinéng chī niányèfàn.",
+    "pinyin": "Chúxì nà yì tiān, yào bài wán zǔxiān cái néng chī niányèfàn.",
     "english": "On New Year's Eve, you must finish worshipping the ancestors before you can eat the New Year's Eve dinner."
   },
   "B2L14-1-15": {
@@ -2387,7 +2387,7 @@
   "B2L14-1-25": {
     "chinese": "我這次考試的成績不太好，下次我會更加努力的。",
     "pinyin": "Wǒ zhè cì kǎoshì de chéngjī bú tài hǎo, xià cì wǒ huì gèngjiā nǔlì de.",
-    "english": "My grades on this exam are not very good; next time I will work even more hard."
+    "english": "My grades on this exam are not very good; next time I'll work even harder."
   },
   "B2L14-1-26": {
     "chinese": "下課鐘還沒響，可是學生都把背包拿起來準備回家了。",
@@ -2437,7 +2437,7 @@
   "B2L14-2-05": {
     "chinese": "因為怕被「年」吃了，所以大家都不能好好地過日子。",
     "pinyin": "Yīnwèi pà bèi “nián” chī le, suǒyǐ dàjiā dōu bùnéng hǎohǎo de guòrìzi.",
-    "english": "Because they were afraid of being eaten by 'Nian', everyone could not live their lives peacefully."
+    "english": "Because they were afraid of being eaten by 'Nian', nobody could live in peace."
   },
   "B2L14-2-06": {
     "chinese": "那位老太太雖然已經八十多歲了，可是身體還很健康。",
@@ -2466,7 +2466,7 @@
   },
   "B2L14-2-11": {
     "chinese": "我家只有爸爸、媽媽和我三口人。臭豆腐太臭了，有的外國人吃了一口就不吃了。",
-    "pinyin": "Wǒ jiā zhǐyǒu bàba, māma hé wǒ sān kǒu rén. Chòu dòufǔ tài chòu le, yǒude wàiguó rén chī le yì kǒu jiù bù chī le.",
+    "pinyin": "Wǒ jiā zhǐyǒu bàba, māma hé wǒ sān kǒu rén. Chòu dòufǔ tài chòu le, yǒude wàiguó rén chī le yìkǒu jiù bù chī le.",
     "english": "There are only three people in my family: Dad, Mom, and me. / Stinky tofu is too stinky; some foreigners take one bite and then don't eat any more."
   },
   "B2L14-2-12": {
@@ -2491,7 +2491,7 @@
   },
   "B2L14-2-16": {
     "chinese": "這班捷運一共有十節車廂（chēxiāng, railway carriage）。我們的中文課一節是五十分鐘。",
-    "pinyin": "Zhè bān jiéyùn yígòng yǒu shí jié chēxiāng (chēxiāng, railway carriage). Wǒmen de Zhōngwén kè yì jié shì wǔshí fēnzhōng.",
+    "pinyin": "Zhè bān jiéyùn yígòng yǒu shí jié chēxiāng. Wǒmen de Zhōngwén kè yì jié shì wǔshí fēnzhōng.",
     "english": "This MRT train has ten cars in all. Each of our Chinese classes is fifty minutes."
   },
   "B2L14-2-17": {
@@ -2517,7 +2517,7 @@
   "B2L14-2-21": {
     "chinese": "台灣的夏天，差不多五點鐘天就亮了。",
     "pinyin": "Táiwān de xiàtiān, chàbùduō wǔ diǎnzhōng tiān jiù liàng le.",
-    "english": "In summer in Taiwan, the sky is bright at about five o'clock."
+    "english": "In summer in Taiwan, it gets light at about five o'clock."
   },
   "B2L14-2-22": {
     "chinese": "要不是下大雨，我們就去動物園玩了。",
@@ -2527,12 +2527,12 @@
   "B2L14-2-23": {
     "chinese": "鞭炮的聲音很可怕，把孩子嚇得哭起來了。等半夜十二點的鐘聲一響，我們就要放鞭炮慶祝新年了。",
     "pinyin": "Biānpào de shēngyīn hěn kěpà, bǎ háizi xià de kū qǐlái le. Děng bànyè shí'èr diǎn de zhōngshēng yì xiǎng, wǒmen jiùyào fàng biānpào qìngzhù xīnnián le.",
-    "english": "1. The sound of firecrackers is very scary; it scared the child to tears. 2. When the midnight bell rings at twelve o'clock, we will set off firecrackers to celebrate the New Year."
+    "english": "The sound of firecrackers is very scary; it scared the child to tears. When the midnight bell rings at twelve o'clock, we will set off firecrackers to celebrate the New Year."
   },
   "B2L14-2-24": {
     "chinese": "鞭炮的聲音很可怕，把孩子嚇得哭起來了。等半夜十二點的鐘聲一響，我們就要放鞭炮慶祝新年了。",
     "pinyin": "Biānpào de shēngyīn hěn kěpà, bǎ háizi xià de kū qǐlái le. Děng bànyè shí'èr diǎn de zhōngshēng yì xiǎng, wǒmen jiùyào fàng biānpào qìngzhù xīnnián le.",
-    "english": "1. The sound of firecrackers is very scary; it scared the child to tears. 2. When the midnight bell rings at twelve o'clock, we will set off firecrackers to celebrate the New Year."
+    "english": "The sound of firecrackers is very scary; it scared the child to tears. When the midnight bell rings at twelve o'clock, we will set off firecrackers to celebrate the New Year."
   },
   "B2L15-1-01": {
     "chinese": "那個孩子可真勇敢！連看到蛇也不害怕。",
@@ -2686,7 +2686,7 @@
   },
   "B2L15-2-06": {
     "chinese": "他年輕時曾經去過很多國家旅遊，現在老了，沒體力出國了。",
-    "pinyin": "Tā niánqīng shí céngjīng qù guo hěn duō guójiā lǚyóu, xiànzài lǎo le, méi tǐlì chūguó le.",
+    "pinyin": "Tā niánqīng shí céngjīng qù guò hěn duō guójiā lǚyóu, xiànzài lǎo le, méi tǐlì chūguó le.",
     "english": "When he was young, he once traveled to many countries; now he is old and doesn't have the energy to go abroad."
   },
   "B2L15-2-07": {
@@ -2707,7 +2707,7 @@
   "B2L15-2-10": {
     "chinese": "我的理想是找到一份正式的工作，過幸福的生活。",
     "pinyin": "Wǒ de lǐxiǎng shì zhǎodào yí fèn zhèngshì de gōngzuò, guò xìngfú de shēnghuó.",
-    "english": "My ideal is to find a formal job and live a happy life."
+    "english": "My ideal is to find a proper full-time job and live a happy life."
   },
   "B2L15-2-11": {
     "chinese": "為了給孩子幸福的生活，很多父母一輩子都努力地工作。王先生這輩子沒結婚，他希望下輩子會有機會。",
@@ -2826,7 +2826,7 @@
   },
   "B2L16-1-07": {
     "chinese": "我爺爺的想法很傳統，除夕一定要大家回去吃年夜飯。",
-    "pinyin": "Wǒ yéye de xiǎngfǎ hěn chuántǒng, Chúxī yídìng yào dàjiā huíqù chī niányèfàn.",
+    "pinyin": "Wǒ yéye de xiǎngfǎ hěn chuántǒng, Chúxì yídìng yào dàjiā huíqù chī niányèfàn.",
     "english": "My grandfather's thinking is very traditional; on New Year's Eve, he insists that everyone go back to eat the New Year's Eve dinner."
   },
   "B2L16-1-09": {
@@ -2877,7 +2877,7 @@
   "B2L16-1-20": {
     "chinese": "華語文中心的學生都很會跳舞，其中跳得最好的是非洲學生。",
     "pinyin": "Huáyǔwén Zhōngxīn de xuéshēng dōu hěn huì tiàowǔ, qízhōng tiào de zuìhǎo de shì Fēizhōu xuéshēng.",
-    "english": "The students at the Mandarin Learning Center are all very good at dancing; among them, the one who dances the best is the African student."
+    "english": "The students at the Mandarin Learning Center are all very good at dancing; among them, the African students dance the best."
   },
   "B2L16-1-23": {
     "chinese": "出國留學有很多好處，除了學習語言，還有文化交流的機會。",
@@ -2907,7 +2907,7 @@
   "B2L16-1-30": {
     "chinese": "在德國舉辦的歐洲足球比賽，一共有十二個國家報名。",
     "pinyin": "Zài Déguó jǔbàn de Ōuzhōu zúqiú bǐsài, yígòng yǒu shí'èr ge guójiā bàomíng.",
-    "english": "For the European football match held in Germany, a total of twelve countries registered."
+    "english": "A total of twelve countries signed up for the European football championship held in Germany."
   },
   "B2L16-2-01": {
     "chinese": "華語文中心的外國學生，邀請台灣朋友來參加世界文化日的活動。",
@@ -2977,7 +2977,7 @@
   "B2L16-2-18": {
     "chinese": "那個店員經常對客人微笑，讓人覺得很親切。",
     "pinyin": "Nàge diànyuán jīngcháng duì kèrén wéixiào, ràng rén juéde hěn qīnqiè.",
-    "english": "That clerk often smiles at customers, making people feel very friendly."
+    "english": "That clerk often smiles at customers, which makes people feel welcome."
   },
   "B2L16-2-19": {
     "chinese": "今天南部地區的空氣很差，出門最好戴口罩。",
@@ -3026,7 +3026,7 @@
   },
   "B2L10-2-16": {
     "chinese": "醫生建議這個病人每天游泳游三十分鐘，這樣體力、精神就會越來越好的。",
-    "pinyin": "Yīshēng jiànyì zhège bìngrén měitiān yóuyǒng yóu sān shífēn zhōng, zhèyàng tǐlì, jīngshén jiù huì yuèláiyuè hǎo de.",
+    "pinyin": "Yīshēng jiànyì zhège bìngrén měitiān yóuyǒng yóu sānshí fēnzhōng, zhèyàng tǐlì, jīngshén jiù huì yuèláiyuè hǎo de.",
     "english": "The doctor suggests that this patient swim for thirty minutes every day, so that his strength and energy will get better and better."
   },
   "B2L12-2-03": {
