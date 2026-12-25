@@ -28,3 +28,9 @@ test('vocabularySearchScoring: unrelated query scores 0', () => {
   const scoreNone = getSmartScore(mockCard, '再見', '再見', 'zai jian');
   assert.equal(scoreNone, 0);
 });
+
+test('vocabularySearchScoring: a translated word is found in both languages, with or without marks', () => {
+  const card: Flashcard = { ...mockCard, front: '朋友', pinyin: 'péngyǒu', back: 'bạn bè', authored: { back: 'friend' } };
+  for (const query of ['bạn bè', 'ban be', 'friend']) assert.ok(getSmartScore(card, query, query, query) > 3900, query);
+  assert.equal(getSmartScore(card, 'bàn', 'bàn', 'bàn'), 0, 'bàn (table) is not bạn');
+});

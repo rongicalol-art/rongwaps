@@ -163,9 +163,9 @@ export function EntrySenses({ entry, leadKey, onSelectReading, onOpenWord }: {
               <span key={reading.key} className="inline-flex flex-wrap items-baseline gap-1.5">
                 <span className="font-black text-brand-primary-text">{reading.pinyin}</span>
                 {sense?.ref ? (
-                  <button type="button" onClick={() => onOpenWord(sense.ref!.word)} className="rounded-xs hover:underline focus-ring-inline">{sense.text}</button>
+                  <button type="button" onClick={() => onOpenWord(sense.ref!.word)} className="rounded-xs hover:underline focus-ring-inline">{senseText(sense)}</button>
                 ) : (
-                  <span>{sense?.text}</span>
+                  <span>{sense && senseText(sense)}</span>
                 )}
               </span>
             );

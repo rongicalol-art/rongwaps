@@ -1,3 +1,5 @@
+import { interfaceLocale } from '../../utils/interfaceText';
+
 /** Shared facts the legal pages state; change them here, not in the prose. */
 export const LEGAL_CONTACT_EMAIL = 'rongicalol@gmail.com';
 
@@ -50,9 +52,9 @@ export function legalEffectivePhrase(effectiveIso: string, now = Date.now()): st
   return `${now < effectiveAt(effectiveIso) ? 'Takes' : 'Took'} effect ${formatLegalDate(effectiveIso)}.`;
 }
 
-/** "Dec 1": the date in the notice's title. */
+/** "Dec 1": the date in the notice's title, which is in the learner's language. */
 export function shortLegalDate(iso: string): string {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(interfaceLocale('en-US'), { month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
 /** "October 23, 2026" — the date is a Taiwan calendar date, so no time zone shift. */

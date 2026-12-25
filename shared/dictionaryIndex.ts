@@ -1,5 +1,5 @@
-import { allowsTypoMatch, normalizeLatinQuery, searchInIndex, type CompactSearchEntry } from './dictionarySearch';
-import { stripPinyinTones } from './pinyinNormalize';
+import { allowsTypoMatch, normalizeLatinQuery, searchInIndex, type CompactSearchEntry, type GlossLanguage } from './dictionarySearch';
+import { foldMarks, stripPinyinTones } from './pinyinNormalize';
 import { stemEnglishWord, getSemanticSynonymStems } from './englishStem';
 
 // Gram keys are 1–3 of these letters, packed into one integer (letters 1..51, 0 = none).
@@ -23,19 +23,22 @@ function gramKey(gram: string): number {
  * Built once per server start on a small shared CPU, so it avoids strings and per-entry sets:
  * two passes (count, then fill) over integer gram keys into one flat id array (~8M ids).
  */
-export function createDictionaryIndex(items: CompactSearchEntry[]) {
+export function createDictionaryIndex(items: CompactSearchEntry[], language: GlossLanguage = 'english') {
+  const isEnglish = language === 'english';
   const hanzi = new Map<string, number[]>();
   for (let id = 0; id < items.length; id++) for (const character of new Set(items[id][1] + items[id][2])) {
     const list = hanzi.get(character); if (list) list.push(id); else hanzi.set(character, [id]);
   }
 
+  // Both passes read the meanings without their marks; they are not kept.
+  let unmarked = isEnglish ? null : items.map(entry => entry[5].map(foldMarks));
   const lastSeen = new Uint32Array(BASE ** 3);
   const counts = new Uint32Array(BASE ** 3 + 1);
   const eachGram = (visit: (key: number, id: number) => void) => {
     lastSeen.fill(0);
     for (let id = 0; id < items.length; id++) {
       const entry = items[id];
-      for (const text of [entry[3], entry[4], ...entry[5]]) {
+      for (const text of [entry[3], entry[4], ...(unmarked?.[id] ?? entry[5])]) {
         const lower = text.toLowerCase();
         for (let start = 0; start < lower.length; start++) {
           let key = 0;
@@ -55,6 +58,7 @@ export function createDictionaryIndex(items: CompactSearchEntry[]) {
   const ids = new Uint32Array(offsets[offsets.length - 1]);
   const cursor = offsets.slice(0, -1);
   eachGram((key, id) => { ids[cursor[key]++] = id; });
+  unmarked = null;
   const gramIds = (gram: string) => { const key = gramKey(gram); return key < 0 ? [] : ids.subarray(offsets[key], offsets[key + 1]); };
 
   function candidates(query: string): CompactSearchEntry[] {
@@ -66,11 +70,11 @@ export function createDictionaryIndex(items: CompactSearchEntry[]) {
       return rarest ? rarest.map(id => items[id]) : items;
     }
     if (/[*?＊？]/.test(query)) return items;
-    if (/[^a-z]/i.test(query.trim().slice(0, 3))) return items;
-    const lower = normalizeLatinQuery(query);
-    const stem = !lower.includes(' ') ? stemEnglishWord(lower) : '';
+    const lower = normalizeLatinQuery(query, language);
+    if (/[^a-z]/i.test(isEnglish ? query.trim().slice(0, 3) : lower.slice(0, 3))) return items;
+    const stem = isEnglish && !lower.includes(' ') ? stemEnglishWord(lower) : '';
     const flat = stripPinyinTones(query);
-    const keys = [lower, stem.length >= 2 ? stem : lower, ...getSemanticSynonymStems(lower), flat].filter(Boolean).map(key => key.slice(0, 3));
+    const keys = [lower, stem.length >= 2 ? stem : lower, ...(isEnglish ? getSemanticSynonymStems(lower) : []), flat].filter(Boolean).map(key => key.slice(0, 3));
     // Initialisms and numbered pinyin both start with the first pinyin letter.
     if ((flat.length >= 2 && flat.length <= 4 && !lower.includes(' ')) || /[1-5]/.test(query)) keys.push(flat[0]);
     const matches = new Set(keys.flatMap(key => [...gramIds(key)]));
@@ -78,11 +82,11 @@ export function createDictionaryIndex(items: CompactSearchEntry[]) {
   }
   return {
     candidates,
-    search(query: string, limit = 30) {
+    search(query: string, limit = 30, allowTypo = true) {
       const selected = candidates(query);
-      const results = searchInIndex(selected, query, limit, false);
+      const results = searchInIndex(selected, query, limit, false, language);
       // Candidates already hold every exact, prefix and gloss match; only typo matching needs the entire corpus.
-      return results.length || !allowsTypoMatch(query) ? results : searchInIndex(items, query, limit);
+      return results.length || !allowTypo || !allowsTypoMatch(query, language) ? results : searchInIndex(items, query, limit, true, language);
     },
   };
 }

@@ -1,5 +1,6 @@
 import { debugLogger } from '../utils/debug/debugLogger';
 import { readString, writeString } from '../utils/browser/localStorage';
+import { setInterfaceTable } from '../utils/interfaceText';
 import { HELP_LANGUAGES, languageToOffer, textKey, translateContent, type HelpLanguage, type HelpSource } from '../utils/helpText';
 import { getBookParts, type GenericContentManifest } from '../utils/packValidators';
 import { createPackLoader, type PackLoader } from './packLoader';
@@ -12,8 +13,8 @@ function savedLanguage(): HelpLanguage {
 }
 
 /**
- * The language of meanings and explanations on this device. Read once: every card, sentence and page in memory is in
- * it, so choosing another one starts the app again instead of hunting down each copy.
+ * The language of the app on this device: its interface, meanings and explanations. Read once: every card, sentence
+ * and page in memory is in it, so choosing another one starts the app again instead of hunting down each copy.
  */
 export const helpLanguage = savedLanguage();
 /** The voice that reads a meaning aloud. */
@@ -25,6 +26,18 @@ export const offeredLanguage = typeof window === 'undefined' ? null : languageTo
 export function chooseHelpLanguage(next: HelpLanguage): void {
   writeString(STORAGE_KEY, next);
   if (next !== helpLanguage) window.location.reload();
+}
+
+/** The interface's own words, before the first screen shows. Without them (a first start offline) the interface is English. */
+export async function loadInterfaceLanguage(): Promise<void> {
+  if (helpLanguage === 'en') return;
+  try {
+    const { default: table } = await (helpLanguage === 'id' ? import('../data/interface/id.json') : import('../data/interface/vi.json'));
+    setInterfaceTable(table, helpLanguage);
+    document.documentElement.lang = helpLanguage;
+  } catch (error) {
+    debugLogger.warn('App', 'Interface texts unavailable; showing English.', error);
+  }
 }
 
 /** `words`: course word id → meaning. `text`: `textKey` of an English text → the same text in the learner's language. */

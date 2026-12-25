@@ -1,31 +1,27 @@
-import { useState } from 'react';
 import { TopToast } from '../../lib/widgets';
 import { chooseHelpLanguage, offeredLanguage } from '../../services/helpLanguage';
-import { useAppStore } from '../../store/useAppStore';
 
 /** Asked in the language itself: whoever needs it can read it. */
 const OFFERS = {
-  id: { title: 'Baca artinya dalam bahasa Indonesia?', message: 'Arti kata, kalimat, dan penjelasan di Buku 2. Bisa diubah di Settings.', yes: 'Indonesia' },
-  vi: { title: 'Xem nghĩa bằng tiếng Việt?', message: 'Nghĩa của từ, câu và phần giải thích trong Quyển 2. Có thể đổi trong Settings.', yes: 'Tiếng Việt' },
+  id: { title: 'Pakai aplikasi ini dalam bahasa Indonesia?', message: 'Menu, kamus, arti kata, dan penjelasan di Buku 2. Bisa diubah di Pengaturan.', yes: 'Indonesia' },
+  vi: { title: 'Dùng ứng dụng bằng tiếng Việt?', message: 'Menu, từ điển, nghĩa của từ và phần giải thích trong Quyển 2. Có thể đổi trong Cài đặt.', yes: 'Tiếng Việt' },
 };
 
 /**
- * Once, when a device set to Indonesian or Vietnamese opens a Book 2 lesson: its meanings can be in that language.
- * Either answer is kept; Settings changes it later. `isBusy`: something else is open over the lesson.
+ * Once, on a device set to Indonesian or Vietnamese: the app can be in that language. Either answer is kept; Settings
+ * changes it later. `isBusy`: the learner is studying or has something else open.
  */
-export function HelpLanguageOffer({ isBusy }: { isBusy: boolean }) {
-  const isBook2Lesson = useAppStore((state) => state.isLessonWindowOpen && state.activeBookId === 2);
-  const [answered, setAnswered] = useState(false);
+export function HelpLanguageOffer({ isBusy, onAnswered }: { isBusy: boolean; onAnswered: () => void }) {
   if (!offeredLanguage) return null;
   const { title, message, yes } = OFFERS[offeredLanguage];
   return (
     <TopToast
-      open={isBook2Lesson && !isBusy && !answered}
+      open={!isBusy}
       icon="dictionary"
       title={title}
       message={message}
       dismissLabel="English"
-      onDismiss={() => { chooseHelpLanguage('en'); setAnswered(true); }}
+      onDismiss={() => { chooseHelpLanguage('en'); onAnswered(); }}
       actionLabel={yes}
       onAction={() => chooseHelpLanguage(offeredLanguage!)}
     />

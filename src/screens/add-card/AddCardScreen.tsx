@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useAddCard } from './hooks/useAddCard';
 import { ActionButton, AppIcon, ScreenHeader } from '../../lib/widgets';
 import { cn } from '../../utils/cn';
+import { say } from '../../utils/interfaceText';
 import { DictionaryRow } from '../search';
 
 interface AddCardScreenProps {
@@ -175,7 +176,7 @@ export function AddCardScreen({ onClose }: AddCardScreenProps) {
           <p className="mb-5 text-center text-xl font-black tracking-tight text-ui-ink-strong sm:text-2xl">
             {isBack
               ? <>What does it <span className="text-brand-primary">mean</span>?</>
-              : <>Type <span className="text-brand-primary">Chinese</span>, <span className="text-brand-primary">pinyin</span> or <span className="text-brand-primary">English</span></>}
+              : <>Type <span className="text-brand-primary">Chinese</span>, <span className="text-brand-primary">pinyin</span> or <span className="text-brand-primary">{say('English', 'to type')}</span></>}
           </p>
           {/* The lift sits on the wrapper: the flipping card owns `transform`. */}
           <div className={cn(CARD_SIZE, 'transition-transform duration-200', isFocused && '-translate-y-1')}>

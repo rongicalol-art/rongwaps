@@ -125,6 +125,14 @@ Character decomposition evaluation uses a private, provenance-first staging subs
 
 `character_decompositions` is a guarded release projection and is not the existing runtime `character_breakdowns_v2` table. A future static-pack publisher may read only an approved, license-cleared release. Until that separate phase is approved, the app continues using its current breakdown packs unchanged.
 
+### The learner's language
+
+The app is written in English and shown in Indonesian or Vietnamese when the learner chose it (`content/help/README.md`). The language is read once at start (`src/services/helpLanguage.ts`); changing it reloads the page, so nothing in memory mixes two languages. Three places do the work, and no screen or hook asks for the language:
+
+- Interface texts: `interfaceLanguagePlugin` in `vite.config.ts` sends the JSX of `src/` through `src/lib/interface/`, which looks up text children and spoken attributes in `src/data/interface/<language>.json`. Without a table (English, tests, prerendered pages) it returns what it was given.
+- Lesson packs: `createPackLoader`'s `prepare` step puts the help file's text in place of the English. A changed word keeps its English in `authored`, which shared quizzes and matching rules read.
+- Dictionary: the engine, the workers and the pack loaders read `dictionaryFolder(language)`. A row then carries `definitions` in that language and `english` beside it; rules read the English, screens show the other.
+
 ### Shared dictionary engine
 
 `shared/` owns browser-independent dictionary ranking, normalization, definition parsing and word matching. Browser utility paths re-export this single implementation; the Node dictionary worker imports it directly. Server imports from `src/` are type-only. `scripts/performance/studyPacks.ts` derives deployment bundles through a Vite plugin; it never changes canonical `public/data/` packs. The study pack kind uses `createPackLoader`, with the same authenticated transport and bounded retention as other content.

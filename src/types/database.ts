@@ -16,6 +16,11 @@ export interface DBDictionaryRow {
   pinyin_accented: string | null;
   pinyin_flat: string | null;
   definitions: string[] | Record<string, string> | null;
+  /**
+   * When `definitions` are in the learner's language: the same senses in English, one for one, which every rule about a
+   * sense reads (pointers, word types, surnames). A definition that a neighbour's already says is then ''.
+   */
+  english?: string[];
   frequency_score?: number | null;
   curriculum_level?: number | null;
 }
@@ -44,6 +49,8 @@ export interface DBDictionaryEntry {
   simplified: string;
   pinyin: string[] | null;
   definitions: string[] | Record<string, string> | null;
+  /** The row's English senses when `definitions` are in the learner's language (`DBDictionaryRow`). */
+  english?: string[];
   frequency_score?: number | null;
   curriculum_level?: number | null;
 }

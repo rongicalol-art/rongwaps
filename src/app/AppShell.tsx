@@ -8,6 +8,7 @@ import { LocalSaveNotice } from './components/LocalSaveNotice';
 import { PwaUpdatePrompt } from './components/PwaUpdatePrompt';
 import { SurveyLauncher } from './components/SurveyLauncher';
 import { ResumeLaunch } from '../features/practice';
+import { offeredLanguage } from '../services/helpLanguage';
 import { useAppShell } from './hooks/useAppShell';
 import { LazyLandingPage } from '../screens/landing/LazyLandingPage';
 import { dismissPrerender } from '../utils/browser/prerender';
@@ -41,6 +42,8 @@ export default function AppShell() {
   const ready = !isLoading && !isSignedOut;
   useEffect(() => { if (ready) dismissPrerender(); }, [ready]);
   const [socialReady, setSocialReady] = useState(false);
+  // The language comes first: choosing one starts the app again, with the other notices in that language.
+  const [isLanguageOpen, setIsLanguageOpen] = useState(offeredLanguage !== null);
   useEffect(() => {
     if (!ready) return;
     const run = () => {
@@ -154,9 +157,9 @@ export default function AppShell() {
       )}
 
       <SurveyLauncher isBusy={nav.activeTab !== 'path' || Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending)} />
-      <HelpLanguageOffer isBusy={Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending)} />
+      {isLanguageOpen && <HelpLanguageOffer isBusy={Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending)} onAnswered={() => setIsLanguageOpen(false)} />}
       <PwaUpdatePrompt />
-      <LegalUpdateNotice />
+      {!isLanguageOpen && <LegalUpdateNotice />}
       <LocalSaveNotice />
     </HeaderSocialProvider>
   );

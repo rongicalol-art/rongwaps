@@ -11,6 +11,9 @@ export const HELP_LANGUAGES: ReadonlyArray<{ value: HelpLanguage; label: string;
   { value: 'vi', label: 'Tiếng Việt', speech: 'vi-VN' },
 ];
 
+/** Where a language's dictionary lies: files with the same names as the English ones (scripts/performance/dictionaryHelp.ts). */
+export const dictionaryFolder = (language: HelpLanguage): string => (language === 'en' ? '/data' : `/data/help/${language}`);
+
 /** A help language the device is set to, to be asked about once: null when it has none, or when the learner already chose. */
 export function languageToOffer(saved: string | null, deviceLanguages: readonly string[]): Exclude<HelpLanguage, 'en'> | null {
   if (saved !== null) return null;
@@ -41,7 +44,7 @@ export function textKey(text: string): string {
 }
 
 /** Fields that hold English a learner reads (a pattern or a title may mix it with Chinese). Ids, kinds, Chinese and pinyin are never touched. */
-const TEXT_FIELDS = new Set(['english', 'title', 'titleEnglish', 'titleTraditional', 'titleSimplified', 'pattern', 'prompt', 'note', 'why', 'hint', 'successNote', 'fallbackRepair']);
+const TEXT_FIELDS = new Set(['english', 'title', 'titleEnglish', 'titleTraditional', 'titleSimplified', 'setting', 'pattern', 'prompt', 'note', 'why', 'hint', 'successNote', 'fallbackRepair']);
 /** Lists of such texts. */
 const LIST_FIELDS = new Set(['summary', 'patternColumns']);
 const TITLE_PARTS = ' · ';

@@ -5,20 +5,21 @@ import { HELP_LANGUAGES, textKey } from '../../src/utils/helpText';
 import { normalizeMeaning } from '../../src/utils/vocabulary/meaningChoices';
 import { readJson } from '../acceptance_helpers';
 
-/** content/help/: Book 2, and the words of Book 1, in the languages a learner can choose instead of English. */
+/** content/help/: Book 2, and the words of every book, in the languages a learner can choose instead of English. */
 const languages = HELP_LANGUAGES.map(({ value }) => value).filter((language) => language !== 'en');
+const BOOKS = [1, 2, 3, 4];
 const han = (text: string) => (text.match(/\p{Script=Han}+/gu) ?? []).sort().join(' ');
 /** A corrected English line may wait for its translation (the app shows the English), but not a whole lesson's worth. */
 const MAY_WAIT = 0.01;
 
 for (const language of languages) {
-  test(`${language}: Book 2 is covered, and every word of Book 1`, async () => {
-    for (const bookId of [1, 2]) {
+  test(`${language}: Book 2 is covered, and every word of the other books`, async () => {
+    for (const bookId of BOOKS) {
       const source = await readHelpFile(language, bookId);
       const english = await englishOfBook(bookId);
       assert.ok(source, `content/help/${language}/book-${bookId}.json`);
       assert.deepEqual([...english.words.keys()].filter((id) => !source.words[id]), []);
-      if (bookId === 1) continue;
+      if (bookId !== 2) continue;
       const missing = [...english.text].filter((text) => !source.text[text]);
       assert.ok(missing.length <= english.text.size * MAY_WAIT, `${missing.length} texts without a translation, first: ${missing.slice(0, 5).join(' | ')}`);
     }
@@ -26,7 +27,7 @@ for (const language of languages) {
 
   test(`${language}: two words of a book read the same only when their English does`, async () => {
     // A race plans one quiz for all its players on the English meanings, so a translation must not make two answers look alike.
-    for (const bookId of [1, 2]) {
+    for (const bookId of BOOKS) {
       const { words } = (await readHelpFile(language, bookId))!;
       const items = readJson<{ items: Array<{ id: string; traditional: string; meaning: string }> }>(`public/data/vocabulary/book-${bookId}.json`).items;
       const english = new Map<string, { meaning: string; word: string }>();

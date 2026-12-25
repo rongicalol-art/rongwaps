@@ -125,6 +125,13 @@ export function SourcesContent() {
               the pronunciation data derived from it are shared under the same license.
             </>,
             <>
+              Dictionary in Indonesian and Vietnamese: the meanings come from{' '}
+              <Ext href="https://cidict.org/">CC-CIDICT</Ext> (Harmony Mandarin, published by MDBG) and{' '}
+              <Ext href="https://github.com/ph0ngp/CVDICT">CVDICT</Ext> (Phong Phan), both made from CC-CEDICT and licensed under{' '}
+              <Ext href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Ext>. We matched them to our entries,
+              corrected some and translated what was missing; the result is shared under the same license.
+            </>,
+            <>
               Word types on dictionary meanings (noun, verb…) were assigned with AI help and checked against English{' '}
               <Ext href="https://en.wiktionary.org/">Wiktionary</Ext> (
               <Ext href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Ext>) through{' '}

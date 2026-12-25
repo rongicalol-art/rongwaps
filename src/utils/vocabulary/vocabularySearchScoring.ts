@@ -3,9 +3,10 @@
  */
 
 import type { Flashcard } from '../../data/flashcards';
-import { expandSlashAndOptionalVariants, stripPinyinTones } from '../pinyin/pinyinNormalize';
+import { expandSlashAndOptionalVariants, foldMarks, stripPinyinTones } from '../pinyin/pinyinNormalize';
 import { escapeRegExp } from '../escapeRegExp';
 import { getSemanticSynonymStems, stemEnglishPhrase, stemEnglishWord } from './englishStem';
+import { englishMeaning } from './meaningChoices';
 
 export function getSmartScore(
   card: Flashcard,
@@ -17,13 +18,14 @@ export function getSmartScore(
 
   const frontVariations = expandSlashAndOptionalVariants(card.front || '');
   const pinyinVariations = expandSlashAndOptionalVariants(card.pinyin || '');
-  // A word that shows a translation is found by its English too.
-  const definitions = [card.back, card.authored?.back].filter(Boolean).join('; ').toLowerCase();
+  // A word that shows a translation is found by its English too, and without the marks of "bạn bè".
+  const definitions = (card.authored ? [card.back, foldMarks(card.back), card.authored.back] : [card.back]).filter(Boolean).join('; ').toLowerCase();
   const cleanQuery = lowerQuery.trim().replace(/^(?:to |an? |the )/, '');
-  const queryStem = stemEnglishPhrase(cleanQuery);
+  // Word stems are English: they never look at a translation, nor at a query with other letters.
+  const queryStem = /[^a-z0-9' -]/.test(cleanQuery) ? '' : stemEnglishPhrase(cleanQuery);
   const singleStem = !cleanQuery.includes(' ') ? stemEnglishWord(cleanQuery) : '';
   const synonymStems = getSemanticSynonymStems(cleanQuery);
-  const defWords = definitions
+  const defWords = englishMeaning(card).toLowerCase()
     .replace(/\[[^\]]*\]|\([^)]*\)/g, ' ')
     .split(/[^a-z]+/)
     .filter(Boolean);

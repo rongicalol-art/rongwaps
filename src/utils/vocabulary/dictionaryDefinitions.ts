@@ -38,8 +38,8 @@ export function sensesForReading(
   return entry.pinyin?.some(matches) ? pending : null;
 }
 
-/** CEDICT cross-reference senses ("abbr. for Singapore 新加坡", "variant of 嬭") mean nothing to a beginner. */
-const REFERENCE_SENSE_RE = /^(?:abbr\.|(?:old |archaic |popular )?variant of\b)/i;
+/** CEDICT cross-reference senses ("abbr. for Singapore 新加坡", "variant of 嬭") mean nothing to a beginner; also in Indonesian and Vietnamese. */
+const REFERENCE_SENSE_RE = /^(?:abbr\.|(?:old |archaic |popular )?variant of\b|(?:singkatan|varian|variasi)\b|(?:chữ )?viết tắt|biến thể)/i;
 
 /** Hover gloss for beginners: no cross-references, no long parenthetical notes. */
 export function beginnerDefinitions(defs: string[]): string[] {

@@ -15,6 +15,9 @@ export interface SanitizedDefinitions {
   taiwan_pronunciation?: string;
 }
 
+/** "surname Wang", which means nothing to a learner; not 姓名 "surname and given name". */
+export const SURNAME_SENSE_RE = /^surname\s+(?!and\b)/i;
+
 const BOUND_FORM_RE = /^\s*\(bound form\)\s*/i;
 
 /** CC-CEDICT marks a sense that only lives inside longer words "(bound form)": the sense without that jargon, and whether it had it. */
@@ -237,7 +240,7 @@ export function sanitizeDictionaryDefinitions(
 
   clean = Array.from(new Set(clean.filter((definition) =>
     definition.length > 0 &&
-    !/^surname\b/i.test(definition) &&
+    !SURNAME_SENSE_RE.test(definition) &&
     !/\(surname\)/i.test(definition)
   )));
 

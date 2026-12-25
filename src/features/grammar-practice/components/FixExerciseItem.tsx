@@ -3,10 +3,9 @@ import { motion } from 'motion/react';
 import type { FixItem, SentenceEntry } from '../../../types/models';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
 import { useWordFlip } from '../../../hooks/useWordFlip';
-import { helpLanguage } from '../../../services/helpLanguage';
 import { changedKey, correctionOf, sentenceUnits, waysToFix, wordGaps, type SentenceUnit, type WordGap } from '../../../utils/grammar/correctedSentence';
 import { matchRepair } from '../../../utils/grammar/grammarPracticeCheck';
-import { phraseIn } from '../../../utils/helpPhrases';
+import { say } from '../../../utils/interfaceText';
 import { cn } from '../../../utils/cn';
 import { PracticeChoiceButton, type PracticeChoiceState } from '../../practice';
 import { textIn, type PracticeScript } from '../practiceTypes';
@@ -28,7 +27,6 @@ interface FixExerciseItemProps {
   onReport?: (index: number) => void;
 }
 
-const say = phraseIn(helpLanguage);
 const TASK = {
   move: 'Tap the word in the wrong place.',
   swap: 'Tap the wrong word.',

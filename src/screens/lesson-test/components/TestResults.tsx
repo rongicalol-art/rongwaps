@@ -4,6 +4,7 @@ import type { LottieRefCurrentProps } from 'lottie-react';
 import { BIRD_LAST_FRAME, StatTile, formatTime, loadBird } from '../../../features/practice';
 import { AppIcon, IconActionButton, LottiePlayer } from '../../../lib/widgets';
 import type { LessonTestMode } from '../../../types/lessonTest';
+import { say } from '../../../utils/interfaceText';
 import type { LessonTestScore } from '../../../utils/lesson/lessonTestPlan';
 import { TestDock } from './TestDock';
 
@@ -23,7 +24,7 @@ function focusRows(score: LessonTestScore, lessonId: number) {
 }
 
 interface CelebrationProps {
-  headline: string[];
+  headline: string;
   /** Pass/perfect headlines are in the success colour. */
   success: boolean;
   children?: React.ReactNode;
@@ -110,7 +111,7 @@ function Celebration({ headline, success, children, dock, onClose, covered = fal
             </div>
           </div>
           <h1 ref={titleRef} className={`flex flex-wrap justify-center gap-2 text-center text-3xl font-black md:text-4xl ${success ? 'text-feedback-success-text' : 'text-ui-ink-strong'}`}>
-            {headline.map((word, index) => <span key={`${word}-${index}`} className="inline-block">{word}</span>)}
+            {say(headline).split(' ').map((word, index) => <span key={`${word}-${index}`} className="inline-block">{word}</span>)}
           </h1>
           <div ref={restRef} className="mt-6 flex w-full flex-col items-center gap-5">{children}</div>
         </div>
@@ -133,16 +134,16 @@ interface TestResultsProps {
   covered?: boolean;
 }
 
-function passedHeadline(lessonId: number, mode: LessonTestMode): string[] {
-  if (mode === 'listening') return ['Listening', 'passed!'];
-  if (mode === 'reading') return ['Reading', 'passed!'];
-  return ['Lesson', String(lessonId), 'passed!'];
+function passedHeadline(lessonId: number, mode: LessonTestMode): string {
+  if (mode === 'listening') return 'Listening passed!';
+  if (mode === 'reading') return 'Reading passed!';
+  return `Lesson ${lessonId} passed!`;
 }
 
-function perfectHeadline(mode: LessonTestMode): string[] {
-  if (mode === 'listening') return ['Perfect', 'listening!'];
-  if (mode === 'reading') return ['Perfect', 'reading!'];
-  return ['Perfect', 'test!'];
+function perfectHeadline(mode: LessonTestMode): string {
+  if (mode === 'listening') return 'Perfect listening!';
+  if (mode === 'reading') return 'Perfect reading!';
+  return 'Perfect test!';
 }
 
 /** After the test: how it went per part, what to fix, then the Fix round, Scripts & answers, or later (the corner's close). */
@@ -150,7 +151,7 @@ export function TestResults({ lessonId, mode = 'both', score, seconds, passed, o
   const [rows] = useState(() => focusRows(score, lessonId));
   const misses = score.missed.length;
   const percent = Math.round((score.correct / score.total) * 100);
-  const headline = misses === 0 ? perfectHeadline(mode) : passed ? passedHeadline(lessonId, mode) : ['Almost', 'there!'];
+  const headline = misses === 0 ? perfectHeadline(mode) : passed ? passedHeadline(lessonId, mode) : 'Almost there!';
   const showListening = mode !== 'reading';
   const showReading = mode !== 'listening';
   const tileGrid = showListening && showReading
@@ -215,7 +216,7 @@ interface TestDoneProps {
 export function TestDone({ lessonId, mode = 'both', passed, rescheduled, onScripts, onClose, covered = false }: TestDoneProps) {
   return (
     <Celebration
-      headline={passed ? passedHeadline(lessonId, mode) : ['Mistakes', 'fixed!']}
+      headline={passed ? passedHeadline(lessonId, mode) : 'Mistakes fixed!'}
       success={passed}
       covered={covered}
       dock={<TestDock label="Back to lesson" onPress={onClose} secondary={{ label: 'Scripts & answers', onPress: onScripts }} paused={covered} />}

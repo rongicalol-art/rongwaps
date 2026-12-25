@@ -6,6 +6,7 @@ import type { DBVocabularyRow } from '../../../types/database';
 import { characterForms, computeStreak, countKnownCharacters, firstReviewAt, lessonProgress } from '../../../utils/srs/profileStats';
 import { studyTimes } from '../../../utils/srs/studyDays';
 import { computeReviewOverview } from '../../../utils/srs/reviewOverview';
+import { interfaceLocale } from '../../../utils/interfaceText';
 
 export function useProfileData() {
   const state = useAppStore(useShallow((s) => ({
@@ -48,7 +49,7 @@ export function useProfileData() {
       known: computeReviewOverview(state.srsData, state.learnedCards, now).knownTotal,
       characters: countKnownCharacters(state.learnedCards, forms),
       reviews: state.reviewArchive.count + state.reviewEvents.length, grammarPages: state.grammarPages,
-      firstReview: firstReview === null ? null : new Date(firstReview).toLocaleDateString('en', { month: 'short', year: 'numeric' }),
+      firstReview: firstReview === null ? null : new Date(firstReview).toLocaleDateString(interfaceLocale(), { month: 'short', year: 'numeric' }),
       recentWordIds,
       loading: vocabulary === null && !failed, failed,
       retry: () => { setFailed(false); setAttempt((value) => value + 1); },

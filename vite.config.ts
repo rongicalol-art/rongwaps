@@ -37,6 +37,23 @@ function chineseFontStylesPlugin(): Plugin {
   };
 }
 
+/**
+ * JSX in `src/` goes through src/lib/interface/, which shows the interface in the learner's language. Done here and
+ * not with `jsxImportSource`, which would bundle a second copy of that module while developing.
+ */
+function interfaceLanguagePlugin(): Plugin {
+  const source = path.resolve(__dirname, 'src') + path.sep;
+  const runtime = path.resolve(source, 'lib/interface') + path.sep;
+  return {
+    name: 'rongwaps-interface-language',
+    enforce: 'pre',
+    resolveId(id, importer) {
+      const name = /^react\/(jsx(?:-dev)?-runtime)$/.exec(id)?.[1];
+      return name && importer?.startsWith(source) && !importer.startsWith(runtime) ? `${runtime}${name}.ts` : undefined;
+    },
+  };
+}
+
 function decompositionRuntimeDevPackPlugin(): Plugin {
   const configuredPackRoot = process.env.DECOMPOSITION_RUNTIME_PACK_DIR
     || process.env.VITE_DECOMPOSITION_RUNTIME_PACK_DIR;
@@ -197,7 +214,7 @@ process.env.VITE_APP_RELEASE ||= process.env.APP_COMMIT ?? '';
 
 export default defineConfig(() => {
   return {
-    plugins: [studyPacksPlugin(), chineseFontStylesPlugin(), react(), tailwindcss(), decompositionRuntimeDevPackPlugin(), shellPrecachePlugin, pwaPlugin],
+    plugins: [studyPacksPlugin(), chineseFontStylesPlugin(), interfaceLanguagePlugin(), react(), tailwindcss(), decompositionRuntimeDevPackPlugin(), shellPrecachePlugin, pwaPlugin],
     build: {
       outDir: 'dist',
       emptyOutDir: true,

@@ -1,4 +1,4 @@
-import { stripPinyinTones } from './pinyinNormalize';
+import { foldMarks, stripPinyinTones } from './pinyinNormalize';
 import { escapeRegExp } from './escapeRegExp';
 import { builtWith, type PartsIndex } from './parts';
 import { isReferenceOnlyDefinitions, sanitizeDictionaryDefinitions } from './dictionaryDefinitions';
@@ -17,12 +17,20 @@ export interface SearchResult {
   /** The course's everyday gloss ("Simple definitions"). */
   courseSimple?: string;
   bookId?: number; lessonId?: number; pos?: string; audio?: string;
+  /** Only in an index whose meanings are not English: a word never to suggest beside another (`isNoisyDictionarySuggestion` reads English). */
+  noisy?: boolean;
   match_type: 'exact' | 'prefix' | 'partial';
   total_score: number;
 }
 
-// Compact tuple: [id, simplified, traditional (if diff else ''), pinyin_accented, pinyin_flat, definitions[], freq, word type of the first sense?]
-export type CompactSearchEntry = [number, string, string, string, string, string[], number, string?];
+/**
+ * The language of an index's meanings. English is understood in depth (articles, inflections, synonyms: "went" finds
+ * 去). Another language is compared word by word as it is written, and its marks are optional: "ban be" finds "bạn bè".
+ */
+export type GlossLanguage = 'english' | 'other';
+
+// Compact tuple: [id, simplified, traditional (if diff else ''), pinyin_accented, pinyin_flat, definitions[], freq, word type of the first sense?, noisy?]
+export type CompactSearchEntry = [number, string, string, string, string, string[], number, (string | null)?, 1?];
 
 const flatPinyin = (pinyin: string | null | undefined) => (pinyin ?? '').normalize('NFC').toLowerCase().replace(/[\s'’·]/g, '');
 
@@ -46,9 +54,9 @@ export function firstPosTag(value: string | undefined): string | undefined {
  * spellings that only share its simplified form (和 before 龢), stubs among
  * those dropped (咊 "old variant of 和"), then by learner rank.
  */
-export function rankExactRows<T extends { traditional: string; definitions: unknown }>(rows: readonly T[], query: string, scoreOf: (row: T) => number | undefined): T[] {
+export function rankExactRows<T extends { traditional: string; definitions: unknown; english?: unknown }>(rows: readonly T[], query: string, scoreOf: (row: T) => number | undefined): T[] {
   return rows
-    .filter((row) => row.traditional === query || !isReferenceOnlyDefinitions(row.definitions))
+    .filter((row) => row.traditional === query || !isReferenceOnlyDefinitions(row.english ?? row.definitions))
     .sort((a, b) => Number(b.traditional === query) - Number(a.traditional === query) || (scoreOf(b) ?? -1) - (scoreOf(a) ?? -1));
 }
 
@@ -76,6 +84,8 @@ interface PreparedGloss {
   stems: string[];
   stemmedPhrase: string;
   defIndex: number;
+  /** The gloss with its marks, in a language that has them: "bạn" typed with its mark is not "bàn". */
+  marked?: string;
 }
 
 interface PreparedEntry {
@@ -137,7 +147,7 @@ function extractPinyinSyllables(pinyinAccented: string): string[] {
     .filter(Boolean);
 }
 
-function prepareGlossesForDefs(defs: string[]): PreparedGloss[] {
+function prepareGlossesForDefs(defs: string[], language: GlossLanguage): PreparedGloss[] {
   const result: PreparedGloss[] = [];
   for (let dIdx = 0; dIdx < defs.length; dIdx++) {
     const definition = defs[dIdx];
@@ -147,20 +157,20 @@ function prepareGlossesForDefs(defs: string[]): PreparedGloss[] {
       .replace(/\[[^\]]*\]|\([^)]*\)/g, ' ')
       .split(/[;,/]/);
     for (const part of parts) {
-      const cleaned = part
-        .replace(/^(?:to |an? |the |be )/, '')
+      const cleaned = (language === 'english' ? part.replace(/^(?:to |an? |the |be )/, '') : foldMarks(part))
         .replace(/[^a-z0-9' -]/g, ' ')
         .trim()
         .replace(/\s+/g, ' ');
       if (!cleaned) continue;
       const words = cleaned.split(' ').filter(Boolean);
-      const stems = words.map(stemEnglishWord);
+      const stems = language === 'english' ? words.map(stemEnglishWord) : words;
       result.push({
         raw: cleaned,
         words,
         stems,
         stemmedPhrase: stems.join(' '),
         defIndex: dIdx,
+        ...(language === 'other' ? { marked: ` ${part.normalize('NFC').replace(/[^\p{L}\p{N}' -]/gu, ' ').replace(/\s+/g, ' ').trim()} ` } : {}),
       });
     }
   }
@@ -191,6 +201,7 @@ function getPreparedEntry(
   index: CompactSearchEntry[],
   slots: Map<number, PreparedEntry>,
   idx: number,
+  language: GlossLanguage,
 ): PreparedEntry {
   let entry = slots.get(idx);
   if (entry) return entry;
@@ -202,7 +213,7 @@ function getPreparedEntry(
     trad: t || s,
     pinyinSyllables: syllables,
     pinyinInitials: computePinyinInitials(py),
-    glosses: prepareGlossesForDefs(defs),
+    glosses: prepareGlossesForDefs(defs, language),
   };
   slots.set(idx, entry);
   if (slots.size > 4096) slots.delete(slots.keys().next().value!);
@@ -425,10 +436,15 @@ export function segmentPinyinQuery(
   return results.length >= 2 ? results : [];
 }
 
-/** Lowercased Latin query with spacing collapsed and a leading "to"/"a"/"an"/"the" dropped. */
-export const normalizeLatinQuery = (query: string) => query.trim().toLowerCase().replace(/\s+/g, ' ').replace(/^(?:to |an? |the )/, '');
+/** Lowercased Latin query with spacing collapsed: in English a leading "to"/"a"/"an"/"the" is dropped, in another language the marks. */
+export const normalizeLatinQuery = (query: string, language: GlossLanguage = 'english') => {
+  const spaced = query.trim().toLowerCase().replace(/\s+/g, ' ');
+  return language === 'english' ? spaced.replace(/^(?:to |an? |the )/, '') : foldMarks(spaced);
+};
 /** Typo matching covers one plain word of 5+ letters; only those queries need a whole-corpus rescan. */
-export const allowsTypoMatch = (query: string) => /^[a-z]{5,}$/.test(normalizeLatinQuery(query));
+export const allowsTypoMatch = (query: string, language: GlossLanguage = 'english') => /^[a-z]{5,}$/.test(normalizeLatinQuery(query, language));
+/** A letter no pinyin has ("ạ", "ơ", "đ"): the word typed is Vietnamese, however much its plain letters look like pinyin. */
+const NOT_PINYIN = /[^a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜêḿńňǹ0-9\s:'’*?＊？-]/u;
 
 /** CC-CEDICT capitalizes the pinyin of names (學習強國 "Xué xí Qiáng guó", 凱蒂貓 "Kǎi dì Māo"). */
 const NAME_PINYIN_RE = /(?:^|\s)[A-ZĀÁǍÀĒÉĚÈŌÓǑÒ]/;
@@ -447,6 +463,7 @@ export function searchInIndex(
   searchQuery: string,
   resultLimit = 30,
   allowTypoFallback = true,
+  language: GlossLanguage = 'english',
 ): SearchResult[] {
   const query = searchQuery.trim();
   if (!query || !index || resultLimit <= 0) return [];
@@ -496,18 +513,22 @@ export function searchInIndex(
         const trad = t || s;
         return hanziParts.every((hp) => s.includes(hp) || trad.includes(hp));
       });
-      const subResults = searchInIndex(candidates, latinPart, resultLimit, allowTypoFallback);
+      const subResults = searchInIndex(candidates, latinPart, resultLimit, allowTypoFallback, language);
       if (subResults.length > 0) return subResults;
     }
   }
 
-  const queryLower = normalizeLatinQuery(query);
+  const isEnglish = language === 'english';
+  const queryLower = normalizeLatinQuery(query, language);
   const isHanzi = hasHanzi;
-  const queryFlat = stripPinyinTones(query);
+  // Typed with its marks ("bạn"), a word of another language means just that word, not "bàn" or "ban".
+  const typed = query.toLowerCase().normalize('NFC').replace(/\s+/g, ' ');
+  const typedMarks = !isEnglish && !isHanzi && typed !== queryLower;
+  const queryFlat = !isEnglish && !isHanzi && NOT_PINYIN.test(typed) ? '' : stripPinyinTones(query);
   const toneTokens = !isHanzi ? parseToneNumberedPinyin(query) : null;
-  const queryStemmed = !isHanzi ? stemEnglishPhrase(queryLower) : '';
-  const querySingleStem = !isHanzi && !queryLower.includes(' ') ? stemEnglishWord(queryLower) : '';
-  const synonymStems = !isHanzi ? getSemanticSynonymStems(queryLower) : [];
+  const queryStemmed = isHanzi ? '' : isEnglish ? stemEnglishPhrase(queryLower) : queryLower;
+  const querySingleStem = isHanzi || queryLower.includes(' ') ? '' : isEnglish ? stemEnglishWord(queryLower) : queryLower;
+  const synonymStems = !isHanzi && isEnglish ? getSemanticSynonymStems(queryLower) : [];
   // Fast pre-filter prefix: the first 3 characters of the stem (or full stem for 2-3 char stems like "go"/"eat")
   // or any semantic synonym prefix must appear in the raw definition string before we tokenize/stem.
   const stemRootPrefix = querySingleStem.length >= 2
@@ -521,7 +542,7 @@ export function searchInIndex(
   const shortQueryWord = queryLower.length < 3
     ? new RegExp(`(?:^|[^a-z])(?:${escapeRegExp(queryLower)}(?![a-z0-9'-])${queryStemmed.length >= 2 ? `|${escapeRegExp(stemRootPrefix)}` : ''})`)
     : null;
-  const allowTypo = allowsTypoMatch(query);
+  const allowTypo = allowsTypoMatch(query, language);
   const matches: SearchResult[] = [];
   const rareNames = new Set<number>();
 
@@ -588,7 +609,7 @@ export function searchInIndex(
       // Does any definition contain the stem root prefix, query substring, or semantic synonym prefix?
       let mightMatchEnglish = false;
       for (let d = 0; d < defs.length; d++) {
-        const defLower = defs[d].toLowerCase();
+        const defLower = isEnglish ? defs[d].toLowerCase() : foldMarks(defs[d]);
         if (
           (shortQueryWord
             ? shortQueryWord.test(defLower)
@@ -601,7 +622,7 @@ export function searchInIndex(
       }
 
       if (mightMatchEnglish) {
-        const entry = getPreparedEntry(index, slots, i);
+        const entry = getPreparedEntry(index, slots, i, language);
         const { glosses } = entry;
         for (let gIdx = 0; gIdx < glosses.length; gIdx++) {
           const g = glosses[gIdx];
@@ -640,6 +661,10 @@ export function searchInIndex(
           ) {
             gTier = 3;
           }
+          if (gTier > 2 && typedMarks && !g.marked?.includes(` ${typed}${gTier > 3 ? ' ' : ''}`)) {
+            gTier = 2;
+            gBonus = 0;
+          }
 
           if (gTier > tier || (gTier === tier && gTier > 0 && gBonus > senseBonus)) {
             tier = gTier;
@@ -665,6 +690,7 @@ export function searchInIndex(
         pinyin_accented: py,
         definitions: sanitized.definitions,
         measure_words: sanitized.measure_words,
+        ...(raw[8] ? { noisy: true } : {}),
         match_type: matchType,
         // Tier dominates; within the same tier, sense specificity + learner frequency rank the best translation first.
         total_score: tier * 1000 + senseBonus + Math.max(0, Math.min(100, freq)) * 4 + brevityBonus,
@@ -675,10 +701,10 @@ export function searchInIndex(
   // Only run typo fallback if there were zero strong/prefix matches
   if (matches.length === 0 && allowTypo && allowTypoFallback) {
     for (let i = 0; i < index.length; i++) {
-      const entry = getPreparedEntry(index, slots, i);
+      const entry = getPreparedEntry(index, slots, i, language);
       const [id, s, , py, flat, defs, freq] = entry.raw;
       const hasTypo =
-        isOneTypo(queryFlat, flat) ||
+        (queryFlat && isOneTypo(queryFlat, flat)) ||
         entry.glosses.some((g) => g.words.some((word) => isOneTypo(queryLower, word)));
       if (hasTypo) {
         const sanitized = sanitizeDictionaryDefinitions(defs);
