@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ActionButton, AppIcon, Avatar, coverStyle, ProfileCoverGlyphs } from '../../../lib/widgets';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import { useAppStore } from '../../../store/useAppStore';
+import { interfaceLocale } from '../../../utils/interfaceText';
 import type { Person, ProfileCard } from '../../../../shared/lobby';
 import { lobby } from '../lobbyController';
 import { seenLabel, whereLabel } from '../socialText';
@@ -64,7 +65,7 @@ export function VisitProfile({ person, lesson, online }: { person: Person; lesso
   const shared = card ?? stored;
   const preset = shared?.cv ?? 'plain';
   const book = SAMPLE_BOOKS.find((item) => item.id === shared?.b);
-  const since = shared?.s ? new Date(shared.s).toLocaleDateString('en', { month: 'short', year: 'numeric' }) : null;
+  const since = shared?.s ? new Date(shared.s).toLocaleDateString(interfaceLocale(), { month: 'short', year: 'numeric' }) : null;
   const where = whereLabel(person.l, person.a, person.l === lesson);
   const status = !online ? (inbox ? seenLabel(saved?.seen) : 'Not online right now') : where === 'Online' ? 'Online' : `Online · ${where}`;
   const stats = [

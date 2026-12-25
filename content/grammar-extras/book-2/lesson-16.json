@@ -356,9 +356,13 @@
             "pinyin": "jīpiào"
           },
           {
-            "traditional": "貴不貴",
-            "simplified": "贵不贵",
-            "pinyin": "guì bú guì"
+            "traditional": "價格",
+            "simplified": "价格",
+            "pinyin": "jiàgé"
+          },
+          {
+            "traditional": "高不高",
+            "pinyin": "gāo bù gāo"
           },
           {
             "traditional": "。"
@@ -391,9 +395,13 @@
             "pinyin": "jīpiào"
           },
           {
-            "traditional": "貴不貴",
-            "simplified": "贵不贵",
-            "pinyin": "guì bú guì"
+            "traditional": "價格",
+            "simplified": "价格",
+            "pinyin": "jiàgé"
+          },
+          {
+            "traditional": "高不高",
+            "pinyin": "gāo bù gāo"
           },
           {
             "traditional": "。"
@@ -439,12 +447,12 @@
         ],
         "hint": "You need the word for “depends on”.",
         "result": {
-          "traditional": "暑假去不去歐洲，得看機票貴不貴。",
-          "simplified": "暑假去不去欧洲，得看机票贵不贵。",
-          "pinyin": "Shǔjià qù bú qù Ōuzhōu, děi kàn jīpiào guì bú guì.",
+          "traditional": "暑假去不去歐洲，得看機票價格高不高。",
+          "simplified": "暑假去不去欧洲，得看机票价格高不高。",
+          "pinyin": "Shǔjià qù bú qù Ōuzhōu, děi kàn jīpiào jiàgé gāo bù gāo.",
           "english": "Whether I go to Europe this summer depends on how expensive the plane tickets are."
         },
-        "successNote": "得看 + 貴不貴: it depends on the price."
+        "successNote": "得看 + 高不高: it depends on the price."
       },
       {
         "id": "b2l16g2-listen",

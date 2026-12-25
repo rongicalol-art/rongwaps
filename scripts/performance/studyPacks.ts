@@ -10,7 +10,10 @@ import { prepareVocabulary } from '../../src/utils/vocabulary/vocabularyMapping'
 import { lessonExamples, flashcardExtrasKey, type FlashcardExtrasRow } from '../../src/utils/vocabulary/flashcardExtrasPack';
 import { studyPartKey, type StudyPack, type StudyPart } from '../../src/utils/vocabulary/studyPack';
 import { extractCedictReference, sanitizeDictionaryDefinitions } from '../../shared/dictionaryDefinitions';
-import { courseFields, type CompactSearchEntry } from '../../shared/dictionarySearch';
+import type { CompactSearchEntry } from '../../shared/dictionarySearch';
+import { HELP_LANGUAGES } from '../../src/utils/helpText';
+import { courseSearchFiles, type CourseLookup } from './courseSearchFiles';
+import { buildDictionaryHelp } from './dictionaryHelp';
 import { courseCardsByRow, courseWordOf } from '../../src/utils/vocabulary/wordEntry';
 import type { GenericContentManifest } from '../../src/utils/packValidators';
 import type { DBDictionaryRow } from '../../src/types/database';
@@ -40,9 +43,7 @@ async function buildHotDecomposition(root: string, courseText: string): Promise<
 const HOT_DECOMPOSITION = '/data/decomposition-runtime/hot.json';
 const COURSE_CHARS = '/data/search/course-chars.json';
 const COURSE_WORDS = '/data/search/course-words.json';
-const COMMON_WORDS = '/data/search/common-words.json';
-// Phones search the most common words themselves (~0.65 MB Brotli); the server still answers every query in full.
-const COMMON_WORD_COUNT = 20_000;
+const COURSE_LOOKUP = '/data/search/course-lookup.json';
 const hash = (text: string) => createHash('sha256').update(text).digest('hex');
 /** Build artifacts only: source packs remain canonical and are never modified here. */
 export async function buildStudyPacks(root: string): Promise<Map<string, Buffer>> {
@@ -71,7 +72,7 @@ export async function buildStudyPacks(root: string): Promise<Map<string, Buffer>
     const group = groups.get(key) ?? []; group.push(card); groups.set(key, group);
   }
   const assets = new Map<string, Buffer>();
-  assets.set('/data/decomposition-runtime/hot.json', await buildHotDecomposition(root, cards.map(card => `${card.front}${card.traditional ?? ''}${card.simplified ?? ''}`).join('')));
+  assets.set(HOT_DECOMPOSITION, await buildHotDecomposition(root, cards.map(card => `${card.front}${card.traditional ?? ''}${card.simplified ?? ''}`).join('')));
   const parts: StudyPart[] = [];
   const cardIds = new Map(cards.map((card, id) => [card, id]));
   // Earliest course lesson per character (~30 kB): breakdowns rank "built with" by it, without downloading every vocabulary book.
@@ -90,24 +91,12 @@ export async function buildStudyPacks(root: string): Promise<Map<string, Buffer>
     const rows = (dictionary.get(word) ?? []).filter(row => row.traditional === word);
     for (const [rowId, linked] of courseCardsByRow(rows, wordCards)) courseByRow.set(rowId, linked[0]);
   }
-  assets.set('/data/search/course-lookup.json', Buffer.from(JSON.stringify({
+  const { items: index } = await json<{ items: CompactSearchEntry[] }>('/data/search/dictionary-search-index.json');
+  for (const [path, bytes] of courseSearchFiles('/data', {
     cards,
-    entries: [...courseLookup].map(([key, card]) => [key, cardIds.get(card)]),
-    rows: [...courseByRow].map(([rowId, card]) => [rowId, cardIds.get(card)]),
-  })));
-  // The search index is sorted most common first; course tags match the server's (same links, same rule).
-  // Without the rows' word types: the full dictionary's answer brings them, and the slice stays under its budget.
-  const common = (await json<{ items: CompactSearchEntry[] }>('/data/search/dictionary-search-index.json')).items.slice(0, COMMON_WORD_COUNT).map(item => item.slice(0, 7) as CompactSearchEntry);
-  const commonCourse = common.flatMap(([id, , , pinyin_accented]) => {
-    const card = courseByRow.get(id);
-    if (!card) return [];
-    // Phone rows show no speaker; the simple gloss and recordings arrive with the server's answer.
-    const fields = courseFields({ pinyin_accented }, card);
-    delete fields.courseSimple;
-    delete fields.audio;
-    return [[id, fields]];
-  });
-  assets.set(COMMON_WORDS, Buffer.from(JSON.stringify({ schemaVersion: 1, items: common, course: commonCourse })));
+    entries: [...courseLookup].map(([key, card]) => [key, cardIds.get(card)!]),
+    rows: [...courseByRow].map(([rowId, card]) => [rowId, cardIds.get(card)!]),
+  }, index)) assets.set(path, bytes);
 
   for (const [key, group] of groups) {
     const pack: StudyPack = { schemaVersion: 1, key, count: group.length, cards: group, sentences: [], extras: [], dictionary: [] };
@@ -152,10 +141,21 @@ export async function buildStudyPacks(root: string): Promise<Map<string, Buffer>
   return assets;
 }
 
+/** The study packs, and the dictionary in every language a learner can choose (scripts/build/precompressData.ts compresses those). */
+async function buildAll(root: string): Promise<Map<string, Buffer>> {
+  const assets = await buildStudyPacks(root);
+  const lookup = assets.get(COURSE_LOOKUP)!.toString();
+  for (const { value: language } of HELP_LANGUAGES) {
+    if (language === 'en') continue;
+    for (const [path, bytes] of await buildDictionaryHelp(root, language, JSON.parse(lookup) as CourseLookup)) assets.set(path, bytes);
+  }
+  return assets;
+}
+
 export function studyPacksPlugin(): Plugin {
   let root: string;
-  let pending: ReturnType<typeof buildStudyPacks> | undefined;
-  const getAssets = () => pending ??= buildStudyPacks(root).catch(error => { pending = undefined; throw error; });
+  let pending: ReturnType<typeof buildAll> | undefined;
+  const getAssets = () => pending ??= buildAll(root).catch(error => { pending = undefined; throw error; });
   return {
     name: 'rongwaps-study-packs',
     configResolved(config) { root = config.root; },
@@ -172,10 +172,13 @@ export function studyPacksPlugin(): Plugin {
       server.watcher.on('change', file => { if (file.includes('/public/data/') && file.endsWith('/manifest.json')) { pending = undefined; void prepareDevAssets().catch(error => server.config.logger.error(String(error))); } });
       server.middlewares.use(async (request, response, next) => {
         const path = request.url?.split('?')[0];
-        if (!path?.startsWith('/data/study/') && path !== '/data/search/course-lookup.json' && path !== HOT_DECOMPOSITION && path !== COURSE_CHARS && path !== COURSE_WORDS && path !== COMMON_WORDS) return next();
+        if (!path?.startsWith('/data/')) return next();
         try {
           const bytes = (await getAssets()).get(path);
-          if (!bytes) { response.statusCode = 404; response.end(); return; }
+          if (!bytes) {
+            if (!path.startsWith('/data/study/')) return next();
+            response.statusCode = 404; response.end(); return;
+          }
           response.setHeader('Content-Type', 'application/json');
           response.setHeader('Cache-Control', 'no-store');
           response.end(bytes);

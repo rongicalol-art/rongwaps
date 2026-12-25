@@ -40,6 +40,15 @@ export interface PosInfo {
   zh?: string;
 }
 
+/** The books also mark which ones stand only before a noun, only after it, take an object or split; a learner needs one name. */
+const STATIVE: PosInfo = {
+  label: 'Stative verb',
+  category: 'stative',
+  zh: '形容词',
+  explanation:
+    'Describes a quality or state — 漂亮 (pretty), 累 (tired). In Chinese these act like verbs: 她很漂亮 means “she is pretty”.',
+};
+
 export const POS_INFO: Record<string, PosInfo> = {
   N: {
     label: 'Noun',
@@ -70,27 +79,11 @@ export const POS_INFO: Record<string, PosInfo> = {
     explanation:
       'Describes an action — like 看 (to look) or 去 (to go). The verb does not change form no matter who does the action.',
   },
-  Vs: {
-    label: 'Stative verb',
-    category: 'stative',
-    zh: '形容词',
-    explanation:
-      'Describes a quality or state — 漂亮 (pretty), 累 (tired). In Chinese these act like verbs: 她很漂亮 means “she is pretty”.',
-  },
-  Vst: {
-    label: 'Stative verb',
-    category: 'stative',
-    zh: '形容词',
-    explanation:
-      'Describes a quality or state — 漂亮 (pretty), 累 (tired). In Chinese these act like verbs: 她很漂亮 means “she is pretty”.',
-  },
-  'Vs-pred': {
-    label: 'Stative verb',
-    category: 'stative',
-    zh: '形容词',
-    explanation:
-      'Describes a quality or state — 漂亮 (pretty), 累 (tired). In Chinese these act like verbs: 她很漂亮 means “she is pretty”.',
-  },
+  Vs: STATIVE,
+  Vst: STATIVE,
+  'Vs-pred': STATIVE,
+  'Vs-attr': STATIVE,
+  'Vs-sep': STATIVE,
   Vi: {
     label: 'Intransitive verb',
     category: 'verb',

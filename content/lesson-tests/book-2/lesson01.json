@@ -6,7 +6,8 @@
   "band": "A",
   "allowWords": [
     "美心",
-    "良介"
+    "良介",
+    "洗完澡"
   ],
   "slots": [
     {
@@ -54,7 +55,7 @@
                 }
               ],
               "key": 2,
-              "why": "The girl with glasses talks while she looks at the boy (一邊說話，一邊看著男生). Her hands are free, so she is not touching her back or holding his hand.",
+              "why": "The girl with glasses talks while she looks at the boy (一邊說話，一邊看著男生). The boy is the one with a hand on his back, and nobody is holding hands.",
               "focus": {
                 "zh": "一邊……，一邊……",
                 "en": "doing two things at once"
@@ -84,36 +85,36 @@
               "id": "b2l01-picture-steps-2-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "他們坐在哪裡？",
-                "simplified": "他们坐在哪里？",
-                "pinyin": "Tāmen zuò zài nǎlǐ?",
-                "english": "Where are they sitting?"
+                "traditional": "這兩個大學生在做什麼？",
+                "simplified": "这两个大学生在做什么？",
+                "pinyin": "Zhè liǎng ge dàxuéshēng zài zuò shénme?",
+                "english": "What are these two college students doing?"
               },
               "choices": [
                 {
-                  "traditional": "他們坐在大樓裡面的教室裡。",
-                  "simplified": "他们坐在大楼里面的教室里。",
-                  "pinyin": "Tāmen zuò zài dàlóu lǐmiàn de jiàoshì lǐ.",
-                  "english": "They are sitting in a classroom inside the building.",
+                  "traditional": "他們坐在教室裡聊天。",
+                  "simplified": "他们坐在教室里聊天。",
+                  "pinyin": "Tāmen zuò zài jiàoshì lǐ liáotiān.",
+                  "english": "They are sitting in a classroom, chatting.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "他們坐在大樓外面的椅子上。",
-                  "simplified": "他们坐在大楼外面的椅子上。",
-                  "pinyin": "Tāmen zuò zài dàlóu wàimiàn de yǐzi shàng.",
-                  "english": "They are sitting on a bench outside the building.",
+                  "traditional": "他們坐在大樓外面聊天。",
+                  "simplified": "他们坐在大楼外面聊天。",
+                  "pinyin": "Tāmen zuò zài dàlóu wàimiàn liáotiān.",
+                  "english": "They are sitting outside a building, chatting.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "他們坐在大樓外面的公車站。",
-                  "simplified": "他们坐在大楼外面的公车站。",
-                  "pinyin": "Tāmen zuò zài dàlóu wàimiàn de gōngchē zhàn.",
-                  "english": "They are sitting at a bus stop outside the building.",
+                  "traditional": "他們一邊散步，一邊說話。",
+                  "simplified": "他们一边散步，一边说话。",
+                  "pinyin": "Tāmen yìbiān sànbù, yìbiān shuōhuà.",
+                  "english": "They are talking while they take a walk.",
                   "speaker": "N"
                 }
               ],
               "key": 1,
-              "why": "They sit on a wooden bench on the steps outside the building (坐在大樓外面的椅子上). There is no classroom and no bus stop in the picture.",
+              "why": "They sit on a bench outside the school building and talk (坐在大樓外面聊天). They are not in a classroom, and people who are sitting are not taking a walk (散步).",
               "focus": {
                 "zh": "坐在……",
                 "en": "sit at (a place)"
@@ -122,7 +123,7 @@
               "wordIds": [
                 "B1L14-1-17",
                 "B1L14-1-20",
-                "B1L08-2-20"
+                "B2L01-2-13"
               ],
               "grammarIds": [
                 "B2L01-G05-P38"
@@ -247,29 +248,29 @@
               },
               "choices": [
                 {
-                  "traditional": "很多大學生愛去動物園。",
-                  "simplified": "很多大学生爱去动物园。",
-                  "pinyin": "Hěn duō dàxuéshēng ài qù dòngwùyuán.",
-                  "english": "Lots of college students love the zoo.",
+                  "traditional": "她還是想去動物園。",
+                  "simplified": "她还是想去动物园。",
+                  "pinyin": "Tā háishì xiǎng qù dòngwùyuán.",
+                  "english": "She still wants to go to the zoo.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "只有小學生喜歡去動物園。",
-                  "simplified": "只有小学生喜欢去动物园。",
-                  "pinyin": "Zhǐyǒu xiǎoxuéshēng xǐhuān qù dòngwùyuán.",
-                  "english": "Only school kids like the zoo.",
+                  "traditional": "她覺得大學生不愛去。",
+                  "simplified": "她觉得大学生不爱去。",
+                  "pinyin": "Tā juéde dàxuéshēng bú ài qù.",
+                  "english": "She thinks college students don't like going.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "這個週末動物園人很多。",
-                  "simplified": "这个周末动物园人很多。",
-                  "pinyin": "Zhège zhōumò dòngwùyuán rén hěn duō.",
-                  "english": "The zoo is crowded this weekend.",
+                  "traditional": "她想帶小學生一起去。",
+                  "simplified": "她想带小学生一起去。",
+                  "pinyin": "Tā xiǎng dài xiǎoxuéshēng yìqǐ qù.",
+                  "english": "She wants to take some school kids along.",
                   "speaker": "N"
                 }
               ],
               "key": 0,
-              "why": "很多大學生也很喜歡去呢: she insists the zoo is not only for kids; college students love it too. 只有小學生 is the man's view that she rejects, and she never says how crowded it is.",
+              "why": "不是啊，很多大學生也很喜歡去呢: she suggested the zoo, and she answers his doubt, so she still wants to go. That it is not a place for college students is his idea, and he, not she, brings up the school kids.",
               "focus": {
                 "zh": "大學生也很喜歡去呢！",
                 "en": "college students like it too"
@@ -278,7 +279,8 @@
               "wordIds": [
                 "B2L01-1-21",
                 "B2L01-2-02",
-                "B2L01-2-03"
+                "B2L01-2-03",
+                "B2L01-1-05"
               ],
               "grammarIds": [
                 "B2L01-G09-P41"
@@ -338,10 +340,10 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "去藥房問一問。",
-                  "simplified": "去药房问一问。",
-                  "pinyin": "Qù yàofáng wèn yí wèn.",
-                  "english": "Go and ask at a pharmacy.",
+                  "traditional": "買一點藥吃吃看。",
+                  "simplified": "买一点药吃吃看。",
+                  "pinyin": "Mǎi yìdiǎn yào chīchi kàn.",
+                  "english": "Buy some medicine and try it.",
                   "speaker": "N"
                 },
                 {
@@ -353,7 +355,7 @@
                 }
               ],
               "key": 1,
-              "why": "最好先去藥房問問: the pharmacy comes first. The doctor is only the next step if the medicine doesn't help, and resting in the dorm is his own plan.",
+              "why": "最好先去藥房問問，要是吃了藥還是很疼，再去看醫生: medicine from the pharmacy comes first. The doctor is only the next step if it doesn't help, and resting in the dorm is his own plan.",
               "focus": {
                 "zh": "最好先……",
                 "en": "had better … first"
@@ -425,15 +427,15 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "男的可以跟女的一起去。",
-                  "simplified": "男的可以跟女的一起去。",
-                  "pinyin": "Nán de kěyǐ gēn nǚ de yìqǐ qù.",
-                  "english": "The man can go with her.",
+                  "traditional": "女的可以找他幫忙。",
+                  "simplified": "女的可以找他帮忙。",
+                  "pinyin": "Nǚ de kěyǐ zhǎo tā bāngmáng.",
+                  "english": "She can turn to him for help.",
                   "speaker": "N"
                 }
               ],
               "key": 2,
-              "why": "妳最好不要一個人去……可以跟妳一起去: he offers to go with her. He doesn't tell her to skip the meeting, and asking her sister is her own idea.",
+              "why": "妳最好不要一個人去……可以跟妳一起去: he offers to help by going with her. He doesn't tell her to skip the meeting, and asking her sister is her own idea.",
               "focus": {
                 "zh": "最好不要一個人去",
                 "en": "had better not go alone"
@@ -463,73 +465,73 @@
           "kind": "dialogue",
           "lines": [
             {
+              "speaker": "F",
+              "traditional": "喂，你起來了嗎？大家都在車上等你呢！",
+              "simplified": "喂，你起来了吗？大家都在车上等你呢！",
+              "pinyin": "Wéi, nǐ qǐlái le ma? Dàjiā dōu zài chē shàng děng nǐ ne!",
+              "english": "Hello, are you up? Everyone's in the car waiting for you!"
+            },
+            {
               "speaker": "M",
-              "traditional": "我們吃完飯去看電影，好不好？",
-              "simplified": "我们吃完饭去看电影，好不好？",
-              "pinyin": "Wǒmen chī wán fàn qù kàn diànyǐng, hǎo bù hǎo?",
-              "english": "Shall we go to a movie after we finish eating?"
+              "traditional": "起來了，我已經洗完澡了，現在在吃早飯。",
+              "simplified": "起来了，我已经洗完澡了，现在在吃早饭。",
+              "pinyin": "Qǐlái le, wǒ yǐjīng xǐ wán zǎo le, xiànzài zài chī zǎofàn.",
+              "english": "I'm up. I've already finished my shower, and now I'm having breakfast."
             },
             {
               "speaker": "F",
-              "traditional": "可是我的作業還沒寫完。我先去圖書館寫作業，寫完了再打電話給你。",
-              "simplified": "可是我的作业还没写完。我先去图书馆写作业，写完了再打电话给你。",
-              "pinyin": "Kěshì wǒ de zuòyè hái méi xiě wán. Wǒ xiān qù túshūguǎn xiě zuòyè, xiě wán le zài dǎ diànhuà gěi nǐ.",
-              "english": "But I haven't finished my homework. I'll go to the library to do it first, and call you when I'm done."
-            },
-            {
-              "speaker": "M",
-              "traditional": "好，那我先回宿舍，等妳的電話。",
-              "simplified": "好，那我先回宿舍，等你的电话。",
-              "pinyin": "Hǎo, nà wǒ xiān huí sùshè, děng nǐ de diànhuà.",
-              "english": "OK, then I'll go back to the dorm and wait for your call."
+              "traditional": "沒時間了，早飯在車上吃吧，趕快！",
+              "simplified": "没时间了，早饭在车上吃吧，赶快！",
+              "pinyin": "Méi shíjiān le, zǎofàn zài chē shàng chī ba, gǎnkuài!",
+              "english": "There's no time. Eat breakfast in the car. Hurry!"
             }
           ],
-          "answerLine": 1,
+          "answerLine": 2,
           "questions": [
             {
               "id": "b2l01-dialogue-finish-1-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "女的吃完飯要先去哪裡？",
-                "simplified": "女的吃完饭要先去哪里？",
-                "pinyin": "Nǚ de chī wán fàn yào xiān qù nǎlǐ?",
-                "english": "Where will the woman go first after eating?"
+                "traditional": "女的要男的做什麼？",
+                "simplified": "女的要男的做什么？",
+                "pinyin": "Nǚ de yào nán de zuò shénme?",
+                "english": "What does the woman want the man to do?"
               },
               "choices": [
                 {
-                  "traditional": "去圖書館。",
-                  "simplified": "去图书馆。",
-                  "pinyin": "Qù túshūguǎn.",
-                  "english": "To the library.",
+                  "traditional": "現在就上車。",
+                  "simplified": "现在就上车。",
+                  "pinyin": "Xiànzài jiù shàng chē.",
+                  "english": "Get in the car now.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "回宿舍。",
-                  "simplified": "回宿舍。",
-                  "pinyin": "Huí sùshè.",
-                  "english": "Back to the dorm.",
+                  "traditional": "先吃完早飯。",
+                  "simplified": "先吃完早饭。",
+                  "pinyin": "Xiān chī wán zǎofàn.",
+                  "english": "Finish breakfast first.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "去電影院。",
-                  "simplified": "去电影院。",
-                  "pinyin": "Qù diànyǐngyuàn.",
-                  "english": "To the cinema.",
+                  "traditional": "趕快去洗澡。",
+                  "simplified": "赶快去洗澡。",
+                  "pinyin": "Gǎnkuài qù xǐzǎo.",
+                  "english": "Go take a shower quickly.",
                   "speaker": "N"
                 }
               ],
               "key": 0,
-              "why": "作業還沒寫完，我先去圖書館寫作業: she goes to the library first. The dorm is where the man waits, and the movie only comes after her homework is finished.",
+              "why": "早飯在車上吃吧，趕快: there is no time, so he should come to the car now and eat there, not finish breakfast first. 洗完澡了 says his shower is already done.",
               "focus": {
-                "zh": "還沒寫完",
-                "en": "hasn't finished writing"
+                "zh": "洗完澡了",
+                "en": "finished showering"
               },
               "lesson": 1,
               "wordIds": [
                 "B2L01-1-23",
-                "B1L09-1-15",
-                "B1L02-1-20",
-                "B1L09-1-13"
+                "B2L01-2-11",
+                "B2L01-1-01",
+                "B1L16-2-07"
               ],
               "grammarIds": [
                 "B2L01-G04-P32"
@@ -543,79 +545,73 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "這個週末我們去看那場演唱會，好不好？",
-              "simplified": "这个周末我们去看那场演唱会，好不好？",
-              "pinyin": "Zhège zhōumò wǒmen qù kàn nà chǎng yǎnchànghuì, hǎo bù hǎo?",
-              "english": "Shall we go to that concert this weekend?"
+              "traditional": "明天要考數學了，你書看完了嗎？",
+              "simplified": "明天要考数学了，你书看完了吗？",
+              "pinyin": "Míngtiān yào kǎo shùxué le, nǐ shū kàn wán le ma?",
+              "english": "We have a math test tomorrow. Have you finished going over the book?"
             },
             {
               "speaker": "M",
-              "traditional": "我剛剛上網看了，這個週末的票已經賣完了。下個月還有一場，我們看那場吧。",
-              "simplified": "我刚刚上网看了，这个周末的票已经卖完了。下个月还有一场，我们看那场吧。",
-              "pinyin": "Wǒ gānggāng shàngwǎng kàn le, zhège zhōumò de piào yǐjīng mài wán le. Xià ge yuè hái yǒu yì chǎng, wǒmen kàn nà chǎng ba.",
-              "english": "I just checked online: this weekend's tickets are sold out. There's another show next month; let's go to that one."
+              "traditional": "看完了，可是最後一課我還是不太懂，怎麼辦？",
+              "simplified": "看完了，可是最后一课我还是不太懂，怎么办？",
+              "pinyin": "Kàn wán le, kěshì zuìhòu yí kè wǒ háishì bú tài dǒng, zěnmebàn?",
+              "english": "Yes, but I still don't really understand the last lesson. What should I do?"
             },
             {
               "speaker": "F",
-              "traditional": "好啊。那這個週末我們去看電影？",
-              "simplified": "好啊。那这个周末我们去看电影？",
-              "pinyin": "Hǎo a. Nà zhège zhōumò wǒmen qù kàn diànyǐng?",
-              "english": "OK. Then shall we see a movie this weekend?"
-            },
-            {
-              "speaker": "M",
-              "traditional": "這個週末我要在家做功課，下個週末再去看電影吧。",
-              "simplified": "这个周末我要在家做功课，下个周末再去看电影吧。",
-              "pinyin": "Zhège zhōumò wǒ yào zài jiā zuò gōngkè, xià ge zhōumò zài qù kàn diànyǐng ba.",
-              "english": "This weekend I have to do homework at home. Let's see a movie next weekend."
+              "traditional": "美心數學很好，她現在剛好在圖書館，你趕快去吧！",
+              "simplified": "美心数学很好，她现在刚好在图书馆，你赶快去吧！",
+              "pinyin": "Měixīn shùxué hěn hǎo, tā xiànzài gānghǎo zài túshūguǎn, nǐ gǎnkuài qù ba!",
+              "english": "Meixin is good at math, and she happens to be in the library right now. Hurry over there!"
             }
           ],
-          "answerLine": 1,
+          "answerLine": 2,
           "questions": [
             {
               "id": "b2l01-dialogue-finish-2-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "他們什麼時候去看演唱會？",
-                "simplified": "他们什么时候去看演唱会？",
-                "pinyin": "Tāmen shénme shíhòu qù kàn yǎnchànghuì?",
-                "english": "When will they go to the concert?"
+                "traditional": "女的覺得男的應該怎麼做？",
+                "simplified": "女的觉得男的应该怎么做？",
+                "pinyin": "Nǚ de juéde nán de yīnggāi zěnme zuò?",
+                "english": "What does the woman think the man should do?"
               },
               "choices": [
                 {
-                  "traditional": "這個週末。",
-                  "simplified": "这个周末。",
-                  "pinyin": "Zhège zhōumò.",
-                  "english": "This weekend.",
+                  "traditional": "趕快看完最後一課。",
+                  "simplified": "赶快看完最后一课。",
+                  "pinyin": "Gǎnkuài kàn wán zuìhòu yí kè.",
+                  "english": "Quickly finish reading the last lesson.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "下個週末。",
-                  "simplified": "下个周末。",
-                  "pinyin": "Xià ge zhōumò.",
-                  "english": "Next weekend.",
+                  "traditional": "考試以後再去圖書館。",
+                  "simplified": "考试以后再去图书馆。",
+                  "pinyin": "Kǎoshì yǐhòu zài qù túshūguǎn.",
+                  "english": "Go to the library after the test.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "下個月。",
-                  "simplified": "下个月。",
-                  "pinyin": "Xià ge yuè.",
-                  "english": "Next month.",
+                  "traditional": "請美心教他數學。",
+                  "simplified": "请美心教他数学。",
+                  "pinyin": "Qǐng Měixīn jiāo tā shùxué.",
+                  "english": "Ask Meixin to teach him math.",
                   "speaker": "N"
                 }
               ],
               "key": 2,
-              "why": "這個週末的票已經賣完了。下個月還有一場: this weekend's show is sold out, so they go next month. Next weekend is for the movie.",
+              "why": "看完了，可是最後一課我還是不太懂: he has read everything but still needs help, and she sends him to Meixin, who is good at math. He should go now, not after the test.",
               "focus": {
-                "zh": "賣完了",
-                "en": "sold out"
+                "zh": "看完了，還是不懂",
+                "en": "finished it, still don't understand"
               },
               "lesson": 1,
               "wordIds": [
                 "B2L01-1-23",
-                "B1L14-1-10",
-                "B1L13-2-03",
-                "B1L14-1-12"
+                "B2L01-1-05",
+                "B2L01-1-28",
+                "B2L01-2-11",
+                "B1L13-3-02"
               ],
               "grammarIds": [
                 "B2L01-G04-P32"
@@ -634,35 +630,35 @@
           "kind": "dialogue",
           "lines": [
             {
-              "speaker": "M",
-              "traditional": "這個週末我想約我喜歡的那個女生出去吃飯，妳覺得去哪裡好？",
-              "simplified": "这个周末我想约我喜欢的那个女生出去吃饭，你觉得去哪里好？",
-              "pinyin": "Zhège zhōumò wǒ xiǎng yuē wǒ xǐhuān de nàge nǚshēng chūqù chīfàn, nǐ juéde qù nǎlǐ hǎo?",
-              "english": "This weekend I want to ask the girl I like out to dinner. Where do you think we should go?"
-            },
-            {
               "speaker": "F",
-              "traditional": "學校對面那家餐廳怎麼樣？那裡的菜不但好吃，也很便宜。",
-              "simplified": "学校对面那家餐厅怎么样？那里的菜不但好吃，也很便宜。",
-              "pinyin": "Xuéxiào duìmiàn nà jiā cāntīng zěnmeyàng? Nàlǐ de cài búdàn hǎochī, yě hěn piányí.",
-              "english": "How about the restaurant across from school? Its food is not only good but also cheap."
+              "traditional": "我弟弟一看到醫生就很害怕，怎麼辦？",
+              "simplified": "我弟弟一看到医生就很害怕，怎么办？",
+              "pinyin": "Wǒ dìdi yí kàndào yīshēng jiù hěn hàipà, zěnmebàn?",
+              "english": "My little brother gets scared as soon as he sees a doctor. What should I do?"
             },
             {
               "speaker": "M",
-              "traditional": "那裡人太多了，我想去人少一點的地方。",
-              "simplified": "那里人太多了，我想去人少一点的地方。",
-              "pinyin": "Nàlǐ rén tài duō le, wǒ xiǎng qù rén shǎo yìdiǎn de dìfāng.",
-              "english": "There are too many people there. I'd like to go somewhere with fewer people."
+              "traditional": "帶他去火車站旁邊那家醫院吧。那裡的女醫生不但很溫柔，也很會跟小孩聊天。",
+              "simplified": "带他去火车站旁边那家医院吧。那里的女医生不但很温柔，也很会跟小孩聊天。",
+              "pinyin": "Dài tā qù huǒchē zhàn pángbiān nà jiā yīyuàn ba. Nàlǐ de nǚ yīshēng búdàn hěn wēnróu, yě hěn huì gēn xiǎohái liáotiān.",
+              "english": "Take him to the hospital next to the train station. The woman doctor there is not only gentle but also good at chatting with kids."
             },
             {
               "speaker": "F",
-              "traditional": "那去公園旁邊的咖啡廳吧。那裡不但很安靜，晚上回宿舍的路也很安全。",
-              "simplified": "那去公园旁边的咖啡厅吧。那里不但很安静，晚上回宿舍的路也很安全。",
-              "pinyin": "Nà qù gōngyuán pángbiān de kāfēitīng ba. Nàlǐ búdàn hěn ānjìng, wǎnshàng huí sùshè de lù yě hěn ānquán.",
-              "english": "Then go to the café next to the park. It's not only quiet; the way back to the dorm at night is safe too."
+              "traditional": "可是學校對面那家離我家比較近。",
+              "simplified": "可是学校对面那家离我家比较近。",
+              "pinyin": "Kěshì xuéxiào duìmiàn nà jiā lí wǒ jiā bǐjiào jìn.",
+              "english": "But the one across from school is closer to my home."
+            },
+            {
+              "speaker": "M",
+              "traditional": "那家人比較少，可是醫生不太客氣。我妹妹生病都去火車站那家。",
+              "simplified": "那家人比较少，可是医生不太客气。我妹妹生病都去火车站那家。",
+              "pinyin": "Nà jiā rén bǐjiào shǎo, kěshì yīshēng bú tài kèqì. Wǒ mèimei shēngbìng dōu qù huǒchē zhàn nà jiā.",
+              "english": "That one is less crowded, but the doctor isn't very polite. My little sister always goes to the one by the train station when she's sick."
             }
           ],
-          "answerLine": 3,
+          "answerLine": 1,
           "printed": true,
           "plays": 1,
           "questions": [
@@ -670,43 +666,43 @@
               "id": "b2l01-long-not-only-1-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "女的覺得公園旁邊的咖啡廳怎麼樣？",
-                "simplified": "女的觉得公园旁边的咖啡厅怎么样？",
-                "pinyin": "Nǚ de juéde gōngyuán pángbiān de kāfēitīng zěnmeyàng?",
-                "english": "What does the woman think of the café next to the park?"
+                "traditional": "男的為什麼介紹火車站旁邊的醫院？",
+                "simplified": "男的为什么介绍火车站旁边的医院？",
+                "pinyin": "Nán de wèishénme jièshào huǒchē zhàn pángbiān de yīyuàn?",
+                "english": "Why does the man suggest the hospital next to the train station?"
               },
               "choices": [
                 {
-                  "traditional": "很安靜，回去也安全",
-                  "simplified": "很安静，回去也安全",
-                  "pinyin": "Hěn ānjìng, huíqù yě ānquán.",
-                  "english": "It's quiet, and the way back is safe.",
+                  "traditional": "醫生對小孩很好",
+                  "simplified": "医生对小孩很好",
+                  "pinyin": "Yīshēng duì xiǎohái hěn hǎo.",
+                  "english": "The doctor is nice to children.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "菜好吃又便宜",
-                  "simplified": "菜好吃又便宜",
-                  "pinyin": "Cài hǎochī yòu piányí.",
-                  "english": "The food is good and cheap.",
+                  "traditional": "去那裡的人比較少",
+                  "simplified": "去那里的人比较少",
+                  "pinyin": "Qù nàlǐ de rén bǐjiào shǎo.",
+                  "english": "Fewer people go there.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "離學校很近",
-                  "simplified": "离学校很近",
-                  "pinyin": "Lí xuéxiào hěn jìn.",
-                  "english": "It's close to school.",
+                  "traditional": "離女的家比較近",
+                  "simplified": "离女的家比较近",
+                  "pinyin": "Lí nǚ de jiā bǐjiào jìn.",
+                  "english": "It's closer to the woman's home.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "人多又熱鬧",
-                  "simplified": "人多又热闹",
-                  "pinyin": "Rén duō yòu rènao.",
-                  "english": "It's crowded and lively.",
+                  "traditional": "他妹妹在那裡工作",
+                  "simplified": "他妹妹在那里工作",
+                  "pinyin": "Tā mèimei zài nàlǐ gōngzuò.",
+                  "english": "His little sister works there.",
                   "speaker": "N"
                 }
               ],
               "key": 0,
-              "why": "那裡不但很安靜，晚上回宿舍的路也很安全: the café is quiet and the way back is safe. Good, cheap food and the crowd describe the restaurant across from school, not the café.",
+              "why": "那裡的女醫生不但很溫柔，也很會跟小孩聊天: the doctor is gentle and good with children. Being closer and less crowded describe the hospital across from school, and his sister is a patient there, not a worker.",
               "focus": {
                 "zh": "不但……，也……",
                 "en": "not only … but also …"
@@ -714,9 +710,9 @@
               "lesson": 1,
               "wordIds": [
                 "B2L01-1-10",
-                "B2L01-1-14",
-                "B1L11-2-10",
-                "B1L05-1-08"
+                "B2L01-1-11",
+                "B2L01-1-18",
+                "B2L01-1-12"
               ],
               "grammarIds": [
                 "B2L01-G03-P32"
@@ -786,10 +782,10 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "害羞，也很愛開玩笑",
-                  "simplified": "害羞，也很爱开玩笑",
-                  "pinyin": "Hàixiū, yě hěn ài kāiwánxiào.",
-                  "english": "Shy, and loves to joke.",
+                  "traditional": "害羞，可是很愛聊天",
+                  "simplified": "害羞，可是很爱聊天",
+                  "pinyin": "Hàixiū, kěshì hěn ài liáotiān.",
+                  "english": "Shy, but loves to chat.",
                   "speaker": "N"
                 },
                 {
@@ -808,7 +804,7 @@
                 }
               ],
               "key": 3,
-              "why": "不但很聰明，對人也很客氣, and later 他有點害羞: he is smart and polite, but a bit shy. Each wrong choice turns one of these round (not polite, not smart) or adds joking, which nobody mentions.",
+              "why": "不但很聰明，對人也很客氣, and later 他有點害羞: he is smart and polite, but a bit shy. He goes back to the dorm alone after class, so he is no big talker; chatting with him more is only her advice.",
               "focus": {
                 "zh": "不但……，也……",
                 "en": "not only … but also …"
@@ -838,38 +834,38 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "這個禮拜六學校有舞會，妳要不要一起去？",
-              "simplified": "这个礼拜六学校有舞会，你要不要一起去？",
-              "pinyin": "Zhège lǐbàiliù xuéxiào yǒu wǔhuì, nǐ yào bú yào yìqǐ qù?",
-              "english": "There's a dance party at school this Saturday. Do you want to come along?"
+              "traditional": "這個週末我想一個人去山上走走。",
+              "simplified": "这个周末我想一个人去山上走走。",
+              "pinyin": "Zhège zhōumò wǒ xiǎng yígerén qù shān shàng zǒuzǒu.",
+              "english": "This weekend I want to go for a walk in the mountains by myself."
             },
             {
               "speaker": "F",
-              "traditional": "我不太會跳舞，去了也只能坐在旁邊看。",
-              "simplified": "我不太会跳舞，去了也只能坐在旁边看。",
-              "pinyin": "Wǒ bú tài huì tiàowǔ, qù le yě zhǐ néng zuò zài pángbiān kàn.",
-              "english": "I can't really dance. If I went, I could only sit on the side and watch."
+              "traditional": "一個人去很危險，你最好找朋友一起去。",
+              "simplified": "一个人去很危险，你最好找朋友一起去。",
+              "pinyin": "Yígerén qù hěn wéixiǎn, nǐ zuìhǎo zhǎo péngyǒu yìqǐ qù.",
+              "english": "Going alone is dangerous. You'd better find a friend to go with you."
             },
             {
               "speaker": "M",
-              "traditional": "沒關係，我也跳得不好，大家都是去玩的。",
-              "simplified": "没关系，我也跳得不好，大家都是去玩的。",
-              "pinyin": "Méiguānxi, wǒ yě tiào de bù hǎo, dàjiā dōu shì qù wán de.",
-              "english": "That's OK. I don't dance well either; everyone just goes for fun."
+              "traditional": "雖然只有我一個人，可是那條路很好走，人也很多，很安全。",
+              "simplified": "虽然只有我一个人，可是那条路很好走，人也很多，很安全。",
+              "pinyin": "Suīrán zhǐyǒu wǒ yígerén, kěshì nà tiáo lù hěn hǎo zǒu, rén yě hěn duō, hěn ānquán.",
+              "english": "Although it's just me, the path is easy to walk and there are lots of people, so it's safe."
             },
             {
               "speaker": "F",
-              "traditional": "雖然我很想去，可是那天是我爸爸的生日，晚上我們家要一起去餐廳吃飯。",
-              "simplified": "虽然我很想去，可是那天是我爸爸的生日，晚上我们家要一起去餐厅吃饭。",
-              "pinyin": "Suīrán wǒ hěn xiǎng qù, kěshì nà tiān shì wǒ bàba de shēngrì, wǎnshàng wǒmen jiā yào yìqǐ qù cāntīng chīfàn.",
-              "english": "Although I really want to go, that day is my dad's birthday, and my family is going out to a restaurant together that evening."
+              "traditional": "可是這個週末好像會一直下雨。",
+              "simplified": "可是这个周末好像会一直下雨。",
+              "pinyin": "Kěshì zhège zhōumò hǎoxiàng huì yìzhí xià yǔ.",
+              "english": "But it looks like it will rain all weekend."
             },
             {
               "speaker": "M",
-              "traditional": "那我們下次再一起去吧，我也想介紹我的朋友給妳認識。",
-              "simplified": "那我们下次再一起去吧，我也想介绍我的朋友给你认识。",
-              "pinyin": "Nà wǒmen xià cì zài yìqǐ qù ba, wǒ yě xiǎng jièshào wǒ de péngyǒu gěi nǐ rènshì.",
-              "english": "Then let's go together next time. I'd like you to meet my friends too."
+              "traditional": "真的嗎？那當然不能去了，我下個週末再去吧。",
+              "simplified": "真的吗？那当然不能去了，我下个周末再去吧。",
+              "pinyin": "Zhēn de ma? Nà dāngrán bù néng qù le, wǒ xià ge zhōumò zài qù ba.",
+              "english": "Really? Then of course I can't go. I'll go next weekend instead."
             }
           ],
           "answerLine": 3,
@@ -880,43 +876,43 @@
               "id": "b2l01-long-although-1-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "女的這個禮拜六晚上要做什麼？",
-                "simplified": "女的这个礼拜六晚上要做什么？",
-                "pinyin": "Nǚ de zhège lǐbàiliù wǎnshàng yào zuò shénme?",
-                "english": "What will the woman do this Saturday evening?"
+                "traditional": "男的為什麼想下個週末再去？",
+                "simplified": "男的为什么想下个周末再去？",
+                "pinyin": "Nán de wèishénme xiǎng xià ge zhōumò zài qù?",
+                "english": "Why does the man want to go next weekend instead?"
               },
               "choices": [
                 {
-                  "traditional": "跟男的去跳舞",
-                  "simplified": "跟男的去跳舞",
-                  "pinyin": "Gēn nán de qù tiàowǔ.",
-                  "english": "Go dancing with the man.",
+                  "traditional": "他不敢一個人去",
+                  "simplified": "他不敢一个人去",
+                  "pinyin": "Tā bù gǎn yígerén qù.",
+                  "english": "He doesn't dare to go alone.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "認識男的朋友",
-                  "simplified": "认识男的朋友",
-                  "pinyin": "Rènshì nán de péngyǒu.",
-                  "english": "Meet the man's friends.",
+                  "traditional": "他想跟朋友一起去",
+                  "simplified": "他想跟朋友一起去",
+                  "pinyin": "Tā xiǎng gēn péngyǒu yìqǐ qù.",
+                  "english": "He wants to go with a friend.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "跟家人一起慶祝",
-                  "simplified": "跟家人一起庆祝",
-                  "pinyin": "Gēn jiārén yìqǐ qìngzhù.",
-                  "english": "Celebrate with her family.",
+                  "traditional": "這個週末天氣不好",
+                  "simplified": "这个周末天气不好",
+                  "pinyin": "Zhège zhōumò tiānqì bù hǎo.",
+                  "english": "The weather is bad this weekend.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "坐在旁邊看人跳舞",
-                  "simplified": "坐在旁边看人跳舞",
-                  "pinyin": "Zuò zài pángbiān kàn rén tiàowǔ.",
-                  "english": "Sit on the side and watch people dance.",
+                  "traditional": "這個週末山上人多",
+                  "simplified": "这个周末山上人多",
+                  "pinyin": "Zhège zhōumò shān shàng rén duō.",
+                  "english": "The mountains are crowded this weekend.",
                   "speaker": "N"
                 }
               ],
               "key": 2,
-              "why": "那天是我爸爸的生日，晚上我們家要一起去餐廳吃飯: her family has a birthday dinner for her father, so she is not at the dance at all. Meeting his friends is only for next time.",
+              "why": "這個週末好像會一直下雨: he changes the day because of the rain. The danger and going with a friend are her worries; he answers 雖然只有我一個人，可是……很安全, and for him many people make it safer.",
               "focus": {
                 "zh": "雖然……，可是……",
                 "en": "although … (but) …"
@@ -924,9 +920,10 @@
               "lesson": 1,
               "wordIds": [
                 "B2L01-2-16",
-                "B2L01-1-15",
-                "B1L14-3-02",
-                "B1L06-3-08"
+                "B2L01-2-05",
+                "B2L01-1-25",
+                "B2L01-1-27",
+                "B1L16-1-22"
               ],
               "grammarIds": [
                 "B2L01-G08-P40"
@@ -1068,36 +1065,36 @@
               "id": "b2l01-review-dialogue-1-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "男的現在怎麼了？",
-                "simplified": "男的现在怎么了？",
-                "pinyin": "Nán de xiànzài zěnmele?",
-                "english": "What's wrong with the man now?"
+                "traditional": "男的現在怎麼樣？",
+                "simplified": "男的现在怎么样？",
+                "pinyin": "Nán de xiànzài zěnmeyàng?",
+                "english": "How is the man now?"
               },
               "choices": [
                 {
-                  "traditional": "他感冒了。",
-                  "simplified": "他感冒了。",
-                  "pinyin": "Tā gǎnmào le.",
-                  "english": "He has a cold.",
+                  "traditional": "他還沒發燒。",
+                  "simplified": "他还没发烧。",
+                  "pinyin": "Tā hái méi fāshāo.",
+                  "english": "He doesn't have a fever yet.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "他發燒了。",
-                  "simplified": "他发烧了。",
-                  "pinyin": "Tā fāshāo le.",
-                  "english": "He has a fever.",
+                  "traditional": "他已經請假了。",
+                  "simplified": "他已经请假了。",
+                  "pinyin": "Tā yǐjīng qǐngjià le.",
+                  "english": "He has already taken a day off.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "他請假了。",
-                  "simplified": "他请假了。",
-                  "pinyin": "Tā qǐngjià le.",
-                  "english": "He has taken a day off.",
+                  "traditional": "他看過醫生了。",
+                  "simplified": "他看过医生了。",
+                  "pinyin": "Tā kàn guo yīshēng le.",
+                  "english": "He has seen a doctor.",
                   "speaker": "N"
                 }
               ],
               "key": 0,
-              "why": "She asks 感冒了嗎 and he says 對: he has a cold. The fever and the day off only happen 要是明天發燒, if he has a fever tomorrow.",
+              "why": "要是明天發燒，我就請假去看醫生: he has a cold and a cough, but a fever is only something that may come tomorrow. The day off and the doctor depend on it, so neither has happened.",
               "focus": {
                 "zh": "要是……，就……",
                 "en": "if …, then …"
@@ -1136,10 +1133,10 @@
             },
             {
               "speaker": "F",
-              "traditional": "那我們坐捷運吧。",
-              "simplified": "那我们坐捷运吧。",
-              "pinyin": "Nà wǒmen zuò jiéyùn ba.",
-              "english": "Then let's take the MRT."
+              "traditional": "那我們當然要坐捷運！",
+              "simplified": "那我们当然要坐捷运！",
+              "pinyin": "Nà wǒmen dāngrán yào zuò jiéyùn!",
+              "english": "Then of course we'll take the MRT!"
             }
           ],
           "answerLine": 1,
@@ -1235,36 +1232,36 @@
               "id": "b2l01-review-dialogue-3-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "男的放假去了哪裡？",
-                "simplified": "男的放假去了哪里？",
-                "pinyin": "Nán de fàngjià qù le nǎlǐ?",
-                "english": "Where did the man go over the holiday?"
+                "traditional": "男的放假的時候做了什麼？",
+                "simplified": "男的放假的时候做了什么？",
+                "pinyin": "Nán de fàngjià de shíhòu zuò le shénme?",
+                "english": "What did the man do over the holiday?"
               },
               "choices": [
                 {
-                  "traditional": "去了高雄。",
-                  "simplified": "去了高雄。",
-                  "pinyin": "Qù le Gāoxióng.",
-                  "english": "Kaohsiung.",
+                  "traditional": "去高雄玩了幾天。",
+                  "simplified": "去高雄玩了几天。",
+                  "pinyin": "Qù Gāoxióng wán le jǐ tiān.",
+                  "english": "He spent a few days in Kaohsiung.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "去了花蓮。",
-                  "simplified": "去了花莲。",
-                  "pinyin": "Qù le Huālián.",
-                  "english": "Hualien.",
+                  "traditional": "先去花蓮，再去高雄。",
+                  "simplified": "先去花莲，再去高雄。",
+                  "pinyin": "Xiān qù Huālián, zài qù Gāoxióng.",
+                  "english": "He went to Hualien first, then Kaohsiung.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "沒去旅行。",
-                  "simplified": "没去旅行。",
-                  "pinyin": "Méi qù lǚxíng.",
-                  "english": "He didn't travel.",
+                  "traditional": "在花蓮吃了很多東西。",
+                  "simplified": "在花莲吃了很多东西。",
+                  "pinyin": "Zài Huālián chī le hěn duō dōngxi.",
+                  "english": "He ate a lot in Hualien.",
                   "speaker": "N"
                 }
               ],
               "key": 0,
-              "why": "本來要去花蓮，後來……就去了高雄: Hualien was only the first plan; because of the rain he went to Kaohsiung instead, and he did travel.",
+              "why": "本來要去花蓮，後來……就去了高雄: Hualien was only the first plan; because of the rain he went to Kaohsiung instead. The tasty food was in Kaohsiung too.",
               "focus": {
                 "zh": "本來……，後來……",
                 "en": "originally …, later …"
@@ -1317,10 +1314,10 @@
             },
             {
               "speaker": "M",
-              "traditional": "本來想約在我們學校的圖書館，後來約在學校附近的一家咖啡廳。",
-              "simplified": "本来想约在我们学校的图书馆，后来约在学校附近的一家咖啡厅。",
-              "pinyin": "Běnlái xiǎng yuē zài wǒmen xuéxiào de túshūguǎn, hòulái yuē zài xuéxiào fùjìn de yì jiā kāfēitīng.",
-              "english": "We first thought of meeting at our school library, but in the end we met at a café near school."
+              "traditional": "本來想約在我們學校的圖書館，可是圖書館那天剛好沒開，後來就約在附近的咖啡廳。看到她的時候，我的心跳得好快！",
+              "simplified": "本来想约在我们学校的图书馆，可是图书馆那天刚好没开，后来就约在附近的咖啡厅。看到她的时候，我的心跳得好快！",
+              "pinyin": "Běnlái xiǎng yuē zài wǒmen xuéxiào de túshūguǎn, kěshì túshūguǎn nà tiān gānghǎo méi kāi, hòulái jiù yuē zài fùjìn de kāfēitīng. Kàndào tā de shíhòu, wǒ de xīn tiào de hǎo kuài!",
+              "english": "We first thought of meeting at our school library, but it happened to be closed that day, so in the end we met at a café nearby. When I saw her, my heart was beating so fast!"
             }
           ],
           "answerLine": 3,
@@ -1367,7 +1364,7 @@
                 }
               ],
               "key": 3,
-              "why": "後來約在學校附近的一家咖啡廳: they finally met at a café. The library was only the first idea, they got to know each other online, and her university is never a meeting place.",
+              "why": "後來就約在附近的咖啡廳: they finally met at a café. The library was only the first idea (it happened to be closed), they got to know each other online, and her university is never a meeting place.",
               "focus": {
                 "zh": "是在哪裡見面的",
                 "en": "where (in the past) they met"
@@ -1493,10 +1490,10 @@
           "kind": "reading",
           "format": "message",
           "text": {
-            "traditional": "姐姐：\n妳放在桌上的蛋糕，我拿給同學吃了，真不好意思！下課以後，我會去麵包店買一個新的給妳。\n妹妹",
-            "simplified": "姐姐：\n你放在桌上的蛋糕，我拿给同学吃了，真不好意思！下课以后，我会去面包店买一个新的给你。\n妹妹",
-            "pinyin": "Jiějie:\nNǐ fàng zài zhuō shàng de dàngāo, wǒ ná gěi tóngxué chī le, zhēn bùhǎoyìsi! Xiàkè yǐhòu, wǒ huì qù miànbāo diàn mǎi yí ge xīn de gěi nǐ.\nMèimei",
-            "english": "Big sister,\nThe cake you left on the table: I gave it to my classmates to eat. I'm really sorry! After class I'll go to the bakery and buy you a new one.\nYour little sister"
+            "traditional": "姐姐：\n今天下午我同學剛好來我們家玩，妳放在桌上的蛋糕，我拿給他們吃了，真不好意思！我等一下會趕快去麵包店買一個新的給妳。\n妹妹",
+            "simplified": "姐姐：\n今天下午我同学刚好来我们家玩，你放在桌上的蛋糕，我拿给他们吃了，真不好意思！我等一下会赶快去面包店买一个新的给你。\n妹妹",
+            "pinyin": "Jiějie:\nJīntiān xiàwǔ wǒ tóngxué gānghǎo lái wǒmen jiā wán, nǐ fàng zài zhuō shàng de dàngāo, wǒ ná gěi tāmen chī le, zhēn bùhǎoyìsi! Wǒ děng yíxià huì gǎnkuài qù miànbāo diàn mǎi yí ge xīn de gěi nǐ.\nMèimei",
+            "english": "Big sister,\nMy classmates happened to come over to our place this afternoon, and I gave them the cake you left on the table. I'm really sorry! In a little while I'll hurry to the bakery and buy you a new one.\nYour little sister"
           },
           "questions": [
             {
@@ -1528,10 +1525,10 @@
                 }
               ],
               "key": 0,
-              "why": "我拿給同學吃了: the younger sister gave the cake to her classmates, and they ate it. She did not eat it herself, and it is no longer on the table.",
+              "why": "我拿給他們吃了: the younger sister gave the cake to her classmates, and they ate it. She does not say she ate it herself, and it is no longer on the table.",
               "focus": {
-                "zh": "拿給同學吃",
-                "en": "gave it to classmates to eat"
+                "zh": "拿給他們吃",
+                "en": "gave it to them to eat"
               },
               "lesson": 1,
               "wordIds": [
@@ -1550,19 +1547,19 @@
           "kind": "reading",
           "format": "message",
           "text": {
-            "traditional": "張先生：\n您好！您要買的那本書已經賣完了。下個星期三書會再到，到了以後，我們會再打給您。\n大學書店 高小姐",
-            "simplified": "张先生：\n您好！您要买的那本书已经卖完了。下个星期三书会再到，到了以后，我们会再打给您。\n大学书店 高小姐",
-            "pinyin": "Zhāng xiānshēng:\nNín hǎo! Nín yào mǎi de nà běn shū yǐjīng mài wán le. Xià ge xīngqísān shū huì zài dào, dào le yǐhòu, wǒmen huì zài dǎ gěi nín.\nDàxué shūdiàn Gāo xiǎojiě",
-            "english": "Mr. Zhang,\nHello! The book you want to buy is sold out. More copies come in next Wednesday; when they arrive, we will call you again.\nMiss Gao, University Bookstore"
+            "traditional": "張先生：\n您好！您要買的那本書已經賣完了。書下個星期三會到，到了以後，我們會先打給您。您可以自己來拿，或是請我們寄給您。\n大學書店 高小姐",
+            "simplified": "张先生：\n您好！您要买的那本书已经卖完了。书下个星期三会到，到了以后，我们会先打给您。您可以自己来拿，或是请我们寄给您。\n大学书店 高小姐",
+            "pinyin": "Zhāng xiānshēng:\nNín hǎo! Nín yào mǎi de nà běn shū yǐjīng mài wán le. Shū xià ge xīngqísān huì dào, dào le yǐhòu, wǒmen huì xiān dǎ gěi nín. Nín kěyǐ zìjǐ lái ná, huòshì qǐng wǒmen jì gěi nín.\nDàxué shūdiàn Gāo xiǎojiě",
+            "english": "Mr. Zhang,\nHello! The book you want to buy is sold out. More copies come in next Wednesday; when they arrive, we will call you first. You can come and get it yourself, or ask us to mail it to you.\nMiss Gao, University Bookstore"
           },
           "questions": [
             {
               "id": "b2l01-card-give-2-q",
               "prompt": {
-                "traditional": "書到了以後，書店會怎麼做？",
-                "simplified": "书到了以后，书店会怎么做？",
-                "pinyin": "Shū dào le yǐhòu, shūdiàn huì zěnme zuò?",
-                "english": "What will the bookstore do when the books arrive?"
+                "traditional": "書到了以後，書店會先怎麼做？",
+                "simplified": "书到了以后，书店会先怎么做？",
+                "pinyin": "Shū dào le yǐhòu, shūdiàn huì xiān zěnme zuò?",
+                "english": "What will the bookstore do first when the books arrive?"
               },
               "choices": [
                 {
@@ -1572,10 +1569,10 @@
                   "english": "Mail the book to Mr. Zhang."
                 },
                 {
-                  "traditional": "賣書給別人",
-                  "simplified": "卖书给别人",
-                  "pinyin": "Mài shū gěi biérén.",
-                  "english": "Sell the book to someone else."
+                  "traditional": "等張先生來拿書",
+                  "simplified": "等张先生来拿书",
+                  "pinyin": "Děng Zhāng xiānshēng lái ná shū.",
+                  "english": "Wait for Mr. Zhang to come and get the book."
                 },
                 {
                   "traditional": "打電話告訴張先生",
@@ -1585,7 +1582,7 @@
                 }
               ],
               "key": 2,
-              "why": "我們會再打給您: when the books arrive, the shop will phone Mr. Zhang. It does not say it will mail him the book, and his copy is not sold to anyone else.",
+              "why": "我們會先打給您: when the books arrive, the shop phones Mr. Zhang first. Coming to get it 或是 having it mailed is what he can choose after that call.",
               "focus": {
                 "zh": "打給您",
                 "en": "call you"
@@ -1593,7 +1590,7 @@
               "lesson": 1,
               "wordIds": [
                 "B1L10-3-01",
-                "B1L04-1-22",
+                "B2L01-1-07",
                 "B2L01-1-23"
               ],
               "grammarIds": [
@@ -1752,44 +1749,47 @@
             {
               "id": "b2l01-scene-dance-1-a",
               "prompt": {
-                "traditional": "兩個人＿＿跳舞，一邊笑著說話。",
-                "simplified": "两个人＿＿跳舞，一边笑着说话。"
+                "traditional": "兩個人一邊跳舞，一邊＿＿。",
+                "simplified": "两个人一边跳舞，一边＿＿。",
+                "pinyin": "Liǎng ge rén yìbiān tiàowǔ, yìbiān ＿＿.",
+                "english": "The two of them are dancing and ___ at the same time."
               },
               "choices": [
                 {
-                  "traditional": "一下",
-                  "simplified": "一下",
-                  "pinyin": "yíxià",
-                  "english": "a bit; briefly"
+                  "traditional": "照相",
+                  "simplified": "照相",
+                  "pinyin": "zhàoxiàng",
+                  "english": "taking photos"
                 },
                 {
-                  "traditional": "一邊",
-                  "simplified": "一边",
-                  "pinyin": "yìbiān",
-                  "english": "while"
+                  "traditional": "聊天",
+                  "simplified": "聊天",
+                  "pinyin": "liáotiān",
+                  "english": "chatting"
                 },
                 {
-                  "traditional": "一點",
-                  "simplified": "一点",
-                  "pinyin": "yìdiǎn",
-                  "english": "a little"
+                  "traditional": "喝飲料",
+                  "simplified": "喝饮料",
+                  "pinyin": "hē yǐnliào",
+                  "english": "having drinks"
                 }
               ],
               "key": 1,
               "answer": {
-                "traditional": "兩個人一邊跳舞，一邊笑著說話。",
-                "simplified": "两个人一边跳舞，一边笑着说话。",
-                "pinyin": "Liǎng ge rén yìbiān tiàowǔ, yìbiān xiàozhe shuōhuà.",
-                "english": "The two of them are dancing while smiling and talking."
+                "traditional": "兩個人一邊跳舞，一邊聊天。",
+                "simplified": "两个人一边跳舞，一边聊天。",
+                "pinyin": "Liǎng ge rén yìbiān tiàowǔ, yìbiān liáotiān.",
+                "english": "The two of them are dancing and chatting at the same time."
               },
-              "why": "The second half starts with 一邊, so the first half needs 一邊 too: 一邊跳舞，一邊說話, two things at the same time. 一下 and 一點 never come before a verb like this.",
+              "why": "They look at each other and smile as if they are talking: 一邊跳舞，一邊聊天. They hold hands, with no camera and no drinks.",
               "focus": {
                 "zh": "一邊……，一邊……",
                 "en": "doing two things at once"
               },
               "lesson": 1,
               "wordIds": [
-                "B1L06-3-08"
+                "B1L06-3-08",
+                "B1L11-1-10"
               ],
               "grammarIds": [
                 "B2L01-G07-P39"
@@ -1798,37 +1798,39 @@
             {
               "id": "b2l01-scene-dance-1-b",
               "prompt": {
-                "traditional": "男生穿著綠色的衣服，站＿＿女生的對面。",
-                "simplified": "男生穿着绿色的衣服，站＿＿女生的对面。"
+                "traditional": "他們兩個人拉著手，站在＿＿。",
+                "simplified": "他们两个人拉着手，站在＿＿。",
+                "pinyin": "Tāmen liǎng ge rén lāzhe shǒu, zhàn zài ＿＿.",
+                "english": "The two of them are holding hands, standing ___."
               },
               "choices": [
                 {
-                  "traditional": "在",
-                  "simplified": "在",
-                  "pinyin": "zài",
-                  "english": "at"
+                  "traditional": "燈籠下面",
+                  "simplified": "灯笼下面",
+                  "pinyin": "dēnglóng xiàmiàn",
+                  "english": "under the lanterns"
                 },
                 {
-                  "traditional": "給",
-                  "simplified": "给",
-                  "pinyin": "gěi",
-                  "english": "to (someone)"
+                  "traditional": "大樹下面",
+                  "simplified": "大树下面",
+                  "pinyin": "dà shù xiàmiàn",
+                  "english": "under a big tree"
                 },
                 {
-                  "traditional": "完",
-                  "simplified": "完",
-                  "pinyin": "wán",
-                  "english": "finished"
+                  "traditional": "大樓外面",
+                  "simplified": "大楼外面",
+                  "pinyin": "dàlóu wàimiàn",
+                  "english": "outside a building"
                 }
               ],
               "key": 0,
               "answer": {
-                "traditional": "男生穿著綠色的衣服，站在女生的對面。",
-                "simplified": "男生穿着绿色的衣服，站在女生的对面。",
-                "pinyin": "Nánshēng chuānzhe lǜsè de yīfu, zhàn zài nǚshēng de duìmiàn.",
-                "english": "The boy in the green shirt is standing across from the girl."
+                "traditional": "他們兩個人拉著手，站在燈籠下面。",
+                "simplified": "他们两个人拉着手，站在灯笼下面。",
+                "pinyin": "Tāmen liǎng ge rén lāzhe shǒu, zhàn zài dēnglóng xiàmiàn.",
+                "english": "The two of them are holding hands, standing under the lanterns."
               },
-              "why": "站在 + place says where he stands: 站在女生的對面. 給 needs a person who receives something, and 完 means finished.",
+              "why": "站在 + place says where they stand. Round lanterns (燈籠) hang above them; they are inside a big room, with no tree over them.",
               "focus": {
                 "zh": "站在……",
                 "en": "stand at (a place)"
@@ -1836,8 +1838,8 @@
               "lesson": 1,
               "wordIds": [
                 "B1L14-1-16",
-                "B1L09-2-01",
-                "B1L04-2-12"
+                "B1L15-2-02",
+                "B2L01-2-14"
               ],
               "grammarIds": [
                 "B2L01-G05-P38"
@@ -1846,46 +1848,48 @@
             {
               "id": "b2l01-scene-dance-1-c",
               "prompt": {
-                "traditional": "女生穿著紅色的衣服和一條長＿＿。",
-                "simplified": "女生穿着红色的衣服和一条长＿＿。"
+                "traditional": "女生看著男生，心情好像＿＿。",
+                "simplified": "女生看着男生，心情好像＿＿。",
+                "pinyin": "Nǚshēng kànzhe nánshēng, xīnqíng hǎoxiàng ＿＿.",
+                "english": "The girl is looking at the boy; she seems to be ___."
               },
               "choices": [
                 {
-                  "traditional": "褲子",
-                  "simplified": "裤子",
-                  "pinyin": "kùzi",
-                  "english": "trousers"
+                  "traditional": "不太好",
+                  "simplified": "不太好",
+                  "pinyin": "bú tài hǎo",
+                  "english": "not in a very good mood"
                 },
                 {
-                  "traditional": "頭髮",
-                  "simplified": "头发",
-                  "pinyin": "tóufǎ",
-                  "english": "hair"
+                  "traditional": "很緊張",
+                  "simplified": "很紧张",
+                  "pinyin": "hěn jǐnzhāng",
+                  "english": "very nervous"
                 },
                 {
-                  "traditional": "裙子",
-                  "simplified": "裙子",
-                  "pinyin": "qúnzi",
-                  "english": "skirt"
+                  "traditional": "很愉快",
+                  "simplified": "很愉快",
+                  "pinyin": "hěn yúkuài",
+                  "english": "in a happy mood"
                 }
               ],
               "key": 2,
               "answer": {
-                "traditional": "女生穿著紅色的衣服和一條長裙子。",
-                "simplified": "女生穿着红色的衣服和一条长裙子。",
-                "pinyin": "Nǚshēng chuānzhe hóngsè de yīfu hé yì tiáo cháng qúnzi.",
-                "english": "The girl is wearing a red top and a long skirt."
+                "traditional": "女生看著男生，心情好像很愉快。",
+                "simplified": "女生看着男生，心情好像很愉快。",
+                "pinyin": "Nǚshēng kànzhe nánshēng, xīnqíng hǎoxiàng hěn yúkuài.",
+                "english": "The girl is looking at the boy; she seems to be in a happy mood."
               },
-              "why": "In the picture she wears a long skirt, not trousers. Her hair is long too, but you don't 穿 (wear) hair.",
+              "why": "In the picture she smiles as she looks up at him, so she seems happy: 心情很愉快. Someone in a bad mood (不太好) or very nervous (緊張) would not smile like that.",
               "focus": {
-                "zh": "一條長裙子",
-                "en": "a long skirt"
+                "zh": "心情很愉快",
+                "en": "in a happy mood"
               },
               "lesson": 1,
               "wordIds": [
-                "B1L08-1-01",
-                "B1L03-2-22",
-                "B1L08-1-09"
+                "B2L01-1-13",
+                "B2L01-1-25",
+                "B1L11-3-12"
               ]
             }
           ]
@@ -1899,89 +1903,92 @@
             {
               "id": "b2l01-scene-dance-2-a",
               "prompt": {
-                "traditional": "他們在一個很大的地方跳舞，上面有很多＿＿。",
-                "simplified": "他们在一个很大的地方跳舞，上面有很多＿＿。"
+                "traditional": "在舞會上，男生穿著綠色的衣服，女生穿著紅色的＿＿。",
+                "simplified": "在舞会上，男生穿着绿色的衣服，女生穿着红色的＿＿。",
+                "pinyin": "Zài wǔhuì shàng, nánshēng chuānzhe lǜsè de yīfu, nǚshēng chuānzhe hóngsè de ＿＿.",
+                "english": "At the dance party, the boy is wearing a green shirt and the girl is wearing a red ___."
               },
               "choices": [
                 {
-                  "traditional": "照片",
-                  "simplified": "照片",
-                  "pinyin": "zhàopiàn",
-                  "english": "photos"
+                  "traditional": "裙子",
+                  "simplified": "裙子",
+                  "pinyin": "qúnzi",
+                  "english": "skirt"
                 },
                 {
-                  "traditional": "燈籠",
-                  "simplified": "灯笼",
-                  "pinyin": "dēnglóng",
-                  "english": "lanterns"
+                  "traditional": "衣服",
+                  "simplified": "衣服",
+                  "pinyin": "yīfu",
+                  "english": "top"
                 },
                 {
-                  "traditional": "字",
-                  "simplified": "字",
-                  "pinyin": "zì",
-                  "english": "characters (writing)"
+                  "traditional": "褲子",
+                  "simplified": "裤子",
+                  "pinyin": "kùzi",
+                  "english": "trousers"
                 }
               ],
               "key": 1,
               "answer": {
-                "traditional": "他們在一個很大的地方跳舞，上面有很多燈籠。",
-                "simplified": "他们在一个很大的地方跳舞，上面有很多灯笼。",
-                "pinyin": "Tāmen zài yí ge hěn dà de dìfāng tiàowǔ, shàngmiàn yǒu hěn duō dēnglóng.",
-                "english": "They are dancing in a big place with lots of lanterns overhead."
+                "traditional": "在舞會上，男生穿著綠色的衣服，女生穿著紅色的衣服。",
+                "simplified": "在舞会上，男生穿着绿色的衣服，女生穿着红色的衣服。",
+                "pinyin": "Zài wǔhuì shàng, nánshēng chuānzhe lǜsè de yīfu, nǚshēng chuānzhe hóngsè de yīfu.",
+                "english": "At the dance party, the boy is wearing a green shirt and the girl is wearing a red top."
               },
-              "why": "Round paper lanterns (燈籠) hang above them. There are no photos or writing anywhere in the picture.",
+              "why": "Her top is red (紅色的衣服). She does wear a skirt, but it is blue-green, not red, and she is not wearing trousers.",
               "focus": {
-                "zh": "燈籠",
-                "en": "lantern"
+                "zh": "紅色的衣服",
+                "en": "a red top"
               },
               "lesson": 1,
               "wordIds": [
-                "B1L15-2-02",
-                "B1L07-2-04"
+                "B2L01-1-15",
+                "B1L04-2-12"
               ]
             },
             {
               "id": "b2l01-scene-dance-2-b",
               "prompt": {
-                "traditional": "他們拉著手，一邊跳舞，＿＿聊天。",
-                "simplified": "他们拉着手，一边跳舞，＿＿聊天。"
+                "traditional": "女生一邊跳舞，一邊看著＿＿。",
+                "simplified": "女生一边跳舞，一边看着＿＿。",
+                "pinyin": "Nǚshēng yìbiān tiàowǔ, yìbiān kànzhe ＿＿.",
+                "english": "The girl is dancing while looking at ___."
               },
               "choices": [
                 {
-                  "traditional": "一點",
-                  "simplified": "一点",
-                  "pinyin": "yìdiǎn",
-                  "english": "a little"
+                  "traditional": "窗戶",
+                  "simplified": "窗户",
+                  "pinyin": "chuānghù",
+                  "english": "the window"
                 },
                 {
-                  "traditional": "一下",
-                  "simplified": "一下",
-                  "pinyin": "yíxià",
-                  "english": "a bit; briefly"
+                  "traditional": "手機",
+                  "simplified": "手机",
+                  "pinyin": "shǒujī",
+                  "english": "her phone"
                 },
                 {
-                  "traditional": "一邊",
-                  "simplified": "一边",
-                  "pinyin": "yìbiān",
-                  "english": "while"
+                  "traditional": "男生",
+                  "simplified": "男生",
+                  "pinyin": "nánshēng",
+                  "english": "the boy"
                 }
               ],
               "key": 2,
               "answer": {
-                "traditional": "他們拉著手，一邊跳舞，一邊聊天。",
-                "simplified": "他们拉着手，一边跳舞，一边聊天。",
-                "pinyin": "Tāmen lāzhe shǒu, yìbiān tiàowǔ, yìbiān liáotiān.",
-                "english": "Holding hands, they dance and chat at the same time."
+                "traditional": "女生一邊跳舞，一邊看著男生。",
+                "simplified": "女生一边跳舞，一边看着男生。",
+                "pinyin": "Nǚshēng yìbiān tiàowǔ, yìbiān kànzhe nánshēng.",
+                "english": "The girl is dancing while looking at the boy."
               },
-              "why": "一邊跳舞 needs a second 一邊: 一邊跳舞，一邊聊天, two actions at once. 一點 and 一下 don't complete the pair.",
+              "why": "She smiles and looks up at the boy as they dance: 一邊跳舞，一邊看著男生. The windows are behind her, and nobody has a phone.",
               "focus": {
                 "zh": "一邊……，一邊……",
                 "en": "doing two things at once"
               },
               "lesson": 1,
               "wordIds": [
-                "B2L01-2-14",
-                "B1L11-1-10"
+                "B1L06-3-08"
               ],
               "grammarIds": [
                 "B2L01-G07-P39"
@@ -1990,47 +1997,47 @@
             {
               "id": "b2l01-scene-dance-2-c",
               "prompt": {
-                "traditional": "他們兩個人站＿＿別人的前面跳舞。",
-                "simplified": "他们两个人站＿＿别人的前面跳舞。",
-                "pinyin": "Tāmen liǎng ge rén zhàn ＿＿ biérén de qiánmiàn tiàowǔ.",
-                "english": "The two of them are dancing ___ front of the others."
+                "traditional": "站在他們後面的那些人都在＿＿。",
+                "simplified": "站在他们后面的那些人都在＿＿。",
+                "pinyin": "Zhàn zài tāmen hòumiàn de nàxiē rén dōu zài ＿＿.",
+                "english": "The people standing behind them are all ___."
               },
               "choices": [
                 {
-                  "traditional": "給",
-                  "simplified": "给",
-                  "pinyin": "gěi",
-                  "english": "to (someone)"
+                  "traditional": "照相",
+                  "simplified": "照相",
+                  "pinyin": "zhàoxiàng",
+                  "english": "taking photos"
                 },
                 {
-                  "traditional": "在",
-                  "simplified": "在",
-                  "pinyin": "zài",
-                  "english": "at"
+                  "traditional": "跳舞",
+                  "simplified": "跳舞",
+                  "pinyin": "tiàowǔ",
+                  "english": "dancing"
                 },
                 {
-                  "traditional": "完",
-                  "simplified": "完",
-                  "pinyin": "wán",
-                  "english": "finished"
+                  "traditional": "吃東西",
+                  "simplified": "吃东西",
+                  "pinyin": "chī dōngxi",
+                  "english": "eating"
                 }
               ],
               "key": 1,
               "answer": {
-                "traditional": "他們兩個人站在別人的前面跳舞。",
-                "simplified": "他们两个人站在别人的前面跳舞。",
-                "pinyin": "Tāmen liǎng ge rén zhàn zài biérén de qiánmiàn tiàowǔ.",
-                "english": "The two of them are dancing in front of the others."
+                "traditional": "站在他們後面的那些人都在跳舞。",
+                "simplified": "站在他们后面的那些人都在跳舞。",
+                "pinyin": "Zhàn zài tāmen hòumiàn de nàxiē rén dōu zài tiàowǔ.",
+                "english": "The people standing behind them are all dancing."
               },
-              "why": "站在 + place says where they stand: in front of the other couples. 站給 and 站完 don't say where.",
+              "why": "站在他們後面的那些人 are the dark figures in the background: they dance in pairs too. Nobody there is taking photos or eating.",
               "focus": {
-                "zh": "放在……",
-                "en": "put at (a place)"
+                "zh": "站在……後面",
+                "en": "stand behind …"
               },
               "lesson": 1,
               "wordIds": [
-                "B1L15-3-01",
-                "B1L10-1-10"
+                "B1L14-1-16",
+                "B1L06-3-08"
               ],
               "grammarIds": [
                 "B2L01-G05-P38"
@@ -2048,70 +2055,70 @@
           "id": "b2l01-paragraph-1",
           "kind": "paragraph-bank",
           "passage": {
-            "traditional": "上個星期六晚上，我第一次跟一個在網路上認識的女生約會。我們先去夜市，吃了很多好吃的東西，照了很多照片。走了一個晚上，她說腳有點{1}，我們就在夜市旁邊的咖啡廳坐了{2}。我很{3}，不知道要跟她說什麼。她看我不說話，就跟我開了一個{4}，我們兩個人都笑了。那天我們玩得很開心，我希望下次還能跟她約會。",
-            "simplified": "上个星期六晚上，我第一次跟一个在网路上认识的女生约会。我们先去夜市，吃了很多好吃的东西，照了很多照片。走了一个晚上，她说脚有点{1}，我们就在夜市旁边的咖啡厅坐了{2}。我很{3}，不知道要跟她说什么。她看我不说话，就跟我开了一个{4}，我们两个人都笑了。那天我们玩得很开心，我希望下次还能跟她约会。",
-            "pinyin": "Shàng ge xīngqíliù wǎnshàng, wǒ dì yī cì gēn yí ge zài wǎnglù shàng rènshì de nǚshēng yuēhuì. Wǒmen xiān qù yèshì, chī le hěn duō hǎochī de dōngxi, zhào le hěn duō zhàopiàn. Zǒu le yí ge wǎnshàng, tā shuō jiǎo yǒudiǎn téng, wǒmen jiù zài yèshì pángbiān de kāfēitīng zuò le yíxià. Wǒ hěn jǐnzhāng, bù zhīdào yào gēn tā shuō shénme. Tā kàn wǒ bù shuōhuà, jiù gēn wǒ kāi le yí ge wánxiào, wǒmen liǎng ge rén dōu xiào le. Nà tiān wǒmen wán de hěn kāixīn, wǒ xīwàng xià cì hái néng gēn tā yuēhuì.",
-            "english": "Last Saturday evening I went on a first date with a girl I met online. We went to the night market first, ate lots of tasty food and took lots of photos. After walking all evening, she said her feet hurt a little, so we sat for a while in the café next to the night market. I was very nervous and didn't know what to say to her. When she saw I wasn't talking, she made a joke, and we both laughed. We had a great time that day, and I hope I can go on another date with her."
+            "traditional": "上個星期六晚上，我第一次跟班上的一個女同學約會。我們先去夜市吃東西，吃完以後，去河邊{1}。走了一個小時，她說腳有點疼，我們就在旁邊的椅子上{2}。我很緊張，不知道要說什麼。她看我不說話，就跟我{3}，說我比她的手機更安靜，我們兩個人都笑了。後來，我們用手機一起{4}，照片裡的兩個人都笑得很開心。我希望下次還能跟她約會。",
+            "simplified": "上个星期六晚上，我第一次跟班上的一个女同学约会。我们先去夜市吃东西，吃完以后，去河边{1}。走了一个小时，她说脚有点疼，我们就在旁边的椅子上{2}。我很紧张，不知道要说什么。她看我不说话，就跟我{3}，说我比她的手机更安静，我们两个人都笑了。后来，我们用手机一起{4}，照片里的两个人都笑得很开心。我希望下次还能跟她约会。",
+            "pinyin": "Shàng ge xīngqíliù wǎnshàng, wǒ dì yī cì gēn bān shàng de yí ge nǚ tóngxué yuēhuì. Wǒmen xiān qù yèshì chī dōngxi, chī wán yǐhòu, qù hé biān sànbù. Zǒu le yí ge xiǎoshí, tā shuō jiǎo yǒudiǎn téng, wǒmen jiù zài pángbiān de yǐzi shàng zuò yíxià. Wǒ hěn jǐnzhāng, bù zhīdào yào shuō shénme. Tā kàn wǒ bù shuōhuà, jiù gēn wǒ kāiwánxiào, shuō wǒ bǐ tā de shǒujī gèng ānjìng, wǒmen liǎng ge rén dōu xiào le. Hòulái, wǒmen yòng shǒujī yìqǐ zhàoxiàng, zhàopiàn lǐ de liǎng ge rén dōu xiào de hěn kāixīn. Wǒ xīwàng xià cì hái néng gēn tā yuēhuì.",
+            "english": "Last Saturday evening I went on a first date with a girl from my class. We went to the night market to eat first, and after eating we took a walk by the river. After walking for an hour, she said her feet hurt a little, so we sat for a while on a bench nearby. I was very nervous and didn't know what to say. When she saw I wasn't talking, she joked with me that I was even quieter than her phone, and we both laughed. Later we took photos together with a phone, and the two people in the photos are both smiling happily. I hope I can go on another date with her."
           },
           "bank": [
             {
-              "traditional": "一下",
-              "simplified": "一下",
-              "pinyin": "yíxià",
-              "english": "a bit; a while"
+              "traditional": "坐一下",
+              "simplified": "坐一下",
+              "pinyin": "zuò yíxià",
+              "english": "sit for a while"
             },
             {
-              "traditional": "玩笑",
-              "simplified": "玩笑",
-              "pinyin": "wánxiào",
-              "english": "joke"
+              "traditional": "開玩笑",
+              "simplified": "开玩笑",
+              "pinyin": "kāiwánxiào",
+              "english": "make a joke"
             },
             {
-              "traditional": "疼",
-              "simplified": "疼",
-              "pinyin": "téng",
-              "english": "hurt"
+              "traditional": "散步",
+              "simplified": "散步",
+              "pinyin": "sànbù",
+              "english": "take a walk"
             },
             {
-              "traditional": "安全",
-              "simplified": "安全",
-              "pinyin": "ānquán",
-              "english": "safe"
+              "traditional": "跳舞",
+              "simplified": "跳舞",
+              "pinyin": "tiàowǔ",
+              "english": "dance"
             },
             {
-              "traditional": "緊張",
-              "simplified": "紧张",
-              "pinyin": "jǐnzhāng",
-              "english": "nervous"
+              "traditional": "照相",
+              "simplified": "照相",
+              "pinyin": "zhàoxiàng",
+              "english": "take photos"
             }
           ],
           "questions": [
             {
               "id": "b2l01-paragraph-1-1",
               "key": 2,
-              "why": "腳有點疼: after walking all evening her feet hurt a little, so they sat down.",
+              "why": "The next sentence says 走了一個小時: they walked for an hour, so they went to the river to take a walk (散步), not to dance.",
               "focus": {
-                "zh": "腳有點疼",
-                "en": "feet hurt a bit"
+                "zh": "去河邊散步",
+                "en": "take a walk by the river"
               },
               "lesson": 1,
               "wordIds": [
-                "B2L01-1-03",
-                "B2L01-2-17"
+                "B2L01-2-13"
               ]
             },
             {
               "id": "b2l01-paragraph-1-2",
               "key": 0,
-              "why": "坐了一下: V + 一下 is a short action, they sat for a little while.",
+              "why": "Her feet hurt and there is a bench, so they sit for a little while: V + 一下 is a short action. With sore feet they would not dance or walk on.",
               "focus": {
-                "zh": "坐了一下",
-                "en": "sat for a while"
+                "zh": "坐一下",
+                "en": "sit for a while"
               },
               "lesson": 1,
               "wordIds": [
                 "B2L01-1-04",
-                "B1L14-1-17"
+                "B1L14-1-17",
+                "B2L01-2-17"
               ],
               "grammarIds": [
                 "B2L01-G01-P30"
@@ -2119,29 +2126,30 @@
             },
             {
               "id": "b2l01-paragraph-1-3",
-              "key": 4,
-              "why": "我很緊張，不知道要說什麼: on a first date he is nervous and can't think what to say.",
-              "focus": {
-                "zh": "很緊張",
-                "en": "very nervous"
-              },
-              "lesson": 9,
-              "book": 1,
-              "wordIds": [
-                "B1L09-3-12"
-              ]
-            },
-            {
-              "id": "b2l01-paragraph-1-4",
               "key": 1,
-              "why": "開玩笑 splits around 一個: 開了一個玩笑, she made a joke and they laughed.",
+              "why": "說我比她的手機更安靜 is the joke, and it makes them both laugh: 跟我開玩笑.",
               "focus": {
-                "zh": "開玩笑",
-                "en": "make a joke"
+                "zh": "跟我開玩笑",
+                "en": "joke with me"
               },
               "lesson": 1,
               "wordIds": [
                 "B2L01-1-22"
+              ]
+            },
+            {
+              "id": "b2l01-paragraph-1-4",
+              "key": 4,
+              "why": "They use a phone, and the next words are about the people in the photos (照片裡的兩個人), so they took photos (照相).",
+              "focus": {
+                "zh": "用手機照相",
+                "en": "take photos with a phone"
+              },
+              "lesson": 11,
+              "book": 1,
+              "wordIds": [
+                "B1L11-3-08",
+                "B1L11-3-11"
               ]
             }
           ]
@@ -2150,99 +2158,99 @@
           "id": "b2l01-paragraph-2",
           "kind": "paragraph-bank",
           "passage": {
-            "traditional": "這個學期，我住在學校的{1}。我的同學個性很好，常常帶我去吃台灣小吃，她說台灣小吃不但好吃，也不貴。有一天，她介紹了一個好朋友{2}我認識。上個週末天氣很好，我們三個人一起去騎腳踏車。騎{3}以後，我們在公園休息了{4}，一邊喝飲料，一邊聊天。我覺得能認識這兩個朋友，我真的很幸運。",
-            "simplified": "这个学期，我住在学校的{1}。我的同学个性很好，常常带我去吃台湾小吃，她说台湾小吃不但好吃，也不贵。有一天，她介绍了一个好朋友{2}我认识。上个周末天气很好，我们三个人一起去骑脚踏车。骑{3}以后，我们在公园休息了{4}，一边喝饮料，一边聊天。我觉得能认识这两个朋友，我真的很幸运。",
-            "pinyin": "Zhège xuéqí, wǒ zhù zài xuéxiào de sùshè. Wǒ de tóngxué gèxìng hěn hǎo, chángcháng dài wǒ qù chī Táiwān xiǎochī, tā shuō Táiwān xiǎochī búdàn hǎochī, yě bú guì. Yǒu yì tiān, tā jièshào le yí ge hǎo péngyǒu gěi wǒ rènshì. Shàng ge zhōumò tiānqì hěn hǎo, wǒmen sān ge rén yìqǐ qù qí jiǎotàchē. Qí wán yǐhòu, wǒmen zài gōngyuán xiūxí le yíxià, yìbiān hē yǐnliào, yìbiān liáotiān. Wǒ juéde néng rènshì zhè liǎng ge péngyǒu, wǒ zhēn de hěn xìngyùn.",
-            "english": "This semester I live in the school dorm. My classmate has a great personality and often takes me to eat Taiwanese snacks; she says they're not only tasty but also cheap. One day she introduced a good friend to me. Last weekend the weather was lovely, and the three of us went bike riding together. After riding, we rested a while in the park, drinking and chatting. I feel really lucky to know these two friends."
+            "traditional": "上個月我來台灣念書。第一天，我不知道教室在哪裡，想{1}站在門口的女同學。她的個性很溫柔，說：「你{2}，我拿了書就帶你去。」班上有很多新同學，老師請大家{3}自己，我說得很緊張。不久，我跟那個女同學就很熟了。上個週末我們去騎腳踏車，騎了兩個小時，有點累，就在公園{4}，喝喝飲料、聊聊天。能認識她，我真的很幸運。",
+            "simplified": "上个月我来台湾念书。第一天，我不知道教室在哪里，想{1}站在门口的女同学。她的个性很温柔，说：「你{2}，我拿了书就带你去。」班上有很多新同学，老师请大家{3}自己，我说得很紧张。不久，我跟那个女同学就很熟了。上个周末我们去骑脚踏车，骑了两个小时，有点累，就在公园{4}，喝喝饮料、聊聊天。能认识她，我真的很幸运。",
+            "pinyin": "Shàng ge yuè wǒ lái Táiwān niànshū. Dì yī tiān, wǒ bù zhīdào jiàoshì zài nǎlǐ, xiǎng wèn yíxià zhàn zài ménkǒu de nǚ tóngxué. Tā de gèxìng hěn wēnróu, shuō: “Nǐ děng yíxià, wǒ ná le shū jiù dài nǐ qù.” Bān shàng yǒu hěn duō xīn tóngxué, lǎoshī qǐng dàjiā jièshào yíxià zìjǐ, wǒ shuō de hěn jǐnzhāng. Bùjiǔ, wǒ gēn nàge nǚ tóngxué jiù hěn shóu le. Shàng ge zhōumò wǒmen qù qí jiǎotàchē, qí le liǎng ge xiǎoshí, yǒudiǎn lèi, jiù zài gōngyuán xiūxí yíxià, hēhe yǐnliào, liáoliao tiān. Néng rènshì tā, wǒ zhēn de hěn xìngyùn.",
+            "english": "Last month I came to Taiwan to study. On the first day I didn't know where the classroom was and wanted to ask a girl standing at the door. She has a gentle personality, and she said, \"Wait a moment. I'll get my book and take you there.\" There were many new students in the class. The teacher asked everyone to introduce themselves, and I was very nervous when I spoke. Soon after, that girl and I knew each other well. Last weekend we went bike riding. We rode for two hours and got a bit tired, so we rested a while in the park, had some drinks and chatted. I'm really lucky to know her."
           },
           "bank": [
             {
-              "traditional": "完",
-              "simplified": "完",
-              "pinyin": "wán",
-              "english": "finished"
+              "traditional": "介紹一下",
+              "simplified": "介绍一下",
+              "pinyin": "jièshào yíxià",
+              "english": "introduce briefly"
             },
             {
-              "traditional": "宿舍",
-              "simplified": "宿舍",
-              "pinyin": "sùshè",
-              "english": "dorm"
+              "traditional": "問一下",
+              "simplified": "问一下",
+              "pinyin": "wèn yíxià",
+              "english": "ask (quickly)"
             },
             {
-              "traditional": "給",
-              "simplified": "给",
-              "pinyin": "gěi",
-              "english": "to; for"
+              "traditional": "等一下",
+              "simplified": "等一下",
+              "pinyin": "děng yíxià",
+              "english": "wait a moment"
             },
             {
-              "traditional": "剛好",
-              "simplified": "刚好",
-              "pinyin": "gānghǎo",
-              "english": "just by chance"
+              "traditional": "看一下",
+              "simplified": "看一下",
+              "pinyin": "kàn yíxià",
+              "english": "take a look"
             },
             {
-              "traditional": "一下",
-              "simplified": "一下",
-              "pinyin": "yíxià",
-              "english": "a bit; a while"
+              "traditional": "休息一下",
+              "simplified": "休息一下",
+              "pinyin": "xiūxí yíxià",
+              "english": "rest a while"
             }
           ],
           "questions": [
             {
               "id": "b2l01-paragraph-2-1",
               "key": 1,
-              "why": "住在學校的宿舍: the place she lives at school is the dorm.",
+              "why": "He doesn't know where the classroom is, so he wants to ask the classmate at the door: 問一下.",
               "focus": {
-                "zh": "住在宿舍",
-                "en": "live in the dorm"
+                "zh": "問一下",
+                "en": "ask (quickly)"
               },
-              "lesson": 9,
-              "book": 1,
+              "lesson": 1,
               "wordIds": [
-                "B1L09-1-13",
-                "B1L14-1-03"
+                "B2L01-1-04",
+                "B1L09-1-06"
+              ],
+              "grammarIds": [
+                "B2L01-G01-P30"
               ]
             },
             {
               "id": "b2l01-paragraph-2-2",
               "key": 2,
-              "why": "介紹……給我認識: 給 marks who receives the introduction, so the friend is introduced to me.",
+              "why": "She has to get her book before she can take him there, so she asks him to wait a moment: 你等一下.",
               "focus": {
-                "zh": "介紹給我認識",
-                "en": "introduce to me"
+                "zh": "等一下",
+                "en": "wait a moment"
               },
               "lesson": 1,
               "wordIds": [
-                "B1L13-2-04",
-                "B1L11-1-01"
+                "B2L01-1-04"
               ],
               "grammarIds": [
-                "B2L01-G06-P38"
+                "B2L01-G01-P30"
               ]
             },
             {
               "id": "b2l01-paragraph-2-3",
               "key": 0,
-              "why": "騎完以後: after they finished riding, they rested.",
+              "why": "There are many new classmates, and he says something about himself in front of them: the teacher asked everyone to introduce themselves (介紹一下自己).",
               "focus": {
-                "zh": "騎完以後",
-                "en": "after finishing riding"
+                "zh": "介紹一下自己",
+                "en": "introduce yourself"
               },
-              "lesson": 1,
+              "lesson": 13,
+              "book": 1,
               "wordIds": [
-                "B2L01-1-23"
-              ],
-              "grammarIds": [
-                "B2L01-G04-P32"
+                "B1L13-2-04",
+                "B1L12-3-09"
               ]
             },
             {
               "id": "b2l01-paragraph-2-4",
               "key": 4,
-              "why": "休息了一下: V + 一下 is a short rest, a little while.",
+              "why": "They are tired after riding for two hours, so they rest a while in the park (休息一下) with drinks.",
               "focus": {
-                "zh": "休息了一下",
-                "en": "rested a while"
+                "zh": "休息一下",
+                "en": "rest a while"
               },
               "lesson": 1,
               "wordIds": [
@@ -2266,26 +2274,26 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "我的妹妹是小學生，個性很害羞。上個週末，我帶她去動物園。看到小羊的時候，她很害怕，不敢摸，一直站在我後面。後來看到別的小孩都在摸，她也去摸了一下。雖然她只摸了一下，可是回家的時候，她一直說下次還要去。",
-            "simplified": "我的妹妹是小学生，个性很害羞。上个周末，我带她去动物园。看到小羊的时候，她很害怕，不敢摸，一直站在我后面。后来看到别的小孩都在摸，她也去摸了一下。虽然她只摸了一下，可是回家的时候，她一直说下次还要去。",
-            "pinyin": "Wǒ de mèimei shì xiǎoxuéshēng, gèxìng hěn hàixiū. Shàng ge zhōumò, wǒ dài tā qù dòngwùyuán. Kàndào xiǎo yáng de shíhòu, tā hěn hàipà, bù gǎn mō, yìzhí zhàn zài wǒ hòumiàn. Hòulái kàndào biéde xiǎohái dōu zài mō, tā yě qù mō le yíxià. Suīrán tā zhǐ mō le yíxià, kěshì huí jiā de shíhòu, tā yìzhí shuō xià cì hái yào qù.",
-            "english": "My little sister is in elementary school and is very shy. Last weekend I took her to the zoo. When she saw the lambs she was scared, didn't dare touch them, and stayed behind me the whole time. Then she saw other kids touching them, so she went and touched one too. Although she only touched it for a moment, on the way home she kept saying she wants to go again next time."
+            "traditional": "我的妹妹是小學生，個性很害羞。上個週末，我帶她去動物園。看到小羊的時候，她很害怕，不敢摸，一直站在我後面。後來，她看到別的小孩都在摸，也去摸了一下。雖然她只摸了一下，可是回家的時候，她一直說下次還要去。",
+            "simplified": "我的妹妹是小学生，个性很害羞。上个周末，我带她去动物园。看到小羊的时候，她很害怕，不敢摸，一直站在我后面。后来，她看到别的小孩都在摸，也去摸了一下。虽然她只摸了一下，可是回家的时候，她一直说下次还要去。",
+            "pinyin": "Wǒ de mèimei shì xiǎoxuéshēng, gèxìng hěn hàixiū. Shàng ge zhōumò, wǒ dài tā qù dòngwùyuán. Kàndào xiǎo yáng de shíhòu, tā hěn hàipà, bù gǎn mō, yìzhí zhàn zài wǒ hòumiàn. Hòulái, tā kàndào biéde xiǎohái dōu zài mō, yě qù mō le yíxià. Suīrán tā zhǐ mō le yíxià, kěshì huí jiā de shíhòu, tā yìzhí shuō xià cì hái yào qù.",
+            "english": "My little sister is in elementary school and is very shy. Last weekend I took her to the zoo. When she saw the lambs she was scared, didn't dare touch them, and stayed behind me the whole time. Later she saw other kids touching them, so she went and touched one too. Although she only touched it for a moment, on the way home she kept saying she wants to go again next time."
           },
           "questions": [
             {
               "id": "b2l01-text-1-1-q",
               "prompt": {
-                "traditional": "妹妹在動物園的時候，哪一個是對的？",
-                "simplified": "妹妹在动物园的时候，哪一个是对的？",
-                "pinyin": "Mèimei zài dòngwùyuán de shíhòu, nǎ yí ge shì duì de?",
-                "english": "Which is true about the little sister at the zoo?"
+                "traditional": "去動物園那天，妹妹怎麼樣？",
+                "simplified": "去动物园那天，妹妹怎么样？",
+                "pinyin": "Qù dòngwùyuán nà tiān, mèimei zěnmeyàng?",
+                "english": "How was the little sister on the day at the zoo?"
               },
               "choices": [
                 {
-                  "traditional": "妹妹一直不敢摸小羊",
-                  "simplified": "妹妹一直不敢摸小羊",
-                  "pinyin": "Mèimei yìzhí bù gǎn mō xiǎo yáng.",
-                  "english": "The sister never dared to touch the lambs."
+                  "traditional": "妹妹一直都很害怕小羊",
+                  "simplified": "妹妹一直都很害怕小羊",
+                  "pinyin": "Mèimei yìzhí dōu hěn hàipà xiǎo yáng.",
+                  "english": "The sister was afraid of the lambs the whole time."
                 },
                 {
                   "traditional": "妹妹摸小羊摸了很久",
@@ -2331,10 +2339,10 @@
           "kind": "reading",
           "format": "message",
           "text": {
-            "traditional": "美心：\n謝謝妳那天告訴我的辦法！我請她跟她的朋友一起來參加舞會，她真的來了。她不但很會跳舞，也很愛開玩笑。舞會結束以後，我們還在學校裡散步。我很想趕快再跟她約會，可是不知道去哪裡好。妳可以幫我想一想嗎？\n良介",
-            "simplified": "美心：\n谢谢你那天告诉我的办法！我请她跟她的朋友一起来参加舞会，她真的来了。她不但很会跳舞，也很爱开玩笑。舞会结束以后，我们还在学校里散步。我很想赶快再跟她约会，可是不知道去哪里好。你可以帮我想一想吗？\n良介",
-            "pinyin": "Měixīn:\nXièxie nǐ nà tiān gàosu wǒ de bànfǎ! Wǒ qǐng tā gēn tā de péngyǒu yìqǐ lái cānjiā wǔhuì, tā zhēn de lái le. Tā búdàn hěn huì tiàowǔ, yě hěn ài kāiwánxiào. Wǔhuì jiéshù yǐhòu, wǒmen hái zài xuéxiào lǐ sànbù. Wǒ hěn xiǎng gǎnkuài zài gēn tā yuēhuì, kěshì bù zhīdào qù nǎlǐ hǎo. Nǐ kěyǐ bāng wǒ xiǎng yì xiǎng ma?\nLiángjiè",
-            "english": "Meixin,\nThanks for the idea you told me the other day! I asked her to come to the dance party with her friends, and she really came. She not only dances well but also loves to joke. After the party we took a walk around campus. I really want to go on another date with her soon, but I don't know where to go. Could you help me think about it?\nRyosuke"
+            "traditional": "美心：\n謝謝妳那天告訴我的辦法！我請那個女生跟她的朋友一起來參加舞會，她真的來了。她不但很會跳舞，也很愛開玩笑。舞會結束以後，我們還在學校裡散步。我很想趕快再跟她約會，可是不知道去哪裡好。妳可以幫我想一想嗎？\n良介",
+            "simplified": "美心：\n谢谢你那天告诉我的办法！我请那个女生跟她的朋友一起来参加舞会，她真的来了。她不但很会跳舞，也很爱开玩笑。舞会结束以后，我们还在学校里散步。我很想赶快再跟她约会，可是不知道去哪里好。你可以帮我想一想吗？\n良介",
+            "pinyin": "Měixīn:\nXièxie nǐ nà tiān gàosu wǒ de bànfǎ! Wǒ qǐng nàge nǚshēng gēn tā de péngyǒu yìqǐ lái cānjiā wǔhuì, tā zhēn de lái le. Tā búdàn hěn huì tiàowǔ, yě hěn ài kāiwánxiào. Wǔhuì jiéshù yǐhòu, wǒmen hái zài xuéxiào lǐ sànbù. Wǒ hěn xiǎng gǎnkuài zài gēn tā yuēhuì, kěshì bù zhīdào qù nǎlǐ hǎo. Nǐ kěyǐ bāng wǒ xiǎng yì xiǎng ma?\nLiángjiè",
+            "english": "Meixin,\nThanks for the idea you told me the other day! I asked that girl to come to the dance party with her friends, and she really came. She not only dances well but also loves to joke. After the party we took a walk around campus. I really want to go on another date with her soon, but I don't know where to go. Could you help me think about it?\nRyosuke"
           },
           "questions": [
             {
@@ -2359,10 +2367,10 @@
                   "english": "To ask Meixin to ask the girl out for him."
                 },
                 {
-                  "traditional": "問美心下次約會去哪裡",
-                  "simplified": "问美心下次约会去哪里",
-                  "pinyin": "Wèn Měixīn xià cì yuēhuì qù nǎlǐ.",
-                  "english": "To ask Meixin where to go on the next date."
+                  "traditional": "問美心約會可以去哪裡",
+                  "simplified": "问美心约会可以去哪里",
+                  "pinyin": "Wèn Měixīn yuēhuì kěyǐ qù nǎlǐ.",
+                  "english": "To ask Meixin where he could go on a date."
                 },
                 {
                   "traditional": "請美心教他怎麼跳舞",
@@ -2415,42 +2423,42 @@
             {
               "id": "b2l01-text-2-1-q",
               "prompt": {
-                "traditional": "發燒的人看完醫生以後，應該怎麼做？",
-                "simplified": "发烧的人看完医生以后，应该怎么做？",
-                "pinyin": "Fāshāo de rén kàn wán yīshēng yǐhòu, yīnggāi zěnme zuò?",
-                "english": "What should someone with a fever do after seeing the doctor?"
+                "traditional": "張小姐發燒了，今天晚上七點看完醫生。她想拿藥，應該怎麼做？",
+                "simplified": "张小姐发烧了，今天晚上七点看完医生。她想拿药，应该怎么做？",
+                "pinyin": "Zhāng xiǎojiě fāshāo le, jīntiān wǎnshàng qī diǎn kàn wán yīshēng. Tā xiǎng ná yào, yīnggāi zěnme zuò?",
+                "english": "Miss Zhang has a fever and finishes seeing the doctor at seven this evening. She wants her medicine. What should she do?"
               },
               "choices": [
                 {
-                  "traditional": "打電話給藥局",
-                  "simplified": "打电话给药局",
-                  "pinyin": "Dǎ diànhuà gěi yàojú.",
-                  "english": "Phone the drugstore."
+                  "traditional": "請藥局送藥給她",
+                  "simplified": "请药局送药给她",
+                  "pinyin": "Qǐng yàojú sòng yào gěi tā.",
+                  "english": "Ask the drugstore to bring it to her."
                 },
                 {
                   "traditional": "自己去藥局拿藥",
                   "simplified": "自己去药局拿药",
                   "pinyin": "Zìjǐ qù yàojú ná yào.",
-                  "english": "Go to the drugstore for the medicine."
+                  "english": "Go to the drugstore for it herself."
                 },
                 {
-                  "traditional": "戴口罩去買藥",
-                  "simplified": "戴口罩去买药",
-                  "pinyin": "Dài kǒuzhào qù mǎi yào.",
-                  "english": "Wear a mask and go buy medicine."
+                  "traditional": "請醫生送藥給她",
+                  "simplified": "请医生送药给她",
+                  "pinyin": "Qǐng yīshēng sòng yào gěi tā.",
+                  "english": "Ask the doctor to bring it to her."
                 },
                 {
-                  "traditional": "再去看一次醫生",
-                  "simplified": "再去看一次医生",
-                  "pinyin": "Zài qù kàn yí cì yīshēng.",
-                  "english": "See the doctor once more."
+                  "traditional": "明天早上再打電話",
+                  "simplified": "明天早上再打电话",
+                  "pinyin": "Míngtiān zǎoshàng zài dǎ diànhuà.",
+                  "english": "Wait and phone tomorrow morning."
                 }
               ],
               "key": 0,
-              "why": "看完醫生以後，不要自己來藥局拿藥，請打電話給我們: after the doctor, a sick person phones the drugstore and it brings the medicine. Coming to the shop yourself is exactly what it asks people not to do, and the doctor has already been seen.",
+              "why": "看完醫生以後，不要自己來藥局拿藥，請打電話給我們，我們會送藥給您: she phones and the drugstore brings the medicine. It is open until ten, so at seven she need not wait for the morning, and it is not the doctor who brings it.",
               "focus": {
-                "zh": "打電話給我們",
-                "en": "call us"
+                "zh": "送藥給您",
+                "en": "bring the medicine to you"
               },
               "lesson": 1,
               "wordIds": [
@@ -2472,10 +2480,10 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "我是從越南來的大學生，在台灣住了兩年了。雖然我很喜歡打籃球，可是還沒看過籃球比賽。上個星期，我的台灣同學買了兩張比賽的票，本來要跟他哥哥一起去，可是他哥哥那天剛好要上班，所以同學就送給我一張，我們一起去了。那天人很多，很熱鬧，我們看得很愉快。",
-            "simplified": "我是从越南来的大学生，在台湾住了两年了。虽然我很喜欢打篮球，可是还没看过篮球比赛。上个星期，我的台湾同学买了两张比赛的票，本来要跟他哥哥一起去，可是他哥哥那天刚好要上班，所以同学就送给我一张，我们一起去了。那天人很多，很热闹，我们看得很愉快。",
-            "pinyin": "Wǒ shì cóng Yuènán lái de dàxuéshēng, zài Táiwān zhù le liǎng nián le. Suīrán wǒ hěn xǐhuān dǎ lánqiú, kěshì hái méi kàn guò lánqiú bǐsài. Shàng ge xīngqí, wǒ de Táiwān tóngxué mǎi le liǎng zhāng bǐsài de piào, běnlái yào gēn tā gēge yìqǐ qù, kěshì tā gēge nà tiān gānghǎo yào shàngbān, suǒyǐ tóngxué jiù sòng gěi wǒ yì zhāng, wǒmen yìqǐ qù le. Nà tiān rén hěn duō, hěn rènao, wǒmen kàn de hěn yúkuài.",
-            "english": "I'm a college student from Vietnam and have lived in Taiwan for two years. Although I love playing basketball, I had never watched a basketball game. Last week my Taiwanese classmate bought two tickets to a game. He was going to go with his older brother, but his brother happened to have to work that day, so my classmate gave one ticket to me and we went together. It was crowded and lively, and we had a great time."
+            "traditional": "我是從越南來的大學生，在台灣住了兩年了。雖然我很喜歡打籃球，可是在台灣還沒看過籃球比賽。上個星期，我的台灣同學買了兩張比賽的票，本來要跟他哥哥一起去，可是他哥哥那天剛好要上班，所以同學就送給我一張，我們一起去了。那天人很多，很熱鬧，我們玩得很愉快。",
+            "simplified": "我是从越南来的大学生，在台湾住了两年了。虽然我很喜欢打篮球，可是在台湾还没看过篮球比赛。上个星期，我的台湾同学买了两张比赛的票，本来要跟他哥哥一起去，可是他哥哥那天刚好要上班，所以同学就送给我一张，我们一起去了。那天人很多，很热闹，我们玩得很愉快。",
+            "pinyin": "Wǒ shì cóng Yuènán lái de dàxuéshēng, zài Táiwān zhù le liǎng nián le. Suīrán wǒ hěn xǐhuān dǎ lánqiú, kěshì zài Táiwān hái méi kàn guò lánqiú bǐsài. Shàng ge xīngqí, wǒ de Táiwān tóngxué mǎi le liǎng zhāng bǐsài de piào, běnlái yào gēn tā gēge yìqǐ qù, kěshì tā gēge nà tiān gānghǎo yào shàngbān, suǒyǐ tóngxué jiù sòng gěi wǒ yì zhāng, wǒmen yìqǐ qù le. Nà tiān rén hěn duō, hěn rènao, wǒmen wán de hěn yúkuài.",
+            "english": "I'm a college student from Vietnam and have lived in Taiwan for two years. Although I love playing basketball, I had never watched a basketball game in Taiwan. Last week my Taiwanese classmate bought two tickets to a game. He was going to go with his older brother, but his brother happened to have to work that day, so my classmate gave one ticket to me and we went together. It was crowded and lively, and we had a great time."
           },
           "questions": [
             {
@@ -2494,16 +2502,16 @@
                   "english": "The brother gave the student a ticket."
                 },
                 {
-                  "traditional": "他自己上網買了票",
-                  "simplified": "他自己上网买了票",
-                  "pinyin": "Tā zìjǐ shàngwǎng mǎi le piào.",
-                  "english": "The student bought a ticket online."
+                  "traditional": "同學多買了一張票",
+                  "simplified": "同学多买了一张票",
+                  "pinyin": "Tóngxué duō mǎi le yì zhāng piào.",
+                  "english": "The classmate bought one ticket too many."
                 },
                 {
-                  "traditional": "他籃球打得很好",
-                  "simplified": "他篮球打得很好",
-                  "pinyin": "Tā lánqiú dǎ de hěn hǎo.",
-                  "english": "The student plays basketball well."
+                  "traditional": "他很喜歡打籃球",
+                  "simplified": "他很喜欢打篮球",
+                  "pinyin": "Tā hěn xǐhuān dǎ lánqiú.",
+                  "english": "The student loves playing basketball."
                 },
                 {
                   "traditional": "同學的哥哥不能去",
@@ -2513,7 +2521,7 @@
                 }
               ],
               "key": 3,
-              "why": "本來要跟他哥哥一起去，可是他哥哥那天剛好要上班，所以同學就送給我一張: the brother couldn't go, so the classmate gave the student his ticket. The ticket came from the classmate, not the brother, and the student didn't buy one.",
+              "why": "本來要跟他哥哥一起去，可是他哥哥那天剛好要上班，所以同學就送給我一張: the brother couldn't go, so his ticket went to the student. The ticket came from the classmate, not the brother; the two tickets were for the classmate and his brother, so none was extra; and loving basketball is not how the student got in.",
               "focus": {
                 "zh": "送給我一張",
                 "en": "gave one to me"
@@ -2543,48 +2551,48 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "我哥哥大學畢業以後，在一家銀行工作。他說銀行的工作很辛苦，可是同事都很好。他每天早上八點上班，可是常常七點半就到辦公室了，因為他不喜歡遲到。下了班以後，他還去學日文，因為他希望以後能去日本工作。",
-            "simplified": "我哥哥大学毕业以后，在一家银行工作。他说银行的工作很辛苦，可是同事都很好。他每天早上八点上班，可是常常七点半就到办公室了，因为他不喜欢迟到。下了班以后，他还去学日文，因为他希望以后能去日本工作。",
-            "pinyin": "Wǒ gēge dàxué bìyè yǐhòu, zài yì jiā yínháng gōngzuò. Tā shuō yínháng de gōngzuò hěn xīnkǔ, kěshì tóngshì dōu hěn hǎo. Tā měi tiān zǎoshàng bā diǎn shàngbān, kěshì chángcháng qī diǎn bàn jiù dào bàngōngshì le, yīnwèi tā bù xǐhuān chídào. Xià le bān yǐhòu, tā hái qù xué Rìwén, yīnwèi tā xīwàng yǐhòu néng qù Rìběn gōngzuò.",
-            "english": "After graduating from university, my older brother started working at a bank. He says bank work is hard, but his colleagues are all nice. He starts work at eight every morning, but he often gets to the office at seven thirty, because he doesn't like being late. After work he also studies Japanese, because he hopes to work in Japan one day."
+            "traditional": "我哥哥大學畢業以後，在一家銀行工作。他說雖然銀行的工作很辛苦，可是同事都很客氣，大家一起工作很愉快。他每天早上八點上班，可是常常七點半就到辦公室了，因為他不喜歡遲到。下了班以後，他還去學日文，因為他希望以後能去日本工作。",
+            "simplified": "我哥哥大学毕业以后，在一家银行工作。他说虽然银行的工作很辛苦，可是同事都很客气，大家一起工作很愉快。他每天早上八点上班，可是常常七点半就到办公室了，因为他不喜欢迟到。下了班以后，他还去学日文，因为他希望以后能去日本工作。",
+            "pinyin": "Wǒ gēge dàxué bìyè yǐhòu, zài yì jiā yínháng gōngzuò. Tā shuō suīrán yínháng de gōngzuò hěn xīnkǔ, kěshì tóngshì dōu hěn kèqì, dàjiā yìqǐ gōngzuò hěn yúkuài. Tā měi tiān zǎoshàng bā diǎn shàngbān, kěshì chángcháng qī diǎn bàn jiù dào bàngōngshì le, yīnwèi tā bù xǐhuān chídào. Xià le bān yǐhòu, tā hái qù xué Rìwén, yīnwèi tā xīwàng yǐhòu néng qù Rìběn gōngzuò.",
+            "english": "After graduating from university, my older brother started working at a bank. He says that although bank work is hard, his colleagues are all polite and they enjoy working together. He starts work at eight every morning, but he often gets to the office at seven thirty, because he doesn't like being late. After work he also studies Japanese, because he hopes to work in Japan one day."
           },
           "questions": [
             {
               "id": "b2l01-review-text-1-q",
               "prompt": {
-                "traditional": "哥哥常常幾點到辦公室？",
-                "simplified": "哥哥常常几点到办公室？",
-                "pinyin": "Gēge chángcháng jǐ diǎn dào bàngōngshì?",
-                "english": "What time does the brother usually get to the office?"
+                "traditional": "哥哥為什麼常常七點半就到辦公室了？",
+                "simplified": "哥哥为什么常常七点半就到办公室了？",
+                "pinyin": "Gēge wèishénme chángcháng qī diǎn bàn jiù dào bàngōngshì le?",
+                "english": "Why is the brother often at the office by seven thirty?"
               },
               "choices": [
                 {
-                  "traditional": "七點",
-                  "simplified": "七点",
-                  "pinyin": "Qī diǎn.",
-                  "english": "Seven."
+                  "traditional": "他的工作太辛苦了",
+                  "simplified": "他的工作太辛苦了",
+                  "pinyin": "Tā de gōngzuò tài xīnkǔ le.",
+                  "english": "His work is too hard."
                 },
                 {
-                  "traditional": "七點半",
-                  "simplified": "七点半",
-                  "pinyin": "Qī diǎn bàn.",
-                  "english": "Seven thirty."
+                  "traditional": "他不想太晚到公司",
+                  "simplified": "他不想太晚到公司",
+                  "pinyin": "Tā bù xiǎng tài wǎn dào gōngsī.",
+                  "english": "He doesn't want to get to work too late."
                 },
                 {
-                  "traditional": "八點",
-                  "simplified": "八点",
-                  "pinyin": "Bā diǎn.",
-                  "english": "Eight."
+                  "traditional": "他上班以前學日文",
+                  "simplified": "他上班以前学日文",
+                  "pinyin": "Tā shàngbān yǐqián xué Rìwén.",
+                  "english": "He studies Japanese before work."
                 },
                 {
-                  "traditional": "八點半",
-                  "simplified": "八点半",
-                  "pinyin": "Bā diǎn bàn.",
-                  "english": "Eight thirty."
+                  "traditional": "他想跟同事一起去",
+                  "simplified": "他想跟同事一起去",
+                  "pinyin": "Tā xiǎng gēn tóngshì yìqǐ qù.",
+                  "english": "He wants to go with his colleagues."
                 }
               ],
               "key": 1,
-              "why": "八點上班 is when work starts, but 常常七點半就到辦公室了: 就 shows he is there early, at half past seven.",
+              "why": "八點上班，可是常常七點半就到辦公室了，因為他不喜歡遲到: 就 shows he is there early, and the reason is that he hates being late. The work is hard, but that is not why; Japanese comes after work, and he enjoys working with his colleagues, not travelling in with them.",
               "focus": {
                 "zh": "七點半就到了",
                 "en": "already there at 7:30"
@@ -2607,10 +2615,10 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "我們本來打算這個週末去合歡山看雪，可是前幾天下了大雨，去合歡山的路壞了，不能開車上山，所以後來決定去日月潭。我們要先坐高鐵，再搭公車去日月潭，坐公車要一個多小時。我們打算在那裡住一個晚上，星期天下午再回台北。",
-            "simplified": "我们本来打算这个周末去合欢山看雪，可是前几天下了大雨，去合欢山的路坏了，不能开车上山，所以后来决定去日月潭。我们要先坐高铁，再搭公车去日月潭，坐公车要一个多小时。我们打算在那里住一个晚上，星期天下午再回台北。",
-            "pinyin": "Wǒmen běnlái dǎsuàn zhège zhōumò qù Héhuān Shān kàn xuě, kěshì qián jǐ tiān xià le dà yǔ, qù Héhuān Shān de lù huài le, bù néng kāichē shàng shān, suǒyǐ hòulái juédìng qù Rìyuè Tán. Wǒmen yào xiān zuò gāotiě, zài dā gōngchē qù Rìyuè Tán, zuò gōngchē yào yí ge duō xiǎoshí. Wǒmen dǎsuàn zài nàlǐ zhù yí ge wǎnshàng, xīngqítiān xiàwǔ zài huí Táiběi.",
-            "english": "We had planned to go to Hehuan Mountain this weekend to see the snow, but it rained heavily a few days ago and the road to Hehuan Mountain is damaged, so cars can't drive up. In the end we decided to go to Sun Moon Lake. We'll take the high-speed rail first and then a bus, which takes a bit over an hour. We plan to stay one night there and come back to Taipei on Sunday afternoon."
+            "traditional": "我們本來打算這個週末去合歡山看雪，可是前幾天一直下大雨，上山的路壞了，開車去太危險，所以後來決定去日月潭。我們要先坐高鐵，再搭公車，坐公車要一個多小時。我們打算在那裡住一個晚上，星期天早上起來以後，在湖邊散步，下午再回台北。",
+            "simplified": "我们本来打算这个周末去合欢山看雪，可是前几天一直下大雨，上山的路坏了，开车去太危险，所以后来决定去日月潭。我们要先坐高铁，再搭公车，坐公车要一个多小时。我们打算在那里住一个晚上，星期天早上起来以后，在湖边散步，下午再回台北。",
+            "pinyin": "Wǒmen běnlái dǎsuàn zhège zhōumò qù Héhuān Shān kàn xuě, kěshì qián jǐ tiān yìzhí xià dà yǔ, shàng shān de lù huài le, kāichē qù tài wéixiǎn, suǒyǐ hòulái juédìng qù Rìyuè Tán. Wǒmen yào xiān zuò gāotiě, zài dā gōngchē, zuò gōngchē yào yí ge duō xiǎoshí. Wǒmen dǎsuàn zài nàlǐ zhù yí ge wǎnshàng, xīngqítiān zǎoshàng qǐlái yǐhòu, zài hú biān sànbù, xiàwǔ zài huí Táiběi.",
+            "english": "We had planned to go to Hehuan Mountain this weekend to see the snow, but it rained hard for days on end, the road up the mountain is damaged, and driving there is too dangerous. In the end we decided to go to Sun Moon Lake. We'll take the high-speed rail first and then a bus, which takes a bit over an hour. We plan to stay one night there, take a walk by the lake after we get up on Sunday morning, and come back to Taipei in the afternoon."
           },
           "questions": [
             {
@@ -2648,7 +2656,7 @@
                 }
               ],
               "key": 2,
-              "why": "去合歡山的路壞了，不能開車上山，所以後來決定去日月潭: the plan changed because the mountain road can't be used. Snow was why they first wanted to go, the bus ride from the train is over an hour (not close), and staying a night is the new plan, not its reason.",
+              "why": "上山的路壞了，開車去太危險，所以後來決定去日月潭: the plan changed because the mountain road can't be used. Snow was why they first wanted to go, the bus ride from the train is over an hour (not close), and staying a night is the new plan, not its reason.",
               "focus": {
                 "zh": "本來……，後來……",
                 "en": "originally …, later …"

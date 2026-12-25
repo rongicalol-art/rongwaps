@@ -5,6 +5,7 @@ import { useAppStore } from '../../../store/useAppStore';
 import { useCardFlow } from './useCardFlow';
 import { usePracticeHeaderRegistration } from '../../../hooks/usePracticeHeaderRegistration';
 import type { Flashcard } from '../../../data/flashcards';
+import { say } from '../../../utils/interfaceText';
 
 import type { CardSessionProgressInfo } from '../../../utils/srs/mistakeQueue';
 
@@ -52,7 +53,7 @@ export function useFlashcardFlow({
     (level: number) => {
       if (feedbackTimeoutRef.current) clearTimeout(feedbackTimeoutRef.current);
       setSwipeFeedback({
-        text: level >= 3 ? 'Got it' : level === 2 ? 'Hard' : 'Again',
+        text: level >= 3 ? say('Got it', 'card') : level === 2 ? 'Hard' : say('Again', 'card'),
         type: level >= 3 ? 'learned' : 'review',
       });
       feedbackTimeoutRef.current = setTimeout(() => {

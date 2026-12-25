@@ -49,3 +49,10 @@ export function expandSlashAndOptionalVariants(value: string): string[] {
 
   return [...new Set(variants)];
 }
+
+/** Lower case, without the marks above and below letters ("Bạn bè" → "ban be"). */
+export function foldMarks(text: string): string {
+  const lower = text.toLowerCase();
+  // eslint-disable-next-line no-control-regex -- plain ASCII needs no folding, and most of an Indonesian index is
+  return /^[\x00-\x7f]*$/.test(lower) ? lower : lower.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+}

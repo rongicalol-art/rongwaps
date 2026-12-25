@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "f4fd8dd5eafd26f5",
-  "totalCount": 6965,
+  "version": "6eec3f041a37c5b1",
+  "totalCount": 9280,
   "books": [
     {
       "bookId": 1,
@@ -12,10 +12,24 @@
     },
     {
       "bookId": 2,
-      "count": 6140,
+      "count": 6180,
       "path": "/data/help/vi/book-2.json",
-      "sha256": "99be9313de5f2ffedd24b8977b3b43b5487ed531de80ea4298ce9cb88d5c5e2c",
-      "bytes": 562265
+      "sha256": "5ace48efc9742899ea49a6a98c6adc47fd6c4c34cc8ccf05e4aa0fdcf26e0a83",
+      "bytes": 564862
+    },
+    {
+      "bookId": 3,
+      "count": 1022,
+      "path": "/data/help/vi/book-3.json",
+      "sha256": "56463be888eab690cd0030b7fcff50b8d5fbb8ae093992dcace861e586735ece",
+      "bytes": 32697
+    },
+    {
+      "bookId": 4,
+      "count": 1253,
+      "path": "/data/help/vi/book-4.json",
+      "sha256": "ace8b8e159718e29f49605dfb72dc8e844446f992f3ae7247d946fb1a67bec95",
+      "bytes": 41749
     }
   ]
 }

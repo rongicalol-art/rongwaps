@@ -18,7 +18,6 @@ const DISMISSED = 'Reminders stay off. Turn them on any time.';
 export function turnOnProblem(outcome: Exclude<TurnOnResult, 'on'>): string {
   return outcome === 'blocked' ? DESCRIPTIONS.blocked : outcome === 'dismissed' ? DISMISSED : FAILED;
 }
-const HOUR_OPTIONS = REMINDER_HOURS.map((hour) => ({ value: String(hour), label: reminderHourLabel(hour) }));
 
 /** Settings → Reminders: this device's evening study reminder and its time. Left out where Web Push can't work. */
 export function StudyReminderSettings() {
@@ -71,7 +70,7 @@ export function StudyReminderSettings() {
             label="Time"
             ariaLabel="Reminder time"
             value={String(hour)}
-            options={HOUR_OPTIONS}
+            options={REMINDER_HOURS.map((each) => ({ value: String(each), label: reminderHourLabel(each) }))}
             onChange={(value) => setStudyReminder({ hour: Number(value) })}
           />
         </div>

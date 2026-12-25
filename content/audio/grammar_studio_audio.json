@@ -1113,6 +1113,27 @@
       "truePeakDbfs": -2.7
     }
   },
+  "不管天氣好不好他都會去慢跑": {
+    "file": "grammar-studio/v1/22ec8fca9f7d.mp3",
+    "sha256": "22ec8fca9f7dc42e015ae260aa2c32dd1b07cc43c18ef7b494ae30f24cef0b21",
+    "duration": 3.36,
+    "spoken": "不管天氣好不好，他都會去慢跑。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -2.8,
+      "transcript": "不管天气好不好，他都会去慢跑。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.142,
+      "voicedPace": 4.55,
+      "contentChecked": true
+    }
+  },
   "不管看什麼電影我都喜歡跟朋友一起看": {
     "file": "grammar-studio/v1/d100074f6328.mp3",
     "sha256": "d100074f63281b173b737a054786293f5292eec6f0f4fe94f72b8e0921238dbc",
@@ -1450,6 +1471,27 @@
       "contentChecked": true
     }
   },
+  "中文是有一點兒難可是很有意思": {
+    "file": "grammar-studio/v1/268d990da4a9.mp3",
+    "sha256": "268d990da4a90881f356500ed5e511070e4a9cb8f8a3d48be77917f20c01a847",
+    "duration": 3.825,
+    "spoken": "中文是有一點難，可是很有意思。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -2.1,
+      "transcript": "中文是有一点难，可是很有意思。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.113,
+      "voicedPace": 3.87,
+      "contentChecked": true
+    }
+  },
   "中文的語法不容易老師越說我越不懂": {
     "file": "grammar-studio/v1/9774bc4e1615.mp3",
     "sha256": "9774bc4e161595dce31b9d11753e7535bdbd84a55c57886443395d8f7087e2c9",
@@ -1664,6 +1706,27 @@
       "contentChecked": true
     }
   },
+  "事情太多我一個人做不了": {
+    "file": "grammar-studio/v1/9c254e4c433d.mp3",
+    "sha256": "9c254e4c433da829027c5fe4aecb15391e6b60de79844e19a2afe2e82086b1f8",
+    "duration": 3.076,
+    "spoken": "事情太多，我一個人做不了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.4,
+      "transcript": "事情太多，我一个人做不了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.127,
+      "voicedPace": 4.23,
+      "contentChecked": true
+    }
+  },
   "二十多朵花": {
     "file": "grammar-studio/v1/7c63a24d9328.mp3",
     "sha256": "4d66c8ed34e247b8a8e7e8eea029cc5db499580a435b78cccc9bab61de7cede6",
@@ -1828,6 +1891,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.313,
       "voicedPace": 4.55,
+      "contentChecked": true
+    }
+  },
+  "今天不像昨天那麼冷": {
+    "file": "grammar-studio/v1/03ff106bc8d4.mp3",
+    "sha256": "03ff106bc8d4a3789215cf9814fcf7cad5fbf79a9b22d781a96d6e9aedc1b8c6",
+    "duration": 2.058,
+    "spoken": "今天不像昨天那麼冷。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -2.3,
+      "transcript": "今天不像昨天那么冷。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.231,
+      "voicedPace": 4.84,
       "contentChecked": true
     }
   },
@@ -2022,6 +2106,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.115,
       "voicedPace": 3.23,
+      "contentChecked": true
+    }
+  },
+  "今天我來洗碗吧": {
+    "file": "grammar-studio/v1/ef3e92e4d54e.mp3",
+    "sha256": "ef3e92e4d54ec4bc2d8543499ffa1bf2f8902e1cd5fedd19c0706d97cd6c6a2c",
+    "duration": 1.778,
+    "spoken": "今天我來洗碗吧。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -1.5,
+      "transcript": "今天我来洗碗吧。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.153,
+      "voicedPace": 4.55,
       "contentChecked": true
     }
   },
@@ -2552,6 +2657,27 @@
       "truePeakDbfs": -2.3
     }
   },
+  "他一邊洗澡一邊唱歌": {
+    "file": "grammar-studio/v1/99f217aa6c52.mp3",
+    "sha256": "99f217aa6c52cf9fc2ee61b5d2f1bf3041f0cabd1cf30203bbfd95365a499694",
+    "duration": 2.85,
+    "spoken": "他一邊洗澡，一邊唱歌。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -1.8,
+      "transcript": "他一邊洗澡，一邊唱歌。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.094,
+      "voicedPace": 3.91,
+      "contentChecked": true
+    }
+  },
   "他上班又遲到了讓老闆很生氣大家都看得出來": {
     "file": "grammar-studio/v1/2d92914de538.mp3",
     "sha256": "2d92914de538db5936a5d684e3d2a0baf872da928f62bfc910a95abe8dbd6648",
@@ -2713,6 +2839,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.154,
       "voicedPace": 3.92,
+      "contentChecked": true
+    }
+  },
+  "他今天說請假就請假老闆很生氣": {
+    "file": "grammar-studio/v1/a134e3226621.mp3",
+    "sha256": "a134e3226621443e72d3be02f1e73765dc0f94659e9018225a567e031dfe2afb",
+    "duration": 3.839,
+    "spoken": "他今天說請假就請假，老闆很生氣。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -1.9,
+      "transcript": "他今天說：請假就請假。 老板很生氣。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.097,
+      "voicedPace": 4.14,
       "contentChecked": true
     }
   },
@@ -3364,6 +3511,27 @@
       "contentChecked": true
     }
   },
+  "他剛下課就回家了": {
+    "file": "grammar-studio/v1/8801085b5f30.mp3",
+    "sha256": "8801085b5f300b71b3e8e3d6b94ff34bb6dfd03b6d102a762d72ec15e03387a6",
+    "duration": 2.101,
+    "spoken": "他剛下課就回家了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -1.8,
+      "transcript": "他剛下課就回家了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.119,
+      "voicedPace": 4.17,
+      "contentChecked": true
+    }
+  },
   "他剛剛吃了一碗牛肉麵和三個包子現在又餓了": {
     "file": "grammar-studio/v1/831bc8fd47b0.mp3",
     "sha256": "831bc8fd47b06a9a3ec7d200dfa1f9d013f9aa9de5024606c3399f576586206a",
@@ -3862,6 +4030,27 @@
       "contentChecked": true
     }
   },
+  "他在房間裡看書還沒出來": {
+    "file": "grammar-studio/v1/9a1a146f7f78.mp3",
+    "sha256": "9a1a146f7f785a950cad36f587e51113c10e372fa654939db6465a1de46680c8",
+    "duration": 3.613,
+    "spoken": "他在房間裡看書，還沒出來。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.1",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 2,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -2,
+      "transcript": "他在房间里看书，還沒出來。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.159,
+      "voicedPace": 3.48,
+      "contentChecked": true
+    }
+  },
   "他在房間裡睡覺": {
     "file": "grammar-studio/v1/a3d9ddedd4b0.mp3",
     "sha256": "ea8dfda6517f5848e68b0ae0b6ced22075df662e13a008e7e0d0e1670bc1fa65",
@@ -4097,6 +4286,27 @@
       "contentChecked": true
     }
   },
+  "他寫了一封自我推薦的信給那家公司": {
+    "file": "grammar-studio/v1/11b6612935c8.mp3",
+    "sha256": "11b6612935c8fd0ea71eb438d4d0b024698652d8bc23f1e2624c12e1b2fdbdb2",
+    "duration": 3.709,
+    "spoken": "他寫了一封自我推薦的信給那家公司。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -1.1,
+      "transcript": "他写了一封自我推薦的信給那家公司。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.161,
+      "voicedPace": 4.62,
+      "contentChecked": true
+    }
+  },
   "他寫的這幾個字": {
     "file": "grammar-studio/v1/e119d230afdc.mp3",
     "sha256": "e119d230afdcba140c247bc0ddbc7e89fd60e1cddd9699577b45a215bc071308",
@@ -4117,6 +4327,48 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.092,
       "voicedPace": 3.47,
+      "contentChecked": true
+    }
+  },
+  "他對台灣的文化很有興趣": {
+    "file": "grammar-studio/v1/eca672910678.mp3",
+    "sha256": "eca672910678bf27a53d549433e8fcaa37d360df02851b26dbe9508ef8560d33",
+    "duration": 3.02,
+    "spoken": "他對台灣的文化很有興趣。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -2,
+      "transcript": "他对台湾的文化很有兴趣。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.167,
+      "voicedPace": 3.9,
+      "contentChecked": true
+    }
+  },
+  "他對台灣的歷史非常感興趣": {
+    "file": "grammar-studio/v1/c4d68260ae75.mp3",
+    "sha256": "c4d68260ae757b77f7e17043afcadc33c0c8e4d96f7b9461749ab08e085fbc0e",
+    "duration": 3.031,
+    "spoken": "他對台灣的歷史非常感興趣。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -2.1,
+      "transcript": "他对台湾的历史非常感兴趣。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.151,
+      "voicedPace": 4.23,
       "contentChecked": true
     }
   },
@@ -4161,6 +4413,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.218,
       "voicedPace": 3.91,
+      "contentChecked": true
+    }
+  },
+  "他差一點兒從樓梯上掉下來了": {
+    "file": "grammar-studio/v1/d71de5531eda.mp3",
+    "sha256": "d71de5531eda86279a809e3565a5e49d3d634173dc6e63aaa1fc0f003c47013e",
+    "duration": 2.973,
+    "spoken": "他差一點從樓梯上掉下來了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -1.2,
+      "transcript": "他差一點從樓梯上掉下來了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.166,
+      "voicedPace": 4.35,
       "contentChecked": true
     }
   },
@@ -4616,6 +4889,27 @@
       "truePeakDbfs": -1.9
     }
   },
+  "他想去大洋洲旅行看看那裡的海": {
+    "file": "grammar-studio/v1/99fec02c2d26.mp3",
+    "sha256": "99fec02c2d26fdaa1ea184ff67a7c1d477578287091554892a85b27fb6aa5f9c",
+    "duration": 3.772,
+    "spoken": "他想去大洋洲旅行，看看那裡的海。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.6,
+      "transcript": "他想去大洋洲旅行，看看那里的海。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.086,
+      "voicedPace": 4.24,
+      "contentChecked": true
+    }
+  },
   "他愛王太太": {
     "file": "grammar-studio/v1/e96760f09a9c.mp3",
     "sha256": "e96760f09a9c77ca28e508c6bb50dc5b321c5b61944aab904004f39ad38905e0",
@@ -4703,6 +4997,48 @@
       "contentChecked": true
     }
   },
+  "他把舊電腦賣給我了": {
+    "file": "grammar-studio/v1/67fe5dca6a27.mp3",
+    "sha256": "67fe5dca6a2794e295c0302cd943aafe35880890ebb9e2b90ca0391ddfe43290",
+    "duration": 2.207,
+    "spoken": "他把舊電腦賣給我了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -3.2,
+      "transcript": "他把旧電腦賣給我了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.068,
+      "voicedPace": 4.46,
+      "contentChecked": true
+    }
+  },
+  "他把那本小說看完了": {
+    "file": "grammar-studio/v1/c796220b9506.mp3",
+    "sha256": "c796220b9506067a95ae35015dc1bd5e5a4b88379b314128fabb45c4e363b991",
+    "duration": 2.289,
+    "spoken": "他把那本小說看完了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -2.9,
+      "transcript": "他把那本小說看完了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.071,
+      "voicedPace": 4.29,
+      "contentChecked": true
+    }
+  },
   "他把那隻兔子畫得很可愛": {
     "file": "grammar-studio/v1/eb92cba132c3.mp3",
     "sha256": "eb92cba132c3ac94ecaa5977de8ad6c9551c9d552905fbe5a565cf68ff89960c",
@@ -4721,6 +5057,48 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.113,
       "voicedPace": 4.07,
+      "contentChecked": true
+    }
+  },
+  "他把那隻狗畫得很大": {
+    "file": "grammar-studio/v1/4ab774bd15d1.mp3",
+    "sha256": "4ab774bd15d1ec12537c5db00a72e081bb3a10837350dff39edb22a12e308dec",
+    "duration": 2.243,
+    "spoken": "他把那隻狗畫得很大。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.5,
+      "truePeakDbfs": -2.2,
+      "transcript": "他把那只狗画得很大。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.247,
+      "voicedPace": 4.55,
+      "contentChecked": true
+    }
+  },
+  "他把麵包帶回家去了": {
+    "file": "grammar-studio/v1/546507bcf57c.mp3",
+    "sha256": "546507bcf57cf6b911ebbf5d7746b32b338b45451be2e0e7f4dc5f0e9b2f35bc",
+    "duration": 2.475,
+    "spoken": "他把麵包帶回家去了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -2,
+      "transcript": "他把面包帶回家去了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.153,
+      "voicedPace": 3.98,
       "contentChecked": true
     }
   },
@@ -4874,6 +5252,48 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.135,
       "voicedPace": 3.79,
+      "contentChecked": true
+    }
+  },
+  "他昨天練習了兩個小時": {
+    "file": "grammar-studio/v1/f64fef21b2b2.mp3",
+    "sha256": "f64fef21b2b20d74749a8bd290450193e0335428d6f63ef88636882e41e3b8e0",
+    "duration": 2.729,
+    "spoken": "他昨天練習了兩個小時。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.0",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.4,
+      "truePeakDbfs": -1,
+      "transcript": "他昨天練習了兩個小時。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.069,
+      "voicedPace": 3.97,
+      "contentChecked": true
+    }
+  },
+  "他昨天遲到今天早上又遲到了": {
+    "file": "grammar-studio/v1/3734a278f8cf.mp3",
+    "sha256": "3734a278f8cf57b8ff1f9cf2cf6e844e9e2680fd498349082504e1792479dd9f",
+    "duration": 4.035,
+    "spoken": "他昨天遲到，今天早上又遲到了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.1,
+      "truePeakDbfs": -1.9,
+      "transcript": "他昨天遲到，今天早上又遲到了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.248,
+      "voicedPace": 3.71,
       "contentChecked": true
     }
   },
@@ -5137,6 +5557,27 @@
       "contentChecked": true
     }
   },
+  "他每兩個星期就回一次家": {
+    "file": "grammar-studio/v1/ac94f504f4b4.mp3",
+    "sha256": "ac94f504f4b4fc94ed5afa53da2905d27f906264b0e93020b16724399b163e0c",
+    "duration": 2.813,
+    "spoken": "他每兩個星期就回一次家。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.8,
+      "transcript": "他每兩個星期就回一次家。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.089,
+      "voicedPace": 4.2,
+      "contentChecked": true
+    }
+  },
   "他每天坐公車到學校來": {
     "file": "grammar-studio/v1/fdd7e263bacd.mp3",
     "sha256": "fdd7e263bacd5d1036b5883fd0506bdca21b0ee4553245cd2fa046c0f95ea87e",
@@ -5362,6 +5803,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.198,
       "voicedPace": 4.79,
+      "contentChecked": true
+    }
+  },
+  "他的中文越來越好了": {
+    "file": "grammar-studio/v1/388e11a88526.mp3",
+    "sha256": "388e11a88526ecb3b8b20d5cae5d6cec8b01f2539bc79323fa79b2a1fc592959",
+    "duration": 2.23,
+    "spoken": "他的中文越來越好了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -2.8,
+      "transcript": "他的中文越來越好了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.085,
+      "voicedPace": 4.41,
       "contentChecked": true
     }
   },
@@ -6199,6 +6661,27 @@
       "contentChecked": true
     }
   },
+  "住在這裡真不方便便利商店一家都沒有": {
+    "file": "grammar-studio/v1/507742aba710.mp3",
+    "sha256": "507742aba710a78a50cd0442edc3150f517f61f01dc308a367c7113eb786f4f5",
+    "duration": 4.775,
+    "spoken": "住在這裡真不方便，便利商店一家都沒有。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.6,
+      "transcript": "住在这里真不方便，便利商店一家都没有。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.105,
+      "voicedPace": 4.05,
+      "contentChecked": true
+    }
+  },
   "何小姐是一名模特兒也會自己設計服裝這幾張圖裡的裙子都是她畫的": {
     "file": "grammar-studio/v1/eb5ee0546c29.mp3",
     "sha256": "b57b277c1e79f149211085dc4a009311c01f83324c6382e2789f18fceee7165d",
@@ -6291,6 +6774,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.161,
       "voicedPace": 4.55,
+      "contentChecked": true
+    }
+  },
+  "你一定會喜歡台灣的": {
+    "file": "grammar-studio/v1/5b0b2a237cb2.mp3",
+    "sha256": "5b0b2a237cb24f1ac5dbb8d388ce9c2ded69fd23ff87fd42c39ff6007de46e02",
+    "duration": 2.398,
+    "spoken": "你一定會喜歡台灣的。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.2,
+      "truePeakDbfs": -3.3,
+      "transcript": "你一定會喜歡台灣的。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.152,
+      "voicedPace": 4.09,
       "contentChecked": true
     }
   },
@@ -7005,6 +7509,27 @@
       "contentChecked": true
     }
   },
+  "你到底喜不喜歡這份工作": {
+    "file": "grammar-studio/v1/e420a97a81e1.mp3",
+    "sha256": "e420a97a81e1db23acd6ba00367ccb1ac28b6252e749a23512123d951e37f7d5",
+    "duration": 2.624,
+    "spoken": "你到底喜不喜歡這份工作？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.5,
+      "transcript": "你到底喜不喜欢这份工作？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.087,
+      "voicedPace": 4.58,
+      "contentChecked": true
+    }
+  },
   "你剛剛說的話我沒聽懂": {
     "file": "grammar-studio/v1/fb02364cb48f.mp3",
     "sha256": "fb02364cb48feafd17814a342eb1e8bbf40040e9f63a9cb81ccc7d2685c29d8b",
@@ -7582,6 +8107,27 @@
       "contentChecked": true
     }
   },
+  "你太累了先睡個覺吧": {
+    "file": "grammar-studio/v1/eae18d8c8ca3.mp3",
+    "sha256": "eae18d8c8ca37c9ec2baa337af7602ab22c4ec36defaa87cdc63dd1de019e79c",
+    "duration": 2.606,
+    "spoken": "你太累了，先睡個覺吧。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -2.1,
+      "transcript": "你太累了，先睡个觉吧。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.329,
+      "voicedPace": 4.37,
+      "contentChecked": true
+    }
+  },
   "你妹妹多大": {
     "file": "grammar-studio/v1/adf3a3e2f9c0.mp3",
     "sha256": "adf3a3e2f9c0a5de1ed6076c9468f527eb6785026389e7ba9e4d6c98320e4d24",
@@ -7960,6 +8506,27 @@
       "contentChecked": true
     }
   },
+  "你怎麼這麼緊張又要考試了嗎": {
+    "file": "grammar-studio/v1/0f157d04ab9b.mp3",
+    "sha256": "0f157d04ab9b1687b653096f5bc193828282774d3954efa042d0c9302227dc0d",
+    "duration": 3.342,
+    "spoken": "你怎麼這麼緊張？又要考試了嗎？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.2,
+      "transcript": "你怎么这么紧张？又要考試了嗎？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.394,
+      "voicedPace": 4.61,
+      "contentChecked": true
+    }
+  },
   "你想去便利商店買什麼我不想買什麼只想看看新活動的海報": {
     "file": "grammar-studio/v1/018eb582418c.mp3",
     "sha256": "018eb582418cc98c729f163290c10a4acc7b9a488fa13478164ef3d76e65e101",
@@ -8041,6 +8608,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.084,
       "voicedPace": 4.89,
+      "contentChecked": true
+    }
+  },
+  "你想怎麼去就怎麼去": {
+    "file": "grammar-studio/v1/8fdbced262b3.mp3",
+    "sha256": "8fdbced262b351486bcb0d6f9209e2ea286095cdf879a20f3cc81ab199e63b63",
+    "duration": 2.663,
+    "spoken": "你想怎麼去，就怎麼去。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -1.7,
+      "transcript": "你想怎么去，就怎么去。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.183,
+      "voicedPace": 4.05,
       "contentChecked": true
     }
   },
@@ -8642,6 +9230,27 @@
       "contentChecked": true
     }
   },
+  "你會用筷子吃飯嗎": {
+    "file": "grammar-studio/v1/e86834e12f36.mp3",
+    "sha256": "e86834e12f36c12e4664fd19acdda267dd981d3c09915ecdfe5cb8fa0d2c524e",
+    "duration": 2.254,
+    "spoken": "你會用筷子吃飯嗎？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.6,
+      "transcript": "你会用筷子吃饭吗？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.124,
+      "voicedPace": 4,
+      "contentChecked": true
+    }
+  },
   "你會說中文嗎我不但會說中文而且會說台灣話": {
     "file": "grammar-studio/v1/d7fefd124ec7.mp3",
     "sha256": "d7fefd124ec70658cf794e57899394999f2f7556dcbfd9c18f461c809e5b8d5f",
@@ -9013,6 +9622,27 @@
       "contentChecked": true
     }
   },
+  "你發燒了最好不要去上班": {
+    "file": "grammar-studio/v1/82b37dd66e19.mp3",
+    "sha256": "82b37dd66e193322cc06b308dad935fcd79b64ac140e1e165795e48132e40417",
+    "duration": 3.236,
+    "spoken": "你發燒了，最好不要去上班。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -1.9,
+      "transcript": "你發燒了，最好不要去上班。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.221,
+      "voicedPace": 4.04,
+      "contentChecked": true
+    }
+  },
   "你的想像力太豐富了人死了什麼都帶不走": {
     "file": "grammar-studio/v1/43c8d3b44c7a.mp3",
     "sha256": "43c8d3b44c7a12844dddab0a39e02a3ebeb8721d1a826dcb36a2d11907d388b1",
@@ -9162,6 +9792,27 @@
       "contentChecked": true
     }
   },
+  "你看出來了嗎這兩張照片不一樣": {
+    "file": "grammar-studio/v1/a1d7d6e526b2.mp3",
+    "sha256": "a1d7d6e526b2b8159d8011eb83989542363a3ec7076fdfe9ecf8c28f227f6e1a",
+    "duration": 3.4,
+    "spoken": "你看出來了嗎？這兩張照片不一樣。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -1.7,
+      "transcript": "你看出來了吗？這兩張照片不一樣。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.228,
+      "voicedPace": 4.7,
+      "contentChecked": true
+    }
+  },
   "你看好精緻的油飯和紅蛋啊": {
     "file": "grammar-studio/v1/960e64c740e6.mp3",
     "sha256": "8090e7e982d565ec03df527ba6e79082a116423b2818f8db06a14465905dbf0c",
@@ -9221,6 +9872,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.122,
       "voicedPace": 4.2,
+      "contentChecked": true
+    }
+  },
+  "你知道那棟大樓多高嗎": {
+    "file": "grammar-studio/v1/35e1c71c00a8.mp3",
+    "sha256": "35e1c71c00a8cee3a21658a6f2a07c2a9d2bb27b0b6bec1dd8a7f56cdda92ecd",
+    "duration": 2.648,
+    "spoken": "你知道那棟大樓多高嗎？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -15.2,
+      "truePeakDbfs": -2.1,
+      "transcript": "你知道那棟大樓多高嗎？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.101,
+      "voicedPace": 4.13,
       "contentChecked": true
     }
   },
@@ -9477,6 +10149,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.108,
       "voicedPace": 4.6,
+      "contentChecked": true
+    }
+  },
+  "你趕快走才不會遲到": {
+    "file": "grammar-studio/v1/1feb3feee301.mp3",
+    "sha256": "1feb3feee3010729873e31d8e8a345ab5d2aead99a96ab4740daa93bd9a8614e",
+    "duration": 2.758,
+    "spoken": "你趕快走，才不會遲到。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.6,
+      "truePeakDbfs": -1.4,
+      "transcript": "你趕快走，才不會遲到。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.119,
+      "voicedPace": 4.02,
       "contentChecked": true
     }
   },
@@ -9995,6 +10688,27 @@
       "contentChecked": true
     }
   },
+  "像臭豆腐這樣的小吃很多外國人不敢吃": {
+    "file": "grammar-studio/v1/d4216639079d.mp3",
+    "sha256": "d4216639079d1fd3376e8f942cfa15794606ab1e8de9f0a95b1bc2aac9721172",
+    "duration": 4.99,
+    "spoken": "像臭豆腐這樣的小吃，很多外國人不敢吃。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.2,
+      "transcript": "像臭豆腐這樣的小吃，很多外國人不敢吃。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.079,
+      "voicedPace": 3.86,
+      "contentChecked": true
+    }
+  },
   "像臺北這樣子的城市很熱鬧": {
     "file": "grammar-studio/v1/2415c2d24e3a.mp3",
     "sha256": "29245e3da8fa366382f04aef5fbec8efb7c14fa7feff8952bdec1856c2385855",
@@ -10344,6 +11058,27 @@
       "contentChecked": true
     }
   },
+  "八點上課他九點才到": {
+    "file": "grammar-studio/v1/cd810d5d2dc3.mp3",
+    "sha256": "cd810d5d2dc39c838c50072994abbd920f7ac53fec88614d07903f178551a701",
+    "duration": 2.851,
+    "spoken": "八點上課，他九點才到。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.3,
+      "truePeakDbfs": -1.4,
+      "transcript": "八點上課，他九點才到。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.089,
+      "voicedPace": 3.85,
+      "contentChecked": true
+    }
+  },
   "公司進了各式各樣的健身機器我們得好好利用這些機器訓練自己的體力美美剛進模特兒公司時有一位導演找她演戲沒想到就讓她變成了有名的明星": {
     "file": "grammar-studio/v1/a89f95711764.mp3",
     "sha256": "a7828804f23e5d1d6be9b6b4274cf7af455db9d1e57490ced369b3f8fa6212bc",
@@ -10358,6 +11093,27 @@
     "quality": {
       "integratedLufs": -11.8,
       "truePeakDbfs": -2
+    }
+  },
+  "公車來了我們上車吧": {
+    "file": "grammar-studio/v1/2dd0c804391d.mp3",
+    "sha256": "2dd0c804391d757d9228440e66cca2e56d9adac8b541f1d6f3cb27863f52f707",
+    "duration": 2.874,
+    "spoken": "公車來了，我們上車吧！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -2,
+      "transcript": "公車來了，我們上車吧。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.092,
+      "voicedPace": 3.69,
+      "contentChecked": true
     }
   },
   "六千五百": {
@@ -11636,6 +12392,27 @@
       "contentChecked": true
     }
   },
+  "只有星期天我的父母才有空": {
+    "file": "grammar-studio/v1/5c2b7456b562.mp3",
+    "sha256": "5c2b7456b5620f4236b04087c1213f36ecce38283a7f41780bdd1addccbce60a",
+    "duration": 3.41,
+    "spoken": "只有星期天，我的父母才有空。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -1.8,
+      "transcript": "只有星期天，我的父母才有空。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.378,
+      "voicedPace": 4.08,
+      "contentChecked": true
+    }
+  },
   "只有趁年輕的時候多努力才會有美好的未來": {
     "file": "grammar-studio/v1/535d093b6d62.mp3",
     "sha256": "535d093b6d62fa9d196c84d94a8e0548c3f02ef814fd1cf3893a3f41c8a04d3a",
@@ -11766,6 +12543,27 @@
     "quality": {
       "integratedLufs": -11.8,
       "truePeakDbfs": -2.1
+    }
+  },
+  "只要天氣好我們就去露營": {
+    "file": "grammar-studio/v1/9c87521d60aa.mp3",
+    "sha256": "9c87521d60aabd6184ba48b8364ecdd22a83843056fd74e1df0e39b3d9b3a8f1",
+    "duration": 3.275,
+    "spoken": "只要天氣好，我們就去露營。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.0",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.2,
+      "truePeakDbfs": -2.3,
+      "transcript": "只要天气好，我们就去露营。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.206,
+      "voicedPace": 3.87,
+      "contentChecked": true
     }
   },
   "只要草地上沒有垃圾和蟲子就可以": {
@@ -13132,6 +13930,27 @@
       "contentChecked": true
     }
   },
+  "喝湯的時候要用湯匙": {
+    "file": "grammar-studio/v1/13d98d9e765c.mp3",
+    "sha256": "13d98d9e765cf39732f2428f5f5a06a0ebcd747c4fe4a27343fd0457ba6dd19a",
+    "duration": 3.012,
+    "spoken": "喝湯的時候，要用湯匙。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -2,
+      "transcript": "喝湯的時候要用湯匙。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.135,
+      "voicedPace": 3.49,
+      "contentChecked": true
+    }
+  },
   "嗯對了也聊聊妳自己吧妳學的是法律以後要當律師吧": {
     "file": "grammar-studio/v1/89dfb6bb5a6b.mp3",
     "sha256": "9286ca40e9e8a10a8f1c74cb9af772a9273684b70c4e674fd37610d803127db6",
@@ -13386,6 +14205,27 @@
       "contentChecked": true
     }
   },
+  "因為感冒的關係他今天沒來上課": {
+    "file": "grammar-studio/v1/2c8786fed1c2.mp3",
+    "sha256": "2c8786fed1c20f5a13a0ca0d38b9afe13fee00c554b1cbbf9e48cd62832daa80",
+    "duration": 3.764,
+    "spoken": "因為感冒的關係，他今天沒來上課。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.2,
+      "truePeakDbfs": -2.1,
+      "transcript": "因為感冒的關係，他今天沒來上課。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.292,
+      "voicedPace": 4.29,
+      "contentChecked": true
+    }
+  },
   "因為我不但要上課也要工作所以比較忙": {
     "file": "grammar-studio/v1/514a35d805a0.mp3",
     "sha256": "514a35d805a08e970df7774c36de9f0385a41776725e567a3f1d5f1106417dd6",
@@ -13425,6 +14265,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.072,
       "voicedPace": 4.42,
+      "contentChecked": true
+    }
+  },
+  "因為我已經沒運動一個星期了": {
+    "file": "grammar-studio/v1/64694980d599.mp3",
+    "sha256": "64694980d599611b7ea37165fbd54e0b76480fec24af57898846094847ae92ff",
+    "duration": 3.1,
+    "spoken": "因為我已經沒運動一個星期了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.3,
+      "truePeakDbfs": -1,
+      "transcript": "因為我已經沒運動一個星期了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.133,
+      "voicedPace": 4.51,
       "contentChecked": true
     }
   },
@@ -13730,6 +14591,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.215,
       "voicedPace": 5.08,
+      "contentChecked": true
+    }
+  },
+  "圖書館今天沒開我白來了": {
+    "file": "grammar-studio/v1/5264dde02b88.mp3",
+    "sha256": "5264dde02b88820656fc0fe38a7a801ab05b5071aa03322a58f37d104e57138b",
+    "duration": 3.11,
+    "spoken": "圖書館今天沒開，我白來了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -2.9,
+      "transcript": "图书馆今天没开，我白来了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.114,
+      "voicedPace": 4.2,
       "contentChecked": true
     }
   },
@@ -14584,6 +15466,27 @@
       "truePeakDbfs": -1.9
     }
   },
+  "大家都看得出來他很生氣": {
+    "file": "grammar-studio/v1/e5621ae5c535.mp3",
+    "sha256": "e5621ae5c53550771ab376fe4c0b6f2a28a7794291851c3af8c1b228b0160ca6",
+    "duration": 2.565,
+    "spoken": "大家都看得出來他很生氣。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.7,
+      "transcript": "大家都看得出來，他很生氣。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.074,
+      "voicedPace": 4.66,
+      "contentChecked": true
+    }
+  },
   "大的蛋糕": {
     "file": "grammar-studio/v1/8ce625910fd3.mp3",
     "sha256": "39fe14c46dd81b448b489c12494694b63ad94bae2e5afada08034c42d77b712f",
@@ -14919,6 +15822,27 @@
       "contentChecked": true
     }
   },
+  "她不但會唱歌還會跳舞": {
+    "file": "grammar-studio/v1/04f91a3a9b6b.mp3",
+    "sha256": "04f91a3a9b6ba7016a4b6b4f2a33a2b664684f7648720751c9c4d1f9cca6ac8d",
+    "duration": 2.936,
+    "spoken": "她不但會唱歌，還會跳舞。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -2.8,
+      "transcript": "他不但會唱歌，還會跳舞。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.164,
+      "voicedPace": 4.03,
+      "contentChecked": true
+    }
+  },
   "她不吃早飯常常等肚子餓了再喝牛奶": {
     "file": "grammar-studio/v1/25ee57683f76.mp3",
     "sha256": "25ee57683f76c0aa0d99c3fc8060906adf8b40074ff65af1c47f6b561c75f3be",
@@ -15024,6 +15948,27 @@
       "contentChecked": true
     }
   },
+  "她去過歐洲可是還沒去過美洲": {
+    "file": "grammar-studio/v1/58fe06c55cbf.mp3",
+    "sha256": "58fe06c55cbfe89d0582421f699407247ea478b5ef2c6ec927732faa54866c0f",
+    "duration": 3.772,
+    "spoken": "她去過歐洲，可是還沒去過美洲。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.1,
+      "truePeakDbfs": -1.7,
+      "transcript": "他去過歐洲，可是還沒去過美洲。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.312,
+      "voicedPace": 3.99,
+      "contentChecked": true
+    }
+  },
   "她可愛嗎她很可愛": {
     "file": "grammar-studio/v1/d99e0548016e.mp3",
     "sha256": "d99e0548016e0907a9c6499c707a370e4071d30610b28e035def674b9f6d9c82",
@@ -15063,6 +16008,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.12,
       "voicedPace": 3.01,
+      "contentChecked": true
+    }
+  },
+  "她很有名誰都認識她": {
+    "file": "grammar-studio/v1/fc3cabfad8f5.mp3",
+    "sha256": "fc3cabfad8f551d261d190a456526edc45ce9d348f8d7c0a976f1aa44bb91b1e",
+    "duration": 3.083,
+    "spoken": "她很有名，誰都認識她。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.5,
+      "truePeakDbfs": -2.7,
+      "transcript": "他很有名，谁都认识他。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.243,
+      "voicedPace": 3.38,
       "contentChecked": true
     }
   },
@@ -15126,6 +16092,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.271,
       "voicedPace": 3.96,
+      "contentChecked": true
+    }
+  },
+  "她昨天工作到半夜才睡覺": {
+    "file": "grammar-studio/v1/73de0f4e5a7d.mp3",
+    "sha256": "73de0f4e5a7d4a95dae7db1eac0d220cad0c19cd04b055a105229fc34c727459",
+    "duration": 2.637,
+    "spoken": "她昨天工作到半夜才睡覺。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.2,
+      "transcript": "他昨天工作到半夜才睡覺。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.169,
+      "voicedPace": 4.58,
       "contentChecked": true
     }
   },
@@ -15231,6 +16218,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.09,
       "voicedPace": 4.21,
+      "contentChecked": true
+    }
+  },
+  "她每天都練習難怪唱得那麼好": {
+    "file": "grammar-studio/v1/fae58ec1303a.mp3",
+    "sha256": "fae58ec1303abffb2087bace2c823227e76151c7db60e6117bf1947296712b90",
+    "duration": 3.483,
+    "spoken": "她每天都練習，難怪唱得那麼好。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -2,
+      "transcript": "他每天都练习，难怪唱得那么好。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.149,
+      "voicedPace": 4.3,
       "contentChecked": true
     }
   },
@@ -16300,6 +17308,27 @@
       "contentChecked": true
     }
   },
+  "媽媽做的菜好吃極了": {
+    "file": "grammar-studio/v1/46794c4528d6.mp3",
+    "sha256": "46794c4528d6414af434ea51a911284c1487bbb99f5bd02674d9bbdadd63bfc8",
+    "duration": 2.475,
+    "spoken": "媽媽做的菜好吃極了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -1.9,
+      "transcript": "妈妈做的菜好吃極了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.109,
+      "voicedPace": 4.05,
+      "contentChecked": true
+    }
+  },
   "媽媽做的餃子太好吃了我不到十分鐘就吃光了": {
     "file": "grammar-studio/v1/247c1bb8df17.mp3",
     "sha256": "247c1bb8df17313b587817b9ac379debe4ba3cbc581f7731ed3da4113883e45d",
@@ -16452,6 +17481,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.294,
       "voicedPace": 4.71,
+      "contentChecked": true
+    }
+  },
+  "媽媽把蟲子趕走了": {
+    "file": "grammar-studio/v1/4b838196cf0d.mp3",
+    "sha256": "4b838196cf0d0942b9b316f2f714c507fce023499cfbbcdf92e3f8141b37dd02",
+    "duration": 2.114,
+    "spoken": "媽媽把蟲子趕走了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -2.2,
+      "transcript": "媽媽把蟲子趕走了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.109,
+      "voicedPace": 4.26,
       "contentChecked": true
     }
   },
@@ -17064,6 +18114,27 @@
       "contentChecked": true
     }
   },
+  "孩子長大了要不要念研究所父母讓他決定": {
+    "file": "grammar-studio/v1/b25374b58a0f.mp3",
+    "sha256": "b25374b58a0fad97c8e527f41b257c0bbd906c3b39863af582dcc4fd7a9a8c9c",
+    "duration": 4.572,
+    "spoken": "孩子長大了，要不要念研究所，父母讓他決定。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.9,
+      "truePeakDbfs": -2.5,
+      "transcript": "孩子长大了，要不要念研究所？父母让他决定。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.173,
+      "voicedPace": 4.69,
+      "contentChecked": true
+    }
+  },
   "孩子長大了要不要念研究所讓他自己決定": {
     "file": "grammar-studio/v1/649e4f215297.mp3",
     "sha256": "649e4f2152975b679c297bd54a7912f6f66de8195775a5d56e124e9667e44b74",
@@ -17103,6 +18174,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.172,
       "voicedPace": 3.66,
+      "contentChecked": true
+    }
+  },
+  "學校對面有一家藥局": {
+    "file": "grammar-studio/v1/6430ca8c02bc.mp3",
+    "sha256": "6430ca8c02bc2ca7bf1791d1bd921f57dd127205c1f1e0aa17ff3a41534f5369",
+    "duration": 2.714,
+    "spoken": "學校對面有一家藥局。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -2.7,
+      "transcript": "学校對面有一家藥局。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.114,
+      "voicedPace": 3.63,
       "contentChecked": true
     }
   },
@@ -17389,6 +18481,48 @@
       "truePeakDbfs": -1.1
     }
   },
+  "宿舍在學校的西北邊": {
+    "file": "grammar-studio/v1/8059448b1ae7.mp3",
+    "sha256": "8059448b1ae7c8a49bc1a92849e7bf241ee6afa2f95032112ac8c228a9ca691d",
+    "duration": 2.508,
+    "spoken": "宿舍在學校的西北邊。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -1.3,
+      "transcript": "宿舍在学校的西北边。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.089,
+      "voicedPace": 4.02,
+      "contentChecked": true
+    }
+  },
+  "寫信給老師最後要寫敬上": {
+    "file": "grammar-studio/v1/f403f3306a3f.mp3",
+    "sha256": "f403f3306a3f4dce3ffdba06391a2797b884119a851a0aaa7d853df196832670",
+    "duration": 3.177,
+    "spoken": "寫信給老師，最後要寫「敬上」。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.1,
+      "transcript": "寫信給老師，最後要寫敬上。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.128,
+      "voicedPace": 4.07,
+      "contentChecked": true
+    }
+  },
   "寶寶整天哭個不停吵著要喝奶": {
     "file": "grammar-studio/v1/6da12bd9b550.mp3",
     "sha256": "31b6603fabd6670cc6123aa6215be11f2d99a41445584614bc357610a558b823",
@@ -17618,6 +18752,27 @@
       "contentChecked": true
     }
   },
+  "對我來說中文的聲調很難": {
+    "file": "grammar-studio/v1/6ff47183d5aa.mp3",
+    "sha256": "6ff47183d5aaec8656376576916c9dceb1637a021afa28fee420ff8a592811f3",
+    "duration": 3.462,
+    "spoken": "對我來說，中文的聲調很難。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.06",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 3,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -2.2,
+      "transcript": "對我來說，中文的聲調很難。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.074,
+      "voicedPace": 3.62,
+      "contentChecked": true
+    }
+  },
   "對我來說冬天的樂趣就是戴著厚厚的手套和朋友玩雪球": {
     "file": "grammar-studio/v1/6fe03b75110c.mp3",
     "sha256": "4b03ec19cfbaa928b487fcb11c98eafbc89729b1bc1db6ba079a4fbea5735bdd",
@@ -17632,6 +18787,27 @@
     "quality": {
       "integratedLufs": -13.2,
       "truePeakDbfs": -2.5
+    }
+  },
+  "對我來說看什麼電影都無所謂": {
+    "file": "grammar-studio/v1/8a01ede5f33d.mp3",
+    "sha256": "8a01ede5f33ddf18f5c765522ad8dad152d76cebbf525316369ff7f7814bcf11",
+    "duration": 3.5,
+    "spoken": "對我來說，看什麼電影都無所謂。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -2,
+      "transcript": "對我來說，看什麼電影都無所謂。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.129,
+      "voicedPace": 4.28,
+      "contentChecked": true
     }
   },
   "對老師來說日本學生的漢字很少寫錯可是聲調常說錯": {
@@ -18535,6 +19711,27 @@
       "contentChecked": true
     }
   },
+  "平日我很忙假日嘛我都在睡覺": {
+    "file": "grammar-studio/v1/f0e7f620c426.mp3",
+    "sha256": "f0e7f620c4263b18d8cbfb798d8eb9b40c55d8f6bd0f42db39dc0ae7fbf22304",
+    "duration": 3.928,
+    "spoken": "平日我很忙，假日嘛……我都在睡覺。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -1.4,
+      "transcript": "平日我很忙，假日嘛，我都在睡觉。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.14,
+      "voicedPace": 4.04,
+      "contentChecked": true
+    }
+  },
   "平時準備蠟燭萬一停電了才不會慌張": {
     "file": "grammar-studio/v1/9430eda02707.mp3",
     "sha256": "15ffc1c6e8aa5a411ce517ab20f23405ee5366359ce77eeb597d309b8eb5280d",
@@ -18655,6 +19852,27 @@
     "quality": {
       "integratedLufs": -12.2,
       "truePeakDbfs": -2.2
+    }
+  },
+  "弟弟下個月就滿十八歲了": {
+    "file": "grammar-studio/v1/2b2e438108ed.mp3",
+    "sha256": "2b2e438108edc032c9b986a443564cc7400cfb1aca95c13a41015c8b3bea6a2f",
+    "duration": 2.649,
+    "spoken": "弟弟下個月就滿十八歲了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.5,
+      "transcript": "弟弟下个月就滿十八歲了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.087,
+      "voicedPace": 4.51,
+      "contentChecked": true
     }
   },
   "弟弟不喜歡念書看了一眼就跑出去玩了": {
@@ -18883,6 +20101,27 @@
       "contentChecked": true
     }
   },
+  "弟弟每天都高高興興地去上學": {
+    "file": "grammar-studio/v1/35f7be15d327.mp3",
+    "sha256": "35f7be15d327c6fdaa027b31dd3847921a0734fa587217274cff0040afabc00b",
+    "duration": 3.084,
+    "spoken": "弟弟每天都高高興興地去上學。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.4,
+      "truePeakDbfs": -1.5,
+      "transcript": "弟弟每天都高高兴兴地去上学。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.077,
+      "voicedPace": 4.51,
+      "contentChecked": true
+    }
+  },
   "弟弟的房間有一點兒髒這個週末他要打掃打掃": {
     "file": "grammar-studio/v1/5d89406dcda5.mp3",
     "sha256": "5d89406dcda559bc1eabce92ec154e9a2dbbe3be57f66cb2b52926c51660bc41",
@@ -18943,6 +20182,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.166,
       "voicedPace": 3.94,
+      "contentChecked": true
+    }
+  },
+  "弟弟跑得最快班上沒有人比得上他": {
+    "file": "grammar-studio/v1/be8ec6647bee.mp3",
+    "sha256": "be8ec6647bee56337e691d003ab730c6da0c0d16c130fc4e5331390c7172f750",
+    "duration": 3.819,
+    "spoken": "弟弟跑得最快，班上沒有人比得上他。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -2.2,
+      "transcript": "弟弟跑得最快，班上没有人比得上他。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.217,
+      "voicedPace": 4.66,
       "contentChecked": true
     }
   },
@@ -19624,6 +20884,27 @@
       "truePeakDbfs": -2
     }
   },
+  "從認識美心起他就天天學中文": {
+    "file": "grammar-studio/v1/823fd6765be4.mp3",
+    "sha256": "823fd6765be430ca031c7b8883158df9d44e8bc52edc841e2fad2d5f81f5c47e",
+    "duration": 3.877,
+    "spoken": "從認識美心起，他就天天學中文。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.9,
+      "truePeakDbfs": -2,
+      "transcript": "從認識美心起，他就天天學中文。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.4,
+      "voicedPace": 3.8,
+      "contentChecked": true
+    }
+  },
   "從車裡往外看房子很小很有趣": {
     "file": "grammar-studio/v1/15190b6d5721.mp3",
     "sha256": "15190b6d5721b8990f47f95d99fc563d1347603b2cd9ffed7f100cd52b40628c",
@@ -19686,6 +20967,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.147,
       "voicedPace": 2.91,
+      "contentChecked": true
+    }
+  },
+  "從這裡往西南走就到車站了": {
+    "file": "grammar-studio/v1/0ae934c676e9.mp3",
+    "sha256": "0ae934c676e92a75db22beb838a050acce2e5c907d9a08500f22b8916be3cdbb",
+    "duration": 3.296,
+    "spoken": "從這裡往西南走，就到車站了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.9,
+      "transcript": "从这里往西南走，就到车站了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.159,
+      "voicedPace": 4.2,
       "contentChecked": true
     }
   },
@@ -20145,6 +21447,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.251,
       "voicedPace": 4.23,
+      "contentChecked": true
+    }
+  },
+  "我上個月學會游泳了": {
+    "file": "grammar-studio/v1/8f16d32eaccf.mp3",
+    "sha256": "8f16d32eaccf0759f380c119473dd2e212d58a3ab0c4c85a41fb37198ecbc996",
+    "duration": 2.398,
+    "spoken": "我上個月學會游泳了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12,
+      "truePeakDbfs": -1.5,
+      "transcript": "我上个月学会游泳了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.147,
+      "voicedPace": 4.09,
       "contentChecked": true
     }
   },
@@ -21373,6 +22696,27 @@
       "contentChecked": true
     }
   },
+  "我們住不起這麼貴的飯店": {
+    "file": "grammar-studio/v1/7dc3a2d5c95a.mp3",
+    "sha256": "7dc3a2d5c95a0d558e61d1fb5387f3bb7e79fe92dd435047f6ed7c0853a51295",
+    "duration": 2.623,
+    "spoken": "我們住不起這麼貴的飯店。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -1.7,
+      "transcript": "我們住不起這麼貴的飯店。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.106,
+      "voicedPace": 4.74,
+      "contentChecked": true
+    }
+  },
   "我們先去圖書館再去山上好不好": {
     "file": "grammar-studio/v1/d816a1d0305b.mp3",
     "sha256": "d816a1d0305bb583bf6e6fe7e55bd4e56c6ca2fff74f4138d1836463288b1412",
@@ -21582,6 +22926,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.067,
       "voicedPace": 4.46,
+      "contentChecked": true
+    }
+  },
+  "我們在同一家公司上班": {
+    "file": "grammar-studio/v1/8dd72853e6ba.mp3",
+    "sha256": "8dd72853e6bab0ddc6bd103d9aa562ba523a813a5c7f3d272a51fd10582f0eaa",
+    "duration": 2.67,
+    "spoken": "我們在同一家公司上班。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.01",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 2,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -1.9,
+      "transcript": "我們在同一家公司上班。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.163,
+      "voicedPace": 4.17,
       "contentChecked": true
     }
   },
@@ -21820,6 +23185,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.09,
       "voicedPace": 4.75,
+      "contentChecked": true
+    }
+  },
+  "我們從課本中學到很多知識": {
+    "file": "grammar-studio/v1/73142d8a7f56.mp3",
+    "sha256": "73142d8a7f56a9bf05f983dc8b76565b981945d7f55612a4bc0e5bdf8dd4e522",
+    "duration": 3.061,
+    "spoken": "我們從課本中學到很多知識。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -1.7,
+      "transcript": "我们从课本中学到很多知识。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.163,
+      "voicedPace": 4.23,
       "contentChecked": true
     }
   },
@@ -22141,6 +23527,48 @@
       "contentChecked": true
     }
   },
+  "我們走著走著就到學校了": {
+    "file": "grammar-studio/v1/e47c80f7936a.mp3",
+    "sha256": "e47c80f7936a9d7c61d70471c12542e35fabc3fce6613fa9244d38b457065896",
+    "duration": 3.142,
+    "spoken": "我們走著走著，就到學校了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -1.8,
+      "transcript": "我們走着走着，就到學校了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.333,
+      "voicedPace": 4.17,
+      "contentChecked": true
+    }
+  },
+  "我們辦公室有一台傳真機": {
+    "file": "grammar-studio/v1/25d7d31279ab.mp3",
+    "sha256": "25d7d31279ab358eed5985c34bdc3eb3cc235339ce8711e96e75d265e776f0a0",
+    "duration": 2.612,
+    "spoken": "我們辦公室有一台傳真機。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -1.6,
+      "transcript": "我们办公室有一台传真机。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.187,
+      "voicedPace": 4.58,
+      "contentChecked": true
+    }
+  },
   "我們開開心心地慶祝他的生日": {
     "file": "grammar-studio/v1/61d568a8b3c6.mp3",
     "sha256": "61d568a8b3c6e7ea1765eac5f32fff5f6a7bece65f2b39d715c0131bb2707cca",
@@ -22222,6 +23650,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.266,
       "voicedPace": 3.69,
+      "contentChecked": true
+    }
+  },
+  "我先把房間掃一掃再去洗澡": {
+    "file": "grammar-studio/v1/b485e9ed942a.mp3",
+    "sha256": "b485e9ed942ad387afea13b6cad407cb9d793afde64dce23d5cc3f7a6ad1ce39",
+    "duration": 3.597,
+    "spoken": "我先把房間掃一掃，再去洗澡。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -1.5,
+      "transcript": "我先把房间扫一扫，再去洗澡。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.186,
+      "voicedPace": 3.85,
       "contentChecked": true
     }
   },
@@ -22585,6 +24034,27 @@
       "truePeakDbfs": -2.3
     }
   },
+  "我吃完飯了": {
+    "file": "grammar-studio/v1/895058311b89.mp3",
+    "sha256": "895058311b895b9018e9d6f9648d75ebba419a10bb22a28d533fb4e2109fd24d",
+    "duration": 1.519,
+    "spoken": "我吃完飯了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -1.9,
+      "transcript": "我吃完飯了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.202,
+      "voicedPace": 3.79,
+      "contentChecked": true
+    }
+  },
   "我吃過早飯了": {
     "file": "grammar-studio/v1/3217dd5ffff9.mp3",
     "sha256": "3217dd5ffff951a81b31784acbb54c131c9b14a2f6805b3261377c4eb7de9b14",
@@ -22629,6 +24099,27 @@
       "endingRatio": 0.168,
       "contentChecked": true,
       "voicedPace": 4.08
+    }
+  },
+  "我向李經理學習管理的方法": {
+    "file": "grammar-studio/v1/2f06cb4ef08c.mp3",
+    "sha256": "2f06cb4ef08cb9f14cab90052bfaf9b48da6c9fb1173cb67daeb03fc8bfe6cb1",
+    "duration": 2.999,
+    "spoken": "我向李經理學習管理的方法。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.2,
+      "transcript": "我向李经理學習管理的方法。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.103,
+      "voicedPace": 4.32,
+      "contentChecked": true
     }
   },
   "我和姊姊小時候常為了搶玩具吵個沒完有時候還打架呢那場演唱會請到了大家最喜愛的明星所以門票很快就被搶光了": {
@@ -23114,6 +24605,27 @@
       "contentChecked": true
     }
   },
+  "我在樓下等你快下來吧": {
+    "file": "grammar-studio/v1/0f360de0e0ef.mp3",
+    "sha256": "0f360de0e0ef0a0870b03a7453e733990ab134e164b591b8d9e7b62975f2acaa",
+    "duration": 2.923,
+    "spoken": "我在樓下等你，快下來吧！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -1.8,
+      "transcript": "我在楼下等你，快下来吧。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.215,
+      "voicedPace": 4.13,
+      "contentChecked": true
+    }
+  },
   "我在禮品店找來找去最後終於挑到滿意的禮物": {
     "file": "grammar-studio/v1/8a317d788a2a.mp3",
     "sha256": "f450ebebcddbda2df3f776116a69fc339efeb49172691b6c7e73d55c25371bf4",
@@ -23169,6 +24681,27 @@
       "truePeakDbfs": -2.4
     }
   },
+  "我太晚起床沒趕上火車": {
+    "file": "grammar-studio/v1/3f8c51181a0d.mp3",
+    "sha256": "3f8c51181a0d8f6cf61ca2e5dccb45143dd02128d1d7d94f9a43d8ba1d4dfae1",
+    "duration": 3.367,
+    "spoken": "我太晚起床，沒趕上火車。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -1.7,
+      "transcript": "我太晚起床，没赶上火车。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.092,
+      "voicedPace": 3.5,
+      "contentChecked": true
+    }
+  },
   "我好渴想喝可樂或是冰奶茶那些飲料都太甜了不如喝水這樣比較健康": {
     "file": "grammar-studio/v1/e17d30ee9dab.mp3",
     "sha256": "e17d30ee9dabd97148c738b7a38ad03be8a81bddf4cd8285c77ca1df512944ec",
@@ -23204,6 +24737,27 @@
     "quality": {
       "integratedLufs": -12.2,
       "truePeakDbfs": -2.1
+    }
+  },
+  "我妹妹是小學生每天走路去學校": {
+    "file": "grammar-studio/v1/7a969a0c290d.mp3",
+    "sha256": "7a969a0c290d320eba5d6560b9a9309654d1e948fc7802bc724ae0a5c2ce53de",
+    "duration": 4.126,
+    "spoken": "我妹妹是小學生，每天走路去學校。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -1.3,
+      "transcript": "我妹妹是小学生，每天走路去学校。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.127,
+      "voicedPace": 3.78,
+      "contentChecked": true
     }
   },
   "我妹妹跟我的好朋友是同一天出生的": {
@@ -23775,6 +25329,27 @@
       "contentChecked": true
     }
   },
+  "我已經三個月沒看電影了": {
+    "file": "grammar-studio/v1/faf3efa4be71.mp3",
+    "sha256": "faf3efa4be71d30906fd8931813639df220e20a82c95e350793f0ed33ff90dbb",
+    "duration": 2.798,
+    "spoken": "我已經三個月沒看電影了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -2.1,
+      "transcript": "我已经三個月沒看電影了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.101,
+      "voicedPace": 4.23,
+      "contentChecked": true
+    }
+  },
   "我已經二十歲了要不要出國留學讓我自己決定": {
     "file": "grammar-studio/v1/99090749d3a1.mp3",
     "sha256": "99090749d3a1384775fe0c2027e6a67c9156f4fc5173696bbfd48c62330447e3",
@@ -23836,6 +25411,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.203,
       "voicedPace": 4.14,
+      "contentChecked": true
+    }
+  },
+  "我已經吃飽了謝謝": {
+    "file": "grammar-studio/v1/69af2cf6ca58.mp3",
+    "sha256": "69af2cf6ca58e40ccc616fb2031e97b10d6ef92bdfe12eabbe73e00318a7a4de",
+    "duration": 2.416,
+    "spoken": "我已經吃飽了，謝謝！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -2.3,
+      "transcript": "我已经吃饱了，谢谢。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.116,
+      "voicedPace": 4.04,
       "contentChecked": true
     }
   },
@@ -23924,6 +25520,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.144,
       "voicedPace": 4.2,
+      "contentChecked": true
+    }
+  },
+  "我已經找到鑰匙了": {
+    "file": "grammar-studio/v1/ed80b2185ef2.mp3",
+    "sha256": "ed80b2185ef2ef7f060d2965d324785c6dcac265f906b6b6c0db2456d938fc84",
+    "duration": 2.058,
+    "spoken": "我已經找到鑰匙了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -2.3,
+      "transcript": "我已经找到钥匙了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.109,
+      "voicedPace": 4.35,
       "contentChecked": true
     }
   },
@@ -24157,6 +25774,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.194,
       "voicedPace": 4.09,
+      "contentChecked": true
+    }
+  },
+  "我從來沒吃過臭豆腐": {
+    "file": "grammar-studio/v1/d68a022397a2.mp3",
+    "sha256": "d68a022397a24938cbf3fd36faaa7b2dda4f40af4b54bcd1f066413ccafab3ab",
+    "duration": 2.398,
+    "spoken": "我從來沒吃過臭豆腐。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -1.7,
+      "transcript": "我从来没吃过臭豆腐。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.183,
+      "voicedPace": 4.13,
       "contentChecked": true
     }
   },
@@ -24705,6 +26343,49 @@
       "truePeakDbfs": -3.3
     }
   },
+  "我把功課寫完了可以出去玩": {
+    "file": "grammar-studio/v1/7beb867ad071.mp3",
+    "sha256": "7beb867ad071ed54a148dbd206952f47c589c86dd3d178bfeab620e9a8783b01",
+    "duration": 3.41,
+    "spoken": "我把功課寫完了，可以出去玩。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.0",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -2.3,
+      "transcript": "我把功课写完了，可以出去玩。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.094,
+      "voicedPace": 4.11,
+      "contentChecked": true
+    }
+  },
+  "我把垃圾拿到樓下了": {
+    "file": "grammar-studio/v1/8748d91988c1.mp3",
+    "sha256": "8748d91988c1713763db7e87a797108b3ff48712ec709921216c7351dd9991c6",
+    "duration": 2.33,
+    "spoken": "我把垃圾拿到樓下了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.0",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.5,
+      "transcript": "我把勒瑟拿到樓下了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.2,
+      "voicedPace": 4.21,
+      "contentChecked": true,
+      "asrReview": "lèsè, as Taiwan says it"
+    }
+  },
   "我把書法寫完就去": {
     "file": "grammar-studio/v1/2aca6cbea0f4.mp3",
     "sha256": "2aca6cbea0f435119c246a41befcf8f106eb556cedf31837efaa8409b12cc481",
@@ -25020,6 +26701,27 @@
       "contentChecked": true
     }
   },
+  "我昨天喝了三杯咖啡呢": {
+    "file": "grammar-studio/v1/e1ea55c1ed30.mp3",
+    "sha256": "e1ea55c1ed308773a2d626565641dce175c2c81fdcb80d70f6a510a1cd14dcdd",
+    "duration": 2.834,
+    "spoken": "我昨天喝了三杯咖啡呢！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -1.8,
+      "transcript": "我昨天喝了三杯咖啡呢。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.228,
+      "voicedPace": 3.85,
+      "contentChecked": true
+    }
+  },
   "我昨天喝了兩杯咖啡": {
     "file": "grammar-studio/v1/0f4e486107f9.mp3",
     "sha256": "0f4e486107f9d21ecea30eba7bde9ad03fff58243bbc91d3404d2b9cbf58820b",
@@ -25167,6 +26869,27 @@
       "truePeakDbfs": -1.8
     }
   },
+  "我昨天晚上沒睡飽今天很累": {
+    "file": "grammar-studio/v1/046330aef7da.mp3",
+    "sha256": "046330aef7da935bff3bc430292fa728066abf8f902d73afa5e0a9d108cfaf68",
+    "duration": 3.357,
+    "spoken": "我昨天晚上沒睡飽，今天很累。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -2.3,
+      "transcript": "我昨天晚上没睡饱，今天很累。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.139,
+      "voicedPace": 4.2,
+      "contentChecked": true
+    }
+  },
   "我昨天沒把書帶回家去": {
     "file": "grammar-studio/v1/364ceb663c51.mp3",
     "sha256": "364ceb663c512c54a539ca916bb5b4c1d14c84512ccf6e98d2b881aeaaa3d978",
@@ -25185,6 +26908,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.161,
       "voicedPace": 4.2,
+      "contentChecked": true
+    }
+  },
+  "我昨天留言給你了你沒看到嗎": {
+    "file": "grammar-studio/v1/78cccccc35a3.mp3",
+    "sha256": "78cccccc35a310f70d4402e96f08401ce77adee0310a56f20d1be0d80f0a1a09",
+    "duration": 3.614,
+    "spoken": "我昨天留言給你了，你沒看到嗎？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -3,
+      "transcript": "我昨天留言给你了，你没看到吗？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.134,
+      "voicedPace": 4.09,
       "contentChecked": true
     }
   },
@@ -25375,6 +27119,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.18,
       "voicedPace": 3.73,
+      "contentChecked": true
+    }
+  },
+  "我晚上有時候看書有時候上網": {
+    "file": "grammar-studio/v1/dc270f1d3f70.mp3",
+    "sha256": "dc270f1d3f70d87732fe384cabcc90eac8ad2d92f74590b79aca02316f1ea9dd",
+    "duration": 3.624,
+    "spoken": "我晚上有時候看書，有時候上網。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.7,
+      "transcript": "我晚上有时候看书，有时候上网。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.255,
+      "voicedPace": 4.09,
       "contentChecked": true
     }
   },
@@ -25909,6 +27674,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.083,
       "voicedPace": 3.87,
+      "contentChecked": true
+    }
+  },
+  "我沒帶大衣誰知道晚上會這麼冷": {
+    "file": "grammar-studio/v1/b1cc097b4556.mp3",
+    "sha256": "b1cc097b4556259735173a0163c665fa9eb6d83a94b938b9cc2af17d3d82dc94",
+    "duration": 3.759,
+    "spoken": "我沒帶大衣，誰知道晚上會這麼冷！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -2,
+      "transcript": "我没带大衣，谁知道晚上会这么冷。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.143,
+      "voicedPace": 4.29,
       "contentChecked": true
     }
   },
@@ -26550,6 +28336,48 @@
       "contentChecked": true
     }
   },
+  "我的蛋糕讓哥哥吃了": {
+    "file": "grammar-studio/v1/a544e7668f56.mp3",
+    "sha256": "a544e7668f56faad8f31ef6fd7b3c85cc680665ba1a1280c1b8d7ebf638485b4",
+    "duration": 2.159,
+    "spoken": "我的蛋糕讓哥哥吃了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.8,
+      "transcript": "我的蛋糕讓哥哥吃了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.139,
+      "voicedPace": 4.79,
+      "contentChecked": true
+    }
+  },
+  "我的車很大坐得下六個人": {
+    "file": "grammar-studio/v1/f3765290d14d.mp3",
+    "sha256": "f3765290d14dce2b880e0ebde2706f0d490d6bd9226d5adf9be9bf76b65b5e0b",
+    "duration": 3.146,
+    "spoken": "我的車很大，坐得下六個人。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.01",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 2,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -1.3,
+      "transcript": "我的車很大，坐得下六個人。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.116,
+      "voicedPace": 4.17,
+      "contentChecked": true
+    }
+  },
   "我的車很小坐不下五個人": {
     "file": "grammar-studio/v1/ceb4483a166c.mp3",
     "sha256": "ceb4483a166ced161f8c48339864c09ad959b49380e50700fa7bdd48ab26dd0d",
@@ -26568,6 +28396,48 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.143,
       "voicedPace": 4.07,
+      "contentChecked": true
+    }
+  },
+  "我的車沒被小偷偷走還在這裡": {
+    "file": "grammar-studio/v1/21b11d948f5f.mp3",
+    "sha256": "21b11d948f5f215d5888c35fcfeac90d25ba36e8239ed72ba956a2f1dbde618a",
+    "duration": 3.396,
+    "spoken": "我的車沒被小偷偷走，還在這裡。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.2,
+      "truePeakDbfs": -1.4,
+      "transcript": "我的车没被小偷偷走，还在这里。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.199,
+      "voicedPace": 4.48,
+      "contentChecked": true
+    }
+  },
+  "我的錢包丟了只好走路回家": {
+    "file": "grammar-studio/v1/03b3adb0d22b.mp3",
+    "sha256": "03b3adb0d22b50268cecc017b572e4bba8ee4a00bc272f68ceac7d15b2027d4e",
+    "duration": 3.732,
+    "spoken": "我的錢包丟了，只好走路回家。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -2.3,
+      "transcript": "我的錢包丟了，只好走路回家。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.112,
+      "voicedPace": 3.7,
       "contentChecked": true
     }
   },
@@ -26668,6 +28538,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.172,
       "voicedPace": 4.1,
+      "contentChecked": true
+    }
+  },
+  "我看不懂中文菜單": {
+    "file": "grammar-studio/v1/043a327d505a.mp3",
+    "sha256": "043a327d505ae3596bed9046bb045e9b634c6fccc737fa00df35ca09322cb778",
+    "duration": 2.244,
+    "spoken": "我看不懂中文菜單。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -2.3,
+      "transcript": "我看不懂中文菜單。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.306,
+      "voicedPace": 4.04,
       "contentChecked": true
     }
   },
@@ -27708,6 +29599,27 @@
       "contentChecked": true
     }
   },
+  "我買了一盒巧克力要送給老師": {
+    "file": "grammar-studio/v1/1cf4e4144ad6.mp3",
+    "sha256": "1cf4e4144ad67e6e9aa3de8fd39827ea2a3e2bce05b07f130eea0c802f29ef80",
+    "duration": 3.813,
+    "spoken": "我買了一盒巧克力，要送給老師。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.1,
+      "transcript": "我買了一盒巧克力，要送給老師。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.096,
+      "voicedPace": 3.89,
+      "contentChecked": true
+    }
+  },
   "我買了一盒豆漿給他可是他不喝我白買了": {
     "file": "grammar-studio/v1/74e5fb1fb530.mp3",
     "sha256": "74e5fb1fb53014e22e2834b6b9245d62007b27f984ab3c834ba99586759676b2",
@@ -28090,6 +30002,27 @@
       "contentChecked": true
     }
   },
+  "我還沒準備好請等一下": {
+    "file": "grammar-studio/v1/9b36b74d070e.mp3",
+    "sha256": "9b36b74d070eab09c38d66e18cb6877b7a3c81e27e3ecd4d513b650abb506508",
+    "duration": 2.84,
+    "spoken": "我還沒準備好，請等一下。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -2.4,
+      "transcript": "我还没准备好，请等一下。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.124,
+      "voicedPace": 4.17,
+      "contentChecked": true
+    }
+  },
   "我除了喜歡吃蘋果還喜歡吃香蕉": {
     "file": "grammar-studio/v1/0388d3d22d74.mp3",
     "sha256": "0388d3d22d7426212851a5015195f3d4f4d7c161ab475f3dc64a41add6af8df5",
@@ -28242,6 +30175,28 @@
       "endingRatio": 0.069,
       "voicedPace": 3.57,
       "contentChecked": true
+    }
+  },
+  "房租七千塊加上電費和網路費差不多要一萬塊錢": {
+    "file": "grammar-studio/v1/095cd1d83106.mp3",
+    "sha256": "095cd1d831060a4f678432ae2758c01059fa0051910ac0626fada97d68d151de",
+    "duration": 6.867,
+    "spoken": "房租七千塊，加上電費和網路費，差不多要一萬塊錢。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.1",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 2,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -1.6,
+      "transcript": "房租七千块，加上电费和网络费，差不多要一万块钱。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.105,
+      "voicedPace": 3.43,
+      "contentChecked": true,
+      "asrReview": "網路 written 网络"
     }
   },
   "房租便宜的話我就搬": {
@@ -28542,6 +30497,69 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.174,
       "voicedPace": 3.86,
+      "contentChecked": true
+    }
+  },
+  "教室的牆上有一個鐘": {
+    "file": "grammar-studio/v1/ed0f3351cae2.mp3",
+    "sha256": "ed0f3351cae260fa62fcfe1d42061e4730b13d1aa97f26d6bef6c8e195b48963",
+    "duration": 2.195,
+    "spoken": "教室的牆上有一個鐘。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.1,
+      "truePeakDbfs": -1.8,
+      "transcript": "教室的牆上有一個鐘。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.203,
+      "voicedPace": 4.64,
+      "contentChecked": true
+    }
+  },
+  "教室裡一個人都沒有": {
+    "file": "grammar-studio/v1/c1e6612e48ee.mp3",
+    "sha256": "c1e6612e48ee61a434971673bb703bcb4d6c8abe9aa6378d7327c1a46ea27ff2",
+    "duration": 2.13,
+    "spoken": "教室裡一個人都沒有。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -1.8,
+      "transcript": "教室里一个人都没有。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.104,
+      "voicedPace": 4.69,
+      "contentChecked": true
+    }
+  },
+  "教室門口站著兩位老師": {
+    "file": "grammar-studio/v1/52760258d6eb.mp3",
+    "sha256": "52760258d6ebe4f1fd1189ec875f08ac31821677408f934cdf820b730e18e6a6",
+    "duration": 2.822,
+    "spoken": "教室門口站著兩位老師。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -1.7,
+      "transcript": "教室门口站着两位老师。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.252,
+      "voicedPace": 3.88,
       "contentChecked": true
     }
   },
@@ -28871,6 +30889,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.118,
       "voicedPace": 3.94,
+      "contentChecked": true
+    }
+  },
+  "明天下雨的話我們就不去海邊": {
+    "file": "grammar-studio/v1/27c976335ecc.mp3",
+    "sha256": "27c976335ecc2997bcba60a69171880c22078366abe859b08394022b5fa392f6",
+    "duration": 3.4,
+    "spoken": "明天下雨的話，我們就不去海邊。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -1.1,
+      "transcript": "明天下雨的話，我們就不去海邊。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.268,
+      "voicedPace": 4.51,
       "contentChecked": true
     }
   },
@@ -29235,6 +31274,27 @@
       "contentChecked": true
     }
   },
+  "昨天媽媽買了麵包牛奶水果等等": {
+    "file": "grammar-studio/v1/6c2f17bf454d.mp3",
+    "sha256": "6c2f17bf454d92eb581a58a713614200853612ec4ce85b3c60f58335ae751e1a",
+    "duration": 3.564,
+    "spoken": "昨天媽媽買了麵包、牛奶、水果等等。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -2.2,
+      "transcript": "昨天妈妈买了面包、牛奶、水果等等。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.273,
+      "voicedPace": 4.29,
+      "contentChecked": true
+    }
+  },
   "昨天小康碰到一位好久不見的老朋友他們聊天聊到很晚才回家": {
     "file": "grammar-studio/v1/b6325f5a48f6.mp3",
     "sha256": "54f6a11480d2f5b46192d3f1be71435f92d95637cfd3e3b4261211f75bd9aba6",
@@ -29449,6 +31509,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.374,
       "voicedPace": 4.11,
+      "contentChecked": true
+    }
+  },
+  "昨天的考試一點兒都不難": {
+    "file": "grammar-studio/v1/4fae2c7735bf.mp3",
+    "sha256": "4fae2c7735bf2b95362bde01328e48147e6e901ff06df8c872186904cef60740",
+    "duration": 2.588,
+    "spoken": "昨天的考試一點都不難。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -2.7,
+      "transcript": "昨天的考試一點都不難。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.094,
+      "voicedPace": 4.24,
       "contentChecked": true
     }
   },
@@ -29710,6 +31791,27 @@
       "contentChecked": true
     }
   },
+  "時間不早了快一點兒回家吧": {
+    "file": "grammar-studio/v1/3c46cd25e2a9.mp3",
+    "sha256": "3c46cd25e2a9e6a4206b0e3b38c3284850a40491550f99bac6f11c2aa7d951b8",
+    "duration": 3.028,
+    "spoken": "時間不早了，快一點回家吧！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14,
+      "truePeakDbfs": -2.1,
+      "transcript": "時間不早了，快一點回家吧。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.095,
+      "voicedPace": 4.23,
+      "contentChecked": true
+    }
+  },
   "時間很晚了咖啡館的客人差不多都走光了": {
     "file": "grammar-studio/v1/f6a22c124dfa.mp3",
     "sha256": "f6a22c124dfa11a26bb8bc26b33edaa7595d372ebe7ba7efa0f7ca5dbde6ca43",
@@ -29745,6 +31847,48 @@
     "quality": {
       "integratedLufs": -12,
       "truePeakDbfs": -2.7
+    }
+  },
+  "暑假去不去歐洲得看機票價格高不高": {
+    "file": "grammar-studio/v1/b89f49e6f4bf.mp3",
+    "sha256": "b89f49e6f4bfcaef377dc5b4eea61b09fc4775433e475fbd4079a14ba604edfe",
+    "duration": 4.55,
+    "spoken": "暑假去不去歐洲，得看機票價格高不高。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.9,
+      "truePeakDbfs": -1.2,
+      "transcript": "暑假去不去欧洲，得看机票价格高不高。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.08,
+      "voicedPace": 4,
+      "contentChecked": true
+    }
+  },
+  "書架上有很多中文書": {
+    "file": "grammar-studio/v1/ae24d84c713c.mp3",
+    "sha256": "ae24d84c713cf79cdf0161a1350530fe37389eb89b1937671808bd32af5af130",
+    "duration": 2.74,
+    "spoken": "書架上有很多中文書。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.5,
+      "truePeakDbfs": -1.8,
+      "transcript": "書架上有很多中文書。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.362,
+      "voicedPace": 3.54,
+      "contentChecked": true
     }
   },
   "書筆我都有": {
@@ -30219,6 +32363,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.377,
       "voicedPace": 3.74,
+      "contentChecked": true
+    }
+  },
+  "朋友一來家裡就熱鬧起來了": {
+    "file": "grammar-studio/v1/042e6851e5a6.mp3",
+    "sha256": "042e6851e5a679695ce5f054f5fdf34a48521023ab3c6e5e69a90fd5c2164bb1",
+    "duration": 3.597,
+    "spoken": "朋友一來，家裡就熱鬧起來了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.7,
+      "transcript": "朋友一來，家裡就熱鬧起來了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.144,
+      "voicedPace": 3.82,
       "contentChecked": true
     }
   },
@@ -31655,6 +33820,27 @@
       "contentChecked": true
     }
   },
+  "為了明天的考試他今天晚上不出門": {
+    "file": "grammar-studio/v1/b96f8eeee2c0.mp3",
+    "sha256": "b96f8eeee2c076286d1bcee61acf777ed4fc77338d6f0d510a9fd17d165f289a",
+    "duration": 3.991,
+    "spoken": "為了明天的考試，他今天晚上不出門。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -2.6,
+      "transcript": "為了明天的考試，他今天晚上不出門。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.334,
+      "voicedPace": 4.24,
+      "contentChecked": true
+    }
+  },
   "為了準備今天的考試我昨天晚上都沒睡覺現在累死了": {
     "file": "grammar-studio/v1/a17002399ccc.mp3",
     "sha256": "a17002399ccc8e996dc34c93d846531d8e3e1750b287a932d215b09c364dea99",
@@ -32197,6 +34383,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.112,
       "voicedPace": 2.99,
+      "contentChecked": true
+    }
+  },
+  "爸爸每天晚上都在書房看書": {
+    "file": "grammar-studio/v1/1c901ee855b7.mp3",
+    "sha256": "1c901ee855b73807a050da77731a4bdb1630f4eb3f98e5b2c6f9e527fa8789ee",
+    "duration": 3.262,
+    "spoken": "爸爸每天晚上都在書房看書。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -2.3,
+      "transcript": "爸爸每天晚上都在书房看书。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.155,
+      "voicedPace": 3.9,
       "contentChecked": true
     }
   },
@@ -32975,6 +35182,27 @@
       "truePeakDbfs": -2.3
     }
   },
+  "現在才七點還很早": {
+    "file": "grammar-studio/v1/5276c59d7c79.mp3",
+    "sha256": "5276c59d7c791437820209f639babd47dc8ef44c2403b38bb69709254d964e79",
+    "duration": 2.7,
+    "spoken": "現在才七點，還很早。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -2.3,
+      "transcript": "现在才七点，还很早。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.171,
+      "voicedPace": 3.57,
+      "contentChecked": true
+    }
+  },
   "現在是幾點幾分現在是十點十五分": {
     "file": "grammar-studio/v1/53099f30754a.mp3",
     "sha256": "a90a5e98c4a534db1cabba6556859c156045d88865b73f31e3acfb229b3a2bd0",
@@ -33201,6 +35429,27 @@
       "contentChecked": true
     }
   },
+  "當你生病的時候就應該多休息": {
+    "file": "grammar-studio/v1/aa6a3c98bd73.mp3",
+    "sha256": "aa6a3c98bd73db1e5e035c2b38c5d7e4ea29314b46040ac6110af379019c8dad",
+    "duration": 3.66,
+    "spoken": "當你生病的時候，就應該多休息。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1,
+      "transcript": "當你生病的時候，就應該多休息。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.357,
+      "voicedPace": 4.04,
+      "contentChecked": true
+    }
+  },
   "當你覺得難過生氣的時候就應該去操場運動一下": {
     "file": "grammar-studio/v1/f2f384982685.mp3",
     "sha256": "f2f3849826857c7c2b87b20985dd829905076afec8d62259aad16b916ceaec6a",
@@ -33424,6 +35673,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.194,
       "voicedPace": 4.14,
+      "contentChecked": true
+    }
+  },
+  "看中文電影對學中文有幫助": {
+    "file": "grammar-studio/v1/1701a6b3b871.mp3",
+    "sha256": "1701a6b3b87166efb087d8fe4c59542b22a3a5f0642410e85222c1c2a6f0fa5e",
+    "duration": 3.171,
+    "spoken": "看中文電影對學中文有幫助。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -1.9,
+      "transcript": "看中文電影對學中文有幫助。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.311,
+      "voicedPace": 4.23,
       "contentChecked": true
     }
   },
@@ -33735,6 +36005,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.121,
       "voicedPace": 4.02,
+      "contentChecked": true
+    }
+  },
+  "等雨停了我們就去散步": {
+    "file": "grammar-studio/v1/8bc816b1be56.mp3",
+    "sha256": "8bc816b1be56ae819a7a9c88bb672c0ab74127f1e02dc9659fb6cebdb1dc2f6b",
+    "duration": 2.913,
+    "spoken": "等雨停了，我們就去散步。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -3.6,
+      "transcript": "等雨停了，我們就去散步。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.083,
+      "voicedPace": 4.1,
       "contentChecked": true
     }
   },
@@ -34302,6 +36593,48 @@
       "truePeakDbfs": -1.6
     }
   },
+  "老師讓我們早一點兒回家": {
+    "file": "grammar-studio/v1/c7c0dd48051b.mp3",
+    "sha256": "c7c0dd48051ba5c7b26e7956ab40ad39d6cf71f4d3ba8b39e4a0f363608cb867",
+    "duration": 2.614,
+    "spoken": "老師讓我們早一點回家。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -1.8,
+      "transcript": "老師讓我們早一點回家。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.128,
+      "voicedPace": 4.2,
+      "contentChecked": true
+    }
+  },
+  "老師進來了學生都站起來了": {
+    "file": "grammar-studio/v1/bda211b236e8.mp3",
+    "sha256": "bda211b236e8b8f91f14afddddb503110c6e664f3753975d6d3596d47131df69",
+    "duration": 3.743,
+    "spoken": "老師進來了，學生都站起來了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1,
+      "transcript": "老師進來了，學生都站起來了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.199,
+      "voicedPace": 3.64,
+      "contentChecked": true
+    }
+  },
   "老闆對你們怎麼樣他對我們很不錯常常要我們多注意身體健康": {
     "file": "grammar-studio/v1/c33056f3166a.mp3",
     "sha256": "c33056f3166a5798b34eab2cc50227e1727f77622b2dfb09bc967e0a6af0c18e",
@@ -34443,6 +36776,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.156,
       "voicedPace": 4.13,
+      "contentChecked": true
+    }
+  },
+  "考試的時候那個字我沒想起來": {
+    "file": "grammar-studio/v1/4e9d8bac84ec.mp3",
+    "sha256": "4e9d8bac84ec339bba544eb9609a2fa45814503edfaac03284a2a2de3e0a573b",
+    "duration": 3.482,
+    "spoken": "考試的時候，那個字我沒想起來。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.1,
+      "transcript": "考試的時候，那個字我沒想起來。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.375,
+      "voicedPace": 4.33,
       "contentChecked": true
     }
   },
@@ -34857,6 +37211,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.138,
       "voicedPace": 4.47,
+      "contentChecked": true
+    }
+  },
+  "聽說高小姐歌唱得很好可是誰都沒聽過我們都不知道她唱得到底好不好": {
+    "file": "grammar-studio/v1/138218742434.mp3",
+    "sha256": "138218742434d1432852852c0bb0e0159ae38e68c1d72db1cff8b5bbccec5d34",
+    "duration": 7.555,
+    "spoken": "聽說高小姐歌唱得很好，可是誰都沒聽過，我們都不知道她唱得到底好不好。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.4,
+      "truePeakDbfs": -2,
+      "transcript": "听说高小姐歌唱得很好，可是谁都没听过，我们都不知道她唱的到底好不好。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.11,
+      "voicedPace": 4.64,
       "contentChecked": true
     }
   },
@@ -35521,6 +37896,27 @@
       "contentChecked": true
     }
   },
+  "要不是你告訴我我就忘了": {
+    "file": "grammar-studio/v1/8baf71c9017d.mp3",
+    "sha256": "8baf71c9017d62f3d879f66fd45d60ffeb7f569fbd9b8acf80410cf9ce690787",
+    "duration": 2.862,
+    "spoken": "要不是你告訴我，我就忘了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -1.9,
+      "transcript": "要不是你告訴我，我就忘了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.189,
+      "voicedPace": 4.58,
+      "contentChecked": true
+    }
+  },
   "要不是去同學家過年莫以凡一個人在宿舍一定會很無聊的": {
     "file": "grammar-studio/v1/e433a0b28298.mp3",
     "sha256": "e433a0b28298457dc35196f8bae0a8da3f8b645e53a0029ad6a30c3d84eaa1f9",
@@ -35962,6 +38358,48 @@
       "contentChecked": true
     }
   },
+  "課不管多不多我都要參加社團": {
+    "file": "grammar-studio/v1/2307ba364d3a.mp3",
+    "sha256": "2307ba364d3aedd4e00becf2651cd57351d7c966b428455f57a0a86cc5b0bdd7",
+    "duration": 3.517,
+    "spoken": "課不管多不多，我都要參加社團。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.01",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 2,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -2.8,
+      "transcript": "课不管多不多，我都要参加社团。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.321,
+      "voicedPace": 4.33,
+      "contentChecked": true
+    }
+  },
+  "請你不要把我的牛奶喝了": {
+    "file": "grammar-studio/v1/7cc466686072.mp3",
+    "sha256": "7cc4666860721024f4014a8fd083337dc6031745b1a338caea5735432afe903c",
+    "duration": 2.733,
+    "spoken": "請你不要把我的牛奶喝了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.9,
+      "transcript": "請你不要把我的牛奶喝了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.081,
+      "voicedPace": 4.44,
+      "contentChecked": true
+    }
+  },
   "請你不要把這個問題弄得更麻煩": {
     "file": "grammar-studio/v1/00aed3201308.mp3",
     "sha256": "00aed3201308b1a6e7fd4733e67ebddb167a545169c53115891118f2f3b30c06",
@@ -36106,6 +38544,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.093,
       "voicedPace": 3.89,
+      "contentChecked": true
+    }
+  },
+  "請把你的地址寫下來": {
+    "file": "grammar-studio/v1/d5bf77507187.mp3",
+    "sha256": "d5bf77507187e6c640d798439b955d958b21ba0f8667dd218da423e301592892",
+    "duration": 2.474,
+    "spoken": "請把你的地址寫下來。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.8,
+      "transcript": "請把你的地址寫下來。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.29,
+      "voicedPace": 4.02,
       "contentChecked": true
     }
   },
@@ -36921,6 +39380,27 @@
       "asrReview": "Owner listened on the Book 2 review page (Check first) and approved all, 2026-11-17: recognizer slip (垃圾 lèsè, boss, 網路/網絡, names, digits)."
     }
   },
+  "這些娃娃好可愛我想把它們都帶回家": {
+    "file": "grammar-studio/v1/5e01d8ddc35e.mp3",
+    "sha256": "5e01d8ddc35ebdbf6a45091d0749b5f4da6a421f8881f015acf8d671f360fcc8",
+    "duration": 4.359,
+    "spoken": "這些娃娃好可愛，我想把它們都帶回家。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -1.3,
+      "transcript": "这些娃娃好可爱，我想把他们都带回家。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.213,
+      "voicedPace": 4.19,
+      "contentChecked": true
+    }
+  },
   "這些小說是她要送給同學的所以回國的時候沒帶走": {
     "file": "grammar-studio/v1/efbcee4bcd45.mp3",
     "sha256": "efbcee4bcd45eed491316218c8357b5da80436e02732a78be880bdd2dae7eb83",
@@ -36960,6 +39440,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.087,
       "voicedPace": 3.79,
+      "contentChecked": true
+    }
+  },
+  "這些水果請你放進冰箱裡去": {
+    "file": "grammar-studio/v1/524cb898ea21.mp3",
+    "sha256": "524cb898ea21dda69272dadc7a0449c0ded04af2533bfce157d57e05debbd1bf",
+    "duration": 3.729,
+    "spoken": "這些水果，請你放進冰箱裡去。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.3,
+      "transcript": "這些水果，請你放進冰箱裡去。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.067,
+      "voicedPace": 3.7,
       "contentChecked": true
     }
   },
@@ -37213,6 +39714,27 @@
       "contentChecked": true
     }
   },
+  "這件襯衫不錯可是短了一點兒": {
+    "file": "grammar-studio/v1/9978650cb351.mp3",
+    "sha256": "9978650cb35172ea3e0276d78596f1bc6ae2f585e3eef9058b9c97ca43ee95e3",
+    "duration": 3.384,
+    "spoken": "這件襯衫不錯，可是短了一點。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -1.8,
+      "transcript": "這件襯衫不錯，可是短了一點。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.214,
+      "voicedPace": 4.2,
+      "contentChecked": true
+    }
+  },
   "這件襯衫尺寸不大不小剛好合身": {
     "file": "grammar-studio/v1/7d49fe6fc846.mp3",
     "sha256": "671a7a77a30bea8d5623e0ddcf5f059a6fe45a9aeabea11631cd3151b1777924",
@@ -37289,6 +39811,48 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.173,
       "voicedPace": 4.29,
+      "contentChecked": true
+    }
+  },
+  "這個人要進去": {
+    "file": "grammar-studio/v1/3e48cccc5ebd.mp3",
+    "sha256": "3e48cccc5ebdc4c706a34be89088d841a738c15cc93ea8b14e9531fce6a669c0",
+    "duration": 1.778,
+    "spoken": "這個人要進去。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -1.4,
+      "transcript": "这个人要進去。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.255,
+      "voicedPace": 3.85,
+      "contentChecked": true
+    }
+  },
+  "這個公寓不但房租便宜而且環境很安靜": {
+    "file": "grammar-studio/v1/0f9135886a11.mp3",
+    "sha256": "0f9135886a11ca0a3dca00368ee4295f24e3c67bc244ddf6b91f994facedb924",
+    "duration": 4.541,
+    "spoken": "這個公寓不但房租便宜，而且環境很安靜。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -1,
+      "transcript": "这个公寓不但房租便宜，而且环境很安静。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.312,
+      "voicedPace": 4.21,
       "contentChecked": true
     }
   },
@@ -37488,6 +40052,49 @@
     "quality": {
       "integratedLufs": -12.2,
       "truePeakDbfs": -1.8
+    }
+  },
+  "這個夜市有很多小吃像雞排豆花什麼的": {
+    "file": "grammar-studio/v1/ed7f4f9091da.mp3",
+    "sha256": "ed7f4f9091da2d06e7f58f905f54b55af601b5d77c53a256bc7f5a2bce0fce25",
+    "duration": 4.649,
+    "spoken": "這個夜市有很多小吃，像雞排、豆花什麼的。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -1.5,
+      "transcript": "這個夜市有很多小吃，像雞排、豆花什麼的。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.083,
+      "voicedPace": 4.15,
+      "contentChecked": true
+    }
+  },
+  "這個好消息讓大家很高興": {
+    "file": "grammar-studio/v1/3f43a53c92e2.mp3",
+    "sha256": "3f43a53c92e2a91faa659bd262261b7e222b6a293f432b17492d33fe65f6def2",
+    "duration": 3.188,
+    "spoken": "這個好消息讓大家很高興。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.15",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 3,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.5,
+      "transcript": "這個好消息讓大家很驚喜。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.167,
+      "voicedPace": 3.69,
+      "contentChecked": true,
+      "asrReview": "aligner: gāoxìng 1.6 against jīngxǐ 41.7"
     }
   },
   "這個字很難寫連老師都不會寫": {
@@ -37769,6 +40376,27 @@
       "truePeakDbfs": -1.9
     }
   },
+  "這個皮包很便宜我沒花多少錢": {
+    "file": "grammar-studio/v1/c9f5213bc897.mp3",
+    "sha256": "c9f5213bc897b51e16f7da936c4b2c6d29e126a80d888bcad41183f1b7fa1567",
+    "duration": 3.547,
+    "spoken": "這個皮包很便宜，我沒花多少錢。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -1.7,
+      "transcript": "这个皮包很便宜，我没花多少钱。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.097,
+      "voicedPace": 4.3,
+      "contentChecked": true
+    }
+  },
   "這個盒子裝得下幾塊蛋糕": {
     "file": "grammar-studio/v1/6076b605429a.mp3",
     "sha256": "6076b605429a170035a73783399736fd91745170748789075f5b9694e742b1df",
@@ -37808,6 +40436,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.177,
       "voicedPace": 4.34,
+      "contentChecked": true
+    }
+  },
+  "這個社區像公園一樣漂亮": {
+    "file": "grammar-studio/v1/77b61e6209a3.mp3",
+    "sha256": "77b61e6209a3167efe63ca1863e596009f2e279db07f4a3932870f31b4a492f3",
+    "duration": 3.062,
+    "spoken": "這個社區像公園一樣漂亮。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -1.4,
+      "transcript": "這個社區像公園一樣漂亮。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.358,
+      "voicedPace": 3.87,
       "contentChecked": true
     }
   },
@@ -38078,6 +40727,27 @@
       "contentChecked": true
     }
   },
+  "這台筆電比那台平板好用": {
+    "file": "grammar-studio/v1/5ad25fff5a2c.mp3",
+    "sha256": "5ad25fff5a2cac967cb3fda4d8f55eae67fd1b9e0125eec47b2ab3df02e2a325",
+    "duration": 2.556,
+    "spoken": "這台筆電比那台平板好用。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14,
+      "truePeakDbfs": -3.4,
+      "transcript": "這台筆電比那台平板好用。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.127,
+      "voicedPace": 4.78,
+      "contentChecked": true
+    }
+  },
   "這四個人都是我的同學": {
     "file": "grammar-studio/v1/ed16d4be3844.mp3",
     "sha256": "ed16d4be38443f57f944b064ef9e51ec62d4b9853a1d985cadf10f8f78abd6e8",
@@ -38287,6 +40957,27 @@
       "contentChecked": true
     }
   },
+  "這家店賣很多種產品": {
+    "file": "grammar-studio/v1/8f80f1f90379.mp3",
+    "sha256": "8f80f1f903794d44b75981ed4c548fe01735fe178e647b89963f0f91d1ee3aab",
+    "duration": 2.815,
+    "spoken": "這家店賣很多種3C產品。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -1.9,
+      "transcript": "這家店賣很多種三C產品。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.326,
+      "voicedPace": 3.88,
+      "contentChecked": true
+    }
+  },
   "這家民宿不但有免費的無線網路還有游泳池呢": {
     "file": "grammar-studio/v1/2a008f3cb376.mp3",
     "sha256": "2a008f3cb3763581b88ec4b3a947faef58a0946baaff25700a664bdd7b6d0f55",
@@ -38343,6 +41034,27 @@
     "quality": {
       "integratedLufs": -11.9,
       "truePeakDbfs": -2.3
+    }
+  },
+  "這家餐廳不但東西好吃飲料也很便宜": {
+    "file": "grammar-studio/v1/943d80013e67.mp3",
+    "sha256": "943d80013e672ea264c5ece0af848d7afe5d1e67e823ea168911097e0017f6e3",
+    "duration": 4.671,
+    "spoken": "這家餐廳不但東西好吃，飲料也很便宜。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.0",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -1.1,
+      "transcript": "这家餐厅不但东西好吃，饮料也很便宜。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.075,
+      "voicedPace": 3.79,
+      "contentChecked": true
     }
   },
   "這家餐廳不僅服務態度好而且食物好吃又便宜難怪大家都推薦我來嚐嚐": {
@@ -38674,6 +41386,27 @@
       "contentChecked": true
     }
   },
+  "這張椅子是鐵做的": {
+    "file": "grammar-studio/v1/611829d95a29.mp3",
+    "sha256": "611829d95a29c97ad7a811d972809b8cad01c356d8807e88fdb5c5b196ebbb91",
+    "duration": 2.138,
+    "spoken": "這張椅子是鐵做的。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.2,
+      "transcript": "這張椅子是鐵做的。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.11,
+      "voicedPace": 4.35,
+      "contentChecked": true
+    }
+  },
   "這張照片裡的人笑得很開心": {
     "file": "grammar-studio/v1/58a4919dfc8c.mp3",
     "sha256": "58a4919dfc8c07f0ea14d6324c3031241aa3a9e82744bf8804a620b31e4615e3",
@@ -38834,6 +41567,27 @@
     "quality": {
       "integratedLufs": -12,
       "truePeakDbfs": -2.2
+    }
+  },
+  "這本小說我越看越喜歡": {
+    "file": "grammar-studio/v1/5cc7f7e0e517.mp3",
+    "sha256": "5cc7f7e0e5174c85828e1412db566afe74f8d6b3942660fd36b772e265a5a3e4",
+    "duration": 2.672,
+    "spoken": "這本小說我越看越喜歡。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -2,
+      "transcript": "這本小說我越看越喜歡。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.083,
+      "voicedPace": 4.03,
+      "contentChecked": true
     }
   },
   "這本很舊我要買那本新的": {
@@ -39157,6 +41911,48 @@
       "contentChecked": true
     }
   },
+  "這碗湯太鹹了我不想喝": {
+    "file": "grammar-studio/v1/a3907d3eb7a4.mp3",
+    "sha256": "a3907d3eb7a4b5e45dccb31a44342a2e3da11da17e916409a59c89b79594e800",
+    "duration": 3.258,
+    "spoken": "這碗湯太鹹了，我不想喝。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -1.8,
+      "transcript": "这碗汤太咸了，我不想喝。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.138,
+      "voicedPace": 3.57,
+      "contentChecked": true
+    }
+  },
+  "這碗麵趁熱吃吧": {
+    "file": "grammar-studio/v1/202da51a42ac.mp3",
+    "sha256": "202da51a42ac19762390b3fb93ea535d705d9172cfefed30583858c513d84214",
+    "duration": 1.975,
+    "spoken": "這碗麵趁熱吃吧。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.4,
+      "truePeakDbfs": -1.8,
+      "transcript": "這碗面趁熱吃吧。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.082,
+      "voicedPace": 3.93,
+      "contentChecked": true
+    }
+  },
   "這種不冷不熱的天氣舒服極了不但適合野餐露營還很適合登山": {
     "file": "grammar-studio/v1/aec842ace3aa.mp3",
     "sha256": "565bc8b078de94fe023e9e56a12d3c5aa7fb45677352816bbb69b6fa178cee26",
@@ -39171,6 +41967,48 @@
     "quality": {
       "integratedLufs": -13.3,
       "truePeakDbfs": -2.1
+    }
+  },
+  "這種水果很酸我不喜歡吃": {
+    "file": "grammar-studio/v1/bc8ea1a2c9af.mp3",
+    "sha256": "bc8ea1a2c9af14c9721c354b2d809677625f554f8d768dadd7deb8e606017fd7",
+    "duration": 3.454,
+    "spoken": "這種水果很酸，我不喜歡吃。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -2.3,
+      "transcript": "这种水果很酸，我不喜欢吃。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.151,
+      "voicedPace": 3.67,
+      "contentChecked": true
+    }
+  },
+  "這種藥很苦弟弟不想吃": {
+    "file": "grammar-studio/v1/1cf6cbca375f.mp3",
+    "sha256": "1cf6cbca375f43a21fc88b72867448bd3019a51304f187255a33c04c002ec9af",
+    "duration": 3.106,
+    "spoken": "這種藥很苦，弟弟不想吃。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.9,
+      "truePeakDbfs": -2,
+      "transcript": "这种药很苦，弟弟不想吃。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.185,
+      "voicedPace": 3.88,
+      "contentChecked": true
     }
   },
   "這種藥跟那種藥一樣嗎": {
@@ -39238,6 +42076,27 @@
       "contentChecked": true
     }
   },
+  "這種餅又香又好吃": {
+    "file": "grammar-studio/v1/547738f3a808.mp3",
+    "sha256": "547738f3a8084cf365296bb99ae6b2d79a5d0fcbe981cb3a8a1aa107fcf5722f",
+    "duration": 2.346,
+    "spoken": "這種餅又香又好吃。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -1.9,
+      "transcript": "這種餅又香又好吃。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.084,
+      "voicedPace": 3.77,
+      "contentChecked": true
+    }
+  },
   "這篇怎麼這麼難翻": {
     "file": "grammar-studio/v1/35b96bec6966.mp3",
     "sha256": "35b96bec696618c4680f808e429e6d8da3e1fac8822001830d7d98e5d02402fc",
@@ -39256,6 +42115,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.29,
       "voicedPace": 4.26,
+      "contentChecked": true
+    }
+  },
+  "這篇課文我念了一遍還是不懂": {
+    "file": "grammar-studio/v1/1aed252d99af.mp3",
+    "sha256": "1aed252d99afbe67952c83e472fc3543d92154b2a3ce413cac01406add6157a3",
+    "duration": 3.206,
+    "spoken": "這篇課文我念了一遍，還是不懂。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -1.5,
+      "transcript": "这篇课文我念了一遍，还是不懂。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.165,
+      "voicedPace": 4.74,
       "contentChecked": true
     }
   },
@@ -39708,6 +42588,27 @@
       "truePeakDbfs": -2.1
     }
   },
+  "這首歌很有名連小孩都會唱": {
+    "file": "grammar-studio/v1/27e28cd5d0bf.mp3",
+    "sha256": "27e28cd5d0bf7ed0cc95ba2fb2ddb0bb0eebcb26172b0e58cbac3cd61d799cb6",
+    "duration": 3.497,
+    "spoken": "這首歌很有名，連小孩都會唱。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.0",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.5,
+      "transcript": "這首歌很有名，連小孩都會唱。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.356,
+      "voicedPace": 4,
+      "contentChecked": true
+    }
+  },
   "這麼貴我怎麼租得起": {
     "file": "grammar-studio/v1/5b504007907b.mp3",
     "sha256": "5b504007907b4e43e4601393469891ca71ac4b310e92351289888af7ee91a3b9",
@@ -39759,6 +42660,27 @@
     "quality": {
       "integratedLufs": -12.6,
       "truePeakDbfs": -1.1
+    }
+  },
+  "週末晚上夜市裡熱鬧得很": {
+    "file": "grammar-studio/v1/c969807e1a11.mp3",
+    "sha256": "c969807e1a11819955eee7fb3aca6ee5e61dc281fb15b8d2018b0641088978da",
+    "duration": 3.117,
+    "spoken": "週末晚上，夜市裡熱鬧得很。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.2,
+      "transcript": "周末晚上，夜市里热闹得很。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.344,
+      "voicedPace": 4.1,
+      "contentChecked": true
     }
   },
   "週末爸爸在家不是在陽台澆花就是在書房看書": {
@@ -39854,6 +42776,48 @@
     "quality": {
       "integratedLufs": -12.6,
       "truePeakDbfs": -2
+    }
+  },
+  "過年的時候我們都會去爺爺家拜年": {
+    "file": "grammar-studio/v1/e5cd1340ff95.mp3",
+    "sha256": "e5cd1340ff95dbe9908821eabaac8a72f5b5381cb071b983eeac1cf0a8ba498a",
+    "duration": 4.053,
+    "spoken": "過年的時候，我們都會去爺爺家拜年。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -2,
+      "transcript": "过年的时候，我们都会去爷爷家拜年。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.181,
+      "voicedPace": 4.24,
+      "contentChecked": true
+    }
+  },
+  "過年的時候這裡可熱鬧呢": {
+    "file": "grammar-studio/v1/149fdae12e2b.mp3",
+    "sha256": "149fdae12e2b99cc5d031f4e350bbff20da8710fb2220e8c7a5b0fda31545f81",
+    "duration": 3.118,
+    "spoken": "過年的時候，這裡可熱鬧呢！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -2.7,
+      "transcript": "过年的時候，這裡可熱鬧呢。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.184,
+      "voicedPace": 4.1,
+      "contentChecked": true
     }
   },
   "還不到中午吃飯的時間妳怎麼吃起飯來了": {
@@ -39982,6 +42946,27 @@
       "contentChecked": true
     }
   },
+  "還好有公車要不然我就會遲到了": {
+    "file": "grammar-studio/v1/28cf6e477cdf.mp3",
+    "sha256": "28cf6e477cdf06d75a0829eb8724c55c8330ee3041cae1c210aa538c2f084e3b",
+    "duration": 3.905,
+    "spoken": "還好有公車，要不然我就會遲到了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -2.2,
+      "transcript": "还好有公車，要不然我就會遲到了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.246,
+      "voicedPace": 4.09,
+      "contentChecked": true
+    }
+  },
   "還好有安全人員要不然小偷會來偷東西": {
     "file": "grammar-studio/v1/f3549ed2d7a7.mp3",
     "sha256": "f3549ed2d7a77014bc6a0b594bf67ec2d7b01709914e96177a97d6411cbbf74d",
@@ -40093,6 +43078,27 @@
       "contentChecked": true
     }
   },
+  "那些孩子在教室裡跑來跑去": {
+    "file": "grammar-studio/v1/21759cda76b6.mp3",
+    "sha256": "21759cda76b693c3f05700f09ca2fcd25a89003119987c066638de1a56ea398d",
+    "duration": 2.971,
+    "spoken": "那些孩子在教室裡跑來跑去。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.1,
+      "transcript": "那些孩子在教室里跑来跑去。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.218,
+      "voicedPace": 4.48,
+      "contentChecked": true
+    }
+  },
   "那些書我送給朋友了": {
     "file": "grammar-studio/v1/324f3f3b8fa1.mp3",
     "sha256": "324f3f3b8fa1fa3ea04a168652143f36f6b84d05252b31d51b73dd7b9082243f",
@@ -40195,6 +43201,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.095,
       "voicedPace": 3.93,
+      "contentChecked": true
+    }
+  },
+  "那件衣服你穿起來很好看": {
+    "file": "grammar-studio/v1/4f8ea49b86dd.mp3",
+    "sha256": "4f8ea49b86dd4f499a9b83d8e4031367b8ec538d74f971bf50c732d13639d1ec",
+    "duration": 3.17,
+    "spoken": "那件衣服你穿起來很好看。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -1.8,
+      "transcript": "那件衣服你穿起來很好看。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.258,
+      "voicedPace": 3.79,
       "contentChecked": true
     }
   },
@@ -40323,6 +43350,27 @@
     "quality": {
       "integratedLufs": -11.7,
       "truePeakDbfs": -1.3
+    }
+  },
+  "那位長頭髮的小姐就是": {
+    "file": "grammar-studio/v1/5205fdc29873.mp3",
+    "sha256": "5205fdc298730e6e59eaf3b68dd05f0c2e162cdafcf7ec93ae4cc35c9d6c032b",
+    "duration": 2.91,
+    "spoken": "那位長頭髮的小姐就是。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.7,
+      "transcript": "那位長頭髮的小姐就是。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.117,
+      "voicedPace": 3.68,
+      "contentChecked": true
     }
   },
   "那你以後別再跟我說因為要演總統石油公司大老闆什麼的沒時間跟朋友聚一聚不管多忙你也要留點兒時間給朋友啊": {
@@ -41030,6 +44078,27 @@
       "contentChecked": true
     }
   },
+  "那台舊電腦我要賣給同學": {
+    "file": "grammar-studio/v1/d7a4a3c36653.mp3",
+    "sha256": "d7a4a3c3665359c3ac6460980b9ad90ea79e61069c7eba77b79a5327b7540b2a",
+    "duration": 3.328,
+    "spoken": "那台舊電腦，我要賣給同學。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -2.7,
+      "transcript": "那台旧電腦，我要賣給同學。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.101,
+      "voicedPace": 3.85,
+      "contentChecked": true
+    }
+  },
   "那四朵花很好看": {
     "file": "grammar-studio/v1/a54143d695e9.mp3",
     "sha256": "a54143d695e9bc262b26165be2cafa5ce64b904d8bc34df26e183c6b46dc975c",
@@ -41257,6 +44326,27 @@
       "contentChecked": true
     }
   },
+  "那家餐廳太遠了不如在家吃吧": {
+    "file": "grammar-studio/v1/4d3bf5b39e04.mp3",
+    "sha256": "4d3bf5b39e0432ce22e9680fac5574471223db42b264eddaff962a47b2d02a28",
+    "duration": 3.199,
+    "spoken": "那家餐廳太遠了，不如在家吃吧。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -1.4,
+      "transcript": "那家餐厅太远了，不如在家吃吧。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.223,
+      "voicedPace": 4.74,
+      "contentChecked": true
+    }
+  },
   "那家餐廳太遠了對我們都不方便": {
     "file": "grammar-studio/v1/07732ae8c379.mp3",
     "sha256": "07732ae8c379694c80bade0fbf54c4bb98b5ce0a816155c185de524e270086d9",
@@ -41298,6 +44388,28 @@
       "voicedPace": 4.05,
       "contentChecked": true,
       "asrReview": "Owner listened on the Book 2 review page (Check first) and approved all, 2026-11-17: recognizer slip (垃圾 lèsè, boss, 網路/網絡, names, digits)."
+    }
+  },
+  "那家餐廳客滿了位子一個也沒有": {
+    "file": "grammar-studio/v1/e50136618b01.mp3",
+    "sha256": "e50136618b0188b4ad26876806e3f1fde3edaba12c568f46bb7022ec7d6c802e",
+    "duration": 3.725,
+    "spoken": "那家餐廳客滿了，位子一個也沒有。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -2.8,
+      "transcript": "那家餐廳客滿了，位置一個也沒有。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.2,
+      "voicedPace": 4.38,
+      "contentChecked": true,
+      "asrReview": "aligner: wèizi 9.8 against wèizhì 13.7"
     }
   },
   "那家餐廳已經客滿了連一個位子都沒有": {
@@ -41459,6 +44571,27 @@
       "contentChecked": true
     }
   },
+  "那棟公寓的房租很便宜可是裡面沒有家具桌子一張也沒有": {
+    "file": "grammar-studio/v1/2c19474fa7c9.mp3",
+    "sha256": "2c19474fa7c9e3754402ffc278cf1e519eecf488a9233a3fa4238133cc124835",
+    "duration": 7.038,
+    "spoken": "那棟公寓的房租很便宜，可是裡面沒有家具，桌子一張也沒有。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -1.4,
+      "transcript": "那栋公寓的房租很便宜，可是里面没有家具，桌子一张也没有。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.13,
+      "voicedPace": 3.97,
+      "contentChecked": true
+    }
+  },
   "那瓶香水很便宜味道也不好李小姐一定看不上": {
     "file": "grammar-studio/v1/605f65401473.mp3",
     "sha256": "605f6540147348cb800be45d91dfbd8b78997e091639d78c45bacf69d1056e58",
@@ -41558,6 +44691,27 @@
     "quality": {
       "integratedLufs": -12.7,
       "truePeakDbfs": -1.4
+    }
+  },
+  "那輛紅色的英國車就是": {
+    "file": "grammar-studio/v1/7277631bccb7.mp3",
+    "sha256": "7277631bccb70e43c1de0dbc181ad7dcb1ac1391cd4c06a577ed2f2e0546915c",
+    "duration": 2.836,
+    "spoken": "那輛紅色的英國車就是。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -1.4,
+      "transcript": "那輛紅色的英國車就是。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.099,
+      "voicedPace": 3.85,
+      "contentChecked": true
     }
   },
   "那輛車老舊不如賣掉吧": {
@@ -42130,6 +45284,27 @@
       "contentChecked": true
     }
   },
+  "除了中文他還會說日文": {
+    "file": "grammar-studio/v1/baf2c66982be.mp3",
+    "sha256": "baf2c66982be3d57358cfd572ec4d94ad65e06db79274a6a8aee2c18cc56f089",
+    "duration": 3.053,
+    "spoken": "除了中文，他還會說日文。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.8,
+      "transcript": "除了中文，他还会说日文。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.121,
+      "voicedPace": 3.85,
+      "contentChecked": true
+    }
+  },
   "除了中文我對其他外語都沒興趣": {
     "file": "grammar-studio/v1/16abfca35d96.mp3",
     "sha256": "16abfca35d9639d1f58d476adcbddd989f52ebcfd4620086574c091823ff0e00",
@@ -42234,6 +45409,27 @@
       "voicedPace": 3.93,
       "contentChecked": true,
       "asrReview": "Owner listened on the Book 2 review page (Check first) and approved all, 2026-11-17: recognizer slip (垃圾 lèsè, boss, 網路/網絡, names, digits)."
+    }
+  },
+  "除了星期天他天天都加班": {
+    "file": "grammar-studio/v1/36b135af22ee.mp3",
+    "sha256": "36b135af22ee258c13fe715136a23cc9ea5454d1803635e251a6ba5c30bedd67",
+    "duration": 3.389,
+    "spoken": "除了星期天，他天天都加班。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.8,
+      "transcript": "除了星期天，他天天都加班。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.086,
+      "voicedPace": 3.79,
+      "contentChecked": true
     }
   },
   "除夕那天我送給父母一萬塊的紅包祝福他們新年快樂大吉大利": {
@@ -42387,6 +45583,27 @@
     "quality": {
       "integratedLufs": -11.9,
       "truePeakDbfs": -2
+    }
+  },
+  "雖然他生病了可是還是要去上班": {
+    "file": "grammar-studio/v1/005aaafe0d32.mp3",
+    "sha256": "005aaafe0d328451a50685991d29fd24f27742ffeb9ee0f088956650c78f25ae",
+    "duration": 4.114,
+    "spoken": "雖然他生病了，可是還是要去上班。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.9,
+      "transcript": "虽然他生病了，可是还是要去上班。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.208,
+      "voicedPace": 3.78,
+      "contentChecked": true
     }
   },
   "雖然小馬的個子不高不過籃球打得可好了": {
@@ -42565,6 +45782,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.105,
       "voicedPace": 2.7,
+      "contentChecked": true
+    }
+  },
+  "電影七點開始現在出門還來得及": {
+    "file": "grammar-studio/v1/b1e65ea46d03.mp3",
+    "sha256": "b1e65ea46d03a83e030b40a96015410bfb1c28852eb9d74abf24eb1899d4448c",
+    "duration": 3.98,
+    "spoken": "電影七點開始，現在出門還來得及。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-26 (Book 2 voices, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.3,
+      "truePeakDbfs": -2.7,
+      "transcript": "电影七点开始，现在出门还来得及。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.19,
+      "voicedPace": 3.98,
       "contentChecked": true
     }
   },
