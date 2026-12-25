@@ -9,6 +9,9 @@ import { fetchPackedFlashcardExtras } from '../../../services/contentPacks';
 import { useAppStore } from '../../../store/useAppStore';
 import { getCardMeaning } from '../../../utils/vocabulary/meaningChoices';
 
+/** Safety net only: playback ends or gives up by itself. 2.8 s used to cut off a quarter of the words at half speed. */
+const MAX_WORD_MS = 20_000;
+
 interface UseCardFlowOptions {
   currentCard?: Flashcard;
   currentIndex: number;
@@ -98,7 +101,7 @@ export function useCardFlow({
 
       await Promise.race([
         audioService.playCard(currentCard, pronunciationRate, recordedOnly(currentCard)),
-        wait(2800),
+        wait(MAX_WORD_MS),
       ]);
       if (isCancelled()) return;
       audioService.stop();
