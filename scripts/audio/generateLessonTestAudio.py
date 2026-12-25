@@ -371,7 +371,7 @@ def main():
                 voice = yating_label(speaker, speed, pauses, cast)
                 model, pitch, energy = yating_voice(cast, speaker)
                 native = cast in YATING_NATIVE_BOOKS and speaker != "N"
-                if clip_key(voice, text) in published.get("clips", {}) and not native:
+                if clip_key(voice, text) in published.get("clips", {}):
                     continue
                 targets[clip_key(voice, text)] = {"key": clip_key(voice, text), "text": text, "voice": voice,
                                                   "speaker": speaker, "instruct": "", "lang": LANG_CODE, "engine": "yating",

@@ -222,7 +222,7 @@ export function runProblems(lesson: LessonTestLesson, ctx: LessonTestContext): s
   return problems;
 }
 
-/** Share of the lesson's new words one version must show, and both versions together (Band B tests). */
+/** Share of the lesson's new words one version must show, and both versions together (every test from Book 2 on). */
 export const NEW_WORD_SHARE = { version: 0.7, together: 0.9 };
 
 /** How many of the lesson's new word cards appear in the first and the second version of the test, and in all versions together. */
@@ -243,9 +243,9 @@ export function newWordCoverage(lesson: LessonTestLesson, ctx: LessonTestContext
   };
 }
 
-/** A Band B test is built around its lesson's new words: each version shows most of them, both together nearly all. */
+/** From Book 2 on a test is built around its lesson's new words: each version shows most of them, both together nearly all. */
 export function wordProblems(lesson: LessonTestLesson, ctx: LessonTestContext): string[] {
-  if (lesson.band !== 'B') return [];
+  if (lesson.bookId < 2) return [];
   const { total, versions, together, unused } = newWordCoverage(lesson, ctx);
   if (total === 0) return [];
   const percent = (share: number) => `${Math.round(share * 100)}%`;

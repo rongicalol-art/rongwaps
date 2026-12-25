@@ -35,7 +35,7 @@ test('every possible run tests every grammar point of the lesson and reviews ear
   assert.deepEqual(lessons.flatMap((lesson) => runProblems(lesson, ctx)), []);
 });
 
-test('a Band B test shows most of its lesson\'s new words', () => {
+test('from Book 2 on, a test shows most of its lesson\'s new words', () => {
   assert.deepEqual(lessons.flatMap((lesson) => wordProblems(lesson, ctx)), []);
 });
 

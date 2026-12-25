@@ -30997,28 +30997,6 @@
         "driveFileId": "15nm_OJ4Kahfz8CJyw6nK8FJTpQdtwYgb"
       }
     },
-    "B2L01-1-09-E01": {
-      "bookId": 2,
-      "lessonId": 1,
-      "partId": 1,
-      "sourceCardId": "B2L01-1-09",
-      "traditional": "我的頭很疼，你可以幫我去藥房買藥嗎？",
-      "audio": {
-        "voice": "book",
-        "file": "B2-01-1-2.mp3",
-        "start": 87.76,
-        "end": 97.67
-      },
-      "alignment": {
-        "score": 0.972,
-        "pinyinSource": "textbook",
-        "alignedSyllables": 16,
-        "syllableCount": 16,
-        "track": "B2-01-1-2.mp3",
-        "trackSha256": "b35ca0347247bdf8f6f7d5f2b2d3421e73b1e913cc156bcb14445f5f0f51b1d2",
-        "driveFileId": "15nm_OJ4Kahfz8CJyw6nK8FJTpQdtwYgb"
-      }
-    },
     "B2L01-1-10-E01": {
       "bookId": 2,
       "lessonId": 1,
@@ -41413,28 +41391,6 @@
         "driveFileId": "1olbbEsjoOveCZem4K0oU5ZCipu85PLw5"
       }
     },
-    "B2L13-1-23-E01": {
-      "bookId": 2,
-      "lessonId": 13,
-      "partId": 1,
-      "sourceCardId": "B2L13-1-23",
-      "traditional": "台灣的便利商店可以收傳真，方便極了！",
-      "audio": {
-        "voice": "book",
-        "file": "B2-13-1-2.mp3",
-        "start": 203.45,
-        "end": 207.98
-      },
-      "alignment": {
-        "score": 0.977,
-        "pinyinSource": "textbook",
-        "alignedSyllables": 16,
-        "syllableCount": 16,
-        "track": "B2-13-1-2.mp3",
-        "trackSha256": "4c4f7b23b67521f043650e5750157eae2aa704eef55a59d29f0a2bcc17f69c1e",
-        "driveFileId": "1olbbEsjoOveCZem4K0oU5ZCipu85PLw5"
-      }
-    },
     "B2L13-1-24-E01": {
       "bookId": 2,
       "lessonId": 13,
@@ -45539,6 +45495,24 @@
         "locatedBy": "asr"
       }
     },
+    "B2L01-1-09-E01": {
+      "bookId": 2,
+      "lessonId": 1,
+      "partId": 1,
+      "sourceCardId": "B2L01-1-09",
+      "traditional": "學校對面有一家藥局。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 9,
+        "syllableCount": 9,
+        "track": "B2-01-1-2.mp3",
+        "trackSha256": "b35ca0347247bdf8f6f7d5f2b2d3421e73b1e913cc156bcb14445f5f0f51b1d2",
+        "driveFileId": "15nm_OJ4Kahfz8CJyw6nK8FJTpQdtwYgb"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L01-1-26-E01": {
       "bookId": 2,
       "lessonId": 1,
@@ -45630,6 +45604,24 @@
         "driveFileId": "1NQTBjEW_J4LeJefXrAniYBZ00c-b-iqq",
         "source": "dialogue"
       }
+    },
+    "B2L01-2-03-E01": {
+      "bookId": 2,
+      "lessonId": 1,
+      "partId": 2,
+      "sourceCardId": "B2L01-2-03",
+      "traditional": "我妹妹是小學生，每天走路去學校。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 14,
+        "syllableCount": 14,
+        "track": "B2-01-2-2.mp3",
+        "trackSha256": "90fd64dc0c30e7485c9704ef38a26dfe0a51f28f810f8b349f135ca8de99f719",
+        "driveFileId": "1fg0sdp21c2z4YnX_valRXFI6muavK1Tq"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L01-2-08-E01": {
       "bookId": 2,
@@ -45838,6 +45830,24 @@
         "source": "dialogue"
       }
     },
+    "B2L02-1-08-E01": {
+      "bookId": 2,
+      "lessonId": 2,
+      "partId": 1,
+      "sourceCardId": "B2L02-1-08",
+      "traditional": "你會用筷子吃飯嗎？",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 8,
+        "syllableCount": 8,
+        "track": "B2-02-1-2.mp3",
+        "trackSha256": "93d32b3f0300138317bf802b6227a4c588241f0b38d29cb72d2ec17e46bfd92f",
+        "driveFileId": "1iI_dGtP9TuWycBHBL_tWbUadapAeNxO4"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L02-1-09-E01": {
       "bookId": 2,
       "lessonId": 2,
@@ -45907,6 +45917,24 @@
         "driveFileId": "1e7XsmgCtBfuMDhjPK9NXJBb8uv2vPBts",
         "source": "dialogue"
       }
+    },
+    "B2L02-1-12-E01": {
+      "bookId": 2,
+      "lessonId": 2,
+      "partId": 1,
+      "sourceCardId": "B2L02-1-12",
+      "traditional": "喝湯的時候，要用湯匙。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 9,
+        "syllableCount": 9,
+        "track": "B2-02-1-2.mp3",
+        "trackSha256": "93d32b3f0300138317bf802b6227a4c588241f0b38d29cb72d2ec17e46bfd92f",
+        "driveFileId": "1iI_dGtP9TuWycBHBL_tWbUadapAeNxO4"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L02-1-18-E01": {
       "bookId": 2,
@@ -46162,6 +46190,24 @@
         "source": "dialogue"
       }
     },
+    "B2L02-2-07-E01": {
+      "bookId": 2,
+      "lessonId": 2,
+      "partId": 2,
+      "sourceCardId": "B2L02-2-07",
+      "traditional": "公車來了，我們上車吧！",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 9,
+        "syllableCount": 9,
+        "track": "B2-02-2-2.mp3",
+        "trackSha256": "521977fa1085dfe82edad3c0bfe91d0670aa7512dda0128aa72a284fd7c992fe",
+        "driveFileId": "1RIs_dd87R_m4rJxIVPDjlQ9I32dH56s3"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L02-2-12-E01": {
       "bookId": 2,
       "lessonId": 2,
@@ -46323,6 +46369,24 @@
         "source": "card"
       }
     },
+    "B2L03-1-04-E01": {
+      "bookId": 2,
+      "lessonId": 3,
+      "partId": 1,
+      "sourceCardId": "B2L03-1-04",
+      "traditional": "他在房間裡看書，還沒出來。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 11,
+        "syllableCount": 11,
+        "track": "B2-03-1-2.mp3",
+        "trackSha256": "b80c91369205268ca52dd22c5919c4faad3dce313bf83ace16a121ee3b8405d1",
+        "driveFileId": "1cbXWn1w2xhf5JN4kSfpcaQJLpLUJDm44"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L03-1-06-E01": {
       "bookId": 2,
       "lessonId": 3,
@@ -46391,6 +46455,42 @@
         "driveFileId": "1AWJyc9GUrQ9ww-Rq2RqduzYrSE68fGPl",
         "source": "dialogue"
       }
+    },
+    "B2L03-1-11-E01": {
+      "bookId": 2,
+      "lessonId": 3,
+      "partId": 1,
+      "sourceCardId": "B2L03-1-11",
+      "traditional": "書架上有很多中文書。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 9,
+        "syllableCount": 9,
+        "track": "B2-03-1-2.mp3",
+        "trackSha256": "b80c91369205268ca52dd22c5919c4faad3dce313bf83ace16a121ee3b8405d1",
+        "driveFileId": "1cbXWn1w2xhf5JN4kSfpcaQJLpLUJDm44"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
+    "B2L03-1-12-E01": {
+      "bookId": 2,
+      "lessonId": 3,
+      "partId": 1,
+      "sourceCardId": "B2L03-1-12",
+      "traditional": "爸爸每天晚上都在書房看書。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 12,
+        "syllableCount": 12,
+        "track": "B2-03-1-2.mp3",
+        "trackSha256": "b80c91369205268ca52dd22c5919c4faad3dce313bf83ace16a121ee3b8405d1",
+        "driveFileId": "1cbXWn1w2xhf5JN4kSfpcaQJLpLUJDm44"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L03-1-13-E01": {
       "bookId": 2,
@@ -47151,6 +47251,60 @@
         "source": "card"
       }
     },
+    "B2L04-1-27-E01": {
+      "bookId": 2,
+      "lessonId": 4,
+      "partId": 1,
+      "sourceCardId": "B2L04-1-27",
+      "traditional": "這種水果很酸，我不喜歡吃。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 11,
+        "syllableCount": 11,
+        "track": "B2-04-1-2.mp3",
+        "trackSha256": "a955a8c22d5bd458e2d5c2d9dd0fc44538bd45aa52db52a99313d6fbf729281f",
+        "driveFileId": "1-OUDY0-lus8mJS8jMNPcTcpAoclFkOMg"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
+    "B2L04-1-28-E01": {
+      "bookId": 2,
+      "lessonId": 4,
+      "partId": 1,
+      "sourceCardId": "B2L04-1-28",
+      "traditional": "這碗湯太鹹了，我不想喝。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 10,
+        "syllableCount": 10,
+        "track": "B2-04-1-2.mp3",
+        "trackSha256": "a955a8c22d5bd458e2d5c2d9dd0fc44538bd45aa52db52a99313d6fbf729281f",
+        "driveFileId": "1-OUDY0-lus8mJS8jMNPcTcpAoclFkOMg"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
+    "B2L04-1-29-E01": {
+      "bookId": 2,
+      "lessonId": 4,
+      "partId": 1,
+      "sourceCardId": "B2L04-1-29",
+      "traditional": "這種藥很苦，弟弟不想吃。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 10,
+        "syllableCount": 10,
+        "track": "B2-04-1-2.mp3",
+        "trackSha256": "a955a8c22d5bd458e2d5c2d9dd0fc44538bd45aa52db52a99313d6fbf729281f",
+        "driveFileId": "1-OUDY0-lus8mJS8jMNPcTcpAoclFkOMg"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L04-1-34-E01": {
       "bookId": 2,
       "lessonId": 4,
@@ -47357,6 +47511,24 @@
         "driveFileId": "1oh0ByOpGhFAR3vGRS0htZqVjbIgBuCie",
         "source": "card"
       }
+    },
+    "B2L04-2-20-E01": {
+      "bookId": 2,
+      "lessonId": 4,
+      "partId": 2,
+      "sourceCardId": "B2L04-2-20",
+      "traditional": "我已經吃飽了，謝謝！",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 8,
+        "syllableCount": 8,
+        "track": "B2-04-2-2.mp3",
+        "trackSha256": "8118d3a1b25b7fdd66b832cf72f6472e65a7f5c8b2a489105fb2bdf6bb60b6de",
+        "driveFileId": "1oh0ByOpGhFAR3vGRS0htZqVjbIgBuCie"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L04-2-24-E01": {
       "bookId": 2,
@@ -48071,6 +48243,24 @@
         "source": "dialogue"
       }
     },
+    "B2L05-2-21-E01": {
+      "bookId": 2,
+      "lessonId": 5,
+      "partId": 2,
+      "sourceCardId": "B2L05-2-21",
+      "traditional": "這種餅又香又好吃。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 8,
+        "syllableCount": 8,
+        "track": "B2-05-2-2.mp3",
+        "trackSha256": "69393e9384a5922ef19f14b8870627fded234598a790b01e817acc2049d9a60c",
+        "driveFileId": "1Icj3BMBveh8aDTP_hJucxBrMdJZctYGZ"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L05-2-23-E01": {
       "bookId": 2,
       "lessonId": 5,
@@ -48668,6 +48858,24 @@
         "driveFileId": "1mknIuNkSEwugS2Sg6fz7GSZ8JS8Bcp4f",
         "source": "card"
       }
+    },
+    "B2L07-1-21-E01": {
+      "bookId": 2,
+      "lessonId": 7,
+      "partId": 1,
+      "sourceCardId": "B2L07-1-21",
+      "traditional": "這張椅子是鐵做的。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 8,
+        "syllableCount": 8,
+        "track": "B2-07-1-2.mp3",
+        "trackSha256": "86150abc9d3bd0f95585e19294399911a558eaec63de70bb7fb5bfde89ac1c1e",
+        "driveFileId": "1mknIuNkSEwugS2Sg6fz7GSZ8JS8Bcp4f"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L07-1-22-E01": {
       "bookId": 2,
@@ -49267,6 +49475,24 @@
         "source": "dialogue"
       }
     },
+    "B2L08-1-05-E01": {
+      "bookId": 2,
+      "lessonId": 8,
+      "partId": 1,
+      "sourceCardId": "B2L08-1-05",
+      "traditional": "我買了一盒巧克力，要送給老師。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 13,
+        "syllableCount": 13,
+        "track": "B2-08-1-2.mp3",
+        "trackSha256": "52ea723a7ee3ee77ad97323844447a0bb9bfe3df8354fbe52dadb874d2b1ffbb",
+        "driveFileId": "1m3ASHrHYlWt0mbzr-4c_nLClgh_pgOGC"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L08-1-06-E01": {
       "bookId": 2,
       "lessonId": 8,
@@ -49335,6 +49561,24 @@
         "driveFileId": "14SM716zcbmPwhkgDIVOigyaqM4Z-nr6t",
         "source": "dialogue"
       }
+    },
+    "B2L08-1-10-E01": {
+      "bookId": 2,
+      "lessonId": 8,
+      "partId": 1,
+      "sourceCardId": "B2L08-1-10",
+      "traditional": "這些娃娃好可愛，我想把它們都帶回家。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 16,
+        "syllableCount": 16,
+        "track": "B2-08-1-2.mp3",
+        "trackSha256": "52ea723a7ee3ee77ad97323844447a0bb9bfe3df8354fbe52dadb874d2b1ffbb",
+        "driveFileId": "1m3ASHrHYlWt0mbzr-4c_nLClgh_pgOGC"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L08-1-15-E01": {
       "bookId": 2,
@@ -49980,6 +50224,24 @@
         "source": "dialogue"
       }
     },
+    "B2L09-1-01-E01": {
+      "bookId": 2,
+      "lessonId": 9,
+      "partId": 1,
+      "sourceCardId": "B2L09-1-01",
+      "traditional": "教室的牆上有一個鐘。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 9,
+        "syllableCount": 9,
+        "track": "B2-09-1-2.mp3",
+        "trackSha256": "b4d7a5eee18691b984f8088b784866bf4ab9f6e412a969928476b879cee92317",
+        "driveFileId": "1jqXHjrZGX8QMKbu-j_Y9qsqkvnJCBdMh"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L09-1-02-E01": {
       "bookId": 2,
       "lessonId": 9,
@@ -50601,6 +50863,24 @@
         "source": "dialogue"
       }
     },
+    "B2L10-1-40-E01": {
+      "bookId": 2,
+      "lessonId": 10,
+      "partId": 1,
+      "sourceCardId": "B2L10-1-40",
+      "traditional": "電影七點開始，現在出門還來得及。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 14,
+        "syllableCount": 14,
+        "track": "B2-10-1-2.mp3",
+        "trackSha256": "ced8ff922cffc326692cdd0bd3ac77864401b752745f8b358367e66f2737b2a3",
+        "driveFileId": "1Eqx-YwP3JzPUIsZnsuteaIKSKrKYR0Gn"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L10-1-43-E01": {
       "bookId": 2,
       "lessonId": 10,
@@ -51083,6 +51363,24 @@
         "driveFileId": "1ZU3UsKDS6E7MiMXNGtv-Si7cOHklYeLO",
         "source": "dialogue"
       }
+    },
+    "B2L11-1-27-E01": {
+      "bookId": 2,
+      "lessonId": 11,
+      "partId": 1,
+      "sourceCardId": "B2L11-1-27",
+      "traditional": "你看出來了嗎？這兩張照片不一樣。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 14,
+        "syllableCount": 14,
+        "track": "B2-11-1-2.mp3",
+        "trackSha256": "8716deab63c52ef90a943e531a757d5f949cf484c623cec82b08332e1e0f7b5a",
+        "driveFileId": "1Vc7X32D1okNHLKHxVmHrhHMPFeW-3qsz"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L11-1-28-E01": {
       "bookId": 2,
@@ -51797,6 +52095,42 @@
         "source": "dialogue"
       }
     },
+    "B2L12-2-23-E01": {
+      "bookId": 2,
+      "lessonId": 12,
+      "partId": 2,
+      "sourceCardId": "B2L12-2-23",
+      "traditional": "他寫了一封自我推薦的信給那家公司。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 16,
+        "syllableCount": 16,
+        "track": "B2-12-2-2.mp3",
+        "trackSha256": "d9157898fef5ccdd24d393ec87c2393d8005a0c4e6479ddf3f22fe2f5d9b3c3a",
+        "driveFileId": "1lSaOv4DAmL71oGfKbEkW7H7sCPPrBelC"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
+    "B2L12-2-24-E01": {
+      "bookId": 2,
+      "lessonId": 12,
+      "partId": 2,
+      "sourceCardId": "B2L12-2-24",
+      "traditional": "寫信給老師，最後要寫「敬上」。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 11,
+        "syllableCount": 11,
+        "track": "B2-12-2-2.mp3",
+        "trackSha256": "d9157898fef5ccdd24d393ec87c2393d8005a0c4e6479ddf3f22fe2f5d9b3c3a",
+        "driveFileId": "1lSaOv4DAmL71oGfKbEkW7H7sCPPrBelC"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L13-1-01-E01": {
       "bookId": 2,
       "lessonId": 13,
@@ -52003,6 +52337,24 @@
         "driveFileId": "1olbbEsjoOveCZem4K0oU5ZCipu85PLw5",
         "source": "card"
       }
+    },
+    "B2L13-1-23-E01": {
+      "bookId": 2,
+      "lessonId": 13,
+      "partId": 1,
+      "sourceCardId": "B2L13-1-23",
+      "traditional": "我們辦公室有一台傳真機。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 11,
+        "syllableCount": 11,
+        "track": "B2-13-1-2.mp3",
+        "trackSha256": "4c4f7b23b67521f043650e5750157eae2aa704eef55a59d29f0a2bcc17f69c1e",
+        "driveFileId": "1olbbEsjoOveCZem4K0oU5ZCipu85PLw5"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L13-1-25-E01": {
       "bookId": 2,
@@ -52211,6 +52563,24 @@
         "source": "dialogue"
       }
     },
+    "B2L13-2-24-E01": {
+      "bookId": 2,
+      "lessonId": 13,
+      "partId": 2,
+      "sourceCardId": "B2L13-2-24",
+      "traditional": "這家店賣很多種3C產品。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 9,
+        "syllableCount": 9,
+        "track": "B2-13-2-2.mp3",
+        "trackSha256": "c9f12d9c27ba1728ca338fce85029860a4e35365386909d770c2ec9160660a30",
+        "driveFileId": "14os3vHds8Ec2GOMJrnz6XiRg_GH3Szn1"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L14-1-07-E01": {
       "bookId": 2,
       "lessonId": 14,
@@ -52279,6 +52649,24 @@
         "driveFileId": "17DyLJWdooww5q4jhN5Twar_X9CbfIvVm",
         "source": "dialogue"
       }
+    },
+    "B2L14-1-12-E01": {
+      "bookId": 2,
+      "lessonId": 14,
+      "partId": 1,
+      "sourceCardId": "B2L14-1-12",
+      "traditional": "過年的時候，我們都會去爺爺家拜年。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 15,
+        "syllableCount": 15,
+        "track": "B2-14-1-2.mp3",
+        "trackSha256": "ff652d7517d5ed12934dae49565fee174e8f4a5f70824ab6752f03c15f07abe8",
+        "driveFileId": "18wS41O_JVM3beH_jIgv6ZXnWvY9E0Cw8"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L14-1-33-E01": {
       "bookId": 2,
@@ -52694,6 +53082,42 @@
         "source": "dialogue"
       }
     },
+    "B2L16-1-21-E01": {
+      "bookId": 2,
+      "lessonId": 16,
+      "partId": 1,
+      "sourceCardId": "B2L16-1-21",
+      "traditional": "她去過歐洲，可是還沒去過美洲。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 13,
+        "syllableCount": 13,
+        "track": "B2-16-1-2.mp3",
+        "trackSha256": "49b50687631f40064cc675397589db41df085e265b96c8276a6151d7940be72d",
+        "driveFileId": "1LmGBW-6fyELOinjIuhdZqqOW4w6ohaUB"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
+    "B2L16-1-22-E01": {
+      "bookId": 2,
+      "lessonId": 16,
+      "partId": 1,
+      "sourceCardId": "B2L16-1-22",
+      "traditional": "他想去大洋洲旅行，看看那裡的海。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 14,
+        "syllableCount": 14,
+        "track": "B2-16-1-2.mp3",
+        "trackSha256": "49b50687631f40064cc675397589db41df085e265b96c8276a6151d7940be72d",
+        "driveFileId": "1LmGBW-6fyELOinjIuhdZqqOW4w6ohaUB"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
     "B2L16-1-26-E01": {
       "bookId": 2,
       "lessonId": 16,
@@ -52785,6 +53209,42 @@
         "driveFileId": "1nLV9Rg45jO1UVJINBjuFtASvdLyOnbQe",
         "source": "dialogue"
       }
+    },
+    "B2L16-2-04-E01": {
+      "bookId": 2,
+      "lessonId": 16,
+      "partId": 2,
+      "sourceCardId": "B2L16-2-04",
+      "traditional": "宿舍在學校的西北邊。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 9,
+        "syllableCount": 9,
+        "track": "B2-16-2-2.mp3",
+        "trackSha256": "81fb68d8fc40027a22b83fbca3fd07b794ff727a145332f1ae9083739b491da5",
+        "driveFileId": "1EreJjCS3xpAMFmXAj_Q4U66jz9EHXJjk"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
+    },
+    "B2L16-2-06-E01": {
+      "bookId": 2,
+      "lessonId": 16,
+      "partId": 2,
+      "sourceCardId": "B2L16-2-06",
+      "traditional": "從這裡往西南走，就到車站了。",
+      "audio": null,
+      "alignment": {
+        "score": 0.0,
+        "pinyinSource": "authored",
+        "alignedSyllables": 12,
+        "syllableCount": 12,
+        "track": "B2-16-2-2.mp3",
+        "trackSha256": "81fb68d8fc40027a22b83fbca3fd07b794ff727a145332f1ae9083739b491da5",
+        "driveFileId": "1EreJjCS3xpAMFmXAj_Q4U66jz9EHXJjk"
+      },
+      "issue": "written for this card: the book has no sentence with the word"
     },
     "B2L16-2-07-E01": {
       "bookId": 2,
