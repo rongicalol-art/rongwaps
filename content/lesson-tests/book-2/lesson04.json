@@ -80,46 +80,46 @@
               "id": "b2l04-picture-tofu-2-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "穿綠色衣服的男生看起來怎麼樣？",
-                "simplified": "穿绿色衣服的男生看起来怎么样？",
-                "pinyin": "Chuān lǜsè yīfu de nánshēng kànqǐlái zěnmeyàng?",
-                "english": "How does the boy in green look?"
+                "traditional": "戴眼鏡的女生在做什麼？",
+                "simplified": "戴眼镜的女生在做什么？",
+                "pinyin": "Dài yǎnjìng de nǚshēng zài zuò shénme?",
+                "english": "What is the girl with glasses doing?"
               },
               "choices": [
                 {
-                  "traditional": "他好像想請朋友吃臭豆腐。",
-                  "simplified": "他好像想请朋友吃臭豆腐。",
-                  "pinyin": "Tā hǎoxiàng xiǎng qǐng péngyǒu chī chòu dòufǔ.",
-                  "english": "He seems to want to treat his friends to stinky tofu.",
+                  "traditional": "她在炸臭豆腐。",
+                  "simplified": "她在炸臭豆腐。",
+                  "pinyin": "Tā zài zhà chòu dòufǔ.",
+                  "english": "She is frying stinky tofu.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "他好像不敢吃臭豆腐。",
-                  "simplified": "他好像不敢吃臭豆腐。",
-                  "pinyin": "Tā hǎoxiàng bù gǎn chī chòu dòufǔ.",
-                  "english": "He doesn't seem to dare to eat the stinky tofu.",
+                  "traditional": "她把臭豆腐拿給朋友。",
+                  "simplified": "她把臭豆腐拿给朋友。",
+                  "pinyin": "Tā bǎ chòu dòufǔ ná gěi péngyǒu.",
+                  "english": "She is handing the stinky tofu to her friends.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "他好像很想試試臭豆腐。",
-                  "simplified": "他好像很想试试臭豆腐。",
-                  "pinyin": "Tā hǎoxiàng hěn xiǎng shìshi chòu dòufǔ.",
-                  "english": "He seems keen to try the stinky tofu.",
+                  "traditional": "她在吃臭豆腐。",
+                  "simplified": "她在吃臭豆腐。",
+                  "pinyin": "Tā zài chī chòu dòufǔ.",
+                  "english": "She is eating stinky tofu.",
                   "speaker": "N"
                 }
               ],
               "key": 1,
-              "why": "The boy in green leans back with both hands up, so he doesn't seem to dare eat it (不敢吃). The boy in blue is the one leaning in as if he wants to try it, and the girl with glasses is the one holding out the tray.",
+              "why": "The girl with glasses holds the tray of tofu out toward her friends (拿給朋友). The tofu is already fried, and nobody in the picture is eating yet.",
               "focus": {
-                "zh": "不敢吃",
-                "en": "doesn't dare to eat"
+                "zh": "拿給朋友",
+                "en": "hand to her friends"
               },
               "lesson": 4,
               "wordIds": [
-                "B2L01-1-19",
+                "B1L14-2-16",
                 "B2L04-1-34",
-                "B2L04-1-33",
-                "B1L04-2-12"
+                "B2L04-1-14",
+                "B1L10-2-10"
               ]
             }
           ]
@@ -136,69 +136,55 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "我的手機呢？我的袋子裡也沒有，是不是放在剛剛那家飲料店了？",
-              "simplified": "我的手机呢？我的袋子里也没有，是不是放在刚刚那家饮料店了？",
-              "pinyin": "Wǒ de shǒujī ne? Wǒ de dàizi lǐ yě méiyǒu, shì bú shì fàng zài gānggāng nà jiā yǐnliào diàn le?",
-              "english": "Where's my phone? It's not in my bag either. Did I leave it at that drink shop just now?"
+              "traditional": "你聞，好香啊！一定有人在炸雞排。是前面那家店，還是捷運站出口那家？",
+              "simplified": "你闻，好香啊！一定有人在炸鸡排。是前面那家店，还是捷运站出口那家？",
+              "pinyin": "Nǐ wén, hǎo xiāng a! Yídìng yǒu rén zài zhà jīpái. Shì qiánmiàn nà jiā diàn, háishì jiéyùn zhàn chūkǒu nà jiā?",
+              "english": "Smell that, it smells so good! Someone must be frying chicken cutlets. Is it the shop in front of us, or the one at the MRT exit?"
             },
             {
               "speaker": "M",
-              "traditional": "不會吧？我們在雞排店排隊的時候，妳還用手機照相呢！",
-              "simplified": "不会吧？我们在鸡排店排队的时候，你还用手机照相呢！",
-              "pinyin": "Bú huì ba? Wǒmen zài jīpái diàn páiduì de shíhòu, nǐ hái yòng shǒujī zhàoxiàng ne!",
-              "english": "I don't think so. When we were queuing at the chicken cutlet stand, you were still taking photos with it!"
-            },
-            {
-              "speaker": "F",
-              "traditional": "那一定是在雞排店忘了拿，我們快回去找找。",
-              "simplified": "那一定是在鸡排店忘了拿，我们快回去找找。",
-              "pinyin": "Nà yídìng shì zài jīpái diàn wàng le ná, wǒmen kuài huíqù zhǎozhao.",
-              "english": "Then I must have left it at the chicken cutlet stand. Let's hurry back and look."
-            },
-            {
-              "speaker": "M",
-              "traditional": "不用回去了。妳付錢的時候，把手機拿給我了。妳看，就在我的袋子裡。",
-              "simplified": "不用回去了。你付钱的时候，把手机拿给我了。你看，就在我的袋子里。",
-              "pinyin": "Búyòng huíqù le. Nǐ fù qián de shíhòu, bǎ shǒujī ná gěi wǒ le. Nǐ kàn, jiù zài wǒ de dàizi lǐ.",
-              "english": "No need to go back. When you paid, you handed your phone to me. Look, it's right here in my bag."
+              "traditional": "都不是。前面那家賣滷肉飯，出口那家賣豆花。妳看，雞排店就在妳後面！",
+              "simplified": "都不是。前面那家卖卤肉饭，出口那家卖豆花。你看，鸡排店就在你后面！",
+              "pinyin": "Dōu bú shì. Qiánmiàn nà jiā mài lǔròu fàn, chūkǒu nà jiā mài dòuhuā. Nǐ kàn, jīpái diàn jiù zài nǐ hòumiàn!",
+              "english": "Neither. The one in front sells braised pork rice, and the one at the exit sells tofu pudding. Look, the chicken cutlet shop is right behind you!"
             }
           ],
-          "answerLine": 3,
+          "answerLine": 1,
           "questions": [
             {
               "id": "b2l04-dialogue-right-there-1-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "女的手機在哪裡？",
-                "simplified": "女的手机在哪里？",
-                "pinyin": "Nǚ de shǒujī zài nǎlǐ?",
-                "english": "Where is the woman's phone?"
+                "traditional": "男的是什麼意思？",
+                "simplified": "男的是什么意思？",
+                "pinyin": "Nán de shì shénme yìsi?",
+                "english": "What does the man mean?"
               },
               "choices": [
                 {
-                  "traditional": "在男的袋子裡。",
-                  "simplified": "在男的袋子里。",
-                  "pinyin": "Zài nán de dàizi lǐ.",
-                  "english": "In the man's bag.",
+                  "traditional": "雞排店離他們很近。",
+                  "simplified": "鸡排店离他们很近。",
+                  "pinyin": "Jīpái diàn lí tāmen hěn jìn.",
+                  "english": "The chicken cutlet shop is very close to them.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "在女的袋子裡。",
-                  "simplified": "在女的袋子里。",
-                  "pinyin": "Zài nǚ de dàizi lǐ.",
-                  "english": "In the woman's bag.",
+                  "traditional": "前面那家店賣雞排。",
+                  "simplified": "前面那家店卖鸡排。",
+                  "pinyin": "Qiánmiàn nà jiā diàn mài jīpái.",
+                  "english": "The shop in front sells chicken cutlets.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "在雞排店裡。",
-                  "simplified": "在鸡排店里。",
-                  "pinyin": "Zài jīpái diàn lǐ.",
-                  "english": "At the chicken cutlet stand.",
+                  "traditional": "雞排店在捷運站出口。",
+                  "simplified": "鸡排店在捷运站出口。",
+                  "pinyin": "Jīpái diàn zài jiéyùn zhàn chūkǒu.",
+                  "english": "The chicken cutlet shop is at the MRT exit.",
                   "speaker": "N"
                 }
               ],
               "key": 0,
-              "why": "就在我的袋子裡: she handed him the phone when she paid, so it is right there in his bag. Her own bag is the first place she looked, and the two shops were only her guesses.",
+              "why": "就在妳後面: the shop is right there behind her, so it is very close. The one in front sells braised pork rice and the one at the MRT exit sells tofu pudding; those two were only her guesses (都不是).",
               "focus": {
                 "zh": "就在……",
                 "en": "right there in …"
@@ -206,9 +192,9 @@
               "lesson": 4,
               "wordIds": [
                 "B2L04-1-07",
-                "B2L02-2-03",
-                "B1L06-2-10",
-                "B2L04-1-15"
+                "B2L04-1-15",
+                "B2L04-1-04",
+                "B1L16-1-07"
               ],
               "grammarIds": [
                 "B2L04-G01-P99"
@@ -222,17 +208,17 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "先生，請問網路上很多人推薦的那家蚵仔煎在哪裡？在廟的旁邊嗎？",
-              "simplified": "先生，请问网路上很多人推荐的那家蚵仔煎在哪里？在庙的旁边吗？",
-              "pinyin": "Xiānshēng, qǐngwèn wǎnglù shàng hěn duō rén tuījiàn de nà jiā ézǐjiān zài nǎlǐ? Zài miào de pángbiān ma?",
-              "english": "Excuse me, sir, where is the oyster omelet place that lots of people recommend online? Is it next to the temple?"
+              "traditional": "請問王老闆在嗎？我朋友推薦我來廟旁邊這家店，吃他做的蚵仔煎。",
+              "simplified": "请问王老板在吗？我朋友推荐我来庙旁边这家店，吃他做的蚵仔煎。",
+              "pinyin": "Qǐngwèn Wáng lǎobǎn zài ma? Wǒ péngyǒu tuījiàn wǒ lái miào pángbiān zhè jiā diàn, chī tā zuò de ézǐjiān.",
+              "english": "Excuse me, is Mr. Wang, the owner, here? My friend recommended that I come to this shop next to the temple and have his oyster omelet."
             },
             {
               "speaker": "M",
-              "traditional": "廟旁邊那家是賣滷肉飯的。網路上推薦的，就是我們這家啊！",
-              "simplified": "庙旁边那家是卖卤肉饭的。网路上推荐的，就是我们这家啊！",
-              "pinyin": "Miào pángbiān nà jiā shì mài lǔròu fàn de. Wǎnglù shàng tuījiàn de, jiù shì wǒmen zhè jiā a!",
-              "english": "The one next to the temple sells braised pork rice. The one recommended online is this one, ours!"
+              "traditional": "我就是！可是今天的蚵仔煎都賣完了，妳要不要試試我做的滷肉飯？",
+              "simplified": "我就是！可是今天的蚵仔煎都卖完了，你要不要试试我做的卤肉饭？",
+              "pinyin": "Wǒ jiù shì! Kěshì jīntiān de ézǐjiān dōu mài wán le, nǐ yào bú yào shìshi wǒ zuò de lǔròu fàn?",
+              "english": "That's me! But today's oyster omelets are all sold out. Would you like to try my braised pork rice?"
             }
           ],
           "answerLine": 1,
@@ -248,39 +234,40 @@
               },
               "choices": [
                 {
-                  "traditional": "那家蚵仔煎在廟的旁邊。",
-                  "simplified": "那家蚵仔煎在庙的旁边。",
-                  "pinyin": "Nà jiā ézǐjiān zài miào de pángbiān.",
-                  "english": "The oyster omelet place is next to the temple.",
+                  "traditional": "王老闆今天不在店裡。",
+                  "simplified": "王老板今天不在店里。",
+                  "pinyin": "Wáng lǎobǎn jīntiān bú zài diàn lǐ.",
+                  "english": "Mr. Wang is not in the shop today.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "那家蚵仔煎就是他的店。",
-                  "simplified": "那家蚵仔煎就是他的店。",
-                  "pinyin": "Nà jiā ézǐjiān jiù shì tā de diàn.",
-                  "english": "The oyster omelet place is his own shop.",
+                  "traditional": "女的要找的人是他。",
+                  "simplified": "女的要找的人是他。",
+                  "pinyin": "Nǚ de yào zhǎo de rén shì tā.",
+                  "english": "He is the person the woman is looking for.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "他推薦女的吃滷肉飯。",
-                  "simplified": "他推荐女的吃卤肉饭。",
-                  "pinyin": "Tā tuījiàn nǚ de chī lǔròu fàn.",
-                  "english": "He recommends braised pork rice to the woman.",
+                  "traditional": "今天還有蚵仔煎可以吃。",
+                  "simplified": "今天还有蚵仔煎可以吃。",
+                  "pinyin": "Jīntiān hái yǒu ézǐjiān kěyǐ chī.",
+                  "english": "There are still oyster omelets to eat today.",
                   "speaker": "N"
                 }
               ],
               "key": 1,
-              "why": "就是我們這家: the shop she is looking for is his own, right where she is standing. The shop by the temple sells braised pork rice, but he only says what it sells; he doesn't recommend it.",
+              "why": "我就是: the owner she asks for is the man she is talking to. So the owner is in the shop, and it is the oyster omelets that are gone (都賣完了); he offers braised pork rice instead.",
               "focus": {
-                "zh": "就是我們這家",
-                "en": "it's this very shop"
+                "zh": "我就是",
+                "en": "that's me"
               },
               "lesson": 4,
               "wordIds": [
                 "B2L04-1-07",
                 "B2L04-1-25",
                 "B2L04-1-35",
-                "B2L04-2-26"
+                "B2L04-2-26",
+                "B2L04-1-33"
               ],
               "grammarIds": [
                 "B2L04-G01-P99"
@@ -380,31 +367,31 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "你來台灣半年了，大家說的話，你都聽得懂嗎？",
-              "simplified": "你来台湾半年了，大家说的话，你都听得懂吗？",
-              "pinyin": "Nǐ lái Táiwān bàn nián le, dàjiā shuō de huà, nǐ dōu tīng de dǒng ma?",
-              "english": "You've been in Taiwan for half a year. Can you understand what everyone says?"
+              "traditional": "夜市的招牌，你都看得懂嗎？",
+              "simplified": "夜市的招牌，你都看得懂吗？",
+              "pinyin": "Yèshì de zhāopái, nǐ dōu kàn de dǒng ma?",
+              "english": "Can you read all the signs at the night market?"
             },
             {
               "speaker": "M",
-              "traditional": "跟室友聊天沒問題。上課的時候，老師說得很慢，我也都聽得懂。",
-              "simplified": "跟室友聊天没问题。上课的时候，老师说得很慢，我也都听得懂。",
-              "pinyin": "Gēn shìyǒu liáotiān méi wèntí. Shàngkè de shíhòu, lǎoshī shuō de hěn màn, wǒ yě dōu tīng de dǒng.",
-              "english": "Chatting with my roommate is no problem. In class the teacher speaks slowly, so I understand everything there too."
+              "traditional": "一般的小吃都看得懂，比如說臭豆腐、滷肉飯。可是有的我還是看不懂。",
+              "simplified": "一般的小吃都看得懂，比如说臭豆腐、卤肉饭。可是有的我还是看不懂。",
+              "pinyin": "Yìbān de xiǎochī dōu kàn de dǒng, bǐrú shuō chòu dòufǔ, lǔròu fàn. Kěshì yǒude wǒ háishì kàn bù dǒng.",
+              "english": "I can read the ordinary snacks, for example stinky tofu and braised pork rice. But there are some I still can't read."
             },
             {
               "speaker": "F",
-              "traditional": "那在夜市買東西呢？",
-              "simplified": "那在夜市买东西呢？",
-              "pinyin": "Nà zài yèshì mǎi dōngxi ne?",
-              "english": "And shopping at the night market?"
+              "traditional": "看不懂的時候怎麼辦？請老闆介紹嗎？",
+              "simplified": "看不懂的时候怎么办？请老板介绍吗？",
+              "pinyin": "Kàn bù dǒng de shíhòu zěnme bàn? Qǐng lǎobǎn jièshào ma?",
+              "english": "What do you do when you can't? Ask the owner to tell you about it?"
             },
             {
               "speaker": "M",
-              "traditional": "在夜市，老闆說得很快，我常常聽不懂。",
-              "simplified": "在夜市，老板说得很快，我常常听不懂。",
-              "pinyin": "Zài yèshì, lǎobǎn shuō de hěn kuài, wǒ chángcháng tīng bù dǒng.",
-              "english": "At the night market the vendors talk fast, and I often can't follow."
+              "traditional": "老闆太忙了。我就看別人吃什麼，再跟老闆說我也要一份。",
+              "simplified": "老板太忙了。我就看别人吃什么，再跟老板说我也要一份。",
+              "pinyin": "Lǎobǎn tài máng le. Wǒ jiù kàn biérén chī shénme, zài gēn lǎobǎn shuō wǒ yě yào yí fèn.",
+              "english": "The owners are too busy. I just look at what other people are eating, and then tell the owner I'd like one too."
             }
           ],
           "answerLine": 3,
@@ -413,46 +400,46 @@
               "id": "b2l04-dialogue-understand-2-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "男的覺得什麼時候聽中文最難？",
-                "simplified": "男的觉得什么时候听中文最难？",
-                "pinyin": "Nán de juéde shénme shíhòu tīng Zhōngwén zuì nán?",
-                "english": "When does the man find listening to Chinese hardest?"
+                "traditional": "看不懂招牌的時候，男的怎麼點小吃？",
+                "simplified": "看不懂招牌的时候，男的怎么点小吃？",
+                "pinyin": "Kàn bù dǒng zhāopái de shíhòu, nán de zěnme diǎn xiǎochī?",
+                "english": "How does the man order when he can't read the sign?"
               },
               "choices": [
                 {
-                  "traditional": "跟室友聊天的時候。",
-                  "simplified": "跟室友聊天的时候。",
-                  "pinyin": "Gēn shìyǒu liáotiān de shíhòu.",
-                  "english": "When chatting with his roommate.",
+                  "traditional": "請老闆給他介紹。",
+                  "simplified": "请老板给他介绍。",
+                  "pinyin": "Qǐng lǎobǎn gěi tā jièshào.",
+                  "english": "He asks the owner to tell him about it.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "在教室上課的時候。",
-                  "simplified": "在教室上课的时候。",
-                  "pinyin": "Zài jiàoshì shàngkè de shíhòu.",
-                  "english": "In class.",
+                  "traditional": "只點臭豆腐跟滷肉飯。",
+                  "simplified": "只点臭豆腐跟卤肉饭。",
+                  "pinyin": "Zhǐ diǎn chòu dòufǔ gēn lǔròu fàn.",
+                  "english": "He only orders stinky tofu and braised pork rice.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "在夜市買東西的時候。",
-                  "simplified": "在夜市买东西的时候。",
-                  "pinyin": "Zài yèshì mǎi dōngxi de shíhòu.",
-                  "english": "When shopping at the night market.",
+                  "traditional": "跟別人點一樣的東西。",
+                  "simplified": "跟别人点一样的东西。",
+                  "pinyin": "Gēn biérén diǎn yíyàng de dōngxi.",
+                  "english": "He orders the same thing as other people.",
                   "speaker": "N"
                 }
               ],
               "key": 2,
-              "why": "在夜市……我常常聽不懂: the night market is where he often can't follow. His roommate is no problem, and in class the teacher speaks slowly, so he understands everything there (都聽得懂).",
+              "why": "看別人吃什麼，再跟老闆說我也要一份: he gets the same as someone else. Asking the owner is the woman's idea, but they are too busy; stinky tofu and braised pork rice are the signs he can read.",
               "focus": {
-                "zh": "聽得懂／聽不懂",
-                "en": "can / can't understand (by ear)"
+                "zh": "看得懂／看不懂",
+                "en": "can / can't read it"
               },
               "lesson": 4,
               "wordIds": [
                 "B1L09-1-03",
-                "B2L03-2-01",
-                "B1L16-3-10",
-                "B1L09-2-03"
+                "B2L04-1-11",
+                "B2L04-2-02",
+                "B2L04-2-25"
               ],
               "grammarIds": [
                 "B2L04-G03-P101"
@@ -552,10 +539,10 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "這家豆花要排隊，我們去對面那家吧！那邊人很少。",
-              "simplified": "这家豆花要排队，我们去对面那家吧！那边人很少。",
-              "pinyin": "Zhè jiā dòuhuā yào páiduì, wǒmen qù duìmiàn nà jiā ba! Nàbiān rén hěn shǎo.",
-              "english": "There's a queue for the tofu pudding here. Let's go to the one across the street! It's not busy."
+              "traditional": "這家豆花店擠得不得了，還要排隊，我們去對面那家吧！那邊人很少。",
+              "simplified": "这家豆花店挤得不得了，还要排队，我们去对面那家吧！那边人很少。",
+              "pinyin": "Zhè jiā dòuhuā diàn jǐ de bùdéliǎo, hái yào páiduì, wǒmen qù duìmiàn nà jiā ba! Nàbiān rén hěn shǎo.",
+              "english": "This tofu pudding shop is packed, and we'd have to queue. Let's go to the one across the street! There are very few people over there."
             },
             {
               "speaker": "F",
@@ -630,34 +617,34 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "聽說這個夜市的芒果冰很有名，妳吃過了嗎？",
-              "simplified": "听说这个夜市的芒果冰很有名，你吃过了吗？",
-              "pinyin": "Tīngshuō zhège yèshì de mángguǒ bīng hěn yǒumíng, nǐ chī guò le ma?",
-              "english": "I hear the mango ice at this night market is famous. Have you had it?"
+              "traditional": "妳昨天去百貨公司逛街，裙子買到了嗎？",
+              "simplified": "你昨天去百货公司逛街，裙子买到了吗？",
+              "pinyin": "Nǐ zuótiān qù bǎihuò gōngsī guàngjiē, qúnzi mǎi dào le ma?",
+              "english": "You went shopping at the department store yesterday. Did you manage to get a skirt?"
             },
             {
               "speaker": "F",
-              "traditional": "還沒。上個週末去了，可是人太多，我排了半個小時還沒買到，就走了。",
-              "simplified": "还没。上个周末去了，可是人太多，我排了半个小时还没买到，就走了。",
-              "pinyin": "Hái méi. Shàng ge zhōumò qù le, kěshì rén tài duō, wǒ pái le bàn ge xiǎoshí hái méi mǎi dào, jiù zǒu le.",
-              "english": "Not yet. I went last weekend, but there were too many people. After queuing half an hour I still hadn't got one, so I left."
+              "traditional": "那裡的裙子都太貴了。後來我去逛夜市，看到一條很喜歡的。",
+              "simplified": "那里的裙子都太贵了。后来我去逛夜市，看到一条很喜欢的。",
+              "pinyin": "Nàlǐ de qúnzi dōu tài guì le. Hòulái wǒ qù guàng yèshì, kàndào yì tiáo hěn xǐhuān de.",
+              "english": "The skirts there were all too expensive. Later I went round the night market and saw one I really liked."
             },
             {
               "speaker": "M",
-              "traditional": "那今天晚上我們早一點去，六點就去排隊，怎麼樣？",
-              "simplified": "那今天晚上我们早一点去，六点就去排队，怎么样？",
-              "pinyin": "Nà jīntiān wǎnshàng wǒmen zǎo yìdiǎn qù, liù diǎn jiù qù páiduì, zěnmeyàng?",
-              "english": "Then let's go early tonight and start queuing at six. How about it?"
+              "traditional": "夜市的應該比較便宜吧？妳有沒有跟老闆殺價？",
+              "simplified": "夜市的应该比较便宜吧？你有没有跟老板杀价？",
+              "pinyin": "Yèshì de yīnggāi bǐjiào piányí ba? Nǐ yǒu méiyǒu gēn lǎobǎn shājià?",
+              "english": "The ones at the night market should be cheaper, right? Did you haggle with the owner?"
             },
             {
               "speaker": "F",
-              "traditional": "好啊！可是今天是星期一，那家店休息，我們明天再去吧。",
-              "simplified": "好啊！可是今天是星期一，那家店休息，我们明天再去吧。",
-              "pinyin": "Hǎo a! Kěshì jīntiān shì xīngqíyī, nà jiā diàn xiūxí, wǒmen míngtiān zài qù ba.",
-              "english": "Sure! But today is Monday and that shop is closed. Let's go tomorrow."
+              "traditional": "有啊！本來要六百塊，後來老闆便宜我一百塊，我就買了。",
+              "simplified": "有啊！本来要六百块，后来老板便宜我一百块，我就买了。",
+              "pinyin": "Yǒu a! Běnlái yào liùbǎi kuài, hòulái lǎobǎn piányí wǒ yì bǎi kuài, wǒ jiù mǎi le.",
+              "english": "I did! It was six hundred at first, then the owner gave me a hundred off, so I bought it."
             }
           ],
-          "answerLine": 1,
+          "answerLine": 3,
           "printed": true,
           "plays": 1,
           "questions": [
@@ -665,52 +652,53 @@
               "id": "b2l04-long-get-1-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "女的上個週末去買芒果冰，怎麼了？",
-                "simplified": "女的上个周末去买芒果冰，怎么了？",
-                "pinyin": "Nǚ de shàng ge zhōumò qù mǎi mángguǒ bīng, zěnme le?",
-                "english": "What happened when the woman went to buy mango ice last weekend?"
+                "traditional": "女的在哪裡買到裙子？花了多少錢？",
+                "simplified": "女的在哪里买到裙子？花了多少钱？",
+                "pinyin": "Nǚ de zài nǎlǐ mǎi dào qúnzi? Huā le duōshǎo qián?",
+                "english": "Where did the woman get her skirt, and how much did she spend?"
               },
               "choices": [
                 {
-                  "traditional": "她排隊排了一個小時",
-                  "simplified": "她排队排了一个小时",
-                  "pinyin": "Tā páiduì pái le yí ge xiǎoshí.",
-                  "english": "She queued for an hour.",
+                  "traditional": "在百貨公司，五百塊",
+                  "simplified": "在百货公司，五百块",
+                  "pinyin": "Zài bǎihuò gōngsī, wǔbǎi kuài.",
+                  "english": "At the department store, 500 dollars.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "那天那家店休息",
-                  "simplified": "那天那家店休息",
-                  "pinyin": "Nà tiān nà jiā diàn xiūxí.",
-                  "english": "The shop was closed that day.",
+                  "traditional": "在夜市，六百塊",
+                  "simplified": "在夜市，六百块",
+                  "pinyin": "Zài yèshì, liùbǎi kuài.",
+                  "english": "At the night market, 600 dollars.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "她六點就去排隊了",
-                  "simplified": "她六点就去排队了",
-                  "pinyin": "Tā liù diǎn jiù qù páiduì le.",
-                  "english": "She started queuing at six.",
+                  "traditional": "在百貨公司，六百塊",
+                  "simplified": "在百货公司，六百块",
+                  "pinyin": "Zài bǎihuò gōngsī, liùbǎi kuài.",
+                  "english": "At the department store, 600 dollars.",
                   "speaker": "N"
                 },
                 {
-                  "traditional": "她沒有吃到芒果冰",
-                  "simplified": "她没有吃到芒果冰",
-                  "pinyin": "Tā méiyǒu chī dào mángguǒ bīng.",
-                  "english": "She didn't get to eat any mango ice.",
+                  "traditional": "在夜市，五百塊",
+                  "simplified": "在夜市，五百块",
+                  "pinyin": "Zài yèshì, wǔbǎi kuài.",
+                  "english": "At the night market, 500 dollars.",
                   "speaker": "N"
                 }
               ],
               "key": 3,
-              "why": "排了半個小時還沒買到，就走了: after half an hour she still hadn't got any, so she left without eating it. She queued half an hour, not an hour; six o'clock is tonight's plan; the shop closes on Mondays, not that weekend.",
+              "why": "She found nothing she could buy at the department store (都太貴了) and got the skirt at the night market. Six hundred was the price before she haggled (殺價); the owner took off a hundred, so she paid 500.",
               "focus": {
-                "zh": "還沒買到",
-                "en": "still hadn't managed to buy"
+                "zh": "買到了",
+                "en": "managed to buy"
               },
               "lesson": 4,
               "wordIds": [
-                "B2L04-2-31",
-                "B1L13-2-02",
-                "B1L12-2-11"
+                "B1L08-1-01",
+                "B2L04-1-09",
+                "B2L04-2-09",
+                "B1L16-3-10"
               ],
               "grammarIds": [
                 "B2L04-G02-P100"
@@ -724,17 +712,17 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "明天晚上我們在捷運站二號出口見面吧，那裡離夜市最近。",
-              "simplified": "明天晚上我们在捷运站二号出口见面吧，那里离夜市最近。",
-              "pinyin": "Míngtiān wǎnshàng wǒmen zài jiéyùn zhàn èr hào chūkǒu jiànmiàn ba, nàlǐ lí yèshì zuì jìn.",
-              "english": "Let's meet at Exit 2 of the MRT station tomorrow evening. It's the closest to the night market."
+              "traditional": "明天晚上去逛夜市，我們在捷運站二號出口見面吧，那裡離夜市最近。",
+              "simplified": "明天晚上去逛夜市，我们在捷运站二号出口见面吧，那里离夜市最近。",
+              "pinyin": "Míngtiān wǎnshàng qù guàng yèshì, wǒmen zài jiéyùn zhàn èr hào chūkǒu jiànmiàn ba, nàlǐ lí yèshì zuì jìn.",
+              "english": "Let's meet at Exit 2 of the MRT station when we go to the night market tomorrow evening. It's the closest to the market."
             },
             {
               "speaker": "F",
-              "traditional": "二號出口人太多了。上次我們約在那裡，你找了二十分鐘才找到我，你忘了嗎？",
-              "simplified": "二号出口人太多了。上次我们约在那里，你找了二十分钟才找到我，你忘了吗？",
-              "pinyin": "Èr hào chūkǒu rén tài duō le. Shàng cì wǒmen yuē zài nàlǐ, nǐ zhǎo le èrshí fēnzhōng cái zhǎo dào wǒ, nǐ wàng le ma?",
-              "english": "Exit 2 is too crowded. Last time we met there, it took you twenty minutes to find me. Have you forgotten?"
+              "traditional": "二號出口人太多了。上次我們約在那裡，你找了大概二十分鐘才找到我，你忘了嗎？",
+              "simplified": "二号出口人太多了。上次我们约在那里，你找了大概二十分钟才找到我，你忘了吗？",
+              "pinyin": "Èr hào chūkǒu rén tài duō le. Shàngcì wǒmen yuē zài nàlǐ, nǐ zhǎo le dàgài èrshí fēnzhōng cái zhǎo dào wǒ, nǐ wàng le ma?",
+              "english": "Exit 2 is too crowded. Last time we arranged to meet there, it took you about twenty minutes to find me. Have you forgotten?"
             },
             {
               "speaker": "M",
@@ -766,17 +754,17 @@
               },
               "choices": [
                 {
-                  "traditional": "男的很久才找到女的",
-                  "simplified": "男的很久才找到女的",
-                  "pinyin": "Nán de hěn jiǔ cái zhǎo dào nǚ de.",
-                  "english": "It took the man a long time to find the woman.",
-                  "speaker": "N"
-                },
-                {
                   "traditional": "男的一直沒找到女的",
                   "simplified": "男的一直没找到女的",
                   "pinyin": "Nán de yìzhí méi zhǎo dào nǚ de.",
                   "english": "The man never found the woman.",
+                  "speaker": "N"
+                },
+                {
+                  "traditional": "男的找女的找了很久",
+                  "simplified": "男的找女的找了很久",
+                  "pinyin": "Nán de zhǎo nǚ de zhǎo le hěn jiǔ.",
+                  "english": "The man spent a long time looking for the woman.",
                   "speaker": "N"
                 },
                 {
@@ -794,8 +782,8 @@
                   "speaker": "N"
                 }
               ],
-              "key": 0,
-              "why": "你找了二十分鐘才找到我: he did find her, but only after twenty minutes. She wasn't late, and Exit 1 is the meeting place for next time.",
+              "key": 1,
+              "why": "你找了大概二十分鐘才找到我: he did find her, but only after about twenty minutes. She wasn't late, and Exit 1 is the meeting place for next time.",
               "focus": {
                 "zh": "才找到",
                 "en": "only found after a while"
@@ -832,10 +820,10 @@
             },
             {
               "speaker": "F",
-              "traditional": "那家一個人要一千多塊，你吃得起嗎？",
-              "simplified": "那家一个人要一千多块，你吃得起吗？",
-              "pinyin": "Nà jiā yí ge rén yào yì qiān duō kuài, nǐ chī de qǐ ma?",
-              "english": "That place costs over a thousand per person. Can you afford it?"
+              "traditional": "那家一個人要一千多塊，我們是學生，怎麼吃得起？",
+              "simplified": "那家一个人要一千多块，我们是学生，怎么吃得起？",
+              "pinyin": "Nà jiā yí ge rén yào yì qiān duō kuài, wǒmen shì xuéshēng, zěnme chī de qǐ?",
+              "english": "It's over a thousand dollars each there. We're students. How could we afford it?"
             },
             {
               "speaker": "M",
@@ -846,10 +834,10 @@
             },
             {
               "speaker": "F",
-              "traditional": "那也不用花那麼多錢。我們去夜市吧，夜市的小吃一個人兩百塊就吃得飽了。",
-              "simplified": "那也不用花那么多钱。我们去夜市吧，夜市的小吃一个人两百块就吃得饱了。",
-              "pinyin": "Nà yě búyòng huā nàme duō qián. Wǒmen qù yèshì ba, yèshì de xiǎochī yí ge rén liǎng bǎi kuài jiù chī de bǎo le.",
-              "english": "Still, there's no need to spend that much. Let's go to the night market. Two hundred a person there is enough to fill up on snacks."
+              "traditional": "那也不用花那麼多錢。其實我比較想逛夜市，那裡的小吃一個人兩百塊就吃得飽了。",
+              "simplified": "那也不用花那么多钱。其实我比较想逛夜市，那里的小吃一个人两百块就吃得饱了。",
+              "pinyin": "Nà yě búyòng huā nàme duō qián. Qíshí wǒ bǐjiào xiǎng guàng yèshì, nàlǐ de xiǎochī yí ge rén liǎng bǎi kuài jiù chī de bǎo le.",
+              "english": "Still, there's no need to spend that much. Actually, I'd rather go round the night market. With the snacks there, two hundred dollars each is enough to fill us up."
             }
           ],
           "answerLine": 2,
@@ -874,9 +862,9 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "男的還有錢可以用",
-                  "simplified": "男的还有钱可以用",
-                  "pinyin": "Nán de hái yǒu qián kěyǐ yòng.",
+                  "traditional": "男的還有錢可以花",
+                  "simplified": "男的还有钱可以花",
+                  "pinyin": "Nán de hái yǒu qián kěyǐ huā.",
                   "english": "The man still has money to spend.",
                   "speaker": "N"
                 },
@@ -928,10 +916,10 @@
             },
             {
               "speaker": "M",
-              "traditional": "價錢跟以前一樣，一杯一百五十塊。可是這個月的房租加上電費，我的錢快用完了。",
-              "simplified": "价钱跟以前一样，一杯一百五十块。可是这个月的房租加上电费，我的钱快用完了。",
-              "pinyin": "Jiàqián gēn yǐqián yíyàng, yì bēi yì bǎi wǔshí kuài. Kěshì zhège yuè de fángzū jiāshàng diànfèi, wǒ de qián kuài yòng wán le.",
-              "english": "The price is the same as before, a hundred and fifty a cup. But with this month's rent plus the electricity bill, my money is almost gone."
+              "traditional": "價錢跟以前一樣，一杯一百五十塊。可是這個月付了房租，再加上電費，我的錢快用完了。",
+              "simplified": "价钱跟以前一样，一杯一百五十块。可是这个月付了房租，再加上电费，我的钱快用完了。",
+              "pinyin": "Jiàqián gēn yǐqián yíyàng, yì bēi yì bǎi wǔshí kuài. Kěshì zhège yuè fù le fángzū, zài jiāshàng diànfèi, wǒ de qián kuài yòng wán le.",
+              "english": "The price is the same as before, a hundred and fifty a cup. But this month I've paid the rent, and with the electricity bill on top of that, my money is almost gone."
             },
             {
               "speaker": "F",
@@ -984,15 +972,15 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "那家咖啡廳的房租太貴",
-                  "simplified": "那家咖啡厅的房租太贵",
-                  "pinyin": "Nà jiā kāfēitīng de fángzū tài guì.",
-                  "english": "That café's rent is too high.",
+                  "traditional": "他喝咖啡花了太多錢",
+                  "simplified": "他喝咖啡花了太多钱",
+                  "pinyin": "Tā hē kāfēi huā le tài duō qián.",
+                  "english": "He spent too much money on coffee.",
                   "speaker": "N"
                 }
               ],
               "key": 0,
-              "why": "這個月的房租加上電費，我的錢快用完了……喝不起了: this month's rent and electricity leave him short. The price hasn't changed, the tea is only 也不錯 (not better), and the rent is his own, not the café's.",
+              "why": "這個月付了房租，再加上電費，我的錢快用完了……喝不起了: this month's rent and electricity leave him short. The price hasn't changed, the tea is only 也不錯 (not better), and it was the rent and electricity that used up his money, not coffee.",
               "focus": {
                 "zh": "喝不起",
                 "en": "can't afford to drink"
@@ -1024,17 +1012,17 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "你怎麼一邊走路，一邊看手機？這裡人這麼多，很危險！",
-              "simplified": "你怎么一边走路，一边看手机？这里人这么多，很危险！",
-              "pinyin": "Nǐ zěnme yìbiān zǒulù, yìbiān kàn shǒujī? Zhèlǐ rén zhème duō, hěn wéixiǎn!",
-              "english": "Why are you looking at your phone while you walk? There are so many people here. It's dangerous!"
+              "traditional": "你怎麼一邊走路，一邊看手機？這裡擠得不得了，很危險！",
+              "simplified": "你怎么一边走路，一边看手机？这里挤得不得了，很危险！",
+              "pinyin": "Nǐ zěnme yìbiān zǒulù, yìbiān kàn shǒujī? Zhèlǐ jǐ de bùdéliǎo, hěn wéixiǎn!",
+              "english": "Why are you looking at your phone while you walk? It's incredibly crowded here. It's dangerous!"
             },
             {
               "speaker": "M",
-              "traditional": "我在找朋友說的那家豆花店，他說就在這附近。",
-              "simplified": "我在找朋友说的那家豆花店，他说就在这附近。",
-              "pinyin": "Wǒ zài zhǎo péngyǒu shuō de nà jiā dòuhuā diàn, tā shuō jiù zài zhè fùjìn.",
-              "english": "I'm looking for the tofu pudding shop my friend told me about. He said it's right around here."
+              "traditional": "我在找朋友推薦的那家豆花店，他說就在這附近。",
+              "simplified": "我在找朋友推荐的那家豆花店，他说就在这附近。",
+              "pinyin": "Wǒ zài zhǎo péngyǒu tuījiàn de nà jiā dòuhuā diàn, tā shuō jiù zài zhè fùjìn.",
+              "english": "I'm looking for the tofu pudding shop my friend recommended. He said it's right around here."
             }
           ],
           "answerLine": 1,
@@ -1057,21 +1045,21 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "一邊走路，一邊吃豆花。",
-                  "simplified": "一边走路，一边吃豆花。",
-                  "pinyin": "Yìbiān zǒulù, yìbiān chī dòuhuā.",
-                  "english": "Walking while eating tofu pudding.",
-                  "speaker": "N"
-                },
-                {
                   "traditional": "一邊走路，一邊找店。",
                   "simplified": "一边走路，一边找店。",
                   "pinyin": "Yìbiān zǒulù, yìbiān zhǎo diàn.",
                   "english": "Walking while looking for a shop.",
                   "speaker": "N"
+                },
+                {
+                  "traditional": "一邊走路，一邊吃豆花。",
+                  "simplified": "一边走路，一边吃豆花。",
+                  "pinyin": "Yìbiān zǒulù, yìbiān chī dòuhuā.",
+                  "english": "Walking while eating tofu pudding.",
+                  "speaker": "N"
                 }
               ],
-              "key": 2,
+              "key": 1,
               "why": "He walks and looks at his phone because he is looking for the tofu pudding shop (我在找……豆花店). He isn't on a call, and he hasn't found the tofu pudding yet.",
               "focus": {
                 "zh": "一邊……，一邊……",
@@ -1102,10 +1090,10 @@
             },
             {
               "speaker": "M",
-              "traditional": "又去夜市？這個星期我們已經去了三次了。",
-              "simplified": "又去夜市？这个星期我们已经去了三次了。",
-              "pinyin": "Yòu qù yèshì? Zhège xīngqí wǒmen yǐjīng qù le sān cì le.",
-              "english": "The night market again? We've already been three times this week."
+              "traditional": "又去夜市？這個星期我們已經去了三次了，各種小吃都吃過了。",
+              "simplified": "又去夜市？这个星期我们已经去了三次了，各种小吃都吃过了。",
+              "pinyin": "Yòu qù yèshì? Zhège xīngqí wǒmen yǐjīng qù le sān cì le, gè zhǒng xiǎochī dōu chī guo le.",
+              "english": "The night market again? We've already been three times this week, and we've tried every kind of snack."
             },
             {
               "speaker": "F",
@@ -1195,10 +1183,10 @@
             },
             {
               "speaker": "M",
-              "traditional": "太好了！搬完了，晚上我請妳吃飯。",
-              "simplified": "太好了！搬完了，晚上我请你吃饭。",
-              "pinyin": "Tài hǎo le! Bān wán le, wǎnshàng wǒ qǐng nǐ chīfàn.",
-              "english": "Great! When we're done, I'll take you to dinner in the evening."
+              "traditional": "太好了！搬完了，晚上我請妳去夜市吃小吃。",
+              "simplified": "太好了！搬完了，晚上我请你去夜市吃小吃。",
+              "pinyin": "Tài hǎo le! Bān wán le, wǎnshàng wǒ qǐng nǐ qù yèshì chī xiǎochī.",
+              "english": "Great! When we've finished, I'll treat you to snacks at the night market this evening."
             }
           ],
           "answerLine": 1,
@@ -1221,10 +1209,10 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "替男的搬東西。",
-                  "simplified": "替男的搬东西。",
-                  "pinyin": "Tì nán de bān dōngxi.",
-                  "english": "Move the man's things for him.",
+                  "traditional": "去男的家幫忙。",
+                  "simplified": "去男的家帮忙。",
+                  "pinyin": "Qù nán de jiā bāngmáng.",
+                  "english": "Go to the man's place to help.",
                   "speaker": "N"
                 },
                 {
@@ -1236,7 +1224,7 @@
                 }
               ],
               "key": 1,
-              "why": "下午可以過去替你搬: in the afternoon she goes over and moves his things for him (替 = for). Her class is in the morning, and the dinner is his treat, not hers.",
+              "why": "下午可以過去替你搬: in the afternoon she goes over and moves his things for him (替 = for). Her class is in the morning, and the evening snacks are his treat, not hers.",
               "focus": {
                 "zh": "替你搬",
                 "en": "move things for you"
@@ -1267,10 +1255,10 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "我看了兩間公寓，還不知道要租哪一間。",
-              "simplified": "我看了两间公寓，还不知道要租哪一间。",
-              "pinyin": "Wǒ kàn le liǎng jiān gōngyù, hái bù zhīdào yào zū nǎ yì jiān.",
-              "english": "I've looked at two apartments and still don't know which one to rent."
+              "traditional": "我看了兩間公寓，還不知道要選哪一間。",
+              "simplified": "我看了两间公寓，还不知道要选哪一间。",
+              "pinyin": "Wǒ kàn le liǎng jiān gōngyù, hái bù zhīdào yào xuǎn nǎ yì jiān.",
+              "english": "I've looked at two apartments, and I still don't know which one to choose."
             },
             {
               "speaker": "F",
@@ -1281,10 +1269,10 @@
             },
             {
               "speaker": "M",
-              "traditional": "是很新，可是房租一個月一萬二。公園旁邊那間一個月九千，除了冰箱，還有洗衣機。",
-              "simplified": "是很新，可是房租一个月一万二。公园旁边那间一个月九千，除了冰箱，还有洗衣机。",
-              "pinyin": "Shì hěn xīn, kěshì fángzū yí ge yuè yí wàn èr. Gōngyuán pángbiān nà jiān yí ge yuè jiǔ qiān, chúle bīngxiāng, hái yǒu xǐyījī.",
-              "english": "It is new, but the rent is twelve thousand a month. The one next to the park is nine thousand a month, and besides a fridge it also has a washing machine."
+              "traditional": "是很新，可是房租加上水費、電費，一個月要一萬二。公園旁邊那間加起來九千，除了冰箱，還有洗衣機。",
+              "simplified": "是很新，可是房租加上水费、电费，一个月要一万二。公园旁边那间加起来九千，除了冰箱，还有洗衣机。",
+              "pinyin": "Shì hěn xīn, kěshì fángzū jiāshàng shuǐfèi, diànfèi, yí ge yuè yào yí wàn èr. Gōngyuán pángbiān nà jiān jiā qǐlái jiǔ qiān, chúle bīngxiāng, hái yǒu xǐyījī.",
+              "english": "It is new, but the rent plus water and electricity comes to twelve thousand a month. The one next to the park is nine thousand all together, and besides a fridge it also has a washing machine."
             },
             {
               "speaker": "F",
@@ -1363,10 +1351,10 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "我的功課寫完了，晚上我們去看電影吧！",
-              "simplified": "我的功课写完了，晚上我们去看电影吧！",
-              "pinyin": "Wǒ de gōngkè xiě wán le, wǎnshàng wǒmen qù kàn diànyǐng ba!",
-              "english": "I've finished my homework. Let's go to a movie tonight!"
+              "traditional": "我的功課寫完了，在家好無聊，晚上我們去逛街吧！",
+              "simplified": "我的功课写完了，在家好无聊，晚上我们去逛街吧！",
+              "pinyin": "Wǒ de gōngkè xiě wán le, zài jiā hǎo wúliáo, wǎnshàng wǒmen qù guàngjiē ba!",
+              "english": "I've finished my homework and it's so boring at home. Let's go shopping tonight!"
             },
             {
               "speaker": "F",
@@ -1398,10 +1386,10 @@
               "id": "b2l04-review-long-2-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "他們打算什麼時候去看電影？",
-                "simplified": "他们打算什么时候去看电影？",
-                "pinyin": "Tāmen dǎsuàn shénme shíhòu qù kàn diànyǐng?",
-                "english": "When do they plan to go to the movie?"
+                "traditional": "他們打算什麼時候去逛街？",
+                "simplified": "他们打算什么时候去逛街？",
+                "pinyin": "Tāmen dǎsuàn shénme shíhòu qù guàngjiē?",
+                "english": "When do they plan to go shopping?"
               },
               "choices": [
                 {
@@ -1531,52 +1519,52 @@
           "kind": "reading",
           "format": "message",
           "text": {
-            "traditional": "姐姐：\n我到夜市了。妳要的那條白色裙子賣完了，我就買了一條黑色的。妳說的那雙鞋子，老闆說下星期才有，我下星期再來買。\n妹妹",
-            "simplified": "姐姐：\n我到夜市了。你要的那条白色裙子卖完了，我就买了一条黑色的。你说的那双鞋子，老板说下星期才有，我下星期再来买。\n妹妹",
-            "pinyin": "Jiějie:\nWǒ dào yèshì le. Nǐ yào de nà tiáo báisè qúnzi mài wán le, wǒ jiù mǎi le yì tiáo hēisè de. Nǐ shuō de nà shuāng xiézi, lǎobǎn shuō xià xīngqí cái yǒu, wǒ xià xīngqí zài lái mǎi.\nMèimei",
-            "english": "Big sister,\nI've got to the night market. The white skirt you wanted is sold out, so I bought a black one. The shoes you mentioned won't be in until next week, the owner says; I'll come back for them next week.\nYour little sister"
+            "traditional": "姐姐：\n我現在在夜市。妳要的芒果都賣完了，我就買了一些西瓜，老闆說很甜。妳說的那種很酸的糖，我還沒找到，明天我再去超市看看。\n妹妹",
+            "simplified": "姐姐：\n我现在在夜市。你要的芒果都卖完了，我就买了一些西瓜，老板说很甜。你说的那种很酸的糖，我还没找到，明天我再去超市看看。\n妹妹",
+            "pinyin": "Jiějie:\nWǒ xiànzài zài yèshì. Nǐ yào de mángguǒ dōu mài wán le, wǒ jiù mǎi le yìxiē xīguā, lǎobǎn shuō hěn tián. Nǐ shuō de nà zhǒng hěn suān de táng, wǒ hái méi zhǎo dào, míngtiān wǒ zài qù chāoshì kànkan.\nMèimei",
+            "english": "Big sister,\nI'm at the night market now. The mangoes you wanted are all sold out, so I bought some watermelon; the owner says it's sweet. I haven't found that really sour candy you mentioned yet. I'll go and look in the supermarket tomorrow.\nYour little sister"
           },
           "questions": [
             {
               "id": "b2l04-card-shop-2-q",
               "prompt": {
-                "traditional": "妹妹今天幫姐姐買到了什麼？",
-                "simplified": "妹妹今天帮姐姐买到了什么？",
-                "pinyin": "Mèimei jīntiān bāng jiějie mǎi dào le shénme?",
-                "english": "What did the younger sister manage to buy for her older sister today?"
+                "traditional": "妹妹明天去超市，想買什麼？",
+                "simplified": "妹妹明天去超市，想买什么？",
+                "pinyin": "Mèimei míngtiān qù chāoshì, xiǎng mǎi shénme?",
+                "english": "What does the little sister want to buy at the supermarket tomorrow?"
               },
               "choices": [
                 {
-                  "traditional": "一條黑色的裙子",
-                  "simplified": "一条黑色的裙子",
-                  "pinyin": "Yì tiáo hēisè de qúnzi.",
-                  "english": "A black skirt."
+                  "traditional": "芒果",
+                  "simplified": "芒果",
+                  "pinyin": "Mángguǒ",
+                  "english": "Mangoes"
                 },
                 {
-                  "traditional": "一條白色的裙子",
-                  "simplified": "一条白色的裙子",
-                  "pinyin": "Yì tiáo báisè de qúnzi.",
-                  "english": "A white skirt."
+                  "traditional": "西瓜",
+                  "simplified": "西瓜",
+                  "pinyin": "Xīguā",
+                  "english": "Watermelon"
                 },
                 {
-                  "traditional": "一雙新的鞋子",
-                  "simplified": "一双新的鞋子",
-                  "pinyin": "Yì shuāng xīn de xiézi.",
-                  "english": "A new pair of shoes."
+                  "traditional": "糖",
+                  "simplified": "糖",
+                  "pinyin": "Táng",
+                  "english": "Candy"
                 }
               ],
-              "key": 0,
-              "why": "白色裙子賣完了，我就買了一條黑色的: the white skirt was sold out, so she got a black one. The shoes only come in next week.",
+              "key": 2,
+              "why": "那種很酸的糖，我還沒找到，明天我再去超市看看: she goes to look for the candy she couldn't find. The mangoes were sold out and she bought watermelon instead, both at the night market.",
               "focus": {
-                "zh": "買到了什麼",
-                "en": "what she managed to buy"
+                "zh": "還沒找到",
+                "en": "hasn't found it yet"
               },
               "lesson": 4,
               "wordIds": [
-                "B1L08-1-01",
-                "B1L08-2-07",
-                "B1L04-1-22",
-                "B2L01-1-23"
+                "B2L04-1-18",
+                "B2L04-1-27",
+                "B2L04-2-16",
+                "B2L04-2-18"
               ],
               "grammarIds": [
                 "B2L04-G02-P100"
@@ -1731,45 +1719,46 @@
             {
               "id": "b2l04-scene-market-1-a",
               "prompt": {
-                "traditional": "這家店的芒果冰好吃得＿＿，很多人來買。",
-                "simplified": "这家店的芒果冰好吃得＿＿，很多人来买。"
+                "traditional": "今天晚上，這個夜市＿＿極了！",
+                "simplified": "今天晚上，这个夜市＿＿极了！"
               },
               "choices": [
                 {
-                  "traditional": "不得了",
-                  "simplified": "不得了",
-                  "pinyin": "bùdéliǎo",
-                  "english": "extremely (after 得)"
+                  "traditional": "熱鬧",
+                  "simplified": "热闹",
+                  "pinyin": "rènào",
+                  "english": "lively"
                 },
                 {
-                  "traditional": "極了",
-                  "simplified": "极了",
-                  "pinyin": "jíle",
-                  "english": "extremely (right after the adjective)"
+                  "traditional": "安靜",
+                  "simplified": "安静",
+                  "pinyin": "ānjìng",
+                  "english": "quiet"
                 },
                 {
-                  "traditional": "越來越",
-                  "simplified": "越来越",
-                  "pinyin": "yuè lái yuè",
-                  "english": "more and more"
+                  "traditional": "無聊",
+                  "simplified": "无聊",
+                  "pinyin": "wúliáo",
+                  "english": "boring"
                 }
               ],
               "key": 0,
               "answer": {
-                "traditional": "這家店的芒果冰好吃得不得了，很多人來買。",
-                "simplified": "这家店的芒果冰好吃得不得了，很多人来买。",
-                "pinyin": "Zhè jiā diàn de mángguǒ bīng hǎochī de bùdéliǎo, hěn duō rén lái mǎi.",
-                "english": "This shop's mango ice is incredibly good, and lots of people come to buy it."
+                "traditional": "今天晚上，這個夜市熱鬧極了！",
+                "simplified": "今天晚上，这个夜市热闹极了！",
+                "pinyin": "Jīntiān wǎnshàng, zhège yèshì rènào jíle!",
+                "english": "This night market is extremely lively tonight!"
               },
-              "why": "After 得 only 不得了 fits: 好吃得不得了. 極了 joins the adjective directly (好吃極了, no 得), and 越來越 goes before it (越來越好吃).",
+              "why": "Shoppers walk between the stalls, the lanterns are lit and the owner and his customer are laughing: 熱鬧極了. Nothing in the picture looks quiet or boring.",
               "focus": {
-                "zh": "好吃得不得了",
-                "en": "incredibly tasty"
+                "zh": "熱鬧極了",
+                "en": "extremely lively"
               },
               "lesson": 4,
               "wordIds": [
-                "B2L04-2-06",
-                "B2L04-2-31"
+                "B1L14-1-14",
+                "B2L04-2-34",
+                "B2L04-2-22"
               ],
               "grammarIds": [
                 "B2L04-G04-P108"
@@ -1822,8 +1811,8 @@
             {
               "id": "b2l04-scene-market-1-c",
               "prompt": {
-                "traditional": "很多紅色的＿＿掛在路的上面。",
-                "simplified": "很多红色的＿＿挂在路的上面。"
+                "traditional": "寺廟前面掛著很多紅色的＿＿。",
+                "simplified": "寺庙前面挂着很多红色的＿＿。"
               },
               "choices": [
                 {
@@ -1847,12 +1836,12 @@
               ],
               "key": 2,
               "answer": {
-                "traditional": "很多紅色的燈掛在路的上面。",
-                "simplified": "很多红色的灯挂在路的上面。",
-                "pinyin": "Hěn duō hóngsè de dēng guà zài lù de shàngmiàn.",
-                "english": "Lots of red lanterns hang above the lane."
+                "traditional": "寺廟前面掛著很多紅色的燈。",
+                "simplified": "寺庙前面挂着很多红色的灯。",
+                "pinyin": "Sìmiào qiánmiàn guà zhe hěn duō hóngsè de dēng.",
+                "english": "Lots of red lanterns hang in front of the temple."
               },
-              "why": "Strings of red lanterns hang above the lane: red 燈. No signs or flowers hang over it.",
+              "why": "Strings of red lanterns hang in front of the temple: red 燈. No red signs or flowers hang there.",
               "focus": {
                 "zh": "紅色的燈",
                 "en": "red lights (lanterns)"
@@ -1874,45 +1863,45 @@
             {
               "id": "b2l04-scene-market-2-a",
               "prompt": {
-                "traditional": "老闆的生意好＿＿，一直有人來買。",
-                "simplified": "老板的生意好＿＿，一直有人来买。"
+                "traditional": "這個女生＿＿得不得了。",
+                "simplified": "这个女生＿＿得不得了。"
               },
               "choices": [
                 {
-                  "traditional": "一下",
-                  "simplified": "一下",
-                  "pinyin": "yíxià",
-                  "english": "a bit (briefly)"
+                  "traditional": "累",
+                  "simplified": "累",
+                  "pinyin": "lèi",
+                  "english": "tired"
                 },
                 {
-                  "traditional": "極了",
-                  "simplified": "极了",
-                  "pinyin": "jíle",
-                  "english": "extremely (right after the adjective)"
+                  "traditional": "高興",
+                  "simplified": "高兴",
+                  "pinyin": "gāoxìng",
+                  "english": "happy"
                 },
                 {
-                  "traditional": "越來越",
-                  "simplified": "越来越",
-                  "pinyin": "yuè lái yuè",
-                  "english": "more and more"
+                  "traditional": "無聊",
+                  "simplified": "无聊",
+                  "pinyin": "wúliáo",
+                  "english": "bored"
                 }
               ],
               "key": 1,
               "answer": {
-                "traditional": "老闆的生意好極了，一直有人來買。",
-                "simplified": "老板的生意好极了，一直有人来买。",
-                "pinyin": "Lǎobǎn de shēngyì hǎo jíle, yìzhí yǒu rén lái mǎi.",
-                "english": "The owner's business is excellent; people keep coming to buy."
+                "traditional": "這個女生高興得不得了。",
+                "simplified": "这个女生高兴得不得了。",
+                "pinyin": "Zhège nǚshēng gāoxìng de bùdéliǎo.",
+                "english": "This girl is incredibly happy."
               },
-              "why": "極了 follows the adjective directly: 好極了. 一下 goes after a verb, not an adjective like 好, and 越來越 comes before the adjective (越來越好).",
+              "why": "She has a big smile as she takes the bowl of mango ice: 高興得不得了. She looks neither tired nor bored.",
               "focus": {
-                "zh": "好極了",
-                "en": "extremely good"
+                "zh": "高興得不得了",
+                "en": "incredibly happy"
               },
               "lesson": 4,
               "wordIds": [
-                "B2L04-2-34",
-                "B2L04-2-19"
+                "B1L06-3-15",
+                "B2L04-2-06"
               ],
               "grammarIds": [
                 "B2L04-G04-P108"
@@ -1964,45 +1953,45 @@
             {
               "id": "b2l04-scene-market-2-c",
               "prompt": {
-                "traditional": "這個女生帶著一個＿＿的袋子。",
-                "simplified": "这个女生带着一个＿＿的袋子。"
+                "traditional": "這個夜市就在＿＿前面。",
+                "simplified": "这个夜市就在＿＿前面。"
               },
               "choices": [
                 {
-                  "traditional": "黑色",
-                  "simplified": "黑色",
-                  "pinyin": "hēisè",
-                  "english": "black"
+                  "traditional": "寺廟",
+                  "simplified": "寺庙",
+                  "pinyin": "sìmiào",
+                  "english": "temple"
                 },
                 {
-                  "traditional": "白色",
-                  "simplified": "白色",
-                  "pinyin": "báisè",
-                  "english": "white"
+                  "traditional": "學校",
+                  "simplified": "学校",
+                  "pinyin": "xuéxiào",
+                  "english": "school"
                 },
                 {
-                  "traditional": "紅色",
-                  "simplified": "红色",
-                  "pinyin": "hóngsè",
-                  "english": "red"
+                  "traditional": "車站",
+                  "simplified": "车站",
+                  "pinyin": "chēzhàn",
+                  "english": "station"
                 }
               ],
-              "key": 1,
+              "key": 0,
               "answer": {
-                "traditional": "這個女生帶著一個白色的袋子。",
-                "simplified": "这个女生带着一个白色的袋子。",
-                "pinyin": "Zhège nǚshēng dàizhe yí ge báisè de dàizi.",
-                "english": "The young woman is carrying a white bag."
+                "traditional": "這個夜市就在寺廟前面。",
+                "simplified": "这个夜市就在寺庙前面。",
+                "pinyin": "Zhège yèshì jiù zài sìmiào qiánmiàn.",
+                "english": "This night market is right in front of a temple."
               },
-              "why": "The cloth bag on her shoulder is white. Her skirt is dark, and nothing she has is red.",
+              "why": "The curved, decorated roof right behind the stalls belongs to a temple: 寺廟. There is no school or station in the picture.",
               "focus": {
-                "zh": "白色的袋子",
-                "en": "a white bag"
+                "zh": "寺廟前面",
+                "en": "in front of the temple"
               },
               "lesson": 4,
               "wordIds": [
-                "B1L03-2-17",
-                "B2L02-2-03"
+                "B2L04-2-24",
+                "B2L04-1-07"
               ]
             }
           ]
@@ -2017,10 +2006,10 @@
           "id": "b2l04-paragraph-1",
           "kind": "paragraph-bank",
           "passage": {
-            "traditional": "我剛來台灣的時候，不太{1}吃台灣菜，也不敢吃臭豆腐。後來，我的台灣室友常常帶我去夜市，還{2}我吃各種小吃，所以我{3}喜歡台灣小吃了，現在臭豆腐我也敢吃了。週末的時候，我們也常常一起去{4}，買了很多又好看又便宜的衣服，花的錢也不多。",
-            "simplified": "我刚来台湾的时候，不太{1}吃台湾菜，也不敢吃臭豆腐。后来，我的台湾室友常常带我去夜市，还{2}我吃各种小吃，所以我{3}喜欢台湾小吃了，现在臭豆腐我也敢吃了。周末的时候，我们也常常一起去{4}，买了很多又好看又便宜的衣服，花的钱也不多。",
-            "pinyin": "Wǒ gāng lái Táiwān de shíhòu, bú tài xíguàn chī Táiwān cài, yě bù gǎn chī chòu dòufǔ. Hòulái, wǒ de Táiwān shìyǒu chángcháng dài wǒ qù yèshì, hái tuījiàn wǒ chī gè zhǒng xiǎochī, suǒyǐ wǒ yuè lái yuè xǐhuān Táiwān xiǎochī le, xiànzài chòu dòufǔ wǒ yě gǎn chī le. Zhōumò de shíhòu, wǒmen yě chángcháng yìqǐ qù guàngjiē, mǎi le hěn duō yòu hǎokàn yòu piányí de yīfu, huā de qián yě bù duō.",
-            "english": "When I first came to Taiwan, I wasn't really used to Taiwanese food, and I didn't dare eat stinky tofu. Later my Taiwanese roommate often took me to night markets and recommended all kinds of snacks to me, so I came to like Taiwanese snacks more and more; now I even dare to eat stinky tofu. At weekends we often went shopping together too, and bought lots of clothes that look good and are cheap without spending much."
+            "traditional": "我剛來台灣的時候，不太{1}吃台灣菜，也很討厭臭豆腐的味道。後來，我的台灣室友常常帶我去夜市，還{2}我吃各種小吃，特別是蚵仔煎，所以我{3}喜歡台灣小吃了，現在臭豆腐我也敢吃了。我覺得去夜市不但可以吃喝玩樂，也可以{4}台灣的文化，真的很有意思。",
+            "simplified": "我刚来台湾的时候，不太{1}吃台湾菜，也很讨厌臭豆腐的味道。后来，我的台湾室友常常带我去夜市，还{2}我吃各种小吃，特别是蚵仔煎，所以我{3}喜欢台湾小吃了，现在臭豆腐我也敢吃了。我觉得去夜市不但可以吃喝玩乐，也可以{4}台湾的文化，真的很有意思。",
+            "pinyin": "Wǒ gāng lái Táiwān de shíhòu, bú tài xíguàn chī Táiwān cài, yě hěn tǎoyàn chòu dòufǔ de wèidào. Hòulái, wǒ de Táiwān shìyǒu chángcháng dài wǒ qù yèshì, hái tuījiàn wǒ chī gè zhǒng xiǎochī, tèbié shì ézǐjiān, suǒyǐ wǒ yuè lái yuè xǐhuān Táiwān xiǎochī le, xiànzài chòu dòufǔ wǒ yě gǎn chī le. Wǒ juéde qù yèshì búdàn kěyǐ chīhēwánlè, yě kěyǐ liǎojiě Táiwān de wénhuà, zhēn de hěn yǒu yìsi.",
+            "english": "When I first came to Taiwan, I wasn't really used to Taiwanese food, and I hated the smell of stinky tofu. Later my Taiwanese roommate often took me to night markets and recommended all kinds of snacks to me, especially oyster omelets, so I came to like Taiwanese snacks more and more; now I even dare to eat stinky tofu. I think that at a night market you can not only eat, drink and have fun, but also get to understand Taiwan's culture. It's really interesting."
           },
           "bank": [
             {
@@ -2036,16 +2025,16 @@
               "english": "more and more"
             },
             {
-              "traditional": "無聊",
-              "simplified": "无聊",
-              "pinyin": "wúliáo",
-              "english": "boring"
+              "traditional": "忽然",
+              "simplified": "忽然",
+              "pinyin": "hūrán",
+              "english": "suddenly"
             },
             {
-              "traditional": "逛街",
-              "simplified": "逛街",
-              "pinyin": "guàngjiē",
-              "english": "to go shopping"
+              "traditional": "了解",
+              "simplified": "了解",
+              "pinyin": "liǎojiě",
+              "english": "to understand"
             },
             {
               "traditional": "習慣",
@@ -2084,7 +2073,7 @@
             {
               "id": "b2l04-paragraph-1-3",
               "key": 1,
-              "why": "越來越喜歡……了: after many night-market trips the writer likes the snacks more and more; 越來越 goes before the verb.",
+              "why": "越來越喜歡……了: the roommate often took the writer to night markets, so the liking grew little by little. 忽然 (suddenly) could stand before 喜歡 too, but it does not match 常常帶我去.",
               "focus": {
                 "zh": "越來越喜歡",
                 "en": "like more and more"
@@ -2100,14 +2089,15 @@
             {
               "id": "b2l04-paragraph-1-4",
               "key": 3,
-              "why": "一起去逛街: they went shopping together and came back with clothes.",
+              "why": "了解台灣的文化: besides eating and having fun, a night market helps you understand the culture. 推薦 and 習慣 can take an object too, but at a night market you get to know a culture; you don't recommend it.",
               "focus": {
-                "zh": "去逛街",
-                "en": "go shopping"
+                "zh": "了解文化",
+                "en": "understand the culture"
               },
               "lesson": 4,
               "wordIds": [
-                "B2L04-2-09"
+                "B2L04-2-10",
+                "B2L04-2-01"
               ]
             }
           ]
@@ -2116,17 +2106,17 @@
           "id": "b2l04-paragraph-2",
           "kind": "paragraph-bank",
           "passage": {
-            "traditional": "上個星期六晚上，我跟室友去逛夜市。週末的夜市{1}得不得了，買一個雞排要排隊排二十分鐘。我們一邊逛，一邊吃了臭豆腐、蚵仔煎和豆花，最後兩個人都吃{2}了。要回家的時候，{3}下了很大的雨，我們在一家飲料店等了半個小時才回家。雖然回家很晚，可是我們都覺得這個晚上過得很{4}。",
-            "simplified": "上个星期六晚上，我跟室友去逛夜市。周末的夜市{1}得不得了，买一个鸡排要排队排二十分钟。我们一边逛，一边吃了臭豆腐、蚵仔煎和豆花，最后两个人都吃{2}了。要回家的时候，{3}下了很大的雨，我们在一家饮料店等了半个小时才回家。虽然回家很晚，可是我们都觉得这个晚上过得很{4}。",
-            "pinyin": "Shàng ge xīngqíliù wǎnshàng, wǒ gēn shìyǒu qù guàng yèshì. Zhōumò de yèshì jǐ de bùdéliǎo, mǎi yí ge jīpái yào páiduì pái èrshí fēnzhōng. Wǒmen yìbiān guàng, yìbiān chī le chòu dòufǔ, ézǐjiān hé dòuhuā, zuìhòu liǎng ge rén dōu chībǎo le. Yào huí jiā de shíhòu, hūrán xià le hěn dà de yǔ, wǒmen zài yì jiā yǐnliào diàn děng le bàn ge xiǎoshí cái huí jiā. Suīrán huí jiā hěn wǎn, kěshì wǒmen dōu juéde zhège wǎnshàng guò de hěn yúkuài.",
-            "english": "Last Saturday evening my roommate and I went to the night market. Weekend night markets are incredibly crowded: buying a chicken cutlet meant queuing for twenty minutes. As we strolled we ate stinky tofu, oyster omelet and tofu pudding, and in the end we were both full. Just as we were about to go home, it suddenly started pouring, so we waited half an hour in a drink shop before heading home. We got home late, but we both felt we'd had a really enjoyable evening."
+            "traditional": "上個星期六晚上，我跟室友去逛夜市。週末的遊客很多，夜市裡{1}得不得了，買雞排要排隊排二十分鐘。我們一邊逛，一邊吃了雞排、很香的鹹酥雞和芒果冰，最後兩個人都吃{2}了。要回家的時候，忽然下了很大的雨，我們在一家飲料店等了半個小時，沒有事做，有一點{3}。雖然很晚才回家，可是我們都覺得這個晚上過得很{4}。",
+            "simplified": "上个星期六晚上，我跟室友去逛夜市。周末的游客很多，夜市里{1}得不得了，买鸡排要排队排二十分钟。我们一边逛，一边吃了鸡排、很香的咸酥鸡和芒果冰，最后两个人都吃{2}了。要回家的时候，忽然下了很大的雨，我们在一家饮料店等了半个小时，没有事做，有一点{3}。虽然很晚才回家，可是我们都觉得这个晚上过得很{4}。",
+            "pinyin": "Shàng ge xīngqíliù wǎnshàng, wǒ gēn shìyǒu qù guàng yèshì. Zhōumò de yóukè hěn duō, yèshì lǐ jǐ de bùdéliǎo, mǎi jīpái yào páiduì pái èrshí fēnzhōng. Wǒmen yìbiān guàng, yìbiān chī le jīpái, hěn xiāng de xiánsūjī hé mángguǒ bīng, zuìhòu liǎng ge rén dōu chībǎo le. Yào huí jiā de shíhòu, hūrán xià le hěn dà de yǔ, wǒmen zài yì jiā yǐnliào diàn děng le bàn ge xiǎoshí, méiyǒu shì zuò, yǒu yìdiǎn wúliáo. Suīrán hěn wǎn cái huí jiā, kěshì wǒmen dōu juéde zhège wǎnshàng guò de hěn yúkuài.",
+            "english": "Last Saturday evening my roommate and I went to the night market. There are lots of tourists at weekends and it was incredibly crowded: buying a chicken cutlet meant queuing for twenty minutes. As we strolled we ate chicken cutlet, some lovely-smelling popcorn chicken and mango ice, and in the end we were both full. Just as we were about to go home, it suddenly started pouring, so we waited half an hour in a drink shop with nothing to do, which was a bit boring. We got home late, but we both felt we'd had a really enjoyable evening."
           },
           "bank": [
             {
-              "traditional": "忽然",
-              "simplified": "忽然",
-              "pinyin": "hūrán",
-              "english": "suddenly"
+              "traditional": "無聊",
+              "simplified": "无聊",
+              "pinyin": "wúliáo",
+              "english": "bored; boring"
             },
             {
               "traditional": "愉快",
@@ -2135,10 +2125,10 @@
               "english": "pleasant"
             },
             {
-              "traditional": "推薦",
-              "simplified": "推荐",
-              "pinyin": "tuījiàn",
-              "english": "to recommend"
+              "traditional": "安靜",
+              "simplified": "安静",
+              "pinyin": "ānjìng",
+              "english": "quiet"
             },
             {
               "traditional": "擠",
@@ -2150,14 +2140,14 @@
               "traditional": "飽",
               "simplified": "饱",
               "pinyin": "bǎo",
-              "english": "full (after eating)"
+              "english": "full"
             }
           ],
           "questions": [
             {
               "id": "b2l04-paragraph-2-1",
               "key": 3,
-              "why": "擠得不得了: on a weekend night the market is packed, which is why the queue takes twenty minutes.",
+              "why": "擠得不得了: there were lots of tourists and the queue took twenty minutes, so the market was packed. 安靜 and 無聊 can stand before 得不得了 too, but not in a market this full.",
               "focus": {
                 "zh": "擠得不得了",
                 "en": "incredibly crowded"
@@ -2190,20 +2180,20 @@
             {
               "id": "b2l04-paragraph-2-3",
               "key": 0,
-              "why": "忽然下了很大的雨: the rain came suddenly, just as they were leaving.",
+              "why": "沒有事做，有一點無聊: half an hour in a drink shop with nothing to do is boring. 愉快 belongs to the whole evening, after 可是.",
               "focus": {
-                "zh": "忽然",
-                "en": "suddenly"
+                "zh": "有一點無聊",
+                "en": "a bit bored"
               },
               "lesson": 4,
               "wordIds": [
-                "B2L04-1-02"
+                "B2L04-2-22"
               ]
             },
             {
               "id": "b2l04-paragraph-2-4",
               "key": 1,
-              "why": "過得很愉快: 雖然……可是 turns it around: they got home late, but the evening was pleasant.",
+              "why": "過得很愉快: 雖然……可是 turns it around: they got home late, but the evening was pleasant. 無聊 was only the half hour in the drink shop.",
               "focus": {
                 "zh": "過得很愉快",
                 "en": "had a pleasant time"
@@ -2226,10 +2216,10 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "我家在夜市賣蚵仔煎，已經賣了二十年了。以前常常有外國遊客看不懂我們的招牌，不知道我們賣什麼，所以去年我們在招牌上加了英文和日文。來買的日本客人很多，所以我每天早上都學一點日文，現在我的日文越來越好了。可是英文，我還是說得不太好。",
-            "simplified": "我家在夜市卖蚵仔煎，已经卖了二十年了。以前常常有外国游客看不懂我们的招牌，不知道我们卖什么，所以去年我们在招牌上加了英文和日文。来买的日本客人很多，所以我每天早上都学一点日文，现在我的日文越来越好了。可是英文，我还是说得不太好。",
-            "pinyin": "Wǒ jiā zài yèshì mài ézǐjiān, yǐjīng mài le èrshí nián le. Yǐqián chángcháng yǒu wàiguó yóukè kàn bù dǒng wǒmen de zhāopái, bù zhīdào wǒmen mài shénme, suǒyǐ qùnián wǒmen zài zhāopái shàng jiā le Yīngwén hé Rìwén. Lái mǎi de Rìběn kèrén hěn duō, suǒyǐ wǒ měi tiān zǎoshàng dōu xué yìdiǎn Rìwén, xiànzài wǒ de Rìwén yuè lái yuè hǎo le. Kěshì Yīngwén, wǒ háishì shuō de bú tài hǎo.",
-            "english": "My family has sold oyster omelets at the night market for twenty years. Foreign visitors often couldn't read our sign and didn't know what we sell, so last year we added English and Japanese to it. Lots of Japanese customers come, so I study a little Japanese every morning, and now my Japanese keeps getting better. My English, though, is still not very good."
+            "traditional": "我姓張，在夜市賣蚵仔煎，已經賣了二十年了。這幾年，來台灣旅遊的外國人越來越多，可是他們看不懂我們的招牌，所以去年我們在招牌上加了英文和日文。後來很多日本遊客來吃，生意好極了。我每天早上都學一點日文，現在日文說得越來越好了，可是英文還是說得不太好。",
+            "simplified": "我姓张，在夜市卖蚵仔煎，已经卖了二十年了。这几年，来台湾旅游的外国人越来越多，可是他们看不懂我们的招牌，所以去年我们在招牌上加了英文和日文。后来很多日本游客来吃，生意好极了。我每天早上都学一点日文，现在日文说得越来越好了，可是英文还是说得不太好。",
+            "pinyin": "Wǒ xìng Zhāng, zài yèshì mài ézǐjiān, yǐjīng mài le èrshí nián le. Zhè jǐ nián, lái Táiwān lǚyóu de wàiguó rén yuè lái yuè duō, kěshì tāmen kàn bù dǒng wǒmen de zhāopái, suǒyǐ qùnián wǒmen zài zhāopái shàng jiā le Yīngwén hé Rìwén. Hòulái hěn duō Rìběn yóukè lái chī, shēngyì hǎo jíle. Wǒ měi tiān zǎoshàng dōu xué yìdiǎn Rìwén, xiànzài Rìwén shuō de yuè lái yuè hǎo le, kěshì Yīngwén háishì shuō de bú tài hǎo.",
+            "english": "My surname is Zhang, and I've sold oyster omelets at the night market for twenty years. In recent years more and more foreigners have come to Taiwan to travel, but they couldn't read our sign, so last year we added English and Japanese to it. After that lots of Japanese tourists came to eat, and business is extremely good. I study a little Japanese every morning, and now I speak it better and better, but my English is still not very good."
           },
           "questions": [
             {
@@ -2267,7 +2257,7 @@
                 }
               ],
               "key": 0,
-              "why": "現在我的日文越來越好了: the owner's Japanese is better than before. The shop has been selling for twenty years (only the sign changed last year), the English on the sign was added last year, and the owner's English is still not good.",
+              "why": "現在日文說得越來越好了: the owner's Japanese is better than before. The owner has been selling for twenty years (only the sign changed last year), the English on the sign was added last year, and the owner's English is still not good.",
               "focus": {
                 "zh": "越來越好",
                 "en": "better and better"
@@ -2306,32 +2296,32 @@
               },
               "choices": [
                 {
-                  "traditional": "選很甜的",
-                  "simplified": "选很甜的",
-                  "pinyin": "Xuǎn hěn tián de.",
-                  "english": "Very sweet."
+                  "traditional": "半糖，加冰塊",
+                  "simplified": "半糖，加冰块",
+                  "pinyin": "Bàn táng, jiā bīngkuài.",
+                  "english": "Half sugar, with ice"
                 },
                 {
-                  "traditional": "選半糖的",
-                  "simplified": "选半糖的",
-                  "pinyin": "Xuǎn bàn táng de.",
-                  "english": "Half sugar."
+                  "traditional": "半糖，不加冰塊",
+                  "simplified": "半糖，不加冰块",
+                  "pinyin": "Bàn táng, bù jiā bīngkuài.",
+                  "english": "Half sugar, no ice"
                 },
                 {
-                  "traditional": "選無糖的",
-                  "simplified": "选无糖的",
-                  "pinyin": "Xuǎn wú táng de.",
-                  "english": "Sugar-free."
+                  "traditional": "不加糖，不加冰塊",
+                  "simplified": "不加糖，不加冰块",
+                  "pinyin": "Bù jiā táng, bù jiā bīngkuài.",
+                  "english": "No sugar, no ice"
                 },
                 {
-                  "traditional": "請老闆多加冰塊",
-                  "simplified": "请老板多加冰块",
-                  "pinyin": "Qǐng lǎobǎn duō jiā bīngkuài.",
-                  "english": "With extra ice."
+                  "traditional": "不加糖，加冰塊",
+                  "simplified": "不加糖，加冰块",
+                  "pinyin": "Bù jiā táng, jiā bīngkuài.",
+                  "english": "No sugar, with ice"
                 }
               ],
               "key": 2,
-              "why": "我越來越習慣台灣茶的味道，現在都選無糖的了: as the writer got used to the taste, half sugar became sugar-free. Half sugar was the choice at first, lots of sugar is the habit back home, and the writer still takes no ice.",
+              "why": "現在都選無糖的了 and 冰塊我還是不加: now it is sugar-free, and still without ice. Half sugar without ice was the choice at first, before the writer got used to the taste.",
               "focus": {
                 "zh": "越來越習慣",
                 "en": "more and more used to"
@@ -2343,7 +2333,8 @@
                 "B2L04-1-19",
                 "B2L04-1-20",
                 "B2L04-1-18",
-                "B2L04-1-29"
+                "B2L04-1-29",
+                "B2L04-1-24"
               ],
               "grammarIds": [
                 "B2L04-G05-P110"
@@ -2362,10 +2353,10 @@
           "kind": "reading",
           "format": "message",
           "text": {
-            "traditional": "妹妹：\n妳說妳對寺廟文化很有興趣，這個星期六我帶妳去龍山寺參觀，好不好？參觀完了，我們再去旁邊的華西街夜市吃晚飯。我的同學也想跟我們一起吃飯，可是他對寺廟沒有興趣，所以他會在夜市跟我們見面。\n哥哥",
-            "simplified": "妹妹：\n你说你对寺庙文化很有兴趣，这个星期六我带你去龙山寺参观，好不好？参观完了，我们再去旁边的华西街夜市吃晚饭。我的同学也想跟我们一起吃饭，可是他对寺庙没有兴趣，所以他会在夜市跟我们见面。\n哥哥",
-            "pinyin": "Mèimei:\nNǐ shuō nǐ duì sìmiào wénhuà hěn yǒu xìngqù, zhège xīngqíliù wǒ dài nǐ qù Lóngshān Sì cānguān, hǎo bù hǎo? Cānguān wán le, wǒmen zài qù pángbiān de Huáxī Jiē yèshì chī wǎnfàn. Wǒ de tóngxué yě xiǎng gēn wǒmen yìqǐ chīfàn, kěshì tā duì sìmiào méiyǒu xìngqù, suǒyǐ tā huì zài yèshì gēn wǒmen jiànmiàn.\nGēge",
-            "english": "Little sister,\nYou said you're really interested in temple culture, so how about I take you to visit Longshan Temple this Saturday? After the visit we'll have dinner at Huaxi Street Night Market next door. My classmate wants to eat with us too, but he isn't interested in temples, so he'll meet us at the night market.\nYour big brother"
+            "traditional": "妹妹：\n妳說妳對寺廟文化很有興趣，想多了解一點。龍山寺很值得去看看，這個星期六我帶妳去參觀，好不好？參觀完了，我們再去旁邊的華西街夜市吃晚飯。我的同學也想跟我們一起吃飯，可是他對寺廟沒有興趣，所以他會在夜市跟我們見面。\n哥哥",
+            "simplified": "妹妹：\n你说你对寺庙文化很有兴趣，想多了解一点。龙山寺很值得去看看，这个星期六我带你去参观，好不好？参观完了，我们再去旁边的华西街夜市吃晚饭。我的同学也想跟我们一起吃饭，可是他对寺庙没有兴趣，所以他会在夜市跟我们见面。\n哥哥",
+            "pinyin": "Mèimei:\nNǐ shuō nǐ duì sìmiào wénhuà hěn yǒu xìngqù, xiǎng duō liǎojiě yìdiǎn. Lóngshān Sì hěn zhídé qù kànkan, zhège xīngqíliù wǒ dài nǐ qù cānguān, hǎo bù hǎo? Cānguān wán le, wǒmen zài qù pángbiān de Huáxī Jiē yèshì chī wǎnfàn. Wǒ de tóngxué yě xiǎng gēn wǒmen yìqǐ chīfàn, kěshì tā duì sìmiào méiyǒu xìngqù, suǒyǐ tā huì zài yèshì gēn wǒmen jiànmiàn.\nGēge",
+            "english": "Little sister,\nYou said you're really interested in temple culture and want to understand it a bit better. Longshan Temple is well worth seeing, so how about I take you to visit this Saturday? After the visit we'll have dinner at Huaxi Street Night Market next door. My classmate wants to eat with us too, but he isn't interested in temples, so he'll meet us at the night market.\nYour big brother"
           },
           "questions": [
             {
@@ -2427,10 +2418,10 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "我和我室友都喜歡逛夜市，可是我們去夜市想做的事很不一樣。我對夜市的小吃很有興趣，每次去都要試試沒吃過的東西。我室友對吃沒有興趣，她喜歡去買衣服，而且很會殺價，一件衣服常常可以便宜一百塊。",
-            "simplified": "我和我室友都喜欢逛夜市，可是我们去夜市想做的事很不一样。我对夜市的小吃很有兴趣，每次去都要试试没吃过的东西。我室友对吃没有兴趣，她喜欢去买衣服，而且很会杀价，一件衣服常常可以便宜一百块。",
-            "pinyin": "Wǒ hé wǒ shìyǒu dōu xǐhuān guàng yèshì, kěshì wǒmen qù yèshì xiǎng zuò de shì hěn bù yíyàng. Wǒ duì yèshì de xiǎochī hěn yǒu xìngqù, měi cì qù dōu yào shìshi méi chī guò de dōngxi. Wǒ shìyǒu duì chī méiyǒu xìngqù, tā xǐhuān qù mǎi yīfu, érqiě hěn huì shājià, yí jiàn yīfu chángcháng kěyǐ piányí yì bǎi kuài.",
-            "english": "My roommate and I both love going to night markets, but we want to do very different things there. I'm really interested in the snacks and always try something I haven't eaten before. My roommate isn't interested in food. She likes buying clothes, and she's great at haggling: she often gets a hundred dollars off a piece of clothing."
+            "traditional": "我和我室友都喜歡逛華西街夜市，可是我們想做的事很不一樣。我對夜市的小吃很有興趣，特別是沒吃過的，每次去都要試試。我室友對吃沒有興趣，她覺得排隊買小吃很無聊。她喜歡買衣服，而且很會殺價，一件衣服常常可以便宜一百塊。",
+            "simplified": "我和我室友都喜欢逛华西街夜市，可是我们想做的事很不一样。我对夜市的小吃很有兴趣，特别是没吃过的，每次去都要试试。我室友对吃没有兴趣，她觉得排队买小吃很无聊。她喜欢买衣服，而且很会杀价，一件衣服常常可以便宜一百块。",
+            "pinyin": "Wǒ hé wǒ shìyǒu dōu xǐhuān guàng Huáxī Jiē yèshì, kěshì wǒmen xiǎng zuò de shì hěn bù yíyàng. Wǒ duì yèshì de xiǎochī hěn yǒu xìngqù, tèbié shì méi chī guo de, měi cì qù dōu yào shìshi. Wǒ shìyǒu duì chī méiyǒu xìngqù, tā juéde páiduì mǎi xiǎochī hěn wúliáo. Tā xǐhuān mǎi yīfu, érqiě hěn huì shājià, yí jiàn yīfu chángcháng kěyǐ piányí yì bǎi kuài.",
+            "english": "My roommate and I both love going to Huaxi Street Night Market, but we want to do very different things there. I'm really interested in the snacks, especially ones I haven't eaten before, and I try some every time. My roommate isn't interested in food and finds queuing for snacks boring. She likes buying clothes, and she's great at haggling: she often gets a hundred dollars off a piece of clothing."
           },
           "questions": [
             {
@@ -2449,10 +2440,10 @@
                   "english": "Very interested in night-market snacks."
                 },
                 {
-                  "traditional": "每次都要試新的小吃",
-                  "simplified": "每次都要试新的小吃",
-                  "pinyin": "Měi cì dōu yào shì xīn de xiǎochī.",
-                  "english": "Always tries new snacks."
+                  "traditional": "喜歡排隊買小吃",
+                  "simplified": "喜欢排队买小吃",
+                  "pinyin": "Xǐhuān páiduì mǎi xiǎochī.",
+                  "english": "Likes queuing for snacks"
                 },
                 {
                   "traditional": "常常買一百塊的衣服",
@@ -2468,7 +2459,7 @@
                 }
               ],
               "key": 3,
-              "why": "她……很會殺價: the roommate is good at haggling (殺價 = 講價) and often gets a hundred dollars off. The snacks and trying new food are the writer, and the hundred dollars is the discount, not the price.",
+              "why": "她……很會殺價: the roommate is good at haggling (殺價 = 講價) and often gets a hundred dollars off. The one interested in the snacks is the writer, the roommate finds queuing for them boring, and the hundred dollars is the discount, not the price.",
               "focus": {
                 "zh": "對……沒有興趣",
                 "en": "not interested in"
@@ -2498,64 +2489,59 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "我跟姐姐下個月要搬家了。新的公寓離學校很近，走路五分鐘就到了。房間不大，可是看起來很乾淨。房東人很好，除了替我們裝了網路，還送給我們兩張書桌。房租一個月一萬，不包括水費和電費，可是我們都很滿意。",
-            "simplified": "我跟姐姐下个月要搬家了。新的公寓离学校很近，走路五分钟就到了。房间不大，可是看起来很干净。房东人很好，除了替我们装了网路，还送给我们两张书桌。房租一个月一万，不包括水费和电费，可是我们都很满意。",
-            "pinyin": "Wǒ gēn jiějie xià ge yuè yào bānjiā le. Xīn de gōngyù lí xuéxiào hěn jìn, zǒulù wǔ fēnzhōng jiù dào le. Fángjiān bú dà, kěshì kànqǐlái hěn gānjìng. Fángdōng rén hěn hǎo, chúle tì wǒmen zhuāng le wǎnglù, hái sòng gěi wǒmen liǎng zhāng shūzhuō. Fángzū yí ge yuè yí wàn, bù bāokuò shuǐfèi hé diànfèi, kěshì wǒmen dōu hěn mǎnyì.",
-            "english": "My older sister and I are moving next month. The new apartment is close to school, a five-minute walk. The rooms aren't big, but they look clean. The landlord is very nice: besides setting up the internet for us, he also gave us two desks. The rent is ten thousand a month, not including water and electricity, but we're both very happy with it."
+            "traditional": "上個星期天，爸爸忽然說想自己炸臭豆腐。他在網路上找到了做法，就去市場買了臭豆腐回來。爸爸炸的臭豆腐很香，我們都吃得很飽，可是他把廚房弄得很髒，家裡到處都是臭豆腐的味道。晚上，鄰居過來問我們，是不是忘了倒垃圾。媽媽說，下次想吃臭豆腐，還是去夜市買吧。",
+            "simplified": "上个星期天，爸爸忽然说想自己炸臭豆腐。他在网路上找到了做法，就去市场买了臭豆腐回来。爸爸炸的臭豆腐很香，我们都吃得很饱，可是他把厨房弄得很脏，家里到处都是臭豆腐的味道。晚上，邻居过来问我们，是不是忘了倒垃圾。妈妈说，下次想吃臭豆腐，还是去夜市买吧。",
+            "pinyin": "Shàng ge xīngqítiān, bàba hūrán shuō xiǎng zìjǐ zhà chòu dòufǔ. Tā zài wǎnglù shàng zhǎo dào le zuòfǎ, jiù qù shìchǎng mǎi le chòu dòufǔ huílái. Bàba zhà de chòu dòufǔ hěn xiāng, wǒmen dōu chī de hěn bǎo, kěshì tā bǎ chúfáng nòng de hěn zāng, jiā lǐ dàochù dōu shì chòu dòufǔ de wèidào. Wǎnshàng, línjū guòlái wèn wǒmen, shì bú shì wàng le dào lèsè. Māma shuō, xiàcì xiǎng chī chòu dòufǔ, háishì qù yèshì mǎi ba.",
+            "english": "Last Sunday Dad suddenly said he wanted to fry stinky tofu himself. He found out how to make it online, then went to the market and bought some stinky tofu. The tofu Dad fried smelled great and we all ate our fill, but he made the kitchen very dirty, and the smell of stinky tofu was everywhere in the house. In the evening a neighbor came over and asked whether we'd forgotten to take out the garbage. Mom said that next time we want stinky tofu, we'd better buy it at the night market."
           },
           "questions": [
             {
               "id": "b2l04-review-text-1-q",
               "prompt": {
-                "traditional": "下面哪一個是對的？",
-                "simplified": "下面哪一个是对的？",
-                "pinyin": "Xiàmiàn nǎ yí ge shì duì de?",
-                "english": "Which of the following is true?"
+                "traditional": "鄰居為什麼過來？",
+                "simplified": "邻居为什么过来？",
+                "pinyin": "Línjū wèishénme guòlái?",
+                "english": "Why did the neighbor come over?"
               },
               "choices": [
                 {
-                  "traditional": "房租裡有水費和電費",
-                  "simplified": "房租里有水费和电费",
-                  "pinyin": "Fángzū lǐ yǒu shuǐfèi hé diànfèi.",
-                  "english": "The rent includes water and electricity."
+                  "traditional": "他想問臭豆腐的做法",
+                  "simplified": "他想问臭豆腐的做法",
+                  "pinyin": "Tā xiǎng wèn chòu dòufǔ de zuòfǎ.",
+                  "english": "He wanted to ask how to make stinky tofu."
                 },
                 {
-                  "traditional": "房東幫他們裝了網路",
-                  "simplified": "房东帮他们装了网路",
-                  "pinyin": "Fángdōng bāng tāmen zhuāng le wǎnglù.",
-                  "english": "The landlord set up the internet for them."
+                  "traditional": "他看到廚房很髒",
+                  "simplified": "他看到厨房很脏",
+                  "pinyin": "Tā kàndào chúfáng hěn zāng.",
+                  "english": "He saw that the kitchen was dirty."
                 },
                 {
-                  "traditional": "書桌是房東賣給他們的",
-                  "simplified": "书桌是房东卖给他们的",
-                  "pinyin": "Shūzhuō shì fángdōng mài gěi tāmen de.",
-                  "english": "The landlord sold them the desks."
+                  "traditional": "他想吃爸爸炸的臭豆腐",
+                  "simplified": "他想吃爸爸炸的臭豆腐",
+                  "pinyin": "Tā xiǎng chī bàba zhà de chòu dòufǔ.",
+                  "english": "He wanted to eat Dad's fried stinky tofu."
                 },
                 {
-                  "traditional": "房間很大，也很乾淨",
-                  "simplified": "房间很大，也很干净",
-                  "pinyin": "Fángjiān hěn dà, yě hěn gānjìng.",
-                  "english": "The rooms are big and clean."
+                  "traditional": "他聞到了奇怪的味道",
+                  "simplified": "他闻到了奇怪的味道",
+                  "pinyin": "Tā wén dào le qíguài de wèidào.",
+                  "english": "He noticed a strange smell."
                 }
               ],
-              "key": 1,
-              "why": "除了替我們裝了網路，還送給我們兩張書桌: the landlord set up the internet for them (替 = for). The desks are a gift, the rooms are small, and water and electricity are not in the rent.",
+              "key": 3,
+              "why": "是不是忘了倒垃圾: the neighbor asks about garbage because the smell of stinky tofu has spread. Nobody says the neighbor saw the kitchen, and the only one who looked for a recipe was Dad.",
               "focus": {
-                "zh": "替我們裝網路",
-                "en": "set up the internet for us"
+                "zh": "味道、倒垃圾",
+                "en": "smell; take out the garbage"
               },
-              "lesson": 3,
+              "lesson": 2,
               "wordIds": [
-                "B2L03-1-22",
-                "B2L03-1-23",
-                "B2L03-1-03",
-                "B2L03-1-27",
-                "B2L03-1-28",
-                "B2L03-1-10"
-              ],
-              "grammarIds": [
-                "B2L03-G07-P81",
-                "B2L03-G08-P86"
+                "B2L02-2-11",
+                "B2L02-2-16",
+                "B2L02-2-05",
+                "B2L02-2-18",
+                "B2L02-2-13"
               ]
             }
           ]
@@ -2565,10 +2551,10 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "上個星期六中午，我請朋友來我家吃飯。我本來想星期四晚上打掃房間，可是那天我在圖書館念書，念到十點才回家。星期五晚上我又得去餐廳幫忙，所以星期六早上我七點就起來了，先把地掃了，再把桌子擦一擦。朋友到的時候，房間已經很乾淨了。",
-            "simplified": "上个星期六中午，我请朋友来我家吃饭。我本来想星期四晚上打扫房间，可是那天我在图书馆念书，念到十点才回家。星期五晚上我又得去餐厅帮忙，所以星期六早上我七点就起来了，先把地扫了，再把桌子擦一擦。朋友到的时候，房间已经很干净了。",
-            "pinyin": "Shàng ge xīngqíliù zhōngwǔ, wǒ qǐng péngyǒu lái wǒ jiā chīfàn. Wǒ běnlái xiǎng xīngqísì wǎnshàng dǎsǎo fángjiān, kěshì nà tiān wǒ zài túshūguǎn niànshū, niàn dào shí diǎn cái huí jiā. Xīngqíwǔ wǎnshàng wǒ yòu děi qù cāntīng bāngmáng, suǒyǐ xīngqíliù zǎoshàng wǒ qī diǎn jiù qǐlái le, xiān bǎ dì sǎo le, zài bǎ zhuōzi cā yì cā. Péngyǒu dào de shíhòu, fángjiān yǐjīng hěn gānjìng le.",
-            "english": "Last Saturday at noon I had friends over for lunch. I'd meant to clean my room on Thursday evening, but that day I studied at the library and didn't get home until ten. On Friday evening I had to help at the restaurant, so on Saturday I got up at seven, swept the floor and then gave the table a wipe. By the time my friends arrived, the room was already clean."
+            "traditional": "上個星期六中午，我請朋友來我家吃滷肉飯。我本來想星期四晚上打掃房間，可是那天我在圖書館念書，念到十點才回家。星期五晚上，老闆忽然打電話來，我又得去餐廳幫忙，所以星期六早上我七點就起來了，先把地掃了，再把桌子擦一擦。朋友到的時候，房間已經很乾淨了。",
+            "simplified": "上个星期六中午，我请朋友来我家吃卤肉饭。我本来想星期四晚上打扫房间，可是那天我在图书馆念书，念到十点才回家。星期五晚上，老板忽然打电话来，我又得去餐厅帮忙，所以星期六早上我七点就起来了，先把地扫了，再把桌子擦一擦。朋友到的时候，房间已经很干净了。",
+            "pinyin": "Shàng ge xīngqíliù zhōngwǔ, wǒ qǐng péngyǒu lái wǒ jiā chī lǔròu fàn. Wǒ běnlái xiǎng xīngqísì wǎnshàng dǎsǎo fángjiān, kěshì nà tiān wǒ zài túshūguǎn niànshū, niàn dào shí diǎn cái huí jiā. Xīngqíwǔ wǎnshàng, lǎobǎn hūrán dǎ diànhuà lái, wǒ yòu děi qù cāntīng bāngmáng, suǒyǐ xīngqíliù zǎoshàng wǒ qī diǎn jiù qǐlái le, xiān bǎ dì sǎo le, zài bǎ zhuōzi cā yì cā. Péngyǒu dào de shíhòu, fángjiān yǐjīng hěn gānjìng le.",
+            "english": "Last Saturday at noon I had friends over for braised pork rice. I'd meant to clean my room on Thursday evening, but that day I studied at the library and didn't get home until ten. On Friday evening my boss suddenly called and I had to go and help at the restaurant, so on Saturday I got up at seven, swept the floor and then gave the table a wipe. By the time my friends arrived, the room was already clean."
           },
           "questions": [
             {

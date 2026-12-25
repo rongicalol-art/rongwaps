@@ -5,7 +5,8 @@
   "lessonId": 7,
   "band": "A",
   "allowWords": [
-    "太魯閣"
+    "太魯閣",
+    "綠"
   ],
   "slots": [
     {
@@ -24,45 +25,46 @@
               "id": "b2l07-picture-classroom-1-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "戴眼鏡的女生在做什麼？",
-                "simplified": "戴眼镜的女生在做什么？",
-                "pinyin": "Dài yǎnjìng de nǚshēng zài zuò shénme?",
-                "english": "What is the girl with glasses doing?"
+                "traditional": "戴眼鏡的女生可能在說什麼？",
+                "simplified": "戴眼镜的女生可能在说什么？",
+                "pinyin": "Dài yǎnjìng de nǚshēng kěnéng zài shuō shénme?",
+                "english": "What is the girl with glasses probably saying?"
               },
               "choices": [
                 {
-                  "traditional": "她拿著明信片跟朋友說話。",
-                  "simplified": "她拿着明信片跟朋友说话。",
-                  "pinyin": "Tā názhe míngxìnpiàn gēn péngyǒu shuōhuà.",
-                  "english": "She is holding a postcard and talking to her friends.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "你們看，這是那家民宿的網頁。",
+                  "simplified": "你们看，这是那家民宿的网页。",
+                  "pinyin": "Nǐmen kàn, zhè shì nà jiā mínsù de wǎngyè.",
+                  "english": "Look, this is that B&B's web page."
                 },
                 {
-                  "traditional": "她拿著手機跟朋友說話。",
-                  "simplified": "她拿着手机跟朋友说话。",
-                  "pinyin": "Tā názhe shǒujī gēn péngyǒu shuōhuà.",
-                  "english": "She is holding a phone and talking to her friends.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "你們看，這張明信片真美！",
+                  "simplified": "你们看，这张明信片真美！",
+                  "pinyin": "Nǐmen kàn, zhè zhāng míngxìnpiàn zhēn měi!",
+                  "english": "Look, this postcard is so pretty!"
                 },
                 {
-                  "traditional": "她拿著筆跟朋友說話。",
-                  "simplified": "她拿着笔跟朋友说话。",
-                  "pinyin": "Tā názhe bǐ gēn péngyǒu shuōhuà.",
-                  "english": "She is holding a pen and talking to her friends.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "等一下，我把這個日期記下來。",
+                  "simplified": "等一下，我把这个日期记下来。",
+                  "pinyin": "Děng yíxià, wǒ bǎ zhège rìqí jìxiàlái.",
+                  "english": "Wait a moment, let me write this date down."
                 }
               ],
-              "key": 1,
-              "why": "The girl with glasses holds a phone, points at it and talks to the other two (拿著手機跟朋友說話). The postcard lies on the table and the pen lies on the notebook: she holds neither.",
+              "key": 0,
+              "why": "She is holding up her phone and pointing at its screen, so she is showing her friends something online, such as a web page (網頁). The postcard (明信片) lies on the table, and she isn't writing (記) anything: the pen lies on the notebook.",
               "focus": {
-                "zh": "拿著手機",
-                "en": "holding a phone"
+                "zh": "網頁",
+                "en": "web page"
               },
               "lesson": 7,
               "wordIds": [
+                "B2L07-1-22",
                 "B2L07-1-05",
-                "B1L06-2-10",
-                "B1L14-2-16"
+                "B2L07-1-30",
+                "B1L06-2-10"
               ]
             }
           ]
@@ -79,18 +81,18 @@
               "id": "b2l07-picture-classroom-2-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "桌子上的明信片上有什麼？",
-                "simplified": "桌子上的明信片上有什么？",
-                "pinyin": "Zhuōzi shàng de míngxìnpiàn shàng yǒu shénme?",
-                "english": "What is on the postcard on the table?"
+                "traditional": "桌子上有一張美麗的明信片，上面有什麼？",
+                "simplified": "桌子上有一张美丽的明信片，上面有什么？",
+                "pinyin": "Zhuōzi shàng yǒu yì zhāng měilì de míngxìnpiàn, shàngmiàn yǒu shénme?",
+                "english": "There is a beautiful postcard on the table. What's on it?"
               },
               "choices": [
                 {
-                  "traditional": "有海，也有很多人在游泳。",
-                  "simplified": "有海，也有很多人在游泳。",
-                  "pinyin": "Yǒu hǎi, yě yǒu hěn duō rén zài yóuyǒng.",
-                  "english": "The sea, and lots of people swimming.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "有海，也有很多大石頭。",
+                  "simplified": "有海，也有很多大石头。",
+                  "pinyin": "Yǒu hǎi, yě yǒu hěn duō dà shítou.",
+                  "english": "The sea, and lots of big rocks."
                 },
                 {
                   "traditional": "有海，也有一條很長的鐵路。",
@@ -108,7 +110,7 @@
                 }
               ],
               "key": 2,
-              "why": "The postcard on the table shows a blue sea with a beach and high green mountains (有海，也有很高的山). There are no people on the beach and no railway.",
+              "why": "The postcard on the table shows a blue sea with high green mountains beside it (有海，也有很高的山). There are no big rocks (石頭) on the beach and no railway (鐵路).",
               "focus": {
                 "zh": "明信片上有什麼",
                 "en": "what's on the postcard"
@@ -118,6 +120,7 @@
                 "B2L07-1-05",
                 "B1L06-1-09",
                 "B1L06-1-10",
+                "B2L07-1-15",
                 "B2L07-1-20"
               ]
             }
@@ -142,10 +145,10 @@
             },
             {
               "speaker": "F",
-              "traditional": "下了課再去就太晚了，那家店的蛋糕每天中午以前就賣光了。",
-              "simplified": "下了课再去就太晚了，那家店的蛋糕每天中午以前就卖光了。",
-              "pinyin": "Xià le kè zài qù jiù tài wǎn le, nà jiā diàn de dàngāo měitiān zhōngwǔ yǐqián jiù màiguāng le.",
-              "english": "After class will be too late. That shop's cakes are sold out before noon every day."
+              "traditional": "下了課再去就太晚了，那裡的蛋糕一下子就賣光了，中午去就買不到了。",
+              "simplified": "下了课再去就太晚了，那里的蛋糕一下子就卖光了，中午去就买不到了。",
+              "pinyin": "Xià le kè zài qù jiù tài wǎn le, nàlǐ de dàngāo yíxiàzi jiù màiguāng le, zhōngwǔ qù jiù mǎi bú dào le.",
+              "english": "After class will be too late. The cakes there sell out in no time; by noon you can't get any."
             },
             {
               "speaker": "M",
@@ -182,21 +185,22 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "今天中午以前。",
-                  "simplified": "今天中午以前。",
-                  "pinyin": "Jīntiān zhōngwǔ yǐqián.",
-                  "english": "Today before noon.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "今天中午的時候。",
+                  "simplified": "今天中午的时候。",
+                  "pinyin": "Jīntiān zhōngwǔ de shíhòu.",
+                  "english": "At noon today."
                 }
               ],
               "key": 1,
-              "why": "The cakes are all sold (賣光了) before noon, so after class is too late; they will buy cake tomorrow before class. After class is too late on any day, and 'before noon' is when the cakes run out.",
+              "why": "The cakes sell out in no time (一下子就賣光了), so after class is too late. They will leave early tomorrow and buy the cake first, before class. By noon there are none left.",
               "focus": {
                 "zh": "賣光了",
                 "en": "sold out"
               },
               "lesson": 7,
               "wordIds": [
+                "B2L07-1-18",
                 "B2L07-1-19",
                 "B1L03-1-18",
                 "B2L02-2-01"
@@ -213,17 +217,17 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "喂，我到餐廳門口了。你們還在裡面吃飯嗎？",
-              "simplified": "喂，我到餐厅门口了。你们还在里面吃饭吗？",
-              "pinyin": "Wéi, wǒ dào cāntīng ménkǒu le. Nǐmen hái zài lǐmiàn chīfàn ma?",
-              "english": "Hello, I'm at the restaurant entrance. Are you all still eating inside?"
+              "traditional": "喂，我到餐廳門口了。你們訂的位子在哪裡？",
+              "simplified": "喂，我到餐厅门口了。你们订的位子在哪里？",
+              "pinyin": "Wéi, wǒ dào cāntīng ménkǒu le. Nǐmen dìng de wèizi zài nǎlǐ?",
+              "english": "Hello, I'm at the restaurant entrance. Where are the seats you booked?"
             },
             {
               "speaker": "F",
-              "traditional": "你來得太晚了，大家吃完飯就走光了。我在樓下的便利商店等你。",
-              "simplified": "你来得太晚了，大家吃完饭就走光了。我在楼下的便利商店等你。",
-              "pinyin": "Nǐ lái de tài wǎn le, dàjiā chī wán fàn jiù zǒuguāng le. Wǒ zài lóuxià de biànlì shāngdiàn děng nǐ.",
-              "english": "You're too late: everyone left once they'd finished eating. I'm waiting for you at the convenience store downstairs."
+              "traditional": "你來得太晚了！大家都在趕時間，吃完飯就走光了。我在樓下的便利商店等你。",
+              "simplified": "你来得太晚了！大家都在赶时间，吃完饭就走光了。我在楼下的便利商店等你。",
+              "pinyin": "Nǐ lái de tài wǎn le! Dàjiā dōu zài gǎn shíjiān, chī wán fàn jiù zǒuguāng le. Wǒ zài lóuxià de biànlì shāngdiàn děng nǐ.",
+              "english": "You're too late! Everyone was in a hurry, and they all left once they'd finished eating. I'm waiting for you at the convenience store downstairs."
             }
           ],
           "answerLine": 1,
@@ -239,29 +243,29 @@
               },
               "choices": [
                 {
-                  "traditional": "別的人都已經走了。",
-                  "simplified": "别的人都已经走了。",
-                  "pinyin": "Biéde rén dōu yǐjīng zǒu le.",
-                  "english": "Everyone else has already left.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "只有她還在等他。",
+                  "simplified": "只有她还在等他。",
+                  "pinyin": "Zhǐ yǒu tā hái zài děng tā.",
+                  "english": "Only she is still waiting for him."
                 },
                 {
-                  "traditional": "別的人都在門口等他。",
-                  "simplified": "别的人都在门口等他。",
-                  "pinyin": "Biéde rén dōu zài ménkǒu děng tā.",
-                  "english": "Everyone else is waiting for him at the entrance.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "大家都在樓下等他。",
+                  "simplified": "大家都在楼下等他。",
+                  "pinyin": "Dàjiā dōu zài lóuxià děng tā.",
+                  "english": "Everyone is waiting for him downstairs."
                 },
                 {
-                  "traditional": "別的人都還在吃飯。",
-                  "simplified": "别的人都还在吃饭。",
-                  "pinyin": "Biéde rén dōu hái zài chīfàn.",
-                  "english": "Everyone else is still eating.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "大家都還在吃飯。",
+                  "simplified": "大家都还在吃饭。",
+                  "pinyin": "Dàjiā dōu hái zài chīfàn.",
+                  "english": "Everyone is still eating."
                 }
               ],
               "key": 0,
-              "why": "大家……都走光了 means everyone has gone. Only she is still around, and she is waiting at the convenience store downstairs, not at the entrance.",
+              "why": "大家……走光了 means everyone has gone. She is the only one still around, waiting at the convenience store downstairs; the others finished eating and left.",
               "focus": {
                 "zh": "走光了",
                 "en": "all gone (everyone left)"
@@ -269,7 +273,8 @@
               "lesson": 7,
               "wordIds": [
                 "B2L07-1-19",
-                "B1L04-1-12"
+                "B2L07-2-14",
+                "B2L07-1-29"
               ],
               "grammarIds": [
                 "B2L07-G05-P168"
@@ -289,17 +294,17 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "聽說你住的那家民宿離海邊有點遠？",
-              "simplified": "听说你住的那家民宿离海边有点远？",
-              "pinyin": "Tīngshuō nǐ zhù de nà jiā mínsù lí hǎibiān yǒudiǎn yuǎn?",
-              "english": "I hear the B&B you're staying at is a bit far from the beach?"
+              "traditional": "聽說你訂的那家民宿離海邊有點遠？",
+              "simplified": "听说你订的那家民宿离海边有点远？",
+              "pinyin": "Tīngshuō nǐ dìng de nà jiā mínsù lí hǎibiān yǒudiǎn yuǎn?",
+              "english": "I hear the B&B you booked is a bit far from the beach?"
             },
             {
               "speaker": "M",
-              "traditional": "是有點遠，可是民宿有腳踏車可以騎，騎十分鐘就到了，一點都不麻煩。",
-              "simplified": "是有点远，可是民宿有脚踏车可以骑，骑十分钟就到了，一点都不麻烦。",
-              "pinyin": "Shì yǒudiǎn yuǎn, kěshì mínsù yǒu jiǎotàchē kěyǐ qí, qí shí fēnzhōng jiù dào le, yìdiǎn dōu bù máfán.",
-              "english": "It is a bit far, but the B&B has bikes you can ride. It's ten minutes by bike, no trouble at all."
+              "traditional": "是有點遠，可是民宿有免費的腳踏車可以騎，騎十分鐘就到了，一點都不麻煩。",
+              "simplified": "是有点远，可是民宿有免费的脚踏车可以骑，骑十分钟就到了，一点都不麻烦。",
+              "pinyin": "Shì yǒudiǎn yuǎn, kěshì mínsù yǒu miǎnfèi de jiǎotàchē kěyǐ qí, qí shí fēnzhōng jiù dào le, yìdiǎn dōu bù máfán.",
+              "english": "It is a bit far, but the B&B has free bikes you can ride. It's ten minutes by bike, no trouble at all."
             }
           ],
           "answerLine": 1,
@@ -439,18 +444,18 @@
           "kind": "dialogue",
           "lines": [
             {
-              "speaker": "F",
-              "traditional": "現在才四點，你怎麼已經回來了？今天的工作都做完了嗎？",
-              "simplified": "现在才四点，你怎么已经回来了？今天的工作都做完了吗？",
-              "pinyin": "Xiànzài cái sì diǎn, nǐ zěnme yǐjīng huílái le? Jīntiān de gōngzuò dōu zuò wán le ma?",
-              "english": "It's only four o'clock. How come you're back already? Have you finished all of today's work?"
+              "speaker": "M",
+              "traditional": "媽媽，春假我計畫跟同學騎腳踏車去花蓮，可以嗎？",
+              "simplified": "妈妈，春假我计划跟同学骑脚踏车去花莲，可以吗？",
+              "pinyin": "Māma, chūnjià wǒ jìhuà gēn tóngxué qí jiǎotàchē qù Huālián, kěyǐ ma?",
+              "english": "Mom, I'm planning to cycle to Hualien with my classmates over spring break. Is that OK?"
             },
             {
-              "speaker": "M",
-              "traditional": "還沒做完。我頭有點疼，老闆讓我先回家休息，剩下的明天再做。",
-              "simplified": "还没做完。我头有点疼，老板让我先回家休息，剩下的明天再做。",
-              "pinyin": "Hái méi zuò wán. Wǒ tóu yǒudiǎn téng, lǎobǎn ràng wǒ xiān huíjiā xiūxí, shèngxià de míngtiān zài zuò.",
-              "english": "Not yet. I have a bit of a headache, so my boss let me go home and rest. I'll do the rest tomorrow."
+              "speaker": "F",
+              "traditional": "蘇花公路是很美，可是下雨的時候，石頭會掉下來，我不放心。你們坐火車去，我才讓你去。",
+              "simplified": "苏花公路是很美，可是下雨的时候，石头会掉下来，我不放心。你们坐火车去，我才让你去。",
+              "pinyin": "Sūhuā Gōnglù shì hěn měi, kěshì xiàyǔ de shíhòu, shítou huì diàoxiàlai, wǒ bú fàngxīn. Nǐmen zuò huǒchē qù, wǒ cái ràng nǐ qù.",
+              "english": "The Suhua Highway is indeed beautiful, but rocks fall down when it rains, and I'd worry. I'll only let you go if you take the train."
             }
           ],
           "answerLine": 1,
@@ -459,45 +464,46 @@
               "id": "b2l07-dialogue-rang-1-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "男的為什麼這麼早回家？",
-                "simplified": "男的为什么这么早回家？",
-                "pinyin": "Nán de wèishénme zhème zǎo huíjiā?",
-                "english": "Why is the man home so early?"
+                "traditional": "媽媽是什麼意思？",
+                "simplified": "妈妈是什么意思？",
+                "pinyin": "Māma shì shénme yìsi?",
+                "english": "What does the mother mean?"
               },
               "choices": [
                 {
-                  "traditional": "老闆同意他今天先走。",
-                  "simplified": "老板同意他今天先走。",
-                  "pinyin": "Lǎobǎn tóngyì tā jīntiān xiān zǒu.",
-                  "english": "His boss agreed he could leave early today.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "他們不能騎腳踏車去。",
+                  "simplified": "他们不能骑脚踏车去。",
+                  "pinyin": "Tāmen bù néng qí jiǎotàchē qù.",
+                  "english": "They can't go by bike."
                 },
                 {
-                  "traditional": "老闆要他回家做完工作。",
-                  "simplified": "老板要他回家做完工作。",
-                  "pinyin": "Lǎobǎn yào tā huíjiā zuò wán gōngzuò.",
-                  "english": "His boss told him to finish the work at home.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "他們得等雨停了再去。",
+                  "simplified": "他们得等雨停了再去。",
+                  "pinyin": "Tāmen děi děng yǔ tíng le zài qù.",
+                  "english": "They have to wait until the rain stops."
                 },
                 {
-                  "traditional": "明天老闆不要他去上班。",
-                  "simplified": "明天老板不要他去上班。",
-                  "pinyin": "Míngtiān lǎobǎn bú yào tā qù shàngbān.",
-                  "english": "His boss doesn't want him at work tomorrow.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "他們春假不可以去花蓮。",
+                  "simplified": "他们春假不可以去花莲。",
+                  "pinyin": "Tāmen chūnjià bù kěyǐ qù Huālián.",
+                  "english": "They can't go to Hualien over spring break."
                 }
               ],
               "key": 0,
-              "why": "老闆讓我先回家休息: the boss let him leave early to rest because of his headache. The rest of the work waits until tomorrow at work, so he hasn't taken it home, and he isn't off tomorrow.",
+              "why": "你們坐火車去，我才讓你去: she lets him go (讓你去), but only by train, not by bike. The rain is why she finds the road dangerous; it isn't raining now, and she doesn't say no to Hualien.",
               "focus": {
-                "zh": "老闆讓我先回家",
-                "en": "the boss let me go home"
+                "zh": "我才讓你去",
+                "en": "only then will I let you go"
               },
               "lesson": 7,
               "wordIds": [
                 "B2L07-1-12",
-                "B2L03-2-12",
-                "B2L01-1-03"
+                "B2L07-2-20",
+                "B2L07-1-36",
+                "B2L07-1-33"
               ],
               "grammarIds": [
                 "B2L07-G03-P166"
@@ -511,17 +517,17 @@
           "lines": [
             {
               "speaker": "M",
-              "traditional": "我們的行李這麼多，搭公車去火車站太不方便了。要不要請妳朋友開車帶我們去？",
-              "simplified": "我们的行李这么多，搭公车去火车站太不方便了。要不要请你朋友开车带我们去？",
-              "pinyin": "Wǒmen de xínglǐ zhème duō, dā gōngchē qù huǒchē zhàn tài bù fāngbiàn le. Yào bú yào qǐng nǐ péngyǒu kāichē dài wǒmen qù?",
-              "english": "We have so much luggage; taking the bus to the train station is too inconvenient. Shall we ask your friend to drive us?"
+              "traditional": "我們的行李這麼多，明天搭公車去車站趕火車，太不方便了。要不要請妳朋友開車帶我們去？",
+              "simplified": "我们的行李这么多，明天搭公车去车站赶火车，太不方便了。要不要请你朋友开车带我们去？",
+              "pinyin": "Wǒmen de xínglǐ zhème duō, míngtiān dā gōngchē qù chēzhàn gǎn huǒchē, tài bù fāngbiàn le. Yào bú yào qǐng nǐ péngyǒu kāichē dài wǒmen qù?",
+              "english": "We have so much luggage; rushing to the station by bus for our train tomorrow is too inconvenient. Shall we ask your friend to drive us?"
             },
             {
               "speaker": "F",
-              "traditional": "別麻煩她了，我已經讓民宿老闆明天早上開車帶我們去車站了。",
-              "simplified": "别麻烦她了，我已经让民宿老板明天早上开车带我们去车站了。",
-              "pinyin": "Bié máfán tā le, wǒ yǐjīng ràng mínsù lǎobǎn míngtiān zǎoshàng kāichē dài wǒmen qù chēzhàn le.",
-              "english": "Let's not trouble her. I've already asked the B&B owner to drive us to the station tomorrow morning."
+              "traditional": "別麻煩她了。民宿老闆明天也要去車站，他說可以讓我們坐他的車去。他車上的位子很多，你放心吧！",
+              "simplified": "别麻烦她了。民宿老板明天也要去车站，他说可以让我们坐他的车去。他车上的位子很多，你放心吧！",
+              "pinyin": "Bié máfán tā le. Mínsù lǎobǎn míngtiān yě yào qù chēzhàn, tā shuō kěyǐ ràng wǒmen zuò tā de chē qù. Tā chē shàng de wèizi hěn duō, nǐ fàngxīn ba!",
+              "english": "Let's not trouble her. The B&B owner is going to the station tomorrow too, and he says he can let us ride in his car. There are plenty of seats in it, so don't worry!"
             }
           ],
           "answerLine": 1,
@@ -537,32 +543,32 @@
               },
               "choices": [
                 {
-                  "traditional": "坐朋友的車去。",
-                  "simplified": "坐朋友的车去。",
-                  "pinyin": "Zuò péngyǒu de chē qù.",
-                  "english": "They go in her friend's car.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "朋友開車帶他們去。",
+                  "simplified": "朋友开车带他们去。",
+                  "pinyin": "Péngyǒu kāichē dài tāmen qù.",
+                  "english": "Her friend drives them."
                 },
                 {
-                  "traditional": "搭公車去。",
-                  "simplified": "搭公车去。",
-                  "pinyin": "Dā gōngchē qù.",
-                  "english": "They take the bus.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "他們自己搭公車去。",
+                  "simplified": "他们自己搭公车去。",
+                  "pinyin": "Tāmen zìjǐ dā gōngchē qù.",
+                  "english": "They take the bus on their own."
                 },
                 {
-                  "traditional": "坐老闆的車去。",
-                  "simplified": "坐老板的车去。",
-                  "pinyin": "Zuò lǎobǎn de chē qù.",
-                  "english": "They go in the owner's car.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "老闆開車帶他們去。",
+                  "simplified": "老板开车带他们去。",
+                  "pinyin": "Lǎobǎn kāichē dài tāmen qù.",
+                  "english": "The owner drives them."
                 }
               ],
               "key": 2,
-              "why": "讓民宿老闆……開車帶我們去: she has asked the B&B owner to drive them. The bus is what the man finds inconvenient, and her friend is only his idea.",
+              "why": "可以讓我們坐他的車去: the B&B owner is going to the station too and lets them ride with him. The bus is what the man finds inconvenient, and asking her friend is only his idea.",
               "focus": {
-                "zh": "讓老闆開車帶我們去",
-                "en": "have the owner drive us"
+                "zh": "讓我們坐他的車",
+                "en": "let us ride in his car"
               },
               "lesson": 7,
               "wordIds": [
@@ -595,10 +601,10 @@
             },
             {
               "speaker": "M",
-              "traditional": "海邊那家不但有免費的無線網路，還可以從房間看到大海，可是一個晚上要三千塊。",
-              "simplified": "海边那家不但有免费的无线网路，还可以从房间看到大海，可是一个晚上要三千块。",
-              "pinyin": "Hǎibiān nà jiā búdàn yǒu miǎnfèi de wúxiàn wǎnglù, hái kěyǐ cóng fángjiān kàndào dàhǎi, kěshì yí ge wǎnshàng yào sānqiān kuài.",
-              "english": "The one by the sea not only has free Wi-Fi, you can also see the sea from the rooms, but a night costs three thousand."
+              "traditional": "海邊那家不但有免費的無線網路，還可以從房間看到美麗的大海，可是一個晚上要三千塊。",
+              "simplified": "海边那家不但有免费的无线网路，还可以从房间看到美丽的大海，可是一个晚上要三千块。",
+              "pinyin": "Hǎibiān nà jiā búdàn yǒu miǎnfèi de wúxiàn wǎnglù, hái kěyǐ cóng fángjiān kàndào měilì de dàhǎi, kěshì yí ge wǎnshàng yào sānqiān kuài.",
+              "english": "The one by the sea not only has free Wi-Fi, you can also see the beautiful sea from the rooms, but a night costs three thousand."
             },
             {
               "speaker": "F",
@@ -616,10 +622,10 @@
             },
             {
               "speaker": "F",
-              "traditional": "我晚上還得用電腦做功課，那我們住海邊那家吧。",
-              "simplified": "我晚上还得用电脑做功课，那我们住海边那家吧。",
-              "pinyin": "Wǒ wǎnshàng hái děi yòng diànnǎo zuò gōngkè, nà wǒmen zhù hǎibiān nà jiā ba.",
-              "english": "I still have to do homework on my computer in the evenings, so let's stay at the one by the sea."
+              "traditional": "我晚上得用電腦做功課，那我們訂海邊那家吧。",
+              "simplified": "我晚上得用电脑做功课，那我们订海边那家吧。",
+              "pinyin": "Wǒ wǎnshàng děi yòng diànnǎo zuò gōngkè, nà wǒmen dìng hǎibiān nà jiā ba.",
+              "english": "I have to do homework on my computer in the evenings, so let's book the one by the sea."
             }
           ],
           "answerLine": 4,
@@ -637,32 +643,32 @@
               },
               "choices": [
                 {
-                  "traditional": "一個晚上比較便宜",
-                  "simplified": "一个晚上比较便宜",
-                  "pinyin": "Yí ge wǎnshàng bǐjiào piányí.",
-                  "english": "It's cheaper per night.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "住那裡比較便宜",
+                  "simplified": "住那里比较便宜",
+                  "pinyin": "Zhù nàlǐ bǐjiào piányí.",
+                  "english": "It's cheaper to stay there."
                 },
                 {
-                  "traditional": "走路到車站比較近",
-                  "simplified": "走路到车站比较近",
-                  "pinyin": "Zǒulù dào chēzhàn bǐjiào jìn.",
-                  "english": "It's a shorter walk to the station.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "離車站比較近",
+                  "simplified": "离车站比较近",
+                  "pinyin": "Lí chēzhàn bǐjiào jìn.",
+                  "english": "It's closer to the station."
                 },
                 {
-                  "traditional": "可以在游泳池游泳",
-                  "simplified": "可以在游泳池游泳",
-                  "pinyin": "Kěyǐ zài yóuyǒngchí yóuyǒng.",
-                  "english": "She can swim in the pool.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "游泳比較方便",
+                  "simplified": "游泳比较方便",
+                  "pinyin": "Yóuyǒng bǐjiào fāngbiàn.",
+                  "english": "It's easier to go swimming."
                 },
                 {
-                  "traditional": "可以在房間裡上網",
-                  "simplified": "可以在房间里上网",
-                  "pinyin": "Kěyǐ zài fángjiān lǐ shàngwǎng.",
-                  "english": "She can get online in her room.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "做功課比較方便",
+                  "simplified": "做功课比较方便",
+                  "pinyin": "Zuò gōngkè bǐjiào fāngbiàn.",
+                  "english": "It's easier to do her homework."
                 }
               ],
               "key": 3,
@@ -675,7 +681,8 @@
               "wordIds": [
                 "B2L07-1-07",
                 "B2L07-1-08",
-                "B2L07-1-32"
+                "B2L07-1-32",
+                "B1L09-1-14"
               ],
               "grammarIds": [
                 "B2L07-G01-P165"
@@ -696,9 +703,9 @@
             },
             {
               "speaker": "F",
-              "traditional": "很好玩！帶我們去的那位先生不但很會說故事，還帶我們吃了很多好吃的當地小吃。",
-              "simplified": "很好玩！带我们去的那位先生不但很会说故事，还带我们吃了很多好吃的当地小吃。",
-              "pinyin": "Hěn hǎowán! Dài wǒmen qù de nà wèi xiānshēng búdàn hěn huì shuō gùshì, hái dài wǒmen chī le hěn duō hǎochī de dāngdì xiǎochī.",
+              "traditional": "很好玩！帶我們去的那位先生不但很會說故事，還帶我們吃了不少好吃的當地小吃。",
+              "simplified": "很好玩！带我们去的那位先生不但很会说故事，还带我们吃了不少好吃的当地小吃。",
+              "pinyin": "Hěn hǎowán! Dài wǒmen qù de nà wèi xiānshēng búdàn hěn huì shuō gùshì, hái dài wǒmen chī le bùshǎo hǎochī de dāngdì xiǎochī.",
               "english": "Great fun! The man who took us around not only tells stories really well, he also took us to eat lots of tasty local snacks."
             },
             {
@@ -710,10 +717,10 @@
             },
             {
               "speaker": "F",
-              "traditional": "可是團體旅遊不太自由，每天早上七點就得出發，每個地方都只能看半個小時。",
-              "simplified": "可是团体旅游不太自由，每天早上七点就得出发，每个地方都只能看半个小时。",
-              "pinyin": "Kěshì tuántǐ lǚyóu bú tài zìyóu, měitiān zǎoshàng qī diǎn jiù děi chūfā, měi ge dìfāng dōu zhǐ néng kàn bàn ge xiǎoshí.",
-              "english": "But a group tour isn't very free: you have to set off at seven every morning, and you only get half an hour at each place."
+              "traditional": "可是團體旅遊不太自由，每天早上七點就得出發，一直在趕時間，每個地方都只能看半個小時。",
+              "simplified": "可是团体旅游不太自由，每天早上七点就得出发，一直在赶时间，每个地方都只能看半个小时。",
+              "pinyin": "Kěshì tuántǐ lǚyóu bú tài zìyóu, měitiān zǎoshàng qī diǎn jiù děi chūfā, yìzhí zài gǎn shíjiān, měi ge dìfāng dōu zhǐ néng kàn bàn ge xiǎoshí.",
+              "english": "But a group tour isn't very free: you have to set off at seven every morning, you're always in a hurry, and you only get half an hour at each place."
             }
           ],
           "answerLine": 3,
@@ -745,11 +752,11 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "每個地方看得太快",
-                  "simplified": "每个地方看得太快",
-                  "pinyin": "Měi ge dìfāng kàn de tài kuài.",
-                  "english": "They saw each place too quickly.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "在每個地方的時間太短",
+                  "simplified": "在每个地方的时间太短",
+                  "pinyin": "Zài měi ge dìfāng de shíjiān tài duǎn.",
+                  "english": "They had too little time at each place."
                 },
                 {
                   "traditional": "那位先生很少說話",
@@ -760,7 +767,7 @@
                 }
               ],
               "key": 2,
-              "why": "每個地方都只能看半個小時: she finds the time at each place too short. The 不但……，還…… sentence says the guide tells stories well and the snacks were tasty, and seven o'clock is early, not late.",
+              "why": "一直在趕時間，每個地方都只能看半個小時: they were always in a hurry, so she couldn't look around for long. The 不但……，還…… sentence says the guide tells stories well and the snacks were tasty, and seven o'clock is early, not late.",
               "focus": {
                 "zh": "不但……，還……",
                 "en": "not only… but also…"
@@ -769,6 +776,7 @@
               "wordIds": [
                 "B2L07-2-12",
                 "B2L07-2-13",
+                "B2L07-2-14",
                 "B2L07-1-25",
                 "B2L07-1-03"
               ],
@@ -797,24 +805,24 @@
             },
             {
               "speaker": "M",
-              "traditional": "一開始不太順利。我在火車上一直在睡覺，剛下車，就發現錢包丟了。",
-              "simplified": "一开始不太顺利。我在火车上一直在睡觉，刚下车，就发现钱包丢了。",
-              "pinyin": "Yì kāishǐ bú tài shùnlì. Wǒ zài huǒchē shàng yìzhí zài shuìjiào, gāng xiàchē, jiù fāxiàn qiánbāo diū le.",
-              "english": "It started badly. I slept the whole way on the train, and the moment I got off, I found my wallet was gone."
+              "traditional": "一開始不太順利。我在火車上一直在睡覺，剛下車，就發現錢包丟了，信用卡也在裡面。",
+              "simplified": "一开始不太顺利。我在火车上一直在睡觉，刚下车，就发现钱包丢了，信用卡也在里面。",
+              "pinyin": "Yì kāishǐ bú tài shùnlì. Wǒ zài huǒchē shàng yìzhí zài shuìjiào, gāng xiàchē, jiù fāxiàn qiánbāo diū le, xìnyòngkǎ yě zài lǐmiàn.",
+              "english": "It started badly. I slept the whole way on the train, and the moment I got off, I found my wallet was gone, with my credit card in it."
             },
             {
               "speaker": "F",
-              "traditional": "啊？那你怎麼付民宿的錢？",
-              "simplified": "啊？那你怎么付民宿的钱？",
-              "pinyin": "A? Nà nǐ zěnme fù mínsù de qián?",
-              "english": "What? Then how did you pay the B&B?"
+              "traditional": "那怎麼辦？你怎麼付民宿的錢？",
+              "simplified": "那怎么办？你怎么付民宿的钱？",
+              "pinyin": "Nà zěnme bàn? Nǐ zěnme fù mínsù de qián?",
+              "english": "So what did you do? How did you pay the B&B?"
             },
             {
               "speaker": "M",
-              "traditional": "還好車站的人很快就找到了，原來是掉在火車的座位上了。",
-              "simplified": "还好车站的人很快就找到了，原来是掉在火车的座位上了。",
-              "pinyin": "Háihǎo chēzhàn de rén hěn kuài jiù zhǎodào le, yuánlái shì diào zài huǒchē de zuòwèi shàng le.",
-              "english": "Luckily the station staff found it quickly. It turned out it had dropped onto my seat on the train."
+              "traditional": "還好台鐵的人一下子就找到了，原來是掉在火車的座位上了。",
+              "simplified": "还好台铁的人一下子就找到了，原来是掉在火车的座位上了。",
+              "pinyin": "Háihǎo Táitiě de rén yíxiàzi jiù zhǎodào le, yuánlái shì diào zài huǒchē de zuòwèi shàng le.",
+              "english": "Luckily the Taiwan Railways staff found it in no time. It turned out it had dropped onto my seat on the train."
             }
           ],
           "answerLine": 1,
@@ -832,18 +840,18 @@
               },
               "choices": [
                 {
-                  "traditional": "在火車上睡覺的時候",
-                  "simplified": "在火车上睡觉的时候",
-                  "pinyin": "Zài huǒchē shàng shuìjiào de shíhòu.",
-                  "english": "While he was sleeping on the train.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "剛上火車的時候",
+                  "simplified": "刚上火车的时候",
+                  "pinyin": "Gāng shàng huǒchē de shíhòu.",
+                  "english": "When he had just got on the train."
                 },
                 {
-                  "traditional": "下火車的時候",
-                  "simplified": "下火车的时候",
-                  "pinyin": "Xià huǒchē de shíhòu.",
-                  "english": "When he got off the train.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "到花蓮車站的時候",
+                  "simplified": "到花莲车站的时候",
+                  "pinyin": "Dào Huālián chēzhàn de shíhòu.",
+                  "english": "When he got to Hualien Station."
                 },
                 {
                   "traditional": "到民宿付錢的時候",
@@ -853,15 +861,15 @@
                   "speaker": "N"
                 },
                 {
-                  "traditional": "車站的人告訴他的時候",
-                  "simplified": "车站的人告诉他的时候",
-                  "pinyin": "Chēzhàn de rén gàosu tā de shíhòu.",
-                  "english": "When the station staff told him.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "台鐵的人來找他的時候",
+                  "simplified": "台铁的人来找他的时候",
+                  "pinyin": "Táitiě de rén lái zhǎo tā de shíhòu.",
+                  "english": "When the railway staff came to find him."
                 }
               ],
               "key": 1,
-              "why": "剛下車，就發現錢包丟了: he noticed the moment he got off the train. He had been asleep on the train, paying the B&B is only what the woman asks about, and the staff found the wallet later.",
+              "why": "剛下車，就發現錢包丟了: he noticed the moment he got off the train, so he had just reached the station in Hualien. On the train he slept the whole way, paying the B&B is only what the woman asks about, and the staff found the wallet later.",
               "focus": {
                 "zh": "剛……，就……",
                 "en": "as soon as"
@@ -870,7 +878,8 @@
               "wordIds": [
                 "B2L07-1-16",
                 "B2L07-1-28",
-                "B2L02-1-16"
+                "B2L02-1-16",
+                "B2L07-1-34"
               ],
               "grammarIds": [
                 "B2L07-G07-P176"
@@ -905,10 +914,10 @@
             },
             {
               "speaker": "F",
-              "traditional": "第二天早上天氣很好，我們就去森林裡走走，還看到了很多花。",
-              "simplified": "第二天早上天气很好，我们就去森林里走走，还看到了很多花。",
-              "pinyin": "Dì èr tiān zǎoshàng tiānqì hěn hǎo, wǒmen jiù qù sēnlín lǐ zǒuzǒu, hái kàndào le hěn duō huā.",
-              "english": "The next morning the weather was lovely, so we went for a walk in the forest and saw lots of flowers."
+              "traditional": "第二天早上天氣很好，也很暖和，我們就去森林裡走走，還看到了不少花草。",
+              "simplified": "第二天早上天气很好，也很暖和，我们就去森林里走走，还看到了不少花草。",
+              "pinyin": "Dì èr tiān zǎoshàng tiānqì hěn hǎo, yě hěn nuǎnhuo, wǒmen jiù qù sēnlín lǐ zǒuzǒu, hái kàndào le bùshǎo huācǎo.",
+              "english": "The next morning the weather was lovely and warm, so we went for a walk in the forest and saw lots of flowers and plants."
             }
           ],
           "answerLine": 1,
@@ -919,9 +928,9 @@
               "id": "b2l07-long-gang-2-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "他們這次去山上，哪一個是對的？",
-                "simplified": "他们这次去山上，哪一个是对的？",
-                "pinyin": "Tāmen zhècì qù shān shàng, nǎ yí ge shì duì de?",
+                "traditional": "他們這次去山上的事，哪一個是對的？",
+                "simplified": "他们这次去山上的事，哪一个是对的？",
+                "pinyin": "Tāmen zhècì qù shān shàng de shì, nǎ yí ge shì duì de?",
                 "english": "Which is true about their trip up the mountain?"
               },
               "choices": [
@@ -985,24 +994,24 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "今天晚上的電影，七點和八點半都有，你想看哪一場？",
-              "simplified": "今天晚上的电影，七点和八点半都有，你想看哪一场？",
-              "pinyin": "Jīntiān wǎnshàng de diànyǐng, qī diǎn hé bā diǎn bàn dōu yǒu, nǐ xiǎng kàn nǎ yì chǎng?",
-              "english": "Tonight's film is on at seven and at half past eight. Which showing do you want to see?"
+              "traditional": "今天晚上的電影，七點跟八點半都還有位子，你想看哪一場？",
+              "simplified": "今天晚上的电影，七点跟八点半都还有位子，你想看哪一场？",
+              "pinyin": "Jīntiān wǎnshàng de diànyǐng, qī diǎn gēn bā diǎn bàn dōu hái yǒu wèizi, nǐ xiǎng kàn nǎ yì chǎng?",
+              "english": "There are still seats for tonight's film at seven and at half past eight. Which showing do you want to see?"
             },
             {
               "speaker": "M",
-              "traditional": "等我把作業寫完，就去。我大概八點才能寫完。",
-              "simplified": "等我把作业写完，就去。我大概八点才能写完。",
-              "pinyin": "Děng wǒ bǎ zuòyè xiě wán, jiù qù. Wǒ dàgài bā diǎn cái néng xiě wán.",
-              "english": "I'll go once I've finished my homework. I probably won't be done until eight."
+              "traditional": "我正在寫作業，等我把作業寫完，就去。我大概八點才能寫完。",
+              "simplified": "我正在写作业，等我把作业写完，就去。我大概八点才能写完。",
+              "pinyin": "Wǒ zhèngzài xiě zuòyè, děng wǒ bǎ zuòyè xiě wán, jiù qù. Wǒ dàgài bā diǎn cái néng xiě wán.",
+              "english": "I'm doing my homework right now. I'll go once I've finished it. I probably won't be done until eight."
             },
             {
               "speaker": "F",
-              "traditional": "好，那我先上網訂票。",
-              "simplified": "好，那我先上网订票。",
-              "pinyin": "Hǎo, nà wǒ xiān shàngwǎng dìngpiào.",
-              "english": "OK, then I'll book the tickets online first."
+              "traditional": "好，那我先上網訂位。",
+              "simplified": "好，那我先上网订位。",
+              "pinyin": "Hǎo, nà wǒ xiān shàngwǎng dìngwèi.",
+              "english": "OK, then I'll reserve seats online first."
             }
           ],
           "answerLine": 1,
@@ -1063,10 +1072,10 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "下這麼大的雨，我們怎麼回宿舍？",
-              "simplified": "下这么大的雨，我们怎么回宿舍？",
-              "pinyin": "Xià zhème dà de yǔ, wǒmen zěnme huí sùshè?",
-              "english": "It's pouring. How are we going to get back to the dorm?"
+              "traditional": "雨怎麼一下子下得這麼大！我們也沒帶雨衣，怎麼回宿舍？",
+              "simplified": "雨怎么一下子下得这么大！我们也没带雨衣，怎么回宿舍？",
+              "pinyin": "Yǔ zěnme yíxiàzi xià de zhème dà! Wǒmen yě méi dài yǔyī, zěnme huí sùshè?",
+              "english": "How did it start raining so hard all of a sudden? And we didn't bring raincoats. How are we going to get back to the dorm?"
             },
             {
               "speaker": "M",
@@ -1089,11 +1098,11 @@
               },
               "choices": [
                 {
-                  "traditional": "他今天沒有開車來。",
-                  "simplified": "他今天没有开车来。",
-                  "pinyin": "Tā jīntiān méiyǒu kāichē lái.",
-                  "english": "He didn't come by car today.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "他今天帶了雨衣來。",
+                  "simplified": "他今天带了雨衣来。",
+                  "pinyin": "Tā jīntiān dài le yǔyī lái.",
+                  "english": "He brought a raincoat today."
                 },
                 {
                   "traditional": "他們現在就能回去了。",
@@ -1111,7 +1120,7 @@
                 }
               ],
               "key": 1,
-              "why": "還好……，要不然……: luckily he came by car, so they don't have to wait; waiting in the library is what would happen otherwise.",
+              "why": "還好……，要不然……: luckily he came by car, so they don't have to wait; waiting in the library is what would happen otherwise. Neither of them brought a raincoat (雨衣).",
               "focus": {
                 "zh": "還好……，要不然……",
                 "en": "luckily…, otherwise…"
@@ -1148,10 +1157,10 @@
             },
             {
               "speaker": "M",
-              "traditional": "找到了，一個月八千，押金是兩個月的房租。",
-              "simplified": "找到了，一个月八千，押金是两个月的房租。",
-              "pinyin": "Zhǎodào le, yí ge yuè bāqiān, yājīn shì liǎng ge yuè de fángzū.",
-              "english": "Yes, eight thousand a month, and the deposit is two months' rent."
+              "traditional": "找到了，上個月底簽約的。一個月八千，押金是兩個月的房租。",
+              "simplified": "找到了，上个月底签约的。一个月八千，押金是两个月的房租。",
+              "pinyin": "Zhǎodào le, shàng ge yuè dǐ qiānyuē de. Yí ge yuè bāqiān, yājīn shì liǎng ge yuè de fángzū.",
+              "english": "Yes, I signed the lease at the end of last month. It's eight thousand a month, and the deposit is two months' rent."
             },
             {
               "speaker": "F",
@@ -1162,10 +1171,10 @@
             },
             {
               "speaker": "M",
-              "traditional": "除了電費，還包括網路的費用，可是水費得自己付。",
-              "simplified": "除了电费，还包括网路的费用，可是水费得自己付。",
-              "pinyin": "Chúle diànfèi, hái bāokuò wǎnglù de fèiyòng, kěshì shuǐfèi děi zìjǐ fù.",
-              "english": "Besides electricity, it also includes the internet, but I have to pay the water myself."
+              "traditional": "除了水費，還包括無線網路，可是電費得自己付。",
+              "simplified": "除了水费，还包括无线网路，可是电费得自己付。",
+              "pinyin": "Chúle shuǐfèi, hái bāokuò wúxiàn wǎnglù, kěshì diànfèi děi zìjǐ fù.",
+              "english": "Besides water, it also includes the Wi-Fi, but I have to pay for the electricity myself."
             }
           ],
           "answerLine": 3,
@@ -1183,36 +1192,36 @@
               },
               "choices": [
                 {
-                  "traditional": "電費",
-                  "simplified": "电费",
-                  "pinyin": "Diànfèi.",
-                  "english": "Electricity.",
-                  "speaker": "N"
-                },
-                {
-                  "traditional": "網路的費用",
-                  "simplified": "网路的费用",
-                  "pinyin": "Wǎnglù de fèiyòng.",
-                  "english": "Internet.",
-                  "speaker": "N"
-                },
-                {
+                  "speaker": "N",
                   "traditional": "水費",
                   "simplified": "水费",
                   "pinyin": "Shuǐfèi.",
-                  "english": "Water.",
-                  "speaker": "N"
+                  "english": "Water."
                 },
                 {
+                  "speaker": "N",
+                  "traditional": "網路",
+                  "simplified": "网路",
+                  "pinyin": "Wǎnglù.",
+                  "english": "Internet."
+                },
+                {
+                  "speaker": "N",
+                  "traditional": "電費",
+                  "simplified": "电费",
+                  "pinyin": "Diànfèi.",
+                  "english": "Electricity."
+                },
+                {
+                  "speaker": "N",
                   "traditional": "押金",
                   "simplified": "押金",
                   "pinyin": "Yājīn.",
-                  "english": "The deposit.",
-                  "speaker": "N"
+                  "english": "The deposit."
                 }
               ],
               "key": 2,
-              "why": "除了電費，還包括網路的費用: electricity and internet come with the rent, but water (水費) he pays himself. The deposit is paid once, not every month.",
+              "why": "除了水費，還包括無線網路: water and Wi-Fi come with the rent, but electricity (電費) he pays himself. The deposit is paid once, not every month.",
               "focus": {
                 "zh": "除了……，還……",
                 "en": "besides…, also…"
@@ -1236,31 +1245,31 @@
           "lines": [
             {
               "speaker": "F",
-              "traditional": "你看見我的鑰匙了嗎？早上我把鑰匙放在桌子上，現在找不到了。",
-              "simplified": "你看见我的钥匙了吗？早上我把钥匙放在桌子上，现在找不到了。",
-              "pinyin": "Nǐ kànjiàn wǒ de yàoshi le ma? Zǎoshàng wǒ bǎ yàoshi fàng zài zhuōzi shàng, xiànzài zhǎobúdào le.",
-              "english": "Have you seen my keys? I put them on the table this morning, and now I can't find them."
+              "traditional": "你看見我的大衣了嗎？早上我把大衣放在沙發上，現在找不到了。",
+              "simplified": "你看见我的大衣了吗？早上我把大衣放在沙发上，现在找不到了。",
+              "pinyin": "Nǐ kànjiàn wǒ de dàyī le ma? Zǎoshàng wǒ bǎ dàyī fàng zài shāfā shàng, xiànzài zhǎo bú dào le.",
+              "english": "Have you seen my coat? I put it on the sofa this morning, and now I can't find it."
             },
             {
               "speaker": "M",
-              "traditional": "我剛剛掃地的時候，怕會掉到地上，就先幫妳收起來了。",
-              "simplified": "我刚刚扫地的时候，怕会掉到地上，就先帮你收起来了。",
-              "pinyin": "Wǒ gānggāng sǎodì de shíhòu, pà huì diào dào dì shàng, jiù xiān bāng nǐ shōu qǐlái le.",
-              "english": "When I was sweeping just now, I was afraid they would fall on the floor, so I put them away for you."
+              "traditional": "我剛剛掃地的時候，怕大衣掉到地上，就先幫妳收起來了。",
+              "simplified": "我刚刚扫地的时候，怕大衣掉到地上，就先帮你收起来了。",
+              "pinyin": "Wǒ gānggāng sǎodì de shíhòu, pà dàyī diào dào dì shàng, jiù xiān bāng nǐ shōu qǐlái le.",
+              "english": "When I was sweeping just now, I was afraid it would fall on the floor, so I put it away for you."
             },
             {
               "speaker": "F",
-              "traditional": "那你放在哪裡了？我的袋子裡嗎？",
-              "simplified": "那你放在哪里了？我的袋子里吗？",
-              "pinyin": "Nà nǐ fàng zài nǎlǐ le? Wǒ de dàizi lǐ ma?",
-              "english": "So where did you put them? In my bag?"
+              "traditional": "那你放在哪裡了？衣櫃裡嗎？",
+              "simplified": "那你放在哪里了？衣柜里吗？",
+              "pinyin": "Nà nǐ fàng zài nǎlǐ le? Yīguì lǐ ma?",
+              "english": "So where did you put it? In the closet?"
             },
             {
               "speaker": "M",
-              "traditional": "本來想放在妳的袋子裡，可是沒看到妳的袋子，所以我把鑰匙放在書架上了。",
-              "simplified": "本来想放在你的袋子里，可是没看到你的袋子，所以我把钥匙放在书架上了。",
-              "pinyin": "Běnlái xiǎng fàng zài nǐ de dàizi lǐ, kěshì méi kàndào nǐ de dàizi, suǒyǐ wǒ bǎ yàoshi fàng zài shūjià shàng le.",
-              "english": "I meant to put them in your bag, but I didn't see your bag, so I put them on the bookshelf."
+              "traditional": "本來想掛在衣櫃裡，可是裡面的衣服太多了，所以我把大衣放在妳的床上了。",
+              "simplified": "本来想挂在衣柜里，可是里面的衣服太多了，所以我把大衣放在你的床上了。",
+              "pinyin": "Běnlái xiǎng guà zài yīguì lǐ, kěshì lǐmiàn de yīfu tài duō le, suǒyǐ wǒ bǎ dàyī fàng zài nǐ de chuáng shàng le.",
+              "english": "I meant to hang it in the closet, but there were too many clothes in there, so I put it on your bed."
             }
           ],
           "answerLine": 3,
@@ -1271,43 +1280,43 @@
               "id": "b2l07-review-long-2-q",
               "prompt": {
                 "speaker": "N",
-                "traditional": "鑰匙現在在哪裡？",
-                "simplified": "钥匙现在在哪里？",
-                "pinyin": "Yàoshi xiànzài zài nǎlǐ?",
-                "english": "Where are the keys now?"
+                "traditional": "大衣現在在哪裡？",
+                "simplified": "大衣现在在哪里？",
+                "pinyin": "Dàyī xiànzài zài nǎlǐ?",
+                "english": "Where is the coat now?"
               },
               "choices": [
                 {
-                  "traditional": "在桌子上",
-                  "simplified": "在桌子上",
-                  "pinyin": "Zài zhuōzi shàng.",
-                  "english": "On the table.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "在沙發上",
+                  "simplified": "在沙发上",
+                  "pinyin": "Zài shāfā shàng.",
+                  "english": "On the sofa."
                 },
                 {
-                  "traditional": "在袋子裡",
-                  "simplified": "在袋子里",
-                  "pinyin": "Zài dàizi lǐ.",
-                  "english": "In her bag.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "在衣櫃裡",
+                  "simplified": "在衣柜里",
+                  "pinyin": "Zài yīguì lǐ.",
+                  "english": "In the closet."
                 },
                 {
+                  "speaker": "N",
                   "traditional": "在地上",
                   "simplified": "在地上",
                   "pinyin": "Zài dì shàng.",
-                  "english": "On the floor.",
-                  "speaker": "N"
+                  "english": "On the floor."
                 },
                 {
-                  "traditional": "在書架上",
-                  "simplified": "在书架上",
-                  "pinyin": "Zài shūjià shàng.",
-                  "english": "On the bookshelf.",
-                  "speaker": "N"
+                  "speaker": "N",
+                  "traditional": "在床上",
+                  "simplified": "在床上",
+                  "pinyin": "Zài chuáng shàng.",
+                  "english": "On the bed."
                 }
               ],
               "key": 3,
-              "why": "我把鑰匙放在書架上了: he meant to put them in her bag but couldn't find the bag, so they are on the bookshelf. The table is where she left them, and the floor is where he feared they would fall.",
+              "why": "我把大衣放在妳的床上了: he meant to hang the coat in the closet, but the closet had too many clothes in it, so it is on her bed. The sofa is where she left it, and the floor is where he feared it would fall.",
               "focus": {
                 "zh": "把……放在……",
                 "en": "put … in/on …"
@@ -1315,8 +1324,9 @@
               "lesson": 2,
               "wordIds": [
                 "B2L02-1-05",
-                "B2L03-1-11",
-                "B2L03-1-46"
+                "B2L07-2-08",
+                "B2L03-1-13",
+                "B1L05-3-01"
               ],
               "grammarIds": [
                 "B2L02-G10-P62"
@@ -1468,10 +1478,10 @@
           "kind": "reading",
           "format": "message",
           "text": {
-            "traditional": "弟弟：\n我明天早上就要出發去花蓮，星期天晚上才回來。你的電腦壞了，趁我不在家，你可以用我的。可是我回來以前，請你把電腦放回我的房間。\n哥哥",
-            "simplified": "弟弟：\n我明天早上就要出发去花莲，星期天晚上才回来。你的电脑坏了，趁我不在家，你可以用我的。可是我回来以前，请你把电脑放回我的房间。\n哥哥",
-            "pinyin": "Dìdi:\nWǒ míngtiān zǎoshàng jiù yào chūfā qù Huālián, xīngqítiān wǎnshàng cái huílái. Nǐ de diànnǎo huài le, chèn wǒ bú zài jiā, nǐ kěyǐ yòng wǒ de. Kěshì wǒ huílái yǐqián, qǐng nǐ bǎ diànnǎo fàng huí wǒ de fángjiān.\nGēge",
-            "english": "Little brother,\nI'm leaving for Hualien tomorrow morning and won't be back until Sunday evening. Your computer is broken, so while I'm away you can use mine. But please put it back in my room before I come home.\nYour big brother"
+            "traditional": "弟弟：\n我明天早上就要出發去嘉義，月底才回來。你的電腦壞了，就趁這幾天用我的吧。可是我回來以前，請你把電腦放回我的房間。\n哥哥",
+            "simplified": "弟弟：\n我明天早上就要出发去嘉义，月底才回来。你的电脑坏了，就趁这几天用我的吧。可是我回来以前，请你把电脑放回我的房间。\n哥哥",
+            "pinyin": "Dìdi:\nWǒ míngtiān zǎoshàng jiù yào chūfā qù Jiāyì, yuèdǐ cái huílái. Nǐ de diànnǎo huài le, jiù chèn zhè jǐ tiān yòng wǒ de ba. Kěshì wǒ huílái yǐqián, qǐng nǐ bǎ diànnǎo fàng huí wǒ de fángjiān.\nGēge",
+            "english": "Little brother,\nI'm leaving for Chiayi tomorrow morning and won't be back until the end of the month. Your computer is broken, so take the chance to use mine these few days. But please put it back in my room before I come home.\nYour big brother"
           },
           "questions": [
             {
@@ -1490,10 +1500,10 @@
                   "english": "Before his brother leaves."
                 },
                 {
-                  "traditional": "哥哥在花蓮的時候",
-                  "simplified": "哥哥在花莲的时候",
-                  "pinyin": "Gēge zài Huālián de shíhòu.",
-                  "english": "While his brother is in Hualien."
+                  "traditional": "哥哥在嘉義的時候",
+                  "simplified": "哥哥在嘉义的时候",
+                  "pinyin": "Gēge zài Jiāyì de shíhòu.",
+                  "english": "While his brother is in Chiayi."
                 },
                 {
                   "traditional": "哥哥回來以後",
@@ -1503,10 +1513,10 @@
                 }
               ],
               "key": 1,
-              "why": "趁我不在家，你可以用我的: he may use the computer while his brother is away, and must put it back before his brother comes home on Sunday evening.",
+              "why": "就趁這幾天用我的吧: \"these few days\" are the days his brother is away in Chiayi. He leaves tomorrow morning and is back at the end of the month (月底), and the computer must be back in his room before that.",
               "focus": {
-                "zh": "趁我不在家",
-                "en": "while I'm away"
+                "zh": "趁這幾天",
+                "en": "take the chance these few days"
               },
               "lesson": 7,
               "wordIds": [
@@ -1525,10 +1535,10 @@
           "kind": "reading",
           "format": "message",
           "text": {
-            "traditional": "老闆：\n謝謝您這幾天的幫忙！房間是有點小，可是很乾淨，從窗戶還看得到山。您做的早飯也好吃極了。下次我一定會再帶朋友來住。\n203號房間的客人",
-            "simplified": "老板：\n谢谢您这几天的帮忙！房间是有点小，可是很干净，从窗户还看得到山。您做的早饭也好吃极了。下次我一定会再带朋友来住。\n203号房间的客人",
-            "pinyin": "Lǎobǎn:\nXièxie nín zhè jǐ tiān de bāngmáng! Fángjiān shì yǒudiǎn xiǎo, kěshì hěn gānjìng, cóng chuānghù hái kàn de dào shān. Nín zuò de zǎofàn yě hǎochī jíle. Xiàcì wǒ yídìng huì zài dài péngyǒu lái zhù.\nÈr líng sān hào fángjiān de kèrén",
-            "english": "Dear owner,\nThank you for all your help these past few days! The room is a bit small, it's true, but very clean, and you can even see the mountains from the window. The breakfast you made was delicious, too. Next time I'll definitely bring friends to stay.\nThe guest in Room 203"
+            "traditional": "老闆：\n謝謝您這幾天的幫忙！房間是有點小，可是很乾淨，從窗戶還看得到美麗的森林。您送我們的那包名產，我們一下子就吃光了。明年春假我一定會再帶朋友來住。\n203號房間的客人",
+            "simplified": "老板：\n谢谢您这几天的帮忙！房间是有点小，可是很干净，从窗户还看得到美丽的森林。您送我们的那包名产，我们一下子就吃光了。明年春假我一定会再带朋友来住。\n203号房间的客人",
+            "pinyin": "Lǎobǎn:\nXièxie nín zhè jǐ tiān de bāngmáng! Fángjiān shì yǒudiǎn xiǎo, kěshì hěn gānjìng, cóng chuānghù hái kàn de dào měilì de sēnlín. Nín sòng wǒmen de nà bāo míngchǎn, wǒmen yíxiàzi jiù chīguāng le. Míngnián chūnjià wǒ yídìng huì zài dài péngyǒu lái zhù.\nÈr líng sān hào fángjiān de kèrén",
+            "english": "Dear owner,\nThank you for all your help these past few days! The room is a bit small, it's true, but very clean, and you can even see the beautiful forest from the window. We finished the bag of specialties you gave us in no time. Next spring break I'll definitely bring friends to stay again.\nThe guest in Room 203"
           },
           "questions": [
             {
@@ -1541,26 +1551,26 @@
               },
               "choices": [
                 {
-                  "traditional": "雖然不大，可是客人很滿意",
-                  "simplified": "虽然不大，可是客人很满意",
-                  "pinyin": "Suīrán bú dà, kěshì kèrén hěn mǎnyì.",
-                  "english": "Not big, but the guest is happy with it."
+                  "traditional": "又大又乾淨，他很滿意",
+                  "simplified": "又大又干净，他很满意",
+                  "pinyin": "Yòu dà yòu gānjìng, tā hěn mǎnyì.",
+                  "english": "It is big and clean, and the guest is happy with it."
                 },
                 {
-                  "traditional": "雖然很大，可是不太乾淨",
-                  "simplified": "虽然很大，可是不太干净",
-                  "pinyin": "Suīrán hěn dà, kěshì bú tài gānjìng.",
-                  "english": "Big, but not very clean."
+                  "traditional": "雖然不大，可是他很滿意",
+                  "simplified": "虽然不大，可是他很满意",
+                  "pinyin": "Suīrán bú dà, kěshì tā hěn mǎnyì.",
+                  "english": "It isn't big, but the guest is happy with it."
                 },
                 {
-                  "traditional": "雖然很乾淨，可是看不到山",
-                  "simplified": "虽然很干净，可是看不到山",
-                  "pinyin": "Suīrán hěn gānjìng, kěshì kàn bú dào shān.",
-                  "english": "Clean, but with no view of the mountains."
+                  "traditional": "雖然乾淨，可是看不到森林",
+                  "simplified": "虽然干净，可是看不到森林",
+                  "pinyin": "Suīrán gānjìng, kěshì kàn bú dào sēnlín.",
+                  "english": "It is clean, but has no view of the forest."
                 }
               ],
-              "key": 0,
-              "why": "房間是有點小 agrees that the room IS a bit small, yet the guest thanks the owner and will come back: satisfied. The room is clean and its window looks onto the mountains.",
+              "key": 1,
+              "why": "房間是有點小 agrees that the room IS a bit small, yet the guest thanks the owner and will come back: satisfied. The room is clean and its window looks onto the forest (森林).",
               "focus": {
                 "zh": "是有點小",
                 "en": "it is indeed a bit small"
@@ -1592,10 +1602,10 @@
             {
               "id": "b2l07-scene-booking-1-a",
               "prompt": {
-                "traditional": "穿藍色＿＿的男生看起來非常高興。",
-                "simplified": "穿蓝色＿＿的男生看起来非常高兴。",
-                "pinyin": "Chuān lánsè ＿＿ de nánshēng kànqǐlái fēicháng gāoxìng.",
-                "english": "The young man in the blue ＿＿ looks very happy."
+                "traditional": "穿藍色＿＿的男生高興地說：「訂票成功了！」",
+                "simplified": "穿蓝色＿＿的男生高兴地说：「订票成功了！」",
+                "pinyin": "Chuān lánsè ＿＿ de nánshēng gāoxìng de shuō: \"Dìngpiào chénggōng le!\"",
+                "english": "The young man in the blue ＿＿ says happily, \"We got the tickets!\""
               },
               "choices": [
                 {
@@ -1605,24 +1615,24 @@
                   "english": "coat"
                 },
                 {
-                  "traditional": "雨衣",
-                  "simplified": "雨衣",
-                  "pinyin": "yǔyī",
-                  "english": "raincoat"
-                },
-                {
                   "traditional": "外套",
                   "simplified": "外套",
                   "pinyin": "wàitào",
                   "english": "jacket"
+                },
+                {
+                  "traditional": "雨衣",
+                  "simplified": "雨衣",
+                  "pinyin": "yǔyī",
+                  "english": "raincoat"
                 }
               ],
-              "key": 2,
+              "key": 1,
               "answer": {
-                "traditional": "穿藍色外套的男生看起來非常高興。",
-                "simplified": "穿蓝色外套的男生看起来非常高兴。",
-                "pinyin": "Chuān lánsè wàitào de nánshēng kànqǐlái fēicháng gāoxìng.",
-                "english": "The young man in the blue jacket looks very happy."
+                "traditional": "穿藍色外套的男生高興地說：「訂票成功了！」",
+                "simplified": "穿蓝色外套的男生高兴地说：「订票成功了！」",
+                "pinyin": "Chuān lánsè wàitào de nánshēng gāoxìng de shuō: \"Dìngpiào chénggōng le!\"",
+                "english": "The young man in the blue jacket says happily, \"We got the tickets!\""
               },
               "why": "He wears a short open jacket (外套) over a T-shirt, not a long heavy coat (大衣) or a raincoat (雨衣).",
               "focus": {
@@ -1633,107 +1643,103 @@
               "wordIds": [
                 "B2L07-2-09",
                 "B2L07-2-08",
-                "B2L07-2-10"
+                "B2L07-2-10",
+                "B2L07-2-23"
               ]
             },
             {
               "id": "b2l07-scene-booking-1-b",
               "prompt": {
-                "traditional": "他們剛訂到小火車的票，＿＿把訂票號碼記下來了。",
-                "simplified": "他们刚订到小火车的票，＿＿把订票号码记下来了。",
-                "pinyin": "Tāmen gāng dìngdào xiǎo huǒchē de piào, ＿＿ bǎ dìngpiào hàomǎ jìxiàlái le.",
-                "english": "They had only just got the Forest Train tickets, and ＿＿ they wrote down the booking number."
+                "traditional": "電腦前面有一張＿＿。",
+                "simplified": "电脑前面有一张＿＿。",
+                "pinyin": "Diànnǎo qiánmiàn yǒu yì zhāng ＿＿.",
+                "english": "There is a ＿＿ in front of the computer."
               },
               "choices": [
                 {
-                  "traditional": "會",
-                  "simplified": "会",
-                  "pinyin": "huì",
-                  "english": "will"
+                  "traditional": "明信片",
+                  "simplified": "明信片",
+                  "pinyin": "míngxìnpiàn",
+                  "english": "postcard"
                 },
                 {
-                  "traditional": "就",
-                  "simplified": "就",
-                  "pinyin": "jiù",
-                  "english": "right away"
+                  "traditional": "機票",
+                  "simplified": "机票",
+                  "pinyin": "jīpiào",
+                  "english": "plane ticket"
                 },
                 {
-                  "traditional": "再",
-                  "simplified": "再",
-                  "pinyin": "zài",
-                  "english": "then (later)"
+                  "traditional": "信用卡",
+                  "simplified": "信用卡",
+                  "pinyin": "xìnyòngkǎ",
+                  "english": "credit card"
                 }
               ],
-              "key": 1,
+              "key": 0,
               "answer": {
-                "traditional": "他們剛訂到小火車的票，就把訂票號碼記下來了。",
-                "simplified": "他们刚订到小火车的票，就把订票号码记下来了。",
-                "pinyin": "Tāmen gāng dìngdào xiǎo huǒchē de piào, jiù bǎ dìngpiào hàomǎ jìxiàlái le.",
-                "english": "As soon as they got the Forest Train tickets, they wrote down the booking number."
+                "traditional": "電腦前面有一張明信片。",
+                "simplified": "电脑前面有一张明信片。",
+                "pinyin": "Diànnǎo qiánmiàn yǒu yì zhāng míngxìnpiàn.",
+                "english": "There is a postcard in front of the computer."
               },
-              "why": "剛……，就…… joins two things that happen one right after the other. 會 (will) is for the future, but they already wrote it down (了); 再 is for a later step.",
+              "why": "The card in front of the laptop has a big picture of mountains and trees on it: a postcard (明信片). There is no plane ticket (機票) and no credit card (信用卡) on the desk. All three are counted with 張.",
               "focus": {
-                "zh": "剛……，就……",
-                "en": "as soon as"
+                "zh": "明信片",
+                "en": "postcard"
               },
               "lesson": 7,
               "wordIds": [
-                "B2L04-1-05",
-                "B2L07-1-37",
-                "B2L07-2-27"
-              ],
-              "grammarIds": [
-                "B2L07-G07-P176"
+                "B2L07-1-05",
+                "B2L07-2-24",
+                "B2L07-2-19"
               ]
             },
             {
               "id": "b2l07-scene-booking-1-c",
               "prompt": {
-                "traditional": "他們想＿＿春假，去山上的森林走走。",
-                "simplified": "他们想＿＿春假，去山上的森林走走。",
-                "pinyin": "Tāmen xiǎng ＿＿ chūnjià, qù shān shàng de sēnlín zǒuzǒu.",
-                "english": "They want to ＿＿ spring break and go for a walk in the mountain forest."
+                "traditional": "兩個人正在看＿＿，計畫春假去阿里山的森林走走。",
+                "simplified": "两个人正在看＿＿，计划春假去阿里山的森林走走。",
+                "pinyin": "Liǎng ge rén zhèngzài kàn ＿＿, jìhuà chūnjià qù Ālǐ Shān de sēnlín zǒuzǒu.",
+                "english": "The two of them are looking at a ＿＿, planning to go for a walk in the forest on Alishan over spring break."
               },
               "choices": [
                 {
-                  "traditional": "趁",
-                  "simplified": "趁",
-                  "pinyin": "chèn",
-                  "english": "take advantage of"
+                  "traditional": "書",
+                  "simplified": "书",
+                  "pinyin": "shū",
+                  "english": "book"
                 },
                 {
-                  "traditional": "讓",
-                  "simplified": "让",
-                  "pinyin": "ràng",
-                  "english": "let"
+                  "traditional": "手機",
+                  "simplified": "手机",
+                  "pinyin": "shǒujī",
+                  "english": "phone"
                 },
                 {
-                  "traditional": "替",
-                  "simplified": "替",
-                  "pinyin": "tì",
-                  "english": "for (someone)"
+                  "traditional": "網頁",
+                  "simplified": "网页",
+                  "pinyin": "wǎngyè",
+                  "english": "web page"
                 }
               ],
-              "key": 0,
+              "key": 2,
               "answer": {
-                "traditional": "他們想趁春假，去山上的森林走走。",
-                "simplified": "他们想趁春假，去山上的森林走走。",
-                "pinyin": "Tāmen xiǎng chèn chūnjià, qù shān shàng de sēnlín zǒuzǒu.",
-                "english": "They want to make use of spring break to go for a walk in the mountain forest."
+                "traditional": "兩個人正在看網頁，計畫春假去阿里山的森林走走。",
+                "simplified": "两个人正在看网页，计划春假去阿里山的森林走走。",
+                "pinyin": "Liǎng ge rén zhèngzài kàn wǎngyè, jìhuà chūnjià qù Ālǐ Shān de sēnlín zǒuzǒu.",
+                "english": "The two of them are looking at a web page, planning to go for a walk in the forest on Alishan over spring break."
               },
-              "why": "趁 + a time (春假) means using that chance to do something. 讓 needs a person after it, and 替 means doing something for someone.",
+              "why": "Both of them are looking at the screen of the laptop, so they are looking at a web page (網頁). The books and the phone lie on the desk and nobody is looking at them.",
               "focus": {
-                "zh": "趁春假",
-                "en": "taking advantage of spring break"
+                "zh": "網頁",
+                "en": "web page"
               },
               "lesson": 7,
               "wordIds": [
-                "B2L07-2-21",
-                "B2L07-2-02",
-                "B2L07-2-03"
-              ],
-              "grammarIds": [
-                "B2L07-G08-P176"
+                "B2L07-1-22",
+                "B1L06-2-10",
+                "B1L03-1-07",
+                "B2L07-2-01"
               ]
             }
           ]
@@ -1747,149 +1753,146 @@
             {
               "id": "b2l07-scene-booking-2-a",
               "prompt": {
-                "traditional": "兩個人一起看著＿＿，高興得不得了。",
-                "simplified": "两个人一起看着＿＿，高兴得不得了。",
-                "pinyin": "Liǎng ge rén yìqǐ kànzhe ＿＿, gāoxìng de bùdéliǎo.",
-                "english": "The two of them are looking at the ＿＿ together, extremely happy."
+                "traditional": "看他們的樣子，阿里山小火車的票應該＿＿了。",
+                "simplified": "看他们的样子，阿里山小火车的票应该＿＿了。",
+                "pinyin": "Kàn tāmen de yàngzi, Ālǐ Shān xiǎo huǒchē de piào yīnggāi ＿＿ le.",
+                "english": "From the look of them, the Alishan Forest Train tickets must have been ＿＿."
               },
               "choices": [
                 {
-                  "traditional": "電腦",
-                  "simplified": "电脑",
-                  "pinyin": "diànnǎo",
-                  "english": "computer"
+                  "traditional": "賣光",
+                  "simplified": "卖光",
+                  "pinyin": "màiguāng",
+                  "english": "sold out"
                 },
                 {
-                  "traditional": "手機",
-                  "simplified": "手机",
-                  "pinyin": "shǒujī",
-                  "english": "phone"
+                  "traditional": "訂到",
+                  "simplified": "订到",
+                  "pinyin": "dìngdào",
+                  "english": "booked"
                 },
                 {
-                  "traditional": "書",
-                  "simplified": "书",
-                  "pinyin": "shū",
-                  "english": "book"
+                  "traditional": "訂錯",
+                  "simplified": "订错",
+                  "pinyin": "dìngcuò",
+                  "english": "booked wrong"
                 }
               ],
-              "key": 0,
+              "key": 1,
               "answer": {
-                "traditional": "兩個人一起看著電腦，高興得不得了。",
-                "simplified": "两个人一起看着电脑，高兴得不得了。",
-                "pinyin": "Liǎng ge rén yìqǐ kànzhe diànnǎo, gāoxìng de bùdéliǎo.",
-                "english": "The two of them are looking at the computer together, extremely happy."
+                "traditional": "看他們的樣子，阿里山小火車的票應該訂到了。",
+                "simplified": "看他们的样子，阿里山小火车的票应该订到了。",
+                "pinyin": "Kàn tāmen de yàngzi, Ālǐ Shān xiǎo huǒchē de piào yīnggāi dìngdào le.",
+                "english": "From the look of them, the Alishan Forest Train tickets must have been booked."
               },
-              "why": "Both are looking at the open laptop (電腦). The phone lies unused on the desk, and the books are stacked at the side.",
+              "why": "Both are smiling, and one has his fists up in joy: they look (樣子) like people who managed to book the tickets (訂到). If the tickets were sold out (賣光) or wrong (訂錯), they would not look so happy.",
               "focus": {
-                "zh": "電腦",
-                "en": "computer"
+                "zh": "訂到",
+                "en": "managed to book"
               },
               "lesson": 7,
               "wordIds": [
-                "B1L06-2-09",
-                "B1L06-2-10",
-                "B1L03-1-07"
+                "B2L07-2-22",
+                "B2L07-1-06",
+                "B2L07-1-19",
+                "B2L06-1-06",
+                "B2L07-2-27"
               ]
             },
             {
               "id": "b2l07-scene-booking-2-b",
               "prompt": {
-                "traditional": "他們不但訂到了高鐵票，＿＿訂到了小火車的票。",
-                "simplified": "他们不但订到了高铁票，＿＿订到了小火车的票。",
-                "pinyin": "Tāmen búdàn dìngdào le gāotiě piào, ＿＿ dìngdào le xiǎo huǒchē de piào.",
-                "english": "Not only did they get high-speed rail tickets, they ＿＿ got tickets for the Forest Train."
+                "traditional": "從窗戶往外看，看得到＿＿。",
+                "simplified": "从窗户往外看，看得到＿＿。",
+                "pinyin": "Cóng chuānghù wǎng wài kàn, kàn de dào ＿＿.",
+                "english": "Looking out of the window, you can see ＿＿."
               },
               "choices": [
                 {
-                  "traditional": "就",
-                  "simplified": "就",
-                  "pinyin": "jiù",
-                  "english": "then"
+                  "traditional": "大海",
+                  "simplified": "大海",
+                  "pinyin": "dàhǎi",
+                  "english": "the sea"
                 },
                 {
-                  "traditional": "還",
-                  "simplified": "还",
-                  "pinyin": "hái",
-                  "english": "also"
+                  "traditional": "鐵路",
+                  "simplified": "铁路",
+                  "pinyin": "tiělù",
+                  "english": "a railway"
                 },
                 {
-                  "traditional": "才",
-                  "simplified": "才",
-                  "pinyin": "cái",
-                  "english": "only then"
+                  "traditional": "高山",
+                  "simplified": "高山",
+                  "pinyin": "gāoshān",
+                  "english": "high mountains"
                 }
               ],
-              "key": 1,
+              "key": 2,
               "answer": {
-                "traditional": "他們不但訂到了高鐵票，還訂到了小火車的票。",
-                "simplified": "他们不但订到了高铁票，还订到了小火车的票。",
-                "pinyin": "Tāmen búdàn dìngdào le gāotiě piào, hái dìngdào le xiǎo huǒchē de piào.",
-                "english": "Not only did they get high-speed rail tickets, they also got tickets for the Forest Train."
+                "traditional": "從窗戶往外看，看得到高山。",
+                "simplified": "从窗户往外看，看得到高山。",
+                "pinyin": "Cóng chuānghù wǎng wài kàn, kàn de dào gāoshān.",
+                "english": "Looking out of the window, you can see high mountains."
               },
-              "why": "不但……，還…… adds a second, bigger thing: not only the high-speed rail tickets but also the Forest Train tickets. 就 and 才 don't go with 不但.",
+              "why": "Outside the window there are high mountains (高山), trees and a blue sky. There is no sea (大海) and no railway (鐵路).",
               "focus": {
-                "zh": "不但……，還……",
-                "en": "not only… but also…"
+                "zh": "高山",
+                "en": "high mountains"
               },
               "lesson": 7,
               "wordIds": [
-                "B2L01-1-10",
-                "B1L16-2-15",
-                "B2L07-2-27"
-              ],
-              "grammarIds": [
-                "B2L07-G01-P165"
+                "B1L05-3-05",
+                "B1L06-1-10",
+                "B1L06-1-09",
+                "B2L07-1-20"
               ]
             },
             {
               "id": "b2l07-scene-booking-2-c",
               "prompt": {
-                "traditional": "春假第一天的台鐵車票，他們一＿＿也沒訂到。",
-                "simplified": "春假第一天的台铁车票，他们一＿＿也没订到。",
-                "pinyin": "Chūnjià dì yī tiān de Táitiě chēpiào, tāmen yì ＿＿ yě méi dìngdào.",
-                "english": "Of the Taiwan Railways tickets for the first day of spring break, they didn't get a single ＿＿."
+                "traditional": "明信片上的風景很美，有白雲，也有＿＿。",
+                "simplified": "明信片上的风景很美，有白云，也有＿＿。",
+                "pinyin": "Míngxìnpiàn shàng de fēngjǐng hěn měi, yǒu bái yún, yě yǒu ＿＿.",
+                "english": "The scenery on the postcard is beautiful: there are white clouds and ＿＿."
               },
               "choices": [
                 {
-                  "traditional": "包",
-                  "simplified": "包",
-                  "pinyin": "bāo",
-                  "english": "bag (measure word)"
+                  "traditional": "鐵路",
+                  "simplified": "铁路",
+                  "pinyin": "tiělù",
+                  "english": "a railway"
                 },
                 {
-                  "traditional": "毛",
-                  "simplified": "毛",
-                  "pinyin": "máo",
-                  "english": "dime"
+                  "traditional": "森林",
+                  "simplified": "森林",
+                  "pinyin": "sēnlín",
+                  "english": "a forest"
                 },
                 {
-                  "traditional": "張",
-                  "simplified": "张",
-                  "pinyin": "zhāng",
-                  "english": "(measure word for tickets)"
+                  "traditional": "公路",
+                  "simplified": "公路",
+                  "pinyin": "gōnglù",
+                  "english": "a highway"
                 }
               ],
-              "key": 2,
+              "key": 1,
               "answer": {
-                "traditional": "春假第一天的台鐵車票，他們一張也沒訂到。",
-                "simplified": "春假第一天的台铁车票，他们一张也没订到。",
-                "pinyin": "Chūnjià dì yī tiān de Táitiě chēpiào, tāmen yì zhāng yě méi dìngdào.",
-                "english": "They didn't get a single Taiwan Railways ticket for the first day of spring break."
+                "traditional": "明信片上的風景很美，有白雲，也有森林。",
+                "simplified": "明信片上的风景很美，有白云，也有森林。",
+                "pinyin": "Míngxìnpiàn shàng de fēngjǐng hěn měi, yǒu bái yún, yě yǒu sēnlín.",
+                "english": "The scenery on the postcard is beautiful: there are white clouds and a forest."
               },
-              "why": "一 + measure word + 也沒 means not even one; tickets are counted with 張. 包 counts bags and 毛 is a dime.",
+              "why": "The postcard shows mountains covered with trees above the white clouds: a forest (森林). There is no railway (鐵路) and no highway (公路) in it.",
               "focus": {
-                "zh": "一張也沒訂到",
-                "en": "didn't get even one"
+                "zh": "森林",
+                "en": "forest"
               },
               "lesson": 7,
               "wordIds": [
-                "B1L13-2-03",
-                "B2L07-1-02",
-                "B2L07-1-11",
-                "B2L07-1-34"
-              ],
-              "grammarIds": [
-                "B2L07-G02-P166"
+                "B2L07-2-03",
+                "B2L07-1-20",
+                "B2L07-1-14",
+                "B2L07-1-05"
               ]
             }
           ]
@@ -1904,102 +1907,106 @@
           "id": "b2l07-paragraph-1",
           "kind": "paragraph-bank",
           "passage": {
-            "traditional": "上個週末我跟朋友去花蓮玩。出發以前，我發現這個月的錢都用光了，一{1}錢都沒有。還好朋友說：「別擔心，這幾天{2}我請客吧！」我們住在海邊的一家{3}，從房間就看得到大海。雖然那幾天花蓮很熱，可是山上{4}也不熱，我們玩得很開心。",
-            "simplified": "上个周末我跟朋友去花莲玩。出发以前，我发现这个月的钱都用光了，一{1}钱都没有。还好朋友说：「别担心，这几天{2}我请客吧！」我们住在海边的一家{3}，从房间就看得到大海。虽然那几天花莲很热，可是山上{4}也不热，我们玩得很开心。",
-            "pinyin": "Shàng ge zhōumò wǒ gēn péngyǒu qù Huālián wán. Chūfā yǐqián, wǒ fāxiàn zhège yuè de qián dōu yòngguāng le, yì máo qián dōu méiyǒu. Háihǎo péngyǒu shuō: \"Bié dānxīn, zhè jǐ tiān ràng wǒ qǐngkè ba!\" Wǒmen zhù zài hǎibiān de yì jiā mínsù, cóng fángjiān jiù kàn de dào dàhǎi. Suīrán nà jǐ tiān Huālián hěn rè, kěshì shān shàng yìdiǎn yě bú rè, wǒmen wán de hěn kāixīn.",
-            "english": "Last weekend I went to Hualien with a friend. Before we left, I found I had used up all my money for the month and didn't have a single dime. Luckily my friend said, \"Don't worry, let me pay for everything these few days!\" We stayed at a B&B by the sea, and we could see the sea from our room. Although Hualien was hot those days, it wasn't hot at all up in the mountains, and we had a great time."
+            "traditional": "上個月底，我跟朋友去花蓮玩。出發當天，我才發現忘了帶錢包，一毛錢都沒有。我很擔心，還好朋友說：「這幾天讓我請客吧！」我聽了才{1}。我們住的民宿是{2}的，因為老闆是朋友的哥哥，他一塊錢都不收。那附近晚上很{3}，一點聲音都沒有。雖然是冬天，可是那幾天都很{4}，只穿一件外套，一點也不冷。",
+            "simplified": "上个月底，我跟朋友去花莲玩。出发当天，我才发现忘了带钱包，一毛钱都没有。我很担心，还好朋友说：「这几天让我请客吧！」我听了才{1}。我们住的民宿是{2}的，因为老板是朋友的哥哥，他一块钱都不收。那附近晚上很{3}，一点声音都没有。虽然是冬天，可是那几天都很{4}，只穿一件外套，一点也不冷。",
+            "pinyin": "Shàng ge yuè dǐ, wǒ gēn péngyǒu qù Huālián wán. Chūfā dāngtiān, wǒ cái fāxiàn wàng le dài qiánbāo, yì máo qián dōu méiyǒu. Wǒ hěn dānxīn, háihǎo péngyǒu shuō: \"Zhè jǐ tiān ràng wǒ qǐngkè ba!\" Wǒ tīng le cái fàngxīn. Wǒmen zhù de mínsù shì miǎnfèi de, yīnwèi lǎobǎn shì péngyǒu de gēge, tā yí kuài qián dōu bù shōu. Nà fùjìn wǎnshàng hěn ānjìng, yìdiǎn shēngyīn dōu méiyǒu. Suīrán shì dōngtiān, kěshì nà jǐ tiān dōu hěn nuǎnhuo, zhǐ chuān yí jiàn wàitào, yìdiǎn yě bù lěng.",
+            "english": "At the end of last month I went to Hualien with a friend. Only on the day we left did I find I had forgotten my wallet and didn't have a single dime. I was worried, but luckily my friend said, \"Let me pay for everything these few days!\" Only then was I relieved. The B&B we stayed at was free, because the owner is my friend's older brother and didn't take a single dollar. The area was quiet at night, without a sound. Although it was winter, those days were all warm: with just a jacket on, I wasn't cold at all."
           },
           "bank": [
             {
-              "traditional": "民宿",
-              "simplified": "民宿",
-              "pinyin": "mínsù",
-              "english": "B&B"
+              "traditional": "安靜",
+              "simplified": "安静",
+              "pinyin": "ānjìng",
+              "english": "quiet"
             },
             {
-              "traditional": "一點",
-              "simplified": "一点",
-              "pinyin": "yìdiǎn",
-              "english": "a little"
+              "traditional": "暖和",
+              "simplified": "暖和",
+              "pinyin": "nuǎnhuo",
+              "english": "warm"
             },
             {
-              "traditional": "包",
-              "simplified": "包",
-              "pinyin": "bāo",
-              "english": "bag (measure word)"
+              "traditional": "美麗",
+              "simplified": "美丽",
+              "pinyin": "měilì",
+              "english": "beautiful"
             },
             {
-              "traditional": "毛",
-              "simplified": "毛",
-              "pinyin": "máo",
-              "english": "dime"
+              "traditional": "放心",
+              "simplified": "放心",
+              "pinyin": "fàngxīn",
+              "english": "relieved"
             },
             {
-              "traditional": "讓",
-              "simplified": "让",
-              "pinyin": "ràng",
-              "english": "let"
+              "traditional": "免費",
+              "simplified": "免费",
+              "pinyin": "miǎnfèi",
+              "english": "free of charge"
             }
           ],
           "questions": [
             {
               "id": "b2l07-paragraph-1-1",
               "key": 3,
-              "why": "一毛錢都沒有: not even a dime (一 + 毛 + 都沒有). 包 counts bags, not money.",
+              "why": "The writer was worried (擔心) without any money; when the friend offered to pay (讓我請客), the writer could relax: 放心.",
               "focus": {
-                "zh": "一毛錢都沒有",
-                "en": "didn't have a single dime"
+                "zh": "我聽了才放心",
+                "en": "only then was I relieved"
               },
               "lesson": 7,
               "wordIds": [
-                "B2L07-1-11",
-                "B2L07-1-02"
-              ],
-              "grammarIds": [
-                "B2L07-G02-P166"
-              ]
-            },
-            {
-              "id": "b2l07-paragraph-1-2",
-              "key": 4,
-              "why": "讓我請客吧: the friend politely offers, 'let me treat you'.",
-              "focus": {
-                "zh": "讓我請客",
-                "en": "let me treat (you)"
-              },
-              "lesson": 7,
-              "wordIds": [
-                "B2L07-1-12",
-                "B2L05-1-28"
+                "B2L07-2-20",
+                "B2L05-1-28",
+                "B2L07-1-12"
               ],
               "grammarIds": [
                 "B2L07-G03-P166"
               ]
             },
             {
-              "id": "b2l07-paragraph-1-3",
-              "key": 0,
-              "why": "一家民宿: they stayed at a B&B (counted with 家), with a sea view from the room.",
+              "id": "b2l07-paragraph-1-2",
+              "key": 4,
+              "why": "他一塊錢都不收: the owner didn't take a single dollar, so the B&B was free (免費). 美麗 would not explain why the owner matters.",
               "focus": {
-                "zh": "民宿",
-                "en": "B&B"
+                "zh": "免費",
+                "en": "free of charge"
               },
               "lesson": 7,
               "wordIds": [
-                "B2L07-1-32"
+                "B2L07-1-07",
+                "B2L07-1-32",
+                "B2L03-2-15"
+              ],
+              "grammarIds": [
+                "B2L07-G02-P166"
+              ]
+            },
+            {
+              "id": "b2l07-paragraph-1-3",
+              "key": 0,
+              "why": "一點聲音都沒有: there was not a sound, so it was quiet (安靜). 美麗 and 暖和 can also follow 很, but they have nothing to do with sound.",
+              "focus": {
+                "zh": "安靜",
+                "en": "quiet"
+              },
+              "lesson": 7,
+              "wordIds": [
+                "B1L13-2-07",
+                "B2L07-1-09"
               ]
             },
             {
               "id": "b2l07-paragraph-1-4",
               "key": 1,
-              "why": "一點也不熱: not hot at all, in contrast with hot Hualien (雖然……，可是……).",
+              "why": "雖然是冬天，可是……，一點也不冷: it was winter, but with just a jacket on the writer was not cold at all, so it was warm (暖和).",
               "focus": {
-                "zh": "一點也不熱",
-                "en": "not hot at all"
+                "zh": "暖和",
+                "en": "warm"
               },
               "lesson": 7,
               "wordIds": [
-                "B2L02-1-21"
+                "B2L07-2-06",
+                "B2L07-2-09"
               ],
               "grammarIds": [
                 "B2L07-G06-P169"
@@ -2011,87 +2018,86 @@
           "id": "b2l07-paragraph-2",
           "kind": "paragraph-bank",
           "passage": {
-            "traditional": "我很喜歡爬山。前年春假，我{1}天氣好，自己去國家公園爬山。我早上六點就出發了，那時候山上很安靜，一{2}人都沒有。我走了三個小時，一點{3}不覺得累，因為山上的風景太美了。下山的時候，我還買了一些當地的{4}，送給家人。",
-            "simplified": "我很喜欢爬山。前年春假，我{1}天气好，自己去国家公园爬山。我早上六点就出发了，那时候山上很安静，一{2}人都没有。我走了三个小时，一点{3}不觉得累，因为山上的风景太美了。下山的时候，我还买了一些当地的{4}，送给家人。",
-            "pinyin": "Wǒ hěn xǐhuān pá shān. Qiánnián chūnjià, wǒ chèn tiānqì hǎo, zìjǐ qù guójiā gōngyuán pá shān. Wǒ zǎoshàng liù diǎn jiù chūfā le, nà shíhòu shān shàng hěn ānjìng, yí ge rén dōu méiyǒu. Wǒ zǒu le sān ge xiǎoshí, yìdiǎn yě bù juéde lèi, yīnwèi shān shàng de fēngjǐng tài měi le. Xià shān de shíhòu, wǒ hái mǎi le yìxiē dāngdì de míngchǎn, sòng gěi jiārén.",
-            "english": "I love climbing mountains. During spring break the year before last, I made the most of the good weather and went climbing in a national park on my own. I set off at six in the morning; the mountain was very quiet then, without a single person. I walked for three hours and didn't feel tired at all, because the scenery was so beautiful. On the way down, I also bought some local specialties for my family."
+            "traditional": "前年春假，我跟朋友去嘉義玩。春假的車票一下子就會賣光，所以我一個月以前就{1}了。出發那天我起得太晚，沒時間吃早飯，就跑去{2}火車。嘉義附近有一座山，我們一邊聊天一邊{3}，一個小時就到了最上面，一點也不累。晚上我們買了幾包當地的名產。本來第二天就要回家，後來我們決定在民宿多{4}一天。",
+            "simplified": "前年春假，我跟朋友去嘉义玩。春假的车票一下子就会卖光，所以我一个月以前就{1}了。出发那天我起得太晚，没时间吃早饭，就跑去{2}火车。嘉义附近有一座山，我们一边聊天一边{3}，一个小时就到了最上面，一点也不累。晚上我们买了几包当地的名产。本来第二天就要回家，后来我们决定在民宿多{4}一天。",
+            "pinyin": "Qiánnián chūnjià, wǒ gēn péngyǒu qù Jiāyì wán. Chūnjià de chēpiào yíxiàzi jiù huì màiguāng, suǒyǐ wǒ yí ge yuè yǐqián jiù dìng le. Chūfā nà tiān wǒ qǐ de tài wǎn, méi shíjiān chī zǎofàn, jiù pǎo qù gǎn huǒchē. Jiāyì fùjìn yǒu yí zuò shān, wǒmen yìbiān liáotiān yìbiān pá, yí ge xiǎoshí jiù dào le zuì shàngmiàn, yìdiǎn yě bú lèi. Wǎnshàng wǒmen mǎi le jǐ bāo dāngdì de míngchǎn. Běnlái dì èr tiān jiù yào huíjiā, hòulái wǒmen juédìng zài mínsù duō liú yì tiān.",
+            "english": "During spring break the year before last, I went to Chiayi with a friend. Tickets for spring break sell out in no time, so I had booked ours a month before. On the day we left I got up too late, had no time for breakfast and ran to catch the train. There is a mountain near Chiayi. We climbed and chatted at the same time, reached the top in an hour and weren't tired at all. In the evening we bought a few bags of local specialties. We were supposed to go home the next day, but then we decided to stay one more day at the B&B."
           },
           "bank": [
             {
-              "traditional": "名產",
-              "simplified": "名产",
-              "pinyin": "míngchǎn",
-              "english": "local specialty"
+              "traditional": "留",
+              "simplified": "留",
+              "pinyin": "liú",
+              "english": "to stay"
             },
             {
-              "traditional": "個",
-              "simplified": "个",
-              "pinyin": "ge",
-              "english": "(general measure word)"
+              "traditional": "趕",
+              "simplified": "赶",
+              "pinyin": "gǎn",
+              "english": "to rush"
             },
             {
-              "traditional": "趁",
-              "simplified": "趁",
-              "pinyin": "chèn",
-              "english": "take advantage of"
+              "traditional": "訂",
+              "simplified": "订",
+              "pinyin": "dìng",
+              "english": "to book"
             },
             {
-              "traditional": "張",
-              "simplified": "张",
-              "pinyin": "zhāng",
-              "english": "(measure word for flat things)"
+              "traditional": "賣",
+              "simplified": "卖",
+              "pinyin": "mài",
+              "english": "to sell"
             },
             {
-              "traditional": "也",
-              "simplified": "也",
-              "pinyin": "yě",
-              "english": "also; (not) at all"
+              "traditional": "爬",
+              "simplified": "爬",
+              "pinyin": "pá",
+              "english": "to climb"
             }
           ],
           "questions": [
             {
               "id": "b2l07-paragraph-2-1",
               "key": 2,
-              "why": "趁天氣好: making use of the good weather to go climbing.",
+              "why": "春假的車票一下子就會賣光: the tickets sell out in no time, so the writer booked (訂) them a month before. 賣 would mean the writer sold them, and then they could not have gone.",
               "focus": {
-                "zh": "趁天氣好",
-                "en": "making use of the good weather"
+                "zh": "一個月以前就訂了",
+                "en": "had booked a month before"
               },
               "lesson": 7,
               "wordIds": [
-                "B2L07-2-21",
-                "B2L07-1-01"
+                "B2L07-1-06",
+                "B2L07-1-18",
+                "B2L07-1-19"
               ],
               "grammarIds": [
-                "B2L07-G08-P176"
+                "B2L07-G05-P168"
               ]
             },
             {
               "id": "b2l07-paragraph-2-2",
               "key": 1,
-              "why": "一個人都沒有: not a single person. People are counted with 個; 張 counts flat things.",
+              "why": "起得太晚……，就跑去趕火車: the writer got up late and had to run to catch the train (趕火車).",
               "focus": {
-                "zh": "一個人都沒有",
-                "en": "not a single person"
+                "zh": "趕火車",
+                "en": "rush to catch the train"
               },
               "lesson": 7,
               "wordIds": [
-                "B1L03-1-05"
-              ],
-              "grammarIds": [
-                "B2L07-G02-P166"
+                "B2L07-2-14"
               ]
             },
             {
               "id": "b2l07-paragraph-2-3",
               "key": 4,
-              "why": "一點也不覺得累: didn't feel tired at all.",
+              "why": "They reached the top (最上面) of the mountain in an hour, so they were climbing (爬). They chatted on the way and weren't tired at all (一點也不累), so they weren't rushing (趕).",
               "focus": {
-                "zh": "一點也不累",
-                "en": "not tired at all"
+                "zh": "一邊聊天一邊爬",
+                "en": "climbed and chatted"
               },
               "lesson": 7,
               "wordIds": [
+                "B2L07-1-27",
                 "B1L04-1-08",
                 "B2L02-1-21"
               ],
@@ -2102,15 +2108,15 @@
             {
               "id": "b2l07-paragraph-2-4",
               "key": 0,
-              "why": "當地的名產: local specialties, bought as presents for the family.",
+              "why": "本來第二天就要回家，後來……: the plan changed, and instead of going home they stayed (留) one more day at the B&B.",
               "focus": {
-                "zh": "當地的名產",
-                "en": "local specialties"
+                "zh": "多留一天",
+                "en": "stay one more day"
               },
               "lesson": 7,
               "wordIds": [
-                "B2L07-1-04",
-                "B2L07-1-03"
+                "B2L07-2-16",
+                "B2L07-1-32"
               ]
             }
           ]
@@ -2126,19 +2132,19 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "我在台北的一家公司工作，平常很忙，很少有時間去旅行。上個月公司讓我去嘉義工作三天，我就趁著這個機會，在嘉義多留了一天，去阿里山走走。山上的空氣很新鮮，風景也很美。回台北以前，我還買了一些當地的茶，送給同事。",
-            "simplified": "我在台北的一家公司工作，平常很忙，很少有时间去旅行。上个月公司让我去嘉义工作三天，我就趁着这个机会，在嘉义多留了一天，去阿里山走走。山上的空气很新鲜，风景也很美。回台北以前，我还买了一些当地的茶，送给同事。",
-            "pinyin": "Wǒ zài Táiběi de yì jiā gōngsī gōngzuò, píngcháng hěn máng, hěn shǎo yǒu shíjiān qù lǚxíng. Shàng ge yuè gōngsī ràng wǒ qù Jiāyì gōngzuò sān tiān, wǒ jiù chènzhe zhège jīhuì, zài Jiāyì duō liú le yì tiān, qù Ālǐ Shān zǒuzǒu. Shān shàng de kōngqì hěn xīnxiān, fēngjǐng yě hěn měi. Huí Táiběi yǐqián, wǒ hái mǎi le yìxiē dāngdì de chá, sòng gěi tóngshì.",
-            "english": "I work for a company in Taipei. I am usually very busy and rarely have time to travel. Last month my company sent me to Chiayi to work for three days, so I took the chance to stay one more day in Chiayi and go for a walk on Alishan. The mountain air was fresh and the scenery was beautiful. Before going back to Taipei, I also bought some local tea for my colleagues."
+            "traditional": "我在台北的一家公司工作，平常很忙，國內很多有名的地方都沒去過。上個月公司要我去嘉義工作三天，我就趁著這個機會，在嘉義多留了一天，去阿里山走走。山上的花開了，草也綠了，空氣很新鮮，風景美極了。回台北以前，我還買了不少當地的茶，送給同事。",
+            "simplified": "我在台北的一家公司工作，平常很忙，国内很多有名的地方都没去过。上个月公司要我去嘉义工作三天，我就趁着这个机会，在嘉义多留了一天，去阿里山走走。山上的花开了，草也绿了，空气很新鲜，风景美极了。回台北以前，我还买了不少当地的茶，送给同事。",
+            "pinyin": "Wǒ zài Táiběi de yì jiā gōngsī gōngzuò, píngcháng hěn máng, guónèi hěn duō yǒumíng de dìfāng dōu méi qù guo. Shàng ge yuè gōngsī yào wǒ qù Jiāyì gōngzuò sān tiān, wǒ jiù chènzhe zhège jīhuì, zài Jiāyì duō liú le yì tiān, qù Ālǐ Shān zǒuzǒu. Shān shàng de huā kāi le, cǎo yě lǜ le, kōngqì hěn xīnxiān, fēngjǐng měi jíle. Huí Táiběi yǐqián, wǒ hái mǎi le bùshǎo dāngdì de chá, sòng gěi tóngshì.",
+            "english": "I work for a company in Taipei. I am usually very busy and there are many famous places in this country I've never been to. Last month my company sent me to Chiayi to work for three days, so I took the chance to stay one more day in Chiayi and go for a walk on Alishan. On the mountain the flowers were out, the grass was green, the air was fresh and the scenery was gorgeous. Before going back to Taipei, I also bought quite a lot of local tea for my colleagues."
           },
           "questions": [
             {
               "id": "b2l07-text-chen-1-q",
               "prompt": {
-                "traditional": "這個人上個月去嘉義，哪一個是對的？",
-                "simplified": "这个人上个月去嘉义，哪一个是对的？",
-                "pinyin": "Zhège rén shàng ge yuè qù Jiāyì, nǎ yí ge shì duì de?",
-                "english": "Which is true about the writer's trip to Chiayi last month?"
+                "traditional": "下面哪一個是對的？",
+                "simplified": "下面哪一个是对的？",
+                "pinyin": "Xiàmiàn nǎ yí ge shì duì de?",
+                "english": "Which of the following is true?"
               },
               "choices": [
                 {
@@ -2189,10 +2195,10 @@
           "kind": "reading",
           "format": "message",
           "text": {
-            "traditional": "爸爸、媽媽：\n我已經到花蓮了！民宿的房間很漂亮，老闆也很客氣。我們本來打算明天去太魯閣爬山，可是聽說明天會下大雨，所以趁著今天天氣好，下午就先去了。明天我們就留在民宿看書、休息，後天再回台北。\n女兒",
-            "simplified": "爸爸、妈妈：\n我已经到花莲了！民宿的房间很漂亮，老板也很客气。我们本来打算明天去太鲁阁爬山，可是听说明天会下大雨，所以趁着今天天气好，下午就先去了。明天我们就留在民宿看书、休息，后天再回台北。\n女儿",
-            "pinyin": "Bàba, māma:\nWǒ yǐjīng dào Huālián le! Mínsù de fángjiān hěn piàoliàng, lǎobǎn yě hěn kèqì. Wǒmen běnlái dǎsuàn míngtiān qù Tàilǔgé pá shān, kěshì tīngshuō míngtiān huì xià dà yǔ, suǒyǐ chènzhe jīntiān tiānqì hǎo, xiàwǔ jiù xiān qù le. Míngtiān wǒmen jiù liú zài mínsù kàn shū, xiūxí, hòutiān zài huí Táiběi.\nNǚ'ér",
-            "english": "Dad, Mom,\nI'm in Hualien! The room at the B&B is lovely and the owner is very kind. We had planned to go climbing at Taroko tomorrow, but we heard it will pour tomorrow, so we made use of today's good weather and went this afternoon. Tomorrow we'll stay at the B&B, reading and resting, and we'll come back to Taipei the day after.\nYour daughter"
+            "traditional": "爸爸、媽媽：\n我已經到花蓮了！民宿的房間很漂亮，老闆也很客氣。我們本來計畫明天去太魯閣國家公園爬山，可是明天會下大雨，山上的石頭可能會掉下來，所以趁著今天天氣好，下午就先去了。明天我們就留在民宿看書、休息，後天再回台北。你們放心！\n女兒",
+            "simplified": "爸爸、妈妈：\n我已经到花莲了！民宿的房间很漂亮，老板也很客气。我们本来计划明天去太鲁阁国家公园爬山，可是明天会下大雨，山上的石头可能会掉下来，所以趁着今天天气好，下午就先去了。明天我们就留在民宿看书、休息，后天再回台北。你们放心！\n女儿",
+            "pinyin": "Bàba, māma:\nWǒ yǐjīng dào Huālián le! Mínsù de fángjiān hěn piàoliàng, lǎobǎn yě hěn kèqì. Wǒmen běnlái jìhuà míngtiān qù Tàilǔgé Guójiā Gōngyuán pá shān, kěshì míngtiān huì xià dà yǔ, shān shàng de shítou kěnéng huì diàoxiàlai, suǒyǐ chènzhe jīntiān tiānqì hǎo, xiàwǔ jiù xiān qù le. Míngtiān wǒmen jiù liú zài mínsù kàn shū, xiūxí, hòutiān zài huí Táiběi. Nǐmen fàngxīn!\nNǚ'ér",
+            "english": "Dad, Mom,\nI'm in Hualien! The room at the B&B is lovely and the owner is very kind. We had planned to go climbing in Taroko National Park tomorrow, but it will pour tomorrow and rocks may fall on the mountain, so we made use of today's good weather and went this afternoon. Tomorrow we'll stay at the B&B, reading and resting, and we'll come back to Taipei the day after. Don't worry!\nYour daughter"
           },
           "questions": [
             {
@@ -2211,9 +2217,9 @@
                   "english": "They're going climbing tomorrow."
                 },
                 {
-                  "traditional": "他們今天已經爬了山",
-                  "simplified": "他们今天已经爬了山",
-                  "pinyin": "Tāmen jīntiān yǐjīng pá le shān.",
+                  "traditional": "他們今天已經去爬山了",
+                  "simplified": "他们今天已经去爬山了",
+                  "pinyin": "Tāmen jīntiān yǐjīng qù pá shān le.",
                   "english": "They already went climbing today."
                 },
                 {
@@ -2230,7 +2236,7 @@
                 }
               ],
               "key": 1,
-              "why": "本來打算明天去……，所以趁著今天天氣好，下午就先去了: because of tomorrow's rain they used today's good weather and climbed this afternoon. Tomorrow they stay at the B&B; they go home the day after.",
+              "why": "本來計畫明天去……，所以趁著今天天氣好，下午就先去了: because of tomorrow's rain they used today's good weather and climbed this afternoon. Tomorrow they stay at the B&B; they go home the day after.",
               "focus": {
                 "zh": "趁著今天天氣好",
                 "en": "making use of today's good weather"
@@ -2259,19 +2265,19 @@
           "kind": "reading",
           "format": "message",
           "text": {
-            "traditional": "姐姐：\n週末去花蓮的太魯閣號，一張票都沒有了，所以我訂了星期五早上八點的車，十點十五分就到花蓮。妳星期五得請假喔！訂票號碼我已經記下來了，星期三以前我會去便利商店付錢、拿票。\n妹妹",
-            "simplified": "姐姐：\n周末去花莲的太鲁阁号，一张票都没有了，所以我订了星期五早上八点的车，十点十五分就到花莲。你星期五得请假喔！订票号码我已经记下来了，星期三以前我会去便利商店付钱、拿票。\n妹妹",
-            "pinyin": "Jiějie:\nZhōumò qù Huālián de Tàilǔgé Hào, yì zhāng piào dōu méiyǒu le, suǒyǐ wǒ dìng le xīngqíwǔ zǎoshàng bā diǎn de chē, shí diǎn shíwǔ fēn jiù dào Huālián. Nǐ xīngqíwǔ děi qǐngjià ō! Dìngpiào hàomǎ wǒ yǐjīng jìxiàlái le, xīngqísān yǐqián wǒ huì qù biànlì shāngdiàn fù qián, ná piào.\nMèimei",
-            "english": "Sis,\nThere isn't a single Taroko Express ticket to Hualien left for the weekend, so I booked the 8:00 train on Friday morning; it gets to Hualien at 10:15. You'll have to take Friday off! I've written down the booking number, and I'll pay and pick up the tickets at a convenience store before Wednesday.\nYour little sister"
+            "traditional": "姐姐：\n週末去花蓮的太魯閣號，一張票都沒有了，所以我訂了星期五早上八點的車，十點十五分就到花蓮。妳星期五得請假喔！訂票號碼跟付錢的日期，我都記下來了，星期三以前我會去便利商店付錢、拿票。\n妹妹",
+            "simplified": "姐姐：\n周末去花莲的太鲁阁号，一张票都没有了，所以我订了星期五早上八点的车，十点十五分就到花莲。你星期五得请假喔！订票号码跟付钱的日期，我都记下来了，星期三以前我会去便利商店付钱、拿票。\n妹妹",
+            "pinyin": "Jiějie:\nZhōumò qù Huālián de Tàilǔgé Hào, yì zhāng piào dōu méiyǒu le, suǒyǐ wǒ dìng le xīngqíwǔ zǎoshàng bā diǎn de chē, shí diǎn shíwǔ fēn jiù dào Huālián. Nǐ xīngqíwǔ děi qǐngjià ō! Dìngpiào hàomǎ gēn fù qián de rìqí, wǒ dōu jìxiàlái le, xīngqísān yǐqián wǒ huì qù biànlì shāngdiàn fù qián, ná piào.\nMèimei",
+            "english": "Sis,\nThere isn't a single Taroko Express ticket to Hualien left for the weekend, so I booked the 8:00 train on Friday morning; it gets to Hualien at 10:15. You'll have to take Friday off! I've written down the booking number and the date to pay by, and I'll pay and pick up the tickets at a convenience store before Wednesday.\nYour little sister"
           },
           "questions": [
             {
               "id": "b2l07-text-yi-1-q",
               "prompt": {
-                "traditional": "這次去花蓮的火車票，哪一個是對的？",
-                "simplified": "这次去花莲的火车票，哪一个是对的？",
-                "pinyin": "Zhècì qù Huālián de huǒchē piào, nǎ yí ge shì duì de?",
-                "english": "Which is true about the train tickets for this trip to Hualien?"
+                "traditional": "下面哪一個是對的？",
+                "simplified": "下面哪一个是对的？",
+                "pinyin": "Xiàmiàn nǎ yí ge shì duì de?",
+                "english": "Which of the following is true?"
               },
               "choices": [
                 {
@@ -2293,14 +2299,14 @@
                   "english": "The older sister noted the booking number."
                 },
                 {
-                  "traditional": "車是早上八點出發的",
-                  "simplified": "车是早上八点出发的",
-                  "pinyin": "Chē shì zǎoshàng bā diǎn chūfā de.",
-                  "english": "The train leaves at eight in the morning."
+                  "traditional": "車中午以前會到花蓮",
+                  "simplified": "车中午以前会到花莲",
+                  "pinyin": "Chē zhōngwǔ yǐqián huì dào Huālián.",
+                  "english": "The train gets to Hualien before noon."
                 }
               ],
               "key": 3,
-              "why": "一張票都沒有了: there was not one weekend ticket left, so she booked the 8:00 train on Friday morning. She will pay by Wednesday, and she, not her sister, noted the booking number.",
+              "why": "The train arrives at 10:15, and that is before noon. 一張票都沒有了: there was not one weekend ticket left, so she booked a Friday train, not a Saturday one. The younger sister will pay before Wednesday, and she, not her sister, noted the booking number.",
               "focus": {
                 "zh": "一張票都沒有",
                 "en": "not a single ticket"
@@ -2322,19 +2328,19 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "上個週末我去阿里山玩了兩天。出發以前，朋友說山上很冷，所以我帶了一件大衣，行李重得不得了。可是那兩天天氣都很暖和，大衣我一次也沒穿。不過山上常常下雨，我帶的雨衣穿了好幾次。",
-            "simplified": "上个周末我去阿里山玩了两天。出发以前，朋友说山上很冷，所以我带了一件大衣，行李重得不得了。可是那两天天气都很暖和，大衣我一次也没穿。不过山上常常下雨，我带的雨衣穿了好几次。",
-            "pinyin": "Shàng ge zhōumò wǒ qù Ālǐ Shān wán le liǎng tiān. Chūfā yǐqián, péngyǒu shuō shān shàng hěn lěng, suǒyǐ wǒ dài le yí jiàn dàyī, xínglǐ zhòng de bùdéliǎo. Kěshì nà liǎng tiān tiānqì dōu hěn nuǎnhuo, dàyī wǒ yí cì yě méi chuān. Búguò shān shàng chángcháng xiàyǔ, wǒ dài de yǔyī chuān le hǎojǐ cì.",
-            "english": "Last weekend I spent two days on Alishan. Before I left, a friend said it was cold up there, so I took a coat, and my luggage was terribly heavy. But it was warm both days, and I didn't wear the coat even once. It rained a lot on the mountain, though, and I wore the raincoat I had brought several times."
+            "traditional": "上個月底我去阿里山玩了兩天。出發以前，朋友說山上很冷，所以我帶了一件大衣跟兩件外套，再加上襪子、內衣褲，行李重得不得了。可是那兩天天氣都很暖和，大衣我一次也沒穿。不過山上常常下雨，我帶的雨衣穿了好幾次。",
+            "simplified": "上个月底我去阿里山玩了两天。出发以前，朋友说山上很冷，所以我带了一件大衣跟两件外套，再加上袜子、内衣裤，行李重得不得了。可是那两天天气都很暖和，大衣我一次也没穿。不过山上常常下雨，我带的雨衣穿了好几次。",
+            "pinyin": "Shàng ge yuè dǐ wǒ qù Ālǐ Shān wán le liǎng tiān. Chūfā yǐqián, péngyǒu shuō shān shàng hěn lěng, suǒyǐ wǒ dài le yí jiàn dàyī gēn liǎng jiàn wàitào, zài jiāshàng wàzi, nèiyīkù, xínglǐ zhòng de bùdéliǎo. Kěshì nà liǎng tiān tiānqì dōu hěn nuǎnhuo, dàyī wǒ yí cì yě méi chuān. Búguò shān shàng chángcháng xiàyǔ, wǒ dài de yǔyī chuān le hǎojǐ cì.",
+            "english": "At the end of last month I spent two days on Alishan. Before I left, a friend said it was cold up there, so I took a coat and two jackets, and with my socks and underwear on top of that my luggage was terribly heavy. But it was warm both days, and I didn't wear the coat even once. It rained a lot on the mountain, though, and I wore the raincoat I had brought several times."
           },
           "questions": [
             {
               "id": "b2l07-text-yi-2-q",
               "prompt": {
-                "traditional": "這個人去阿里山，哪一個是對的？",
-                "simplified": "这个人去阿里山，哪一个是对的？",
-                "pinyin": "Zhège rén qù Ālǐ Shān, nǎ yí ge shì duì de?",
-                "english": "Which is true about the writer's trip to Alishan?"
+                "traditional": "下面哪一個是對的？",
+                "simplified": "下面哪一个是对的？",
+                "pinyin": "Xiàmiàn nǎ yí ge shì duì de?",
+                "english": "Which of the following is true?"
               },
               "choices": [
                 {
@@ -2342,12 +2348,6 @@
                   "simplified": "山上那两天冷得不得了",
                   "pinyin": "Shān shàng nà liǎng tiān lěng de bùdéliǎo.",
                   "english": "It was terribly cold on the mountain both days."
-                },
-                {
-                  "traditional": "他沒穿過那件大衣",
-                  "simplified": "他没穿过那件大衣",
-                  "pinyin": "Tā méi chuān guò nà jiàn dàyī.",
-                  "english": "The writer never wore that coat."
                 },
                 {
                   "traditional": "他在山上買了一件雨衣",
@@ -2360,10 +2360,16 @@
                   "simplified": "他的行李一点也不重",
                   "pinyin": "Tā de xínglǐ yìdiǎn yě bú zhòng.",
                   "english": "The writer's luggage wasn't heavy at all."
+                },
+                {
+                  "traditional": "他不帶大衣也沒關係",
+                  "simplified": "他不带大衣也没关系",
+                  "pinyin": "Tā bú dài dàyī yě méi guānxi.",
+                  "english": "The writer didn't need to bring the coat."
                 }
               ],
-              "key": 1,
-              "why": "大衣我一次也沒穿: the coat was never worn. It was warm, not cold; the raincoat was brought from home, not bought there; the coat made the luggage very heavy.",
+              "key": 3,
+              "why": "大衣我一次也沒穿: the coat was never worn, so it could have stayed at home. It was warm (暖和), not cold; the raincoat was brought along, not bought there; and all those clothes made the luggage very heavy.",
               "focus": {
                 "zh": "一次也沒穿",
                 "en": "didn't wear it even once"
@@ -2393,10 +2399,10 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "我在台北住了三年了。剛來的時候，我住在學校附近，房租一個月只要六千塊。可是這裡的房租越來越貴，現在要九千了。我的獎學金不多，快要住不起了，所以下個學期我打算搬到郊區去。那裡的房租比較便宜，坐捷運到學校也只要半個小時。",
-            "simplified": "我在台北住了三年了。刚来的时候，我住在学校附近，房租一个月只要六千块。可是这里的房租越来越贵，现在要九千了。我的奖学金不多，快要住不起了，所以下个学期我打算搬到郊区去。那里的房租比较便宜，坐捷运到学校也只要半个小时。",
-            "pinyin": "Wǒ zài Táiběi zhù le sān nián le. Gāng lái de shíhòu, wǒ zhù zài xuéxiào fùjìn, fángzū yí ge yuè zhǐ yào liùqiān kuài. Kěshì zhèlǐ de fángzū yuè lái yuè guì, xiànzài yào jiǔqiān le. Wǒ de jiǎngxuéjīn bù duō, kuài yào zhù bù qǐ le, suǒyǐ xià ge xuéqí wǒ dǎsuàn bān dào jiāoqū qù. Nàlǐ de fángzū bǐjiào piányí, zuò jiéyùn dào xuéxiào yě zhǐ yào bàn ge xiǎoshí.",
-            "english": "I've lived in Taipei for three years. When I first came, I lived near the school, and the rent was only six thousand a month. But rents here keep going up; now it's nine thousand. My scholarship isn't much, and soon I won't be able to afford it, so next semester I plan to move to the suburbs. Rent there is cheaper, and it's only half an hour to school by MRT."
+            "traditional": "我是前年來台北念書的。剛來的時候，我住在學校附近，房租一個月只要六千塊。可是這裡的房租越來越貴，現在要九千了。我的獎學金不多，快要住不起了，所以下個學期我計畫搬到郊區去。那裡的房租比較便宜，坐捷運到學校也只要半個小時。",
+            "simplified": "我是前年来台北念书的。刚来的时候，我住在学校附近，房租一个月只要六千块。可是这里的房租越来越贵，现在要九千了。我的奖学金不多，快要住不起了，所以下个学期我计划搬到郊区去。那里的房租比较便宜，坐捷运到学校也只要半个小时。",
+            "pinyin": "Wǒ shì qiánnián lái Táiběi niànshū de. Gāng lái de shíhòu, wǒ zhù zài xuéxiào fùjìn, fángzū yí ge yuè zhǐ yào liùqiān kuài. Kěshì zhèlǐ de fángzū yuè lái yuè guì, xiànzài yào jiǔqiān le. Wǒ de jiǎngxuéjīn bù duō, kuài yào zhù bù qǐ le, suǒyǐ xià ge xuéqí wǒ jìhuà bān dào jiāoqū qù. Nàlǐ de fángzū bǐjiào piányí, zuò jiéyùn dào xuéxiào yě zhǐ yào bàn ge xiǎoshí.",
+            "english": "I came to Taipei to study the year before last. When I first came, I lived near the school, and the rent was only six thousand a month. But rents here keep going up; now it's nine thousand. My scholarship isn't much, and soon I won't be able to afford it, so next semester I plan to move to the suburbs. Rent there is cheaper, and it's only half an hour to school by MRT."
           },
           "questions": [
             {
@@ -2456,10 +2462,10 @@
           "kind": "reading",
           "format": "passage",
           "text": {
-            "traditional": "上星期是我媽媽的生日。我在台灣念書，不能回家，所以寄給她一張卡片和一些台灣的名產。媽媽收到以後，馬上打電話給我，說她很開心。我們聊了一個多小時，我覺得好像回到了家一樣。",
-            "simplified": "上星期是我妈妈的生日。我在台湾念书，不能回家，所以寄给她一张卡片和一些台湾的名产。妈妈收到以后，马上打电话给我，说她很开心。我们聊了一个多小时，我觉得好像回到了家一样。",
-            "pinyin": "Shàng xīngqí shì wǒ māma de shēngrì. Wǒ zài Táiwān niànshū, bù néng huíjiā, suǒyǐ jì gěi tā yì zhāng kǎpiàn hé yìxiē Táiwān de míngchǎn. Māma shōudào yǐhòu, mǎshàng dǎ diànhuà gěi wǒ, shuō tā hěn kāixīn. Wǒmen liáo le yí ge duō xiǎoshí, wǒ juéde hǎoxiàng huídào le jiā yíyàng.",
-            "english": "Last week was my mom's birthday. I'm studying in Taiwan and couldn't go home, so I mailed her a card and some Taiwanese specialties. As soon as she got them, she called me and said she was very happy. We talked for over an hour, and it felt as if I were back home."
+            "traditional": "上星期是我媽媽的生日。我在台灣念書，機票太貴，不能回家，所以寄給她一張明信片跟幾包台灣的名產。媽媽收到以後，馬上打電話給我，說她喜歡極了。我們聊了一個多小時。想像媽媽高興的樣子，我覺得好像回到了家一樣。",
+            "simplified": "上星期是我妈妈的生日。我在台湾念书，机票太贵，不能回家，所以寄给她一张明信片跟几包台湾的名产。妈妈收到以后，马上打电话给我，说她喜欢极了。我们聊了一个多小时。想像妈妈高兴的样子，我觉得好像回到了家一样。",
+            "pinyin": "Shàng xīngqí shì wǒ māma de shēngrì. Wǒ zài Táiwān niànshū, jīpiào tài guì, bù néng huíjiā, suǒyǐ jì gěi tā yì zhāng míngxìnpiàn gēn jǐ bāo Táiwān de míngchǎn. Māma shōudào yǐhòu, mǎshàng dǎ diànhuà gěi wǒ, shuō tā xǐhuān jíle. Wǒmen liáo le yí ge duō xiǎoshí. Xiǎngxiàng māma gāoxìng de yàngzi, wǒ juéde hǎoxiàng huídào le jiā yíyàng.",
+            "english": "Last week was my mom's birthday. I'm studying in Taiwan, and plane tickets were too expensive for me to go home, so I mailed her a postcard and a few bags of Taiwanese specialties. As soon as she got them, she called me and said she loved them. We talked for over an hour. Imagining how happy Mom looked, I felt as if I were back home."
           },
           "questions": [
             {
@@ -2490,10 +2496,10 @@
                   "english": "The writer called Mom."
                 },
                 {
-                  "traditional": "他收到了媽媽的卡片",
-                  "simplified": "他收到了妈妈的卡片",
-                  "pinyin": "Tā shōudào le māma de kǎpiàn.",
-                  "english": "The writer got a card from Mom."
+                  "traditional": "他收到了媽媽的明信片",
+                  "simplified": "他收到了妈妈的明信片",
+                  "pinyin": "Tā shōudào le māma de míngxìnpiàn.",
+                  "english": "The writer got a postcard from Mom."
                 }
               ],
               "key": 0,
@@ -2505,7 +2511,8 @@
               "lesson": 1,
               "wordIds": [
                 "B1L07-2-07",
-                "B1L11-1-04",
+                "B2L07-1-05",
+                "B2L07-1-04",
                 "B1L10-3-01"
               ],
               "grammarIds": [
