@@ -30,7 +30,7 @@ STOP = set('to a an the of or and in on for with by be is are as at from sb sth 
 # Senses that are data, not a meaning. They stay as they are; the app reads them.
 DATA = re.compile(r'^(CL:|also pr\.|Taiwan pr\.|Beijing pr\.|colloquial pr\.|pr\. \[|old pr\.|surname\b|two-character surname)', re.I)
 
-CLASSIFIER = {'id': r'(?:KP|KH|CL|B|ALAT|j\.\s?kel\.?|[Kk]lasifier|[Kk]uantifier|[Kk]ata penggolong)', 'vi': r'(?:LT|CL|[Ll]ượng từ)'}
+CLASSIFIER = {'id': r'\(?(?:KP|KH|CL|SM|B|ALAT|j\.\s?kel\.?|[Kk]elas|[Kk]lasifier|[Kk]uantifier|[Kk]ata penggolong)\)?', 'vi': r'(?:LT|CL|[Ll]ượng từ)'}
 THEIR_DATA = {
     'id': r'^\W*(?:%s\s*:?\s*[%s].*|KP\s*:.*|buah\s*:\s*[%s].*|[^%s\[]*\b(?:Taiwan|taiwan|dibaca|diucapkan|dilafalkan|[Pp]elafalan|[Pp]engucapan)\b[^%s\[]*\[[A-Za-z][^%s]*|(?:[Mm]arga|[Nn]ama keluarga|[Nn]ama marga)(?: dua karakter| ganda| dua suku kata)?\s+(?:\[|[A-Z][a-zü]*(?:\s*\([^)]*\))?$).*)$' % ((CLASSIFIER['id'],) + (HAN,) * 5),
     'vi': r'^\W*(?:%s\s*:?\s*[%s].*|LT\s*:.*|[^%s\[]*(?:Đài Loan|đọc|phát âm|phiên âm|âm)\b[^%s\[]*\[[A-Za-z][^%s]*|họ(?: kép| hai chữ)?\s+(?:\[|[A-ZĐÀ-Ỹ][^\s;]*(?:\s[A-ZĐÀ-Ỹ][^\s;]*)?(?:\s*\([^)]*\))?$).*)$' % ((CLASSIFIER['vi'],) + (HAN,) * 4),
@@ -44,6 +44,11 @@ REFERENCES = {
            (r'same as', 'sama dengan'), (r'also written', 'juga ditulis'), (r'abbr\. (?:for|of)', 'singkatan dari'), (r'erhua (?:form|variant) of', 'bentuk er dari'), (r'short (?:name )?for', 'singkatan dari')],
     'vi': [(r'(?:Taiwan |old |archaic |erroneous |common erroneous |Japanese )?variant of', 'biến thể của'), (r'used in', 'dùng trong'), (r'see also', 'xem thêm'), (r'see', 'xem'),
            (r'same as', 'giống như'), (r'also written', 'cũng viết là'), (r'abbr\. (?:for|of)', 'viết tắt của'), (r'erhua (?:form|variant) of', 'dạng nhi hóa của'), (r'short (?:name )?for', 'viết tắt của')],
+}
+# Their pointers, where our sense may be a real meaning ("coordinate" for "xem 坐標|坐标[zuo4 biao1]").
+POINTER = {
+    'id': r'(?:varian(?: lama)?(?: tidak resmi)? dari|variasi dari|variant of|lihat(?: juga)?|juga (?:ditulis|tertulis)|(?:digunakan|dipakai) dalam|bentuk erhua dari|sama (?:seperti|dengan))',
+    'vi': r'(?:biến thể(?: cũ| không chính thức)? của|xem(?: thêm| cũng)?|cũng viết(?: là)?|giống(?: như)?|dùng trong)',
 }
 JOINERS = {'id': ('atau', 'dan'), 'vi': ('hoặc', 'và')}
 
@@ -72,6 +77,7 @@ def accent(pinyin):
 flat = lambda pinyin: re.sub(r"[\s'’·]", '', unicodedata.normalize('NFC', (pinyin or '').lower()))
 toneless = lambda pinyin: ''.join(letter for letter in unicodedata.normalize('NFD', pinyin) if not unicodedata.combining(letter))
 chinese = lambda text: collections.Counter(re.findall('[%s]+' % HAN, text))
+parts_of = lambda text: [part.strip() for part in re.split(r';(?![^(]*\))', text) if part.strip()]
 
 
 def read_cedict(path):
@@ -216,8 +222,26 @@ class Aligner:
             out[row] = dict(zip(places, option))
         return out
 
+    def shared_out(self, senses, entries):
+        """Another number of senses. Of several entries (和平 is peace, and a district of Shenyang) each of our senses takes the one most like it; one that is like none of them stays with the sense before it."""
+        likeness = [[max(self.alike(sense, text) for text in entry) for entry in entries] for sense in senses]
+        owners = []
+        for line in likeness:
+            best = max(range(len(entries)), key=lambda at: (line[at], sum(other[at] for other in likeness), -len(' '.join(entries[at]))))
+            owners.append(best if line[best] >= 0.2 or not owners else owners[-1])
+        out = [None] * len(senses)
+        for at in set(owners):
+            places, texts = [place for place, owner in enumerate(owners) if owner == at], entries[at]
+            enough = len(texts) >= len(places)
+            if len(texts) * 2 <= len(places):
+                # Several meanings run together in one text ("menendang; bermain (sepak bola)") are shared out over our senses.
+                texts = [part for text in texts for part in parts_of(text)]
+            for place, text in zip(places, self.spread([senses[place] for place in places], texts, enough)):
+                out[place] = text
+        return out
+
     def spread(self, senses, texts, enough):
-        """Another number of senses: each of their texts goes, in order, to the sense it is most like. A sense left without one is covered (''), or None."""
+        """Each of their texts goes, in order, to the sense it is most like. A sense left without one is covered (''), or None."""
         near = lambda at, place: 0.05 if min(place / len(senses), 1) <= (at + 1) / len(texts) and (place + 1) / len(senses) >= at / len(texts) else 0
         table = [[self.alike(sense, text) + near(at, place) for place, sense in enumerate(senses)] for at, text in enumerate(texts)]
         total, came = [table[0][:]], [[0] * len(senses)]
@@ -250,6 +274,16 @@ class Aligner:
                 return text + ' ' + re.sub(r'\bor\b', either, re.sub(r'\band\b', also, match.group(1)))
         return None
 
+    def followed(self, sense, text):
+        """Where they only point to another word, that word's own text for our sense."""
+        match = None if re.match(r'(?:\([^)]*\) )?(?:used|see|cf\b|same as|(?:old )?variant|simplified form)', sense) else re.match(r'^%s\s+([%s]+)(?:\|[%s]+)?(?:\[([^\]]*)\])?$' % (POINTER[self.language], HAN, HAN), text or '', re.I)
+        if not match:
+            return text
+        found = self.by_sound.get((match.group(1), toneless(flat(accent(match.group(2) or ''))))) or self.by_word.get(match.group(1)) or []
+        texts = [text for entries in found for entry in entries for text in tidy(self.language, entry) if not re.match(POINTER[self.language], text, re.I)]
+        best = max(texts, key=lambda text: self.alike(sense, text), default=None)
+        return best if best and (len(texts) == 1 or self.alike(sense, best) >= 0.2) else text
+
     def remembered(self, sense):
         """How the same English sense was translated elsewhere; a single word only when it is nearly always the same."""
         known = self.memory.get(sense.strip())
@@ -264,9 +298,10 @@ class Aligner:
         if re.match(r'^\s*\(bound form\)', sense, re.I):
             text = re.sub(BOUND_FORM[self.language], '', text)
         # The Chinese inside is ours: they sometimes print one spelling twice (黑龍江|黑龍江).
-        named = '[%s]+(?:\\|[%s]+)?(?:\\[[^\\]]*\\])?' % (HAN, HAN)
-        ours = {form: whole for whole in re.findall(named, sense) for form in re.findall('[%s]+' % HAN, whole)}
-        text = re.sub(named, lambda match: next((ours[form] for form in re.findall('[%s]+' % HAN, match.group(0)) if form in ours), match.group(0)), text)
+        phrase = '[%s](?:[%s%s]*[%s])?' % (HAN, HAN, '，、' if re.search('[，、]', sense) else '', HAN)
+        named = '%s(?:\\|%s)?(?:\\[[^\\]]*\\])?' % (phrase, phrase)
+        ours = {form: whole for whole in re.findall(named, sense) for form in re.findall(phrase, whole)}
+        text = re.sub(named, lambda match: next((ours[form] for form in re.findall(phrase, match.group(0)) if form in ours), match.group(0)), text)
         # A reading on its own ("[hui3]") as people write it; readings of a word are read by the app.
         text = re.sub(r'(?<![%s])\[([A-Za-zü:]+[1-5](?: [A-Za-zü:]+[1-5])*)\]' % HAN, lambda match: accent(match.group(1)), text)
         return re.sub(r'\s+', ' ', text).strip()
@@ -280,21 +315,22 @@ class Aligner:
         for row, (word, _, _, senses) in self.rows.items():
             places = self.meanings(senses)
             texts = dict(aligned.get(row, {}))
+            pointers = {place: text for place in places if (text := self.reference(senses[place]))}
+            places = [place for place in places if place not in pointers]
             if not texts and places:
-                entries = self.entries_of(row)
-                ours = [senses[place] for place in places]
+                # Their words for a pointer are not needed, and belong to no other sense.
+                pointed = {form for place in pointers for form in chinese(senses[place])}
+                without = lambda text: '; '.join(part for part in parts_of(text) if pointed.isdisjoint(chinese(part)))
+                entries = [kept for entry in self.entries_of(row) if (kept := [text for text in map(without, entry) if text])]
                 if entries:
-                    theirs = max(entries, key=len)
-                    enough = len(theirs) >= len(ours)
-                    if len(theirs) * 2 <= len(ours):
-                        # Several meanings run together in one text ("menendang; bermain (sepak bola)") are shared out over our senses.
-                        theirs = [part.strip() for text in theirs for part in re.split(r';(?![^(]*\))', text) if part.strip()]
-                    texts = dict(zip(places, self.spread(ours, theirs, enough)))
+                    texts = dict(zip(places, self.shared_out([senses[place] for place in places], entries)))
                 for place in places:
-                    texts[place] = self.reference(senses[place]) or (texts[place] if texts.get(place) is not None else self.remembered(senses[place]))
+                    if texts.get(place) is None:
+                        texts[place] = self.remembered(senses[place])
                 # A rare word whose main meaning is there does not get a leftover in English beside it.
                 if index.get(row, 0) < 14 and any(texts[place] for place in places):
                     texts = {place: '' if text is None else text for place, text in texts.items()}
+            texts = {place: self.followed(senses[place], text) for place, text in texts.items()} | pointers
             out[row] = [self.display(sense, texts.get(place)) for place, sense in enumerate(senses)]
             waiting += [(row, place) for place in places if texts.get(place) is None]
         return out, waiting, index

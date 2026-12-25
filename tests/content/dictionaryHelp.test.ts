@@ -51,6 +51,8 @@ test('the built files keep the shape of the English ones', async () => {
     assert.equal(files.get(path)!.length, bytes);
     assert.equal(shard.items.length, count);
     assert.ok(shard.items.every(([, , , , english, senses]) => !senses || senses.length === english.length));
+    // "to faint" and "to pass out" are one word in Indonesian: a row says it once.
+    assert.ok(shard.items.every(([, , , , , senses]) => { const said = (senses ?? []).filter(Boolean); return new Set(said).size === said.length; }));
   }
   // A vulgar word is known by its English, so its row says so; it can be looked up, but is never suggested.
   const { items } = JSON.parse(files.get('/data/help/id/search/dictionary-search-index.json')!.toString()) as { items: CompactSearchEntry[] };

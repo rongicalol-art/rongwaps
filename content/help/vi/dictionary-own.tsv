@@ -17,14 +17,17 @@
 368	0	一作	first author (of an academic paper) (abbr. for 第一作者[di4 yi1 zuo4 zhe3])	tác giả thứ nhất (của bài báo khoa học) (viết tắt của 第一作者[di4 yi1 zuo4 zhe3])
 372	0	一個	a; an; one	một
 372	1	一個	the whole (afternoon, summer vacation etc)	cả (buổi chiều, kỳ nghỉ hè, v.v.)
+383	0	一個樣	the same; of the same type	giống nhau; cùng một kiểu
 415	0	一力降十會	brute force overcomes clever tactics	sức mạnh thắng mọi chiêu khéo
 454	0	一員	a member (of an organization)	một thành viên (của tổ chức)
 455	0	一哥	(coll.) top-ranked male; leading male; top male personality (in a particular field, esp. in entertainment or sports)	(khẩu ngữ) anh cả; nam nhân vật hàng đầu (trong một lĩnh vực, nhất là giải trí hoặc thể thao)
 469	0	一地雞毛	complete mess; in a shambles	rối tung rối mù
+472	1	一塊	(fig.) (coll.) (typically preceded by a specifier such as 這|这[zhe4]) aspect; area; dimension (Example: 情感這一塊|情感这一块[qing2 gan3 zhe4 yi1 kuai4] "the emotional aspect (of it)")	(nghĩa bóng) (khẩu ngữ) (thường sau từ chỉ định như 這|这[zhe4]) khía cạnh; mảng (ví dụ: 情感這一塊|情感这一块[qing2 gan3 zhe4 yi1 kuai4] "về mặt tình cảm")
 489	0	一大通	(coll.) a whole lot of ...; an endless stream of ... (used in relation to excessive or tedious amounts of talk, explanations, complaints etc)	(khẩu ngữ) một tràng dài...
 502	0	一姐	(coll.) top-ranked female; leading female; top female personality (in a particular field, esp. in entertainment or sports)	(khẩu ngữ) chị cả, nữ số một (nhất là giới giải trí, thể thao)
 517	0	一字馬	the splits (in gymnastics, dance or martial arts)	xoạc chân (thể dục, múa, võ thuật)
 609	0	一改再改	to change (sth) repeatedly	sửa đi sửa lại
+677	3	一樣	the same as	giống như
 691	0	一毛一樣	(coll.) exactly alike; identical	(khẩu ngữ) giống y hệt
 692	0	一毛不拔	lit. unwilling to spare a single hair (idiom)	nghĩa đen: một sợi lông cũng không chịu nhổ (thành ngữ)
 730	0	一男半女	(idiom) a son or daughter; a child	(thành ngữ) mụn con
@@ -32,6 +35,7 @@
 777	0	一等一	(coll.) top-notch; first-rate; outstanding	(khẩu ngữ) hàng đầu; hạng nhất; xuất sắc
 849	0	一血	(gaming) first blood	(game) chiến công đầu; first blood (mạng hạ gục đầu tiên)
 852	0	一襲	an outfit of (clothing)	một bộ (quần áo)
+893	3	一起	an instance of; a case of (murder, accident, dispute etc)	một vụ (giết người, tai nạn, tranh chấp, v.v.)
 984	2	一點	(after an adjective, used to form the comparative) a bit more, -er	(sau tính từ, dùng tạo dạng so sánh hơn) hơn một chút
 984	4	一點	(calligraphy) dot stroke (、)	(thư pháp) nét chấm (、)
 984	5	一點	one o'clock (abbr. for 一點鍾|一点钟[yi1 dian3 zhong1])	một giờ (viết tắt của 一點鍾|一点钟[yi1 dian3 zhong1])
@@ -47,6 +51,7 @@
 1292	1	三折肱為良醫	fig. experience is a good teacher	(nghĩa bóng) trải nghiệm là thầy giỏi
 1300	0	三斑	(Tw) common name for paradise fish (Macropodus opercularis)	(Đài Loan) cá cờ (Macropodus opercularis)
 1306	0	三星	Samsung (South Korean electronics company)	Samsung (công ty điện tử Hàn Quốc)
+1306	1	三星	Sanxing or Sanhsing Township in Yilan County 宜蘭縣|宜兰县[Yi2 lan2 Xian4], Taiwan	xã Tam Tinh ở huyện Nghi Lan 宜蘭縣|宜兰县[Yi2 lan2 Xian4], Đài Loan
 1344	0	三氯蔗糖	sucralose	sucralose
 1355	0	三沙市	Sansha, prefecture-level city in Hainan Province 海南省[Hai3 nan2 Sheng3]	Tam Sa, thành phố cấp địa khu thuộc tỉnh Hải Nam 海南省[Hai3 nan2 Sheng3]
 1376	0	三用電表	multimeter	đồng hồ vạn năng
@@ -56,7 +61,11 @@
 1478	0	三足鼎立	(idiom) to form a tripartite balance of power	(thành ngữ) thế chân vạc
 1542	0	上下	the top and bottom of sth	phần đỉnh và phần đáy của vật gì
 1542	1	上下	the full vertical extent of sth; from top to bottom	toàn bộ chiều cao của vật gì; từ trên xuống dưới
+1542	2	上下	to go up and down	lên xuống
+1542	3	上下	before and after (as in 上下文[shang4 xia4 wen2] "context")	trước và sau (như trong 上下文[shang4 xia4 wen2] "ngữ cảnh")
+1542	4	上下	(used after a quantity) approximately; ... or so	(dùng sau số lượng) khoảng; xấp xỉ
 1542	5	上下	(in a social hierarchy) the high and the low; seniors and juniors (as in 上下和睦[shang4 xia4 he2 mu4] "harmony between superiors and subordinates")	(trong thứ bậc xã hội) người trên kẻ dưới; cấp trên và cấp dưới (như trong 上下和睦[shang4 xia4 he2 mu4] "trên dưới hòa thuận")
+1542	6	上下	all members of a group (as in 舉國上下|举国上下[ju3 guo2 shang4 xia4] "the entire nation")	tất cả thành viên của một nhóm (như trong 舉國上下|举国上下[ju3 guo2 shang4 xia4] "cả nước")
 1542	7	上下	relative superiority (as in 不相上下[bu4 xiang1 shang4 xia4] "evenly matched")	sự hơn kém (như trong 不相上下[bu4 xiang1 shang4 xia4] "ngang tài ngang sức")
 1559	0	上位詞	(semantics) hypernym	(ngữ nghĩa học) từ thượng danh
 1579	0	上半場	first half of a game or contest	hiệp một (của trận đấu hoặc cuộc thi)
@@ -90,6 +99,7 @@
 1976	1	下班	next service (train, bus etc)	chuyến tiếp theo (tàu, xe buýt, v.v.)
 1977	0	下田	to go out to work in the fields	ra đồng làm việc
 1992	0	下肚	to consume (food or drink); to eat; to drink	ăn uống vào bụng
+2042	0	下關	Shimonoseki (city in Japan)	Shimonoseki (thành phố ở Nhật Bản)
 2058	0	下頭	(slang) (of a person or manner) off-putting	(tiếng lóng) (người hoặc thái độ) gây mất cảm tình; kém duyên
 2058	1	下頭	(slang) to feel put off	(tiếng lóng) cụt hứng; mất cảm tình
 2108	0	不亦	(literary) isn't it truly …?; how … it is!	(văn học) chẳng phải ... lắm sao?; thật ... biết bao!
@@ -107,9 +117,12 @@
 2493	1	不才	I	tôi
 2541	1	不是	is not	không phải là
 2541	2	不是	not	không
+2608	1	不滿	(before a number) to be less than	(trước con số) chưa đến; chưa đủ
+2619	2	不然	or else	nếu không thì
 2634	0	不甚	(literary) not very	(văn học) không... lắm
 2684	0	不知所終	(idiom) to vanish without a trace; to go missing	(thành ngữ) biệt tăm; mất tích
 2686	0	不知所蹤	to vanish without a trace; to go missing	biến mất không dấu vết; mất tích
+2767	1	不良	(of a device, connection, material etc) defective; faulty	(thiết bị, kết nối, vật liệu, v.v.) bị lỗi; hỏng
 2784	0	不虞匱乏	to have ample supplies (or money etc)	có đủ dùng, không lo thiếu
 2827	0	不諳水性	to not know how to swim; to not be a strong swimmer	không biết bơi; bơi kém
 2847	0	不豫	(literary) unhappy; displeased	(văn học) không vui
@@ -128,6 +141,7 @@
 3401	0	中天	(literary) midheaven; highest point in the sky	(văn học) giữa trời; điểm cao nhất trên bầu trời
 3413	0	中央廚房	central kitchen	bếp trung tâm
 3438	0	中女	middle-aged woman; (media term) middle-aged women regarded as a distinct social cohort	phụ nữ trung niên; (từ báo chí) phụ nữ trung niên được xem như một nhóm xã hội riêng
+3463	2	中山	Nakayama (Japanese surname)	Nakayama (họ Nhật Bản)
 3530	0	中期選舉	midterm election	bầu cử giữa kỳ
 3542	0	中樞神經	(anatomy) central nervous system	(giải phẫu) hệ thần kinh trung ương
 3553	0	中毒者	poisoned person (food poisoning, drug overdose or toxic exposure)	người bị trúng độc (ngộ độc thực phẩm, dùng thuốc quá liều hoặc tiếp xúc chất độc)
@@ -137,6 +151,7 @@
 3581	1	中班	middle class in kindergarten (4–5 year olds)	lớp mẫu giáo nhỡ (trẻ 4–5 tuổi)
 3610	0	中端	mid-range; mid-tier	tầm trung
 3610	1	中端	middle segment; the middle part	phân khúc giữa; phần giữa
+3631	1	中美	Central America	Trung Mỹ (khu vực)
 3653	0	中華	Zhonghua, historical and cultural term for China, often used to denote Chinese civilization and identity (as in 中華文化|中华文化[Zhong1 hua2 wen2 hua4] "Chinese culture")	Trung Hoa, thuật ngữ lịch sử và văn hóa chỉ Trung Quốc, thường dùng để chỉ nền văn minh và bản sắc Trung Hoa (như trong 中華文化|中华文化[Zhong1 hua2 wen2 hua4] "văn hóa Trung Hoa")
 3716	0	中郎將	general of the household, a mid-ranking military officer responsible for palace or court duties	trung lang tướng, võ quan cấp trung lo cung cấm
 3742	0	中階	mid-level	trung cấp; bậc giữa
@@ -154,6 +169,7 @@
 3897	1	主張	to stand for	đại diện cho; ủng hộ
 3897	4	主張	stand	lập trường
 3904	0	主打歌	(music) lead single; the main song promoted from an album	(âm nhạc) bài hát chủ đạo
+3908	1	主持人	(Tw) (research project) principal investigator (PI); program director	(Đài Loan) chủ nhiệm đề tài nghiên cứu
 3912	0	主政	to lead a government	đứng đầu chính quyền; chấp chính
 3939	0	主理人	(coll.) person in charge, manager (originally, chiefly in Hong Kong, Macau); (esp.) creative director or founder of a boutique brand (newer, mainstream sense)	(khẩu ngữ) người phụ trách, quản lý (vốn ở Hồng Kông, Ma Cao); (nhất là) người sáng lập, giám đốc sáng tạo thương hiệu nhỏ
 3969	0	主謂	(linguistics) subject and predicate	(ngôn ngữ học) chủ ngữ và vị ngữ
@@ -161,6 +177,7 @@
 4009	0	乃東區	Nedong, a district of Shannan City 山南市[Shan1 nan2 Shi4], Tibet	Nedong (Nãi Đông), một quận của thành phố Sơn Nam 山南市[Shan1 nan2 Shi4], Tây Tạng
 4047	0	么兒	(coll.) youngest son	(khẩu ngữ) con trai út
 4048	0	么女	(coll.) youngest daughter	(khẩu ngữ) con gái út
+4051	1	之	him	anh ấy
 4071	0	乍暖還寒	(idiom) (of early spring weather) alternating between warm and cold	(thành ngữ) (đầu xuân) lúc ấm lúc lạnh
 4090	0	乒壇	the table tennis world; table tennis circles	giới bóng bàn
 4157	0	乙太網路	(Tw) Ethernet	(Đài Loan) Ethernet
@@ -197,6 +214,7 @@
 5061	0	五馬分屍	(idiom) to tear off sb's four limbs and head using five horse-drawn carts (historical form of capital punishment); (fig.) to tear apart; to utterly destroy; to brutally dismember	(thành ngữ) ngũ mã phanh thây; (nghĩa bóng) xé nát
 5084	0	井臺	platform around the opening of a well	bệ quanh miệng giếng
 5091	0	井鹽	salt produced by evaporating brine drawn from wells	muối giếng
+5106	1	亞伯拉罕	Abraham, Biblical patriarch regarded as the founder of monotheism	Abraham, tổ phụ trong Kinh Thánh, được coi là người sáng lập thuyết độc thần
 5112	0	亞冬會	Asian Winter Games	Đại hội Thể thao Mùa đông châu Á
 5127	0	亞太地區	Asia-Pacific region	khu vực châu Á - Thái Bình Dương
 5162	0	亞洲梨	Asian pear; sand pear (Pyrus pyrifolia)	lê châu Á; lê nâu (Pyrus pyrifolia)
@@ -216,11 +234,14 @@
 5604	1	人參果	pepino melon	dưa pepino
 5628	0	人壽	human lifespan	tuổi thọ con người
 5628	1	人壽	life insurance (abbr. for 人壽保險|人寿保险[ren2 shou4 bao3 xian3])	bảo hiểm nhân thọ (viết tắt của 人壽保險|人寿保险[ren2 shou4 bao3 xian3])
+5633	1	人大	people's congress, a legislative body within the PRC's system of government at any of various levels – national, provincial, municipal, county or township (abbr. for 人民代表大會|人民代表大会[ren2 min2 dai4 biao3 da4 hui4])	đại hội đại biểu nhân dân các cấp ở Trung Quốc (viết tắt của 人民代表大會|人民代表大会[ren2 min2 dai4 biao3 da4 hui4])
 5692	0	人憎狗厭	detestable (wordplay based on 神憎鬼厭|神憎鬼厌[shen2 zeng1 gui3 yan4])	đáng ghét (nhại 神憎鬼厭|神憎鬼厌[shen2 zeng1 gui3 yan4])
 5700	0	人效	human resource efficiency (abbr. for 人力資源效能|人力资源效能[ren2 li4 zi1 yuan2 xiao4 neng2])	hiệu suất nhân lực (viết tắt của 人力資源效能|人力资源效能[ren2 li4 zi1 yuan2 xiao4 neng2])
 5711	0	人智學	anthroposophy	nhân trí học (anthroposophy)
 5714	0	人望	prestige; esteem	uy tín; danh vọng
 5720	0	人梯	human ladder (formed to help sb climb a wall etc); (fig.) person who sacrifices himself for others' success	thang người; (nghĩa bóng) người hy sinh cho thành công của người khác
+5757	0	人氣	popularity	độ nổi tiếng; sức hút
+5757	1	人氣	presence of people; liveliness	hơi người; sự náo nhiệt
 5772	0	人無橫財不富，馬無夜草不肥	(saying) a person cannot become wealthy without windfall profits (or ill-gotten gains etc), just as a horse cannot get fat without night feed	(tục ngữ) người không của bất nghĩa không giàu, ngựa không ăn đêm không béo
 5777	0	人煙稠密	(idiom) densely populated	(thành ngữ) dân cư đông đúc
 5824	0	人肉沙包	human punching bag	bao cát sống
@@ -230,17 +251,22 @@
 5869	0	人造革	artificial leather	da nhân tạo
 5883	0	人防	civil air defence (abbr. for 人民防空[ren2 min2 fang2 kong1])	phòng không nhân dân (viết tắt của 人民防空[ren2 min2 fang2 kong1])
 5906	0	人體工學椅	ergonomic chair	ghế công thái học
+5928	1	什麼事	(coll.) (used in rhetorical questions of the form 關|关[guan1] + {person} + 什麼事|什么事[shen2 me5 shi4] "what business is it of {person}'s?; what's it to {person}?")	(khẩu ngữ) (trong câu hỏi tu từ dạng 關|关[guan1] + {người} + 什麼事|什么事[shen2 me5 shi4] "liên quan gì đến {người}?")
 5936	0	什麼鬼	(coll.) what the hell?; what on earth? (expression of confusion, disbelief or annoyance)	(khẩu ngữ) cái quái gì thế?; cái gì vậy trời? (tỏ ý hoang mang, không tin hoặc bực bội)
 6050	0	介紹信	letter of introduction; recommendation letter; reference	thư giới thiệu; thư tiến cử
 6067	2	仔細	(dialect) thrifty; frugal	(phương ngữ) tằn tiện; tiết kiệm
 6196	1	代價	cost	chi phí; cái giá
 6201	0	代可可脂	(loanword) cocoa butter substitute	(từ mượn) chất thay thế bơ ca cao
 6265	1	代表	delegate	người đại biểu
+6265	3	代表	to represent	đại diện cho
 6265	4	代表	to stand for	tượng trưng cho
+6287	1	令	used in 令狐[Ling2 hu2] (Taiwan pr. [ling4])	dùng trong 令狐[Ling2 hu2] (cách đọc ở Đài Loan: lìng)
 6330	0	以假亂真	(idiom) to pass off the fake as genuine; to blur the line between fake and real so convincingly that the fake is mistaken for the real thing	(thành ngữ) lấy giả làm thật
+6369	1	以後	later	về sau
 6387	0	以正視聽	(idiom) in order to set the record straight; to clarify matters for the public	(thành ngữ) để làm rõ sự thật trước công chúng
 6484	0	价	(literary) messenger; servant	(văn học) sứ giả; người hầu
 6525	0	任澤區	Renze, a district of Xingtai City 邢臺市|邢台市[Xing2 tai2 Shi4], Hebei	Nhậm Trạch, một quận của thành phố Hình Đài 邢臺市|邢台市[Xing2 tai2 Shi4], Hà Bắc
+6549	0	仿佛	to seem; as if; seemingly	dường như; tựa như
 6549	1	仿佛	alike; similar	tương tự; giống nhau
 6554	0	仿品	imitation product; counterfeit; knockoff	hàng nhái; hàng giả
 6554	1	仿品	replica; reproduction	đồ phỏng chế; bản sao
@@ -253,10 +279,13 @@
 6850	2	估價	to be valued at	được định giá là
 6883	1	伶俐	deft; adroit	khéo léo; thành thạo
 6921	0	似地	(used to form an adverbial phrase X + 似地[shi4 de5]) like (X); as if (X)	(tạo trạng ngữ X + 似地[shi4 de5]) như (X); tựa như (X)
+6975	1	佈置	to assign (tasks, homework etc)	giao (bài tập, nhiệm vụ, v.v.)
 7041	0	低消	minimum spend (stipulated by a restaurant, bar, club etc) (abbr. for 最低消費|最低消费[zui4 di1 xiao1 fei4])	mức chi tiêu tối thiểu (viết tắt của 最低消費|最低消费[zui4 di1 xiao1 fei4])
 7042	0	低消費	low level of spending; small expenditure	mức chi tiêu thấp; khoản chi nhỏ
 7086	0	低開	(finance) (of the price of a security etc) to open lower than the previous closing price	(tài chính) (giá chứng khoán, v.v.) mở cửa thấp hơn giá đóng cửa phiên trước
 7087	0	低開高走	(finance) (of the price of a security etc) to open lower than the previous closing price but rise throughout the trading session	(tài chính) mở cửa thấp, đóng cửa cao dần
+7108	1	住	to stop; to cease	dừng; ngừng
+7108	2	住	(result complement indicating firmness or a stable achieved state)	(bổ ngữ kết quả chỉ sự chắc chắn hoặc trạng thái đã ổn định)
 7112	0	住商	residential and commercial	nhà ở và thương mại
 7195	0	何方神聖	who's this big shot?	là thần thánh phương nào?
 7199	0	何樂不為	(idiom) what is there against it? (rhetorical question indicating an eagerness or willingness to do sth)	(thành ngữ) sao lại không làm?
@@ -264,6 +293,9 @@
 7243	0	佛手柑	Buddha's hand; fingered citron (Citrus medica var. sarcodactylis)	quả phật thủ (Citrus medica var. sarcodactylis)
 7302	0	作妖	(dialect) to cause trouble; to act up	(phương ngữ) gây chuyện; giở trò
 7332	0	作業員	operator (of a machine etc); factory worker	người vận hành máy; công nhân nhà máy
+7340	4	作為	achievement	thành tích
+7340	5	作為	to act as	làm; đóng vai trò
+7340	6	作為	as (in the capacity of)	với tư cách là
 7344	0	作用域	(computing) scope	(tin học) phạm vi (scope)
 7345	0	作用域鏈	(computing) scope chain	(tin học) chuỗi phạm vi (scope chain)
 7494	1	使用	to employ	dùng; vận dụng
@@ -290,6 +322,7 @@
 8280	0	修羅場	(Indian mythology) battlefield where Asuras 修羅|修罗[xiu1 luo2] fought the gods; (fig.) a scene of cruelty and carnage; (slang) emotionally charged confrontation (esp. one involving a love triangle)	(thần thoại Ấn Độ) chiến trường của A Tu La 修羅|修罗[xiu1 luo2]; (nghĩa bóng) cảnh tàn khốc; (tiếng lóng) màn đối đầu căng thẳng (nhất là tình tay ba)
 8294	0	修課	to take a course	học một môn; đăng ký học phần
 8295	0	修讀	to study (in an academic program); to pursue (a degree)	theo học (chương trình, bằng cấp)
+8415	1	個子	(agriculture) bundle of cereal stalks tied together	(nông nghiệp) bó thân cây ngũ cốc
 8426	0	個資	(Tw) personal information (abbr. for 個人資料|个人资料[ge4 ren2 zi1 liao4])	(Đài Loan) thông tin cá nhân (viết tắt của 個人資料|个人资料[ge4 ren2 zi1 liao4])
 8427	0	個頂個	(dialect) each one; every one	(phương ngữ) từng người một; ai nấy
 8430	1	個體	self-employed individual; small business operator (abbr. for 個體戶|个体户[ge4 ti3 hu4])	người kinh doanh cá thể; hộ kinh doanh nhỏ (viết tắt của 個體戶|个体户[ge4 ti3 hu4])
@@ -305,6 +338,7 @@
 8759	0	偃師區	Yanshi, a district of Luoyang City 洛陽市|洛阳市[Luo4 yang2 Shi4], Henan	Yển Sư, một quận của thành phố Lạc Dương 洛陽市|洛阳市[Luo4 yang2 Shi4], Hà Nam
 8760	0	偃息	(literary) to take a rest	(văn học) nghỉ ngơi
 8760	1	偃息	(literary) to cease	(văn học) ngừng
+8762	1	假	fake	giả mạo
 8807	0	假手他人	to get one's own task done by sb else	mượn tay người khác
 8808	0	假手於人	(idiom) to get one's own task done by sb else	(thành ngữ) nhờ tay người khác làm việc của mình
 8825	0	假秤	rigged scale (used to deceive customers by displaying incorrect weight)	cân điêu
@@ -332,6 +366,7 @@
 9251	0	偷師	to steal techniques; to learn secretly from sb else's skills or methods	học lỏm; học trộm nghề
 9258	0	偷摸	surreptitious; sneaky	lén lút
 9299	0	偽娘	(ACG) femboy	(ACG) trai giả gái
+9335	0	傌	(Chinese chess) horse; knight (on the red side)	(cờ tướng) quân mã (bên đỏ)
 9424	0	備貨	to stock goods (for sale); to prepare inventory	trữ hàng; chuẩn bị hàng
 9424	1	備貨	stock; inventory	hàng dự trữ; tồn kho
 9427	0	備降	(aviation) to land at an alternate airport	(hàng không) hạ cánh ở sân bay dự bị
@@ -339,6 +374,7 @@
 9478	0	催賬	to demand payment of money owed	đòi nợ
 9495	0	傲慢無禮	(idiom) arrogant; disrespectful	(thành ngữ) ngạo mạn vô lễ
 9578	0	傳產	traditional industry (abbr. for 傳統產業|传统产业[chuan2 tong3 chan3 ye4])	ngành công nghiệp truyền thống (viết tắt của 傳統產業|传统产业[chuan2 tong3 chan3 ye4])
+9581	1	傳真	a fax	bản fax
 9581	2	傳真	(literary) to portray vividly in painting	(văn học) khắc họa sống động trong tranh
 9589	3	傳統	conventional	theo lối truyền thống; theo quy ước
 9684	0	傷心欲絕	(idiom) to be overcome with grief	(thành ngữ) đau lòng muốn chết
@@ -381,6 +417,8 @@
 10721	0	兒童節	Children's Day	Tết Thiếu nhi
 10743	0	兗州區	Yanzhou, a district of Jining City 濟寧市|济宁市[Ji3 ning2 Shi4], Shandong	Duyện Châu, một quận của thành phố Tế Ninh 濟寧市|济宁市[Ji3 ning2 Shi4], Sơn Đông
 10750	0	兜兜轉轉	(lit. and fig.) to go around and around; to wander around	loanh quanh (nghĩa đen và bóng)
+10772	2	入	(bound form) to conform to (as in 入時|入时[ru4 shi2])	hợp với (như trong 入時|入时[ru4 shi2])
+10772	4	入	(on product packaging, after {number n} + {classifier}) containing (n pieces) (from Japanese 入 "iri")	(trên bao bì sản phẩm, sau số và lượng từ) gồm (n cái) (từ tiếng Nhật 入 "iri")
 10776	0	入仕	(literary) to become an official	(văn học) ra làm quan
 10779	0	入伏	the hottest part of summer sets in	vào tiết nóng nhất mùa hè (nhập phục)
 10785	0	入冬	winter sets in	vào đông
@@ -412,6 +450,7 @@
 11136	0	全棧	full technology stack; full-stack	full-stack (toàn bộ ngăn xếp công nghệ)
 11157	0	全熟蛋	hard-boiled egg	trứng luộc chín
 11163	0	全球南方	(geopolitics) the Global South	(địa chính trị) Phương Nam toàn cầu (Global South)
+11235	0	全面	all-around	toàn diện
 11321	0	兩眼一摸黑	(of sb in an unfamiliar situation) helpless and disoriented	mù tịt; bơ vơ nơi lạ
 11341	0	兩重	dual; twofold	kép; gấp đôi
 11342	0	兩重天	two entirely different worlds; two contrasting realities	hai thế giới hoàn toàn khác nhau; hai thực cảnh trái ngược
@@ -497,8 +536,10 @@
 13067	0	出遠門	to travel far away from home	đi xa nhà
 13076	0	出門在外	to be away from home; to live away from one's family	đi xa nhà
 13092	0	出餐	(of a restaurant etc) to serve the meal; to dish out the food	(quán ăn) ra món
+13116	5	刀	(Internet slang) to bargain; to ask for a small discount (esp. on second-hand marketplaces)	(tiếng lóng mạng) mặc cả; xin bớt chút giá (nhất là ở chợ đồ cũ)
 13138	0	刀槍劍戟	(idiom) melee combat weapons of ancient China, such as swords, spears and halberds	(thành ngữ) đao thương kiếm kích
 13139	0	刀樂	(loanword) dollar	(từ mượn) đô la
+13175	0	分付	WeChat's "buy now, pay later" service	dịch vụ "mua trước, trả sau" của WeChat
 13191	0	分分鐘	any minute now; in next to no time	ngay bây giờ đây; chẳng mấy chốc
 13191	1	分分鐘	at every minute; constantly	từng phút từng giây; liên tục
 13226	0	分屏	(computing) to split a screen into multiple sections to display different content simultaneously	(tin học) chia màn hình
@@ -516,8 +557,10 @@
 13410	2	分類學	systematics	phân loại học hệ thống
 13471	0	切菜板	cutting board; chopping board	thớt
 13499	0	刊發	(of a newspaper or magazine) to publish (an article, story, report etc); to carry	(báo, tạp chí) đăng
+13548	1	划	to paddle	chèo bằng mái chèo
 13571	0	列別捷夫	Lebedev or Lebedyev (Russian surname)	Lebedev (họ người Nga)
 13598	0	列裝	(of new weapons or equipment) to enter service (with a military unit); to be commissioned	(vũ khí, trang bị mới) được đưa vào biên chế
+13604	2	初	(bound form) (in lunar calendar dates, before numerals 1–10) days 1 to 10 of a month, as in 初三[chu1 san1] "the third"	(trong ngày âm lịch, trước các số 1–10) mồng 1 đến mồng 10 của tháng, như 初三[chu1 san1] "mồng ba"
 13613	0	初具規模	(of a project, organization etc) to have begun to take shape	bước đầu thành hình
 13633	0	初戰	first battle; initial engagement (of a war or military campaign)	trận đầu; lần giao chiến đầu tiên (của một cuộc chiến hoặc chiến dịch)
 13661	0	初識	to meet (sb) for the first time; to encounter (a place, an idea etc) for the first time	lần đầu quen biết; lần đầu tiếp xúc
@@ -557,6 +600,7 @@
 14306	0	剎停	to brake to a halt	phanh cho dừng hẳn
 14385	0	剝除	to strip off; to peel off; to remove (esp. unwanted parts)	lột bỏ; loại bỏ
 14394	0	剩男	(coll.) "leftover man" – a man who remains single beyond the typical marrying age	(khẩu ngữ) trai ế
+14404	4	剪	to edit (video, audio etc)	biên tập (video, âm thanh, v.v.)
 14407	0	剪刀手	V sign (hand gesture)	ký hiệu chữ V bằng tay
 14424	0	剪接體	(genetics) spliceosome	(di truyền) thể cắt nối
 14426	0	剪映	CapCut, a short-form video editing app developed by ByteDance 字節跳動|字节跳动[Zi4 jie2 Tiao4 dong4]	CapCut, ứng dụng dựng video ngắn của 字節跳動|字节跳动[Zi4 jie2 Tiao4 dong4]
@@ -586,6 +630,9 @@
 14844	0	功放	power amplifier (abbr. for 功率放大器[gong1 lu : 4 fang4 da4 qi4])	bộ khuếch đại công suất (viết tắt của 功率放大器[gong1 lu : 4 fang4 da4 qi4])
 14859	0	功能機	feature phone	điện thoại cơ bản (điện thoại phổ thông)
 14865	0	功能飲料	functional beverage	nước uống tăng lực, chức năng
+14874	2	加	to add	thêm
+14874	3	加	(math.) plus	(toán học) cộng
+14874	4	加	to increase; to augment	tăng; gia tăng
 14910	0	加和	to calculate the total	tính tổng
 14910	1	加和	sum; total	tổng; tổng số
 14947	0	加徵	to levy an additional (tax or tariff)	đánh thêm (thuế, thuế quan)
@@ -597,7 +644,9 @@
 15088	0	助學	to support a student's education (often financially)	trợ giúp việc học (thường là tài chính)
 15095	0	助推器	(rocketry) booster	(tên lửa) tầng đẩy phụ
 15114	0	助農	to help farmers (promote or sell their produce); to support the agricultural sector (through an economic policy etc)	giúp nông dân (quảng bá, bán nông sản); hỗ trợ nông nghiệp
+15264	1	動不動	at the drop of a hat	hở một chút là
 15271	0	動保	animal protection (abbr. for 動物保護|动物保护[dong4 wu4 bao3 hu4])	bảo vệ động vật (viết tắt của 動物保護|动物保护[dong4 wu4 bao3 hu4])
+15272	1	動力	(fig.) motivation; impetus	(nghĩa bóng) động lực
 15291	1	動平衡	dynamic balancing	việc cân bằng động
 15301	0	動感單車	spin class; indoor cycling class (a type of group fitness class)	lớp đạp xe trong nhà (spinning)
 15301	1	動感單車	exercise bike used in such a class; spin bike	xe đạp tập (spin bike)
@@ -623,6 +672,7 @@
 15639	1	勾魂	(fig.) to captivate; to enchant	(nghĩa bóng) làm mê hồn
 15666	0	包商	(Tw) contractor	(Đài Loan) nhà thầu
 15671	0	包埋	to embed	vùi; nhúng (mẫu)
+15741	1	包裝	packaging; packing materials	bao bì
 15794	4	化	to ... -ize	làm cho ... hóa
 15805	0	化妝師	make-up artist	chuyên viên trang điểm
 15805	1	化妝師	(fig.) spin doctor; reputation manager	(nghĩa bóng) chuyên gia xoay chuyển dư luận; người quản lý hình ảnh
@@ -630,6 +680,8 @@
 15973	0	北市	(Tw) Taipei (abbr. for 臺北市|台北市[Tai2 bei3 Shi4])	Đài Bắc (viết tắt của 臺北市|台北市[Tai2 bei3 Shi4])
 15991	2	北方佬	Yankee	dân Yankee (người Mỹ miền bắc)
 16010	0	北歐兩項	(sports) Nordic combined	(thể thao) hai môn phối hợp Bắc Âu
+16024	0	北海	North Sea (in Europe)	Biển Bắc (ở châu Âu)
+16024	1	北海	historical name for several bodies of water, including Lake Baikal 貝加爾湖|贝加尔湖[Bei4 jia1 er3 Hu2], Russia	tên lịch sử của một số vùng nước, trong đó có hồ Baikal 貝加爾湖|贝加尔湖[Bei4 jia1 er3 Hu2] ở Nga
 16025	0	北海公園	Beihai Park, in Beijing to the northwest of the Forbidden City	công viên Bắc Hải, phía tây bắc Tử Cấm Thành, Bắc Kinh
 16076	0	北領角鴞	(bird species of China) Japanese scops owl (Otus semitorques)	(loài chim ở Trung Quốc) cú mèo Nhật Bản (Otus semitorques)
 16078	0	北馬其頓	North Macedonia	Bắc Macedonia
@@ -655,7 +707,12 @@
 16786	0	南康區	Nankang, a district of Ganzhou City 贛州市|赣州市[Gan4 zhou1 Shi4], Jiangxi	Nam Khang, một quận của thành phố Cám Châu 贛州市|赣州市[Gan4 zhou1 Shi4], Giang Tây
 16820	0	南極圈	Antarctic Circle	vòng Nam Cực
 16851	0	南溪區	Nanxi, a district of Yibin City 宜賓市|宜宾市[Yi2 bin1 Shi4], Sichuan	Nam Khê, một quận của thành phố Nghi Tân 宜賓市|宜宾市[Yi2 bin1 Shi4], Tứ Xuyên
+16860	2	南澳	South Australia (abbr. for 南澳大利亞州|南澳大利亚州[Nan2 Ao4 da4 li4 ya4 Zhou1])	Nam Úc (viết tắt của 南澳大利亞州|南澳大利亚州[Nan2 Ao4 da4 li4 ya4 Zhou1])
+16895	0	南華	South China	miền Nam Trung Quốc
 16920	0	南鄭區	Nanzheng, a district of Hanzhong City 漢中市|汉中市[Han4 zhong1 Shi4], Shaanxi	Nam Trịnh, một quận của thành phố Hán Trung 漢中市|汉中市[Han4 zhong1 Shi4], Thiểm Tây
+16946	3	博	learned; well-read	uyên bác
+16946	4	博	(bound form) doctoral degree (abbr. for 博士[bo2 shi4])	học vị tiến sĩ (viết tắt của 博士[bo2 shi4])
+16946	5	博	(bound form) blog (abbr. for 博客[bo2 ke4])	blog (viết tắt của 博客[bo2 ke4])
 16956	0	博士導師	doctoral advisor; PhD supervisor	thầy hướng dẫn tiến sĩ
 16977	0	博後	postdoc; postdoctoral fellow	nghiên cứu sinh sau tiến sĩ
 17011	0	博物學	natural history	bác vật học
@@ -749,10 +806,12 @@
 18565	1	古法	(of a product, craft etc) traditional; old-style	(sản phẩm, nghề thủ công, v.v.) theo lối cổ truyền; kiểu xưa
 18624	0	古麗	Gül (common female Uyghur name)	Gül (tên phụ nữ Duy Ngô Nhĩ phổ biến)
 18698	0	只當	(coll.) to take (sth) as …; to treat as …; to assume; to act as if …	(khẩu ngữ) coi (cái gì) là …; xem như …; cho rằng; làm như thể …
+18736	1	叫道	to shout	hét lên
 18743	1	召	name of an ancient state that existed in what is now Shaanxi Province	tên một nước cổ từng tồn tại ở vùng nay là tỉnh Thiểm Tây
 18744	0	召募	to recruit; to enlist	chiêu mộ
 18797	0	可可粉	cocoa powder	bột ca cao
 18798	0	可可脂	(loanword) cocoa butter	(từ mượn) bơ ca cao
+18824	4	可怕	frightful	đáng sợ
 18824	6	可怕	hideous	gớm ghiếc
 18901	0	可裂變同位素	fissionable isotope	đồng vị phân hạch được
 19116	0	司美格魯肽	(loanword) semaglutide – drug used to treat type 2 diabetes and obesity, marketed under the trademarks Ozempic, Rybelsus and Wegovy	(từ mượn) semaglutide, thuốc trị tiểu đường type 2 và béo phì (Ozempic, Rybelsus, Wegovy)
@@ -769,6 +828,7 @@
 19398	0	合歡	to have sex; to make love	giao hoan; làm tình
 19398	1	合歡	silk tree (Albizia julibrissin)	cây hợp hoan (Albizia julibrissin)
 19438	0	合聘	(Tw) (of multiple institutions, departments or organizations) to jointly recruit; to jointly appoint (sb)	(Đài Loan) (nhiều đơn vị) cùng tuyển dụng, bổ nhiệm
+19472	0	吉	short name for Jilin 吉林[Ji2 lin2]	tên gọi tắt của tỉnh Cát Lâm 吉林[Ji2 lin2]
 19480	0	吉他帶	guitar strap	dây đeo đàn ghi-ta
 19489	0	吉利丁	(loanword) gelatin	(từ mượn) gelatin
 19560	0	吉陽區	Jiyang, a district of Sanya City 三亞市|三亚市[San1 ya4 Shi4], Hainan	Cát Dương, một quận của thành phố Tam Á 三亞市|三亚市[San1 ya4 Shi4], Hải Nam
@@ -815,9 +875,11 @@
 20525	0	周年慶	anniversary celebration	lễ kỷ niệm thường niên
 20536	0	周日圈	(astronomy) diurnal circle	(thiên văn) vòng nhật động
 20537	0	周日運動	(astronomy) diurnal motion	(thiên văn) nhật động
+20611	4	味	sense	ý vị
 20622	1	味覺	gustation	sự nếm; vị giác
 20628	1	呵	(bound form) to scold	quát mắng
 20628	3	呵	(onom.) laughter (usu. reduplicated)	(tượng thanh) tiếng cười (thường lặp lại)
+20722	5	命名	naming	việc đặt tên
 20751	0	咀嚼肌	(anatomy) muscles of mastication	(giải phẫu) cơ nhai
 20846	0	和衣	with one's clothes on (when sleeping)	mặc nguyên quần áo (khi ngủ)
 20848	3	和解	conciliation	sự hòa giải
@@ -884,6 +946,7 @@
 22910	0	噴燈	blowtorch; blowlamp	đèn khò
 22911	0	噴瓜	squirting cucumber (Ecballium elaterium)	dưa chuột phun (Ecballium elaterium)
 22966	5	嚇	to frighten	làm cho sợ
+23058	2	嚴肅	to strictly enforce	thực thi nghiêm
 23086	0	嚼頭	chewiness	độ dai
 23086	1	嚼頭	(fig.) substance; depth; something to chew on (in a novel, movie etc)	(nghĩa bóng) chiều sâu đáng nghiền ngẫm
 23101	1	囉唆	troublesome; pesky	phiền phức; rắc rối
@@ -957,6 +1020,7 @@
 24506	0	地板價	floor price; rock-bottom price	giá sàn; giá chạm đáy
 24509	0	地栽	to grow in open ground (as opposed to pot cultivation 盆栽[pen2 zai1])	trồng dưới đất (khác với 盆栽[pen2 zai1])
 24532	0	地狹人稠	(idiom) small and densely populated	(thành ngữ) đất hẹp người đông
+24533	1	地獄	(coll.) (of humor, jokes, content etc) extremely dark or morally transgressive	(khẩu ngữ) (chuyện cười, nội dung) cực kỳ đen tối hoặc vượt giới hạn đạo đức
 24534	0	地獄笑話	(coll.) transgressive humor that treats tragedy, suffering, or other morally sensitive topics as jokes (implying that laughing would send one to hell)	(khẩu ngữ) đùa cợt bi kịch, chuyện nhạy cảm (hài đen, cười là xuống địa ngục)
 24538	0	地球同步衛星	(astronomy) geosynchronous satellite	(thiên văn) vệ tinh địa đồng bộ
 24539	0	地球同步軌道	(astronomy) geosynchronous orbit	(thiên văn) quỹ đạo địa đồng bộ
@@ -970,6 +1034,7 @@
 24630	0	地震速報	real-time report of earthquake data	tin nhanh số liệu động đất
 24630	1	地震速報	earthquake alert	cảnh báo động đất
 24646	0	地龍	(TCM) earthworm	(Đông y) giun đất; địa long
+24656	1	均	(literary) without exception; all	(văn học) đều; tất cả
 24713	0	坎炁	(TCM) umbilical cord (used as medicine)	(đông y) dây rốn (làm thuốc)
 24738	0	坐大	(derog.) to become powerful or influential	(miệt thị) trở nên lớn mạnh, có thế lực
 24772	0	坐視	to stand by and watch; to look on passively	khoanh tay đứng nhìn; thờ ơ bàng quan
@@ -983,6 +1048,9 @@
 25009	0	埃曼塔	Emmentaler (cheese)	phô mai Emmental
 25028	0	埃米	angstrom (Å)	ăngstrôm (Å)
 25047	0	埋孔	(electronics) buried via	(điện tử) lỗ chôn (buried via)
+25066	0	城區	Cheng District or Chengqu, a district of Shanwei City 汕尾市[Shan4 wei3 Shi4], Guangdong	quận Thành, một quận của thành phố Sán Vĩ 汕尾市[Shan4 wei3 Shi4], Quảng Đông
+25066	1	城區	Cheng District or Chengqu, a district of Yangquan City 陽泉市|阳泉市[Yang2 quan2 Shi4], Shanxi	quận Thành, một quận của thành phố Dương Tuyền 陽泉市|阳泉市[Yang2 quan2 Shi4], Sơn Tây
+25066	2	城區	Cheng District or Chengqu, a district of Jincheng City 晉城市|晋城市[Jin4 cheng2 Shi4], Shanxi	quận Thành, một quận của thành phố Tấn Thành 晉城市|晋城市[Jin4 cheng2 Shi4], Sơn Tây
 25078	0	城巴佬	(slang) (jocular) "city bumpkin", city person lacking basic rural or natural-world knowledge (play on 鄉巴佬|乡巴佬[xiang1 ba5 lao3])	(tiếng lóng) (đùa) "dân thành phố quê mùa", không biết gì về nông thôn (nhại 鄉巴佬|乡巴佬[xiang1 ba5 lao3])
 25098	0	城裡人	city dweller; townspeople	người thành phố
 25162	0	執委	executive committee member (abbr. for 執行委員|执行委员[zhi2 xing2 wei3 yuan2])	ủy viên chấp hành (viết tắt của 執行委員|执行委员[zhi2 xing2 wei3 yuan2])
@@ -994,20 +1062,29 @@
 25274	0	基本面	basics; essentials; fundamentals	nền tảng cơ bản
 25274	1	基本面	(finance) fundamentals	(tài chính) các yếu tố cơ bản
 25282	0	基模	(psychology) schema	(tâm lý) sơ đồ nhận thức (schema)
+25418	2	堆	a mass	khối lớn
+25418	5	堆	stack	chồng
 25419	0	堆堆帽	slouchy beanie	mũ len trùm rủ
 25457	0	堡壘機	(computing) bastion host; jump server	(tin học) máy chủ pháo đài (bastion host); máy chủ trung chuyển
+25487	0	報	to report; to inform; to announce	báo cáo; thông báo
+25487	1	報	to respond; to reply	đáp lại; trả lời
 25487	2	報	to sign up for; to register for (abbr. for 報名|报名[bao4 ming2])	đăng ký; ghi danh (viết tắt của 報名|报名[bao4 ming2])
 25487	3	報	to reward; to recompense	khen thưởng; đền đáp
+25487	4	報	to take revenge; to retaliate	trả thù; báo thù
+25487	5	報	newspaper	báo; tờ báo
 25487	6	報	periodical; journal	tạp chí định kỳ
+25487	7	報	bulletin	bản tin
 25487	8	報	telegram	điện báo
 25553	0	報業	newspaper industry	ngành báo chí
 25555	0	報毒	(of antivirus software) to report a virus	(phần mềm diệt virus) báo virus
 25588	0	報關員	customs broker	nhân viên khai báo hải quan
 25605	0	場記	(filmmaking) script supervisor	(làm phim) thư ký trường quay
+25609	1	場面	spectacle	cảnh tượng
 25652	1	塑像	a statue created through such a process	bức tượng được làm theo cách đó
 25655	0	塑形	to shape; to mold; to sculpt	tạo hình; nặn
 25655	1	塑形	(fitness) to tone or contour the body	(thể hình) làm săn chắc, tạo dáng
 25658	0	塑料姐妹花	(neologism, 2017) (slang) a pair of women whose seemingly close friendship is actually shallow, insincere and subtly competitive; fake besties; frenemies	(từ mới, 2017) (tiếng lóng) chị em "cây khế", bạn giả tạo ngầm ganh đua
+25674	1	塔	(loanword) (pastry) tart	(từ mượn) bánh tart
 25688	0	塔口	(loanword) taco	(từ mượn) bánh taco
 25689	0	塔可	(loanword) taco	(từ mượn) bánh taco
 25690	0	塔可餅	(loanword) taco	(từ mượn) bánh taco
@@ -1034,6 +1111,7 @@
 26367	0	夏奧會	the Summer Olympic Games; the Summer Olympics	Thế vận hội Mùa hè
 26401	0	夏裝	summer clothing; summer clothes	quần áo mùa hè
 26405	0	夒	a kind of gibbon (old variant of 猱[nao2])	một loài vượn (dạng cổ của 猱[nao2])
+26416	3	外	external	đối ngoại
 26457	0	外公	(coll.) mother's father	(khẩu ngữ) cha của mẹ
 26462	0	外刊	foreign-published periodical	tạp chí xuất bản ở nước ngoài
 26523	0	外戚	(historical) consort kin	(lịch sử) ngoại thích
@@ -1095,6 +1173,7 @@
 27646	0	大秘	(coll.) top aide; senior personal secretary (to a senior official)	(khẩu ngữ) thư ký thân tín của quan chức cấp cao
 27649	0	大窪區	Dawa, a district of Panjin City 盤錦市|盘锦市[Pan2 jin3 Shi4], Liaoning	Đại Oa, một quận của thành phố Bàn Cẩm 盤錦市|盘锦市[Pan2 jin3 Shi4], Liêu Ninh
 27804	0	大豐區	Dafeng, a district of Yancheng City 鹽城市|盐城市[Yan2 cheng2 Shi4], Jiangsu	Đại Phong, một quận của thành phố Diêm Thành 鹽城市|盐城市[Yan2 cheng2 Shi4], Giang Tô
+27855	1	大都	metropolitan	thuộc đô thị lớn
 27879	0	大開眼界	(idiom) to broaden one's horizons greatly	(thành ngữ) được mở rộng tầm mắt
 27881	0	大閘蟹	Chinese mitten crab (Eriocheir sinensis); Shanghai hairy crab	cua lông (Eriocheir sinensis)
 27886	0	大阪燒	okonomiyaki (Japanese savory pancake) in the Kansai or Osaka 大阪[Da4 ban3] style	bánh xèo Nhật (okonomiyaki) kiểu Kansai hoặc 大阪[Da4 ban3]
@@ -1187,6 +1266,7 @@
 30044	0	娓娓	(to speak) at length; engagingly; captivatingly	(nói) thao thao, hấp dẫn
 30046	0	娓娓而談	(idiom) to speak engagingly	(thành ngữ) nói chuyện duyên dáng, lôi cuốn
 30048	0	娘倆	(coll.) mother and her child	(khẩu ngữ) hai mẹ con
+30066	7	娛樂	joy	niềm vui
 30137	0	婕妤	second-rank concubine (title for an imperial concubine ranked two levels below the empress)	tiệp dư (bậc phi thấp hơn hoàng hậu hai bậc)
 30142	0	婚介所	matchmaking agency; dating service (abbr. for 婚姻介紹所|婚姻介绍所[hun1 yin1 jie4 shao4 suo3])	trung tâm môi giới hôn nhân (viết tắt của 婚姻介紹所|婚姻介绍所[hun1 yin1 jie4 shao4 suo3])
 30143	0	婚俗	marriage custom	phong tục cưới hỏi
@@ -1197,6 +1277,8 @@
 30243	0	媚世	(literary) to pander to popular tastes; to conform opportunistically to prevailing trends	(văn học) a dua theo thời
 30249	0	媚男	(slang) to pander to men	(tiếng lóng) nịnh nọt đàn ông
 30276	0	媼神	(archaic) Earth Deity (name used in the Han dynasty, but later largely superseded by 后土[Hou4 tu3])	(cổ) thần đất (tên dùng đời Hán, sau được thay bằng 后土[Hou4 tu3])
+30277	0	媽	ma	má
+30277	1	媽	mom	mẹ (thân mật)
 30280	0	媽媽	mama	má; mẹ
 30280	1	媽媽	mommy	mẹ (cách gọi thân mật)
 30313	0	嫉惡如仇	(idiom) to hate evil as one hates an enemy	(thành ngữ) ghét cái ác như kẻ thù
@@ -1213,6 +1295,7 @@
 30554	0	子長市	Zichang, a county-level city in Yan'an City 延安市[Yan2 an1 Shi4], Shaanxi	Tử Trường, một thành phố cấp huyện ở thành phố Diên An 延安市[Yan2 an1 Shi4], Thiểm Tây
 30605	0	孔院	Confucius Institute (abbr. for 孔子學院|孔子学院[Kong3 zi3 Xue2 yuan4])	Viện Khổng Tử (viết tắt của 孔子學院|孔子学院[Kong3 zi3 Xue2 yuan4])
 30635	0	字字珠璣	(idiom) every word is a gem	(thành ngữ) chữ nào cũng là châu ngọc
+30639	0	字幕	subtitles; captions (of a movie etc)	phụ đề; chú thích
 30698	0	存在感	sense of presence; sense of existence	cảm giác về sự hiện diện; cảm giác mình tồn tại
 30707	0	存款人	depositor	người gửi tiền
 30717	0	存疑	to leave a question open	để ngỏ một vấn đề
@@ -1223,6 +1306,7 @@
 30827	0	孤例	isolated case; sole instance	trường hợp cá biệt
 30963	0	學區房	a residential property located within the designated catchment area of a desirable school, often sought after by parents to secure school admission for their children	nhà đúng tuyến trường tốt
 30964	0	學友	schoolmate; classmate	bạn học
+30968	1	學問	a body of specialized knowledge (CL:門|门[men2]); (fig.) any activity that demands expertise, skill or experience (e.g. gathering forensic evidence, selecting clothing, managing relationships)	một ngành kiến thức chuyên môn (lượng từ: 門|门[men2]); (nghĩa bóng) việc đòi hỏi chuyên môn, kỹ năng hoặc kinh nghiệm
 30989	0	學期	term	học kỳ
 31014	0	學碩	academic master's degree (abbr. for 學術學位碩士|学术学位硕士[xue2 shu4 xue2 wei4 shuo4 shi4])	thạc sĩ nghiên cứu học thuật (viết tắt của 學術學位碩士|学术学位硕士[xue2 shu4 xue2 wei4 shuo4 shi4])
 31051	0	孺子可教	(idiom) this young person is worth teaching (used to praise sb as promising or capable of being taught)	(thành ngữ) đứa trẻ này dạy được
@@ -1253,6 +1337,7 @@
 31744	0	定速巡航	(automotive) cruise control	(ô tô) kiểm soát hành trình
 31756	0	定陶區	Dingtao, a district of Heze City 菏澤市|菏泽市[He2 ze2 Shi4], Shandong	Định Đào, một quận của thành phố Hà Trạch 菏澤市|菏泽市[He2 ze2 Shi4], Sơn Đông
 31785	0	宜州區	Yizhou, a district of Hechi City 河池市[He2 chi2 Shi4], Guangxi	Nghi Châu, một quận của thành phố Hà Trì 河池市[He2 chi2 Shi4], Quảng Tây
+31812	1	客	classifier for servings or portions (when ordering food)	lượng từ cho suất ăn (khi gọi món)
 31815	0	客似雲來	to be bustling with customers	khách đông nườm nượp
 31816	0	客單價	average transaction value per customer (i.e. the average amount a customer spends per visit or transaction)	giá trị đơn hàng trung bình mỗi khách
 31906	0	宣發	to promote; to publicize; to market	tuyên truyền; quảng bá; tiếp thị
@@ -1263,9 +1348,17 @@
 32175	0	容恕	to forgive; to pardon	tha thứ
 32199	0	宿便	(medicine) impacted stool	(y) phân ứ đọng
 32246	0	寂寂無名	unknown; unrenowned	vô danh
+32253	0	寄	to entrust; to place in sb's care	gửi; gửi thư
+32253	1	寄	(bound form) to depend on; to attach oneself to; to reside temporarily	phụ thuộc vào; nương nhờ; ở nhờ
+32253	2	寄	(bound form) foster (as in 寄女[ji4 nu : 3] foster daughter)	nuôi (như trong 寄女[ji4 nu : 3] con gái nuôi)
 32277	0	寄物	to check in items (at a cloakroom, locker etc)	gửi đồ
 32279	0	寄物處	coat check; cloakroom; checkroom	phòng gửi đồ
 32288	0	寄語	to give an earnest message of good wishes, encouragement, or advice etc; a message of this sort	gửi gắm lời chúc, lời động viên; lời nhắn nhủ
+32303	1	密	name of an ancient state	tên một nước cổ
+32303	2	密	dense; close; thick	dày đặc; rậm
+32303	3	密	intimate; close	thân mật; gần gũi
+32303	4	密	(bound form) secret; confidential	bí mật
+32303	5	密	(Internet slang) to send a private message to (sb); to DM	(tiếng lóng mạng) nhắn tin riêng cho (ai đó)
 32382	0	密道	secret passage; hidden tunnel	mật đạo; đường hầm bí mật
 32404	0	富哥	rich guy	anh nhà giàu
 32418	0	富家翁	man of wealth; rich man	phú ông
@@ -1277,6 +1370,7 @@
 32641	0	實木	solid wood	gỗ tự nhiên
 32649	0	實況照片	live photo; motion photo (a still photo with a few seconds of video captured before and after the photo is taken)	ảnh động (live photo)
 32652	0	實洋	(publishing industry) revenue generated from the sale of books in an edition	(xuất bản) doanh thu thực từ việc bán sách
+32657	0	實用	to apply in practice	áp dụng vào thực tế
 32664	1	實習	field work	công tác thực địa
 32664	3	實習	internship	kỳ thực tập
 32681	3	實質性	considerable	đáng kể; lớn
@@ -1298,6 +1392,7 @@
 33243	2	專門	(of institutions, personnel etc) designated or assigned for a specific task; special	(cơ quan, nhân sự, v.v.) chuyên trách; đặc biệt
 33288	0	尊親屬	(law) elder relatives; relatives of a senior generation such as parents, uncles or grandparents	(pháp luật) tôn thân thuộc; họ hàng bậc trên như cha mẹ, chú bác hoặc ông bà
 33446	0	對版	(of a product) to match the advertised description	(sản phẩm) đúng với mô tả quảng cáo
+33464	1	對等	equivalent; commensurate; matching (in value, level etc)	tương đương; tương xứng
 33482	0	對號座	reserved seat; assigned seat	ghế đặt trước; ghế đã định số
 33522	1	導入	to channel	dẫn (vào một kênh, một hướng)
 33526	0	導出範疇	(math.) derived category	(toán) phạm trù dẫn xuất
@@ -1400,6 +1495,8 @@
 35876	0	巴	Ba, a state during the Zhou dynasty (in present-day Chongqing and the eastern part of Sichuan)	nước Ba, một nước thời nhà Chu (ở Trùng Khánh và phía đông Tứ Xuyên ngày nay)
 35876	1	巴	the east of Sichuan and Chongqing Municipality	vùng phía đông Tứ Xuyên và thành phố Trùng Khánh
 35876	3	巴	(bound form) abbr. for 巴勒斯坦[Ba1 le4 si1 tan3] (Palestine), 巴基斯坦[Ba1 ji1 si1 tan3] (Pakistan) or 巴西[Ba1 xi1] (Brazil)	viết tắt của 巴勒斯坦[Ba1 le4 si1 tan3] (Palestine), 巴基斯坦[Ba1 ji1 si1 tan3] (Pakistan) hoặc 巴西[Ba1 xi1] (Brazil)
+35876	4	巴	to long for	khao khát
+35876	5	巴	to wish	mong muốn
 35876	10	巴	next to	bên cạnh
 35890	0	巴克拉瓦	(loanword) baklava	(từ mượn) bánh baklava
 35910	0	巴卡拉瓦	(loanword) baklava	(từ mượn) bánh baklava
@@ -1431,6 +1528,8 @@
 36494	0	師爺	(historical) privately hired legal or administrative advisor to a government official	(lịch sử) sư gia, người được quan thuê làm cố vấn
 36494	1	師爺	teacher's teacher (in academic lineage)	thầy của thầy
 36496	0	師祖	teacher of one's teacher (esp. in a lineage)	sư tổ
+36526	2	帶	girdle	đai; dây lưng
+36526	14	帶	to bring	mang đến; đem theo
 36540	0	帶大	(coll.) to raise (a child or animal) to adulthood; to bring up	(khẩu ngữ) nuôi (con hoặc con vật) khôn lớn; nuôi nấng
 36548	0	帶歪	(coll.) to lead astray	(khẩu ngữ) làm cho lạc lối
 36552	0	帶狀電纜	ribbon cable	cáp ruy băng
@@ -1441,6 +1540,7 @@
 36763	0	干謁	(literary) to seek an audience with sb in power (to solicit favor)	(văn học) cầu kiến người quyền thế để xin ân huệ
 36819	0	平壩區	Pingba, a district of Anshun City 安順市|安顺市[An1 shun4 Shi4], Guizhou	Bình Bá, một quận của thành phố An Thuận 安順市|安顺市[An1 shun4 Shi4], Quý Châu
 36823	0	平安區	Ping'an, a district of Haidong City 海東市|海东市[Hai3 dong1 Shi4], Qinghai	Bình An, một quận của thành phố Hải Đông 海東市|海东市[Hai3 dong1 Shi4], Thanh Hải
+36831	1	平定	to pacify	bình định; dẹp yên
 36846	0	平平無奇	(idiom) ordinary; unremarkable; nothing special	(thành ngữ) bình thường; chẳng có gì lạ
 36894	0	平果市	Pingguo, a county-level city in Baise City 百色市[Bai3 se4 Shi4], Guangxi	Bình Quả, thành phố cấp huyện thuộc Bách Sắc 百色市[Bai3 se4 Shi4], Quảng Tây
 36909	0	平泉市	Pingquan, a county-level city in Chengde City 承德市[Cheng2 de2 Shi4], Hebei	Bình Tuyền, thành phố cấp huyện thuộc Thừa Đức 承德市[Cheng2 de2 Shi4], Hà Bắc
@@ -1452,8 +1552,10 @@
 36986	0	平郵	ordinary mail (not express or registered)	thư thường
 36990	0	平鋪直敘	(idiom) (neutral) to narrate in a plain, unaffected manner; (mildly critical) to recount events in a flat, colorless style	(thành ngữ) kể mộc mạc; kể đều đều nhạt nhẽo
 37007	0	平面鏡	(physics) plane mirror	(vật lý) gương phẳng
+37011	3	平順	plain sailing	thuận buồm xuôi gió
 37014	0	平頭哥	(slang) honey badger (Mellivora capensis)	(tiếng lóng) lửng mật (Mellivora capensis)
 37020	0	年上	(slang) the older person in a romantic relationship; an older partner	(tiếng lóng) người lớn tuổi hơn trong một mối tình; người yêu lớn tuổi hơn
+37021	0	年下	(slang) the younger person in a romantic relationship; a younger partner	(tiếng lóng) người nhỏ tuổi hơn trong một mối quan hệ yêu đương
 37036	0	年刊	an annual; a yearbook	niên san; niên giám
 37108	0	年逾	over (a certain age)	hơn (một độ tuổi nào đó)
 37110	0	年過	over (a certain age)	quá (một độ tuổi nào đó)
@@ -1467,11 +1569,18 @@
 37203	0	幼子	youngest son; very young son	con trai út; con còn thơ
 37206	0	幼師	preschool teacher (abbr. for 幼兒教師|幼儿教师[you4 er2 jiao4 shi1])	giáo viên mầm non (viết tắt của 幼兒教師|幼儿教师[you4 er2 jiao4 shi1])
 37209	0	幼態	baby-faced; having a childlike face	mặt trẻ con
+37319	0	庇護	to shelter; to protect; to provide refuge	che chở; bảo vệ; cho nơi trú ẩn
+37319	1	庇護	(law) asylum	(luật) tị nạn; quyền tị nạn
 37320	0	庇護所	shelter; refuge; sanctuary	nơi trú ẩn; nơi nương náu
 37323	0	床	bed; couch (furniture that one can lie down on) (CL:張|张[zhang1])	giường; ghế dài (đồ đạc có thể nằm lên) (lượng từ: 張|张[zhang1])
+37323	1	床	bed; bottom (of rivers, oceans, gardens etc)	đáy; lòng (sông, biển, vườn, v.v.)
+37323	2	床	frame; chassis	khung; giá đỡ
+37323	3	床	classifier for blankets, quilts etc	lượng từ cho chăn, mền
 37339	0	床蝨	bedbug	rệp giường
 37440	0	度假村	resort (vacation property)	khu nghỉ dưỡng
 37448	0	度牒	Buddhist or Taoist ordination certificate issued by government	độ điệp (chứng nhận xuất gia do nhà nước cấp)
+37452	1	座	base; stand	đế; bệ
+37452	2	座	(bound form) constellation	chòm sao
 37454	0	座上賓	distinguished guest; honored guest	thượng khách
 37518	0	庫車市	Kuqa, a county-level city in Aksu Prefecture 阿克蘇地區|阿克苏地区[A1 ke4 su1 Di4 qu1], Xinjiang	Kuqa (Khố Xa), thành phố cấp huyện thuộc địa khu Aksu 阿克蘇地區|阿克苏地区[A1 ke4 su1 Di4 qu1], Tân Cương
 37562	0	康定市	Kangding, a county-level city in Garzê Tibetan Autonomous Prefecture 甘孜藏族自治州[Gan1 zi1 Zang4 zu2 Zi4 zhi4 zhou1], Sichuan	Khang Định, thành phố cấp huyện thuộc Châu tự trị dân tộc Tạng Cam Tư 甘孜藏族自治州[Gan1 zi1 Zang4 zu2 Zi4 zhi4 zhou1], Tứ Xuyên
@@ -1488,6 +1597,7 @@
 37731	0	廢案	scrapped plan, proposal, or design	phương án, thiết kế bị bỏ
 37739	0	廢熱	waste heat	nhiệt thải
 37760	0	廣信區	Guangxin, a district of Shangrao City 上饒市|上饶市[Shang4 rao2 Shi4], Jiangxi	Quảng Tín, một quận của thành phố Thượng Nhiêu 上饒市|上饶市[Shang4 rao2 Shi4], Giang Tây
+37767	1	廣告	a commercial	quảng cáo thương mại
 37790	0	廣子	(slang) advertisement; ad	(tiếng lóng) quảng cáo
 37792	0	廣安區	Guang'an, a district of Guang'an City 廣安市|广安市[Guang3 an1 Shi4], Sichuan	Quảng An, một quận của thành phố Quảng An 廣安市|广安市[Guang3 an1 Shi4], Tứ Xuyên
 37808	0	廣式	Cantonese-style	kiểu Quảng Đông
@@ -1495,6 +1605,7 @@
 37848	0	廣而告之	to publicize widely	loan báo rộng rãi
 37859	0	廣豐區	Guangfeng, a district of Shangrao City 上饒市|上饶市[Shang4 rao2 Shi4], Jiangxi	Quảng Phong, một quận của thành phố Thượng Nhiêu 上饒市|上饶市[Shang4 rao2 Shi4], Giang Tây
 37883	0	廬山市	Lushan, a county-level city in Jiujiang City 九江市[Jiu3 jiang1 Shi4], Jiangxi	Lư Sơn, thành phố cấp huyện thuộc Cửu Giang 九江市[Jiu3 jiang1 Shi4], Giang Tây
+37899	1	延壽	to prolong life; to extend lifespan	kéo dài tuổi thọ
 37926	0	延燒	(of fire) to continue burning; to spread	(lửa) tiếp tục cháy lan
 37926	1	延燒	(fig.) (of a disease, controversy, issue or trend) to spread; to intensify; to gain traction	(nghĩa bóng) (bệnh, tranh cãi, trào lưu) lan rộng; nóng lên
 37968	0	建安區	Jian'an, a district of Xuchang City 許昌市|许昌市[Xu3 chang1 Shi4], Henan	Kiến An, một quận của thành phố Hứa Xương 許昌市|许昌市[Xu3 chang1 Shi4], Hà Nam
@@ -1504,13 +1615,16 @@
 38058	0	弄璋	(literary) to have a baby boy; to celebrate the birth of a son	(văn học) sinh con trai
 38059	0	弄瓦	(literary) to have a baby girl; to celebrate the birth of a daughter	(văn học) sinh con gái
 38109	0	弓臂	(archery) bow limb	(bắn cung) cánh cung
+38129	8	引	to guide	hướng dẫn; dẫn đường
 38137	0	引以為鑑	to take a lesson from (an adverse experience)	lấy đó làm bài học
 38154	0	引導師	(workshop) facilitator	người điều phối (hội thảo)
 38158	0	引戰	(Internet slang) to bait others into an argument; to ragebait	(tiếng lóng mạng) gây war; khích bác
 38193	0	引線框架	(electronics) lead frame	(điện tử) khung dẫn (lead frame)
 38318	0	弱旅	(sports) weak team; underdog (team)	(thể thao) đội yếu; đội cửa dưới
+38483	0	強攻	(military) to take by storm	(quân sự) tấn công mạnh để chiếm
 38509	0	強調色	accent color	màu nhấn
 38577	0	彈珠機	pachinko machine	máy pachinko
+38609	0	彌勒	Maitreya, the future Bodhisattva, to come after Shakyamuni Buddha	Di Lặc, vị Bồ Tát tương lai sẽ đến sau Phật Thích Ca Mâu Ni
 38611	0	彌勒市	Mile, a county-level city in Honghe Hani and Yi Autonomous Prefecture 紅河哈尼族彝族自治州|红河哈尼族彝族自治州[Hong2 he2 Ha1 ni2 zu2 Yi2 zu2 Zi4 zhi4 zhou1], Yunnan	Di Lặc, thành phố cấp huyện thuộc Châu tự trị dân tộc Hà Nhì và Di Hồng Hà 紅河哈尼族彝族自治州|红河哈尼族彝族自治州[Hong2 he2 Ha1 ni2 zu2 Yi2 zu2 Zi4 zhi4 zhou1], Vân Nam
 38634	0	彍	(literary) to draw one's bow to the full	(văn học) giương cung hết cỡ
 38692	0	形參	(computing) formal parameter (abbr. for 形式參數|形式参数[xing2 shi4 can1 shu4])	(tin học) tham số hình thức (viết tắt của 形式參數|形式参数[xing2 shi4 can1 shu4])
@@ -1528,6 +1642,7 @@
 38883	0	影響因子	impact factor (of an academic journal)	hệ số tác động (của tạp chí khoa học)
 38933	0	往前	(in) the past	(trong) quá khứ; trước kia
 39008	0	待辦	pending; to be dealt with; (attributive) to-do	đang chờ xử lý; cần giải quyết; (định ngữ) việc cần làm
+39016	1	很	(also, often used before an adjective without intensifying its meaning, i.e. as a meaningless syntactic element)	(thường đứng trước tính từ mà không nhấn mạnh nghĩa)
 39017	0	很是	(formal) very; quite; deeply (usu. followed by a two-syllable adjective or verb)	(trang trọng) rất; khá; vô cùng (thường đi trước tính từ hoặc động từ hai âm tiết)
 39030	6	後	post-	hậu-
 39039	0	後來者居上	the latecomers surpass their predecessors	hậu sinh khả úy; người đến sau vượt người đi trước
@@ -1560,16 +1675,19 @@
 39528	0	循環經濟	circular economy	kinh tế tuần hoàn
 39550	0	微創	(of surgery, treatment etc) minimally invasive	(phẫu thuật, điều trị) xâm lấn tối thiểu
 39554	0	微動開關	microswitch	công tắc vi mô (microswitch)
+39556	0	微博	Weibo (Chinese social media platform)	Weibo (mạng xã hội Trung Quốc)
 39574	0	微控制器	microcontroller unit (MCU)	vi điều khiển (MCU)
 39629	0	微觀經濟學	microeconomics	kinh tế học vi mô
 39634	0	微距	(photography) (of a lens etc) macro; close-up	(nhiếp ảnh) chụp cận cảnh; macro
 39693	0	德勒斯登	(Tw) Dresden, capital of Saxony, Germany	(Đài Loan) Dresden, thủ phủ bang Sachsen, Đức
 39707	0	德國結	pretzel	bánh quy xoắn (pretzel)
+39721	1	德州	Texas (abbr. for 德克薩斯州|德克萨斯州[De2 ke4 sa4 si1 Zhou1])	Texas (viết tắt của 德克薩斯州|德克萨斯州[De2 ke4 sa4 si1 Zhou1])
 39726	0	德式	German-style	kiểu Đức
 39755	0	德比	(sports) (loanword) derby (contest between local rivals)	(thể thao) (từ mượn) trận derby
 39764	0	德爾塔	delta (Greek letter Δ, δ)	delta (chữ Hy Lạp Δ, δ)
 39770	0	德育處	Moral Education Office (administrative department in Chinese schools responsible for overseeing student conduct, moral and ideological education, mental health, safety, aesthetic and patriotic education, extracurricular activities and coordination with families and student organizations)	phòng giáo dục đạo đức (ở trường học Trung Quốc)
 39776	0	德藝雙馨	(idiom) possessing both integrity and artistic skills	(thành ngữ) đức nghệ song toàn
+39818	2	心	intention	ý định; lòng
 39856	0	心安	at ease; reassured	yên lòng; an tâm
 39876	0	心心念念	(idiom) to constantly think about; to be preoccupied with; to set one's heart on	(thành ngữ) lúc nào cũng nhớ nghĩ, canh cánh trong lòng
 39894	0	心慈手軟	(idiom) softhearted; merciful	(thành ngữ) mềm lòng
@@ -1585,10 +1703,13 @@
 40069	0	心頭好	favorite; something preferred over others	món yêu thích nhất
 40080	0	心魔	inner demons; psychological obstacle or fixation	tâm ma; rào cản hay ám ảnh tâm lý
 40099	0	必殺技	(gaming or wrestling) finishing move; finisher	(game, đấu vật) đòn kết liễu
+40111	0	必須	to have to	phải; cần phải
+40111	1	必須	must	nhất định phải
 40123	0	忌食	(formal) to avoid (certain foods)	(trang trọng) kiêng ăn
 40189	0	忘年之交	(idiom) friends with a significant age gap	(thành ngữ) bạn vong niên
 40191	0	忘年戀	romantic relationship with a significant age gap	tình yêu chênh lệch tuổi tác
 40232	0	忠恕	loyalty and consideration for others; magnanimity (ideal virtues in Confucianism)	trung thứ (trung thành và khoan dung, đức của Nho giáo)
+40251	10	快	plainspoken	thẳng thắn
 40272	0	快時尚	fast fashion	thời trang nhanh
 40281	0	快消	fast-moving consumer goods (FMCG) (abbr. for 快速消費品|快速消费品[kuai4 su4 xiao1 fei4 pin3])	hàng tiêu dùng nhanh (viết tắt của 快速消費品|快速消费品[kuai4 su4 xiao1 fei4 pin3])
 40282	0	快消品	fast-moving consumer goods (FMCG) (abbr. for 快速消費品|快速消费品[kuai4 su4 xiao1 fei4 pin3])	hàng tiêu dùng nhanh (viết tắt của 快速消費品|快速消费品[kuai4 su4 xiao1 fei4 pin3])
@@ -1614,6 +1735,7 @@
 40913	0	恨國	to hate one's country	căm ghét đất nước mình
 40914	0	恨天高	(slang) sky-high heels; ultra-high-heeled shoes	(tiếng lóng) giày cao gót cực cao
 40915	0	恨嫁	(of a woman) to yearn to get married	(phụ nữ) mong được lấy chồng
+40921	1	恩	(coll.) used like 嗯[en4] in online chat, expressing agreement	(khẩu ngữ) dùng như 嗯[en4] khi trò chuyện trên mạng, tỏ ý đồng ý
 40931	0	恩客	patron of a prostitute or courtesan (traditional euphemistic term, still used in modern writing)	ân khách; khách làng chơi
 40961	0	恩陽區	Enyang, a district of Bazhong City 巴中市[Ba1 zhong1 Shi4], Sichuan	Ân Dương, một quận của thành phố Ba Trung 巴中市[Ba1 zhong1 Shi4], Tứ Xuyên
 41008	0	息影	(of an actor) to retire from acting	(diễn viên) giải nghệ
@@ -1637,6 +1759,10 @@
 41590	0	惺惺	(literary) awake	(văn học) tỉnh táo
 41590	1	惺惺	(literary) intelligent; clever	(văn học) thông minh
 41591	0	惺惺作態	(idiom) to put on an act	(thành ngữ) giả vờ giả vịt
+41624	0	意	(bound form) idea; thought; meaning; sense	ý tưởng; ý nghĩa; suy nghĩ
+41624	1	意	(bound form) intention; feeling; inclination; state of mind	ý định; cảm xúc; tâm trạng
+41624	2	意	(bound form) Italy (abbr. for 意大利[Yi4 da4 li4])	Ý (viết tắt của 意大利[Yi4 da4 li4])
+41634	1	意味著	to mean	có nghĩa là
 41644	0	意大利青醬	pesto (sauce made with basil, garlic, olive oil, pine nuts and cheese)	sốt pesto
 41647	0	意式	Italian-style	kiểu Ý
 41674	0	意義	sense	ý nghĩa; nghĩa
@@ -1656,10 +1782,13 @@
 42041	0	慕洋犬	(slang) (derog.) person who uncritically admires the West, esp. Western liberal ideals, and criticizes China by those standards	(tiếng lóng) (miệt thị) kẻ sính ngoại, lấy chuẩn phương Tây chê Trung Quốc
 42116	0	慢碳	slow carbs; low-GI carbohydrates	tinh bột hấp thu chậm; GI thấp
 42165	0	慰問金	condolence payment; compensation given in cases of bereavement, serious injury or hardship	tiền thăm hỏi; tiền phúng viếng, trợ cấp khi có tang, bị thương nặng hoặc hoạn nạn
+42350	1	懂	to comprehend	hiểu rõ
 42352	0	懂哥	(slang) Mr. Know-it-all	(tiếng lóng) kẻ tỏ ra biết tuốt
+42379	0	應分	(of a course of action) within one's area of responsibility; expected of one; obligatory (for a person in that role)	(việc làm) thuộc phận sự; lẽ ra phải làm
 42398	0	應屆生	student graduating in the current academic year; current-year graduate; fresh graduate	sinh viên, học sinh tốt nghiệp năm nay
 42468	0	應選	to run for election	ứng cử
 42468	1	應選	to be selected; to be elected	được chọn; trúng cử
+42483	0	懞	(literary) sincere; honest; genuine	(văn học) chân thành; thật thà
 42529	0	懶癌	(humorous) extreme laziness	(đùa) bệnh lười giai đoạn cuối
 42529	1	懶癌	(coll.) indolent cancer (esp. thyroid cancer)	(khẩu ngữ) ung thư tiến triển chậm (nhất là ung thư tuyến giáp)
 42534	0	懶音	(linguistics) phonological reduction; lazy pronunciation; allegro speech	(ngôn ngữ học) phát âm lười (giản lược âm)
@@ -1673,9 +1802,11 @@
 42729	0	成人用品	adult products; sex-related goods (condoms, lubricants, sex toys etc)	đồ dùng người lớn (bao cao su, gel bôi trơn, đồ chơi tình dục...)
 42744	0	成功大學	National Cheng Kung University (NCKU), a public research university in Tainan, Taiwan	Đại học Quốc lập Thành Công (NCKU), một đại học nghiên cứu công lập ở Đài Nam, Đài Loan
 42768	0	成大	National Cheng Kung University (abbr. for 成功大學|成功大学[Cheng2 gong1 Da4 xue2])	Đại học Quốc lập Thành Công (viết tắt của 成功大學|成功大学[Cheng2 gong1 Da4 xue2])
+42779	2	成就	achievement	thành tựu
 42800	0	成方	(TCM) set prescription (i.e. medicine specifically prescribed for a definite condition)	(Đông y) phương thuốc định sẵn (thuốc kê riêng cho một bệnh trạng nhất định)
 42839	0	成聖	(Christianity) to be sanctified; to become holy	(Kitô giáo) được thánh hóa; nên thánh
 42915	0	戒牒	Buddhist or Taoist ordination certificate issued by monastic authorities	giới điệp (chứng nhận thụ giới Phật, Đạo)
+42974	1	截止	(electricity) cut-off	(điện) ngắt mạch
 42975	0	截止到	(before an expression indicating a point of time) up to (that point); as of (that time)	tính đến (một thời điểm)
 42978	0	截止至	(before an expression indicating a point of time) up to (that point); as of (that time)	tính đến (một thời điểm)
 42992	0	戮力	(literary) to join forces; to exert every effort	(văn học) chung sức; dốc sức
@@ -1689,6 +1820,7 @@
 43311	0	扇葉	fan blade	cánh quạt
 43312	0	扇蝦	fan lobster (esp. species of the genera Ibacus or Parribacus, both belonging to the slipper lobster family)	tôm mũ ni (chi Ibacus, Parribacus)
 43324	0	手下敗將	(idiom) one's defeated opponent	(thành ngữ) bại tướng dưới tay
+43344	1	手套	mitten	găng tay liền ngón
 43391	0	手搓	to make by hand; to hand-craft	làm bằng tay
 43405	0	手機卡	SIM card	thẻ SIM
 43407	0	手機殼	cell phone case	ốp điện thoại
@@ -1739,7 +1871,10 @@
 43966	1	扛把子	(fig.) king; the best	(nghĩa bóng) trùm; người giỏi nhất
 44004	0	扦插	(agriculture) to plant by cuttage; to propagate from cuttings	(nông nghiệp) giâm cành
 44024	0	扭送	to seize and hand sb over to the authorities	bắt giải lên nhà chức trách
+44111	0	扶餘	Buyeo (c. 200 BC–494 AD), ancient kingdom in what is now northeast China	Phù Dư (khoảng 200 TCN–494), vương quốc cổ ở vùng đông bắc Trung Quốc ngày nay
 44112	0	扶餘市	Fuyu, a county-level city in Songyuan City 松原市[Song1 yuan2 Shi4], Jilin	Phù Dư, thành phố cấp huyện thuộc Tùng Nguyên 松原市[Song1 yuan2 Shi4], Cát Lâm
+44172	6	找	to give change	trả lại tiền thừa
+44201	0	找錢	to give change	trả lại tiền thừa
 44201	1	找錢	to seek funding	gọi vốn
 44221	0	承塵	(literary) ceiling	(văn học) trần nhà
 44221	1	承塵	(literary) canopy over a seat in ancient times to keep off dust	(văn học) màn che bụi trên chỗ ngồi thời xưa
@@ -1753,6 +1888,7 @@
 44305	0	抃舞	(literary) to clap and dance in joy	(văn học) vỗ tay nhảy múa
 44355	0	把細	(dialect) see 仔細|仔细[zi3 xi4]	(phương ngữ) xem 仔細|仔细[zi3 xi4]
 44364	1	把頭	gangmaster	cai thầu
+44390	2	抓	to arrest	bắt giữ
 44395	1	抓包	(computing) to capture data packets	(tin học) bắt gói dữ liệu
 44404	0	抓娃娃機	claw machine	máy gắp thú
 44411	0	抓捕	to seize	tóm gọn
@@ -1817,12 +1953,15 @@
 45499	3	拜	(bound form) (of a monarch) to appoint sb to (a position) by performing a ceremony	(quân vương) làm lễ phong ai (vào một chức vị)
 45499	4	拜	to acknowledge sb as one's (master, godfather etc)	bái ai làm (sư phụ, cha đỡ đầu, v.v.)
 45499	5	拜	(used before some verbs to indicate politeness)	(dùng trước một số động từ để tỏ ý lịch sự)
+45530	1	拜託	please!	làm ơn!
 45570	0	拱手讓人	(idiom) to surrender sth without resistance	(thành ngữ) dâng không cho người
 45574	0	拱火	(dialect) (fig.) to fan the flames; to fuel sb's anger	(phương ngữ) (nghĩa bóng) thêm dầu vào lửa
 45585	0	拳套	boxing glove	găng tay đấm bốc
 45593	0	拳擊手套	boxing glove	găng tay đấm bốc
+45618	1	拼	to pool (resources etc); to share	góp chung; chia sẻ (chi phí, v.v.)
 45628	0	拼單	to pool orders (for bulk discounts or reduced shipping); to join a group purchase (esp. online)	gộp đơn; mua chung
 45671	0	拽姐	(slang) confident and assertive young woman; badass woman	(tiếng lóng) cô gái ngầu, tự tin
+45690	3	拿	to apprehend	bắt giữ
 45691	0	拿一血	(gaming) to get first blood	(game) lấy mạng đầu tiên (first blood)
 45691	1	拿一血	(slang) to take (sb's) virginity	(tiếng lóng) lấy đi trinh tiết (của ai)
 45773	0	指北	guide; handbook	sách chỉ dẫn; cẩm nang
@@ -1835,6 +1974,7 @@
 45848	0	指腹	finger pad	đầu ngón tay (phần thịt)
 45886	0	按摩浴缸	jacuzzi; whirlpool tub	bồn tắm massage
 45906	1	按鈕	button (one that can be pressed to trigger an action)	nút (bấm để kích hoạt một thao tác)
+45921	2	挑	to pick	lựa; chọn
 45951	0	挑肥揀瘦	(idiom) to cherry-pick; to pick the best parts for oneself; to be choosy	(thành ngữ) kén cá chọn canh
 45967	0	挖墳	to dig a grave	đào huyệt
 45967	1	挖墳	(lit.) to dig up a grave; (fig.) (slang) to dig up an old thread (in an online forum etc)	(nghĩa đen) đào mộ; (nghĩa bóng) (tiếng lóng) đào lại bài cũ trên diễn đàn
@@ -1843,6 +1983,7 @@
 45981	0	挖耳勺	ear pick	que ngoáy tai
 46025	0	挨餓受凍	(idiom) to go cold and hungry	(thành ngữ) chịu đói chịu rét
 46029	0	挪亞方舟	Noah's ark	thuyền Nô-ê
+46052	1	振興	to revive; to revitalize; to invigorate; to re-energize	chấn hưng; phục hưng; tiếp thêm sức sống
 46080	0	挼	(dialect) (of paper or cloth) wrinkled; crumpled	(phương ngữ) (giấy, vải) nhàu nát
 46080	1	挼	(dialect) (of clothes) worn out	(phương ngữ) (quần áo) sờn rách
 46080	2	挼	(dialect) (of a fire's intensity, one's physical condition etc) weak; feeble	(phương ngữ) (lửa, thể trạng) yếu
@@ -1862,6 +2003,12 @@
 46460	0	掏耳勺	ear pick	que ngoáy tai
 46465	0	掐架	(of dogs, roosters etc) to fight; to tussle	(chó, gà...) đá nhau
 46465	1	掐架	(of people) to have an altercation with sb (physical or verbal)	ẩu đả; cãi vã
+46470	0	排	to arrange in order; to line up	sắp xếp theo thứ tự; xếp hàng
+46470	1	排	to exclude; to eliminate; to repel; to expel; to discharge	loại trừ; loại bỏ; thải ra
+46470	2	排	(literary) to push aside; to force open	(văn học) đẩy ra; gạt ra
+46470	3	排	to rehearse	diễn tập
+46470	4	排	row; line	hàng; dãy
+46470	6	排	(bound form) steak; chop	miếng bít tết; miếng sườn
 46472	0	排他性	exclusiveness; exclusivity	tính độc quyền; tính loại trừ
 46492	0	排布	to arrange; to lay out; (esp.) to set up (a trap)	sắp đặt; bố trí; (nhất là) giăng bẫy
 46506	0	排母	(electronics) pin socket; female header	(điện tử) hàng rào cái (pin socket)
@@ -1888,8 +2035,12 @@
 47005	0	掩卷	(literary) to close the book (after a reading session)	(văn học) gấp sách lại
 47042	0	掭	to smooth (a brush) against the inkstone (after dipping it in ink)	vuốt ngòi bút lông trên nghiên
 47080	0	揍人	to hit sb; to beat sb up	đánh người
+47093	2	提	to lift	nâng
+47093	3	提	to put forward	đưa ra; đề xuất
 47144	0	提摩西草	(loanword) Timothy grass	(từ mượn) cỏ Timothy
+47200	2	提起	to initiate (legal proceedings)	khởi kiện; tiến hành (thủ tục pháp lý)
 47203	0	提踵	to lift one's heels; to stand on tiptoe; (sports) to do a calf raise	nhón gót; (thể thao) nhón bắp chân
+47214	1	插	stick in	cắm vào
 47238	0	插眼	to poke in the eye	chọc vào mắt
 47238	1	插眼	(gaming) to place a ward (i.e. vision-granting item)	(game) cắm mắt
 47238	2	插眼	to keep tabs on (an online discussion etc); to monitor (for updates)	đánh dấu để theo dõi (cuộc bàn luận trên mạng...)
@@ -1905,6 +2056,7 @@
 47380	0	揭幕戰	(sports) opening game; opening match	(thể thao) trận khai mạc
 47385	0	揭東區	Jiedong, a district of Jieyang City 揭陽市|揭阳市[Jie1 yang2 Shi4], Guangdong	Yết Đông, một quận của thành phố Yết Dương 揭陽市|揭阳市[Jie1 yang2 Shi4], Quảng Đông
 47387	0	揭牌	to unveil the plaque for (a school, shop, stadium etc); to inaugurate; to officially open	khánh thành; khai trương
+47404	5	揮	to disperse	xua tan
 47480	1	損耗	to incur loss; to waste; to consume (energy etc)	gây tổn thất; lãng phí; tiêu hao (năng lượng, v.v.)
 47480	2	損耗	(in engineering) loss (of energy, signal strength etc)	(kỹ thuật) sự suy hao (năng lượng, cường độ tín hiệu, v.v.)
 47493	0	搏魚	fighting fish (genus Betta)	cá chọi (chi Betta)
@@ -1914,6 +2066,7 @@
 47537	1	搖籃	(fig.) cradle; birthplace (of a civilization, movement etc)	(nghĩa bóng) cái nôi; nơi khai sinh (một nền văn minh, phong trào, v.v.)
 47539	0	搖粒絨	(textiles) polar fleece	vải nỉ lông cừu (polar fleece)
 47545	0	搖醒	to shake (sb) awake	lay tỉnh
+47650	1	搬運	(coll.) to repost (content, esp. from another platform)	(khẩu ngữ) đăng lại (nội dung từ nền tảng khác)
 47665	0	搭子	(dialect) companion	(phương ngữ) bạn đồng hành
 47666	0	搭客	to take on passengers	đón khách lên xe
 47666	1	搭客	passenger	hành khách
@@ -1932,6 +2085,7 @@
 48030	0	撒村	(dialect) to curse; to speak vulgarly	(phương ngữ) chửi tục
 48031	0	撒歡	to frolic; to gambol	nô đùa; tung tăng
 48070	0	撕心裂肺	in unbearable anguish; agonizing	xé lòng; đau đớn tột cùng
+48088	3	撞	to meet by accident	gặp bất ngờ
 48109	0	撞鬼	to encounter a ghost or supernatural being	gặp ma
 48109	1	撞鬼	(coll.) to experience sth strange, eerie or unlucky	(khẩu ngữ) gặp chuyện kỳ quái hoặc xui xẻo
 48182	0	撫寧區	Funing, a district of Qinhuangdao City 秦皇島市|秦皇岛市[Qin2 huang2 dao3 Shi4], Hebei	Phủ Ninh, một quận của thành phố Tần Hoàng Đảo 秦皇島市|秦皇岛市[Qin2 huang2 dao3 Shi4], Hà Bắc
@@ -1943,6 +2097,7 @@
 48392	0	操刀	to hold a knife	cầm dao
 48392	1	操刀	(fig.) (of a surgeon) to perform an operation	(nghĩa bóng) (bác sĩ) mổ
 48392	2	操刀	(fig.) to personally handle or take charge of a task; to take the reins	(nghĩa bóng) đích thân đảm trách; cầm trịch
+48486	4	擠	to squeeze	ép; bóp
 48505	0	擠破頭	to fight tooth and nail to get sth	chen nhau sứt đầu mẻ trán để giành
 48550	0	擦除	to erase	xóa
 48587	0	擰巴	(dialect) awkward; uncomfortable	(phương ngữ) gượng gạo; khó chịu
@@ -1962,6 +2117,8 @@
 48840	1	攤雞蛋	to make an omelet	làm trứng ốp lết
 48866	0	攬客	to solicit customers; to tout for customers	chèo kéo khách
 48867	0	攬收	(of a courier) to pick up; to collect (parcels or goods for shipping)	(bưu tá) đến lấy hàng
+48901	2	支撐	strut	thanh chống
+48901	3	支撐	brace	giằng; trụ chống
 48907	1	支架	(medicine) stent	(y học) stent
 48907	2	支架	to prop up	chống đỡ
 48907	3	支架	to resist; to withstand (an enemy attack etc)	chống lại; chịu được (đợt tấn công, v.v.)
@@ -1976,6 +2133,7 @@
 49085	1	改圖	(literary) to change one's plans	(văn học) thay đổi kế hoạch
 49106	0	改款	to make modifications to a product's model or design	sửa đổi mẫu mã hoặc thiết kế của sản phẩm
 49144	3	攻	(LGBT) top	(LGBT) top; người nằm trên
+49160	2	攻擊	to charge	xông vào
 49209	0	放射	to radiate	tỏa ra; bức xạ
 49250	0	放映機	projector	máy chiếu
 49272	0	放療	radiotherapy (abbr. for 放射療法|放射疗法[fang4 she4 liao2 fa3])	xạ trị (viết tắt của 放射療法|放射疗法[fang4 she4 liao2 fa3])
@@ -2044,6 +2202,7 @@
 51008	0	斷頓	to go without meals (due to poverty or scarcity)	đứt bữa
 51010	0	斷頭路	dead-end road; (fig.) impasse	đường cụt; (nghĩa bóng) thế bế tắc
 51044	0	方尖碑	obelisk	đài tưởng niệm hình tháp nhọn (obelisk)
+51069	0	方法論	methodology	phương pháp luận
 51072	0	方略	strategy; overall plan (esp. high-level or policy)	phương lược; chiến lược tổng thể
 51127	0	施救	to rescue; to render emergency aid	cứu nạn; cấp cứu
 51171	0	旁聽生	auditor (student)	sinh viên dự thính
@@ -2081,7 +2240,9 @@
 51779	1	明快	prompt; decisive	nhanh gọn; quyết đoán
 51781	0	明戀	(slang) to openly express or pursue romantic interest in sb (as opposed to 暗戀|暗恋[an4 lian4])	(tiếng lóng) công khai bày tỏ, theo đuổi tình cảm (đối lại 暗戀|暗恋[an4 lian4])
 51818	0	明溝	open drainage channel; ditch	rãnh thoát nước lộ thiên
+51829	1	明白	sensible; reasonable	biết điều; hiểu lẽ phải
 51859	0	明鎖	exposed lock; external lock (e.g. padlock or surface-mounted latch) (contrasted with 暗鎖|暗锁[an4 suo3] "built-in lock")	khóa lộ ngoài (vd. ổ khóa, chốt ngoài) (đối lại 暗鎖|暗锁[an4 suo3] "khóa chìm")
+51881	3	昏迷	coma	trạng thái hôn mê
 51894	0	易卜拉欣	(name) Ibrahim or Ebrahim	(tên) Ibrahim hoặc Ebrahim
 51894	1	易卜拉欣	Ibrahim, a revered prophet in Islam, known as Abraham in the Judeo-Christian tradition	Ibrahim, nhà tiên tri Hồi giáo, tức Abraham trong Do Thái giáo và Kitô giáo
 51960	0	星夜	starlit night	đêm đầy sao
@@ -2116,6 +2277,9 @@
 52407	0	晝行性	diurnality; diurnal	tập tính hoạt động ban ngày
 52430	0	晨跑	to go for a morning run	chạy bộ buổi sáng
 52443	0	普信	(Internet slang) overly confident despite being average	(tiếng lóng mạng) tự tin thái quá dù tầm thường
+52452	4	普及	universal	phổ quát
+52452	5	普及	ubiquitous	có mặt khắp nơi
+52452	6	普及	pervasive	lan khắp
 52454	0	普埃布拉	Puebla, a city southeast of Mexico City	Puebla, thành phố ở đông nam Mexico City
 52454	1	普埃布拉	term used to refer to plants whose specific epithet is pueblensis, such as Tillandsia pueblensis (an air plant) and Echeveria pueblensis (a succulent)	tên gọi cây có định danh loài pueblensis, như Tillandsia pueblensis, Echeveria pueblensis
 52455	0	普外科	(medicine) general surgery (abbr. for 普通外科[pu3 tong1 wai4 ke1])	(y) ngoại tổng quát (viết tắt của 普通外科[pu3 tong1 wai4 ke1])
@@ -2159,6 +2323,9 @@
 53345	3	曾經	previously	trước đây
 53345	4	曾經	ever	từng; đã từng
 53360	0	替天行道	(idiom) to enforce justice on behalf of Heaven	(thành ngữ) thế thiên hành đạo
+53376	1	最	(after 之[zhi1]) best or most extreme example (e.g. 世界之最[shi4 jie4 zhi1 zui4] "the greatest in the world")	(sau 之[zhi1]) điều nhất, cực điểm (ví dụ: 世界之最[shi4 jie4 zhi1 zui4] "nhất thế giới")
+53382	1	最佳	optimal	tốt nhất
+53388	1	最初	primary	ban đầu; sơ khởi
 53388	5	最初	initially	thoạt đầu
 53391	3	最多	maximal	tối đa
 53401	0	最小二乘法	(math.) least squares method	(toán) phương pháp bình phương tối thiểu
@@ -2188,6 +2355,8 @@
 54177	5	期	term	kỳ hạn; học kỳ
 54184	0	期指	futures index (abbr. for 期貨指數|期货指数[qi1 huo4 zhi3 shu4])	chỉ số hợp đồng tương lai (viết tắt của 期貨指數|期货指数[qi1 huo4 zhi3 shu4])
 54222	0	木吉他	acoustic guitar	đàn guitar thùng
+54313	0	木頭	wood; log (CL:塊|块[kuai4],根[gen1])	gỗ; khúc gỗ (lượng từ: 塊|块[kuai4],根[gen1])
+54313	1	木頭	(fig.) blockhead; dolt	(nghĩa bóng) người đần độn; đầu gỗ
 54425	0	末車	the last bus (or train)	chuyến xe (tàu) cuối
 54434	2	本位	central reference point; fundamental frame of reference (used after a noun N, indicates an N-centered outlook, as in 學校本位|学校本位[xue2 xiao4 ben3 wei4] "school-centered approach")	điểm quy chiếu trung tâm; hệ quy chiếu cơ bản (dùng sau danh từ N, chỉ cách nhìn lấy N làm trung tâm, như trong 學校本位|学校本位[xue2 xiao4 ben3 wei4] "lấy nhà trường làm trung tâm")
 54519	0	本真	true nature; original state	bản chất thật; trạng thái nguyên sơ
@@ -2214,12 +2383,17 @@
 55063	0	東方壽帶	(bird species of China) Blyth's paradise flycatcher (Terpsiphone affinis)	(loài chim ở Trung Quốc) thiên đường đuôi phướn (Terpsiphone affinis)
 55136	0	東端	eastern extremity	đầu phía đông; cực đông
 55169	0	東道國	host country; host state	nước chủ nhà
+55177	0	東鄉	Dongxiang ethnic group	dân tộc Đông Hương
 55178	0	東鄉族	Dongxiang ethnic group	dân tộc Đông Hương
 55278	0	松阪豬	(Tw) Matsusaka pork – premium cut of pork, usually from the neck or jowl, noted for its fine marbling and tenderness, named by analogy with Japan's famous Matsusaka beef, not by origin	(Đài Loan) thịt lợn Matsusaka (nọng lợn vân mỡ, gọi theo bò Matsusaka)
+55290	2	板	plate	tấm (kim loại, kính, v.v.)
 55311	0	板材	sheet materials (wood, metal, plastic etc)	tấm vật liệu (gỗ, kim loại, nhựa...)
 55342	0	板鞋	skate shoes	giày trượt ván
 55394	0	枕頭大戰	pillow fight	trận chiến gối
 55457	0	林芝市	Nyingchi, prefecture-level city in Tibet Autonomous Region 西藏自治區|西藏自治区[Xi1 zang4 Zi4 zhi4 qu1]	Lâm Chi, thành phố cấp địa khu thuộc Khu tự trị Tây Tạng 西藏自治區|西藏自治区[Xi1 zang4 Zi4 zhi4 qu1]
+55484	1	枚	classifier for small objects: coins, badges, rings, carved seals, chess pieces, eggs, fingerprints etc (more formal than 個|个[ge4])	lượng từ cho vật nhỏ: đồng xu, huy hiệu, nhẫn, con dấu, quân cờ, trứng, dấu vân tay, v.v. (trang trọng hơn 個|个[ge4])
+55484	2	枚	classifier for bombs, missiles, satellites etc	lượng từ cho bom, tên lửa, vệ tinh, v.v.
+55484	3	枚	(on product packaging) classifier for flat items (from Japanese 枚 "mai")	(trên bao bì sản phẩm) lượng từ cho vật dẹt (từ tiếng Nhật 枚 "mai")
 55493	0	果仁密餅	baklava	bánh baklava
 55496	0	果切	fresh-cut fruit	trái cây cắt sẵn
 55518	0	果核	stone (of a fruit); pit	hạt (quả)
@@ -2244,20 +2418,36 @@
 56055	3	株式會社	Ltd	công ty TNHH (Ltd)
 56055	4	株式會社	p.l.c.	công ty đại chúng hữu hạn (p.l.c.)
 56055	5	株式會社	Corp	tập đoàn (Corp)
+56073	0	核	pit	hột
+56073	1	核	stone	hạt cứng trong quả
+56073	2	核	nucleus	nhân
+56073	4	核	to examine	xem xét
 56090	0	核可	(Tw) to review and approve	(Đài Loan) xét duyệt; phê chuẩn
 56130	0	核潛艇	nuclear submarine	tàu ngầm hạt nhân
 56143	0	核種	(Tw) (physics) nuclide	(Đài Loan) (vật lý) nuclide; hạt nhân đồng vị
 56175	0	核醫學	nuclear medicine	y học hạt nhân
 56193	0	根插	to plant roots; to propagate from root cuttings	giâm rễ
+56196	1	根本	basic	cơ bản
 56209	0	根瘤	(botany) root nodule	(thực vật) nốt sần rễ
 56210	0	根瘤菌	rhizobia	vi khuẩn nốt sần
 56211	0	根瘤菌屬	genus Rhizobium	chi Rhizobium
 56212	0	根目錄	(computing) root directory	(tin học) thư mục gốc
+56225	2	格	square; lattice; grid; frame	ô vuông; khung
+56225	3	格	compartment; partition; slot (within a larger unit)	ngăn; ô (trong một đơn vị lớn hơn)
+56225	4	格	(bound form) standard; norm; specification	tiêu chuẩn; quy cách
+56225	5	格	(bound form) character; disposition; moral quality; style; aesthetic tone	tính cách; phẩm chất; phong cách
+56225	6	格	(bound form) rhetorical form; stylistic pattern	thể thức; kiểu mẫu (tu từ)
+56225	8	格	(literary) to correct; to rectify	(văn học) sửa cho đúng
+56225	9	格	(literary) to arrive at; to reach	(văn học) đến; tới
+56225	10	格	(literary) to obstruct; to hinder	(văn học) cản trở; ngăn cản
+56225	11	格	(literary) to investigate exhaustively	(văn học) nghiên cứu tường tận
+56225	12	格	classifier for compartments, slots or cells within a larger unit	lượng từ cho ngăn, ô trong một đơn vị lớn hơn
 56261	0	格林童話	Grimm's Fairy Tales	truyện cổ Grimm
 56267	0	格機	(coll.) to factory-reset a phone (or other device)	(khẩu ngữ) khôi phục cài đặt gốc điện thoại (hoặc thiết bị khác)
 56268	0	格殺勿論	(idiom) to kill on sight (without fear of prosecution)	(thành ngữ) giết không cần xét xử
 56279	0	格瓦斯	(loanword) kvass	(từ mượn) nước kvass
 56360	0	桃李	(literary) one's students	(văn học) học trò
+56392	3	案	file	hồ sơ
 56463	0	桑搏	(sports) (loanword) sambo	(thể thao) (từ mượn) sambo
 56474	0	桑珠孜區	Samzhubzê, a district of Shigatse City 日喀則市|日喀则市[Ri4 ka1 ze2 Shi4], Tibet	Samzhubzê (Tang Châu Tư), một quận của thành phố Shigatse 日喀則市|日喀则市[Ri4 ka1 ze2 Shi4], Tây Tạng
 56481	0	桑蠶絲	silk (specifically, mulberry silk)	tơ tằm (tằm dâu)
@@ -2291,6 +2481,8 @@
 57117	0	椰青	young coconut; green coconut	dừa xiêm non
 57156	0	楊樹菇	poplar mushroom (Cyclocybe aegerita)	nấm trân châu dương (Cyclocybe aegerita)
 57186	0	楓葉國	(slang) Canada	(tiếng lóng) Canada (xứ lá phong)
+57241	4	業	job	công việc
+57291	1	極大	(math.) maximum	(toán học) cực đại
 57295	0	極寒	extreme cold	cực hàn
 57343	2	概	(bound form) bearing; deportment	khí độ; phong thái
 57371	0	榆木疙瘩	lit. knot on an elm tree (idiom)	(nghĩa đen) u gỗ cây du (thành ngữ)
@@ -2319,6 +2511,10 @@
 57874	5	模	die	khuôn dập
 57874	6	模	matrix	ma trận khuôn
 57880	2	模型	matrix	ma trận khuôn
+57909	1	模糊	to blur; to obscure; to confuse; to mix up	làm mờ; làm lẫn lộn
+57916	0	樣	manner	kiểu cách
+57916	1	樣	pattern	mẫu; khuôn mẫu
+57947	3	樹	to set up	dựng lên
 57948	0	樹上熟	tree-ripe	chín cây
 57974	0	樹熟	tree-ripe	chín cây
 57977	0	樹番茄	tamarillo	cà chua thân gỗ (tamarillo)
@@ -2327,6 +2523,7 @@
 58033	0	橈	(literary) to disturb	(văn học) quấy nhiễu
 58033	1	橈	(literary) to weaken	(văn học) làm suy yếu
 58099	0	橙黃色	orange yellow; tangerine yellow; chrome yellow; amber	vàng cam; vàng quýt; vàng crôm; hổ phách
+58112	0	機動	locomotive	đầu máy xe lửa
 58121	0	機器學習	(computing) machine learning	(tin học) học máy
 58124	0	機型	the specific model of a machine (e.g. cell phone model, laptop model, aircraft model)	mẫu máy cụ thể (ví dụ mẫu điện thoại, máy tính xách tay, máy bay)
 58134	0	機師	(aviation) pilot	(hàng không) phi công
@@ -2420,6 +2617,10 @@
 60114	0	比中指	to give the middle finger	giơ ngón giữa
 60189	0	比耶	to make a V sign (esp. when posing for photos)	giơ tay chữ V (nhất là khi chụp ảnh)
 60196	0	比衝	(rocketry) specific impulse	(tên lửa) xung lực riêng
+60220	1	毛	hair	tóc; lông (trên người)
+60220	9	毛	raw	thô; còn nguyên
+60220	12	毛	nervous	lo lắng; hồi hộp
+60220	13	毛	scared	sợ hãi; hoảng
 60226	0	毛利率	gross profit margin; gross margin	tỷ suất lợi nhuận gộp
 60236	0	毛坯房	undecorated residential unit; house or apartment sold without interior finishing	nhà thô
 60238	0	毛妹	(slang) young Russian woman	(tiếng lóng) gái trẻ người Nga
@@ -2437,6 +2638,8 @@
 60589	0	氣室	air cell (inside an egg)	buồng khí (trong quả trứng)
 60631	0	氣瘋	(coll.) to be driven crazy with anger	(khẩu ngữ) tức phát điên
 60635	1	氣管	trachea	khí quản (giải phẫu)
+60651	0	氣象	meteorological condition; weather	hiện tượng khí tượng; thời tiết
+60651	1	氣象	meteorology	khí tượng học
 60687	0	氦氣	helium (gas)	khí heli
 60688	0	氦氣球	helium balloon	bóng bay khí heli
 60736	0	氫氣球	hydrogen balloon	bóng bay khí hydro
@@ -2445,6 +2648,7 @@
 60760	0	氮泵	pre-workout (supplement)	thực phẩm bổ sung trước khi tập (pre-workout)
 60774	0	氯化銀	silver chloride AgCl	bạc clorua AgCl
 60804	4	水	to swim (used mostly in 會水|会水[hui4 shui3] and 水性[shui3 xing4])	bơi (chủ yếu dùng trong 會水|会水[hui4 shui3] và 水性[shui3 xing4])
+60804	5	水	(coll.) lacking in substance; shoddy	(khẩu ngữ) kém chất lượng; hời hợt
 60808	0	水上樂園	water park	công viên nước
 60823	0	水俁	Minamata (city in Japan)	Minamata (thành phố ở Nhật)
 60852	0	水單	receipt; itemized bill; transaction record	biên lai; hóa đơn chi tiết; phiếu ghi giao dịch
@@ -2473,6 +2677,7 @@
 61276	0	求籤	(folk religion) to divine by drawing fortune sticks or divination lots	(tín ngưỡng dân gian) xin xăm; rút quẻ
 61285	0	求賢若渴	(idiom) to eagerly seek talented people	(thành ngữ) cầu hiền như khát
 61357	0	汞齊	amalgam; mercury alloy	hỗn hống
+61358	1	江	(bound form) Yangtze River	sông Trường Giang
 61358	2	江	(bound form) Jiangsu Province (abbr. for 江蘇|江苏[Jiang1 su1])	tỉnh Giang Tô (viết tắt của 江蘇|江苏[Jiang1 su1])
 61390	0	江川區	Jiangchuan, a district of Yuxi City 玉溪市[Yu4 xi1 Shi4], Yunnan	Giang Xuyên, một quận của thành phố Ngọc Khê 玉溪市[Yu4 xi1 Shi4], Vân Nam
 61394	0	江心	middle of a river	giữa dòng sông
@@ -2532,6 +2737,7 @@
 62896	0	泳姿	swimming style; swimming stroke	kiểu bơi
 62897	0	泳將	champion swimmer; swimming star	kình ngư; ngôi sao bơi lội
 62927	0	洋場	(old) foreign concession	(cũ) tô giới
+62928	0	洋場惡少	a rich young bully of old Shanghai	công tử giàu có ngang ngược ở Thượng Hải xưa
 62929	0	洋大人	(derog.) foreigner treated as superior; privileged Westerner	(miệt thị) người nước ngoài được đối xử như bề trên; người phương Tây được ưu đãi
 62945	0	洋柿子	(dialect) tomato	(phương ngữ) cà chua
 62946	0	洋桔梗	(botany) lisianthus; prairie gentian (Eustoma russellianum)	(thực vật) hoa cát tường (Eustoma russellianum)
@@ -2547,9 +2753,21 @@
 63177	0	洞頭區	Dongtou, a district of Wenzhou City 溫州市|温州市[Wen1 zhou1 Shi4], Zhejiang	Động Đầu, một quận của thành phố Ôn Châu 溫州市|温州市[Wen1 zhou1 Shi4], Chiết Giang
 63230	0	洪峰	flood peak	đỉnh lũ
 63249	0	洪澤區	Hongze, a district of Huai'an City 淮安市[Huai2 an1 Shi4], Jiangsu	Hồng Trạch, một quận của thành phố Hoài An 淮安市[Huai2 an1 Shi4], Giang Tô
+63304	0	活動	to exercise; to move about; to work out	vận động; cử động; tập luyện
+63304	1	活動	shaky; unsteady; loose (tooth etc)	lung lay; lỏng lẻo
+63304	2	活動	movable; flexible; liquid (capital etc)	có thể di chuyển; linh hoạt
+63304	3	活動	(volcanic, seismic, economic etc) activity	hoạt động (núi lửa, địa chấn, kinh tế, v.v.)
+63304	4	活動	(outdoor etc) activity; event; (political) campaign; (military) maneuver (CL:項|项[xiang4])	hoạt động (ngoài trời, v.v.); sự kiện; chiến dịch (lượng từ: 項|项[xiang4])
+63304	5	活動	to use personal influence, connections, bribes etc	dùng quan hệ, ảnh hưởng cá nhân hoặc hối lộ
 63321	0	活口	sb who witnesses a crime and is not killed by the perpetrator	người chứng kiến tội ác mà không bị hung thủ giết
 63321	1	活口	a captive who can provide information	tù binh có thể cung cấp thông tin
 63381	0	活錢	cash on hand; readily available funds	tiền mặt sẵn có; vốn dùng được ngay
+63396	1	派	(literary) tributary; branch of a river	(văn học) nhánh sông
+63396	2	派	clique; school; group; faction	bè phái; trường phái; nhóm
+63396	3	派	(bound form) style; manner	phong cách; tác phong
+63396	4	派	to send (a person or resource); to dispatch; to allocate (a resource or task); to appoint (sb)	cử đi; phái đi; bổ nhiệm
+63396	5	派	classifier for factions, groups etc	lượng từ cho phe phái, nhóm, v.v.
+63396	6	派	(preceded by 一[yi1]) classifier used in characterizing a scene, atmosphere, demeanor, sound, remark etc	(đi sau 一[yi1]) lượng từ miêu tả cảnh tượng, bầu không khí, thái độ, âm thanh, lời nói, v.v.
 63408	0	派員	to dispatch personnel; to send staff (to perform a task or attend an event)	cử người
 63450	0	流媒	streaming media (abbr. for 流媒體|流媒体[liu2 mei2 ti3])	truyền thông trực tuyến (viết tắt của 流媒體|流媒体[liu2 mei2 ti3])
 63465	0	流拍	(of an item) to fail to sell at an auction	(món đồ) đấu giá không thành
@@ -2565,7 +2783,9 @@
 63718	0	浮虧	(finance) floating loss; unrealized loss	(tài chính) lỗ tạm tính; lỗ chưa thực hiện
 63741	1	浴室	bathhouse	nhà tắm công cộng
 63824	0	海安市	Hai'an, a county-level city in Nantong City 南通市[Nan2 tong1 Shi4], Jiangsu	Hải An, thành phố cấp huyện thuộc Nam Thông 南通市[Nan2 tong1 Shi4], Giang Tô
+63854	1	海底撈月	(mahjong) to complete one's hand on the last draw of the round	(mạt chược) ù bằng quân bốc cuối cùng của ván
 63859	0	海底熱泉	(marine geology) hydrothermal vent	(địa chất biển) miệng phun thủy nhiệt
+63884	1	海東	(also can refer to Liaodong, the Korean Peninsula, Bohai or Japan, depending on the historical context)	(cũng có thể chỉ Liêu Đông, bán đảo Triều Tiên, Bột Hải hoặc Nhật Bản, tùy bối cảnh lịch sử)
 63885	0	海東市	Haidong, prefecture-level city in Qinghai Province 青海省[Qing1 hai3 Sheng3]	Hải Đông, thành phố cấp địa khu thuộc tỉnh Thanh Hải 青海省[Qing1 hai3 Sheng3]
 63892	0	海棠區	Haitang, a district of Sanya City 三亞市|三亚市[San1 ya4 Shi4], Hainan	Hải Đường, một quận của thành phố Tam Á 三亞市|三亚市[San1 ya4 Shi4], Hải Nam
 63905	0	海水魚	saltwater fish	cá nước mặn
@@ -2587,6 +2807,7 @@
 64232	0	涉密	to involve or deal with classified information	liên quan đến thông tin mật
 64274	0	涕淚交加	(idiom) weeping uncontrollably	(thành ngữ) nước mắt nước mũi giàn giụa
 64312	0	液滴	drop of liquid; droplet	giọt chất lỏng
+64346	1	涼快	to cool oneself; to cool off	hóng mát
 64346	2	涼快	(Tw) (slang) (of clothing) scanty; revealing	(tiếng lóng) (quần áo) thiếu vải; hở hang
 64346	3	涼快	(coll.) to stay out of it; to butt out	(khẩu ngữ) đứng ngoài cuộc; đừng xen vào
 64349	0	涼拌麵	cold noodles in sauce	mì trộn lạnh
@@ -2594,7 +2815,10 @@
 64441	1	淘汰	(fig.) to cull	(nghĩa bóng) thanh lọc; loại bớt
 64467	0	淚痣	mole located just beneath the eye or along the lower eyelid	nốt ruồi lệ (dưới mắt)
 64468	0	淚目	tearful eyes; to be moved to tears	mắt ngấn lệ; cảm động rơi nước mắt
+64496	0	淡水	Tamsui or Danshui, district of New Taipei City 新北市[Xin1 bei3 shi4], Taiwan	Đạm Thủy, một quận của thành phố Tân Bắc 新北市[Xin1 bei3 shi4], Đài Loan
+64496	1	淡水	freshwater	nước ngọt
 64533	0	淥口區	Lukou, a district of Zhuzhou City 株洲市[Zhu1 zhou1 Shi4], Hunan	Lục Khẩu, một quận của thành phố Chu Châu 株洲市[Zhu1 zhou1 Shi4], Hồ Nam
+64535	1	淨	completely	hoàn toàn
 64539	0	淨利率	net profit margin; net margin	tỷ suất lợi nhuận ròng; biên lợi nhuận ròng
 64552	0	淨高	(architecture) clear height; vertical clearance (from the floor to the lowest hanging object, such as a beam, pipe or ceiling)	(kiến trúc) chiều cao thông thủy
 64552	1	淨高	(coll.) a person's height measured without shoes; actual height	(khẩu ngữ) chiều cao không tính giày; chiều cao thật
@@ -2623,6 +2847,7 @@
 65045	0	清退	to remove; to dismiss; to phase out	loại bỏ; cho nghỉ; xóa dần
 65045	1	清退	to return; to refund	hoàn trả
 65054	1	清醒	sober	không say; tỉnh rượu
+65082	1	減	to decrease	giảm đi
 65126	0	減脂	to burn fat; to lose weight (through diet or exercise)	giảm mỡ; giảm cân
 65144	2	渝	(literary) (of faith, affection etc) to change; to waver (usu. in 不渝[bu4 yu2])	(văn học) (niềm tin, tình cảm, v.v.) thay đổi; lung lay (thường trong 不渝[bu4 yu2])
 65178	0	渥堆	wet piling, aka wet pile fermentation (a stage in the production of certain types of tea, notably 熟普洱茶[shou2 Pu3 er3 cha2], ripe Pu'er tea)	ủ đống ướt (công đoạn làm trà, nhất là 熟普洱茶[shou2 Pu3 er3 cha2], Phổ Nhĩ chín)
@@ -2660,6 +2885,9 @@
 66082	0	滾裝船	roll-on, roll-off ship (RORO ship); vessel designed to load and unload vehicles by driving them on and off	tàu ro-ro (chở xe lái lên xuống)
 66086	0	滾齒	(engineering) hobbing (process used in manufacturing gears)	(kỹ thuật) phay lăn răng
 66115	0	滿城區	Mancheng, a district of Baoding City 保定市[Bao3 ding4 Shi4], Hebei	Mãn Thành, một quận của thành phố Bảo Định 保定市[Bao3 ding4 Shi4], Hà Bắc
+66146	0	滿月	(of a baby) to reach one month of age	(em bé) đầy tháng
+66146	1	滿月	(fig.) to reach the one-month mark since the start, launch or implementation of sth	(nghĩa bóng) tròn một tháng kể từ khi bắt đầu, ra mắt hoặc thực hiện
+66146	2	滿月	the full moon	trăng tròn
 66147	0	滿月酒	banquet to celebrate a baby reaching one month of age	tiệc đầy tháng
 66159	0	滿減	discount after reaching a minimum spend	giảm giá khi mua đủ mức tiền
 66176	0	滿福堡	(Tw) McDonald's McMuffin or similar breakfast sandwich made with an English muffin	(Đài Loan) bánh McMuffin (bánh mì kẹp kiểu Anh ăn sáng)
@@ -2683,6 +2911,7 @@
 66673	0	潞州區	Luzhou, a district of Changzhi City 長治市|长治市[Chang2 zhi4 Shi4], Shanxi	Lộ Châu, một quận của thành phố Trường Trị 長治市|长治市[Chang2 zhi4 Shi4], Sơn Tây
 66689	0	潤滑液	lubricant	chất bôi trơn
 66728	0	潮安區	Chao'an, a district of Chaozhou City 潮州市[Chao2 zhou1 Shi4], Guangdong	Triều An, một quận của thành phố Triều Châu 潮州市[Chao2 zhou1 Shi4], Quảng Đông
+66729	2	潮州	Chaozhou, variant of Minnan dialect 閩南語|闽南语[Min3 nan2 yu3] spoken in east Guangdong	tiếng Triều Châu, một biến thể của tiếng Mân Nam 閩南語|闽南语[Min3 nan2 yu3] nói ở phía đông Quảng Đông
 66744	0	潮玩	art toy; designer toy (abbr. for 潮流玩具[chao2 liu2 wan2 ju4])	đồ chơi nghệ thuật (art toy) (viết tắt của 潮流玩具[chao2 liu2 wan2 ju4])
 66796	0	澄江市	Chengjiang, a county-level city in Yuxi City 玉溪市[Yu4 xi1 Shi4], Yunnan	Trừng Giang, thành phố cấp huyện thuộc Ngọc Khê 玉溪市[Yu4 xi1 Shi4], Vân Nam
 66814	0	澆頭	topping (mixture of ingredients and sauce poured over noodles or rice, esp. in Shanghainese cuisine)	đồ chan lên mì, cơm (nhất là món Thượng Hải)
@@ -2704,6 +2933,7 @@
 67297	0	灑家	(archaic) I; me (used by males during the Song and Yuan dynasties)	(cổ) ta (đàn ông xưng, thời Tống, Nguyên)
 67305	0	灑落	to fall downward in a scattered, lightly sprinkled manner (as light, petals, leaves etc)	rơi lả tả
 67305	1	灑落	(literary) carefree and unrestrained; natural and elegant	(văn học) phóng khoáng; tự nhiên tao nhã
+67320	1	灣	gulf	vịnh lớn
 67329	0	灤州市	Luanzhou, a county-level city in Tangshan City 唐山市[Tang2 shan1 Shi4], Hebei	Loan Châu, thành phố cấp huyện thuộc Đường Sơn 唐山市[Tang2 shan1 Shi4], Hà Bắc
 67354	0	火化場	crematorium	đài hóa thân; lò hỏa táng
 67392	0	火摺子	traditional portable firelighter (bamboo tube of smoldering tinder)	ống mồi lửa bằng tre
@@ -2719,6 +2949,8 @@
 67637	0	災年	disaster year; (esp.) year of poor harvest	năm thiên tai; (nhất là) năm mất mùa
 67663	2	炎	-itis	viêm (hậu tố -itis)
 67691	0	炒粿條	char kway teow (stir-fried flat rice noodles, a Southeast Asian dish)	hủ tiếu xào (char kway teow)
+67713	2	炤	to shine	tỏa sáng
+67713	3	炤	to illuminate	rọi sáng
 67736	0	炮彈坑	shell crater; shell hole	hố đạn pháo
 67751	0	炮銅	gunmetal (alloy of copper, tin and zinc)	đồng pháo (hợp kim đồng, thiếc, kẽm)
 67752	0	炮銅色	gunmetal gray	màu xám súng
@@ -2765,6 +2997,7 @@
 68580	0	無麩質	gluten-free	không gluten
 68581	0	無麩質飲食	gluten-free diet	chế độ ăn không gluten
 68618	5	然	-ly	hậu tố tạo trạng từ (một cách ...)
+68629	0	煅	to calcine	nung (khoáng chất)
 68668	3	煎熬	ordeal	thử thách cam go
 68696	0	煙彈	vape pod	đầu tinh dầu thuốc lá điện tử (pod)
 68708	3	煙火	(literary) descendants; posterity	(văn học) con cháu; hậu duệ
@@ -2843,6 +3076,10 @@
 69799	0	牆面	the surface of a wall (esp. an interior wall)	mặt tường (nhất là tường trong nhà)
 69810	0	片場	filming location; film set	trường quay
 69820	0	片警	community police officer; police officer responsible for a particular neighborhood or community	cảnh sát khu vực
+69842	0	牌	signboard; plaque; plate; tablet (CL:塊|块[kuai4])	biển hiệu; bảng; bài vị (lượng từ: 塊|块[kuai4])
+69842	1	牌	brand; trademark	nhãn hiệu; thương hiệu
+69842	2	牌	mahjong tile; domino; playing card (CL:張|张[zhang1])	quân mạt chược; quân domino; lá bài (lượng từ: 張|张[zhang1])
+69842	3	牌	(bound form) fixed pattern for lyrics or set melody in classical poetry or music (used in 詞牌|词牌[ci2 pai2] and 曲牌[qu3 pai2])	khuôn mẫu cố định cho lời hoặc giai điệu trong thơ ca, âm nhạc cổ điển (dùng trong 詞牌|词牌[ci2 pai2] và 曲牌[qu3 pai2])
 69874	0	牙口	condition of one's teeth; ability to chew	tình trạng răng; sức nhai
 69881	0	牙巴	(dialect) tooth	(phương ngữ) răng
 69896	0	牙石	dental calculus; tartar	cao răng
@@ -2868,6 +3105,11 @@
 70461	0	犯罪分子	criminal; offender	phần tử tội phạm
 70469	0	犯蠢	to do sth stupid	làm chuyện dại dột
 70480	0	犼	mythical man-eating creature resembling a dog	hống, quái thú ăn thịt người hình chó trong truyền thuyết
+70481	0	狀	(bound form) form; appearance; shape	hình dạng; dáng vẻ
+70481	1	狀	(bound form) state; condition	tình trạng; trạng thái
+70481	2	狀	(bound form) to describe	miêu tả
+70481	3	狀	(bound form) written complaint; lawsuit	đơn kiện; cáo trạng
+70481	4	狀	(bound form) certificate	giấy chứng nhận
 70484	0	狀師	(old) legal practitioner; litigation agent	(cũ) thầy kiện; trạng sư
 70487	0	狀態欄	(computing) status bar	(tin học) thanh trạng thái
 70507	0	狂悖	(literary) brazen; outrageous; defiant	(văn học) ngông cuồng; phản nghịch
@@ -2941,6 +3183,8 @@
 72120	0	瑪麗蘇	(slang) Mary Sue (character type in fiction)	(tiếng lóng) Mary Sue (kiểu nhân vật hoàn hảo trong truyện hư cấu)
 72284	0	瓊	short name for Hainan 海南[Hai3 nan2]	tên gọi tắt của Hải Nam 海南[Hai3 nan2]
 72284	1	瓊	jasper	ngọc bích jasper
+72313	0	瓜	melon; gourd; squash	dưa; bầu; bí
+72313	1	瓜	(slang) a piece of gossip	(tiếng lóng) chuyện phiếm; tin đồn
 72328	0	瓜田	melon field	ruộng dưa
 72351	0	瓢羹	(dialect) spoon	(phương ngữ) cái thìa
 72424	0	瓶裝水	bottled water	nước đóng chai
@@ -2948,14 +3192,21 @@
 72430	1	瓷娃娃	(fig.) person with osteogenesis imperfecta	(nghĩa bóng) người mắc bệnh xương thủy tinh
 72433	0	瓷碗	porcelain bowl	bát sứ
 72481	1	甘	short name for Gansu 甘肅|甘肃[Gan1 su4]	tên gọi tắt của Cam Túc 甘肅|甘肃[Gan1 su4]
+72481	2	甘	(bound form) sweet; pleasant (contrasted with 苦[ku3]: bitter, unpleasant)	ngọt; dễ chịu (trái nghĩa với 苦[ku3]: đắng, khó chịu)
+72481	3	甘	to be willing (to do sth)	sẵn lòng (làm gì đó)
 72535	0	甘藍型油菜	oilseed rape (Brassica napus)	cải dầu (Brassica napus)
 72553	0	甚是	(literary) very; extremely	(văn học) rất; vô cùng
 72568	0	甜妹	(coll.) girl with a sweet, cute demeanor	(khẩu ngữ) cô gái ngọt ngào, dễ thương
 72583	0	甜菊糖苷	stevioside	stevioside
 72584	0	甜菊苷	stevioside	stevioside
 72587	0	甜蜜素	sodium cyclamate	đường hóa học cyclamate (natri cyclamate)
+72603	0	生	to grow; to give birth; to produce; to be born	sinh ra; sinh trưởng; sản sinh
 72603	2	生	to light (a fire)	nhóm (lửa)
+72603	3	生	to live; to be alive	sống; còn sống
+72603	4	生	life	cuộc sống
 72603	5	生	raw; uncooked; unprocessed	sống; chưa nấu; chưa chế biến
+72603	6	生	unfamiliar; strange	lạ; không quen
+72603	7	生	(bound form) student; person engaged in a field	học sinh; người theo một ngành nghề
 72603	8	生	(bound form) male role in traditional opera	vai nam (trong hí kịch truyền thống)
 72603	9	生	(bound form) life; lifetime	sự sống; cuộc đời
 72603	10	生	(bound form) means of livelihood	kế sinh nhai
@@ -2983,15 +3234,22 @@
 72916	0	產後抑鬱症	postpartum depression	trầm cảm sau sinh
 72926	0	產權轉讓	transfer of property rights; (real estate) title transfer	chuyển nhượng quyền tài sản; sang tên
 72946	0	產露	(Tw) (medicine) lochia	(Đài Loan) (y) sản dịch
+72952	1	用	(coverb) with; using	(động từ phụ) bằng; dùng
+72952	2	用	to need; to have to (usu. used in the negative or in questions)	cần; phải (thường dùng trong câu phủ định hoặc câu hỏi)
+72952	3	用	usefulness; utility	công dụng; tính hữu ích
+72952	4	用	(bound form) expense; outlay	chi phí; khoản chi
+72952	5	用	(courteous) to eat; to drink	(lịch sự) ăn; uống
 72957	1	用以	so as to	nhằm để
 72970	2	用字	diction	cách dùng từ
 72972	0	用家	(HK) user	(Hồng Kông) người dùng
 72981	1	用戶	consumer	người tiêu dùng
+73001	0	用錢	to spend money	tiêu tiền
 73016	0	甩棍	expandable baton	gậy ba khúc (gậy rút)
 73077	0	田野調查	field research; fieldwork	điều tra điền dã
 73080	0	田間地頭	(idiom) farms and fields; the grassroots level of agricultural work	(thành ngữ) ngoài đồng ruộng; cơ sở sản xuất nông nghiệp
 73084	0	田陽區	Tianyang, a district of Baise City 百色市[Bai3 se4 Shi4], Guangxi	Điền Dương, một quận của thành phố Bách Sắc 百色市[Bai3 se4 Shi4], Quảng Tây
 73143	0	甲狀軟骨	(anatomy) thyroid cartilage	(giải phẫu) sụn giáp
+73199	1	申請	application form (CL:份[fen4])	mẫu đơn (lượng từ: 份[fen4])
 73210	0	申遺	to apply for UNESCO World Heritage status	xin công nhận di sản thế giới UNESCO
 73229	0	男凝	male gaze (abbr. for 男性凝視|男性凝视[nan2 xing4 ning2 shi4])	cái nhìn của nam giới (viết tắt của 男性凝視|男性凝视[nan2 xing4 ning2 shi4])
 73235	0	男團	boy band	nhóm nhạc nam
@@ -3016,6 +3274,8 @@
 73618	0	異女	(Tw) heterosexual woman; straight woman	(Đài Loan) phụ nữ dị tính
 73634	0	異或	(logic, computing) XOR; exclusive or	(logic, tin học) XOR; phép hoặc loại trừ
 73655	0	異男	(Tw) heterosexual man; straight man	(Đài Loan) đàn ông dị tính
+73698	1	當	to act as	đảm nhiệm; đóng vai
+73745	1	當年	to be in the prime of life	đang ở độ sung sức nhất
 73780	0	當責	accountability	tinh thần trách nhiệm giải trình
 73854	0	疏果	to thin fruit (to increase fruit size etc)	tỉa quả
 73855	0	疏水	(chemistry) hydrophobic	(hóa) kỵ nước
@@ -3084,11 +3344,14 @@
 75382	0	皇天	August Heaven; Heaven as supreme deity (often paired with 后土[Hou4 tu3], the Earth Deity)	Hoàng Thiên, ông Trời (thường đi đôi với 后土[Hou4 tu3], Hậu Thổ)
 75421	0	皇考	(archaic) (honorific) deceased father (esp. of an emperor)	(cổ) (kính ngữ) tiên phụ, hoàng khảo (nhất là của vua)
 75466	1	皮	skin; peel; rind; outer layer	da; vỏ; lớp ngoài
+75466	2	皮	leather; hide; fur	da thuộc; da lông
 75466	3	皮	cover; wrapping; outer covering	lớp bọc; bìa; vỏ bọc ngoài
+75466	4	皮	(of food) no longer crisp; soggy	(thức ăn) bị ỉu; không còn giòn
 75466	6	皮	pico- (10⁻¹²)	pico- (10⁻¹²)
 75535	0	皮衣	leather jacket or coat	áo da
 75539	0	皮褲	leather pants	quần da
 75589	0	盆底	(anatomy) pelvic floor	(giải phẫu) sàn chậu
+75640	1	盒子	hezi – a savory turnover-like pie in northern Chinese and Mongolian cuisines	hezi – loại bánh nhân mặn giống bánh gối ở miền Bắc Trung Quốc và Mông Cổ
 75703	0	盜號	to steal an online account	đánh cắp tài khoản trực tuyến
 75730	0	盡失	(of hope, appetite, authority etc) to be lost	(hy vọng, khẩu vị, uy quyền, v.v.) mất hết
 75754	0	盡調	(law) due diligence (abbr. for 盡職調查|尽职调查[jin4 zhi2 diao4 cha2])	(pháp luật) thẩm định chuyên sâu (due diligence) (viết tắt của 盡職調查|尽职调查[jin4 zhi2 diao4 cha2])
@@ -3099,6 +3362,13 @@
 75790	4	監管	supervisory	mang tính giám sát
 75799	0	監誓	to administer an oath	chủ trì tuyên thệ
 75800	0	監誓人	oath administrator; oath supervisor	người giám thệ
+75806	1	盤	(finance) (bound form) market prices	(tài chính) giá thị trường
+75806	2	盤	(computing) (bound form) disk	(tin học) ổ đĩa
+75806	3	盤	to coil (a rope, pigtail etc)	cuộn; quấn
+75806	6	盤	to shift; to move (sth big and heavy)	di chuyển (vật to và nặng)
+75806	7	盤	classifier for things resembling a plate or dish	lượng từ cho vật giống cái đĩa, mâm
+75806	8	盤	classifier for coils	lượng từ cho cuộn dây
+75806	9	盤	classifier for games or matches (chess, table tennis etc)	lượng từ cho ván cờ hoặc trận đấu (cờ, bóng bàn, v.v.)
 75823	0	盤州市	Panzhou, a county-level city in Liupanshui City 六盤水市|六盘水市[Liu4 pan2 shui3 Shi4], Guizhou	Bàn Châu, thành phố cấp huyện thuộc Lục Bàn Thủy 六盤水市|六盘水市[Liu4 pan2 shui3 Shi4], Quý Châu
 75931	0	目之所及	what one can see	những gì mắt thấy được
 75941	0	目力所及	what one can see	tầm mắt nhìn tới
@@ -3170,6 +3440,7 @@
 77690	2	破殼	to crack open (an egg, a nut etc)	đập vỡ vỏ (trứng, hạt...)
 77691	0	破殼日	(slang) (fig.) birthday	(tiếng lóng) (nghĩa bóng) sinh nhật
 77692	0	破殼齒	egg tooth	răng phá vỏ
+77748	1	破題	(fig.) to begin tackling an issue; to find a way into a problem	(nghĩa bóng) bắt đầu giải quyết một vấn đề; tìm ra hướng tiếp cận
 77749	0	破題兒	erhua form of 破題|破题[po4 ti2] (chiefly used in the colloquial "first-time-ever" sense)	dạng nhi hóa của 破題|破题[po4 ti2] (chủ yếu dùng nghĩa "lần đầu tiên")
 77750	0	破題兒第一遭	(coll.) one's first time ever experiencing sth (esp. sth notable or unusual)	(khẩu ngữ) lần đầu tiên trong đời
 77761	0	砸場子	to create a disruption at an event or venue	quậy phá sự kiện, hàng quán
@@ -3191,6 +3462,8 @@
 78030	0	碧根果	(loanword) pecan	(từ mượn) hạt hồ đào pecan
 78033	0	碧江區	Bijiang, a district of Tongren City 銅仁市|铜仁市[Tong2 ren2 Shi4], Guizhou	Bích Giang, một quận của thành phố Đồng Nhân 銅仁市|铜仁市[Tong2 ren2 Shi4], Quý Châu
 78053	0	碩大無比	(idiom) very big; huge	(thành ngữ) to lớn vô cùng
+78069	1	碰到	to run into	va vào; gặp phải
+78069	3	碰到	to hit	đụng; chạm phải
 78096	0	碳基	carbon-based	dựa trên cacbon
 78097	0	碳性電池	carbon-zinc battery	pin cacbon-kẽm
 78100	0	碳水	(coll.) carbohydrate; carbs (abbr. for 碳水化合物[tan4 shui3 hua4 he2 wu4])	(khẩu ngữ) tinh bột; carb (viết tắt của 碳水化合物[tan4 shui3 hua4 he2 wu4])
@@ -3230,6 +3503,7 @@
 78567	0	祁陽市	Qiyang, a county-level city in Yongzhou City 永州市[Yong3 zhou1 Shi4], Hunan	Kỳ Dương, thành phố cấp huyện thuộc Vĩnh Châu 永州市[Yong3 zhou1 Shi4], Hồ Nam
 78625	0	祖祠	shrine dedicated to one's ancestors	từ đường
 78628	0	祖訓	ancestral precepts	lời răn của tổ tiên
+78657	1	祝福	to wish sb well	chúc phúc cho ai
 78681	0	神偷	master thief	siêu trộm
 78705	0	神宮	(Shinto) shrine of especially high status (esp. an imperial shrine, e.g. Ise Grand Shrine)	(Thần đạo) thần cung, đền thờ có địa vị đặc biệt cao (vd. đền Ise)
 78706	0	神專	(Internet slang) masterpiece music album; classic album (abbr. for 神級專輯|神级专辑[shen2 ji2 zhuan1 ji2])	(tiếng lóng mạng) album kiệt tác; album kinh điển (viết tắt của 神級專輯|神级专辑[shen2 ji2 zhuan1 ji2])
@@ -3249,6 +3523,7 @@
 79054	0	福爾馬林	(loanword) formalin	(từ mượn) foóc-môn
 79057	0	福瑞	(loanword) furry (anthropomorphic animal character)	(từ mượn) furry (nhân vật thú nhân hóa)
 79067	0	福綿區	Fumian, a district of Yulin City 玉林市[Yu4 lin2 Shi4], Guangxi	Phúc Miên, một quận của thành phố Ngọc Lâm 玉林市[Yu4 lin2 Shi4], Quảng Tây
+79116	6	禮	propriety	lễ độ; lễ phép
 79117	0	禮佛	to worship Buddha; to pray to Buddha	lễ Phật
 79125	0	禮單	list of gifts	danh sách quà tặng
 79148	0	禮服店	(Tw) nightlife venue where hostesses wear formal evening gowns	(Đài Loan) tụ điểm giải trí đêm có tiếp viên mặc lễ phục dạ hội
@@ -3289,6 +3564,7 @@
 79868	0	種菜	to grow vegetables	trồng rau
 79881	0	稱帝	to declare oneself emperor	xưng đế
 79881	1	稱帝	to win the best actor award	giành giải nam diễn viên xuất sắc nhất
+79889	1	稱號	term of address	cách xưng hô
 79900	0	稱雄	to dominate; to reign supreme	xưng hùng; thống trị
 79916	0	稻浪	rice field rippling in the wind	sóng lúa
 79937	0	稽考	(literary) to examine; to consult (records); to investigate	(văn học) khảo xét; tra cứu; điều tra
@@ -3329,6 +3605,11 @@
 80706	0	章丘區	Zhangqiu, a district of Jinan City 濟南市|济南市[Ji3 nan2 Shi4], Shandong	Chương Khâu, một quận của thành phố Tế Nam 濟南市|济南市[Ji3 nan2 Shi4], Sơn Đông
 80742	0	童心未泯	(idiom) still a child at heart; to retain a playful spirit	(thành ngữ) lòng vẫn trẻ thơ
 80744	0	童模	child model	người mẫu nhí
+80773	0	端	(bound form) tip; end; extremity	đầu; đầu mút
+80773	1	端	(bound form) aspect; facet	mặt; khía cạnh
+80773	2	端	(bound form) upright; proper	ngay ngắn; đoan chính
+80773	3	端	to hold sth level with both hands; to carry	bưng; cầm ngang bằng hai tay
+80773	4	端	to eliminate; to wipe out	loại bỏ; quét sạch
 80795	0	端看	to look at sth from a particular angle; to depend on (some attribute)	nhìn sự việc từ một góc độ nhất định; tùy thuộc vào (một thuộc tính nào đó)
 80888	0	竹節草	Mackie's pest; lovegrass (Chrysopogon aciculatus)	cỏ may (Chrysopogon aciculatus)
 80889	0	竹篁	(literary) bamboo forest	(văn học) rừng tre
@@ -3338,6 +3619,7 @@
 80915	0	竹鼠	bamboo rat	con dúi
 80968	0	笑筊	(folk religion) inconclusive divination result from casting moon blocks 筊杯[jiao3 bei1] (both blocks flat side up); ambiguous or noncommittal response from a deity	(tín ngưỡng) keo cười khi xin 筊杯[jiao3 bei1] (hai mặt phẳng đều ngửa); thần không tỏ rõ
 81022	0	符印	sigil; talismanic mark or symbol; (ritual) seal	ấn phù; dấu bùa
+81049	1	笨重	laborious; arduous	nặng nhọc; vất vả
 81057	0	第一世界	First World	Thế giới thứ nhất
 81058	0	第一人稱射擊	first-person shooter (video game genre)	game bắn súng góc nhìn thứ nhất
 81059	0	第一作者	first author (of an academic paper)	tác giả thứ nhất (của bài báo khoa học)
@@ -3362,6 +3644,8 @@
 81310	3	策劃	to engineer	dàn dựng; bày đặt
 81310	6	策劃	planner	người hoạch định
 81385	0	箔籬	(dialect) partition or screen made of plaited bamboo (or rushes, grain stalks etc); a weir of similar construction used to trap fish	(phương ngữ) phên tre, lau ngăn che; đăng bắt cá
+81388	1	算	to include; to count in	tính cả; gộp vào
+81388	2	算	to count; to be valid; to carry weight	được tính; có giá trị
 81456	0	管待	to wait on	hầu hạ
 81456	1	管待	to attend	chăm nom
 81508	0	箭靶	archery target; (fig.) target of criticism, pressure, attack or blame	bia bắn cung; (nghĩa bóng) mục tiêu bị chỉ trích
@@ -3399,7 +3683,9 @@
 82370	0	糖爹	(slang) sugar daddy	(tiếng lóng) bố đường (sugar daddy)
 82390	0	糖霜	frosting; icing	lớp kem đường phủ bánh
 82413	0	糞水	wastewater that contains feces	nước thải lẫn phân
+82472	0	糰	dumpling	bánh viên (bột)
 82477	0	糵	(literary) yeast used for brewing wine	(văn học) men ủ rượu
+82482	2	系	faculty	khoa (đại học)
 82490	0	系綜	(physics) ensemble	(vật lý) tập hợp thống kê
 82499	3	糾結	to struggle (mentally) with (sth); to overthink; to feel conflicted	dằn vặt (trong lòng) về (việc gì); nghĩ ngợi quá nhiều; giằng xé
 82516	0	紀念冊	commemorative album; autograph book; (graduation) yearbook	tập lưu niệm; sổ lưu bút; kỷ yếu
@@ -3454,6 +3740,7 @@
 83691	2	絕學	(wuxia) supreme technique	(kiếm hiệp) tuyệt kỹ
 83731	0	絕美	exquisitely beautiful	đẹp tuyệt trần
 83738	0	絕逼	(vulgar) absolutely; definitely; for sure	(thô tục) tuyệt đối; chắc chắn
+83785	4	給	to allow	cho phép
 83793	0	給排水	water supply and drainage	cấp thoát nước
 83796	0	給臉	(coll.) to show respect; to give face (esp. in public to avoid embarrassment); (often sarcastic) to treat with basic courtesy (implying the recipient is undeserving)	(khẩu ngữ) nể mặt; giữ thể diện cho (nhất là nơi đông người để tránh mất mặt); (thường mỉa mai) đối xử lịch sự tối thiểu (hàm ý người nhận không đáng)
 83797	0	給臉不要臉	(coll.) to respond with arrogance or disrespect when shown courtesy; to abuse sb's goodwill	(khẩu ngữ) được nể mặt mà không biết điều
@@ -3479,6 +3766,7 @@
 84199	0	綠葉菜	leafy green vegetable; leafy greens	rau lá xanh
 84200	0	綠葉蔬菜	leafy green vegetable; leafy greens	rau lá xanh
 84203	0	綠蘿	pothos (Epipremnum aureum)	trầu bà vàng (Epipremnum aureum)
+84278	0	維根	(attributive) vegan	(định ngữ) thuần chay
 84297	0	維維安	(name) Vivian; Vivien; Vivienne	(tên) Vivian; Vivien; Vivienne
 84330	0	網安	cybersecurity (abbr. for 網絡安全|网络安全[wang3 luo4 an1 quan2])	an ninh mạng (viết tắt của 網絡安全|网络安全[wang3 luo4 an1 quan2])
 84336	0	網文	online literature, esp. web novels (abbr. for 網絡文學|网络文学[wang3 luo4 wen2 xue2])	văn học mạng, nhất là tiểu thuyết mạng (viết tắt của 網絡文學|网络文学[wang3 luo4 wen2 xue2])
@@ -3491,11 +3779,15 @@
 84495	0	綾羅綢緞	(idiom) silk and satin	(thành ngữ) lụa là gấm vóc
 84509	0	綿綿瓜瓞	lit. (of a melon vine) laden with melons of all sizes (idiom)	(nghĩa đen) dây dưa sai quả lớn nhỏ (thành ngữ)
 84509	1	綿綿瓜瓞	fig. (of descendants) to thrive and prosper for generations	(nghĩa bóng) con cháu đông đúc, hưng thịnh đời đời
+84536	2	緊張	intense	gay gắt; dữ dội
+84536	3	緊張	tense	căng
+84536	5	緊張	in short supply	thiếu nguồn cung
 84558	1	緊縮	to curtail	cắt xén
 84558	4	緊縮	austerity	chính sách thắt lưng buộc bụng
 84558	6	緊縮	crunch	tình trạng siết chặt; thiếu hụt
 84574	0	緊鑼密鼓	lit. urgent beating of gongs and drums (idiom)	(nghĩa đen) chiêng trống dồn dập (thành ngữ)
 84574	1	緊鑼密鼓	fig. to urgently prepare for an upcoming event	(nghĩa bóng) khẩn trương chuẩn bị cho sự kiện sắp tới
+84599	2	線	wire	dây kim loại; dây điện
 84630	0	線腳	seam; stitching	đường may; đường chỉ
 84630	1	線腳	decorative trim; molding (used to conceal joints in architecture or interior design)	nẹp trang trí; phào chỉ (dùng để che mối nối trong kiến trúc hoặc thiết kế nội thất)
 84727	9	緩	to stave off	đẩy lùi; ngăn lại
@@ -3520,6 +3812,7 @@
 85134	1	織	to knit	đan
 85190	0	繡像	character illustrations in classical Chinese novels	tranh vẽ nhân vật trong tiểu thuyết cổ
 85222	0	繫帶	(anatomy) frenulum	(giải phẫu) dây hãm
+85245	5	繼	then	sau đó; rồi
 85249	0	繼兄	older stepbrother	anh kế
 85250	0	繼兄弟姐妹	step-siblings	anh chị em kế
 85253	0	繼妹	younger stepsister	em gái kế
@@ -3584,6 +3877,7 @@
 86727	0	老頑固	(derog.) old-fashioned and stubborn person; stick in the mud	(miệt thị) lão già cổ hủ bướng bỉnh
 86749	0	老鼠倉	(finance) "rat trading", a form of front-running in which a fund manager secretly builds a position in a security at low prices using personal funds, then uses public funds to drive up the price	(tài chính) "giao dịch chuột", một dạng giao dịch đón đầu: nhà quản lý quỹ lén dùng tiền riêng gom một chứng khoán giá thấp, rồi dùng tiền quỹ đẩy giá lên
 86764	0	考公	to sit for a civil service exam	thi công chức
+86772	1	考古	to engage in archaeological studies	làm công việc khảo cổ
 86798	0	考紀	examination discipline	kỷ luật phòng thi
 86798	1	考紀	(Tw) performance assessment and discipline (abbr. for 考核[kao3 he2] + 紀律|纪律[ji4 lu : 4]), used in reference to internal review and oversight functions within political parties	(Đài Loan) đánh giá và kỷ luật (viết tắt của 考核[kao3 he2] + 紀律|纪律[ji4 lu : 4]), dùng cho giám sát nội bộ đảng
 86801	0	考編	(coll.) to sit civil service or public institution recruitment exams (cf. 編制|编制[bian1 zhi4])	(khẩu ngữ) thi tuyển công chức, viên chức (so với 編制|编制[bian1 zhi4])
@@ -3602,6 +3896,8 @@
 87080	0	耷著	to droop; to hang down; to dangle	rũ xuống; thõng xuống
 87119	0	聊表心意	(idiom) to offer as a small token of one's feelings	(thành ngữ) chút lòng thành
 87121	0	聊騷	to chat flirtatiously	tán tỉnh qua tin nhắn
+87127	0	聖	(bound form) peerless (in wisdom, moral virtue, skill etc)	kiệt xuất (về trí tuệ, đạo đức, tài năng, v.v.)
+87127	1	聖	(bound form) peerless individual; paragon (sage, saint, emperor, master of a skill etc)	bậc thánh; bậc thầy (hiền triết, thánh nhân, hoàng đế, cao thủ, v.v.)
 87134	0	聖何塞	San Jose	San Jose
 87219	0	聖筊	(folk religion) favorable divination result from casting moon blocks 筊杯[jiao3 bei1] (one flat side and one rounded side up); affirmative response from a deity	(tín ngưỡng) keo tốt khi xin 筊杯[jiao3 bei1] (một sấp một ngửa); thần đồng ý
 87245	0	聖誕帽	Santa hat	mũ ông già Noel
@@ -3661,6 +3957,8 @@
 88495	0	脆骨	gristle	sụn (đồ ăn)
 88550	0	脖頸	back of the neck; nape	gáy
 88564	0	脧	(literary) young boy's penis	(văn học) chim cu bé trai
+88566	1	脩	dried meat presented by pupils to their teacher at their first meeting (in ancient times)	thịt khô học trò dâng thầy trong buổi gặp đầu tiên (thời xưa)
+88566	2	脩	dried; withered	khô; héo
 88583	0	脫困	to get out of a difficult situation	thoát khỏi khó khăn
 88634	0	脫罪	to be acquitted	được tha bổng; thoát tội
 88645	0	脫膠	(of parts glued together) to come apart	(chỗ dán) bong keo
@@ -3674,6 +3972,11 @@
 88812	0	腦梗	cerebral infarction (abbr. for 腦梗死|脑梗死[nao3 geng3 si3] or 腦梗塞|脑梗塞[nao3 geng3 se4])	nhồi máu não (viết tắt của 腦梗死|脑梗死[nao3 geng3 si3] hoặc 腦梗塞|脑梗塞[nao3 geng3 se4])
 88860	0	腦霧	brain fog	sương mù não; đầu óc lơ mơ
 88872	0	腫瘤科	oncology	khoa ung bướu
+88886	0	腰	the waist and lower back	eo; thắt lưng
+88886	1	腰	(bound form) kidney of an animal (as food)	cật; bầu dục (động vật, làm thức ăn)
+88886	2	腰	the waist of trousers or a skirt	cạp (quần, váy)
+88886	3	腰	(metonym) money pouch; pocket	(hoán dụ) túi tiền; hầu bao
+88886	4	腰	(bound form) the middle section of an upright object (mountain, bottle etc)	lưng chừng; phần giữa (núi, chai, v.v.)
 88901	0	腰突	lumbar disc herniation	thoát vị đĩa đệm thắt lưng
 88907	0	腰臀比	waist-to-hip ratio	tỷ lệ eo - hông
 88912	0	腰間肉	excess fat on the waist; love handles	mỡ eo
@@ -3744,6 +4047,7 @@
 90953	0	芒市	Mangshi, a county-level city in Dehong Dai and Jingpo Autonomous Prefecture 德宏傣族景頗族自治州|德宏傣族景颇族自治州[De2 hong2 Dai3 zu2 Jing3 po1 zu2 Zi4 zhi4 zhou1], Yunnan	Mang Thị, thành phố cấp huyện thuộc Châu tự trị dân tộc Thái và Cảnh Pha Đức Hoành 德宏傣族景頗族自治州|德宏傣族景颇族自治州[De2 hong2 Dai3 zu2 Jing3 po1 zu2 Zi4 zhi4 zhou1], Vân Nam
 90999	0	芣苢	(archaic) see 車前|车前[che1 qian2]	(cổ) xem 車前|车前[che1 qian2]
 91004	0	芥花油	rapeseed oil; canola oil	dầu hạt cải
+91037	0	芭樂票	(Tw) bounced check; bad check	(Đài Loan) séc khống; séc không có tiền bảo chứng
 91106	0	花式滑冰	(Tw) figure skating	(Đài Loan) trượt băng nghệ thuật
 91159	0	花海	sea of flowers; expanse of flowers	biển hoa; cả vùng hoa
 91162	0	花滑	figure skating (abbr. for 花樣滑冰|花样滑冰[hua1 yang4 hua2 bing1])	trượt băng nghệ thuật (viết tắt của 花樣滑冰|花样滑冰[hua1 yang4 hua2 bing1])
@@ -3758,6 +4062,7 @@
 91235	0	花街柳巷	(idiom) red-light district	(thành ngữ) phố đèn đỏ; chốn lầu xanh
 91239	0	花語	the language of flowers; symbolic meaning associated with a flower	ngôn ngữ của hoa; ý nghĩa tượng trưng của một loài hoa
 91242	0	花貓	tabby cat; calico cat	mèo mướp; mèo tam thể
+91243	1	花費	cost	phí tổn
 91282	0	芳療	aromatherapy (abbr. for 芳香療法|芳香疗法[fang1 xiang1 liao2 fa3])	liệu pháp hương thơm (viết tắt của 芳香療法|芳香疗法[fang1 xiang1 liao2 fa3])
 91313	0	芻狗	(literary) straw dog used as a ritual offering in ancient China (treated with reverence during the rite and discarded afterwards)	(văn học) chó rơm dùng tế lễ (xong thì vứt bỏ)
 91322	0	芽眼	(botany) undeveloped bud; eye	(thực vật) mắt mầm
@@ -3767,6 +4072,9 @@
 91396	4	若	as	như
 91408	0	若果	(literary) if; supposing that	(văn học) nếu; giả sử
 91497	0	苦行僧	ascetic monk	nhà sư khổ hạnh
+91533	1	英	British	thuộc nước Anh
+91533	2	英	England	xứ Anh (England)
+91533	3	英	English	tiếng Anh
 91533	9	英	blossom	hoa
 91578	0	英式	British-style; English-style	kiểu Anh
 91596	0	英短	British shorthair (abbr. for 英國短毛貓|英国短毛猫[Ying1 guo2 duan3 mao2 mao1])	mèo Anh lông ngắn (viết tắt của 英國短毛貓|英国短毛猫[Ying1 guo2 duan3 mao2 mao1])
@@ -3788,6 +4096,8 @@
 92092	0	莓子	berry	quả mọng
 92093	0	莓果	berry; small edible berry fruit	quả mọng
 92171	0	莫蕾	mole (Mexican sauce)	sốt mole (Mexico)
+92252	2	菜	(of one's skills etc) weak; poor	(kỹ năng, v.v.) yếu; kém
+92252	3	菜	(coll.) (one's) type	(khẩu ngữ) mẫu người mình thích
 92278	0	菜籽油	rapeseed oil; canola oil	dầu hạt cải
 92290	0	菜頭粿	stir-fried radish cake; chai tow kway	bánh củ cải xào
 92295	0	菝葜	chinaroot (Smilax china)	cây kim cang (Smilax china)
@@ -3838,6 +4148,9 @@
 92944	0	著色書	a coloring book	sách tô màu
 92985	0	葡式	Portuguese-style	kiểu Bồ Đào Nha
 93068	0	葷話	obscene speech; crude language	lời tục tĩu
+93079	0	蒐	(bound form) to collect; to gather	thu thập; tìm kiếm
+93079	1	蒐	(literary) madder (Rubia cordifolia)	(văn học) cây thiên thảo (Rubia cordifolia)
+93079	2	蒐	(literary) to hunt during spring	(văn học) săn bắn vào mùa xuân
 93147	0	蒙自市	Mengzi, a county-level city in Honghe Hani and Yi Autonomous Prefecture 紅河哈尼族彝族自治州|红河哈尼族彝族自治州[Hong2 he2 Ha1 ni2 zu2 Yi2 zu2 Zi4 zhi4 zhou1], Yunnan	Mông Tự, thành phố cấp huyện thuộc Châu tự trị dân tộc Hà Nhì và Di Hồng Hà 紅河哈尼族彝族自治州|红河哈尼族彝族自治州[Hong2 he2 Ha1 ni2 zu2 Yi2 zu2 Zi4 zhi4 zhou1], Vân Nam
 93163	0	蒜泥	thoroughly mashed or minced garlic; garlic paste	tỏi giã nhuyễn
 93164	0	蒜瓣	garlic clove	tép tỏi
@@ -3870,12 +4183,17 @@
 93701	0	薄荷醇	(chemistry) menthol	(hóa) menthol
 93713	0	薇薇安	(name) Vivian; Vivien; Vivienne	(tên) Vivian; Vivien; Vivienne
 93866	0	薯蓉	mashed potatoes	khoai tây nghiền
+93898	1	藉	(literary) cushion; mat	(văn học) đệm lót; chiếu
+93898	2	藉	(literary) to put some padding underneath	(văn học) lót ở bên dưới
 93927	0	藍星	the Blue Planet; planet Earth	hành tinh xanh; Trái Đất
 93946	0	藍紋奶酪	blue cheese	phô mai xanh
 93952	0	藍翅八色鳥	(bird species of China) blue-winged pitta (Pitta moluccensis)	(loài chim ở Trung Quốc) đuôi cụt cánh xanh (Pitta moluccensis)
+93992	0	藏	Tibetan ethnic group	dân tộc Tạng
+93992	1	藏	Tibet Autonomous Region (short name for 西藏自治區|西藏自治区[Xi1 zang4 Zi4 zhi4 qu1])	Khu tự trị Tây Tạng (tên gọi tắt của 西藏自治區|西藏自治区[Xi1 zang4 Zi4 zhi4 qu1])
 94000	0	藏家	collector	nhà sưu tập
 94002	0	藏寶圖	treasure map	bản đồ kho báu
 94014	0	藏私	(Tw) to withhold (knowledge, resources etc) out of reluctance to share	(Đài Loan) giấu nghề; giữ làm của riêng
+94061	1	藝人	artisan; craftsman	thợ thủ công; nghệ nhân
 94070	0	藝考	art school entrance examination (abbr. for 藝術考試|艺术考试[yi4 shu4 kao3 shi4])	kỳ thi năng khiếu nghệ thuật (viết tắt của 藝術考試|艺术考试[yi4 shu4 kao3 shi4])
 94071	0	藝能	artistic skill	tài nghệ
 94089	0	藤壺	barnacle (crustacean)	con hà (giáp xác)
@@ -3896,6 +4214,7 @@
 94433	0	蘿蔔絲餅	shredded daikon pie	bánh nhân củ cải sợi
 94622	0	虛頭巴腦	(coll.) all show and no substance	(khẩu ngữ) màu mè rỗng tuếch
 94625	0	虛驚一場	(idiom) a false alarm; a scare that turns out to be nothing	(thành ngữ) một phen hú vía
+94636	0	號	(bound form) to wail; to howl	gào khóc; tru
 94701	0	虹彩病毒	iridovirus	virus iridovirus
 94721	0	蚊子包	mosquito bite	nốt muỗi đốt
 94786	0	蛇信	snake's tongue	lưỡi rắn
@@ -3957,6 +4276,7 @@
 95703	0	血袋	blood bag	túi máu
 95708	0	血豆腐	blood tofu (coagulated animal blood)	tiết đông; huyết đông (tiết động vật làm đông)
 95714	0	血透	hemodialysis (abbr. for 血液透析[xue4 ye4 tou4 xi1])	lọc máu; thẩm tách máu (viết tắt của 血液透析[xue4 ye4 tou4 xi1])
+95731	5	行	classifier for rows or lines	lượng từ cho hàng, dòng
 95763	0	行動藝術	performance art	nghệ thuật trình diễn
 95767	0	行動電源	(Tw) power bank	(Đài Loan) sạc dự phòng
 95769	0	行員	(Tw) staff; clerk; employee (of a bank 銀行|银行[yin2 hang2] or commercial firm 商行[shang1 hang2])	nhân viên (của ngân hàng 銀行|银行[yin2 hang2] hoặc hãng buôn 商行[shang1 hang2])
@@ -3970,9 +4290,12 @@
 95885	0	行銷長	(Tw) chief marketing officer (CMO)	(Đài Loan) giám đốc tiếp thị (CMO)
 95891	0	行駛證	vehicle registration certificate	giấy đăng ký xe
 95900	3	衍生	derivation	sự dẫn xuất
+95918	1	街上	in town	trong phố
 95936	0	街道辦	(PRC) subdistrict office (basic-level urban administrative unit) (abbr. for 街道辦事處|街道办事处[jie1 dao4 ban4 shi4 chu4])	(Trung Quốc) văn phòng khu phố (đơn vị hành chính đô thị cấp cơ sở) (viết tắt của 街道辦事處|街道办事处[jie1 dao4 ban4 shi4 chu4])
 95938	0	街門	gate or door facing the street	cổng hoặc cửa mở ra đường
 95941	0	街頭藝人	busker; street artist	nghệ sĩ đường phố
+95977	0	衛生	hygienic; sanitary	hợp vệ sinh; sạch sẽ
+95977	1	衛生	hygiene; sanitation	vệ sinh
 95988	0	衛生筷	disposable chopsticks	đũa dùng một lần
 95991	0	衛生衣	(dialect) thermal undershirt; long underwear top	(phương ngữ) áo giữ nhiệt
 95997	0	衛生鬍	toothbrush moustache; Hitler moustache	ria bàn chải; ria kiểu Hitler
@@ -3990,6 +4313,7 @@
 96330	1	被胎	quilt padding; quilt wadding	bông lót chăn
 96357	0	裁人	to cut staff; to lay off employees	cắt giảm nhân sự; sa thải
 96415	0	裋褐	(literary) coarse clothing; sackcloth (worn by the poor in former times)	(văn học) áo vải thô (của người nghèo)
+96425	1	裔	(bound form) of ... ancestry (as in 華裔|华裔[Hua2 yi4] "of Chinese descent")	gốc ...; có tổ tiên là người ... (như trong 華裔|华裔[Hua2 yi4] "gốc Hoa")
 96425	2	裔	(literary) distant lands	(văn học) miền đất xa xôi
 96425	3	裔	(literary) fringe; periphery	(văn học) rìa; vùng biên
 96449	0	裙撐	frame worn under a skirt; underskirt	khung độn váy; váy lót
@@ -4002,6 +4326,8 @@
 96480	0	補檔	to reupload digital content (because it expired, was taken down etc)	đăng lại nội dung số (do hết hạn, bị gỡ...)
 96503	0	補給車	(military) supply vehicle	(quân sự) xe tiếp tế
 96503	1	補給車	(sports) support vehicle during cycling events, marathons etc	(thể thao) xe hỗ trợ trong đua xe đạp, chạy marathon, v.v.
+96538	2	裝	dress	trang phục
+96538	10	裝	to load	chất (hàng); nạp
 96545	0	裝傻充愣	(idiom) to feign ignorance or stupidity; to pretend to be clueless	(thành ngữ) giả ngu giả ngơ
 96551	0	裝填	to load; to fill (into a container)	nạp; đổ đầy
 96565	0	裝殮	to prepare the dead body and place it in a coffin	khâm liệm
@@ -4020,6 +4346,7 @@
 96761	0	複用	to reuse	tái sử dụng
 96875	0	褯子	(dialect) diaper	(phương ngữ) tã lót
 96887	0	褲腳	the bottom of a trouser leg	gấu quần
+96916	1	襄	(literary) to assist	(văn học) giúp đỡ; hỗ trợ
 96917	0	襄助	(literary) to aid; to assist	(văn học) giúp đỡ
 96924	0	襄州區	Xiangzhou, a district of Xiangyang City 襄陽市|襄阳市[Xiang1 yang2 Shi4], Hubei	Tương Châu, một quận của thành phố Tương Dương 襄陽市|襄阳市[Xiang1 yang2 Shi4], Hồ Bắc
 96929	0	襄都區	Xiangdu, a district of Xingtai City 邢臺市|邢台市[Xing2 tai2 Shi4], Hebei	Tương Đô, một quận của thành phố Hình Đài 邢臺市|邢台市[Xing2 tai2 Shi4], Hà Bắc
@@ -4031,6 +4358,7 @@
 97053	0	西大	(Internet slang) the United States (contrasted with China 東大|东大[Dong1 da4])	(tiếng lóng mạng) Hoa Kỳ (đối lại với Trung Quốc 東大|东大[Dong1 da4])
 97053	1	西大	(informal) abbreviation for certain university names, esp. 西南大學|西南大学[Xi1 nan2 Da4 xue2] and 西北大學|西北大学[Xi1 bei3 Da4 xue2]	(không chính thức) tên viết tắt của một số trường đại học, nhất là 西南大學|西南大学[Xi1 nan2 Da4 xue2] và 西北大學|西北大学[Xi1 bei3 Da4 xue2]
 97111	1	西方	the Occident	Thái Tây; phương Tây
+97121	0	西昌	Xichang Satellite Launch Center	Trung tâm Phóng vệ tinh Tây Xương
 97125	0	西替利嗪	(loanword) cetirizine	(từ mượn) cetirizine
 97136	0	西梅	European plum (Prunus domestica), esp. prune plum	mận châu Âu (Prunus domestica)
 97136	1	西梅	prune; dried prune	mận khô
@@ -4050,6 +4378,7 @@
 97385	0	見客	to receive visitors; to receive guests	tiếp khách
 97400	0	見真章	to see how sb or sth performs when it comes to the crunch; to find out what sb is really made of; to witness true ability or worth revealed under pressure	xem thực lực khi vào thế gay go; lửa thử vàng
 97421	0	見諸	(literary) to appear in (newspapers, the media, a book etc)	(văn học) xuất hiện trên (báo chí, sách...)
+97447	1	規則	regular; orderly; fixed	đều đặn; có quy tắc
 97516	0	視效	visual effect (abbr. for 視覺效果|视觉效果[shi4 jue2 xiao4 guo3])	hiệu ứng hình ảnh (viết tắt của 視覺效果|视觉效果[shi4 jue2 xiao4 guo3])
 97531	0	視聽	what people see and hear; public perception	điều người ta nghe thấy, nhìn thấy; nhận thức của công chúng
 97531	1	視聽	audiovisual	nghe nhìn
@@ -4058,8 +4387,10 @@
 97583	0	親家公	father of one's child's spouse	ông thông gia
 97584	0	親家母	mother of one's child's spouse	bà thông gia
 97607	0	親爹	biological father; real dad	cha ruột
+97615	1	親眼	personally	đích thân (chứng kiến)
 97624	0	親膚	skin-friendly	thân thiện với da
 97676	0	觀山湖區	Guanshanhu, a district of Guiyang City 貴陽市|贵阳市[Gui4 yang2 Shi4], Guizhou	Quan Sơn Hồ, một quận của thành phố Quý Dương 貴陽市|贵阳市[Gui4 yang2 Shi4], Quý Châu
+97680	2	觀念	concept	khái niệm
 97705	0	觀賽	to watch a match; to attend a sporting event as a spectator	xem thi đấu
 97746	1	角落	(fig.) remote spot; nook	(nghĩa bóng) nơi hẻo lánh; xó xỉnh
 97779	8	解	to remove	loại bỏ
@@ -4071,6 +4402,7 @@
 97870	0	解膩	to relieve the greasy sensation of fatty or oily food	giải ngấy
 97877	1	解讀	to decode	giải nghĩa
 97878	0	解辣	to relieve the burning sensation of spicy food	giải cay
+97882	3	解釋	to resolve	giải quyết; hóa giải
 97980	0	言之鑿鑿	(idiom) to speak with conviction	(thành ngữ) nói chắc như đinh đóng cột
 98081	0	計步	to count steps taken while walking or running	đếm bước chân
 98088	0	計算	to calculate; to compute	tính; tính toán
@@ -4084,6 +4416,9 @@
 98295	4	設定	preferences	tùy chọn cá nhân
 98318	0	設限	to set a limit; to impose a restriction	đặt giới hạn; áp đặt hạn chế
 98345	0	許願池	wishing pond	hồ ước nguyện
+98374	0	註	to annotate; to provide explanatory notes on a written text	chú thích; chú giải
+98374	1	註	an annotation; an explanatory note	lời chú thích; ghi chú
+98374	2	註	(bound form) to put on record; to register	đăng ký; ghi vào sổ
 98432	0	評委會	judging panel; panel of judges; review committee (abbr. for 評審委員會|评审委员会[ping2 shen3 wei3 yuan2 hui4])	ban giám khảo; hội đồng bình xét (viết tắt của 評審委員會|评审委员会[ping2 shen3 wei3 yuan2 hui4])
 98437	0	評彈	pingtan, a traditional Suzhou narrative art that combines storytelling and ballad singing, typically performed by two artists	bình đàn, nghệ thuật kể chuyện và hát truyền thống Tô Châu, thường do hai người diễn
 98437	1	評彈	also used as a collective term for 評話|评话[ping2 hua4] (spoken storytelling) and 彈詞|弹词[tan2 ci2] (sung storytelling)	cũng dùng gọi chung 評話|评话[ping2 hua4] (kể chuyện) và 彈詞|弹词[tan2 ci2] (hát kể chuyện)
@@ -4114,14 +4449,22 @@
 99292	0	請戰	to request to be sent into battle; (by extension) to volunteer for a dangerous or arduous task	xin được ra trận; (mở rộng) xung phong nhận nhiệm vụ khó khăn hoặc nguy hiểm
 99323	0	諒解備忘錄	memorandum of understanding	biên bản ghi nhớ
 99327	0	論功行賞	(idiom) to assess merit and confer rewards	(thành ngữ) luận công ban thưởng
+99334	0	論文	paper	bài báo khoa học; bài nghiên cứu
+99334	1	論文	treatise	chuyên luận
 99364	0	諢名	humorous or mocking nickname	biệt danh đùa cợt
 99365	0	諢號	humorous or mocking nickname	biệt danh đùa cợt
+99398	0	諮	(bound form) to consult; to seek advice; to take counsel	tham vấn; hỏi ý kiến; xin lời khuyên
 99401	0	諮詢	to inquire; to consult; to seek advice from	hỏi; tham vấn; xin lời khuyên từ
 99401	2	諮詢	to consult	tham khảo ý kiến
 99408	0	諱言	to avoid stating openly (esp. sensitive or unpleasant matters, usu. in the negative, as in 不諱言|不讳言[bu4 hui4 yan2] "to state frankly")	kiêng nói thẳng (thường dùng phủ định, như 不諱言|不讳言[bu4 hui4 yan2] "nói thẳng")
 99455	0	諾亞方舟	Noah's ark	thuyền Nô-ê
 99534	0	謎之	(neologism) (slang) (attributive) mysterious; enigmatic (calque from Japanese 謎の "nazo no")	(từ mới) (tiếng lóng) (định ngữ) bí ẩn; khó hiểu (dịch từ tiếng Nhật 謎の "nazo no")
+99566	4	講	to be particular about	chú trọng; cầu kỳ về
+99566	5	講	as far as sth is concerned	xét về
+99566	7	講	lecture	bài giảng
 99577	1	講座	chair (academic position)	ghế giáo sư (chức vị học thuật)
+99603	3	謝	(bound form) to decline; to refuse	từ chối
+99603	4	謝	(bound form) (of flowers, leaves etc) to wither	(hoa, lá, v.v.) tàn; héo
 99690	0	證供	(law) testimony; evidence (given by a witness)	(luật) lời khai; chứng cứ (của nhân chứng)
 99803	0	警員	police officer; policeman (general term for any police officer)	cảnh sát viên; cảnh sát (cách gọi chung mọi nhân viên cảnh sát)
 99803	1	警員	police constable (lowest rank in mainland China and Hong Kong)	cảnh viên (cấp bậc thấp nhất ở Trung Quốc đại lục và Hồng Kông)
@@ -4155,6 +4498,7 @@
 100283	0	豐唇	to augment lip volume (through cosmetic surgery or injections)	làm đầy môi (phẫu thuật, tiêm)
 100283	1	豐唇	plump lips	môi căng mọng
 100297	0	豐水期	period of plentiful water supply, with increased river flow due to snowmelt or higher rainfall	mùa nước lớn
+100333	0	豔	bright; fresh and attractive; glamorous	tươi sáng; rực rỡ; quyến rũ
 100333	1	豔	(bound form) amorous; romantic	diễm tình; lãng mạn
 100365	0	象皮病	(medicine) elephantiasis	(y) bệnh chân voi
 100367	0	象草	elephant grass; napier grass	cỏ voi
@@ -4213,6 +4557,8 @@
 101189	1	資料片	(video gaming) expansion; add-on	(trò chơi điện tử) bản mở rộng; gói bổ sung
 101220	0	資產階級	the capitalist class	giai cấp tư bản
 101224	0	資稟	talent; aptitude	thiên tư; năng khiếu
+101255	3	賊	sly; shifty; devious	ranh mãnh
+101255	4	賊	(literary) to harm; to injure	(văn học) làm hại; gây thương tổn
 101288	0	賓天	(euphemism) (of an emperor or other highly respected person) to pass away	(nói giảm) (vua, bậc tôn kính) băng hà
 101322	0	賜爵	to bestow a noble title	phong tước
 101340	0	賞金獵人	bounty hunter	thợ săn tiền thưởng
@@ -4356,11 +4702,16 @@
 104077	0	轉瞬即逝	(idiom) fleeting; transitory	(thành ngữ) thoáng qua
 104098	0	轉職	to change job or profession	chuyển việc; đổi nghề
 104105	0	轉製	to convert; to reprocess; to turn (sth) into	chuyển đổi; chế biến lại
+104117	1	轉身	to face about	quay người lại
 104158	0	轎廂	elevator car; cable car cabin; gondola (on a Ferris wheel)	buồng thang máy; cabin cáp treo, vòng quay
 104213	0	辛烷	octane (C8H18)	octan (C8H18)
 104242	0	辣子雞	laziji, spicy dish of chicken cubes stir-fried with chili peppers	gà xào ớt (lạt tử kê)
 104248	0	辣椒素	capsaicin	capsaicin
 104251	0	辣白菜	spicy pickled cabbage; kimchi	cải thảo muối cay; kimchi
+104258	0	辦	to take care of (a matter); to deal with (a task, procedure etc); to organize (an event)	lo liệu; giải quyết (việc, thủ tục); tổ chức (sự kiện)
+104258	1	辦	to establish; to set up; to manage; to run (an enterprise)	thành lập; điều hành (doanh nghiệp)
+104258	2	辦	(law) to handle; to investigate; to prosecute (a case or suspect)	(luật) xử lý; điều tra; truy tố (vụ án, nghi phạm)
+104258	3	辦	(bound form) office (as in 招辦|招办[zhao1 ban4], admissions office) (abbr. for 辦公室|办公室[ban4 gong1 shi4])	văn phòng (như trong 招辦|招办[zhao1 ban4], văn phòng tuyển sinh) (viết tắt của 辦公室|办公室[ban4 gong1 shi4])
 104282	0	辦證	to apply for a certificate, permit, license or ID	xin cấp giấy tờ, giấy phép, thẻ căn cước
 104282	1	辦證	(as an official or authority) to process or issue a certificate, permit etc	(cơ quan) làm thủ tục, cấp giấy tờ
 104306	0	辭工	to resign from a job	xin nghỉ việc
@@ -4375,6 +4726,8 @@
 104572	1	返場	(gaming) (of an item or character) to become available for purchase again	(game) (vật phẩm, nhân vật) mở bán lại
 104581	0	返祖	(biology) to exhibit atavism; to revert to ancestral traits	(sinh học) lại giống
 104588	0	返貧	to fall back into poverty	tái nghèo
+104633	1	迫	to force	ép
+104633	2	迫	to compel	bắt buộc
 104659	0	述職	to report on one's work or duties (to a supervisor)	báo cáo công tác
 104664	0	迴圈	(Tw) (computing) loop	(tin học) vòng lặp
 104686	0	迷你劇	miniseries	phim truyền hình ngắn tập
@@ -4384,6 +4737,7 @@
 104755	0	追名逐利	(idiom) to seek fame and wealth	(thành ngữ) chạy theo danh lợi
 104758	0	追夢	to chase a dream; to pursue one's dreams	đuổi theo giấc mơ; theo đuổi ước mơ
 104814	0	追諡	to grant a posthumous honorary title or name	truy tặng thụy hiệu
+104820	1	追蹤	(HK, Tw) to follow (on social media)	(Hồng Kông, Đài Loan) theo dõi (trên mạng xã hội)
 104854	0	退坡	(intransitive) to weaken; to decrease; (of a subsidy etc) to be rolled back	suy giảm; (trợ cấp...) bị cắt giảm
 104883	0	退網	(of a public figure, streamer, influencer etc) to quit social media	(người nổi tiếng, streamer...) rút khỏi mạng xã hội
 104933	0	送診	to take sb for medical consultation	đưa đi khám
@@ -4420,10 +4774,14 @@
 105694	0	進廠	to go work in a factory	đi làm công nhân nhà máy
 105697	2	進攻	to go on the offensive	chuyển sang tấn công
 105706	0	進深	(of a house or room) distance from the entrance to the rear; depth	chiều sâu (nhà, phòng)
+105712	1	進程	(computing) process (a running instance of a program)	(tin học) tiến trình (một phiên bản đang chạy của chương trình)
 105713	0	進站	(of a train, bus etc) to pull into a station; to arrive at a stop	(tàu, xe) vào ga; vào bến
 105713	1	進站	(of a person) to enter a station	(người) vào ga
 105713	2	進站	to visit a website	truy cập trang web
 105713	3	進站	to formally begin a temporary postdoctoral research position (China has postdoctoral research "stations" 博士後流動站|博士后流动站[bo2 shi4 hou4 liu2 dong4 zhan4] where postdocs conduct research for a limited period.)	chính thức vào làm nghiên cứu sau tiến sĩ (Trung Quốc có các "trạm" 博士後流動站|博士后流动站[bo2 shi4 hou4 liu2 dong4 zhan4] cho nghiên cứu sau tiến sĩ có thời hạn)
+105715	0	進行	(of a process etc) to proceed; to be in progress; to be underway	diễn ra; đang tiến hành
+105715	1	進行	(of people) to carry out; to conduct (an investigation or discussion etc)	tiến hành; thực hiện (điều tra, thảo luận, v.v.)
+105715	2	進行	(of an army etc) to be on the march; to advance	(quân đội, v.v.) hành quân; tiến lên
 105721	0	進見	to formally present oneself before a superior (e.g. a ruler, high-ranking official or esteemed figure) for an official meeting; to have an audience with	chính thức ra mắt bề trên (ví dụ vua, quan lớn hoặc nhân vật được kính trọng) để hội kiến; yết kiến
 105757	1	逸	(bound form) (of a book, author etc) lost (to the ages) (variant of 佚[yi4])	(sách, tác giả, v.v.) thất truyền (qua thời gian) (biến thể của 佚[yi4])
 105757	4	逸	(bound form) reclusive	ẩn dật
@@ -4469,9 +4827,13 @@
 106894	0	還陽	to come back to life (after death)	hoàn dương; sống lại
 106949	0	邊角	edges and corners	góc cạnh
 106982	0	邏輯門	logic gate	cổng logic
+107049	2	那麼	then; in that case	vậy thì; nếu vậy
 107054	0	邦交國	country with which diplomatic relations are maintained	nước có quan hệ ngoại giao
 107057	0	邦硬	very hard or stiff	rất cứng
 107107	0	邵東市	Shaodong, a county-level city in Shaoyang City 邵陽市|邵阳市[Shao4 yang2 Shi4], Hunan	Thiệu Đông, thành phố cấp huyện thuộc Thiệu Dương 邵陽市|邵阳市[Shao4 yang2 Shi4], Hồ Nam
+107134	1	郊區	Jiao District or Jiaoqu, a district of Jiamusi City 佳木斯市[Jia1 mu4 si1 Shi4], Heilongjiang	quận Giao, một quận của thành phố Giai Mộc Tư 佳木斯市[Jia1 mu4 si1 Shi4], Hắc Long Giang
+107134	2	郊區	Jiao District or Jiaoqu, a district of Yangquan City 陽泉市|阳泉市[Yang2 quan2 Shi4], Shanxi	quận Giao, một quận của thành phố Dương Tuyền 陽泉市|阳泉市[Yang2 quan2 Shi4], Sơn Tây
+107134	3	郊區	Jiao District or Jiaoqu, a district of Changzhi City 長治市|长治市[Chang2 zhi4 Shi4], Shanxi	quận Giao, một quận của thành phố Trường Trị 長治市|长治市[Chang2 zhi4 Shi4], Sơn Tây
 107195	0	部隊鍋	budae jjigae, a type of Korean stew	lẩu quân đội (budae jjigae, món Hàn)
 107196	0	部頭	length of a book	độ dài của một cuốn sách
 107204	0	郫都區	Pidu, a district of Chengdu City 成都市[Cheng2 du1 Shi4], Sichuan	Bì Đô, một quận của thành phố Thành Đô 成都市[Cheng2 du1 Shi4], Tứ Xuyên
@@ -4512,11 +4874,13 @@
 107944	0	醜媳婦早晚要見公婆	lit. the ugly daughter-in-law must sooner or later meet her parents-in-law (proverb)	(nghĩa đen) dâu xấu sớm muộn cũng phải gặp cha mẹ chồng (tục ngữ)
 107944	1	醜媳婦早晚要見公婆	fig. something unpleasant or embarrassing cannot be avoided forever; sooner or later one must face it	(nghĩa bóng) chuyện khó chịu sớm muộn cũng phải đối mặt
 108025	0	醬油膏	thickened soy sauce	nước tương đặc
+108032	2	醱	to ferment alcohol	lên men rượu
 108065	0	采地	fief	thái địa; đất phong
 108080	0	釋子	(literary) Buddhist monk; Buddhist monastic	(văn học) tăng sĩ Phật giáo
 108133	0	里肌	(Tw) tenderloin (usu. of pork)	(Đài Loan) thịt thăn (thường là lợn)
 108155	0	重刊	to reprint	tái bản
 108162	0	重力加速度	(physics) gravitational acceleration	(vật lý) gia tốc trọng trường
+108182	2	重大	major	trọng đại
 108281	0	重症監護室	intensive care unit (ICU)	phòng chăm sóc đặc biệt (ICU)
 108294	0	重組家庭	blended family	gia đình tái hôn (con riêng, con chung)
 108309	0	重茬	continuous cropping; to plant the same crop continuously on the same land	độc canh liên tiếp; trồng liền vụ một loại cây
@@ -4533,6 +4897,7 @@
 108608	0	金林區	Jinlin, a district of Yichun City 伊春市[Yi1 chun1 Shi4], Heilongjiang	Kim Lâm, một quận của thành phố Y Xuân 伊春市[Yi1 chun1 Shi4], Hắc Long Giang
 108625	0	金毛	blond fur; golden hair	lông vàng; tóc vàng
 108625	1	金毛	(coll.) golden retriever	(khẩu ngữ) chó golden retriever
+108633	1	金沙	gold dust	bụi vàng; cát vàng
 108633	2	金沙	salted egg yolk sauce	xốt trứng muối
 108648	0	金漸層	golden British shorthair (cat)	mèo Anh lông ngắn màu vàng
 108683	0	金石絲竹	lit. (music instruments made of) metal, stone, string, and bamboo (idiom)	(nghĩa đen) nhạc cụ bằng kim loại, đá, dây, trúc (thành ngữ)
@@ -4549,6 +4914,9 @@
 108908	0	釣針	fishhook	lưỡi câu
 108911	2	釣魚	(Tw) to repeatedly nod one's head while dozing	gật gà gật gù liên tục khi ngủ gật
 108960	0	鈔能力	(coll.) wealth; financial clout (pun on 超能力[chao1 neng2 li4])	(khẩu ngữ) sự giàu có; sức mạnh tài chính (chơi chữ với 超能力[chao1 neng2 li4])
+108998	1	鉅	(literary) hard iron	(văn học) sắt cứng
+108998	2	鉅	(literary) hook; barb	(văn học) móc; ngạnh
+108998	3	鉅	used in personal names and place names	dùng trong tên người và địa danh
 109013	0	鉑金	platinum	bạch kim
 109060	0	鉤拳	(boxing) hook	(quyền anh) cú đấm móc
 109108	0	銀彈	silver bullet	viên đạn bạc
@@ -4568,6 +4936,7 @@
 109426	0	鋼城區	Gangcheng, a district of Jinan City 濟南市|济南市[Ji3 nan2 Shi4], Shandong	Cương Thành, một quận của thành phố Tế Nam 濟南市|济南市[Ji3 nan2 Shi4], Sơn Đông
 109454	0	鋼絲鉗	combination pliers; lineman's pliers	kìm đa năng; kìm điện
 109468	0	鋼鐵直男	(slang) an extremely "straight" man: direct, literal-minded, practical and unromantic, and emotionally obtuse	(tiếng lóng) "trai thẳng thép": thẳng tính, thực tế, không lãng mạn, kém tinh tế
+109473	3	錄	to hit	ghi âm; ghi hình
 109493	0	錄音室	recording studio	phòng thu âm
 109495	0	錄音棚	recording studio	phòng thu âm
 109497	0	錄音筆	voice recorder (handheld digital device)	bút ghi âm
@@ -4603,8 +4972,14 @@
 110208	0	鑊氣	"wok hei", a distinctive smoky, charred, and slightly caramelized flavor imparted to food cooked in a wok over a high flame (orthographic borrowing from Cantonese, Jyutping: wok6 hei3)	"hơi chảo" (wok hei), mùi khói thơm cháy xém của món xào lửa lớn (từ tiếng Quảng Đông, Jyutping: wok6 hei3)
 110224	0	鑒權	(computing) authentication	(tin học) xác thực
 110225	0	鑒此	in light of this	xét thấy điều này
+110240	1	鑪	rutherfordium (chemistry)	rutherfordi (hóa học)
 110278	0	鑽床	drilling machine; drill press	máy khoan
 110312	0	鑿死鉚子	(dialect) stubborn; obstinate; inflexible	(phương ngữ) bướng bỉnh; cố chấp
+110320	0	長	long	dài
+110320	1	長	(bound form) length	chiều dài
+110320	2	長	(bound form) strong point; forte	sở trường; điểm mạnh
+110320	3	長	(bound form) to be good at	giỏi về
+110320	4	長	(literary) surplus; spare (Taiwan pr. [zhang4])	(văn học) dư thừa; phần thừa (cách đọc ở Đài Loan: zhàng)
 110324	1	長久	lasting; enduring; permanent	bền lâu; lâu dài; vĩnh cửu
 110325	0	長久以來	for a long time now; long since	từ lâu nay
 110335	0	長命百歲	(idiom) to live to be a hundred years old (often used as a blessing or wish for longevity)	(thành ngữ) sống lâu trăm tuổi
@@ -4648,6 +5023,9 @@
 111042	1	開花結果	fig. to come to fruition; to yield favorable results	(nghĩa bóng) đơm hoa kết trái; đạt kết quả tốt
 111072	1	開車	(slang) to post sexual content online; to make a sexual joke	(tiếng lóng) đăng nội dung khiêu dâm lên mạng; kể chuyện cười tục
 111095	0	開門殺	dooring (accident caused by opening a vehicle door into traffic)	tai nạn do mở cửa xe bất cẩn
+111100	0	開間	unit for the width of a room, equal to the standard width of a room in an old-style house – about 10 chi 尺[chi3]	đơn vị đo chiều rộng của phòng, bằng chiều rộng chuẩn của một gian nhà kiểu cũ – khoảng 10 尺[chi3]
+111100	1	開間	width of a room	chiều rộng của phòng
+111100	2	開間	(architecture) bay	(kiến trúc) gian; nhịp nhà
 111121	0	開黑	(slang) (online gaming) to team up with friends in a coordinated private group (黑[hei1] indicates private, team-only chat)	(tiếng lóng) (game trực tuyến) lập đội với bạn bè thành nhóm riêng để phối hợp (黑[hei1] chỉ kênh trò chuyện kín chỉ dành cho đội)
 111174	0	閒雲野鶴	(idiom) free spirit; person who leads a carefree, unfettered life	(thành ngữ) người sống tự do tự tại
 111207	0	間隔重複	spaced repetition	lặp lại ngắt quãng
@@ -4674,9 +5052,13 @@
 111929	0	阿爾法男	alpha male	đàn ông alpha
 111966	0	阿秒	(physics) attosecond (10⁻¹⁸ s)	(vật lý) atto giây (10⁻¹⁸ s)
 112029	0	阿貝貝	(neologism) transitional object; comfort object	(từ mới) đồ vật an ủi (gấu bông, chăn quen)
+112035	1	阿里	Ali (c. 600–661), the fourth caliph of Islam	Ali (khoảng 600–661), caliph thứ tư của Hồi giáo
+112035	2	阿里	Alibaba, e-commerce company (abbr. for 阿里巴巴[A1 li3 ba1 ba1])	Alibaba, công ty thương mại điện tử (viết tắt của 阿里巴巴[A1 li3 ba1 ba1])
 112062	0	阿黑顏	(ACG) ahegao (loanword from Japanese アヘ顔)	(ACG) ahegao, vẻ mặt đê mê (từ tiếng Nhật アヘ顔)
 112207	0	陝州區	Shanzhou, a district of Sanmenxia City 三門峽市|三门峡市[San1 men2 xia2 Shi4], Henan	Thiểm Châu, một quận của thành phố Tam Môn Hiệp 三門峽市|三门峡市[San1 men2 xia2 Shi4], Hà Nam
 112218	0	陟罰臧否	(idiom) to evaluate the merits and demerits of; (esp. in formal, ethical or societal contexts) to critique; to judge	(thành ngữ) khen chê, đánh giá công tội
+112260	0	除了	apart from; besides; in addition to (used to exclude, as in 除了他，誰也沒來|除了他，谁也没来[chu2 le5 ta1 , shei2 ye3 mei2 lai2] "apart from him, nobody came", or to include, as in 除了英語，他也會法語|除了英语，他也会法语[chu2 le5 Ying1 yu3 , ta1 ye3 hui4 Fa3 yu3] "in addition to English, he also knows French")	ngoài; ngoài ... ra; trừ (nghĩa loại trừ như trong 除了他，誰也沒來|除了他，谁也没来[chu2 le5 ta1 , shei2 ye3 mei2 lai2] "ngoài anh ấy ra, không ai đến", hoặc nghĩa bao gồm như trong 除了英語，他也會法語|除了英语，他也会法语[chu2 le5 Ying1 yu3 , ta1 ye3 hui4 Fa3 yu3] "ngoài tiếng Anh, anh ấy còn biết tiếng Pháp")
+112260	1	除了	(used to introduce one of two habitual alternatives in the pattern 除了[chu2 le5] + A + 就是[jiu4 shi4] + B, "either A or B")	(nêu một trong hai khả năng quen thuộc trong mẫu câu 除了[chu2 le5] + A + 就是[jiu4 shi4] + B, "không A thì B")
 112271	0	除息	(finance) ex-dividend; to go ex-dividend	(tài chính) giao dịch không hưởng cổ tức
 112279	0	除毛	to remove hair; to depilate	tẩy lông; triệt lông
 112330	0	陰世	the netherworld; the world of the dead	âm phủ; cõi âm
@@ -4786,6 +5168,7 @@
 114674	0	霧罩	fog; mist	sương mù
 114677	0	霧都	nickname for Chongqing 重慶|重庆[Chong2 qing4]	"Thành phố sương mù", biệt danh của 重慶|重庆[Chong2 qing4]
 114682	0	霧面屏	(electronics) matte display screen; anti-glare screen	(điện tử) màn hình nhám; chống lóa
+114692	3	露	nectar	mật hoa
 114696	1	露天	al fresco	ở ngoài trời (ăn uống, sinh hoạt)
 114696	2	露天	in the open	giữa trời
 114729	0	露點	(coll.) to accidentally or intentionally expose intimate body parts (e.g. nipples or genitals)	(khẩu ngữ) lộ điểm nhạy cảm (vô tình hay cố ý)
@@ -4813,6 +5196,7 @@
 115314	0	面聖	(old) to have an audience with the emperor	(xưa) yết kiến hoàng đế
 115323	0	面試官	interviewer	người phỏng vấn
 115395	0	靶向藥	(medicine) targeted drug	(y) thuốc nhắm trúng đích
+115433	0	鞌	An, a place in the area of present-day Jinan, Shandong where in 589 BC there was a battle between the states of Qi 齊國|齐国[Qi2 guo2] and Jin 晉國|晋国[Jin4 guo2]	An, địa danh ở vùng Tế Nam, Sơn Đông ngày nay, nơi diễn ra trận đánh năm 589 TCN giữa nước Tề 齊國|齐国[Qi2 guo2] và nước Tấn 晉國|晋国[Jin4 guo2]
 115436	0	鞍子	saddle	yên ngựa
 115440	0	鞍韉	(literary) a saddle with a saddle blanket	(văn học) yên ngựa và tấm lót
 115481	0	鞭刑	caning (corporal punishment)	hình phạt đánh roi
@@ -4901,6 +5285,7 @@
 117099	0	飯點	mealtime (lunchtime, dinnertime etc)	giờ ăn (giờ ăn trưa, ăn tối, v.v.)
 117105	0	飲彈	to shoot oneself	tự bắn vào mình
 117128	0	飼主	pet owner	chủ vật nuôi
+117183	1	餃子	pot-sticker	sủi cảo chiên
 117288	0	餐酒館	(Tw) bistro	(Đài Loan) quán bistro
 117292	0	餐飲業	food service industry; catering industry	ngành dịch vụ ăn uống
 117299	0	餓扁	(coll.) to be famished; ravenously hungry	(khẩu ngữ) đói meo
@@ -4914,6 +5299,7 @@
 117502	0	饢坑	tandoor	lò tandoor
 117503	0	饢餅	naan	bánh naan
 117622	0	香氛	fragrance; perfume	hương thơm; nước hoa
+117624	1	香水	cologne	nước hoa cologne
 117633	0	香消玉殞	(idiom) (of a beautiful woman) to die; to pass away	(thành ngữ) (giai nhân) hương tiêu ngọc vẫn; qua đời
 117679	0	香腸嘴	swollen lips; overly plump lips	môi sưng vều; môi quá dày
 117702	0	香薷	Elsholtzia ciliata	kinh giới (Elsholtzia ciliata)
@@ -4938,12 +5324,15 @@
 118132	0	駃騠	hinny	con bắc-đê (lai ngựa đực với lừa cái)
 118148	0	駐蹕	(literary) (of an emperor while traveling) to stop over; to lodge temporarily en route	(văn học) (vua) dừng chân nghỉ tạm khi tuần du
 118151	0	駐錫	(Buddhism) (of a monk) to take up residence (usually at a temple for teaching or spiritual enlightenment)	(Phật giáo) (tăng sĩ) trú tích (ở lại chùa để giảng pháp hay tu tập)
+118181	0	駕駛	to drive (vehicle); to pilot (ship, airplane etc)	lái; điều khiển (xe, tàu, máy bay, v.v.)
+118181	1	駕駛	driver; pilot; captain	người lái; tài xế; phi công; thuyền trưởng
 118234	0	駭異	(literary) astonished; shocked; amazed	(văn học) kinh ngạc; sửng sốt
 118262	0	騊駼	(literary) a well-regarded type of horse native to the northern regions, particularly associated with the Xiongnu people 匈奴[Xiong1 nu2]	(văn học) giống ngựa quý phương bắc, gắn với người 匈奴[Xiong1 nu2]
 118271	0	騎劫	to hijack (an airplane, motor vehicle, social media account, discussion etc)	cướp (máy bay, xe, tài khoản mạng, cuộc bàn luận...)
 118290	0	騎都尉	(archaic) cavalry commandant; cavalry captain	(cổ) kỵ đô úy
 118332	0	騰格里	Tengri, the sky god in Mongolic and Turkic mythology	Tengri, thần trời trong thần thoại Mông Cổ và Đột Quyết
 118336	0	騰衝市	Tengchong, a county-level city in Baoshan City 保山市[Bao3 shan1 Shi4], Yunnan	Đằng Xung, thành phố cấp huyện thuộc Bảo Sơn 保山市[Bao3 shan1 Shi4], Vân Nam
+118337	0	騰訊	Tencent, Chinese tech conglomerate, founded in 1998	Tencent, tập đoàn công nghệ Trung Quốc, thành lập năm 1998
 118342	0	騱	(literary) horse with white forelegs	(văn học) ngựa chân trước trắng
 118393	0	驅蚊	to repel mosquitoes	đuổi muỗi
 118442	0	驗孕	to take a pregnancy test	thử thai
@@ -4960,6 +5349,7 @@
 118793	0	體脂	body fat	mỡ cơ thể
 118805	1	體質	(of an organization, society etc) structural soundness	(tổ chức, xã hội, v.v.) độ vững chắc về cơ cấu
 118813	0	體香	pleasant body scent	mùi hương cơ thể dễ chịu
+118823	2	高	tall	cao (người, vật)
 118824	0	高䠷	(of a person) slender; tall and thin	(người) cao thanh mảnh
 118838	0	高企	(of prices etc) to stay high	(giá...) duy trì ở mức cao
 118850	0	高光	highlight (in a photo or painting)	điểm sáng nhất (trong ảnh hoặc tranh)
@@ -5039,6 +5429,7 @@
 120604	0	鹿泉區	Luquan, a district of Shijiazhuang City 石家莊市|石家庄市[Shi2 jia1 zhuang1 Shi4], Hebei	Lộc Tuyền, một quận của thành phố Thạch Gia Trang 石家莊市|石家庄市[Shi2 jia1 zhuang1 Shi4], Hà Bắc
 120614	0	鹿角蕨	staghorn fern (genus Platycerium)	dương xỉ sừng hươu (chi Platycerium)
 120649	0	麗人	(literary) beautiful woman; belle	(văn học) giai nhân; người đẹp
+120690	2	麥	mic (abbr. for 麥克風|麦克风[mai4 ke4 feng1])	micro (viết tắt của 麥克風|麦克风[mai4 ke4 feng1])
 120692	1	麥克	(prefix) Mac-; Mc-	(tiền tố) Mac-; Mc-
 120693	0	麥克唐納	(name) MacDonald or McDonald	(tên) MacDonald hoặc McDonald
 120711	0	麥唐納	(name) MacDonald or McDonald	(tên) MacDonald hoặc McDonald
@@ -5053,6 +5444,7 @@
 120935	0	黃壤	yellow soil (acidic, iron-rich soil of tropical and subtropical regions)	đất vàng (đất chua, giàu sắt vùng nhiệt đới, cận nhiệt đới)
 120935	1	黃壤	(literary) yellow earth; loess	(văn học) đất vàng; hoàng thổ
 120935	2	黃壤	(literary) the underworld	(văn học) suối vàng
+120939	0	黃山	Huangshan, mountain range in Anhui province	Hoàng Sơn, dãy núi ở tỉnh An Huy
 120973	0	黃晶果	abiu (Pouteria caimito)	quả abiu (Pouteria caimito)
 121004	0	黃湯	liquor; booze	rượu chè
 121004	1	黃湯	murky, muddy water	nước bùn đục
@@ -5066,6 +5458,7 @@
 121265	1	黑化	(slang) to undergo a transformation to a malevolent personality (often, precipitated by intense psychological stress)	(tiếng lóng) biến chất thành tính cách độc ác (thường do căng thẳng tâm lý dữ dội)
 121275	0	黑咖啡	black coffee	cà phê đen
 121298	0	黑天	night; nightfall	ban đêm; lúc trời tối
+121312	0	黑山	Montenegro (country)	Montenegro (quốc gia)
 121314	0	黑巧	dark chocolate (abbr. for 黑巧克力[hei1 qiao3 ke4 li4])	sô-cô-la đen (viết tắt của 黑巧克力[hei1 qiao3 ke4 li4])
 121315	0	黑巧克力	dark chocolate	sô-cô-la đen
 121354	0	黑歷史	dark past	quá khứ đen tối
@@ -5082,6 +5475,21 @@
 121539	0	黔首	(archaic) the common people	(cổ) dân đen; bá tánh
 121570	0	默誦	to recite silently; to chant silently	đọc thầm; tụng thầm
 121576	0	黛綺莉	(loanword) daiquiri	(từ mượn) cocktail daiquiri
+121582	0	點	to touch briefly; to tap	chạm nhẹ; gõ nhẹ
+121582	1	點	to mark with a dot; to check off (on a list)	chấm một dấu; đánh dấu, điểm (trong danh sách)
+121582	2	點	to order (food etc); to select	gọi (món ăn, v.v.); chọn
+121582	3	點	to mention; to bring up (a topic or person)	nhắc đến; nêu ra (chủ đề hoặc người)
+121582	4	點	to hint at; to imply	gợi ý; ám chỉ
+121582	5	點	to administer (eye medicine etc) in drops	nhỏ giọt (thuốc mắt, v.v.)
+121582	6	點	to light (a fire, a lamp etc); to ignite	châm; thắp (lửa, đèn, v.v.)
+121582	7	點	to nod (one's head) in agreement; to beckon by moving (one's hand) up and down	gật (đầu) đồng ý; vẫy (tay) ra hiệu
+121582	8	點	point; dot; spot; speck	điểm; chấm; đốm; vết
+121582	9	點	dot stroke in Chinese characters	nét chấm trong chữ Hán
+121582	10	點	(math.) decimal point	(toán học) dấu phẩy thập phân
+121582	11	點	point in time or space	điểm trong thời gian hoặc không gian
+121582	12	點	(after a number) o'clock	(sau số từ) giờ (trên đồng hồ)
+121582	13	點	a small amount; a bit; (after a verb or adjective) a bit more	một chút; một ít; (sau động từ hoặc tính từ) hơn một chút
+121582	14	點	classifier for small amounts	lượng từ cho lượng nhỏ
 121583	0	點乘	(math.) dot product (of two vectors)	(toán) tích vô hướng
 121597	0	點單	to place an order; to order	gọi món; đặt hàng
 121609	0	點按	(computing) to tap (on a touchscreen); to click (with a mouse)	(tin học) chạm (trên màn hình cảm ứng); nhấp (chuột)
@@ -5110,12 +5518,19 @@
 122158	0	龍海區	Longhai, a district of Zhangzhou City 漳州市[Zhang1 zhou1 Shi4], Fujian	Long Hải, một quận của thành phố Chương Châu 漳州市[Zhang1 zhou1 Shi4], Phúc Kiến
 122162	0	龍港市	Longgang, a county-level city in Wenzhou City 溫州市|温州市[Wen1 zhou1 Shi4], Zhejiang	Long Cảng, thành phố cấp huyện thuộc Ôn Châu 溫州市|温州市[Wen1 zhou1 Shi4], Chiết Giang
 122178	0	龍種	emperor's offspring	con cháu của hoàng đế; long chủng
+122191	1	龍華	Longhua, the name of numerous streets, railway stations, temples etc, notably Longhua Temple 龍華寺|龙华寺[Long2 hua2 Si4] in Shanghai	Long Hoa, tên của nhiều đường phố, nhà ga, chùa, v.v., nổi tiếng nhất là chùa Long Hoa 龍華寺|龙华寺[Long2 hua2 Si4] ở Thượng Hải
+122210	3	龍門	Dragon Gate, mythical gate at the crest of a waterfall over which a carp may leap to become a dragon; (fig.) gateway to success or greatness	Long Môn, cổng rồng huyền thoại trên đỉnh thác nước, nơi cá chép vượt qua sẽ hóa rồng
 122215	0	龍門架	gantry	giàn khung cổng
 122237	0	龍驤虎步	(idiom) powerful and imposing demeanor	(thành ngữ) long hành hổ bộ; dáng vẻ oai phong
 122244	0	龍鬚麵	dragon beard noodles; dragon whisker noodles	mì râu rồng
 122274	0	龗	dragon	rồng
 122289	0	龜男	(slang) man who grovels to a woman; man who accepts a subordinate or exploitative role in hopes of her approval	(tiếng lóng) đàn ông lụy phụ nữ, cam chịu bị lợi dụng để được để mắt
 122319	0	𧿹	(bound form) big toe	ngón chân cái
+122340	1	上頭	the authorities; those in charge; the higher-ups	cấp trên; nhà chức trách
+122350	1	中	to be struck by (a bullet, illness etc)	trúng (đạn); mắc (bệnh)
+122370	1	了	(used with 得[de2] or 不[bu4] after a verb to express (im)possibility, as in 忘不了[wang4 bu5 liao3] "cannot forget")	(dùng với 得[de2] hoặc 不[bu4] sau động từ để chỉ làm được hay không, như trong 忘不了[wang4 bu5 liao3] "không thể quên")
+122370	2	了	(literary) (usually followed by a negative such as 無|无[wu2] or 不[bu4]) completely (not); entirely (not); (not) in the least	(văn học) (thường theo sau là từ phủ định như 無|无[wu2] hoặc 不[bu4]) hoàn toàn (không); chẳng chút nào
+122370	3	了	to understand clearly (variant of 瞭|了[liao3])	hiểu rõ (biến thể của 瞭|了[liao3])
 122391	0	伽	used to transliterate Sanskrit "gha"	dùng để phiên âm chữ Phạn "gha"
 122447	0	出圈	to gain popularity beyond the original niche community or fan base; to go mainstream	nổi tiếng vượt ra ngoài cộng đồng hâm mộ ban đầu; phổ biến đại chúng
 122453	0	分量	(food) portion size	khẩu phần (thức ăn)
@@ -5124,21 +5539,47 @@
 122590	0	喁	(literary) (onom.) response chant, echoing another's chanted words	(văn học) (từ tượng thanh) tiếng họa theo
 122591	0	喁喁	(onom.) speaking softly	thì thầm; rủ rỉ
 122646	1	圈	(fig.) social circle; niche group; community; fandom	(nghĩa bóng) giới; hội nhóm riêng; cộng đồng; fandom
+122653	1	地方	aspect; part	khía cạnh; phần
 122690	0	夾	Taiwan pr. used in 夾生|夹生[jia1 sheng1] and 夾竹桃|夹竹桃[jia1 zhu2 tao2]	cách đọc ở Đài Loan, dùng trong 夾生|夹生[jia1 sheng1] và 夾竹桃|夹竹桃[jia1 zhu2 tao2]
+122779	2	底	copy (of a manuscript or receipt etc) kept as a record	bản lưu (của bản thảo, biên lai, v.v.)
+122836	0	打	a semantically light, transitive verb that is combined with various grammatical objects to form compound verbs and verb-object phrases with a diverse range of meanings (e.g. 打傘|打伞[da3 san3] "to hold an umbrella", 打電話|打电话[da3 dian4 hua4] "to make a phone call", 打針|打针[da3 zhen1] "to get an injection", 打手套[da3 shou3 tao4] "to knit gloves", 打氣|打气[da3 qi4] "to inflate")	động từ mang nghĩa nhẹ, kết hợp với nhiều tân ngữ thành các cụm động từ có nghĩa rất khác nhau (ví dụ: 打傘|打伞[da3 san3] "che ô", 打電話|打电话[da3 dian4 hua4] "gọi điện thoại", 打針|打针[da3 zhen1] "tiêm", 打手套[da3 shou3 tao4] "đan găng tay", 打氣|打气[da3 qi4] "bơm hơi")
+122836	1	打	to hit; to strike	đánh; đập; gõ
+122836	2	打	to fight	đánh nhau; chiến đấu
+122836	3	打	(coll.) from; since (as in 打那以後|打那以后[da3 na4 yi3 hou4] "since then")	(khẩu ngữ) từ; kể từ (như trong 打那以後|打那以后[da3 na4 yi3 hou4] "kể từ đó")
 122878	0	搒	(literary) to whip; to flog	(văn học) đánh roi
+122957	0	柏	used in 黃柏|黄柏[huang2 bo4], Taiwan pr. [bo2]	dùng trong 黃柏|黄柏[huang2 bo4], cách đọc ở Đài Loan: bó
 122972	0	榜	(literary) oar	(văn học) mái chèo
 122972	1	榜	(metonym) boat	(hoán dụ) thuyền
 122972	3	榜	(literary) to whip; to flog	(văn học) quất; đánh roi
+123000	1	正	upright	ngay thẳng
 123011	4	比	(Taiwan pr. [bi4] in some compounds derived from Classical Chinese)	đọc là [bi4] ở Đài Loan trong một số từ ghép bắt nguồn từ Hán văn cổ
 123028	0	洞	used in 洪洞[Hong2 tong2] (the name of a place in Shanxi)	dùng trong 洪洞[Hong2 tong2] (tên một nơi ở Sơn Tây)
+123034	8	混	reckless	liều lĩnh; bừa bãi
 123075	0	炸鍋	(of food) to burst out of the pot	(thức ăn) văng nổ khỏi nồi
 123075	1	炸鍋	(fig.) to be in an uproar	(nghĩa bóng) xôn xao, náo loạn
+123102	2	片	a slice	lát; miếng
+123102	6	片	to carve thin	thái mỏng
+123175	0	瞭	to watch from a height or distance	quan sát từ trên cao hoặc từ xa
 123181	1	石	ancient pr. [shi2]	âm đọc cổ [shi2]
 123227	0	糊	to paste; to glue	dán; phết hồ
 123227	3	糊	paste; mush; thick gruel	hồ; bột nhão; cháo đặc
 123298	1	舍	(bound form) my (in speaking of relatives younger than oneself, as in 舍妹[she4 mei4])	của tôi (cách nói khiêm tốn khi nhắc đến người thân vai dưới, như trong 舍妹[she4 mei4])
 123298	2	舍	(archaic) unit of distance equal to 30 li 里[li3]	(cổ) đơn vị đo khoảng cách bằng 30 lý 里[li3]
 123339	0	落子	to place a stone on the board (in Go)	đặt quân (cờ vây)
+123372	0	號	(literary) to call out; to command	(văn học) kêu gọi; ra lệnh
+123372	1	號	(bound form) bugle; trumpet	kèn; tù và
+123372	2	號	(bound form) signal; bugle call (e.g. 起床號|起床号[qi3 chuang2 hao4])	hiệu lệnh; tiếng kèn hiệu (ví dụ: 起床號|起床号[qi3 chuang2 hao4])
+123372	3	號	(bound form) mark; sign	dấu; ký hiệu
+123372	4	號	to mark; to label; to assign a number	đánh dấu; ghi nhãn; đánh số
+123372	5	號	(bound form) name; appellation (e.g. 國號|国号[guo2 hao4], 年號|年号[nian2 hao4], 遼寧號|辽宁号[Liao2 ning2 Hao4])	tên; tên gọi (ví dụ: 國號|国号[guo2 hao4], 年號|年号[nian2 hao4], 遼寧號|辽宁号[Liao2 ning2 Hao4])
+123372	6	號	(after a numeral) number designation (e.g. 237號房間|237号房间[er4 san1 qi1 hao4 fang2 jian1] "Room 237")	(sau số từ) số (ví dụ: 237號房間|237号房间[er4 san1 qi1 hao4 fang2 jian1] "phòng số 237")
+123372	7	號	day of the month (e.g. 七號|七号[qi1 hao4] "the 7th")	ngày trong tháng (ví dụ: 七號|七号[qi1 hao4] "ngày mồng 7")
+123372	8	號	(bound form) size; type; category (e.g. 五號電池|五号电池[wu3 hao4 dian4 chi2])	cỡ; loại; hạng (ví dụ: 五號電池|五号电池[wu3 hao4 dian4 chi2])
+123372	10	號	classifier for numbered people or items	lượng từ cho người hoặc vật được đánh số
+123388	5	行	capable; competent	có khả năng; giỏi
+123388	6	行	all right; OK!; will do	được; ổn; OK!
+123388	7	行	behavior; conduct (Taiwan pr. [xing4])	hành vi; cử chỉ (cách đọc ở Đài Loan: xìng)
+123388	8	行	(literary) about to; soon	(văn học) sắp
 123389	0	行會	guild	phường hội
 123485	7	載	as well as	cũng như
 123501	0	這	(coll.) this	(khẩu ngữ) này; cái này

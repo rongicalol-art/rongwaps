@@ -32,6 +32,17 @@ function labels(words: string[], before = '') {
 }
 const readable = (text: string) => text.replace(LABELS, ' ').replace(LEADING_LABELS, '').replace(/\s+(?=[;,]|$)|^\s*[;,]\s*/g, '').trim() || text;
 
+/** English has two words where another language has one ("to faint", "to pass out"): a row says it once. */
+function once(senses: Senses): Senses {
+  const said = new Set<string>();
+  return senses.map((text) => {
+    const parts = text?.toLowerCase().split(/;(?![^(]*\))/).map((part) => part.trim()) ?? [];
+    const again = parts.length > 0 && parts.every((part) => said.has(part));
+    for (const part of parts) said.add(part);
+    return again ? '' : text;
+  });
+}
+
 /** A row that only names a surname ("surname Nan"); next to real meanings the app leaves surnames out. */
 const SURNAME: Partial<Record<HelpLanguage, string>> = { id: 'marga', vi: 'họ' };
 const surname = (language: HelpLanguage, sense: string) => {
@@ -92,7 +103,7 @@ export async function buildDictionaryHelp(root: string, language: HelpLanguage, 
     const senses = help.senses(row);
     if (!senses) return row;
     known.set(row[0], { english: row[4], senses });
-    return [...row, senses] as unknown as Row;
+    return [...row, once(senses)] as unknown as Row;
   }) }));
   await translateShards<DictionaryExamplesPack>('dictionary-examples', (pack) => ({ ...pack, items: Object.fromEntries(Object.entries(pack.items)
     .map(([key, rows]) => [key, rows.map(([sense, chinese, pinyin, english, ...rest]) => [sense, chinese, pinyin, say(english), ...rest])])) as DictionaryExamplesPack['items'] }));
@@ -116,7 +127,7 @@ export async function buildDictionaryHelp(root: string, language: HelpLanguage, 
     const lesson = taught.get(item[0]);
     if (lesson && !meanings.includes(lesson)) meanings.unshift(lesson);
     const measureWords = meanings.length ? item[5].filter((sense) => sense.startsWith('CL:')) : [];
-    const translated: CompactSearchEntry = [item[0], item[1], item[2], item[3], item[4], [...meanings, ...measureWords], item[6], item[7]];
+    const translated: CompactSearchEntry = [item[0], item[1], item[2], item[3], item[4], [...once(meanings).filter(Boolean) as string[], ...measureWords], item[6], item[7]];
     if (isNoisyDictionarySuggestion(item[2] || item[1], sanitizeDictionaryDefinitions(item[5]).definitions[0])) translated.push(1);
     return translated;
   });
