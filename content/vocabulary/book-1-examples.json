@@ -1,8 +1,83 @@
 {
+  "B1L00-1-01": {
+    "chinese": "老師忙不忙？",
+    "pinyin": "Lǎoshī máng bù máng?",
+    "english": "Is the teacher busy?"
+  },
+  "B1L00-1-02": {
+    "chinese": "我是學生。",
+    "pinyin": "Wǒ shì xuéshēng.",
+    "english": "I am a student."
+  },
+  "B1L00-1-03": {
+    "chinese": "你喜歡什麼？",
+    "pinyin": "Nǐ xǐhuān shénme?",
+    "english": "What do you like?"
+  },
+  "B1L00-1-04": {
+    "chinese": "我愛吃水果。",
+    "pinyin": "Wǒ ài chī shuǐguǒ.",
+    "english": "I love eating fruit."
+  },
+  "B1L00-1-05": {
+    "chinese": "他忙嗎？",
+    "pinyin": "Tā máng ma?",
+    "english": "Is he busy?"
+  },
+  "B1L00-1-06": {
+    "chinese": "我是日本人。",
+    "pinyin": "Wǒ shì Rìběn rén.",
+    "english": "I am Japanese."
+  },
+  "B1L00-1-07": {
+    "chinese": "你們是學生嗎？",
+    "pinyin": "Nǐmen shì xuéshēng ma?",
+    "english": "Are you students?"
+  },
+  "B1L00-1-08": {
+    "chinese": "我們不累。",
+    "pinyin": "Wǒmen bú lèi.",
+    "english": "We are not tired."
+  },
+  "B1L00-1-09": {
+    "chinese": "他們是老師。",
+    "pinyin": "Tāmen shì lǎoshī.",
+    "english": "They are teachers."
+  },
+  "B1L00-1-10": {
+    "chinese": "請問妳是哪國人？",
+    "pinyin": "Qǐngwèn nǐ shì nǎ guó rén?",
+    "english": "May I ask what country you are from?"
+  },
+  "B1L00-1-11": {
+    "chinese": "高先生叫家樂嗎？",
+    "pinyin": "Gāo xiānshēng jiào Jiālè ma?",
+    "english": "Is Mr. Gao's name Jiale?"
+  },
+  "B1L00-1-12": {
+    "chinese": "我喜歡李小姐。",
+    "pinyin": "Wǒ xǐhuān Lǐ xiǎojiě.",
+    "english": "I like Miss Li."
+  },
+  "B1L00-1-13": {
+    "chinese": "王太太很累。",
+    "pinyin": "Wáng tàitai hěn lèi.",
+    "english": "Mrs. Wang is very tired."
+  },
+  "B1L01-1-01": {
+    "chinese": "她是新同學。",
+    "pinyin": "Tā shì xīn tóngxué.",
+    "english": "She is a new classmate."
+  },
   "B1L01-1-02": {
     "chinese": "他是新同學。",
     "pinyin": "Tā shì xīn tóngxué.",
     "english": "He is the new classmate."
+  },
+  "B1L01-1-03": {
+    "chinese": "她很漂亮。",
+    "pinyin": "Tā hěn piàoliàng.",
+    "english": "She is very pretty."
   },
   "B1L01-1-04": {
     "chinese": "她是誰？",
@@ -19,40 +94,110 @@
     "pinyin": "Wǒ xìng Wáng, jiào Yíwén.",
     "english": "My surname is Wang. My first name is Yiwen."
   },
+  "B1L01-1-07": {
+    "chinese": "她很可愛。",
+    "pinyin": "Tā hěn kě'ài.",
+    "english": "She is very cute."
+  },
   "B1L01-1-08": {
     "chinese": "新同學很可愛。",
-    "pinyin": "Xīn tóngxué hěn kěài.",
+    "pinyin": "Xīn tóngxué hěn kě'ài.",
     "english": "The new classmate is lovely."
+  },
+  "B1L01-1-09": {
+    "chinese": "她是哪國人？",
+    "pinyin": "Tā shì nǎ guó rén?",
+    "english": "Which country is she from?"
   },
   "B1L01-1-10": {
     "chinese": "他是哪國人？",
     "pinyin": "Tā shì nǎ guó rén?",
     "english": "Which country is he from?"
   },
+  "B1L01-1-11": {
+    "chinese": "妳喜歡台灣嗎？",
+    "pinyin": "Nǐ xǐhuān Táiwān ma?",
+    "english": "Do you like Taiwan?"
+  },
+  "B1L01-1-12": {
+    "chinese": "他是誰？妳知道嗎？",
+    "pinyin": "Tā shì shéi? Nǐ zhīdào ma?",
+    "english": "Who is he? Do you know?"
+  },
   "B1L01-1-13": {
     "chinese": "他是誰？ 妳知道嗎？",
     "pinyin": "Tā shì shéi? Nǐ zhīdào ma?",
     "english": "Who is he? Do you know?"
+  },
+  "B1L01-1-14": {
+    "chinese": "我是日本人，你呢？",
+    "pinyin": "Wǒ shì Rìběn rén, nǐ ne?",
+    "english": "I am Japanese. How about you?"
+  },
+  "B1L01-1-15": {
+    "chinese": "我喜歡台灣。",
+    "pinyin": "Wǒ xǐhuān Táiwān.",
+    "english": "I like Taiwan."
+  },
+  "B1L01-1-16": {
+    "chinese": "她是中國人嗎？",
+    "pinyin": "Tā shì Zhōngguó rén ma?",
+    "english": "Is she Chinese?"
   },
   "B1L01-1-17": {
     "chinese": "A:他是哪國人？ B:他是美國人。",
     "pinyin": "A: Tā shì nǎ guó rén? B: Tā shì Měiguó rén.",
     "english": "A: Which country is he from? B: He is American."
   },
+  "B1L01-1-18": {
+    "chinese": "他是英國人，不是美國人。",
+    "pinyin": "Tā shì Yīngguó rén, bú shì Měiguó rén.",
+    "english": "He is British, not American."
+  },
   "B1L01-1-19": {
     "chinese": "她很漂亮。",
     "pinyin": "Tā hěn piàoliàng.",
     "english": "She is very pretty."
+  },
+  "B1L01-2-01": {
+    "chinese": "你喜歡什麼？",
+    "pinyin": "Nǐ xǐhuān shénme?",
+    "english": "What do you like?"
   },
   "B1L01-2-02": {
     "chinese": "他叫什麼名字？你知道嗎？",
     "pinyin": "Tā jiào shénme míngzi? Nǐ zhīdào ma?",
     "english": "What is his name? Do you know?"
   },
+  "B1L01-2-03": {
+    "chinese": "請問你的姓名是什麼？",
+    "pinyin": "Qǐngwèn nǐ de xìngmíng shì shénme?",
+    "english": "May I ask your full name?"
+  },
   "B1L01-2-04": {
     "chinese": "我是臺灣人，你呢？",
     "pinyin": "Wǒ shì Táiwān rén, nǐ ne?",
     "english": "I am Taiwanese. How about you?"
+  },
+  "B1L01-2-05": {
+    "chinese": "我是印尼人。",
+    "pinyin": "Wǒ shì Yìnní rén.",
+    "english": "I am Indonesian."
+  },
+  "B1L01-2-06": {
+    "chinese": "A:你喜歡台灣嗎？ B:我喜歡台灣。",
+    "pinyin": "A: Nǐ xǐhuān Táiwān ma? B: Wǒ xǐhuān Táiwān.",
+    "english": "A: Do you like Taiwan? B: I like Taiwan."
+  },
+  "B1L01-2-07": {
+    "chinese": "你好！你叫什麼名字？",
+    "pinyin": "Nǐ hǎo! Nǐ jiào shénme míngzi?",
+    "english": "Hello! What's your name?"
+  },
+  "B1L01-2-08": {
+    "chinese": "A:你好嗎？ B:我很好。",
+    "pinyin": "A: Nǐ hǎo ma? B: Wǒ hěn hǎo.",
+    "english": "A: How are you? B: I am good."
   },
   "B1L01-2-09": {
     "chinese": "請問你是臺灣人嗎？",
@@ -64,40 +209,210 @@
     "pinyin": "Dàjiā hǎo, wǒ shì Xiǎolín Yǒuměi.",
     "english": "Hi, everyone. I am Xiaolin Youmei."
   },
+  "B1L01-3-02": {
+    "chinese": "台灣朋友很可愛。",
+    "pinyin": "Táiwān péngyǒu hěn kě'ài.",
+    "english": "Taiwanese friends are very cute."
+  },
   "B1L01-3-03": {
     "chinese": "我愛你。",
     "pinyin": "Wǒ ài nǐ.",
     "english": "I love you."
+  },
+  "B1L01-3-04": {
+    "chinese": "我愛吃水果。",
+    "pinyin": "Wǒ ài chī shuǐguǒ.",
+    "english": "I love eating fruit."
   },
   "B1L01-3-05": {
     "chinese": "我愛吃水果。",
     "pinyin": "Wǒ ài chī shuǐguǒ.",
     "english": "I love eating fruit."
   },
+  "B1L01-3-06": {
+    "chinese": "我喝水，他喝茶。",
+    "pinyin": "Wǒ hē shuǐ, tā hē chá.",
+    "english": "I drink water, and he drinks tea."
+  },
+  "B1L01-3-07": {
+    "chinese": "我喜歡喝茶。",
+    "pinyin": "Wǒ xǐhuān hē chá.",
+    "english": "I like to drink tea."
+  },
   "B1L01-3-08": {
     "chinese": "我喜歡喝茶。",
     "pinyin": "Wǒ xǐhuān hē chá.",
     "english": "I like to drink tea."
+  },
+  "B1L01-3-09": {
+    "chinese": "謝謝大家！",
+    "pinyin": "Xièxie dàjiā!",
+    "english": "Thank you, everyone!"
+  },
+  "B1L01-3-10": {
+    "chinese": "A:謝謝你。 B:不客氣。",
+    "pinyin": "A: Xièxie nǐ. B: Bú kèqì.",
+    "english": "A: Thank you. B: You are welcome."
+  },
+  "B1L01-3-11": {
+    "chinese": "我愛吃水果，愛喝珍珠奶茶。",
+    "pinyin": "Wǒ ài chī shuǐguǒ, ài hē zhēnzhū nǎichá.",
+    "english": "I love eating fruit, and I love drinking bubble milk tea."
+  },
+  "B1L01-3-12": {
+    "chinese": "我愛吃水果，愛喝珍珠奶茶。",
+    "pinyin": "Wǒ ài chī shuǐguǒ, ài hē zhēnzhū nǎichá.",
+    "english": "I love eating fruit, and I love drinking bubble milk tea."
+  },
+  "B1L01-3-13": {
+    "chinese": "新同學，請自我介紹。",
+    "pinyin": "Xīn tóngxué, qǐng zìwǒ jièshào.",
+    "english": "New classmate, please introduce yourself."
+  },
+  "B1L01-3-14": {
+    "chinese": "大家早安！",
+    "pinyin": "Dàjiā zǎo'ān!",
+    "english": "Good morning, everyone!"
+  },
+  "B1L01-3-15": {
+    "chinese": "老師，午安！",
+    "pinyin": "Lǎoshī, wǔ'ān!",
+    "english": "Good afternoon, teacher!"
+  },
+  "B1L01-3-16": {
+    "chinese": "大家晚安！",
+    "pinyin": "Dàjiā wǎn'ān!",
+    "english": "Good night, everyone!"
+  },
+  "B1L02-1-01": {
+    "chinese": "現在幾點？",
+    "pinyin": "Xiànzài jǐ diǎn?",
+    "english": "What time is it now?"
+  },
+  "B1L02-1-02": {
+    "chinese": "你幾點下課？",
+    "pinyin": "Nǐ jǐ diǎn xiàkè?",
+    "english": "What time do you get out of class?"
+  },
+  "B1L02-1-03": {
+    "chinese": "現在幾點鐘？",
+    "pinyin": "Xiànzài jǐ diǎnzhōng?",
+    "english": "What time is it now?"
   },
   "B1L02-1-04": {
     "chinese": "現在幾點鐘？",
     "pinyin": "Xiànzài jǐ diǎnzhōng?",
     "english": "What time is it now?"
   },
+  "B1L02-1-05": {
+    "chinese": "你要去老師家嗎？",
+    "pinyin": "Nǐ yào qù lǎoshī jiā ma?",
+    "english": "Do you want to go to the teacher's home?"
+  },
   "B1L02-1-06": {
     "chinese": "你幾點去學校？",
     "pinyin": "Nǐ jǐ diǎn qù xuéxiào?",
     "english": "What time do you go to school?"
+  },
+  "B1L02-1-07": {
+    "chinese": "媽媽喜歡喝奶茶。",
+    "pinyin": "Māma xǐhuān hē nǎichá.",
+    "english": "Mom likes drinking milk tea."
+  },
+  "B1L02-1-08": {
+    "chinese": "我爸爸五十歲。",
+    "pinyin": "Wǒ bàba wǔshí suì.",
+    "english": "My dad is fifty years old."
+  },
+  "B1L02-1-09": {
+    "chinese": "他的孩子可愛嗎？",
+    "pinyin": "Tā de háizi kě'ài ma?",
+    "english": "Is his child cute?"
+  },
+  "B1L02-1-10": {
+    "chinese": "今天是星期一。",
+    "pinyin": "Jīntiān shì xīngqí yī.",
+    "english": "Today is Monday."
+  },
+  "B1L02-1-12": {
+    "chinese": "今天是五月十七日。",
+    "pinyin": "Jīntiān shì wǔyuè shíqī rì.",
+    "english": "Today is May 17th."
+  },
+  "B1L02-1-13": {
+    "chinese": "明天是九月二十三號。",
+    "pinyin": "Míngtiān shì jiǔ yuè èrshísān hào.",
+    "english": "Tomorrow is September 23rd."
+  },
+  "B1L02-1-14": {
+    "chinese": "今天是五月十七日。",
+    "pinyin": "Jīntiān shì wǔyuè shíqī rì.",
+    "english": "Today is May 17th."
+  },
+  "B1L02-1-15": {
+    "chinese": "今天是星期天，我沒有課。",
+    "pinyin": "Jīntiān shì Xīngqítiān, wǒ méiyǒu kè.",
+    "english": "Today is Sunday. I don't have class."
+  },
+  "B1L02-1-16": {
+    "chinese": "我早上沒有課。",
+    "pinyin": "Wǒ zǎoshang méi yǒu kè.",
+    "english": "I don't have class in the morning."
+  },
+  "B1L02-1-17": {
+    "chinese": "我們有新同學。",
+    "pinyin": "Wǒmen yǒu xīn tóngxué.",
+    "english": "We have a new classmate."
+  },
+  "B1L02-1-18": {
+    "chinese": "他今天沒有課。",
+    "pinyin": "Tā jīntiān méi yǒu kè.",
+    "english": "He does not have class today."
+  },
+  "B1L02-1-19": {
+    "chinese": "A:你今天早上有課嗎？ B:我今天早上沒有課。",
+    "pinyin": "A: Nǐ jīntiān zǎoshang yǒu kè ma? B: Wǒ jīntiān zǎoshang méiyǒu kè.",
+    "english": "A: Do you have class this morning? B: I don’t have class this morning."
   },
   "B1L02-1-20": {
     "chinese": "你幾點去圖書館？",
     "pinyin": "Nǐ jǐdiǎn qù túshūguǎn?",
     "english": "What time will you go to the library?"
   },
+  "B1L02-1-21": {
+    "chinese": "你中午回家嗎？",
+    "pinyin": "Nǐ zhōngwǔ huí jiā ma?",
+    "english": "Are you coming home at noon?"
+  },
   "B1L02-1-22": {
     "chinese": "你中午回家嗎？",
     "pinyin": "Nǐ zhōngwǔ huí jiā ma?",
     "english": "Do you go home at noon?"
+  },
+  "B1L02-1-24": {
+    "chinese": "我愛我的家人。",
+    "pinyin": "Wǒ ài wǒ de jiārén.",
+    "english": "I love my family."
+  },
+  "B1L02-1-25": {
+    "chinese": "我下午有課。",
+    "pinyin": "Wǒ xiàwǔ yǒu kè.",
+    "english": "I have class in the afternoon."
+  },
+  "B1L02-1-26": {
+    "chinese": "我上午有課，下午沒有課。",
+    "pinyin": "Wǒ shàngwǔ yǒu kè, xiàwǔ méiyǒu kè.",
+    "english": "I have class in the morning, but not in the afternoon."
+  },
+  "B1L02-1-27": {
+    "chinese": "我四點四十分下課。",
+    "pinyin": "Wǒ sì diǎn sìshí fēn xiàkè.",
+    "english": "I get out of class at 4:40."
+  },
+  "B1L02-1-28": {
+    "chinese": "我們九點上課。",
+    "pinyin": "Wǒmen jiǔ diǎn shàngkè.",
+    "english": "Our class starts at nine."
   },
   "B1L02-1-29": {
     "chinese": "我八點十分去學校。",
@@ -109,10 +424,25 @@
     "pinyin": "A: Xiànzài jǐ diǎn? B: Xiànzài shí diǎn èrshíwǔ fēn.",
     "english": "A: What time is it now? B: It’s 10:25."
   },
+  "B1L02-1-31": {
+    "chinese": "現在幾點鐘？",
+    "pinyin": "Xiànzài jǐ diǎnzhōng?",
+    "english": "What time is it now?"
+  },
+  "B1L02-2-01": {
+    "chinese": "明天晚上六點來我家，好不好？",
+    "pinyin": "Míngtiān wǎnshang liù diǎn lái wǒ jiā, hǎo bù hǎo?",
+    "english": "How about coming to my place at six tomorrow evening?"
+  },
   "B1L02-2-02": {
     "chinese": "你昨天幾點回家？",
     "pinyin": "Nǐ zuótiān jǐ diǎn huí jiā?",
     "english": "What time did you go home yesterday?"
+  },
+  "B1L02-2-03": {
+    "chinese": "今天是星期五，明天是週末。",
+    "pinyin": "Jīntiān shì xīngqí wǔ, míngtiān shì zhōumò.",
+    "english": "Today is Friday, and tomorrow is the weekend."
   },
   "B1L02-2-04": {
     "chinese": "我要喝珍珠奶茶。",
@@ -124,15 +454,50 @@
     "pinyin": "Tā jīntiān bù lái xuéxiào ma?",
     "english": "Isn’t he coming to school today?"
   },
+  "B1L02-2-06": {
+    "chinese": "啊！今天是你的生日。生日快樂！",
+    "pinyin": "Ā! Jīntiān shì nǐ de shēngrì. Shēngrì kuàilè!",
+    "english": "Ah! Today is your birthday. Happy birthday!"
+  },
+  "B1L02-2-07": {
+    "chinese": "你的手機很新。",
+    "pinyin": "Nǐ de shǒujī hěn xīn.",
+    "english": "Your cell phone is very new."
+  },
+  "B1L02-2-08": {
+    "chinese": "宜文，生日快樂！",
+    "pinyin": "Yíwén, shēngrì kuàilè!",
+    "english": "Happy birthday, Yiwen!"
+  },
   "B1L02-2-09": {
     "chinese": "啊！今天是你的生日。生日快樂！",
     "pinyin": "Ā! Jīntiān shì nǐ de shēngrì. Shēngrì kuàilè!",
     "english": "Ah! It is your birthday today. Happy birthday!"
   },
+  "B1L02-2-10": {
+    "chinese": "明天晚上六點來我家，好不好？",
+    "pinyin": "Míngtiān wǎnshang liù diǎn lái wǒ jiā, hǎo bù hǎo?",
+    "english": "How about coming to my place at six tomorrow evening?"
+  },
   "B1L02-2-11": {
     "chinese": "老師：你們有問題嗎？學生：沒有。謝謝老師。",
     "pinyin": "Lǎoshī: Nǐmen yǒu wèntí ma? Xuéshēng: Méi yǒu. Xièxie lǎoshī.",
     "english": "Teacher: Do you have any questions? Student: No. Thank you, teacher."
+  },
+  "B1L02-2-12": {
+    "chinese": "沒問題，明天見！",
+    "pinyin": "Méi wèntí, míngtiān jiàn!",
+    "english": "No problem. See you tomorrow!"
+  },
+  "B1L02-2-13": {
+    "chinese": "好，明天見。",
+    "pinyin": "Hǎo, míngtiān jiàn.",
+    "english": "Okay, see you tomorrow."
+  },
+  "B1L02-2-14": {
+    "chinese": "老師再見，明天見！",
+    "pinyin": "Lǎoshī zàijiàn, míngtiān jiàn!",
+    "english": "Goodbye, teacher. See you tomorrow!"
   },
   "B1L02-3-01": {
     "chinese": "你今天要做什麼？",
@@ -148,6 +513,26 @@
     "chinese": "我今天七點起床。",
     "pinyin": "Wǒ jīntiān qī diǎn qǐchuáng.",
     "english": "I get up at 7:00 today."
+  },
+  "B1L02-3-04": {
+    "chinese": "中午十二點下課，吃午飯。",
+    "pinyin": "Zhōngwǔ shí'èr diǎn xiàkè, chī wǔfàn.",
+    "english": "Class ends at twelve noon, and then it's time to eat lunch."
+  },
+  "B1L02-3-05": {
+    "chinese": "你幾點吃早飯？",
+    "pinyin": "Nǐ jǐ diǎn chī zǎofàn?",
+    "english": "What time do you have breakfast?"
+  },
+  "B1L02-3-06": {
+    "chinese": "我們六點吃晚飯。",
+    "pinyin": "Wǒmen liù diǎn chī wǎnfàn.",
+    "english": "We have dinner at six."
+  },
+  "B1L02-3-07": {
+    "chinese": "我很喜歡做飯。",
+    "pinyin": "Wǒ hěn xǐhuān zuòfàn.",
+    "english": "I like cooking very much."
   },
   "B1L02-3-09": {
     "chinese": "宜文昨天幾點睡覺？",
@@ -350,9 +735,9 @@
     "english": "A: Do you like red pens? B: I like white pens."
   },
   "B1L03-2-17": {
-    "chinese": "A:你喜歡紅色的筆嗎？ B:我喜歡白的。",
-    "pinyin": "A: Nǐ xǐhuān hóngsè de bǐ ma? B: Wǒ xǐhuān bái de.",
-    "english": "A: Do you like red pens? B: I like white pens."
+    "chinese": "紅色、白色都好看。",
+    "pinyin": "Hóngsè, báisè dōu hǎokàn.",
+    "english": "Red and white both look good."
   },
   "B1L03-2-18": {
     "chinese": "A:你喜歡紅色的筆嗎？ B:我喜歡白的。",
@@ -361,8 +746,18 @@
   },
   "B1L03-2-19": {
     "chinese": "紅色的花、白色的花都很漂亮。",
-    "pinyin": "Hóngsè de huā, báisè de huā, dōu hěn piàoliang.",
+    "pinyin": "Hóngsè de huā, báisè de huā, dōu hěn piàoliàng.",
     "english": "Red and white flowers are both beautiful."
+  },
+  "B1L03-2-20": {
+    "chinese": "這朵花很好看。",
+    "pinyin": "Zhè duǒ huā hěn hǎokàn.",
+    "english": "This flower is beautiful."
+  },
+  "B1L03-2-20-E02": {
+    "chinese": "那個學生很好看。",
+    "pinyin": "Nàge xuéshēng hěn hǎokàn.",
+    "english": "That student is very good-looking."
   },
   "B1L03-2-21": {
     "chinese": "我們常常一起去圖書館。",
@@ -370,19 +765,29 @@
     "english": "We often go to the library together."
   },
   "B1L03-2-22": {
-    "chinese": "這件衣服的顏色很漂亮。",
-    "pinyin": "Zhè jiàn yīfu de yánsè hěn piàoliang.",
-    "english": "The color of this clothing is very pretty."
+    "chinese": "她常常穿白色的衣服。",
+    "pinyin": "Tā chángcháng chuān báisè de yīfu.",
+    "english": "She often wears white clothes."
   },
   "B1L03-2-23": {
     "chinese": "這件衣服的顏色很漂亮。",
-    "pinyin": "Zhè jiàn yīfu de yánsè hěn piàoliang.",
+    "pinyin": "Zhè jiàn yīfu de yánsè hěn piàoliàng.",
     "english": "The color of this clothing is very pretty."
   },
   "B1L03-2-24": {
     "chinese": "這件衣服的顏色很漂亮。",
-    "pinyin": "Zhè jiàn yīfu de yánsè hěn piàoliang.",
+    "pinyin": "Zhè jiàn yīfu de yánsè hěn piàoliàng.",
     "english": "The color of this clothing is very pretty."
+  },
+  "B1L03-3-01": {
+    "chinese": "他請我去他家玩。",
+    "pinyin": "Tā qǐng wǒ qù tā jiā wán.",
+    "english": "He invited me to his place."
+  },
+  "B1L03-3-01-E02": {
+    "chinese": "我請他喝台灣茶。",
+    "pinyin": "Wǒ qǐng tā hē Táiwān chá.",
+    "english": "I treated him to Taiwanese tea."
   },
   "B1L03-3-02": {
     "chinese": "我今天晚上要去同學家玩。",
@@ -419,15 +824,40 @@
     "pinyin": "Tā jīntiān hěn kāixīn.",
     "english": "He is very happy today."
   },
+  "B1L04-1-01": {
+    "chinese": "咖啡、茶，我都喜歡。",
+    "pinyin": "Kāfēi, chá, wǒ dōu xǐhuān.",
+    "english": "Coffee and tea, I like both."
+  },
   "B1L04-1-02": {
     "chinese": "你要喝什麼？咖啡還是茶？",
     "pinyin": "Nǐ yào hē shénme? Kāfēi háishì chá?",
     "english": "What do you want to drink? Coffee or tea?"
   },
+  "B1L04-1-03": {
+    "chinese": "天氣好熱，我們去喝飲料，好不好？",
+    "pinyin": "Tiānqì hǎo rè, wǒmen qù hē yǐnliào, hǎo bù hǎo?",
+    "english": "The weather is so hot. How about going for a drink?"
+  },
+  "B1L04-1-04": {
+    "chinese": "今天天氣好熱。",
+    "pinyin": "Jīntiān tiānqì hǎo rè.",
+    "english": "The weather is so hot today."
+  },
   "B1L04-1-05": {
     "chinese": "今天天氣好熱。",
     "pinyin": "Jīntiān tiānqì hǎo rè.",
     "english": "The weather is so hot today."
+  },
+  "B1L04-1-06": {
+    "chinese": "這兩天天氣有點兒冷。",
+    "pinyin": "Zhè liǎng tiān tiānqì yǒudiǎnr lěng.",
+    "english": "The weather has been a bit cold these past two days."
+  },
+  "B1L04-1-07": {
+    "chinese": "我們去喝飲料，好不好？",
+    "pinyin": "Wǒmen qù hē yǐnliào, hǎo bù hǎo?",
+    "english": "How about we go for a drink?"
   },
   "B1L04-1-08": {
     "chinese": "我很忙，也很累。",
@@ -455,9 +885,9 @@
     "english": "The weather is too hot, I want some beverage."
   },
   "B1L04-1-16": {
-    "chinese": "我的中文書很多，你要不要看？",
-    "pinyin": "Wǒ de Zhōngwén shū hěn duō, nǐ yào bú yào kàn?",
-    "english": "I have many Chinese books, would you like to read?"
+    "chinese": "今天學校的人很少。",
+    "pinyin": "Jīntiān xuéxiào de rén hěn shǎo.",
+    "english": "There are few people at school today."
   },
   "B1L04-1-17": {
     "chinese": "我爸爸喜歡吃飯，我媽媽喜歡吃麵。",
@@ -489,6 +919,11 @@
     "pinyin": "Zhè jiā cāntīng mài yǐnliào ma?",
     "english": "Does this restaurant sell beverage?"
   },
+  "B1L04-1-23": {
+    "chinese": "我最愛吃牛肉麵。",
+    "pinyin": "Wǒ zuì ài chī niúròu miàn.",
+    "english": "I love eating beef noodles most."
+  },
   "B1L04-2-02": {
     "chinese": "A:你想點什麼？ B:我想點一碗牛肉麵。",
     "pinyin": "A: Nǐ xiǎng diǎn shénme? B: Wǒ xiǎng diǎn yì wǎn niúròu miàn.",
@@ -498,6 +933,16 @@
     "chinese": "我要一杯珍珠奶茶。",
     "pinyin": "Wǒ yào yì bēi zhēnzhū nǎichá.",
     "english": "I would like to have a cup of bubble milk tea."
+  },
+  "B1L04-2-04": {
+    "chinese": "這個杯子一百多塊錢。",
+    "pinyin": "Zhè ge bēizi yì bǎi duō kuài qián.",
+    "english": "This cup is a little over a hundred dollars."
+  },
+  "B1L04-2-05": {
+    "chinese": "這個瓶子很好看。",
+    "pinyin": "Zhège píngzi hěn hǎokàn.",
+    "english": "This bottle is pretty."
   },
   "B1L04-2-06": {
     "chinese": "你很渴嗎？我有一瓶飲料，你要不要喝？",
@@ -509,10 +954,30 @@
     "pinyin": "Wǒ de nǚ péngyǒu hěn xǐhuān hē zhēnzhū nǎichá.",
     "english": "My girlfriend likes bubble milk tea very much."
   },
+  "B1L04-2-08": {
+    "chinese": "你的老師是男的還是女的？",
+    "pinyin": "Nǐ de lǎoshī shì nán de háishì nǚ de?",
+    "english": "Is your teacher a man or a woman?"
+  },
   "B1L04-2-09": {
     "chinese": "我有一位英國老師和兩位日本老師。",
     "pinyin": "Wǒ yǒu yí wèi Yīngguó lǎoshī hé liǎng wèi Rìběn lǎoshī.",
     "english": "I have one British teacher and two Japanese teachers."
+  },
+  "B1L04-2-10": {
+    "chinese": "我要紅茶。",
+    "pinyin": "Wǒ yào hóngchá.",
+    "english": "I would like black tea."
+  },
+  "B1L04-2-11": {
+    "chinese": "請給我一杯綠茶。",
+    "pinyin": "Qǐng gěi wǒ yì bēi lǜchá.",
+    "english": "Please give me a cup of green tea."
+  },
+  "B1L04-2-12": {
+    "chinese": "這個綠色的杯子多少錢？",
+    "pinyin": "Zhège lǜsè de bēizi duōshǎo qián?",
+    "english": "How much is this green cup?"
   },
   "B1L04-2-13": {
     "chinese": "請給我一杯綠茶。",
@@ -534,6 +999,21 @@
     "pinyin": "Zhèxiē dōngxi yígòng duōshǎo qián?",
     "english": "How much do these things cost altogether?"
   },
+  "B1L04-2-17": {
+    "chinese": "一共兩百多塊錢，好便宜！",
+    "pinyin": "Yígòng liǎng bǎi duō kuài qián, hǎo piányí!",
+    "english": "It's a little over two hundred dollars in total. So cheap!"
+  },
+  "B1L04-2-18": {
+    "chinese": "這些東西一共兩萬三千五百零五塊。",
+    "pinyin": "Zhèxiē dōngxi yígòng liǎng wàn sān qiān wǔ bǎi líng wǔ kuài.",
+    "english": "These things cost 23,505 dollars in total."
+  },
+  "B1L04-2-19": {
+    "chinese": "這些東西一共兩萬三千五百零五塊。",
+    "pinyin": "Zhèxiē dōngxi yígòng liǎng wàn sān qiān wǔ bǎi líng wǔ kuài.",
+    "english": "These things cost 23,505 dollars in total."
+  },
   "B1L04-2-20": {
     "chinese": "這些東西一共兩萬三千五百零五塊。",
     "pinyin": "Zhèxiē dōngxi yígòng liǎng wàn sān qiān wǔ bǎi líng wǔ kuài.",
@@ -544,20 +1024,40 @@
     "pinyin": "Tā zhǎo nǐ duōshǎo qián?",
     "english": "How much change did he give you?"
   },
+  "B1L04-2-22": {
+    "chinese": "找您七百八十五塊錢，謝謝。",
+    "pinyin": "Zhǎo nín qī bǎi bāshíwǔ kuài qián, xièxie.",
+    "english": "Here is your change, 785 dollars. Thank you."
+  },
   "B1L04-2-23": {
     "chinese": "這個杯子一百多塊錢。",
     "pinyin": "Zhè ge bēizi yì bǎi duō kuài qián.",
     "english": "This cup is over a hundred dollars."
   },
-  "B1L04-3-04": {
+  "B1L04-3-02": {
+    "chinese": "春天有很多漂亮的花。",
+    "pinyin": "Chūntiān yǒu hěn duō piàoliàng de huā.",
+    "english": "In spring there are lots of pretty flowers."
+  },
+  "B1L04-3-03": {
     "chinese": "秋天的天氣最好，不冷也不熱。",
     "pinyin": "Qiūtiān de tiānqì zuì hǎo, bù lěng yě bú rè.",
-    "english": "The weather is the best in autumn, not too cold and not too hot."
+    "english": "The weather is best in autumn. It is neither cold nor hot."
+  },
+  "B1L04-3-04": {
+    "chinese": "台灣的冬天不太冷。",
+    "pinyin": "Táiwān de dōngtiān bú tài lěng.",
+    "english": "Winter in Taiwan isn't very cold."
   },
   "B1L04-3-05": {
     "chinese": "這家商店的東西很便宜。",
-    "pinyin": "Zhè jiā shāngdiàn de dōngxi hěn piányi.",
+    "pinyin": "Zhè jiā shāngdiàn de dōngxi hěn piányí.",
     "english": "Stuff in this store is quite cheap."
+  },
+  "B1L04-3-06": {
+    "chinese": "你要果汁還是牛奶？",
+    "pinyin": "Nǐ yào guǒzhī háishì niúnǎi?",
+    "english": "Do you want juice or milk?"
   },
   "B1L04-3-07": {
     "chinese": "你要果汁還是牛奶？",
@@ -584,6 +1084,16 @@
     "pinyin": "Lǐ xiǎojiě de qiánbāo shì hóngsè de.",
     "english": "Miss Li’s purse is red."
   },
+  "B1L05-1-02": {
+    "chinese": "他在學校，不在家。",
+    "pinyin": "Tā zài xuéxiào, bú zài jiā.",
+    "english": "He is at school, not at home."
+  },
+  "B1L05-1-02-E02": {
+    "chinese": "我在家看書。",
+    "pinyin": "Wǒ zài jiā kànshū.",
+    "english": "I am reading at home."
+  },
   "B1L05-1-03": {
     "chinese": "我的錢包在哪裡？",
     "pinyin": "Wǒ de qiánbāo zài nǎlǐ?",
@@ -598,6 +1108,11 @@
     "chinese": "我喜歡聽音樂。",
     "pinyin": "Wǒ xǐhuān tīng yīnyuè.",
     "english": "I like to listen to music."
+  },
+  "B1L05-1-06": {
+    "chinese": "我們一起去喝下午茶，怎麼樣？",
+    "pinyin": "Wǒmen yìqǐ qù hē xiàwǔ chá, zěnmeyàng?",
+    "english": "How about we go for afternoon tea together?"
   },
   "B1L05-1-07": {
     "chinese": "這本書很不錯。",
@@ -617,7 +1132,7 @@
   "B1L05-1-10": {
     "chinese": "我在學校，你要來這裡嗎？",
     "pinyin": "Wǒ zài xuéxiào, nǐ yào lái zhèlǐ ma?",
-    "english": "I am at the school. Do you want to come here? (Are you coming?)"
+    "english": "I am at the school. Do you want to come here?"
   },
   "B1L05-1-11": {
     "chinese": "我和朋友常常一起去吃冰淇淋。",
@@ -634,6 +1149,21 @@
     "pinyin": "Xiànzài shí'èr diǎn bàn.",
     "english": "It is half past twelve."
   },
+  "B1L05-1-14": {
+    "chinese": "這枝筆太貴了，你買便宜的吧。",
+    "pinyin": "Zhè zhī bǐ tài guì le, nǐ mǎi piányí de ba.",
+    "english": "This pen is too expensive, you had better buy a cheaper one."
+  },
+  "B1L05-1-15": {
+    "chinese": "A:你下午有空嗎？ B:我沒有空，我有中文課。",
+    "pinyin": "A: Nǐ xiàwǔ yǒu kòng ma? B: Wǒ méiyǒu kòng, wǒ yǒu Zhōngwén kè.",
+    "english": "A: Are you free this afternoon? B: I am not free; I have Chinese class."
+  },
+  "B1L05-1-16": {
+    "chinese": "A:你下午有空嗎？ B:我沒有空，我有中文課。",
+    "pinyin": "A: Nǐ xiàwǔ yǒu kòng ma? B: Wǒ méiyǒu kòng, wǒ yǒu Zhōngwén kè.",
+    "english": "A: Are you free this afternoon? B: I am not free; I have Chinese class."
+  },
   "B1L05-2-01": {
     "chinese": "這個蛋糕跟這瓶果汁一共多少錢？",
     "pinyin": "Zhè ge dàngāo gēn zhè píng guǒzhī yígòng duōshǎo qián?",
@@ -643,6 +1173,16 @@
     "chinese": "我想去朋友家玩，可是沒有空。",
     "pinyin": "Wǒ xiǎng qù péngyǒu jiā wán, kěshì méi yǒukòng.",
     "english": "I would like to go to my friend’s place, but I don’t have time."
+  },
+  "B1L05-2-03": {
+    "chinese": "我家有三間房間。",
+    "pinyin": "Wǒ jiā yǒu sān jiān fángjiān.",
+    "english": "My home has three rooms."
+  },
+  "B1L05-2-04": {
+    "chinese": "我家有三間房間。",
+    "pinyin": "Wǒ jiā yǒu sān jiān fángjiān.",
+    "english": "My home has three rooms."
   },
   "B1L05-2-05": {
     "chinese": "這棟房子不大，可是很貴。",
@@ -698,6 +1238,16 @@
     "chinese": "我媽媽有一個哥哥跟兩個妹妹。",
     "pinyin": "Wǒ māma yǒu yí ge gēge gēn liǎng ge mèimei.",
     "english": "My mom has an elder brother and two younger sisters."
+  },
+  "B1L05-2-16": {
+    "chinese": "姐姐在房間裡聽音樂。",
+    "pinyin": "Jiějie zài fángjiān lǐ tīng yīnyuè.",
+    "english": "My older sister is in her room listening to music."
+  },
+  "B1L05-2-17": {
+    "chinese": "弟弟在門後面。",
+    "pinyin": "Dìdi zài mén hòumiàn.",
+    "english": "My younger brother is behind the door."
   },
   "B1L05-2-18": {
     "chinese": "我媽媽有一個哥哥跟兩個妹妹。",
@@ -774,6 +1324,11 @@
     "pinyin": "Chuānghù qiánmiàn yǒu hěn duō huā, hěn piàoliàng.",
     "english": "There are many flowers in front of the window. It’s very beautiful."
   },
+  "B1L05-3-06": {
+    "chinese": "弟弟在門後面。",
+    "pinyin": "Dìdi zài mén hòumiàn.",
+    "english": "My younger brother is behind the door."
+  },
   "B1L05-3-07": {
     "chinese": "我家有一隻貓、兩隻狗和三隻鳥。",
     "pinyin": "Wǒ jiā yǒu yì zhī māo, liǎng zhī gǒu hé sān zhī niǎo.",
@@ -804,6 +1359,16 @@
     "pinyin": "Wǒ de māo zài fángzi wàimiàn shài tàiyáng.",
     "english": "My cat is basking in the sun outside the house."
   },
+  "B1L06-1-01": {
+    "chinese": "我喜歡打網球。",
+    "pinyin": "Wǒ xǐhuān dǎ wǎngqiú.",
+    "english": "I like playing tennis."
+  },
+  "B1L06-1-02": {
+    "chinese": "打網球怎麼樣？",
+    "pinyin": "Dǎ wǎngqiú zěnmeyàng?",
+    "english": "How about playing tennis?"
+  },
   "B1L06-1-03": {
     "chinese": "我跟同學常常一起在學校打網球。",
     "pinyin": "Wǒ gēn tóngxué chángcháng yìqǐ zài xuéxiào dǎ wǎngqiú.",
@@ -819,6 +1384,11 @@
     "pinyin": "Wǒ dìdi xǐhuān dǎ bàngqiú, wǒ xiǎng sòng tā yí ge bàngqiú.",
     "english": "My younger brother likes playing baseball, I’d like to give him a baseball as a gift."
   },
+  "B1L06-1-06": {
+    "chinese": "那個孩子很愛踢足球。",
+    "pinyin": "Nà ge háizi hěn ài tī zúqiú.",
+    "english": "That kid loves playing soccer."
+  },
   "B1L06-1-07": {
     "chinese": "那個孩子很愛踢足球。",
     "pinyin": "Nà ge háizi hěn ài tī zúqiú.",
@@ -833,6 +1403,11 @@
     "chinese": "這個週末我們一起去看海，怎麼樣？",
     "pinyin": "Zhè ge zhōumò wǒmen yìqǐ qù kàn hǎi, zěnmeyàng?",
     "english": "How about going to watch the sea this weekend?"
+  },
+  "B1L06-1-10": {
+    "chinese": "你喜歡山上的風景還是海邊的風景？",
+    "pinyin": "Nǐ xǐhuān shānshàng de fēngjǐng háishì hǎibiān de fēngjǐng?",
+    "english": "Do you like the scenery in the mountains or the scenery by the sea?"
   },
   "B1L06-1-11": {
     "chinese": "你喜歡山上的風景還是海邊的風景？",
@@ -859,6 +1434,11 @@
     "pinyin": "Wǒ měi ge xīngqí dōu qù xuéxiào pǎobù.",
     "english": "I go to school to run every week."
   },
+  "B1L06-1-16": {
+    "chinese": "我妹妹跑得很慢。",
+    "pinyin": "Wǒ mèimei pǎo de hěn màn.",
+    "english": "My younger sister runs very slowly."
+  },
   "B1L06-1-17": {
     "chinese": "我妹妹跑得很慢。",
     "pinyin": "Wǒ mèimei pǎo de hěn màn.",
@@ -883,6 +1463,11 @@
     "chinese": "我跟媽媽明天下午要一起去看電影。",
     "pinyin": "Wǒ gēn māma míngtiān xiàwǔ yào yìqǐ qù kàn diànyǐng.",
     "english": "Mom and I are going to see a movie tomorrow afternoon."
+  },
+  "B1L06-2-02": {
+    "chinese": "聽說這部電影很有趣。",
+    "pinyin": "Tīngshuō zhè bù diànyǐng hěn yǒuqù.",
+    "english": "I heard that this movie is very interesting."
   },
   "B1L06-2-03": {
     "chinese": "我們學校旁邊有一家電影院。",
@@ -924,6 +1509,11 @@
     "pinyin": "Wǒ yǒu shǒujī, kěshì méiyǒu diànnǎo.",
     "english": "I have a cell phone, but I don’t have any computer."
   },
+  "B1L06-2-11": {
+    "chinese": "我想買一支新手機。",
+    "pinyin": "Wǒ xiǎng mǎi yì zhī xīn shǒujī.",
+    "english": "I want to buy a new phone."
+  },
   "B1L06-2-12": {
     "chinese": "我們應該常常說請、謝謝。",
     "pinyin": "Wǒmen yīnggāi chángcháng shuō qǐng, xièxie.",
@@ -939,20 +1529,65 @@
     "pinyin": "Tā hěn xǐhuān huā, nǐ kěyǐ sòng tā yìxiē piàoliàng de huā.",
     "english": "She likes flowers very much. You can give her some beautiful flowers."
   },
+  "B1L06-2-15": {
+    "chinese": "我們可以一起去騎腳踏車。",
+    "pinyin": "Wǒmen kěyǐ yìqǐ qù qí jiǎotàchē.",
+    "english": "We can go ride bikes together."
+  },
+  "B1L06-2-16": {
+    "chinese": "這個週末我們要去騎腳踏車。",
+    "pinyin": "Zhège zhōumò wǒmen yào qù qí jiǎotàchē.",
+    "english": "This weekend we are going to ride bikes."
+  },
+  "B1L06-2-17": {
+    "chinese": "我有一輛新腳踏車。",
+    "pinyin": "Wǒ yǒu yí liàng xīn jiǎotàchē.",
+    "english": "I have a new bicycle."
+  },
   "B1L06-2-18": {
     "chinese": "我現在不餓，只想吃一點兒水果。",
     "pinyin": "Wǒ xiànzài bú è, zhǐ xiǎng chī yìdiǎnr shuǐguǒ.",
     "english": "I am not hungry now, I just want some fruit."
+  },
+  "B1L06-2-19": {
+    "chinese": "後天是我朋友的生日，我想送他一個大蛋糕。",
+    "pinyin": "Hòutiān shì wǒ péngyǒu de shēngrì, wǒ xiǎng sòng tā yí ge dà dàngāo.",
+    "english": "The day after tomorrow is my friend’s birthday; I want to give him a big cake."
   },
   "B1L06-2-20": {
     "chinese": "前天下午我在學校的圖書館看書。",
     "pinyin": "Qiántiān xiàwǔ wǒ zài xuéxiào de túshūguǎn kànshū.",
     "english": "I read at the school library in the afternoon of the day before yesterday."
   },
+  "B1L06-2-21": {
+    "chinese": "聽說這部電影很有趣。",
+    "pinyin": "Tīngshuō zhè bù diànyǐng hěn yǒuqù.",
+    "english": "I heard that this movie is very interesting."
+  },
+  "B1L06-2-22": {
+    "chinese": "你不要常常在家上網、看電腦、玩手機。",
+    "pinyin": "Nǐ búyào chángcháng zài jiā shàngwǎng, kàn diànnǎo, wán shǒujī.",
+    "english": "Don't stay home so often going online, using the computer, and playing on your phone."
+  },
   "B1L06-3-01": {
     "chinese": "我的興趣是運動，打網球、游泳，我都喜歡。",
     "pinyin": "Wǒ de xìngqù shì yùndòng, dǎ wǎngqiú, yóuyǒng, wǒ dōu xǐhuān.",
     "english": "My hobby is doing exercise. I like both tennis and swimming."
+  },
+  "B1L06-3-02": {
+    "chinese": "我有幾個台灣朋友。",
+    "pinyin": "Wǒ yǒu jǐ ge Táiwān péngyǒu.",
+    "english": "I have a few Taiwanese friends."
+  },
+  "B1L06-3-03": {
+    "chinese": "我們都喜歡學中文、聽音樂、唱歌。",
+    "pinyin": "Wǒmen dōu xǐhuān xué Zhōngwén, tīng yīnyuè, chànggē.",
+    "english": "We all like learning Chinese, listening to music, and singing."
+  },
+  "B1L06-3-04": {
+    "chinese": "我們都喜歡學習中文。",
+    "pinyin": "Wǒmen dōu xǐhuān xuéxí Zhōngwén.",
+    "english": "We all like learning Chinese."
   },
   "B1L06-3-05": {
     "chinese": "他唱歌唱得很開心。",
@@ -964,10 +1599,15 @@
     "pinyin": "Tā huì chàng hěn duō shǒu Zhōngwén gē.",
     "english": "He can sing a lot of Chinese songs."
   },
+  "B1L06-3-07": {
+    "chinese": "他會唱很多首中文歌。",
+    "pinyin": "Tā huì chàng hěn duō shǒu Zhōngwén gē.",
+    "english": "He can sing a lot of Chinese songs."
+  },
   "B1L06-3-08": {
-    "chinese": "他的舞跳得很好。",
-    "pinyin": "Tā de wǔ tiào de hěn hǎo.",
-    "english": "He dances very well."
+    "chinese": "唱歌、跳舞都很有趣。",
+    "pinyin": "Chànggē, tiàowǔ dōu hěn yǒuqù.",
+    "english": "Singing and dancing are both a lot of fun."
   },
   "B1L06-3-09": {
     "chinese": "那個孩子很喜歡畫畫，他畫得很好。",
@@ -984,6 +1624,11 @@
     "pinyin": "Wǒ píngcháng zǎoshang qī diǎn qǐchuáng, bā diǎn chī zǎofàn.",
     "english": "I usually get up at seven and have breakfast at eight in the morning."
   },
+  "B1L06-3-12": {
+    "chinese": "我平常喜歡喝茶，有的時候喝一點兒咖啡。",
+    "pinyin": "Wǒ píngcháng xǐhuān hē chá, yǒude shíhòu hē yìdiǎnr kāfēi.",
+    "english": "I usually like drinking tea. Sometimes I drink a little coffee."
+  },
   "B1L06-3-13": {
     "chinese": "今天下午學校有籃球比賽，我們去看吧！",
     "pinyin": "Jīntiān xiàwǔ xuéxiào yǒu lánqiú bǐsài, wǒmen qù kàn ba!",
@@ -998,106 +1643,6 @@
     "chinese": "老師說要送我們書，我們都很高興。",
     "pinyin": "Lǎoshī shuō yào sòng wǒmen shū, wǒmen dōu hěn gāoxìng.",
     "english": "The teacher said she/he is going to give us some books as gifts; we are all very happy."
-  },
-  "B1L01-2-06": {
-    "chinese": "A:你喜歡台灣嗎？ B:我很喜歡台灣。",
-    "pinyin": "A: Nǐ xǐhuān Táiwān ma? B: Wǒ hěn xǐhuān Táiwān.",
-    "english": "A: Do you like Taiwan? B: I like Taiwan very much."
-  },
-  "B1L01-2-08": {
-    "chinese": "A:你好嗎？",
-    "pinyin": "A: Nǐ hǎo ma?",
-    "english": "A: How are you? (Are you well?)"
-  },
-  "B1L01-3-10": {
-    "chinese": "A:謝謝你？ B:不客氣。",
-    "pinyin": "A: Xièxie nǐ? B: Bú kèqi.",
-    "english": "A: Thank you? B: You're welcome."
-  },
-  "B1L02-1-01": {
-    "chinese": "現在幾點？",
-    "pinyin": "Xiànzài jǐ diǎn?",
-    "english": "What time is it now? (Now how many o'clock?)"
-  },
-  "B1L02-1-14": {
-    "chinese": "今天是五月十七日。",
-    "pinyin": "Jīntiān shì wǔyuè shíqī rì.",
-    "english": "Today is May seventeenth (day)."
-  },
-  "B1L02-1-19": {
-    "chinese": "A:你今天早上有課嗎？ B:我今天早上沒有課。",
-    "pinyin": "A: Nǐ jīntiān zǎoshang yǒu kè ma? B: Wǒ jīntiān zǎoshang méiyǒu kè.",
-    "english": "A: Do you have class this morning? B: I don't have class this morning."
-  },
-  "B1L03-2-20": {
-    "chinese": "這朵花很好看。\n那個學生很好看。",
-    "pinyin": "Zhè duǒ huā hěn hǎokàn.\nNàge xuéshēng hěn hǎokàn.",
-    "english": "This flower is very pretty.\nThat student is very good-looking."
-  },
-  "B1L03-3-01": {
-    "chinese": "他請我去他家玩。\n我請他喝台灣茶。",
-    "pinyin": "Tā qǐng wǒ qù tā jiā wán.\nWǒ qǐng tā hē Táiwān chá.",
-    "english": "He invited me to his home to have fun.\nI treated him to Taiwanese tea."
-  },
-  "B1L05-1-02": {
-    "chinese": "他在學校，不在家。\n我在家看書。",
-    "pinyin": "Tā zài xuéxiào, bú zài jiā.\nWǒ zài jiā kànshū.",
-    "english": "He is at school, not at home.\nI am at home reading."
-  },
-  "B1L05-1-14": {
-    "chinese": "這支筆太貴了，你買便宜的吧。",
-    "pinyin": "Zhè zhī bǐ tài guì le, nǐ mǎi piányi de ba.",
-    "english": "This pen is too expensive; buy a cheap one (suggestion)."
-  },
-  "B1L05-1-15": {
-    "chinese": "A:你下午有空嗎？ B:我沒有空，我有中文課。",
-    "pinyin": "A: Nǐ xiàwǔ yǒu kòng ma? B: Wǒ méiyǒu kòng, wǒ yǒu Zhōngwén kè.",
-    "english": "A: Are you free this afternoon? B: I am not free; I have Chinese class."
-  },
-  "B1L05-1-16": {
-    "chinese": "A:你下午有空嗎？ B:我沒有空，我有中文課。",
-    "pinyin": "A: Nǐ xiàwǔ yǒu kòng ma? B: Wǒ méiyǒu kòng, wǒ yǒu Zhōngwén kè.",
-    "english": "A: Are you free this afternoon? B: I am not free; I have Chinese class."
-  },
-  "B1L05-2-03": {
-    "chinese": "我家有三間房間。",
-    "pinyin": "Wǒ jiā yǒu sān jiān fángjiān.",
-    "english": "My home has three rooms."
-  },
-  "B1L05-2-04": {
-    "chinese": "我家有三間房間。",
-    "pinyin": "Wǒ jiā yǒu sān jiān fángjiān.",
-    "english": "My home has three rooms."
-  },
-  "B1L05-3-06": {
-    "chinese": "弟弟在門的後面。",
-    "pinyin": "Dìdi zài mén de hòumiàn.",
-    "english": "The younger brother is behind the door."
-  },
-  "B1L06-2-16": {
-    "chinese": "這個週末我們要去騎腳踏車/自行車。",
-    "pinyin": "Zhège zhōumò wǒmen yào qù qí jiǎotàchē/zìxíngchē.",
-    "english": "This weekend we are going to ride bicycles."
-  },
-  "B1L06-2-19": {
-    "chinese": "後天是我朋友的生日，我想要送他一個大蛋糕。",
-    "pinyin": "Hòutiān shì wǒ péngyǒu de shēngrì, wǒ xiǎng yào sòng tā yí ge dà dàngāo.",
-    "english": "The day after tomorrow is my friend's birthday; I want to give him a big cake."
-  },
-  "B1L06-3-02": {
-    "chinese": "我有幾個台灣朋友。",
-    "pinyin": "Wǒ yǒu jǐ ge Táiwān péngyǒu.",
-    "english": "I have several Taiwanese friends."
-  },
-  "B1L06-3-04": {
-    "chinese": "我們都喜歡學(習)中文。",
-    "pinyin": "Wǒmen dōu xǐhuān xué(xí) Zhōngwén.",
-    "english": "We all like to learn Chinese."
-  },
-  "B1L06-3-12": {
-    "chinese": "我平常喜歡喝茶，有(的)時候喝一點兒咖啡。",
-    "pinyin": "Wǒ píngcháng xǐhuān hē chá, yǒu(de) shíhou hē yìdiǎnr kāfēi.",
-    "english": "I usually like to drink tea; sometimes I drink a little coffee."
   },
   "B1L07-1-01": {
     "chinese": "這首歌怎麼唱？",
@@ -1114,10 +1659,20 @@
     "pinyin": "Wǒ hòutiān yào dào zhè jiā fàndiàn qù kàn péngyǒu.",
     "english": "The day after tomorrow I am going to this hotel to see a friend."
   },
+  "B1L07-1-04": {
+    "chinese": "我的朋友在那家旅館前面等我。",
+    "pinyin": "Wǒ de péngyǒu zài nà jiā lǚguǎn qiánmiàn děng wǒ.",
+    "english": "My friend is waiting for me in front of that hotel."
+  },
   "B1L07-1-05": {
     "chinese": "我今天想找朋友去吃飯。",
     "pinyin": "Wǒ jīntiān xiǎng zhǎo péngyǒu qù chīfàn.",
     "english": "Today I want to find a friend to go eat."
+  },
+  "B1L07-1-06": {
+    "chinese": "他今天從韓國到台灣來看朋友。",
+    "pinyin": "Tā jīntiān cóng Hánguó dào Táiwān lái kàn péngyǒu.",
+    "english": "He came from Korea to Taiwan today to visit a friend."
   },
   "B1L07-1-07": {
     "chinese": "我每天早上八點半到學校。",
@@ -1144,6 +1699,26 @@
     "pinyin": "Nǐ xiǎng zuò jiéyùn qù, háishì zuò gōngchē qù?",
     "english": "Do you want to take the MRT, or take the bus?"
   },
+  "B1L07-1-12": {
+    "chinese": "路上有很多車。",
+    "pinyin": "Lùshàng yǒu hěn duō chē.",
+    "english": "There are many cars on the road."
+  },
+  "B1L07-1-13": {
+    "chinese": "他坐計程車到學校去。",
+    "pinyin": "Tā zuò jìchéngchē dào xuéxiào qù.",
+    "english": "He is taking a taxi to school."
+  },
+  "B1L07-1-14": {
+    "chinese": "坐公車、捷運、火車都很方便。",
+    "pinyin": "Zuò gōngchē, jiéyùn, huǒchē dōu hěn fāngbiàn.",
+    "english": "The bus, the MRT and the train are all convenient."
+  },
+  "B1L07-1-15": {
+    "chinese": "公車來了，我們上車吧！",
+    "pinyin": "Gōngchē lái le, wǒmen shàngchē ba!",
+    "english": "The bus is here. Let's get on!"
+  },
   "B1L07-1-16": {
     "chinese": "你要在這裡下車嗎？",
     "pinyin": "Nǐ yào zài zhèlǐ xià chē ma?",
@@ -1154,6 +1729,11 @@
     "pinyin": "Tā jiā yǒudiǎnr yuǎn, wǒmen kěyǐ zuò jiéyùn qù ma?",
     "english": "His home is a bit far; can we take the MRT there?"
   },
+  "B1L07-1-18": {
+    "chinese": "那家餐廳很近，我們走路去吧！",
+    "pinyin": "Nà jiā cāntīng hěn jìn, wǒmen zǒulù qù ba!",
+    "english": "That restaurant is very close. Let's walk there!"
+  },
   "B1L07-1-19": {
     "chinese": "他很喜歡喝茶，我想你可以送他一些台灣茶。",
     "pinyin": "Tā hěn xǐhuān hē chá, wǒ xiǎng nǐ kěyǐ sòng tā yìxiē Táiwān chá.",
@@ -1163,6 +1743,11 @@
     "chinese": "他要從他家走路去學校。",
     "pinyin": "Tā yào cóng tā jiā zǒulù qù xuéxiào.",
     "english": "He wants to walk from his home to school."
+  },
+  "B1L07-1-21": {
+    "chinese": "走路去太慢了！",
+    "pinyin": "Zǒulù qù tài màn le!",
+    "english": "Walking there is too slow!"
   },
   "B1L07-1-22": {
     "chinese": "那家餐廳很近，我們走路去吧！",
@@ -1181,7 +1766,7 @@
   },
   "B1L07-1-25": {
     "chinese": "明天是爸爸的生日，我要送他一個錶。",
-    "pinyin": "Míngtiān shì bàba de shēngrì, wǒ yào sòng tā yí gè biǎo.",
+    "pinyin": "Míngtiān shì bàba de shēngrì, wǒ yào sòng tā yí ge biǎo.",
     "english": "Tomorrow is Dad's birthday; I want to give him a watch."
   },
   "B1L07-1-26": {
@@ -1194,6 +1779,11 @@
     "pinyin": "Lùshàng yǒu hěn duō chē.",
     "english": "There are many cars on the road."
   },
+  "B1L07-2-02": {
+    "chinese": "我家附近有三條捷運線。",
+    "pinyin": "Wǒ jiā fùjìn yǒu sān tiáo jiéyùn xiàn.",
+    "english": "There are three MRT lines near my home."
+  },
   "B1L07-2-03": {
     "chinese": "現在這條街上沒有車。",
     "pinyin": "Xiànzài zhè tiáo jiē shàng méiyǒu chē.",
@@ -1201,7 +1791,7 @@
   },
   "B1L07-2-04": {
     "chinese": "這個地方好漂亮，我好喜歡。",
-    "pinyin": "Zhège dìfāng hǎo piàoliang, wǒ hǎo xǐhuān.",
+    "pinyin": "Zhège dìfāng hǎo piàoliàng, wǒ hǎo xǐhuān.",
     "english": "This place is so beautiful; I really like it."
   },
   "B1L07-2-05": {
@@ -1209,10 +1799,35 @@
     "pinyin": "Xuéxiào fùjìn yǒu hěn duō yǐnliào diàn.",
     "english": "There are many beverage shops near the school."
   },
+  "B1L07-2-06": {
+    "chinese": "附近有郵局跟超級市場。",
+    "pinyin": "Fùjìn yǒu yóujú gēn chāojíshìchǎng.",
+    "english": "There is a post office and a supermarket nearby."
+  },
+  "B1L07-2-07": {
+    "chinese": "我要到郵局去寄信。",
+    "pinyin": "Wǒ yào dào yóujú qù jì xìn.",
+    "english": "I want to go to the post office to mail a letter."
+  },
+  "B1L07-2-08": {
+    "chinese": "我要到郵局去寄信。",
+    "pinyin": "Wǒ yào dào yóujú qù jì xìn.",
+    "english": "I want to go to the post office to mail a letter."
+  },
+  "B1L07-2-09": {
+    "chinese": "我要寄一封信。",
+    "pinyin": "Wǒ yào jì yì fēng xìn.",
+    "english": "I want to mail a letter."
+  },
   "B1L07-2-10": {
     "chinese": "我要到郵局去寄信，也要買一些信封。",
     "pinyin": "Wǒ yào dào yóujú qù jì xìn, yě yào mǎi yìxiē xìnfēng.",
     "english": "I want to go to the post office to mail a letter, and also buy some envelopes."
+  },
+  "B1L07-2-11": {
+    "chinese": "我要到超級市場去買蛋。",
+    "pinyin": "Wǒ yào dào chāojí shìchǎng qù mǎi dàn.",
+    "english": "I want to go to the supermarket to buy eggs."
   },
   "B1L07-2-12": {
     "chinese": "我要到超級市場去買蛋。",
@@ -1226,7 +1841,7 @@
   },
   "B1L07-2-14": {
     "chinese": "這種巧克力冰淇淋又便宜又好吃。",
-    "pinyin": "Zhè zhǒng qiǎokèlì bīngqílín yòu piányi yòu hǎochī.",
+    "pinyin": "Zhè zhǒng qiǎokèlì bīngqílín yòu piányí yòu hǎochī.",
     "english": "This kind of chocolate ice cream is both cheap and delicious."
   },
   "B1L07-2-15": {
@@ -1244,10 +1859,25 @@
     "pinyin": "Wǒ jiā fùjìn yǒu liǎng tiáo jiéyùn xiàn.",
     "english": "There are two MRT lines near my home."
   },
+  "B1L07-3-02": {
+    "chinese": "我喜歡藍的，不喜歡紅的。",
+    "pinyin": "Wǒ xǐhuān lán de, bù xǐhuān hóng de.",
+    "english": "I like the blue one, not the red one."
+  },
+  "B1L07-3-03": {
+    "chinese": "我的腳踏車是藍色的。",
+    "pinyin": "Wǒ de jiǎotàchē shì lánsè de.",
+    "english": "My bicycle is blue."
+  },
   "B1L07-3-04": {
     "chinese": "我明天早上九點要到機場。",
     "pinyin": "Wǒ míngtiān zǎoshang jiǔ diǎn yào dào jīchǎng.",
     "english": "I need to arrive at the airport at nine o'clock tomorrow morning."
+  },
+  "B1L07-3-05": {
+    "chinese": "那位司機開車開得很好。",
+    "pinyin": "Nà wèi sījī kāichē kāi de hěn hǎo.",
+    "english": "That driver drives very well."
   },
   "B1L07-3-06": {
     "chinese": "那位司機開車開得很好。",
@@ -1269,6 +1899,11 @@
     "pinyin": "Wǒ yào zuò fēijī dào Yīngguó qù.",
     "english": "I want to take an airplane to England."
   },
+  "B1L07-3-10": {
+    "chinese": "那裡有兩架飛機。",
+    "pinyin": "Nàlǐ yǒu liǎng jià fēijī.",
+    "english": "There are two airplanes over there."
+  },
   "B1L07-3-11": {
     "chinese": "這隻小鳥會飛嗎？",
     "pinyin": "Zhè zhī xiǎoniǎo huì fēi ma?",
@@ -1284,14 +1919,29 @@
     "pinyin": "Wǒ bú tài xǐhuān zhè tiáo qúnzi de yánsè.",
     "english": "I don't really like the color of this skirt."
   },
+  "B1L08-1-02": {
+    "chinese": "這是我去年的生日禮物。",
+    "pinyin": "Zhè shì wǒ qùnián de shēngrì lǐwù.",
+    "english": "This is my birthday gift from last year."
+  },
+  "B1L08-1-03": {
+    "chinese": "一年有十二個月。",
+    "pinyin": "Yì nián yǒu shí'èr ge yuè.",
+    "english": "There are twelve months in a year."
+  },
   "B1L08-1-04": {
     "chinese": "去年她送我一本書，今年我要送她一件衣服。",
     "pinyin": "Qùnián tā sòng wǒ yì běn shū, jīnnián wǒ yào sòng tā yí jiàn yīfu.",
     "english": "Last year she gave me a book; this year I want to give her a piece of clothing."
   },
+  "B1L08-1-05": {
+    "chinese": "明年我想去日本玩。",
+    "pinyin": "Míngnián wǒ xiǎng qù Rìběn wán.",
+    "english": "Next year I want to take a trip to Japan."
+  },
   "B1L08-1-06": {
     "chinese": "這個牌子的衣服又便宜又好看。",
-    "pinyin": "Zhège páizi de yīfu yòu piányi yòu hǎokàn.",
+    "pinyin": "Zhège páizi de yīfu yòu piányí yòu hǎokàn.",
     "english": "Clothes of this brand are both cheap and good-looking."
   },
   "B1L08-1-07": {
@@ -1306,7 +1956,7 @@
   },
   "B1L08-1-09": {
     "chinese": "那個牌子的褲子都不便宜。",
-    "pinyin": "Nàge páizi de kùzi dōu bù piányi.",
+    "pinyin": "Nàge páizi de kùzi dōu bù piányí.",
     "english": "The pants of that brand are all not cheap."
   },
   "B1L08-1-10": {
@@ -1339,15 +1989,35 @@
     "pinyin": "Tā zuìjìn hěn máng, suǒyǐ měitiān dōu hěn lèi.",
     "english": "He has been very busy recently, so he is very tired every day."
   },
+  "B1L08-1-16": {
+    "chinese": "爸爸很喜歡吃蛋糕，所以胖了三公斤。",
+    "pinyin": "Bàba hěn xǐhuān chī dàngāo, suǒyǐ pàng le sān gōngjīn.",
+    "english": "Dad really likes eating cake, so he has gained three kilograms."
+  },
   "B1L08-1-17": {
     "chinese": "因為他每天都跑步，所以瘦了。",
     "pinyin": "Yīnwèi tā měitiān dōu pǎobù, suǒyǐ shòu le.",
     "english": "Because he runs every day, he has become thin."
   },
+  "B1L08-1-18": {
+    "chinese": "弟弟很高，我很矮。",
+    "pinyin": "Dìdi hěn gāo, wǒ hěn ǎi.",
+    "english": "My little brother is tall, but I'm short."
+  },
+  "B1L08-1-19": {
+    "chinese": "弟弟很高，我很矮。",
+    "pinyin": "Dìdi hěn gāo, wǒ hěn ǎi.",
+    "english": "My little brother is tall, but I'm short."
+  },
   "B1L08-1-20": {
     "chinese": "爸爸很喜歡吃蛋糕，所以胖了三公斤。",
     "pinyin": "Bàba hěn xǐhuān chī dàngāo, suǒyǐ pàng le sān gōngjīn.",
     "english": "Dad really likes eating cake, so he has gained three kilograms."
+  },
+  "B1L08-1-21": {
+    "chinese": "這種水果一斤多少錢？",
+    "pinyin": "Zhè zhǒng shuǐguǒ yì jīn duōshǎo qián?",
+    "english": "How much is one catty (600 g) of this fruit?"
   },
   "B1L08-1-22": {
     "chinese": "弟弟不喜歡唱歌，因為怕唱得不好。",
@@ -1364,6 +2034,11 @@
     "pinyin": "Wǒ zuìjìn méiyǒu shíjiān kàn diànyǐng.",
     "english": "I don't have time to watch movies recently."
   },
+  "B1L08-2-01": {
+    "chinese": "妳看，這條黃色的褲子不錯吧？",
+    "pinyin": "Nǐ kàn, zhè tiáo huángsè de kùzi búcuò ba?",
+    "english": "Look! This pair of yellow pants is nice, isn’t it?"
+  },
   "B1L08-2-02": {
     "chinese": "姊姊喜歡穿黃色的裙子。",
     "pinyin": "Jiějie xǐhuān chuān huángsè de qúnzi.",
@@ -1379,10 +2054,35 @@
     "pinyin": "Báisè shì jīnnián hěn liúxíng de yánsè.",
     "english": "White is a very popular color this year."
   },
+  "B1L08-2-05": {
+    "chinese": "弟弟愛穿短褲，不愛穿長褲。",
+    "pinyin": "Dìdi ài chuān duǎnkù, bú ài chuān chángkù.",
+    "english": "My younger brother loves wearing shorts, not long pants."
+  },
   "B1L08-2-06": {
     "chinese": "弟弟愛穿短褲，不愛穿長褲。",
     "pinyin": "Dìdi ài chuān duǎnkù, bú ài chuān chángkù.",
     "english": "My younger brother loves to wear shorts, not long pants."
+  },
+  "B1L08-2-07": {
+    "chinese": "百貨公司裡有很多衣服、鞋子和皮包。",
+    "pinyin": "Bǎihuò gōngsī lǐ yǒu hěn duō yīfu, xiézi hé píbāo.",
+    "english": "There are lots of clothes, shoes, and bags in the department store."
+  },
+  "B1L08-2-08": {
+    "chinese": "我想買一雙黑色的鞋子和一雙白色的襪子。",
+    "pinyin": "Wǒ xiǎng mǎi yì shuāng hēisè de xiézi hé yì shuāng báisè de wàzi.",
+    "english": "I want to buy a pair of black shoes and a pair of white socks."
+  },
+  "B1L08-2-09": {
+    "chinese": "我想買一雙黑色的鞋子和一雙白色的襪子。",
+    "pinyin": "Wǒ xiǎng mǎi yì shuāng hēisè de xiézi hé yì shuāng báisè de wàzi.",
+    "english": "I want to buy a pair of black shoes and a pair of white socks."
+  },
+  "B1L08-2-10": {
+    "chinese": "我想買一雙黑色的鞋子和一雙白色的襪子。",
+    "pinyin": "Wǒ xiǎng mǎi yì shuāng hēisè de xiézi hé yì shuāng báisè de wàzi.",
+    "english": "I want to buy a pair of black shoes and a pair of white socks."
   },
   "B1L08-2-11": {
     "chinese": "我想買一雙黑色的鞋子和一雙白色的襪子。",
@@ -1394,30 +2094,55 @@
     "pinyin": "Nǐ jiā zài jǐ lóu?",
     "english": "Which floor is your home on?"
   },
+  "B1L08-2-13": {
+    "chinese": "鞋子都在一樓，我們到樓下去吧！",
+    "pinyin": "Xiézi dōu zài yì lóu, wǒmen dào lóuxià qù ba!",
+    "english": "The shoes are all on the first floor. Let's go downstairs!"
+  },
   "B1L08-2-14": {
     "chinese": "A:你要不要去樓下的客廳看電視？ B:謝謝，我想先去樓上的房間休息。",
-    "pinyin": "A: Nǐ yào bú yào qù lóuxià de kètīng kàn diànshì? B: Xièxie, wǒ xiǎng xiān qù lóushàng de fángjiān xiūxi.",
+    "pinyin": "A: Nǐ yào bú yào qù lóuxià de kètīng kàn diànshì? B: Xièxie, wǒ xiǎng xiān qù lóushàng de fángjiān xiūxí.",
     "english": "A: Do you want to go to the living room downstairs to watch TV? B: Thanks, I want to go to the room upstairs to rest first."
   },
+  "B1L08-2-15": {
+    "chinese": "火車快要來了。",
+    "pinyin": "Huǒchē kuàiyào lái le.",
+    "english": "The train is about to arrive."
+  },
   "B1L08-2-16": {
-    "chinese": "十點了，飛機快(要)起飛了。",
-    "pinyin": "Shí diǎn le, fēijī kuài (yào) qǐfēi le.",
-    "english": "It's ten o'clock; the plane is about to take off."
+    "chinese": "十點了，飛機快要起飛了。",
+    "pinyin": "Shí diǎn le, fēijī kuàiyào qǐfēi le.",
+    "english": "It's ten o'clock. The plane is about to take off."
+  },
+  "B1L08-2-17": {
+    "chinese": "九點了，百貨公司快要關了。",
+    "pinyin": "Jiǔ diǎn le, bǎihuògōngsī kuàiyào guān le.",
+    "english": "It's nine o'clock. The department store is about to close."
   },
   "B1L08-2-18": {
     "chinese": "學校的圖書館早上八點開，晚上九點關。",
     "pinyin": "Xuéxiào de túshūguǎn zǎoshang bā diǎn kāi, wǎnshang jiǔ diǎn guān.",
     "english": "The school library opens at 8 a.m. and closes at 9 p.m."
   },
+  "B1L08-2-19": {
+    "chinese": "電梯在那裡！",
+    "pinyin": "Diàntī zài nàlǐ!",
+    "english": "The elevator is over there!"
+  },
   "B1L08-2-20": {
     "chinese": "我要坐電梯，不要走樓梯。",
     "pinyin": "Wǒ yào zuò diàntī, bú yào zǒu lóutī.",
     "english": "I want to take the elevator, not walk the stairs."
   },
+  "B1L08-2-21": {
+    "chinese": "沒關係，我們可以下個週末再來看。",
+    "pinyin": "Méiguānxi, wǒmen kěyǐ xià ge zhōumò zài lái kàn.",
+    "english": "It's okay. We can come back and look next weekend."
+  },
   "B1L08-2-22": {
-    "chinese": "A:對不起？ B:沒關係。",
-    "pinyin": "A: Duìbuqǐ? B: Méi guānxi.",
-    "english": "A: Sorry? B: It's okay."
+    "chinese": "A:對不起！ B:沒關係。",
+    "pinyin": "A: Duìbùqǐ! B: Méiguānxi.",
+    "english": "A: I'm sorry! B: It's okay."
   },
   "B1L08-2-23": {
     "chinese": "A:我要去三樓找友美？ B:好。對了，這杯咖啡請你給她，好嗎？",
@@ -1429,20 +2154,40 @@
     "pinyin": "Hěn duō niánqīng rén xǐhuān tīng liúxíng yīnyuè.",
     "english": "Many young people like to listen to popular music."
   },
+  "B1L08-3-02": {
+    "chinese": "我不老，我很年輕！",
+    "pinyin": "Wǒ bù lǎo, wǒ hěn niánqīng!",
+    "english": "I'm not old. I'm young!"
+  },
   "B1L08-3-03": {
     "chinese": "明天我有空，我想去買皮包。",
     "pinyin": "Míngtiān wǒ yǒu kòng, wǒ xiǎng qù mǎi píbāo.",
-    "english": "Tomorrow I have free time; I want to go buy a wallet."
+    "english": "I'm free tomorrow. I want to go and buy a handbag."
+  },
+  "B1L08-3-04": {
+    "chinese": "女生和男生都喜歡去百貨公司買東西。",
+    "pinyin": "Nǚshēng hé nánshēng dōu xǐhuān qù bǎihuò gōngsī mǎi dōngxi.",
+    "english": "Both girls and boys like going shopping at the department store."
   },
   "B1L08-3-05": {
     "chinese": "女生和男生都喜歡去百貨公司買東西。",
     "pinyin": "Nǚshēng hé nánshēng dōu xǐhuān qù bǎihuò gōngsī mǎi dōngxi.",
     "english": "Both girls and boys like to go to the department store to shop."
   },
+  "B1L08-3-06": {
+    "chinese": "很多年輕男生愛在書店看汽車雜誌。",
+    "pinyin": "Hěn duō niánqīng nánshēng ài zài shūdiàn kàn qìchē zázhì.",
+    "english": "Many young men love reading car magazines in bookstores."
+  },
   "B1L08-3-07": {
     "chinese": "這本雜誌有點兒舊，我幫你買一本新的吧。",
     "pinyin": "Zhè běn zázhì yǒudiǎnr jiù, wǒ bāng nǐ mǎi yì běn xīn de ba.",
     "english": "This magazine is a bit old; let me help you buy a new one."
+  },
+  "B1L09-1-01": {
+    "chinese": "這些中文句子不難，我都懂。",
+    "pinyin": "Zhèxiē Zhōngwén jùzi bù nán, wǒ dōu dǒng.",
+    "english": "These Chinese sentences are not difficult. I understand them all."
   },
   "B1L09-1-02": {
     "chinese": "這個句子的意思是什麼？妳知道嗎？",
@@ -1471,7 +2216,7 @@
   },
   "B1L09-1-07": {
     "chinese": "那條裙子很漂亮，可是非常貴。",
-    "pinyin": "Nà tiáo qúnzi hěn piàoliang, kěshì fēicháng guì.",
+    "pinyin": "Nà tiáo qúnzi hěn piàoliàng, kěshì fēicháng guì.",
     "english": "That skirt is very pretty, but it is very expensive."
   },
   "B1L09-1-08": {
@@ -1480,14 +2225,19 @@
     "english": "My younger brother is very smart; he learns computer skills very quickly."
   },
   "B1L09-1-09": {
-    "chinese": "你不想坐公車，那(麼)我們坐計程車吧。",
-    "pinyin": "Nǐ bù xiǎng zuò gōngchē, nà(me) wǒmen zuò jìchéngchē ba.",
-    "english": "You don't want to take the bus; then let's take a taxi."
+    "chinese": "你不想坐公車，那麼我們坐計程車吧。",
+    "pinyin": "Nǐ bù xiǎng zuò gōngchē, nàme wǒmen zuò jìchéngchē ba.",
+    "english": "You don't want to take the bus? Then let's take a taxi."
   },
   "B1L09-1-10": {
     "chinese": "你看，他們在跳舞，跳得真好看！",
     "pinyin": "Nǐ kàn, tāmen zài tiàowǔ, tiào de zhēn hǎokàn!",
     "english": "Look, they are dancing; they dance really beautifully!"
+  },
+  "B1L09-1-11": {
+    "chinese": "現在他在上書法課。",
+    "pinyin": "Xiànzài tā zài shàng shūfǎ kè.",
+    "english": "He is in calligraphy class right now."
   },
   "B1L09-1-12": {
     "chinese": "我明天要上書法課，現在要去買毛筆！",
@@ -1496,8 +2246,13 @@
   },
   "B1L09-1-13": {
     "chinese": "我很累，想回宿舍休息！",
-    "pinyin": "Wǒ hěn lèi, xiǎng huí sùshè xiūxi!",
+    "pinyin": "Wǒ hěn lèi, xiǎng huí sùshè xiūxí!",
     "english": "I am very tired; I want to go back to the dorm to rest!"
+  },
+  "B1L09-1-14": {
+    "chinese": "我在做功課。",
+    "pinyin": "Wǒ zài zuò gōngkè.",
+    "english": "I am doing homework."
   },
   "B1L09-1-15": {
     "chinese": "中文老師每天都給我們作業。",
@@ -1536,7 +2291,7 @@
   },
   "B1L09-2-06": {
     "chinese": "我們班有十個學生。",
-    "pinyin": "Wǒmen bān yǒu shí ge xuésheng.",
+    "pinyin": "Wǒmen bān yǒu shí ge xuéshēng.",
     "english": "Our class has ten students."
   },
   "B1L09-2-07": {
@@ -1574,10 +2329,30 @@
     "pinyin": "Wǒ xīwàng míngnián kěyǐ qù Yīngguó xué Yīngwén.",
     "english": "I hope to go to England to study English next year."
   },
+  "B1L09-2-14": {
+    "chinese": "期中考快要到了。",
+    "pinyin": "Qízhōngkǎo kuàiyào dào le.",
+    "english": "The midterm is coming up soon."
+  },
+  "B1L09-2-15": {
+    "chinese": "我跟日本朋友做語言交換。",
+    "pinyin": "Wǒ gēn Rìběn péngyǒu zuò yǔyán jiāohuàn.",
+    "english": "I do a language exchange with a Japanese friend."
+  },
+  "B1L09-3-01": {
+    "chinese": "新學期快要開始了。",
+    "pinyin": "Xīn xuéqí kuài yào kāishǐ le.",
+    "english": "The new semester is about to start."
+  },
   "B1L09-3-02": {
-    "chinese": "新學期快要開始了。\n我們每天八點四十分開始上課。",
-    "pinyin": "Xīn xuéqí kuài yào kāishǐ le.\nWǒmen měi tiān bā diǎn sìshí fēn kāishǐ shàngkè.",
-    "english": "The new semester is about to start.\nWe start class at 8:40 every day."
+    "chinese": "新學期快要開始了。",
+    "pinyin": "Xīn xuéqí kuài yào kāishǐ le.",
+    "english": "The new semester is about to start."
+  },
+  "B1L09-3-02-E02": {
+    "chinese": "我們每天八點四十分開始上課。",
+    "pinyin": "Wǒmen měi tiān bā diǎn sìshí fēn kāishǐ shàngkè.",
+    "english": "We start class at 8:40 every day."
   },
   "B1L09-3-03": {
     "chinese": "你覺得華語好學嗎？",
@@ -1589,10 +2364,25 @@
     "pinyin": "Wǒ měi tiān xiàwǔ yì diǎn kāishǐ xiě gōngkè.",
     "english": "I start writing homework at 1 p.m. every day."
   },
+  "B1L09-3-05": {
+    "chinese": "我常常跟日本朋友練習說日文。",
+    "pinyin": "Wǒ chángcháng gēn Rìběn péngyǒu liànxí shuō Rìwén.",
+    "english": "I often practice speaking Japanese with my Japanese friends."
+  },
   "B1L09-3-06": {
     "chinese": "我常常跟日本朋友練習說日文。",
     "pinyin": "Wǒ chángcháng gēn Rìběn péngyǒu liànxí shuō Rìwén.",
     "english": "I often practice speaking Japanese with Japanese friends."
+  },
+  "B1L09-3-07": {
+    "chinese": "姐姐每天晚上都讀書。",
+    "pinyin": "Jiějie měi tiān wǎnshang dōu dúshū.",
+    "english": "My older sister studies every evening."
+  },
+  "B1L09-3-08": {
+    "chinese": "姐姐每天晚上都讀書。",
+    "pinyin": "Jiějie měi tiān wǎnshang dōu dúshū.",
+    "english": "My older sister studies every evening."
   },
   "B1L09-3-09": {
     "chinese": "姐姐每天晚上都讀書，她進步了很多。",
@@ -1603,6 +2393,11 @@
     "chinese": "聽說下星期一我們要用別的教室，你知道是哪間教室嗎？",
     "pinyin": "Tīngshuō xià xīngqíyī wǒmen yào yòng bié de jiàoshì, nǐ zhīdào shì nǎ jiān jiàoshì ma?",
     "english": "I heard that next Monday we will use a different classroom; do you know which classroom it is?"
+  },
+  "B1L09-3-11": {
+    "chinese": "上個星期我們有考試。",
+    "pinyin": "Shàng ge xīngqí wǒmen yǒu kǎoshì.",
+    "english": "We had a test last week."
   },
   "B1L09-3-12": {
     "chinese": "我不懂他的意思，不知道應該說什麼，所以有點兒緊張。",
@@ -1615,9 +2410,14 @@
     "english": "I can write more than three hundred Chinese characters."
   },
   "B1L09-3-14": {
-    "chinese": "明天要考試，每個學生都很緊張。\n今天的考試不難，大家都考得不錯。",
-    "pinyin": "Míngtiān yào kǎoshì, měi ge xuésheng dōu hěn jǐnzhāng.\nJīntiān de kǎoshì bù nán, dàjiā dōu kǎo de búcuò.",
-    "english": "There will be an exam tomorrow, so every student is very nervous.\nToday's exam was not difficult; everyone did pretty well on the test."
+    "chinese": "明天要考試，每個學生都很緊張。",
+    "pinyin": "Míngtiān yào kǎoshì, měi ge xuéshēng dōu hěn jǐnzhāng.",
+    "english": "There will be an exam tomorrow, so every student is very nervous."
+  },
+  "B1L09-3-14-E02": {
+    "chinese": "今天的考試不難，大家都考得不錯。",
+    "pinyin": "Jīntiān de kǎoshì bù nán, dàjiā dōu kǎo de búcuò.",
+    "english": "Today's exam was not difficult; everyone did pretty well on the test."
   },
   "B1L09-3-15": {
     "chinese": "老師明天要考三十個中國字，我應該開始練習了。",
@@ -1626,33 +2426,83 @@
   },
   "B1L10-1-01": {
     "chinese": "我感冒了，想在家休息。",
-    "pinyin": "Wǒ gǎnmào le, xiǎng zài jiā xiūxi.",
+    "pinyin": "Wǒ gǎnmào le, xiǎng zài jiā xiūxí.",
     "english": "I caught a cold, and I want to rest at home."
+  },
+  "B1L10-1-02": {
+    "chinese": "老師，國安今天要請假。",
+    "pinyin": "Lǎoshī, Guó'ān jīntiān yào qǐngjià.",
+    "english": "Teacher, Guo'an needs to take the day off today."
   },
   "B1L10-1-03": {
     "chinese": "弟弟發燒了，他要請假。",
     "pinyin": "Dìdi fāshāo le, tā yào qǐngjià.",
     "english": "My younger brother has a fever, and he needs to ask for leave."
   },
+  "B1L10-1-04": {
+    "chinese": "他今天要去看醫生。",
+    "pinyin": "Tā jīntiān yào qù kàn yīshēng.",
+    "english": "He is going to see a doctor today."
+  },
   "B1L10-1-05": {
     "chinese": "他跟我說，他感冒了，要去看醫生。",
     "pinyin": "Tā gēn wǒ shuō, tā gǎnmào le, yào qù kàn yīshēng.",
     "english": "He said to me that he caught a cold and needs to go see a doctor."
+  },
+  "B1L10-1-06": {
+    "chinese": "他家附近有一家不錯的醫院。",
+    "pinyin": "Tā jiā fùjìn yǒu yì jiā búcuò de yīyuàn.",
+    "english": "There is a good hospital near his home."
+  },
+  "B1L10-1-07": {
+    "chinese": "你們要戴口罩，也要常常洗手。",
+    "pinyin": "Nǐmen yào dài kǒuzhào, yě yào chángcháng xǐshǒu.",
+    "english": "You need to wear masks and wash your hands often."
+  },
+  "B1L10-1-08": {
+    "chinese": "你們要戴口罩，也要常常洗手。",
+    "pinyin": "Nǐmen yào dài kǒuzhào, yě yào chángcháng xǐshǒu.",
+    "english": "You need to wear masks and wash your hands often."
+  },
+  "B1L10-1-09": {
+    "chinese": "你們要戴口罩，也要常常洗手。",
+    "pinyin": "Nǐmen yào dài kǒuzhào, yě yào chángcháng xǐshǒu.",
+    "english": "You need to wear masks and wash your hands often."
   },
   "B1L10-1-10": {
     "chinese": "最近很多人感冒，你要戴口罩、常洗手。",
     "pinyin": "Zuìjìn hěn duō rén gǎnmào, nǐ yào dài kǒuzhào, cháng xǐ shǒu.",
     "english": "Recently many people have caught colds; you should wear a mask and wash your hands often."
   },
+  "B1L10-1-11": {
+    "chinese": "醫生，我的手指很痛。",
+    "pinyin": "Yīshēng, wǒ de shǒuzhǐ hěn tòng.",
+    "english": "Doctor, my finger hurts."
+  },
+  "B1L10-1-12": {
+    "chinese": "我很健康，不常生病。",
+    "pinyin": "Wǒ hěn jiànkāng, bù cháng shēngbìng.",
+    "english": "I am very healthy and don't often get sick."
+  },
   "B1L10-1-13": {
     "chinese": "我爸爸很健康，不常生病。",
     "pinyin": "Wǒ bàba hěn jiànkāng, bù cháng shēngbìng.",
     "english": "My dad is very healthy and doesn't often get sick."
   },
+  "B1L10-1-14": {
+    "chinese": "常常生病的人要注意身體健康。",
+    "pinyin": "Chángcháng shēngbìng de rén yào zhùyì shēntǐ jiànkāng.",
+    "english": "People who often get sick need to pay attention to their health."
+  },
   "B1L10-1-15": {
     "chinese": "他說：「你唱得很好。」這個中文句子對嗎？",
     "pinyin": "Tā shuō: “Nǐ chàng de hěn hǎo.” Zhège Zhōngwén jùzi duì ma?",
     "english": "He said, “You sing very well.” Is this Chinese sentence correct?"
+  },
+  "B1L10-1-16": {
+    "chinese": "醫生說，我應該多喝水。",
+    "pinyin": "Yīshēng shuō, wǒ yīnggāi duō hē shuǐ.",
+    "english": "The doctor said I should drink more water."
   },
   "B1L10-1-17": {
     "chinese": "我最近太胖了，應該多運動，少吃一點飯。",
@@ -1669,6 +2519,11 @@
     "pinyin": "Míngtiān yǒu shūfǎ kè, wǒ yào dài máobǐ qù xuéxiào.",
     "english": "Tomorrow there is calligraphy class; I need to bring a brush to school."
   },
+  "B1L10-1-20": {
+    "chinese": "媽媽買的蘋果非常好吃。",
+    "pinyin": "Māma mǎi de píngguǒ fēicháng hǎochī.",
+    "english": "The apples Mom bought are really delicious."
+  },
   "B1L10-1-21": {
     "chinese": "我最愛吃蘋果跟香蕉。",
     "pinyin": "Wǒ zuì ài chī píngguǒ gēn xiāngjiāo.",
@@ -1679,14 +2534,49 @@
     "pinyin": "Wǒ zuótiān kāishǐ késòu, xiànzài xiǎng qù kàn yīshēng.",
     "english": "I started to cough yesterday, and now I want to go see a doctor."
   },
+  "B1L10-2-02": {
+    "chinese": "我感冒了，頭很痛。",
+    "pinyin": "Wǒ gǎnmào le, tóu hěn tòng.",
+    "english": "I have a cold, and my head hurts a lot."
+  },
+  "B1L10-2-03": {
+    "chinese": "她的頭髮很長。",
+    "pinyin": "Tā de tóufǎ hěn cháng.",
+    "english": "Her hair is long."
+  },
+  "B1L10-2-04": {
+    "chinese": "我感冒了，頭很痛。",
+    "pinyin": "Wǒ gǎnmào le, tóu hěn tòng.",
+    "english": "I have a cold, and my head hurts a lot."
+  },
+  "B1L10-2-05": {
+    "chinese": "我咳嗽、頭痛，鼻子也不舒服。",
+    "pinyin": "Wǒ késòu, tóu tòng, bízi yě bù shūfu.",
+    "english": "I have a cough and a headache, and my nose is uncomfortable too."
+  },
+  "B1L10-2-06": {
+    "chinese": "我的嘴巴很痛，不想吃東西。",
+    "pinyin": "Wǒ de zuǐba hěn tòng, bù xiǎng chī dōngxi.",
+    "english": "My mouth hurts, so I don't want to eat anything."
+  },
+  "B1L10-2-07": {
+    "chinese": "你的臉很紅，你發燒了嗎？",
+    "pinyin": "Nǐ de liǎn hěn hóng, nǐ fāshāo le ma?",
+    "english": "Your face is red. Do you have a fever?"
+  },
+  "B1L10-2-08": {
+    "chinese": "我感冒了，頭很痛，眼睛、耳朵也不舒服。",
+    "pinyin": "Wǒ gǎnmào le, tóu hěn tòng, yǎnjīng, ěrduo yě bù shūfu.",
+    "english": "I have a cold. My head hurts a lot, and my eyes and ears are uncomfortable too."
+  },
   "B1L10-2-09": {
     "chinese": "我感冒了，頭很痛，眼睛、耳朵也不舒服。",
-    "pinyin": "Wǒ gǎnmào le, tóu hěn tòng, yǎnjing, ěrduo yě bù shūfu.",
+    "pinyin": "Wǒ gǎnmào le, tóu hěn tòng, yǎnjīng, ěrduo yě bù shūfu.",
     "english": "I caught a cold; my head hurts a lot, and my eyes and ears are also uncomfortable."
   },
   "B1L10-2-10": {
     "chinese": "這個孩子眼睛不太好，所以每天都戴眼鏡。",
-    "pinyin": "Zhège háizi yǎnjing bú tài hǎo, suǒyǐ měitiān dōu dài yǎnjìng.",
+    "pinyin": "Zhège háizi yǎnjīng bú tài hǎo, suǒyǐ měitiān dōu dài yǎnjìng.",
     "english": "This child's eyes are not very good, so he wears glasses every day."
   },
   "B1L10-2-11": {
@@ -1700,9 +2590,14 @@
     "english": "This chair is not very clean; I want that one."
   },
   "B1L10-2-13": {
-    "chinese": "每個人都需要朋友。\n我累了，需要回家休息。",
-    "pinyin": "Měi ge rén dōu xūyào péngyǒu.\nWǒ lèi le, xūyào huí jiā xiūxi.",
-    "english": "Everyone needs friends.\nI'm tired and need to go home to rest."
+    "chinese": "每個人都需要朋友。",
+    "pinyin": "Měi ge rén dōu xūyào péngyǒu.",
+    "english": "Everyone needs friends."
+  },
+  "B1L10-2-13-E02": {
+    "chinese": "我累了，需要回家休息。",
+    "pinyin": "Wǒ lèi le, xūyào huí jiā xiūxí.",
+    "english": "I'm tired and need to go home to rest."
   },
   "B1L10-2-14": {
     "chinese": "醫生說，我應該多喝水，不需要吃藥。",
@@ -1719,6 +2614,11 @@
     "pinyin": "Wǒ zhǐ jìde míngtiān yǒu kǎoshì, bú jìde yǒu gōngkè.",
     "english": "I only remember that there is an exam tomorrow; I don't remember that there is homework."
   },
+  "B1L10-2-17": {
+    "chinese": "要是我有車，就可以開車去上課。",
+    "pinyin": "Yàoshì wǒ yǒu chē, jiù kěyǐ kāichē qù shàngkè.",
+    "english": "If I had a car, I could drive to class."
+  },
   "B1L10-2-18": {
     "chinese": "如果明天天氣好，我就去打球。",
     "pinyin": "Rúguǒ míngtiān tiānqì hǎo, wǒ jiù qù dǎ qiú.",
@@ -1729,10 +2629,20 @@
     "pinyin": "Wǒ shēntǐ bù shūfu, suǒyǐ bù néng gēn nǐmen qù dǎ qiú.",
     "english": "I am not feeling well, so I cannot go play ball with you."
   },
+  "B1L10-3-01": {
+    "chinese": "我打電話去他家，可是沒人接電話。",
+    "pinyin": "Wǒ dǎ diànhuà qù tā jiā, kěshì méi rén jiē diànhuà.",
+    "english": "I called his home, but no one answered the phone."
+  },
   "B1L10-3-02": {
     "chinese": "我打電話去他家，可是沒人接電話。",
     "pinyin": "Wǒ dǎ diànhuà qù tā jiā, kěshì méi rén jiē diànhuà.",
     "english": "I called his house, but no one answered the phone."
+  },
+  "B1L10-3-03": {
+    "chinese": "我打電話去他家，可是沒人接電話。",
+    "pinyin": "Wǒ dǎ diànhuà qù tā jiā, kěshì méi rén jiē diànhuà.",
+    "english": "I called his home, but no one answered the phone."
   },
   "B1L10-3-04": {
     "chinese": "你記不記得張老師的電話號碼？",
@@ -1743,6 +2653,11 @@
     "chinese": "國安發燒了，不能來上課，我有點兒擔心他。",
     "pinyin": "Guó'ān fāshāo le, bù néng lái shàngkè, wǒ yǒudiǎnr dānxīn tā.",
     "english": "Guo'an has a fever and cannot come to class; I am a little worried about him."
+  },
+  "B1L10-3-06": {
+    "chinese": "媽媽告訴我，不要忘記去超級市場買飲料。",
+    "pinyin": "Māma gàosu wǒ, búyào wàngjì qù chāojí shìchǎng mǎi yǐnliào.",
+    "english": "Mom told me not to forget to go to the supermarket to buy drinks."
   },
   "B1L10-3-07": {
     "chinese": "媽媽告訴我，不要忘記去超級市場買飲料。",
@@ -1756,12 +2671,12 @@
   },
   "B1L11-1-01": {
     "chinese": "我上個禮拜認識了一位中文老師。",
-    "pinyin": "Wǒ shàng ge lǐbài rènshi le yí wèi Zhōngwén lǎoshī.",
+    "pinyin": "Wǒ shàng ge lǐbài rènshì le yí wèi Zhōngwén lǎoshī.",
     "english": "Last week I got to know a Chinese teacher."
   },
   "B1L11-1-02": {
     "chinese": "我昨天跟朋友說了很多話，我們都很開心。",
-    "pinyin": "Wǒ zuótiān gēn péngyou shuō le hěn duō huà, wǒmen dōu hěn kāixīn.",
+    "pinyin": "Wǒ zuótiān gēn péngyǒu shuō le hěn duō huà, wǒmen dōu hěn kāixīn.",
     "english": "Yesterday I said a lot to my friend, and we were both very happy."
   },
   "B1L11-1-03": {
@@ -1771,7 +2686,7 @@
   },
   "B1L11-1-04": {
     "chinese": "這是我朋友送我的生日卡片。",
-    "pinyin": "Zhè shì wǒ péngyou sòng wǒ de shēngrì kǎpiàn.",
+    "pinyin": "Zhè shì wǒ péngyǒu sòng wǒ de shēngrì kǎpiàn.",
     "english": "This is the birthday card my friend gave me."
   },
   "B1L11-1-05": {
@@ -1781,7 +2696,7 @@
   },
   "B1L11-1-06": {
     "chinese": "他寫的文章都很有趣，我很喜歡看。",
-    "pinyin": "Tā xiě de wénzhāng dōu hěn yǒuqù, wǒ hěn xǐhuan kàn.",
+    "pinyin": "Tā xiě de wénzhāng dōu hěn yǒuqù, wǒ hěn xǐhuān kàn.",
     "english": "The articles he writes are all very interesting; I really like reading them."
   },
   "B1L11-1-07": {
@@ -1801,12 +2716,12 @@
   },
   "B1L11-1-10": {
     "chinese": "他說話很有趣，所以每個人都喜歡跟他聊天。",
-    "pinyin": "Tā shuōhuà hěn yǒuqù, suǒyǐ měi ge rén dōu xǐhuan gēn tā liáotiān.",
+    "pinyin": "Tā shuōhuà hěn yǒuqù, suǒyǐ měi ge rén dōu xǐhuān gēn tā liáotiān.",
     "english": "He speaks interestingly, so everyone likes to chat with him."
   },
   "B1L11-1-11": {
     "chinese": "A:你每天幾點起床？ B:差不多七點。",
-    "pinyin": "A: Nǐ měi tiān jǐ diǎn qǐchuáng? B: Chàbuduō qī diǎn.",
+    "pinyin": "A: Nǐ měi tiān jǐ diǎn qǐchuáng? B: Chàbùduō qī diǎn.",
     "english": "A: What time do you get up every day? B: About seven o'clock."
   },
   "B1L11-1-12": {
@@ -1826,12 +2741,12 @@
   },
   "B1L11-1-15": {
     "chinese": "他上個禮拜生病了，現在還在咳嗽。",
-    "pinyin": "Tā shàng ge lǐbài shēngbìng le, xiànzài hái zài késou.",
+    "pinyin": "Tā shàng ge lǐbài shēngbìng le, xiànzài hái zài késòu.",
     "english": "He got sick last week, and he is still coughing now."
   },
   "B1L11-1-16": {
     "chinese": "A:昨天你去運動了嗎 ？ B:我沒去運動，我去朋友家玩。",
-    "pinyin": "A: Zuótiān nǐ qù yùndòng le ma? B: Wǒ méi qù yùndòng, wǒ qù péngyou jiā wán.",
+    "pinyin": "A: Zuótiān nǐ qù yùndòng le ma? B: Wǒ méi qù yùndòng, wǒ qù péngyǒu jiā wán.",
     "english": "A: Did you go exercise yesterday? B: I didn't go exercise; I went to a friend's house to have fun."
   },
   "B1L11-1-17": {
@@ -1841,7 +2756,7 @@
   },
   "B1L11-2-01": {
     "chinese": "以前妹妹很不喜歡穿裙子，現在她覺得穿裙子很舒服。",
-    "pinyin": "Yǐqián mèimei hěn bù xǐhuan chuān qúnzi, xiànzài tā juéde chuān qúnzi hěn shūfu.",
+    "pinyin": "Yǐqián mèimei hěn bù xǐhuān chuān qúnzi, xiànzài tā juéde chuān qúnzi hěn shūfu.",
     "english": "In the past, my younger sister really didn't like wearing skirts; now she feels that wearing skirts is very comfortable."
   },
   "B1L11-2-02": {
@@ -1856,7 +2771,7 @@
   },
   "B1L11-2-04": {
     "chinese": "這家餐廳賣很多蛋糕和冰淇淋，這樣的甜點我都很喜歡。",
-    "pinyin": "Zhè jiā cāntīng mài hěn duō dàngāo hé bīngqílín, zhèyàng de tiándiǎn wǒ dōu hěn xǐhuan.",
+    "pinyin": "Zhè jiā cāntīng mài hěn duō dàngāo hé bīngqílín, zhèyàng de tiándiǎn wǒ dōu hěn xǐhuān.",
     "english": "This restaurant sells many cakes and ice cream; I like desserts like this very much."
   },
   "B1L11-2-05": {
@@ -1901,7 +2816,7 @@
   },
   "B1L11-2-13": {
     "chinese": "A:你什麼時候有空？要不要跟我去唱歌？ B:我今天下午有空。",
-    "pinyin": "A: Nǐ shénme shíhou yǒu kòng? Yào bú yào gēn wǒ qù chànggē? B: Wǒ jīntiān xiàwǔ yǒu kòng.",
+    "pinyin": "A: Nǐ shénme shíhòu yǒu kòng? Yào bú yào gēn wǒ qù chànggē? B: Wǒ jīntiān xiàwǔ yǒu kòng.",
     "english": "A: When are you free? Do you want to go sing with me? B: I'm free this afternoon."
   },
   "B1L11-3-01": {
@@ -1911,13 +2826,18 @@
   },
   "B1L11-3-02": {
     "chinese": "A:請問你們有英文菜單嗎？ B:對不起，我們沒有。",
-    "pinyin": "A: Qǐngwèn nǐmen yǒu Yīngwén càidān ma? B: Duìbuqǐ, wǒmen méiyǒu.",
+    "pinyin": "A: Qǐngwèn nǐmen yǒu Yīngwén càidān ma? B: Duìbùqǐ, wǒmen méiyǒu.",
     "english": "A: Excuse me, do you have an English menu? B: Sorry, we don't."
   },
   "B1L11-3-03": {
     "chinese": "這家餐廳很特別，沒有菜單。",
     "pinyin": "Zhè jiā cāntīng hěn tèbié, méiyǒu càidān.",
     "english": "This restaurant is very special; it doesn't have a menu."
+  },
+  "B1L11-3-04": {
+    "chinese": "我們要點幾盤菜？",
+    "pinyin": "Wǒmen yào diǎn jǐ pán cài?",
+    "english": "How many dishes shall we order?"
   },
   "B1L11-3-05": {
     "chinese": "A:我們要點幾盤菜？ B:今天是你的生日，我們多點幾盤吧。",
@@ -1930,9 +2850,9 @@
     "english": "My mom made all of these plates of food."
   },
   "B1L11-3-07": {
-    "chinese": "這幾盤菜都是我媽媽做的。",
-    "pinyin": "Zhè jǐ pán cài dōu shì wǒ māma zuò de.",
-    "english": "My mom made all of these plates of food."
+    "chinese": "盤子裡有很多水果。",
+    "pinyin": "Pánzi lǐ yǒu hěn duō shuǐguǒ.",
+    "english": "There is a lot of fruit on the plate."
   },
   "B1L11-3-08": {
     "chinese": "我弟弟很喜歡幫人照相。",
@@ -1955,9 +2875,9 @@
     "english": "A: Where were these photos taken? B: Hualien."
   },
   "B1L11-3-12": {
-    "chinese": "A:你今天唱歌唱得真好聽？ B:因為我心情很好。",
-    "pinyin": "A: Nǐ jīntiān chànggē chàng de zhēn hǎotīng? B: Yīnwèi wǒ xīnqíng hěn hǎo.",
-    "english": "A: You sang really beautifully today! B: Because I'm in a very good mood."
+    "chinese": "A:你今天唱歌唱得真好聽！ B:因為我心情很好。",
+    "pinyin": "A: Nǐ jīntiān chànggē chàng de zhēn hǎotīng! B: Yīnwèi wǒ xīnqíng hěn hǎo.",
+    "english": "A: You sang so beautifully today! B: Because I'm in a good mood."
   },
   "B1L11-3-13": {
     "chinese": "A:你現在有空嗎？ B:我現在要跟太太出去，晚上再給你打電話。",
@@ -1970,9 +2890,14 @@
     "english": "I have some Taiwanese friends, so I have many chances to speak Chinese."
   },
   "B1L12-1-01": {
-    "chinese": "我爸爸是老師，他很喜歡他的工作。\n他在餐廳工作，每天差不多都晚上十點回家。",
-    "pinyin": "Wǒ bàba shì lǎoshī, tā hěn xǐhuān tā de gōngzuò.\nTā zài cāntīng gōngzuò, měitiān chàbuduō dōu wǎnshàng shí diǎn huí jiā.",
-    "english": "My dad is a teacher; he really likes his job.\nHe works at a restaurant, and he almost always gets home around ten at night every day."
+    "chinese": "我爸爸是老師，他很喜歡他的工作。",
+    "pinyin": "Wǒ bàba shì lǎoshī, tā hěn xǐhuān tā de gōngzuò.",
+    "english": "My dad is a teacher; he really likes his job."
+  },
+  "B1L12-1-01-E02": {
+    "chinese": "他在餐廳工作，每天差不多都晚上十點回家。",
+    "pinyin": "Tā zài cāntīng gōngzuò, měitiān chàbùduō dōu wǎnshàng shí diǎn huí jiā.",
+    "english": "He works at a restaurant, and he almost always gets home around ten at night every day."
   },
   "B1L12-1-02": {
     "chinese": "A:今天天氣很好，你怎麼沒出去？ B:今天我有很多功課，不能出去玩。",
@@ -2004,6 +2929,11 @@
     "pinyin": "Wǒ juéde dāng jìzhě bù róngyì, zhōumò chángcháng bù néng xiūxí.",
     "english": "I think being a reporter is not easy; often I can't rest on weekends."
   },
+  "B1L12-1-08": {
+    "chinese": "元真想在銀行工作。",
+    "pinyin": "Yuánzhēn xiǎng zài yínháng gōngzuò.",
+    "english": "Yuanzhen wants to work at a bank."
+  },
   "B1L12-1-09": {
     "chinese": "哥哥畢業了，下個月要去銀行工作。",
     "pinyin": "Gēge bìyè le, xià ge yuè yào qù yínháng gōngzuò.",
@@ -2030,9 +2960,19 @@
     "english": "In Taiwan, many young people like to be the boss of a coffee shop."
   },
   "B1L12-1-14": {
-    "chinese": "這件事情，他已經告訴大家了。\n我今天做了很多事，現在累了，需要休息了。",
-    "pinyin": "Zhè jiàn shìqíng, tā yǐjīng gàosu dàjiā le.\nWǒ jīntiān zuò le hěn duō shì, xiànzài lèi le, xūyào xiūxí le.",
-    "english": "This matter, he has already told everyone.\nToday I did many things; now I am tired and need to rest."
+    "chinese": "這件事情，他已經告訴大家了。",
+    "pinyin": "Zhè jiàn shìqíng, tā yǐjīng gàosu dàjiā le.",
+    "english": "This matter, he has already told everyone."
+  },
+  "B1L12-1-14-E02": {
+    "chinese": "我今天做了很多事，現在累了，需要休息了。",
+    "pinyin": "Wǒ jīntiān zuò le hěn duō shì, xiànzài lèi le, xūyào xiūxí le.",
+    "english": "Today I did many things; now I am tired and need to rest."
+  },
+  "B1L12-1-15": {
+    "chinese": "我每天都準時到公司。",
+    "pinyin": "Wǒ měi tiān dōu zhǔnshí dào gōngsī.",
+    "english": "I get to the office on time every day."
   },
   "B1L12-1-16": {
     "chinese": "我們八點半開始上班，我每天都準時到公司。",
@@ -2081,7 +3021,7 @@
   },
   "B1L12-2-08": {
     "chinese": "A:這些點心夠不夠？ B:夠了，夠了，我們已經吃過午飯了。",
-    "pinyin": "A: Zhèxiē diǎnxin gòu bu gòu? B: Gòu le, gòu le, wǒmen yǐjīng chī guo wǔfàn le.",
+    "pinyin": "A: Zhèxiē diǎnxīn gòu bu gòu? B: Gòu le, gòu le, wǒmen yǐjīng chī guo wǔfàn le.",
     "english": "A: Are these snacks enough? B: Enough, enough; we have already eaten lunch."
   },
   "B1L12-2-09": {
@@ -2116,13 +3056,18 @@
   },
   "B1L12-3-03": {
     "chinese": "我父親文章寫得很好，而且他的字也很漂亮。",
-    "pinyin": "Wǒ fùqīn wénzhāng xiě de hěn hǎo, érqiě tā de zì yě hěn piàoliang.",
+    "pinyin": "Wǒ fùqīn wénzhāng xiě de hěn hǎo, érqiě tā de zì yě hěn piàoliàng.",
     "english": "My father writes articles very well, and moreover his handwriting is also very beautiful."
   },
   "B1L12-3-04": {
-    "chinese": "我的母親常對我說：「你要多看書，少玩手機。」",
-    "pinyin": "Wǒ de mǔqīn cháng duì wǒ shuō: “Nǐ yào duō kàn shū, shǎo wán shǒujī.”",
-    "english": "My mother often says to me: 'You should read more books and play less on your phone.'"
+    "chinese": "我母親常對我說：「你要多看書，少玩手機。」",
+    "pinyin": "Wǒ mǔqīn cháng duì wǒ shuō: “Nǐ yào duō kàn shū, shǎo wán shǒujī.”",
+    "english": "My mother often tells me, 'Read more books and play on your phone less.'"
+  },
+  "B1L12-3-05": {
+    "chinese": "李先生有三個孩子，一個兒子，兩個女兒。",
+    "pinyin": "Lǐ xiānshēng yǒu sān ge háizi, yí ge érzi, liǎng ge nǚ'ér.",
+    "english": "Mr. Li has three children: one son and two daughters."
   },
   "B1L12-3-06": {
     "chinese": "李先生有三個孩子，一個兒子，兩個女兒。",
@@ -2144,10 +3089,20 @@
     "pinyin": "Zhè jiàn shìqíng tā zìjǐ kěyǐ zuò, bù xūyào wǒmen bāngmáng.",
     "english": "He can do this matter himself; he doesn't need our help."
   },
+  "B1L12-3-10": {
+    "chinese": "結婚以前，他覺得工作最重要。",
+    "pinyin": "Jiéhūn yǐqián, tā juéde gōngzuò zuì zhòngyào.",
+    "english": "Before he got married, he felt that work was the most important thing."
+  },
   "B1L12-3-11": {
     "chinese": "結婚以前，他覺得工作最重要，現在他覺得家人最重要。",
     "pinyin": "Jiéhūn yǐqián, tā juéde gōngzuò zuì zhòngyào, xiànzài tā juéde jiārén zuì zhòngyào.",
     "english": "Before getting married, he felt work was most important; now he feels family is most important."
+  },
+  "B1L12-3-12": {
+    "chinese": "今天辦公室的冷氣不冷，可能冷氣機有問題。",
+    "pinyin": "Jīntiān bàngōngshì de lěngqì bù lěng, kěnéng lěngqìjī yǒu wèntí.",
+    "english": "The air conditioning in the office isn't cold today. There may be a problem with the air conditioner."
   },
   "B1L12-3-13": {
     "chinese": "今天辦公室的冷氣不冷，可能冷氣機有問題。",
@@ -2159,6 +3114,11 @@
     "pinyin": "Zài zhè jiā kāfēitīng, kěyǐ shàngwǎng hái kěyǐ kàn zázhì.",
     "english": "At this café, you can go online and also read magazines."
   },
+  "B1L12-3-15": {
+    "chinese": "工廠裡辛苦的工作沒有人要做。",
+    "pinyin": "Gōngchǎng lǐ xīnkǔ de gōngzuò méiyǒu rén yào zuò.",
+    "english": "No one wants to do the hard jobs in factories."
+  },
   "B1L12-3-16": {
     "chinese": "聽說這家工廠的工人都很辛苦，可是老闆給的錢不多。",
     "pinyin": "Tīngshuō zhè jiā gōngchǎng de gōngrén dōu hěn xīnkǔ, kěshì lǎobǎn gěi de qián bù duō.",
@@ -2166,13 +3126,28 @@
   },
   "B1L13-1-01": {
     "chinese": "喂，請問王宜文小姐在嗎？",
-    "pinyin": "Wèi, qǐngwèn Wáng Yíwén xiǎojiě zài ma?",
+    "pinyin": "Wéi, qǐngwèn Wáng Yíwén xiǎojiě zài ma?",
     "english": "Hello, may I ask, is Miss Wang Yiwen there?"
+  },
+  "B1L13-1-02": {
+    "chinese": "半個小時以前我寄了一封電子郵件給你。",
+    "pinyin": "Bàn ge xiǎoshí yǐqián wǒ jì le yì fēng diànzǐ yóujiàn gěi nǐ.",
+    "english": "I sent you an email half an hour ago."
+  },
+  "B1L13-1-03": {
+    "chinese": "半個小時以前我寄了一封電子郵件給你。",
+    "pinyin": "Bàn ge xiǎoshí yǐqián wǒ jì le yì fēng diànzǐ yóujiàn gěi nǐ.",
+    "english": "I sent you an email half an hour ago."
   },
   "B1L13-1-04": {
     "chinese": "我剛剛在學校附近看到中明。",
     "pinyin": "Wǒ gānggāng zài xuéxiào fùjìn kàndào Zhōngmíng.",
     "english": "I just now saw Zhongming near the school."
+  },
+  "B1L13-1-05": {
+    "chinese": "早上九點在博物館門口見。",
+    "pinyin": "Zǎoshang jiǔ diǎn zài bówùguǎn ménkǒu jiàn.",
+    "english": "See you at the museum entrance at nine in the morning."
   },
   "B1L13-1-06": {
     "chinese": "這是博物館的網址，你可以先看看。",
@@ -2199,10 +3174,20 @@
     "pinyin": "Nǐ zhīdào tā jiā de dìzhǐ ma?",
     "english": "Do you know his home address?"
   },
+  "B1L13-1-11": {
+    "chinese": "你往前走，就可以看到那家店了。",
+    "pinyin": "Nǐ wǎng qián zǒu, jiù kěyǐ kàndào nà jiā diàn le.",
+    "english": "Walk straight ahead and you will see that shop."
+  },
   "B1L13-1-12": {
     "chinese": "我往右看，看到了一間很漂亮的房子。",
-    "pinyin": "Wǒ wǎng yòu kàn, kàndào le yì jiān hěn piàoliang de fángzi.",
+    "pinyin": "Wǒ wǎng yòu kàn, kàndào le yì jiān hěn piàoliàng de fángzi.",
     "english": "I looked to the right and saw a very beautiful house."
+  },
+  "B1L13-1-13": {
+    "chinese": "郵局在你的左邊。",
+    "pinyin": "Yóujú zài nǐ de zuǒbiān.",
+    "english": "The post office is on your left."
   },
   "B1L13-1-14": {
     "chinese": "你先往左轉，再往右轉，就到那家餐廳了。",
@@ -2251,7 +3236,7 @@
   },
   "B1L13-2-04": {
     "chinese": "他今天給我介紹了一個新朋友。",
-    "pinyin": "Tā jīntiān gěi wǒ jièshào le yí ge xīn péngyou.",
+    "pinyin": "Tā jīntiān gěi wǒ jièshào le yí ge xīn péngyǒu.",
     "english": "Today he introduced a new friend to me."
   },
   "B1L13-2-05": {
@@ -2289,14 +3274,19 @@
     "pinyin": "Wǒ wèn le tā yí ge wèntí, tā mǎshàng jiù huídá le.",
     "english": "I asked him a question, and he answered immediately."
   },
+  "B1L13-2-12": {
+    "chinese": "我知道你非常喜歡歷史。",
+    "pinyin": "Wǒ zhīdào nǐ fēicháng xǐhuān lìshǐ.",
+    "english": "I know you like history very much."
+  },
   "B1L13-2-13": {
     "chinese": "我看過很多有趣的歷史故事。",
-    "pinyin": "Wǒ kàn guo hěn duō yǒuqù de lìshǐ gùshi.",
+    "pinyin": "Wǒ kàn guo hěn duō yǒuqù de lìshǐ gùshì.",
     "english": "I have read many interesting historical stories."
   },
   "B1L13-3-01": {
     "chinese": "請你先算一算，然後告訴我這裡一共有多少人。",
-    "pinyin": "Qǐng nǐ xiān suàn yi suàn, ránhòu gàosu wǒ zhèlǐ yígòng yǒu duōshao rén.",
+    "pinyin": "Qǐng nǐ xiān suàn yi suàn, ránhòu gàosu wǒ zhèlǐ yígòng yǒu duōshǎo rén.",
     "english": "Please calculate first, then tell me how many people there are here in total."
   },
   "B1L13-3-02": {
@@ -2306,7 +3296,7 @@
   },
   "B1L13-3-03": {
     "chinese": "語言和科學我都很喜歡。",
-    "pinyin": "Yǔyán hé kēxué wǒ dōu hěn xǐhuan.",
+    "pinyin": "Yǔyán hé kēxué wǒ dōu hěn xǐhuān.",
     "english": "I like both language and science."
   },
   "B1L13-3-04": {
@@ -2329,6 +3319,16 @@
     "pinyin": "Wǒmen yào guò mǎlù, dào duìmiàn qù zuò gōngchē.",
     "english": "We need to cross the road to go to the opposite side to take the bus."
   },
+  "B1L13-3-08": {
+    "chinese": "你往前走，過第二個十字路口，就到了。",
+    "pinyin": "Nǐ wǎng qián zǒu, guò dì èr ge shízì lùkǒu, jiù dào le.",
+    "english": "Go straight ahead, pass the second intersection, and you'll be there."
+  },
+  "B1L13-3-09": {
+    "chinese": "你往前走，過第二個十字路口，就到了。",
+    "pinyin": "Nǐ wǎng qián zǒu, guò dì èr ge shízì lùkǒu, jiù dào le.",
+    "english": "Go straight ahead, pass the second intersection, and you'll be there."
+  },
   "B1L13-3-10": {
     "chinese": "你往前走，過第二個十字路口，就到了。",
     "pinyin": "Nǐ wǎng qián zǒu, guò dì èr ge shízì lùkǒu, jiù dào le.",
@@ -2341,12 +3341,12 @@
   },
   "B1L13-3-12": {
     "chinese": "世界很大，沒去過的地方我都想去。",
-    "pinyin": "Shìjiè hěn dà, méi qù guo de dìfang wǒ dōu xiǎng qù.",
+    "pinyin": "Shìjiè hěn dà, méi qù guo de dìfāng wǒ dōu xiǎng qù.",
     "english": "The world is big; I want to go to all the places I haven't been to."
   },
   "B1L13-3-13": {
     "chinese": "我在台灣的生活不錯，很喜歡這裡，也有很多好朋友。",
-    "pinyin": "Wǒ zài Táiwān de shēnghuó búcuò, hěn xǐhuan zhèlǐ, yě yǒu hěn duō hǎo péngyou.",
+    "pinyin": "Wǒ zài Táiwān de shēnghuó búcuò, hěn xǐhuān zhèlǐ, yě yǒu hěn duō hǎo péngyǒu.",
     "english": "My life in Taiwan is good; I like it here a lot, and I also have many good friends."
   },
   "B1L13-3-14": {
@@ -2356,7 +3356,7 @@
   },
   "B1L13-3-15": {
     "chinese": "你知道現在世界上有多少人嗎？",
-    "pinyin": "Nǐ zhīdào xiànzài shìjiè shàng yǒu duōshao rén ma?",
+    "pinyin": "Nǐ zhīdào xiànzài shìjiè shàng yǒu duōshǎo rén ma?",
     "english": "Do you know how many people there are in the world now?"
   },
   "B1L14-1-01": {
@@ -2370,9 +3370,9 @@
     "english": "After coming to Taiwan, I have many activities every weekend and feel very happy."
   },
   "B1L14-1-03": {
-    "chinese": "我已經在台北住了三十年了。",
-    "pinyin": "Wǒ yǐjīng zài Táiběi zhù le sānshí nián le.",
-    "english": "I have already lived in Taipei for thirty years."
+    "chinese": "我已經在台灣住了三十年了。",
+    "pinyin": "Wǒ yǐjīng zài Táiwān zhù le sānshí nián le.",
+    "english": "I have already lived in Taiwan for thirty years."
   },
   "B1L14-1-04": {
     "chinese": "你參加過什麼有趣的新年活動？",
@@ -2386,18 +3386,33 @@
   },
   "B1L14-1-06": {
     "chinese": "明天是老師的生日，我們要送他一個大蛋糕，給他過生日。",
-    "pinyin": "Míngtiān shì lǎoshī de shēngrì, wǒmen yào sòng tā yí gè dà dàngāo, gěi tā guò shēngrì.",
+    "pinyin": "Míngtiān shì lǎoshī de shēngrì, wǒmen yào sòng tā yí ge dà dàngāo, gěi tā guò shēngrì.",
     "english": "Tomorrow is the teacher's birthday, we will give him a big cake to celebrate his birthday."
   },
   "B1L14-1-07": {
     "chinese": "我買了三個麵包，吃了兩個了，最後一個明天再吃。",
-    "pinyin": "Wǒ mǎi le sān gè miànbāo, chī le liǎng gè le, zuìhòu yí gè míngtiān zài chī.",
+    "pinyin": "Wǒ mǎi le sān ge miànbāo, chī le liǎng ge le, zuìhòu yí ge míngtiān zài chī.",
     "english": "I bought three breads, I have eaten two, I will eat the last one tomorrow."
+  },
+  "B1L14-1-08": {
+    "chinese": "台北是一個又熱鬧又方便的城市。",
+    "pinyin": "Táiběi shì yí ge yòu rènao yòu fāngbiàn de chéngshì.",
+    "english": "Taipei is a lively and convenient city."
   },
   "B1L14-1-09": {
     "chinese": "明天晚上學校有一個新年晚會，你會去參加嗎？",
-    "pinyin": "Míngtiān wǎnshang xuéxiào yǒu yí gè xīnnián wǎnhuì, nǐ huì qù cānjiā ma?",
+    "pinyin": "Míngtiān wǎnshang xuéxiào yǒu yí ge xīnnián wǎnhuì, nǐ huì qù cānjiā ma?",
     "english": "Tomorrow evening the school has a New Year evening event, will you go to participate?"
+  },
+  "B1L14-1-10": {
+    "chinese": "這個週末有一場演唱會。",
+    "pinyin": "Zhè ge zhōumò yǒu yì chǎng yǎnchànghuì.",
+    "english": "There is a concert this weekend."
+  },
+  "B1L14-1-11": {
+    "chinese": "他要在跨年晚會上演唱。",
+    "pinyin": "Tā yào zài kuànián wǎnhuì shàng yǎnchàng.",
+    "english": "He is going to sing at the New Year's Eve show."
   },
   "B1L14-1-12": {
     "chinese": "這個週末有一場演唱會，你要不要跟我一起去看？",
@@ -2410,9 +3425,9 @@
     "english": "The performances at tonight's party were all really good."
   },
   "B1L14-1-14": {
-    "chinese": "每天早上公園裡都有很多人在運動，非常熱鬧。",
-    "pinyin": "Měitiān zǎoshang gōngyuán lǐ dōu yǒu hěn duō rén zài yùndòng, fēicháng rènao.",
-    "english": "Every morning in the park there are many people exercising, it is very lively."
+    "chinese": "每天早上這裡都有很多人在運動，非常熱鬧。",
+    "pinyin": "Měitiān zǎoshang zhèlǐ dōu yǒu hěn duō rén zài yùndòng, fēicháng rènao.",
+    "english": "Every morning there are lots of people exercising here. It's very lively."
   },
   "B1L14-1-15": {
     "chinese": "他的表演很有意思，我們大家看得很開心。",
@@ -2421,12 +3436,12 @@
   },
   "B1L14-1-16": {
     "chinese": "我站了兩個小時了，好累！",
-    "pinyin": "Wǒ zhàn le liǎng gè xiǎoshí le, hǎo lèi!",
+    "pinyin": "Wǒ zhàn le liǎng ge xiǎoshí le, hǎo lèi!",
     "english": "I have been standing for two hours, so tired!"
   },
   "B1L14-1-17": {
     "chinese": "我已經坐了四、五個小時了，想出去走走！",
-    "pinyin": "Wǒ yǐjīng zuò le sì, wǔ gè xiǎoshí le, xiǎng chūqù zǒuzou!",
+    "pinyin": "Wǒ yǐjīng zuò le sì, wǔ ge xiǎoshí le, xiǎng chūqù zǒuzou!",
     "english": "I have already been sitting for four or five hours, I want to go out and walk around!"
   },
   "B1L14-1-18": {
@@ -2449,9 +3464,14 @@
     "pinyin": "Nǐ kàn shū kàn le duōjiǔ le? Bú lèi ma?",
     "english": "How long have you been reading? Aren't you tired?"
   },
+  "B1L14-1-22": {
+    "chinese": "我家在台北101大樓附近。",
+    "pinyin": "Wǒ jiā zài Táiběi 101 dàlóu fùjìn.",
+    "english": "My home is near the Taipei 101 building."
+  },
   "B1L14-1-23": {
     "chinese": "台北是一個又熱鬧又方便的城市。",
-    "pinyin": "Táiběi shì yí gè yòu rènao yòu fāngbiàn de chéngshì.",
+    "pinyin": "Táiběi shì yí ge yòu rènao yòu fāngbiàn de chéngshì.",
     "english": "Taipei is a city that is both lively and convenient."
   },
   "B1L14-2-01": {
@@ -2468,6 +3488,11 @@
     "chinese": "我們往前走，很快就到公園了。",
     "pinyin": "Wǒmen wǎng qián zǒu, hěn kuài jiù dào gōngyuán le.",
     "english": "We walk forward, and we will soon arrive at the park."
+  },
+  "B1L14-2-04": {
+    "chinese": "妳家前面的公園有很多花跟樹。",
+    "pinyin": "Nǐ jiā qiánmiàn de gōngyuán yǒu hěn duō huā gēn shù.",
+    "english": "There are a lot of flowers and trees in the park in front of your home."
   },
   "B1L14-2-05": {
     "chinese": "這個公園裡有幾棵又高又大的樹。",
@@ -2486,7 +3511,7 @@
   },
   "B1L14-2-08": {
     "chinese": "如果你不想吃飯，可以只吃幾個餃子。",
-    "pinyin": "Rúguǒ nǐ bù xiǎng chī fàn, kěyǐ zhǐ chī jǐ gè jiǎozi.",
+    "pinyin": "Rúguǒ nǐ bù xiǎng chī fàn, kěyǐ zhǐ chī jǐ ge jiǎozi.",
     "english": "If you don't want to eat rice, you can just eat a few dumplings."
   },
   "B1L14-2-09": {
@@ -2521,17 +3546,17 @@
   },
   "B1L14-2-15": {
     "chinese": "帶這麼重的東西，走了兩個小時，我覺得很累。",
-    "pinyin": "Dài zhème zhòng de dōngxī, zǒu le liǎng ge xiǎoshí, wǒ juéde hěn lèi.",
+    "pinyin": "Dài zhème zhòng de dōngxi, zǒu le liǎng ge xiǎoshí, wǒ juéde hěn lèi.",
     "english": "Carrying such heavy things and walking for two hours, I feel very tired."
   },
   "B1L14-2-16": {
     "chinese": "你手裡拿的東西是什麼？",
-    "pinyin": "Nǐ shǒu lǐ ná de dōngxī shì shénme?",
+    "pinyin": "Nǐ shǒu lǐ ná de dōngxi shì shénme?",
     "english": "What is the thing you are holding in your hand?"
   },
   "B1L14-2-17": {
     "chinese": "我們上禮拜到山上去看日出了，好漂亮！",
-    "pinyin": "Wǒmen shàng lǐbài dào shān shàng qù kàn rìchū le, hǎo piàoliang!",
+    "pinyin": "Wǒmen shàng lǐbài dào shān shàng qù kàn rìchū le, hǎo piàoliàng!",
     "english": "Last week we went up the mountain to see the sunrise; it was so beautiful!"
   },
   "B1L14-2-18": {
@@ -2551,7 +3576,7 @@
   },
   "B1L14-3-01": {
     "chinese": "來台灣以後，我認識了很多國家的新朋友。",
-    "pinyin": "Lái Táiwān yǐhòu, wǒ rènshi le hěn duō guójiā de xīn péngyǒu.",
+    "pinyin": "Lái Táiwān yǐhòu, wǒ rènshì le hěn duō guójiā de xīn péngyǒu.",
     "english": "After coming to Taiwan, I have met many new friends from many countries."
   },
   "B1L14-3-02": {
@@ -2579,15 +3604,30 @@
     "pinyin": "Tā yīnwèi dǎ lánqiú de shíhòu bù xiǎoxīn, suǒyǐ shǒu shòushāng le.",
     "english": "Because he was not careful when playing basketball, his hand got injured."
   },
+  "B1L15-1-01": {
+    "chinese": "你知道十二生肖嗎？",
+    "pinyin": "Nǐ zhīdào shí'èr shēngxiào ma?",
+    "english": "Do you know the twelve zodiac animals?"
+  },
   "B1L15-1-02": {
     "chinese": "我們今天要學第十五課，老師會給我們介紹十二生肖。",
     "pinyin": "Wǒmen jīntiān yào xué dì shíwǔ kè, lǎoshī huì gěi wǒmen jièshào shí'èr shēngxiào.",
     "english": "Today we are going to study Lesson 15; the teacher will introduce the twelve zodiac signs to us."
   },
+  "B1L15-1-03": {
+    "chinese": "剛才你說的是真的嗎？",
+    "pinyin": "Gāngcái nǐ shuō de shì zhēn de ma?",
+    "english": "Is what you said just now true?"
+  },
   "B1L15-1-04": {
     "chinese": "她很喜歡小動物，想要有一隻小狗。",
     "pinyin": "Tā hěn xǐhuān xiǎo dòngwù, xiǎng yào yǒu yì zhī xiǎo gǒu.",
     "english": "She likes small animals very much and wants to have a little dog."
+  },
+  "B1L15-1-05": {
+    "chinese": "同學們，現在請打開課本。",
+    "pinyin": "Tóngxuémen, xiànzài qǐng dǎkāi kèběn.",
+    "english": "Class, please open your textbooks now."
   },
   "B1L15-1-06": {
     "chinese": "同學們，現在請打開課本，我們看第十五課。",
@@ -2601,8 +3641,13 @@
   },
   "B1L15-1-08": {
     "chinese": "A:對不起，我不小心拿了你的書？ B:原來書在你這裡，我剛才在教室裡找了好久。",
-    "pinyin": "A: Duìbuqǐ, wǒ bù xiǎoxīn ná le nǐ de shū? B: Yuánlái shū zài nǐ zhèlǐ, wǒ gāngcái zài jiàoshì lǐ zhǎo le hǎo jiǔ.",
+    "pinyin": "A: Duìbùqǐ, wǒ bù xiǎoxīn ná le nǐ de shū? B: Yuánlái shū zài nǐ zhèlǐ, wǒ gāngcái zài jiàoshì lǐ zhǎo le hǎo jiǔ.",
     "english": "A: Sorry, I accidentally took your book? B: It turns out the book is here with you; I was looking in the classroom for a long time just now."
+  },
+  "B1L15-1-09": {
+    "chinese": "華人用不一樣的動物代表每一年。",
+    "pinyin": "Huárén yòng bù yíyàng de dòngwù dàibiǎo měi yì nián.",
+    "english": "Chinese people use different animals to represent each year."
   },
   "B1L15-1-10": {
     "chinese": "華人和日本人都有十二生肖，十二生肖的動物也一樣嗎？",
@@ -2610,9 +3655,19 @@
     "english": "Chinese people and Japanese people both have the twelve zodiac signs; are the animals of the twelve zodiac signs also the same?"
   },
   "B1L15-1-11": {
-    "chinese": "華人用十二生肖代表每一年。\n他常常代表學校去參加游泳比賽，所以在學校非常有名。",
-    "pinyin": "Huárén yòng shí'èr shēngxiào dàibiǎo měi yì nián.\nTā chángcháng dàibiǎo xuéxiào qù cānjiā yóuyǒng bǐsài, suǒyǐ zài xuéxiào fēicháng yǒumíng.",
-    "english": "Chinese people use the twelve zodiac signs to represent each year.\nHe often represents the school to participate in swimming competitions, so he is very famous at school."
+    "chinese": "華人用十二生肖代表每一年。",
+    "pinyin": "Huárén yòng shí'èr shēngxiào dàibiǎo měi yì nián.",
+    "english": "Chinese people use the twelve zodiac signs to represent each year."
+  },
+  "B1L15-1-11-E02": {
+    "chinese": "他常常代表學校去參加游泳比賽，所以在學校非常有名。",
+    "pinyin": "Tā chángcháng dàibiǎo xuéxiào qù cānjiā yóuyǒng bǐsài, suǒyǐ zài xuéxiào fēicháng yǒumíng.",
+    "english": "He often represents the school to participate in swimming competitions, so he is very famous at school."
+  },
+  "B1L15-1-12": {
+    "chinese": "越南也有十二生肖。",
+    "pinyin": "Yuènán yě yǒu shí'èr shēngxiào.",
+    "english": "Vietnam also has the twelve zodiac animals."
   },
   "B1L15-1-13": {
     "chinese": "我是2005年七月在越南出生的。",
@@ -2639,10 +3694,35 @@
     "pinyin": "Wǒ bù zhīdào nàge dìfāng zěnme qù, suǒyǐ yīnggāi xiān chácha dìtú.",
     "english": "I don't know how to get to that place, so I should first check the map."
   },
+  "B1L15-1-18": {
+    "chinese": "我記得有羊、馬、兔子，最特別的是龍。",
+    "pinyin": "Wǒ jìde yǒu yáng, mǎ, tùzi, zuì tèbié de shì lóng.",
+    "english": "I remember the goat, the horse and the rabbit. The most special one is the dragon."
+  },
+  "B1L15-1-19": {
+    "chinese": "我記得有羊、馬、兔子，最特別的是龍。",
+    "pinyin": "Wǒ jìde yǒu yáng, mǎ, tùzi, zuì tèbié de shì lóng.",
+    "english": "I remember the goat, the horse and the rabbit. The most special one is the dragon."
+  },
+  "B1L15-1-20": {
+    "chinese": "我記得有羊、馬、兔子，最特別的是龍。",
+    "pinyin": "Wǒ jìde yǒu yáng, mǎ, tùzi, zuì tèbié de shì lóng.",
+    "english": "I remember the goat, the horse and the rabbit. The most special one is the dragon."
+  },
+  "B1L15-1-21": {
+    "chinese": "我記得有羊、馬、兔子，最特別的是龍。",
+    "pinyin": "Wǒ jìde yǒu yáng, mǎ, tùzi, zuì tèbié de shì lóng.",
+    "english": "I remember the goat, the horse and the rabbit. The most special one is the dragon."
+  },
   "B1L15-2-01": {
     "chinese": "他手裡拿著禮物，在學校門口等著女朋友。",
     "pinyin": "Tā shǒu lǐ názhe lǐwù, zài xuéxiào ménkǒu děngzhe nǚpéngyǒu.",
     "english": "He is holding a gift in his hand and is waiting for his girlfriend at the school entrance."
+  },
+  "B1L15-2-02": {
+    "chinese": "這是燈籠。",
+    "pinyin": "Zhè shì dēnglóng.",
+    "english": "This is a lantern."
   },
   "B1L15-2-03": {
     "chinese": "明天我要跟朋友去參加跨年活動，我還沒跟父母講這件事。",
@@ -2656,28 +3736,68 @@
   },
   "B1L15-2-05": {
     "chinese": "我記得去年跟幾個朋友一起打過籃球，真好玩。",
-    "pinyin": "Wǒ jìde qùnián gēn jǐ gè péngyǒu yìqǐ dǎguo lánqiú, zhēn hǎowán.",
+    "pinyin": "Wǒ jìde qùnián gēn jǐ ge péngyǒu yìqǐ dǎguo lánqiú, zhēn hǎowán.",
     "english": "I remember last year I played basketball with a few friends; it was really fun."
+  },
+  "B1L15-2-06": {
+    "chinese": "很多大人帶著小孩去看燈會。",
+    "pinyin": "Hěn duō dàrén dàizhe xiǎohái qù kàn dēnghuì.",
+    "english": "Many adults take their children to see the lantern festival."
   },
   "B1L15-2-07": {
     "chinese": "最近感冒的人很多，大人、小孩都應該多注意身體。",
     "pinyin": "Zuìjìn gǎnmào de rén hěn duō, dàrén, xiǎohái dōu yīnggāi duō zhùyì shēntǐ.",
     "english": "Recently many people have colds; both adults and children should pay more attention to their health."
   },
+  "B1L15-2-08": {
+    "chinese": "這個星期六是元宵節。",
+    "pinyin": "Zhège xīngqíliù shì Yuánxiāojié.",
+    "english": "This Saturday is the Lantern Festival."
+  },
   "B1L15-2-09": {
     "chinese": "元宵節燈會是華人新年的重要活動。",
     "pinyin": "Yuánxiāojié dēnghuì shì Huárén xīnnián de zhòngyào huódòng.",
     "english": "The Lantern Festival Lantern Carnival is an important event for Chinese New Year."
+  },
+  "B1L15-2-10": {
+    "chinese": "燈籠上的小老虎好可愛。",
+    "pinyin": "Dēnglóng shàng de xiǎo lǎohǔ hǎo kě'ài.",
+    "english": "The little tiger on the lantern is so cute."
+  },
+  "B1L15-3-01": {
+    "chinese": "桌子上放著很多張紙。",
+    "pinyin": "Zhuōzi shàng fàngzhe hěn duō zhāng zhǐ.",
+    "english": "There are many sheets of paper on the table."
   },
   "B1L15-3-02": {
     "chinese": "桌子上放著很多張紙，都是弟弟要寫的書法作業。",
     "pinyin": "Zhuōzi shàng fàngzhe hěn duō zhāng zhǐ, dōu shì dìdi yào xiě de shūfǎ zuòyè.",
     "english": "There are many sheets of paper placed on the table; they are all the calligraphy homework that my younger brother needs to write."
   },
+  "B1L15-3-03": {
+    "chinese": "黑板上畫著一條河、一個湖。",
+    "pinyin": "Hēibǎn shàng huàzhe yì tiáo hé, yí ge hú.",
+    "english": "A river and a lake are drawn on the blackboard."
+  },
+  "B1L15-3-04": {
+    "chinese": "黑板上畫著一條河、一個湖。",
+    "pinyin": "Hēibǎn shàng huàzhe yì tiáo hé, yí ge hú.",
+    "english": "A river and a lake are drawn on the blackboard."
+  },
   "B1L15-3-05": {
     "chinese": "黑板上畫著一條河、一個湖，學生們還想畫一些山和房子。",
-    "pinyin": "Hēibǎn shàng huàzhe yì tiáo hé, yí gè hú, xuéshēngmen hái xiǎng huà yìxiē shān hé fángzi.",
+    "pinyin": "Hēibǎn shàng huàzhe yì tiáo hé, yí ge hú, xuéshēngmen hái xiǎng huà yìxiē shān hé fángzi.",
     "english": "On the blackboard, a river and a lake are drawn; the students also want to draw some mountains and houses."
+  },
+  "B1L15-3-06": {
+    "chinese": "如果跟他比賽，我沒有機會贏。",
+    "pinyin": "Rúguǒ gēn tā bǐsài, wǒ méiyǒu jīhuì yíng.",
+    "english": "If I compete against him, I have no chance of winning."
+  },
+  "B1L15-3-07": {
+    "chinese": "如果跟他比賽，我沒有機會贏。",
+    "pinyin": "Rúguǒ gēn tā bǐsài, wǒ méiyǒu jīhuì yíng.",
+    "english": "If I compete against him, I have no chance of winning."
   },
   "B1L15-3-08": {
     "chinese": "他跑得很快，如果跟他比賽，我沒有機會贏，一定會輸。",
@@ -2694,6 +3814,31 @@
     "pinyin": "Wǒ zhǐ cānjiāguo lánqiú bǐsài, qítā yùndòng bǐsài wǒ dōu méiyǒu jīngyàn.",
     "english": "I have only participated in basketball competitions; I have no experience in other sports competitions."
   },
+  "B1L15-3-11": {
+    "chinese": "老鼠贏了，排第一，其他動物排後面。",
+    "pinyin": "Lǎoshǔ yíng le, pái dì yī, qítā dòngwù pái hòumiàn.",
+    "english": "The rat won and came first, and the other animals lined up behind it."
+  },
+  "B1L15-3-12": {
+    "chinese": "我屬蛇，你屬什麼？",
+    "pinyin": "Wǒ shǔ shé, nǐ shǔ shénme?",
+    "english": "I was born in the Year of the Snake. How about you?"
+  },
+  "B1L15-3-13": {
+    "chinese": "這隻猴子很聰明。",
+    "pinyin": "Zhè zhī hóuzi hěn cōngmíng.",
+    "english": "This monkey is very smart."
+  },
+  "B1L15-3-14": {
+    "chinese": "他家有十隻雞。",
+    "pinyin": "Tā jiā yǒu shí zhī jī.",
+    "english": "He has ten chickens at home."
+  },
+  "B1L15-3-15": {
+    "chinese": "第二個到的是牛，最後到的是豬。",
+    "pinyin": "Dì èr ge dào de shì niú, zuìhòu dào de shì zhū.",
+    "english": "The ox arrived second, and the pig arrived last."
+  },
   "B1L15-3-16": {
     "chinese": "我同事說那家店的麵包很好吃，大人、小孩都喜歡，很受歡迎。",
     "pinyin": "Wǒ tóngshì shuō nà jiā diàn de miànbāo hěn hǎochī, dàrén, xiǎohái dōu xǐhuān, hěn shòu huānyíng.",
@@ -2701,18 +3846,28 @@
   },
   "B1L16-1-01": {
     "chinese": "我喜歡去旅行，因為可以認識很多有趣的人。",
-    "pinyin": "Wǒ xǐhuān qù lǚxíng, yīnwèi kěyǐ rènshi hěn duō yǒuqù de rén.",
+    "pinyin": "Wǒ xǐhuān qù lǚxíng, yīnwèi kěyǐ rènshì hěn duō yǒuqù de rén.",
     "english": "I like to travel because I can meet many interesting people."
   },
   "B1L16-1-02": {
     "chinese": "下個月放四天假，我打算帶家人去日本玩。",
-    "pinyin": "Xià gè yuè fàng sì tiān jià, wǒ dǎsuàn dài jiārén qù Rìběn wán.",
+    "pinyin": "Xià ge yuè fàng sì tiān jià, wǒ dǎsuàn dài jiārén qù Rìběn wán.",
     "english": "Next month we have four days off; I plan to take my family to Japan for fun."
   },
   "B1L16-1-03": {
     "chinese": "他的計畫是畢業以後到美國去工作。",
     "pinyin": "Tā de jìhuà shì bìyè yǐhòu dào Měiguó qù gōngzuò.",
     "english": "His plan is to go to the United States to work after graduation."
+  },
+  "B1L16-1-04": {
+    "chinese": "這次旅行怎麼樣？",
+    "pinyin": "Zhè cì lǚxíng zěnmeyàng?",
+    "english": "How was the trip this time?"
+  },
+  "B1L16-1-05": {
+    "chinese": "上次我們吃牛肉麵，這次也吃牛肉麵。",
+    "pinyin": "Shàng cì wǒmen chī niúròumiàn, zhè cì yě chī niúròumiàn.",
+    "english": "Last time we ate beef noodles, and this time we're eating beef noodles again."
   },
   "B1L16-1-06": {
     "chinese": "上次我們吃牛肉麵，這次也吃牛肉麵，下次吃別的吧。",
@@ -2724,20 +3879,45 @@
     "pinyin": "Nà jiā xīn de bǎihuò gōngsī lí zhèlǐ yuǎn ma?",
     "english": "Is that new department store far from here?"
   },
+  "B1L16-1-08": {
+    "chinese": "花蓮在台灣東部。",
+    "pinyin": "Huālián zài Táiwān dōngbù.",
+    "english": "Hualien is in eastern Taiwan."
+  },
+  "B1L16-1-09": {
+    "chinese": "台灣四邊都是海，西邊有中國大陸。",
+    "pinyin": "Táiwān sì biān dōu shì hǎi, xī biān yǒu Zhōngguó Dàlù.",
+    "english": "Taiwan has the sea on all four sides, and Mainland China is to the west."
+  },
   "B1L16-1-10": {
     "chinese": "A:從學校到博物館去，應該往哪個方向走？ B:我看過地圖，應該往南走。",
     "pinyin": "A: Cóng xuéxiào dào bówùguǎn qù, yīnggāi wǎng nǎge fāngxiàng zǒu? B: Wǒ kànguo dìtú, yīnggāi wǎng nán zǒu.",
     "english": "A: From the school to the museum, which direction should we go? B: I've looked at the map; we should go south."
   },
+  "B1L16-1-11": {
+    "chinese": "台灣從北到南有三百八十五公里。",
+    "pinyin": "Táiwān cóng běi dào nán yǒu sānbǎi bāshíwǔ gōnglǐ.",
+    "english": "Taiwan is 385 kilometers from north to south."
+  },
   "B1L16-1-12": {
     "chinese": "放假的時候，很多台灣人喜歡到東部去玩。",
     "pinyin": "Fàngjià de shíhòu, hěn duō Táiwānrén xǐhuān dào dōngbù qù wán.",
-    "english": "During holidays, many Taiwanese people like to go to the eastern part (of Taiwan) for fun."
+    "english": "During holidays, many Taiwanese people like to go to eastern Taiwan for fun."
   },
   "B1L16-1-13": {
     "chinese": "從中部坐車到南部去，差不多要兩個小時。",
-    "pinyin": "Cóng zhōngbù zuò chē dào nánbù qù, chàbuduō yào liǎng gè xiǎoshí.",
+    "pinyin": "Cóng zhōngbù zuò chē dào nánbù qù, chàbùduō yào liǎng ge xiǎoshí.",
     "english": "Taking a bus from the central part to the southern part takes about two hours."
+  },
+  "B1L16-1-14": {
+    "chinese": "我弟弟是小學四年級的學生。",
+    "pinyin": "Wǒ dìdi shì xiǎoxué sì niánjí de xuéshēng.",
+    "english": "My younger brother is a fourth grader in elementary school."
+  },
+  "B1L16-1-15": {
+    "chinese": "我們是中學同學。",
+    "pinyin": "Wǒmen shì zhōngxué tóngxué.",
+    "english": "We were classmates in high school."
   },
   "B1L16-1-16": {
     "chinese": "我們從小學到大學都是同學，也是很好的朋友。",
@@ -2754,10 +3934,25 @@
     "pinyin": "Bàba měitiān zǎoshang yì qǐchuáng jiù kàn bàozhǐ.",
     "english": "Every morning as soon as Dad gets out of bed, he reads the newspaper."
   },
+  "B1L16-1-19": {
+    "chinese": "請給我一份報紙。",
+    "pinyin": "Qǐng gěi wǒ yí fèn bàozhǐ.",
+    "english": "Please give me a newspaper."
+  },
+  "B1L16-1-20": {
+    "chinese": "這幾天可能會下雪。",
+    "pinyin": "Zhè jǐ tiān kěnéng huì xiàxuě.",
+    "english": "It might snow in the next few days."
+  },
   "B1L16-1-21": {
     "chinese": "因為最近常常下雪，所以交通很不方便。",
     "pinyin": "Yīnwèi zuìjìn chángcháng xià xuě, suǒyǐ jiāotōng hěn bù fāngbiàn.",
     "english": "Because it has often been snowing recently, transportation is very inconvenient."
+  },
+  "B1L16-1-22": {
+    "chinese": "我今天本來想去看電影，後來下雨就沒去了。",
+    "pinyin": "Wǒ jīntiān běnlái xiǎng qù kàn diànyǐng, hòulái xià yǔ jiù méi qù le.",
+    "english": "I was originally going to see a movie today, but then it rained, so I didn't go."
   },
   "B1L16-1-23": {
     "chinese": "從昨天晚上到現在，已經下了十個小時的雨了。",
@@ -2766,8 +3961,33 @@
   },
   "B1L16-1-24": {
     "chinese": "我跟朋友這次去英國玩了八天七夜。",
-    "pinyin": "Wǒ gēn péngyou zhè cì qù Yīngguó wán le bā tiān qī yè.",
+    "pinyin": "Wǒ gēn péngyǒu zhè cì qù Yīngguó wán le bā tiān qī yè.",
     "english": "This time I went to England with a friend and played for eight days and seven nights."
+  },
+  "B1L16-1-25": {
+    "chinese": "我覺得太魯閣不錯，有山又有河。",
+    "pinyin": "Wǒ juéde Tàilǔgé búcuò, yǒu shān yòu yǒu hé.",
+    "english": "I think Taroko is nice. It has both mountains and rivers."
+  },
+  "B1L16-1-26": {
+    "chinese": "花蓮在台灣東部。",
+    "pinyin": "Huālián zài Táiwān dōngbù.",
+    "english": "Hualien is in eastern Taiwan."
+  },
+  "B1L16-1-27": {
+    "chinese": "我想去合歡山。",
+    "pinyin": "Wǒ xiǎng qù Héhuān Shān.",
+    "english": "I want to go to Hehuan Mountain."
+  },
+  "B1L16-1-28": {
+    "chinese": "日月潭很有名。",
+    "pinyin": "Rìyuè Tán hěn yǒumíng.",
+    "english": "Sun Moon Lake is very famous."
+  },
+  "B1L16-2-01": {
+    "chinese": "我今天本來想去看電影，後來下雨就沒去了。",
+    "pinyin": "Wǒ jīntiān běnlái xiǎng qù kàn diànyǐng, hòulái xià yǔ jiù méi qù le.",
+    "english": "I was originally going to see a movie today, but then it rained, so I didn't go."
   },
   "B1L16-2-02": {
     "chinese": "我今天本來想去看電影，後來下雨就沒去了。",
@@ -2783,6 +4003,11 @@
     "chinese": "今年的表演比去年的更有意思，我覺得你應該來看。",
     "pinyin": "Jīnnián de biǎoyǎn bǐ qùnián de gèng yǒu yìsi, wǒ juéde nǐ yīnggāi lái kàn.",
     "english": "This year's performance is even more interesting than last year's; I think you should come see it."
+  },
+  "B1L16-2-05": {
+    "chinese": "浴室沒有水。",
+    "pinyin": "Yùshì méiyǒu shuǐ.",
+    "english": "There is no water in the bathroom."
   },
   "B1L16-2-06": {
     "chinese": "捷運站的洗手間外面有很多人在排隊，你要去嗎？",
@@ -2819,15 +4044,60 @@
     "pinyin": "Zhè zhāng zhàopiàn lǐ de rén dōu xiào de hěn kāixīn.",
     "english": "The people in this photo are all smiling very happily."
   },
+  "B1L16-2-13": {
+    "chinese": "高雄好玩嗎？",
+    "pinyin": "Gāoxióng hǎowán ma?",
+    "english": "Is Kaohsiung fun?"
+  },
+  "B1L16-2-14": {
+    "chinese": "下了火車就坐捷運去西子灣了。",
+    "pinyin": "Xià le huǒchē jiù zuò jiéyùn qù Xīzǐwān le.",
+    "english": "I took the MRT to Sizihwan as soon as I got off the train."
+  },
+  "B1L16-2-15": {
+    "chinese": "你應該搭高鐵去，這樣更快。",
+    "pinyin": "Nǐ yīnggāi dā gāotiě qù, zhèyàng gèng kuài.",
+    "english": "You should take the high-speed rail. It's faster that way."
+  },
+  "B1L16-2-16": {
+    "chinese": "搭台灣高鐵到高雄很快。",
+    "pinyin": "Dā Táiwān Gāotiě dào Gāoxióng hěn kuài.",
+    "english": "Taking the Taiwan High Speed Rail to Kaohsiung is fast."
+  },
   "B1L16-3-01": {
     "chinese": "左邊的照片比右邊的好看。",
     "pinyin": "Zuǒbiān de zhàopiàn bǐ yòubiān de hǎokàn.",
     "english": "The photo on the left side is better looking than the one on the right side."
   },
+  "B1L16-3-02": {
+    "chinese": "台灣四邊都是海，西邊有中國大陸。",
+    "pinyin": "Táiwān sì biān dōu shì hǎi, xī biān yǒu Zhōngguó Dàlù.",
+    "english": "Taiwan has the sea on all four sides, and Mainland China is to the west."
+  },
+  "B1L16-3-03": {
+    "chinese": "菲律賓在台灣的南邊。",
+    "pinyin": "Fēilǜbīn zài Táiwān de nánbiān.",
+    "english": "The Philippines is south of Taiwan."
+  },
+  "B1L16-3-04": {
+    "chinese": "台灣不大，比荷蘭小一點。",
+    "pinyin": "Táiwān bú dà, bǐ Hélán xiǎo yìdiǎn.",
+    "english": "Taiwan is not big. It's a little smaller than the Netherlands."
+  },
   "B1L16-3-05": {
     "chinese": "台灣從北到南有三百八十五公里。",
     "pinyin": "Táiwān cóng běi dào nán yǒu sānbǎi bāshíwǔ gōnglǐ.",
     "english": "Taiwan is 385 kilometers from north to south."
+  },
+  "B1L16-3-06": {
+    "chinese": "我家離學校只有五百公尺。",
+    "pinyin": "Wǒ jiā lí xuéxiào zhǐyǒu wǔbǎi gōngchǐ.",
+    "english": "My home is only five hundred meters from school."
+  },
+  "B1L16-3-07": {
+    "chinese": "我哥哥有一百八十公分高。",
+    "pinyin": "Wǒ gēge yǒu yìbǎi bāshí gōngfēn gāo.",
+    "english": "My older brother is 180 centimeters tall."
   },
   "B1L16-3-08": {
     "chinese": "在外國跟在自己國家的生活一定不太一樣。",
@@ -2841,17 +4111,22 @@
   },
   "B1L16-3-10": {
     "chinese": "夜市裡有很多有名的食物，又便宜又好吃。",
-    "pinyin": "Yèshì lǐ yǒu hěn duō yǒumíng de shíwù, yòu piányi yòu hǎochī.",
+    "pinyin": "Yèshì lǐ yǒu hěn duō yǒumíng de shíwù, yòu piányí yòu hǎochī.",
     "english": "There is a lot of famous food in the night market; it's both cheap and delicious."
   },
   "B1L16-3-11": {
     "chinese": "夏天的時候，食物不能在外面放太久。",
-    "pinyin": "Xiàtiān de shíhou, shíwù bù néng zài wàimiàn fàng tài jiǔ.",
+    "pinyin": "Xiàtiān de shíhòu, shíwù bù néng zài wàimiàn fàng tài jiǔ.",
     "english": "In summer, food cannot be left outside for too long."
   },
   "B1L16-3-12": {
     "chinese": "他喜歡玩手機遊戲，差不多每天玩兩個小時。",
-    "pinyin": "Tā xǐhuan wán shǒujī yóuxì, chàbuduō měitiān wán liǎng ge xiǎoshí.",
+    "pinyin": "Tā xǐhuān wán shǒujī yóuxì, chàbùduō měitiān wán liǎng ge xiǎoshí.",
     "english": "He likes to play mobile games, and plays for about two hours almost every day."
+  },
+  "B1L16-3-13": {
+    "chinese": "最有名的食物是小籠包、牛肉麵跟珍珠奶茶。",
+    "pinyin": "Zuì yǒumíng de shíwù shì xiǎolóngbāo, niúròumiàn gēn zhēnzhū nǎichá.",
+    "english": "The most famous foods are soup dumplings, beef noodles, and bubble milk tea."
   }
 }

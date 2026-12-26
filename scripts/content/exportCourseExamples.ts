@@ -24,9 +24,19 @@ const MAX_FINAL_SYLLABLE_SEC = 0.8;
 const MAX_INNER_SYLLABLE_SEC = 2;
 /** The recording says something else than the printed line (checked by transcription): leave on speech. */
 const RECORDING_DIFFERS = new Set(['B1L09-1-01-D01L03']);
-/** What the reading of the page got wrong, as the book has it (the same lines in content/readings/book-1.json). */
-const PAGE_MISREAD: [string, string][] = [['我們晚一起去看', '我們晚上一起去看'], ['xīngqī', 'xīngqí']];
-const asPrinted = (text: string) => PAGE_MISREAD.reduce((line, [wrong, right]) => line.replace(wrong, right), text);
+/**
+ * Where a line differs from what was read off the page: a misreading, as the book has it (the same lines in
+ * content/readings/book-1.json), or a choice the page prints in brackets or after a slash, as the recording says it.
+ */
+const PAGE_FIXES: [string, string][] = [
+  ['我們晚一起去看', '我們晚上一起去看'], ['xīngqī', 'xīngqí'], ['kěài', "kě'ài"],
+  ['學（習）', '學習'], ['学（习）', '学习'], ['xué(xí)', 'xuéxí'],
+  ['有（的）時候', '有的時候'], ['有（的）时候', '有的时候'], ['yǒu (de) shíhou', 'yǒude shíhou'],
+  ['腳踏車／自行車', '腳踏車'], ['脚踏车／自行车', '脚踏车'], ['jiǎotàchē/zìxíngchē', 'jiǎotàchē'],
+  [' (Are you coming?)', ''], ['Guoan', "Guo'an"],
+  ['I treated him with Taiwan tea.', 'I treated him to Taiwanese tea.'], ['The student is very good-looking.', 'That student is very good-looking.'],
+];
+const fixed = (text: string) => PAGE_FIXES.reduce((line, [page, right]) => line.replaceAll(page, right), text.trim());
 const OUTPUT_DIRECTORY = resolve(process.cwd(), 'public/data/course-examples');
 const REPORT_DIRECTORY = resolve(process.cwd(), 'output/course-examples');
 
@@ -254,10 +264,10 @@ function buildContextRecord(
     bookId: location.bookId,
     lessonId: location.lessonId,
     partId: location.partId,
-    traditional: asPrinted(traditional.trim()),
-    ...(simplified?.trim() ? { simplified: simplified.trim() } : {}),
-    pinyin: asPrinted(pinyin.trim()),
-    english: english.trim(),
+    traditional: fixed(traditional),
+    ...(simplified?.trim() ? { simplified: fixed(simplified) } : {}),
+    pinyin: fixed(pinyin),
+    english: fixed(english),
     ...(printedPage ? { printedPage } : {}),
     sourceOcrId,
     provenance: 'textbook-ocr',
@@ -485,10 +495,10 @@ async function main() {
           bookId: location.bookId,
           lessonId: location.lessonId,
           partId: location.partId,
-          traditional: example.traditional!.trim(),
-          ...(example.simplified?.trim() ? { simplified: example.simplified.trim() } : {}),
-          pinyin: example.pinyin!.trim(),
-          english: example.english!.trim(),
+          traditional: fixed(example.traditional!),
+          ...(example.simplified?.trim() ? { simplified: fixed(example.simplified) } : {}),
+          pinyin: fixed(example.pinyin!),
+          english: fixed(example.english!),
           ...(entry.printedPage ? { printedPage: entry.printedPage } : {}),
           sourceOcrId: entry.id,
           provenance: 'textbook-ocr',

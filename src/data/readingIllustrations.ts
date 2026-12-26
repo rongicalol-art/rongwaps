@@ -181,11 +181,11 @@ const READING_ILLUSTRATIONS: Record<string, ReadingIllustration> = {
   },
   'B1L06-R01': {
     url: new URL('../assets/images/readings/b1l06-r01-sport-everyone-v5.webp', import.meta.url).href,
-    alt: 'Yiwen offers a tennis racket to Youmei while Guoan turns toward the seaside court.',
+    alt: 'Yiwen offers a tennis racket to Youmei while Guo’an turns toward the seaside court.',
   },
   'B1L06-R02': {
     url: new URL('../assets/images/readings/b1l06-r02-picking-a-day-to-cycle-v4.webp', import.meta.url).href,
-    alt: 'Guoan holds a bicycle as he invites Zhongming on a ride outside campus.',
+    alt: 'Guo’an holds a bicycle as he invites Zhongming on a ride outside campus.',
   },
   'B1L07-R01': {
     url: new URL('../assets/images/readings/b1l07-r01-planning-hotel-route-v4.webp', import.meta.url).href,
@@ -237,7 +237,7 @@ const READING_ILLUSTRATIONS: Record<string, ReadingIllustration> = {
   },
   'B1L09-R01': {
     url: new URL('../assets/images/readings/b1l09-r01-tricky-sentences-v2.webp', import.meta.url).href,
-    alt: 'Guoan points to a difficult passage in an open workbook as Youmei studies beside him.',
+    alt: 'Guo’an points to a difficult passage in an open workbook as Youmei studies beside him.',
   },
   'B1L09-R02': {
     url: new URL('../assets/images/readings/b1l09-r02-finding-time-to-study-v2.webp', import.meta.url).href,
@@ -249,15 +249,15 @@ const READING_ILLUSTRATIONS: Record<string, ReadingIllustration> = {
   },
   'B1L10-R01': {
     url: new URL('../assets/images/readings/b1l10-r01-looking-after-classmate-v2.webp', import.meta.url).href,
-    alt: 'Yuanzhen tells the teacher that Guoan is sick while the teacher gestures toward a classroom hygiene station.',
+    alt: 'Yuanzhen tells the teacher that Guo’an is sick while the teacher gestures toward a classroom hygiene station.',
   },
   'B1L10-R02': {
     url: new URL('../assets/images/readings/b1l10-r02-reassuring-clinic-visit-v2.webp', import.meta.url).href,
-    alt: 'At a clinic desk, Guoan holds a tissue while the doctor explains a small packet beside a glass of water.',
+    alt: 'At a clinic desk, Guo’an holds a tissue while the doctor explains a small packet beside a glass of water.',
   },
   'B1L10-R03': {
     url: new URL('../assets/images/readings/b1l10-r03-sick-visit-v2.webp', import.meta.url).href,
-    alt: 'Yuanzhen brings Guoan a basket of apples while he rests under a blanket at home, with a notebook nearby.',
+    alt: 'Yuanzhen brings Guo’an a basket of apples while he rests under a blanket at home, with a notebook nearby.',
   },
   'B1L11-R01': {
     url: new URL('../assets/images/readings/b1l11-r01-new-friend-card-v2.webp', import.meta.url).href,
@@ -273,11 +273,11 @@ const READING_ILLUSTRATIONS: Record<string, ReadingIllustration> = {
   },
   'B1L12-R01': {
     url: new URL('../assets/images/readings/b1l12-r01-what-will-we-become-v2.webp', import.meta.url).href,
-    alt: 'Zhongming and Guoan discuss future jobs on a school terrace, with a small career display beyond them.',
+    alt: 'Zhongming and Guo’an discuss future jobs on a school terrace, with a small career display beyond them.',
   },
   'B1L12-R02': {
     url: new URL('../assets/images/readings/b1l12-r02-after-school-bakery-work-v2.webp', import.meta.url).href,
-    alt: 'Guoan carries fresh bread toward a bakery counter while Zhongming stops by with his school bag.',
+    alt: 'Guo’an carries fresh bread toward a bakery counter while Zhongming stops by with his school bag.',
   },
   'B1L12-R03': {
     url: new URL('../assets/images/readings/b1l12-r03-different-kinds-of-work-v2.webp', import.meta.url).href,
@@ -289,7 +289,7 @@ const READING_ILLUSTRATIONS: Record<string, ReadingIllustration> = {
   },
   'B1L13-R02': {
     url: new URL('../assets/images/readings/b1l13-r02-just-in-time-at-the-museum-v2.webp', import.meta.url).href,
-    alt: 'Zhongming arrives at the museum to meet the teacher, Guoan and Jiale, who wait near the entrance.',
+    alt: 'Zhongming arrives at the museum to meet the teacher, Guo’an and Jiale, who wait near the entrance.',
   },
   'B1L13-R03': {
     url: new URL('../assets/images/readings/b1l13-r03-finding-the-exhibition-v3.webp', import.meta.url).href,
@@ -297,7 +297,7 @@ const READING_ILLUSTRATIONS: Record<string, ReadingIllustration> = {
   },
   'B1L14-R01': {
     url: new URL('../assets/images/readings/b1l14-r01-plans-for-a-special-evening-v2.webp', import.meta.url).href,
-    alt: 'Jiale, Yiwen and Guoan ask the teacher about New Year’s Eve plans after class.',
+    alt: 'Jiale, Yiwen and Guo’an ask the teacher about New Year’s Eve plans after class.',
   },
   'B1L14-R02': {
     url: new URL('../assets/images/readings/b1l14-r02-new-years-eve-dinner-v2.webp', import.meta.url).href,
@@ -321,11 +321,11 @@ const READING_ILLUSTRATIONS: Record<string, ReadingIllustration> = {
   },
   'B1L16-R01': {
     url: new URL('../assets/images/readings/b1l16-r01-taiwan-holiday-route-v2.webp', import.meta.url).href,
-    alt: 'Jiale holds up a snowy mountain photo as he and Guoan compare three Taiwan destinations on an unfolded map.',
+    alt: 'Jiale holds up a snowy mountain photo as he and Guo’an compare three Taiwan destinations on an unfolded map.',
   },
   'B1L16-R02': {
     url: new URL('../assets/images/readings/b1l16-r02-look-at-snow-v3.webp', import.meta.url).href,
-    alt: 'Jiale shows Guoan a snowy mountain photo of himself while Guoan holds a coastal photo.',
+    alt: 'Jiale shows Guo’an a snowy mountain photo of himself while Guo’an holds a coastal photo.',
   },
   'B1L16-R03': {
     url: new URL('../assets/images/readings/b1l16-r03-night-market-evening-v2.webp', import.meta.url).href,

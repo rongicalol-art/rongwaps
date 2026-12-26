@@ -67,3 +67,12 @@ test('no card back repeats a sentence, and 盤 "plate of" skips the keyboard (�
   assert.ok(plate.examples.every((example) => !example.chinese.includes('鍵盤')));
   assert.ok(plate.examples.some((example) => example.chinese.includes('盤子')), '盤子 "plate" keeps the meaning, so it stays');
 });
+
+test('every card of a finished book has a sentence of its own right under its word', () => {
+  // The owner's wish of 2026-12-26; Books 3 and 4 follow.
+  const finished = [1, 2];
+  const { shards } = read<GenericContentManifest>('public/data/flashcard-extras/manifest.json');
+  const rows = new Map(shards!.flatMap((shard) => read<{ items: FlashcardExtrasRow[] }>(`public${shard.path}`).items).map((row) => [row.key, row]));
+  const cards = prepareVocabulary(finished.flatMap((book) => read<{ items: unknown[] }>(`public/data/vocabulary/book-${book}.json`).items));
+  assert.deepEqual(cards.filter((card) => rows.get(flashcardExtrasKey(card))?.examples[0]?.rank !== 1).map((card) => `${card.id} ${card.front}`), []);
+});
