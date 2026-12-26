@@ -10,6 +10,12 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-26 — Every flashcard gets a sentence and every book the learner's language, one book at a time
+
+- Chosen: Book 1 now stands where Book 2 does. Its 254 cards without a sentence of their own have one: 197 borrow a line their lesson recorded, 57 are new and use only words taught by then. Everything it says in English is in Indonesian and Vietnamese too, and in both books so are the long explanations ("Full") and the reasons after a lesson test. A test's own lines stay in English, behind its "English" switch. A separable word split in two counts only when both parts stand alone (今天上午學校… is not 上學), and a line printed twice shows once. A book's translations are three files (cards, lessons, tests), so a screen loads no more than it shows, and a word inside a Book 1 grammar sentence is looked up in the learner's language instead of showing its English. Book 3 follows, then Book 4.
+- Reason: owner, 2026-12-26: "all books", and "make examples for each flashcards". Book 1 has five times as many learners as the next book, and most of it was still English. In one piece the translations would be 460 kB on a phone before the first card, and more with every book; the cards of Book 1 are 32.
+- Affects: `content/vocabulary/book-1-examples.json`, `content/audio/vocabulary_example_audio.json`, `content/help/`, `shared/wordForms.ts`, `src/utils/vocabulary/{courseExamples,otherWords}.ts`, `src/utils/helpText.ts`, `src/services/{helpLanguage,contentPacks,packLoader}.ts`, `scripts/content/{exportHelp,exportCourseExamples}.ts`, `tests/content/{flashcardExtrasParity,helpLanguages}.test.ts`.
+
 ### 2026-12-26 — A sentence's pinyin follows the book, and a test holds it there
 
 - Chosen: in every sentence 不 and 一 are written with their tone changes, and a course word reads as on its own card (研究 yánjiù). About 740 of the 3,514 card sentences, 380 dictionary examples and 100 lines in grammar, readings and tests were corrected; 18 sentences had a wrong or missing character. Book 3's were checked against the scan, the words against the Ministry's 重編國語辭典修訂本. Where the book and that dictionary disagree (場 chǎng, 當天 dāngtiān), the book stays. 一 keeps yī in dates, floors, orders and one o'clock.

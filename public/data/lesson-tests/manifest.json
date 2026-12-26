@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "c387c8174b066fae",
+  "version": "44bea79147426971",
   "totalCount": 48,
   "books": [
     {
@@ -14,8 +14,8 @@
       "bookId": 2,
       "count": 16,
       "path": "/data/lesson-tests/book-2.json",
-      "sha256": "a2288441208f5d23a40c1b025f3bfc42b1d4991944e33b765bd6c946bda7c894",
-      "bytes": 1646536
+      "sha256": "112f1f0ab2389b3d844a3e5e5aa4f5effef4f3df0ffb1ab14a27fa13182336b0",
+      "bytes": 1646520
     },
     {
       "bookId": 3,
@@ -149,8 +149,8 @@
       "bookId": 2,
       "lessonId": 2,
       "path": "/data/lesson-tests/book-2/lesson02.json",
-      "sha256": "0c79d02e08f936ac38a6db0bee56c184934c37c9db0ba64da0c573756ea22d67",
-      "bytes": 96035
+      "sha256": "c2d6ac4eeda8e565afbc28cb57de55adf15b7f08b7d8126d2f992be05304c43b",
+      "bytes": 96040
     },
     {
       "bookId": 2,
@@ -191,8 +191,8 @@
       "bookId": 2,
       "lessonId": 8,
       "path": "/data/lesson-tests/book-2/lesson08.json",
-      "sha256": "3f73cb752b7517cbee81a35f24d8cfc3feb13e9d00fa6a1e405f84f9784d25e6",
-      "bytes": 96534
+      "sha256": "4e6a6253b7ed828eb47904a10eb6968c1de6e60a86e4b547c1f0d3919d1cb6f2",
+      "bytes": 96535
     },
     {
       "bookId": 2,
@@ -205,8 +205,8 @@
       "bookId": 2,
       "lessonId": 10,
       "path": "/data/lesson-tests/book-2/lesson10.json",
-      "sha256": "9d9c32eff796e53e8ea3f089a2a1fe46b7073ec4db999a12c9ece282187c725d",
-      "bytes": 108127
+      "sha256": "9ca58e4ae1130b26fff1b8aa8f0dd25d06f8dd29deb8d90bcf0fead1d81dad4a",
+      "bytes": 108119
     },
     {
       "bookId": 2,
@@ -226,8 +226,8 @@
       "bookId": 2,
       "lessonId": 13,
       "path": "/data/lesson-tests/book-2/lesson13.json",
-      "sha256": "ef4d109f8784bb5177232fc3df5f2429fe369d07947a2385eaf0db9832bff516",
-      "bytes": 111282
+      "sha256": "d6b9cb1f7dabe02cac713b52ed69cdcedcd238338ed24bd9c643b1f4207a9b0a",
+      "bytes": 111278
     },
     {
       "bookId": 2,
@@ -247,8 +247,8 @@
       "bookId": 2,
       "lessonId": 16,
       "path": "/data/lesson-tests/book-2/lesson16.json",
-      "sha256": "78300709df176c667fad06e1c1ad51294f0034f1bce2457d7f345fe7776dcdde",
-      "bytes": 109660
+      "sha256": "340e8297d55bf5662ba0a234040fea5b9d463f6bcf68d57882dd35fe8ecff12c",
+      "bytes": 109650
     },
     {
       "bookId": 3,

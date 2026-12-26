@@ -4,6 +4,7 @@ import { useLongPress } from '../../../hooks/useLongPress';
 import { AppIcon } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import { readString, writeString } from '../../../utils/browser/localStorage';
+import { say } from '../../../utils/interfaceText';
 import type { LessonWindowPart } from './useLessonWindowParts';
 
 interface PartTabsProps {
@@ -152,7 +153,7 @@ export function PartTabs({
             className={cn(TAB_CLASS, test.selected ? 'border-brand-primary text-brand-primary-deep' : 'border-transparent text-brand-primary-text hover:text-brand-primary-deep')}
           >
             {test.passed && <AppIcon name="crown" size={16} className="shrink-0 text-feedback-warning" aria-label="Passed" />}
-            <span data-word="Test" className={cn(!test.selected && 'rw-test-tab-shine')}>Test</span>
+            <span data-word={say('Test')} className={cn(!test.selected && 'rw-test-tab-shine')}>Test</span>
           </button>
         )}
       </div>

@@ -11,7 +11,7 @@ import { readJson } from '../acceptance_helpers';
 /** The words of Book 2, Lessons 1-4, as a learner reading in this language has them. */
 function deckIn(language: 'en' | 'id' | 'vi'): Flashcard[] {
   const { items } = readJson<{ items: Array<{ id: string }> }>('public/data/vocabulary/book-2.json');
-  const words: Record<string, string> = language === 'en' ? {} : readJson<{ words: Record<string, string> }>(`public/data/help/${language}/book-2.json`).words;
+  const words: Record<string, string> = language === 'en' ? {} : readJson<{ words: Record<string, string> }>(`public/data/help/${language}/cards-2.json`).words;
   const rows = items.filter(({ id }) => /^B2L0[1-4]-/.test(id));
   translateContent(rows, { word: (id) => words[id], text: () => undefined });
   return prepareVocabulary(rows);
