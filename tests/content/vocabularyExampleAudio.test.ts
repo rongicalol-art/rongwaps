@@ -123,11 +123,11 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
       assert.equal(packedExamples.length, authored.length, `${sourceCardId} has its authored sentences and no more`);
       const packedExample = packedExamples[sourceId === sourceCardId ? 0 : Number(sourceId.slice(-1)) - 1];
       assert.equal(packedExample.chinese, sourceExample.chinese, `${sourceId} is packed in order`);
-      if (!entry.audio && (bookId <= 2 || (bookId === 3 && entry.lessonId <= 5))) {
-        // The book's own recording first; Books 1–2 and Book 3 L1–5 fall back to our studio recording only without one.
-        assert.notEqual(packedExample.audio?.voice, 'book', `${sourceId} has no book clip to pack`);
+      if (entry.audio) {
+        assert.deepEqual(packedExample.audio, entry.audio, `${sourceId} packed audio matches source manifest`);
       } else {
-        assert.deepEqual(packedExample.audio, entry.audio || undefined, `${sourceId} packed audio matches source manifest`);
+        // The book's own recording first; our studio recording only without one. No card sentence is left to the device's voice.
+        assert.equal(packedExample.audio?.voice, 'studio', `${sourceId} has no book clip: it needs a studio recording`);
       }
     }
   }
