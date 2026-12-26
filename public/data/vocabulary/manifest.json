@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "eb1ff85d5e21d571",
-  "generatedAt": "2026-12-26T16:23:27.087Z",
+  "version": "5e2c685b5d09c568",
+  "generatedAt": "2026-12-26T17:04:17.416Z",
   "totalCount": 4067,
   "books": [
     {
@@ -29,8 +29,8 @@
       "bookId": 4,
       "count": 1253,
       "path": "/data/vocabulary/book-4.json",
-      "sha256": "5288e56f3baa3209738166cfe6856516af92373e2fd1f84ec602cf72a06ab500",
-      "bytes": 713387
+      "sha256": "4ed8d2d5f96536bfd5c8f039676773ddc937289e5df30e244a8ec3283cc11768",
+      "bytes": 713480
     }
   ]
 }
