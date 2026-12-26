@@ -24,6 +24,9 @@ const MAX_FINAL_SYLLABLE_SEC = 0.8;
 const MAX_INNER_SYLLABLE_SEC = 2;
 /** The recording says something else than the printed line (checked by transcription): leave on speech. */
 const RECORDING_DIFFERS = new Set(['B1L09-1-01-D01L03']);
+/** What the reading of the page got wrong, as the book has it (the same lines in content/readings/book-1.json). */
+const PAGE_MISREAD: [string, string][] = [['我們晚一起去看', '我們晚上一起去看'], ['xīngqī', 'xīngqí']];
+const asPrinted = (text: string) => PAGE_MISREAD.reduce((line, [wrong, right]) => line.replace(wrong, right), text);
 const OUTPUT_DIRECTORY = resolve(process.cwd(), 'public/data/course-examples');
 const REPORT_DIRECTORY = resolve(process.cwd(), 'output/course-examples');
 
@@ -251,9 +254,9 @@ function buildContextRecord(
     bookId: location.bookId,
     lessonId: location.lessonId,
     partId: location.partId,
-    traditional: traditional.trim(),
+    traditional: asPrinted(traditional.trim()),
     ...(simplified?.trim() ? { simplified: simplified.trim() } : {}),
-    pinyin: pinyin.trim(),
+    pinyin: asPrinted(pinyin.trim()),
     english: english.trim(),
     ...(printedPage ? { printedPage } : {}),
     sourceOcrId,

@@ -21,7 +21,7 @@
    [
     "entire; whole; all; throughout",
     "我在客廳等了他一晚，真累！",
-    "Wǒ zài kètīng děng le tā yī wǎn, zhēn lèi!",
+    "Wǒ zài kètīng děng le tā yì wǎn, zhēn lèi!",
     "I waited for him in the living room all evening, really tired!",
     {
      "voice": "book",
@@ -49,7 +49,7 @@
    [
     "in a short while",
     "週末到花蓮的火車票一下子就賣光了。",
-    "Zhōumò dào Huālián de huǒchēpiào yīxiàzi jiù mài guāng le.",
+    "Zhōumò dào Huālián de huǒchēpiào yíxiàzi jiù mài guāng le.",
     "Weekend train tickets to Hualien sold out in an instant.",
     null,
     null
@@ -59,7 +59,7 @@
    [
     "an era; an age; a generation",
     "我爸爸認為我們這一代做事不夠積極，缺少耐心。",
-    "Wǒ bàba rènwéi wǒmen zhè yī dài zuòshì bù gòu jījí, quēshǎo nàixīn.",
+    "Wǒ bàba rènwéi wǒmen zhè yí dài zuòshì bú gòu jījí, quēshǎo nàixīn.",
     "My dad thinks our generation is not proactive enough in doing things and lacks patience.",
     null,
     null
@@ -82,7 +82,7 @@
    [
     "alone",
     "在那場車禍中，那個孩子失去了父母，家裡只剩下他一個人，大家都很同情他。",
-    "Zài nà chǎng chēhuò zhōng, nàge háizi shīqù le fùmǔ, jiālǐ zhǐ shèng xià tā yī ge rén, dàjiā dōu hěn tóngqíng tā.",
+    "Zài nà chǎng chēhuò zhōng, nàge háizi shīqù le fùmǔ, jiālǐ zhǐ shèng xià tā yí ge rén, dàjiā dōu hěn tóngqíng tā.",
     "In that car accident, that child lost his parents, and he was the only one left in the family; everyone sympathized with him.",
     {
      "voice": "book",
@@ -112,7 +112,7 @@
    [
     "a piece; a chunk",
     "我伯伯在鄉下有一塊土地，可是地點很偏僻，想賣也賣不掉。",
-    "Wǒ bóbo zài xiāngxià yǒu yī kuài tǔdì, kěshì dìdiǎn hěn piānpì, xiǎng mài yě mài bù diào.",
+    "Wǒ bóbo zài xiāngxià yǒu yí kuài tǔdì, kěshì dìdiǎn hěn piānpì, xiǎng mài yě mài bú diào.",
     "My uncle has a piece of land in the countryside, but the location is very remote; even if he wants to sell it, he can't sell it.",
     {
      "voice": "book",
@@ -137,7 +137,7 @@
    [
     "for a short while",
     "這次地震的規模很大，連總統一時也很難掌握各地的災情。",
-    "Zhè cì dìzhèn de guīmó hěn dà, lián zǒngtǒng yīshí yě hěn nán zhǎngwò gèdì de zāiqíng.",
+    "Zhè cì dìzhèn de guīmó hěn dà, lián zǒngtǒng yìshí yě hěn nán zhǎngwò gèdì de zāiqíng.",
     "The scale of this earthquake was very large; even the president had difficulty grasping the disaster situation in various places for a while.",
     {
      "voice": "book",
@@ -162,7 +162,7 @@
    [
     "generally",
     "紀念郵票一般都是以歷史上的大事或重要人物當作主題。",
-    "Jìniàn yóupiào yībān dōu shì yǐ lìshǐ shàng de dàshì huò zhòngyào rénwù dàngzuò zhǔtí.",
+    "Jìniàn yóupiào yìbān dōu shì yǐ lìshǐ shàng de dàshì huò zhòngyào rénwù dàngzuò zhǔtí.",
     "Commemorative stamps generally use major historical events or important figures as their themes.",
     null,
     null
@@ -172,7 +172,7 @@
    [
     "(for) a lifetime",
     "不管追求夢想的路上有多辛苦，都是我們一輩子珍貴的回憶。",
-    "Bùguǎn zhuīqiú mèngxiǎng de lùshang yǒu duō xīnkǔ, dōu shì wǒmen yībèizi zhēnguì de huíyì.",
+    "Bùguǎn zhuīqiú mèngxiǎng de lùshang yǒu duō xīnkǔ, dōu shì wǒmen yíbèizi zhēnguì de huíyì.",
     "No matter how hard the road of pursuing dreams is, it is all precious memories for a lifetime.",
     {
      "voice": "book",
@@ -187,7 +187,7 @@
    [
     "doing while",
     "經理說，我們要一邊說笑話一邊介紹機器的功能，這樣子才賣得好。",
-    "Jīnglǐ shuō, wǒmen yào yībiān shuō xiàohua yībiān jièshào jīqì de gōngnéng, zhèyàngzi cái mài de hǎo.",
+    "Jīnglǐ shuō, wǒmen yào yìbiān shuō xiàohua yìbiān jièshào jīqì de gōngnéng, zhèyàngzi cái mài de hǎo.",
     "The manager said, we need to tell jokes while introducing the machine's functions, this way it will sell well.",
     null,
     null
@@ -195,7 +195,7 @@
    [
     "one side",
     "時間有時能消除煩惱，不能解決的事就暫時放在一邊吧。",
-    "Shíjiān yǒu shí néng xiāochú fánnǎo, bù néng jiějué de shì jiù zànshí fàng zài yìbiān ba.",
+    "Shíjiān yǒu shí néng xiāochú fánnǎo, bù néng jiějué de shì jiù zhànshí fàng zài yìbiān ba.",
     "Time can sometimes eliminate worries; for things that can't be solved, just put them aside for the time being.",
     null,
     null
@@ -205,7 +205,7 @@
    [
     "a burst",
     "那家商店的廣告牌子被一陣強風吹起後，還差一點打到路上的摩托車，真可怕。",
-    "Nà jiā shāngdiàn de guǎnggào páizi bèi yī zhèn qiángfēng chuī qǐ hòu, hái chà yīdiǎn dǎ dào lùshàng de mótuōchē, zhēn kěpà.",
+    "Nà jiā shāngdiàn de guǎnggào páizi bèi yí zhèn qiángfēng chuī qǐ hòu, hái chà yìdiǎn dǎ dào lùshàng de mótuōchē, zhēn kěpà.",
     "After that shop's advertising sign was blown up by a gust of strong wind, it almost hit a motorcycle on the road; it was really scary.",
     null,
     null
@@ -253,7 +253,7 @@
    [
     "(used in negative expressions) (not) the least bit",
     "何先生早就習慣了單身生活，一點都不想結婚。",
-    "Hé xiānsheng zǎo jiù xíguàn le dānshēn shēnghuó, yīdiǎn dōu bù xiǎng jiéhūn.",
+    "Hé xiānsheng zǎo jiù xíguàn le dānshēn shēnghuó, yìdiǎn dōu bù xiǎng jiéhūn.",
     "Mr. He has long been accustomed to single life and doesn't want to get married at all.",
     {
      "voice": "book",
@@ -348,7 +348,7 @@
    [
     "to appear in the news",
     "現代社會資訊很發達，一發生重要事情，立刻就上電視、上報了。",
-    "Xiàndài shèhuì zīxùn hěn fādá, yī fāshēng zhòngyào shìqíng, lìkè jiù shàng diànshì, shàng bào le.",
+    "Xiàndài shèhuì zīxùn hěn fādá, yì fāshēng zhòngyào shìqíng, lìkè jiù shàng diànshì, shàng bào le.",
     "In modern society, information is very developed; as soon as an important event happens, it immediately appears on TV and in the newspapers.",
     null,
     null
@@ -408,7 +408,7 @@
    [
     "office worker",
     "要想成為成功的上班族，一切就得照規矩來。",
-    "Yào xiǎng chéngwéi chénggōng de shàngbānzú, yīqiè jiù děi zhào guīju lái.",
+    "Yào xiǎng chéngwéi chénggōng de shàngbānzú, yíqiè jiù děi zhào guīju lái.",
     "If you want to become a successful office worker, everything must be done according to the rules.",
     null,
     null
@@ -438,7 +438,7 @@
    [
     "upper outer garment",
     "那個明星對穿著很講究，總是花很多時間，研究什麼上衣配什麼長褲才好看。",
-    "Nàge míngxīng duì chuānzhuó hěn jiǎngjiū, zǒngshì huā hěn duō shíjiān, yánjiū shénme shàngyī pèi shénme chángkù cái hǎokàn.",
+    "Nàge míngxīng duì chuānzhuó hěn jiǎngjiù, zǒngshì huā hěn duō shíjiān, yánjiù shénme shàngyī pèi shénme chángkù cái hǎokàn.",
     "That star is very particular about apparel, always spending a lot of time researching what top goes with what pants to look good.",
     {
      "voice": "book",
@@ -478,7 +478,7 @@
    [
     "usually referring to something \"turning up at one's door\"",
     "那家餐廳的服務生很貼心，只要客人一上門，立刻提供面紙給客人擦手。",
-    "Nà jiā cāntīng de fúwùshēng hěn tiēxīn, zhǐyào kèrén yī shàngmén, lìkè tígōng miànzhǐ gěi kèrén cā shǒu.",
+    "Nà jiā cāntīng de fúwùshēng hěn tiēxīn, zhǐyào kèrén yí shàngmén, lìkè tígōng miànzhǐ gěi kèrén cā shǒu.",
     "The waiters at that restaurant are very considerate; as soon as customers come in, they immediately provide tissues for them to wipe their hands.",
     null,
     null
@@ -533,7 +533,7 @@
    [
     "to go on",
     "為了發展工業而不斷開發，這樣下去森林早晚會被破壞光的。",
-    "Wèile fāzhǎn gōngyè ér bùduàn kāifā, zhèyàng xiàqù sēnlín zǎowǎn huì bèi pòhuài guāng de.",
+    "Wèile fāzhǎn gōngyè ér búduàn kāifā, zhèyàng xiàqù sēnlín zǎowǎn huì bèi pòhuài guāng de.",
     "Developing industry by constantly exploiting resources, if this continues, the forests will sooner or later be completely destroyed.",
     null,
     null
@@ -664,7 +664,7 @@
    [
     "incessant",
     "坐火車時，一旁的旅客不停地講電話，吵得我受不了。",
-    "Zuò huǒchē shí, yīpáng de lǚkè bùtíng de jiǎng diànhuà, chǎo de wǒ shòubuliǎo.",
+    "Zuò huǒchē shí, yìpáng de lǚkè bùtíng de jiǎng diànhuà, chǎo de wǒ shòubuliǎo.",
     "When I was on the train, the passenger beside me kept talking on the phone, making such a noise that I couldn't stand it.",
     null,
     null
@@ -699,7 +699,7 @@
    [
     "impolite",
     "別指著別人的鼻子說話，這樣很不客氣。",
-    "Bié zhǐ zhe biérén de bízi shuōhuà, zhèyàng hěn bù kèqi.",
+    "Bié zhǐ zhe biérén de bízi shuōhuà, zhèyàng hěn bú kèqì.",
     "Don't point at other people's noses when you speak; it is very impolite.",
     null,
     null
@@ -737,7 +737,7 @@
    [
     "unfortunately; misfortune; adversity",
     "那個人喝了酒還開車，結果造成嚴重的車禍，害兩個人不幸死了，真可惡！",
-    "Nàge rén hē le jiǔ hái kāichē, jiéguǒ zàochéng yánzhòng de chēhuò, hài liǎng ge rén bùxìng sǐ le, zhēn kěwù!",
+    "Nàge rén hē le jiǔ hái kāichē, jiéguǒ zàochéng yánzhòng de chēhuò, hài liǎng ge rén búxìng sǐ le, zhēn kěwù!",
     "That person drank alcohol and still drove, resulting in a serious car accident that caused two people to die tragically; how detestable!",
     {
      "voice": "book",
@@ -797,7 +797,7 @@
    [
     "to not be considered (as)",
     "我住的地方不算偏僻，但是附近沒有公車站，所以自行車成了我最常利用的交通工具。",
-    "Wǒ zhù de dìfāng bù suàn piānpì, dànshì fùjìn méiyǒu gōngchēzhàn, suǒyǐ zìxíngchē chéng le wǒ zuì cháng lìyòng de jiāotōng gōngjù.",
+    "Wǒ zhù de dìfāng bú suàn piānpì, dànshì fùjìn méiyǒu gōngchēzhàn, suǒyǐ zìxíngchē chéng le wǒ zuì cháng lìyòng de jiāotōng gōngjù.",
     "The place I live is not considered remote, but there is no bus stop nearby, so the bicycle has become the transportation tool I use most often.",
     {
      "voice": "book",
@@ -822,7 +822,7 @@
    [
     "have to",
     "媽媽今天要加班，我得照顧妹妹，不能不早一點兒回家。",
-    "Māma jīntiān yào jiābān, wǒ děi zhàogù mèimei, bùnéngbù zǎo yīdiǎnr huí jiā.",
+    "Māma jīntiān yào jiābān, wǒ děi zhàogù mèimei, bùnéngbù zǎo yìdiǎnr huí jiā.",
     "Mom has to work overtime today, and I have to take care of my little sister, so I cannot but go home a bit earlier.",
     {
      "voice": "book",
@@ -885,7 +885,7 @@
    [
     "not serious",
     "A:你怎麼一直咳嗽？要不要去看醫生？ B:不要緊，我吃過藥了，休息一下就好了。",
-    "A: Nǐ zěnme yīzhí késòu? Yào bùyào qù kàn yīshēng? B: Bù yàojǐn, wǒ chī guò yào le, xiūxi yīxià jiù hǎo le.",
+    "A: Nǐ zěnme yìzhí késòu? Yào búyào qù kàn yīshēng? B: Bú yàojǐn, wǒ chī guò yào le, xiūxi yíxià jiù hǎo le.",
     "A: Why do you keep coughing? Do you want to see a doctor? B: It's not important; I've taken medicine, and I'll be fine after a little rest.",
     null,
     null
@@ -895,7 +895,7 @@
    [
     "to be missing",
     "他非常不愛惜自己的東西，所以東西常不見。",
-    "Tā fēicháng bù àixī zìjǐ de dōngxi, suǒyǐ dōngxi cháng bùjiàn.",
+    "Tā fēicháng bú àixí zìjǐ de dōngxi, suǒyǐ dōngxi cháng bújiàn.",
     "He doesn't cherish his own things at all, so his things often go missing.",
     null,
     null
@@ -953,7 +953,7 @@
    [
     "to be struck by (a bullet, illness etc)",
     "那個病人不知道中了哪一種毒，不僅皮膚變黑，也昏迷好幾天了。",
-    "Nàge bìngrén bù zhīdào zhòng le nǎ yī zhǒng dú, bùjǐn pífū biàn hēi, yě hūnmí hǎo jǐ tiān le.",
+    "Nàge bìngrén bù zhīdào zhòng le nǎ yì zhǒng dú, bùjǐn pífū biàn hēi, yě hūnmí hǎo jǐ tiān le.",
     "That patient doesn't know what kind of poison he was poisoned with; not only has his skin turned black, but he has also been in a coma for several days.",
     null,
     null
@@ -1033,7 +1033,7 @@
    [
     "intermediate level",
     "他很聰明，成績又非常好，因此完成初級班的課程後，學校讓他跳過中級，到高級班學習，一連跳了兩級。",
-    "Tā hěn cōngmíng, chéngjì yòu fēicháng hǎo, yīncǐ wánchéng chūjí bān de kèchéng hòu, xuéxiào ràng tā tiàoguò zhōngjí, dào gāojí bān xuéxí, yīlián tiào le liǎng jí.",
+    "Tā hěn cōngmíng, chéngjī yòu fēicháng hǎo, yīncǐ wánchéng chūjí bān de kèchéng hòu, xuéxiào ràng tā tiàoguò zhōngjí, dào gāojí bān xuéxí, yìlián tiào le liǎng jí.",
     "He is very smart and his grades are also excellent, so after completing the beginner-level class curriculum, the school let him skip the intermediate level and study in the advanced class—he skipped two levels in a row.",
     null,
     null
@@ -1063,7 +1063,7 @@
    [
     "director",
     "前主任一天到晚做研究，連周末也不休息，這樣身體怎麼受得了？",
-    "Qián zhǔrèn yītiāndàowǎn zuò yánjiū, lián zhōumò yě bù xiūxi, zhèyàng shēntǐ zěnme shòudeliǎo?",
+    "Qián zhǔrèn yìtiāndàowǎn zuò yánjiù, lián zhōumò yě bù xiūxi, zhèyàng shēntǐ zěnme shòudeliǎo?",
     "The former director did research all day long, not even resting on weekends; how could his body endure that?",
     null,
     null
@@ -1083,7 +1083,7 @@
    [
     "after; behind",
     "那棟公寓自從三年前的一場大火之後，就不適合居住了。",
-    "Nà dòng gōngyù zìcóng sān nián qián de yī chǎng dàhuǒ zhīhòu, jiù bù shìhé jūzhù le.",
+    "Nà dòng gōngyù zìcóng sān nián qián de yì chǎng dàhuǒ zhīhòu, jiù bú shìhé jūzhù le.",
     "Since a big fire three years ago, that apartment building has not been suitable for residing in.",
     {
      "voice": "book",
@@ -1111,7 +1111,7 @@
    [
     "(used after certain bisyllabic words to form expressions indicating a short period of time, e.g. 彈指之間 (tán zhǐ zhī jiān))",
     "突然之間，三隻狗出現在我們面前。",
-    "Tūrán zhījiān, sān zhī gǒu chūxiàn zài wǒmen miànqián.",
+    "Túrán zhījiān, sān zhī gǒu chūxiàn zài wǒmen miànqián.",
     "All of a sudden, three dogs appeared in front of us.",
     null,
     "tatoeba.org #19634 (CK) & #830482 (Martha)"
@@ -1156,7 +1156,7 @@
    [
     "messy",
     "媽媽不在，晚飯我得自己弄。弟弟把房間弄得又髒又亂，誰也不想進去。",
-    "Māma bù zài, wǎnfàn wǒ děi zìjǐ nòng. Dìdi bǎ fángjiān nòng de yòu zāng yòu luàn, shéi yě bù xiǎng jìnqù.",
+    "Māma bú zài, wǎnfàn wǒ děi zìjǐ nòng. Dìdi bǎ fángjiān nòng de yòu zāng yòu luàn, shéi yě bù xiǎng jìnqù.",
     "Mom isn't home, so I have to make dinner myself. My little brother made the room both dirty and messy; no one wants to go in.",
     null,
     null
@@ -1191,7 +1191,7 @@
    [
     "after the event",
     "有好的投資機會就該好好掌握，不要等到事後才開始後悔。",
-    "Yǒu hǎo de tóuzī jīhuì jiù gāi hǎohǎo zhǎngwò, bùyào děngdào shìhòu cái kāishǐ hòuhuǐ.",
+    "Yǒu hǎo de tóuzī jīhuì jiù gāi hǎohǎo zhǎngwò, búyào děngdào shìhòu cái kāishǐ hòuhuǐ.",
     "When there is a good investment opportunity, you should grasp it well; don't wait until afterwards to start regretting.",
     null,
     null
@@ -1266,7 +1266,7 @@
    [
     "Asia",
     "媽媽替我報名了亞洲鋼琴比賽，她說只要我肯努力，一定會有好成績的。",
-    "Māma tì wǒ bàomíngle Yàzhōu gāngqín bǐsài, tā shuō zhǐyào wǒ kěn nǔlì, yīdìng huì yǒu hǎo chéngjī de.",
+    "Māma tì wǒ bàomíngle Yàzhōu gāngqín bǐsài, tā shuō zhǐyào wǒ kěn nǔlì, yídìng huì yǒu hǎo chéngjī de.",
     "My mother signed me up for the Asian Piano Competition. She said that as long as I am willing to work hard, I will definitely get good results.",
     {
      "voice": "book",
@@ -1339,7 +1339,7 @@
    [
     "people, the people",
     "對人民來說，最大的不幸就是國家機構腐敗。",
-    "Duì rénmín lái shuō, zuìdà de bùxìng jiùshì guójiā jīgòu fǔbài.",
+    "Duì rénmín lái shuō, zuìdà de búxìng jiùshì guójiā jīgòu fǔbài.",
     "For the people, the greatest misfortune is corruption in national institutions.",
     null,
     null
@@ -1349,7 +1349,7 @@
    [
     "character",
     "那位畫家的作品十分生動，畫裡的人物好像真的能從畫裡走出來一樣。",
-    "Nà wèi huàjiā de zuòpǐn shífēn shēngdòng, huà lǐ de rénwù hǎoxiàng zhēn de néng cóng huà lǐ zǒu chūlái yīyàng.",
+    "Nà wèi huàjiā de zuòpǐn shífēn shēngdòng, huà lǐ de rénwù hǎoxiàng zhēn de néng cóng huà lǐ zǒu chūlái yíyàng.",
     "That painter's works are extremely vivid; the figures in the paintings seem as if they could really walk out of the paintings.",
     {
      "voice": "book",
@@ -1427,7 +1427,7 @@
    [
     "when?; at what time?",
     "我新學的舞蹈很複雜，常忘了什麼時候前進或後退。",
-    "Wǒ xīn xué de wǔdǎo hěn fùzá, cháng wàng le shénme shíhou qiánjìn huò hòutuì.",
+    "Wǒ xīn xué de wǔdào hěn fùzá, cháng wàng le shénme shíhou qiánjìn huò hòutuì.",
     "The dance I'm newly learning is very complicated; I often forget when to move forward or backward.",
     null,
     null
@@ -1472,7 +1472,7 @@
    [
     "introduction",
     "透過教授的介紹，我一畢業就順利地找到了滿意的工作。",
-    "Tòuguò jiàoshòu de jièshào, wǒ yī bìyè jiù shùnlì de zhǎodào le mǎnyì de gōngzuò.",
+    "Tòuguò jiàoshòu de jièshào, wǒ yí bìyè jiù shùnlì de zhǎodào le mǎnyì de gōngzuò.",
     "Through the professor's introduction, I smoothly found a satisfactory job as soon as I graduated.",
     {
      "voice": "book",
@@ -1487,7 +1487,7 @@
    [
     "still; yet",
     "我奶奶八十歲了，走起路來腳步仍像年輕人一樣。",
-    "Wǒ nǎinai bāshí suì le, zǒu qǐ lù lái jiǎobù réng xiàng niánqīngrén yīyàng.",
+    "Wǒ nǎinai bāshí suì le, zǒu qǐ lù lái jiǎobù réng xiàng niánqīngrén yíyàng.",
     "My grandmother is eighty years old, but when she walks, her footsteps are still like those of a young person.",
     null,
     null
@@ -1602,7 +1602,7 @@
    [
     "to stop doing sth for a period of time",
     "我叔叔總是說工作很累想休息，可是休了假之後又覺得無聊。",
-    "Wǒ shūshu zǒngshì shuō gōngzuò hěn lèi xiǎng xiūxi, kěshì xiū le jià zhīhòu yòu juéde wúliáo.",
+    "Wǒ shúshu zǒngshì shuō gōngzuò hěn lèi xiǎng xiūxi, kěshì xiū le jià zhīhòu yòu juéde wúliáo.",
     "My uncle always says work is tiring and he wants to rest, but after taking a vacation, he feels bored again.",
     null,
     null
@@ -1642,7 +1642,7 @@
    [
     "father's older brother",
     "我伯伯在鄉下有一塊土地，可是地點很偏僻，想賣也賣不掉。",
-    "Wǒ bóbo zài xiāngxià yǒu yī kuài tǔdì, kěshì dìdiǎn hěn piānpì, xiǎng mài yě mài bù diào.",
+    "Wǒ bóbo zài xiāngxià yǒu yí kuài tǔdì, kěshì dìdiǎn hěn piānpì, xiǎng mài yě mài bú diào.",
     "My uncle has a piece of land in the countryside, but the location is very remote; even if he wants to sell it, he can't sell it.",
     {
      "voice": "book",
@@ -1735,7 +1735,7 @@
    [
     "work (of art)",
     "那位畫家的作品十分生動，畫裡的人物好像真的能從畫裡走出來一樣。",
-    "Nà wèi huàjiā de zuòpǐn shífēn shēngdòng, huà lǐ de rénwù hǎoxiàng zhēn de néng cóng huà lǐ zǒu chūlái yīyàng.",
+    "Nà wèi huàjiā de zuòpǐn shífēn shēngdòng, huà lǐ de rénwù hǎoxiàng zhēn de néng cóng huà lǐ zǒu chūlái yíyàng.",
     "That painter's works are extremely vivid; the figures in the paintings seem as if they could really walk out of the paintings.",
     {
      "voice": "book",
@@ -1750,7 +1750,7 @@
    [
     "composition (student essay)",
     "今天的作業是寫一篇作文，可是我的腦子空空的，一個字也寫不出來。",
-    "Jīntiān de zuòyè shì xiě yī piān zuòwén, kěshì wǒ de nǎozi kōngkōng de, yī gè zì yě xiě bù chūlái.",
+    "Jīntiān de zuòyè shì xiě yì piān zuòwén, kěshì wǒ de nǎozi kōngkōng de, yí gè zì yě xiě bù chūlái.",
     "Today's homework is to write a composition, but my mind is completely empty; I can't write a single word.",
     null,
     null
@@ -1825,7 +1825,7 @@
    [
     "good",
     "購物時，最好要貨比三家，才能買到品質較佳、價格較合理的商品。",
-    "Gòuwù shí, zuìhǎo yào huò bǐ sān jiā, cái néng mǎi dào pǐnzhì jiào jiā, jiàgé jiào hélǐ de shāngpǐn.",
+    "Gòuwù shí, zuìhǎo yào huò bǐ sān jiā, cái néng mǎi dào pǐnzhí jiào jiā, jiàgé jiào hélǐ de shāngpǐn.",
     "When shopping, it is best to compare goods at three stores; only then can you buy products with relatively better quality and relatively more reasonable prices.",
     {
      "voice": "book",
@@ -1940,7 +1940,7 @@
    [
     "to protect",
     "警察的工作主要是保護民眾，讓好人不被傷害。",
-    "Jǐngchá de gōngzuò zhǔyào shì bǎohù mínzhòng, ràng hǎorén bù bèi shānghài.",
+    "Jǐngchá de gōngzuò zhǔyào shì bǎohù mínzhòng, ràng hǎorén bú bèi shānghài.",
     "The police's job is mainly to protect the public, so that good people are not hurt.",
     {
      "voice": "book",
@@ -1978,7 +1978,7 @@
    [
     "letter",
     "我要到郵局去寄信，也要買一些信封。",
-    "Wǒ yào dào yóujú qù jì xìn, yě yào mǎi yīxiē xìnfēng.",
+    "Wǒ yào dào yóujú qù jì xìn, yě yào mǎi yìxiē xìnfēng.",
     "I want to go to the post office to mail a letter, and also buy some envelopes.",
     {
      "voice": "book",
@@ -2033,7 +2033,7 @@
    [
     "personal",
     "一般來說，面試時要準備的相關文件包括個人基本資料、畢業證書等等。",
-    "Yībān lái shuō, miànshì shí yào zhǔnbèi de xiāngguān wénjiàn bāokuò gèrén jīběn zīliào, bìyè zhèngshū děngděng.",
+    "Yìbān lái shuō, miànshì shí yào zhǔnbèi de xiāngguān wénjiàn bāokuò gèrén jīběn zīliào, bìyè zhèngshū děngděng.",
     "Generally speaking, the relevant documents to prepare for an interview include basic personal information, graduation certificate, and so on.",
     {
      "voice": "book",
@@ -2088,7 +2088,7 @@
    [
     "to fall down",
     "那位老先生走著走著，路旁的樹木突然倒了下來，他差一點就受傷了。",
-    "Nà wèi lǎo xiānshēng zǒuzhe zǒuzhe, lù páng de shùmù tūrán dǎo le xiàlái, tā chà yīdiǎn jiù shòushāng le.",
+    "Nà wèi lǎo xiānshēng zǒuzhe zǒuzhe, lù páng de shùmù túrán dǎo le xiàlái, tā chà yìdiǎn jiù shòushāng le.",
     "That elderly gentleman was walking and walking, when suddenly the trees beside the road fell down; he was almost injured.",
     {
      "voice": "book",
@@ -2101,7 +2101,7 @@
    [
     "to fall; to collapse; to lie horizontally",
     "東部山區一連下了好幾天的大雨，有些房子倒了，公路也塌了，造成不少意外。",
-    "Dōngbù shānqū yíliàn xià le hǎo jǐ tiān de dàyǔ, yǒuxiē fángzi dǎo le, gōnglù yě tā le, zàochéng bùshǎo yìwài.",
+    "Dōngbù shānqū yìlián xià le hǎo jǐ tiān de dàyǔ, yǒuxiē fángzi dǎo le, gōnglù yě tā le, zàochéng bùshǎo yìwài.",
     "In the eastern mountain area, it rained heavily for several days in a row; some houses collapsed, and the highway also collapsed, causing many accidents.",
     {
      "voice": "book",
@@ -2116,7 +2116,7 @@
    [
     "to merit; to deserve; to be worth (doing sth)",
     "陸教授在自己的網站上發表有關教學和研究的成果，相當值得參考。",
-    "Lù jiàoshòu zài zìjǐ de wǎngzhàn shàng fābiǎo yǒuguān jiàoxué hé yánjiū de chéngguǒ, xiāngdāng zhídé cānkǎo.",
+    "Lù jiàoshòu zài zìjǐ de wǎngzhàn shàng fābiǎo yǒuguān jiàoxué hé yánjiù de chéngguǒ, xiāngdāng zhídé cānkǎo.",
     "Professor Lu publishes the results of teaching and research on his own website, which are quite worth referring to.",
     {
      "voice": "book",
@@ -2146,7 +2146,7 @@
    [
     "holiday",
     "假日我常跟家人一塊兒去郊區爬山、野餐。",
-    "Jiàrì wǒ cháng gēn jiārén yīkuàir qù jiāoqū páshān, yěcān.",
+    "Jiàrì wǒ cháng gēn jiārén yíkuàir qù jiāoqū páshān, yěcān.",
     "On holidays, I often go hiking and picnicking in the suburbs together with my family.",
     {
      "voice": "book",
@@ -2171,7 +2171,7 @@
    [
     "to put out",
     "那個廚師很有一手，能用一條魚做出五道菜。",
-    "Nàge chúshī hěn yǒu yīshǒu, néng yòng yī tiáo yú zuò chū wǔ dào cài.",
+    "Nàge chúshī hěn yǒu yìshǒu, néng yòng yì tiáo yú zuò chū wǔ dào cài.",
     "That chef is very skilled; he can make five dishes from one fish.",
     null,
     null
@@ -2181,7 +2181,7 @@
    [
     "to accomplish",
     "小馬做事又負責又認真，答應別人的事情也一定會做到，是個很可靠的人。",
-    "Xiǎo Mǎ zuòshì yòu fùzé yòu rènzhēn, dāying biérén de shìqíng yě yīdìng huì zuòdào, shì gè hěn kěkào de rén.",
+    "Xiǎo Mǎ zuòshì yòu fùzé yòu rènzhēn, dāying biérén de shìqíng yě yídìng huì zuòdào, shì gè hěn kěkào de rén.",
     "Xiao Ma is both responsible and serious in doing things, and he will definitely do what he promises others; he is a very reliable person.",
     {
      "voice": "book",
@@ -2206,7 +2206,7 @@
    [
     "way of handling sth",
     "像食物銀行、愛心冰箱此類處理食物的做法，不但可以節省資源，還能幫助需要的人。",
-    "Xiàng shíwù yínháng, àixīn bīngxiāng cǐ lèi chǔlǐ shíwù de zuòfǎ, bùdàn kěyǐ jiéshěng zīyuán, hái néng bāngzhù xūyào de rén.",
+    "Xiàng shíwù yínháng, àixīn bīngxiāng cǐ lèi chǔlǐ shíwù de zuòfǎ, búdàn kěyǐ jiéshěng zīyuán, hái néng bāngzhù xūyào de rén.",
     "This kind of approach to handling food, such as food banks and love refrigerators, not only can save resources but also can help people in need.",
     {
      "voice": "book",
@@ -2314,7 +2314,7 @@
    [
     "blackout",
     "那個地區昨天夜裡突然停水、停電，還好今天中午就恢復正常了。",
-    "Nàge dìqū zuótiān yèlǐ tūrán tíngshuǐ, tíngdiàn, hái hǎo jīntiān zhōngwǔ jiù huīfù zhèngcháng le.",
+    "Nàge dìqū zuótiān yèlǐ túrán tíngshuǐ, tíngdiàn, hái hǎo jīntiān zhōngwǔ jiù huīfù zhèngcháng le.",
     "That area suddenly had a water cut and power outage last night, but fortunately it returned to normal by noon today.",
     {
      "voice": "book",
@@ -2344,7 +2344,7 @@
    [
     "physical exercise",
     "從我加入這個健身社團後，不但作息正常了，身體也更健康了。",
-    "Cóng wǒ jiārù zhège jiànshēn shètuán hòu, bùdàn zuòxī zhèngcháng le, shēntǐ yě gèng jiànkāng le.",
+    "Cóng wǒ jiārù zhège jiànshēn shètuán hòu, búdàn zuòxí zhèngcháng le, shēntǐ yě gèng jiànkāng le.",
     "Ever since I joined this fitness club, not only has my daily routine become regular, but my health has also improved.",
     {
      "voice": "book",
@@ -2357,7 +2357,7 @@
    [
     "to work out",
     "龍先生每天都去健身房健身，所以身體很好。",
-    "Lóng xiānsheng měitiān dōu qù jiànshēnfáng jiànshēn, suǒyǐ shēntǐ hěn hǎo.",
+    "Lóng xiānshēng měitiān dōu qù jiànshēnfáng jiànshēn, suǒyǐ shēntǐ hěn hǎo.",
     "Mr. Long goes to the gym to work out every day, so his health is very good.",
     null,
     null
@@ -2367,7 +2367,7 @@
    [
     "idol",
     "從那個偶像團體的舞蹈，就可以看出他們練(to practice)舞時花了多少工夫。",
-    "Cóng nàge ǒuxiàng tuántǐ de wǔdǎo, jiù kěyǐ kànchū tāmen liàn wǔ shí huā le duōshǎo gōngfu.",
+    "Cóng nàge ǒuxiàng tuántǐ de wǔdào, jiù kěyǐ kànchū tāmen liàn wǔ shí huā le duōshǎo gōngfu.",
     "From that idol group's dancing, you can tell how much effort they put into practicing dance.",
     null,
     null
@@ -2442,7 +2442,7 @@
    [
     "to injure",
     "王小姐的男朋友不愛她了，真的傷了她的心。",
-    "Wáng xiǎojiě de nánpéngyou bù ài tā le, zhēnde shāng le tā de xīn.",
+    "Wáng xiǎojiě de nánpéngyǒu bú ài tā le, zhēnde shāng le tā de xīn.",
     "Miss Wang's boyfriend doesn't love her anymore; it really broke her heart.",
     null,
     null
@@ -2452,7 +2452,7 @@
    [
     "to be a real headache, to find sth a real headache, to beat one's brains",
     "A:哎呀！我的手機掉到河裡了。 （shock or annoyance）B:那真是傷腦筋，看來你只好再買一支了。",
-    "A: Āiyā! Wǒ de shǒujī diào dào hé lǐ le. B: Nà zhēn shì shāng nǎojīn, kànlái nǐ zhǐhǎo zài mǎi yī zhī le.",
+    "A: Āiyā! Wǒ de shǒujī diào dào hé lǐ le. B: Nà zhēn shì shāng nǎojīn, kànlái nǐ zhǐhǎo zài mǎi yì zhī le.",
     "A: Oh no! My cell phone fell into the river. B: That's really a headache; it seems you'll have to buy another one.",
     null,
     null
@@ -2472,7 +2472,7 @@
    [
     "such as",
     "像踢足球那樣的運動，對年紀大的人不太合適。",
-    "Xiàng tī zúqiú nàyàng de yùndòng, duì niánjì dà de rén bù tài héshì.",
+    "Xiàng tī zúqiú nàyàng de yùndòng, duì niánjì dà de rén bú tài héshì.",
     "Sports like playing soccer are not very suitable for older people.",
     {
      "voice": "book",
@@ -2507,7 +2507,7 @@
    [
     "advantage, merit; excellence, virtue",
     "如果只注意別人的缺點，就永遠看不到他們的優點了。",
-    "Rúguǒ zhǐ zhùyì biérén de quēdiǎn, jiù yǒngyuǎn kàn bù dào tāmen de yōudiǎn le.",
+    "Rúguǒ zhǐ zhùyì biérén de quēdiǎn, jiù yǒngyuǎn kàn bú dào tāmen de yōudiǎn le.",
     "If you only pay attention to others' shortcomings, you will never see their strengths.",
     {
      "voice": "book",
@@ -2547,7 +2547,7 @@
    [
     "to enrich",
     "隨著科技進步，醫學也不斷前進，當醫師的人得多充實自己。",
-    "Suízhe kējì jìnbù, yīxué yě bùduàn qiánjìn, dāng yīshī de rén děi duō chōngshí zìjǐ.",
+    "Suízhe kējì jìnbù, yīxué yě búduàn qiánjìn, dāng yīshī de rén děi duō chōngshí zìjǐ.",
     "With technological progress, medicine also continuously advances; those who become doctors must enrich themselves a lot.",
     null,
     null
@@ -2620,7 +2620,7 @@
    [
     "free (of charge)",
     "在這家餐廳吃飯，要是滿兩千元，老闆就免費招待一盤炒青菜。",
-    "Zài zhè jiā cāntīng chīfàn, yàoshi mǎn liǎngqiān yuán, lǎobǎn jiù miǎnfèi zhāodài yī pán chǎo qīngcài.",
+    "Zài zhè jiā cāntīng chīfàn, yàoshi mǎn liǎngqiān yuán, lǎobǎn jiù miǎnfèi zhāodài yì pán chǎo qīngcài.",
     "If you spend at least two thousand dollars at this restaurant, the owner will treat you to a free plate of stir-fried greens.",
     {
      "voice": "book",
@@ -2665,7 +2665,7 @@
    [
     "rabbit",
     "我在森林裡散步的時候，忽然出現了一隻可愛的兔子。",
-    "Wǒ zài sēnlín lǐ sànbù de shíhou, hūrán chūxiàn le yì zhī kě'ài de tùzi.",
+    "Wǒ zài sēnlín lǐ sànbù de shíhòu, hūrán chūxiàn le yì zhī kě'ài de tùzi.",
     "While I was taking a walk in the forest, a cute rabbit suddenly appeared.",
     null,
     null
@@ -2800,7 +2800,7 @@
    [
     "apartment building; block of flats (may be a public housing block or a condominium etc)",
     "那棟公寓自從三年前的一場大火之後，就不適合居住了。",
-    "Nà dòng gōngyù zìcóng sān nián qián de yī chǎng dàhuǒ zhīhòu, jiù bù shìhé jūzhù le.",
+    "Nà dòng gōngyù zìcóng sān nián qián de yì chǎng dàhuǒ zhīhòu, jiù bú shìhé jūzhù le.",
     "Since a big fire three years ago, that apartment building has not been suitable for residing in.",
     {
      "voice": "book",
@@ -2815,7 +2815,7 @@
    [
     "meter",
     "這次世界運動會的一百公尺賽跑，美國運動員跑出了九點三七秒的新記錄。",
-    "Zhè cì shìjiè yùndònghuì de yībǎi gōngchǐ sàipǎo, Měiguó yùndòngyuán pǎochū le jiǔ diǎn sān qī miǎo de xīn jìlù.",
+    "Zhè cì shìjiè yùndònghuì de yìbǎi gōngchǐ sàipǎo, Měiguó yùndòngyuán pǎochū le jiǔ diǎn sān qī miǎo de xīn jìlù.",
     "In this World Games 100-meter race, the American athlete set a new record of 9.37 seconds.",
     null,
     null
@@ -2825,7 +2825,7 @@
    [
     "highway",
     "東部山區一連下了好幾天的大雨，有些房子倒了，公路也塌了，造成不少意外。",
-    "Dōngbù shānqū yíliàn xià le hǎo jǐ tiān de dàyǔ, yǒuxiē fángzi dǎo le, gōnglù yě tā le, zàochéng bùshǎo yìwài.",
+    "Dōngbù shānqū yìlián xià le hǎo jǐ tiān de dàyǔ, yǒuxiē fángzi dǎo le, gōnglù yě tā le, zàochéng bùshǎo yìwài.",
     "In the eastern mountain area, it rained heavily for several days in a row; some houses collapsed, and the highway also collapsed, causing many accidents.",
     {
      "voice": "book",
@@ -2880,7 +2880,7 @@
    [
     "joint",
     "這兩家公司在科技方面合作了很多年，也在科學雜誌上發表了共同的研究成果。",
-    "Zhè liǎng jiā gōngsī zài kējì fāngmiàn hézuò le hěn duō nián, yě zài kēxué zázhì shàng fābiǎo le gòngtóng de yánjiū chéngguǒ.",
+    "Zhè liǎng jiā gōngsī zài kējì fāngmiàn hézuò le hěn duō nián, yě zài kēxué zázhì shàng fābiǎo le gòngtóng de yánjiù chéngguǒ.",
     "These two companies have cooperated in technology for many years and have also published mutual research results in science magazines.",
     {
      "voice": "book",
@@ -2948,7 +2948,7 @@
    [
     "talk about it later",
     "這麼多問題，今天恐怕討論不完，我們能不能改天再說？",
-    "Zhème duō wèntí, jīntiān kǒngpà tǎolùn bù wán, wǒmen néng bu néng gǎitiān zài shuō?",
+    "Zhème duō wèntí, jīntiān kǒngpà tǎolùn bù wán, wǒmen néng bùnéng gǎitiān zàishuō?",
     "With so many problems, I'm afraid we won't be able to finish discussing them today—can we talk about it another day?",
     null,
     null
@@ -2996,7 +2996,7 @@
    [
     "ice",
     "弟弟感冒了，可是他不但不吃藥，還一連吃了三碗冰，結果咳嗽咳得越來越嚴重了。",
-    "Dìdi gǎnmào le, kěshì tā búdàn bù chī yào, hái yíliàn chī le sān wǎn bīng, jiéguǒ késou ké de yuèláiyuè yánzhòng le.",
+    "Dìdi gǎnmào le, kěshì tā búdàn bù chī yào, hái yìlián chī le sān wǎn bīng, jiéguǒ késou ké de yuèláiyuè yánzhòng le.",
     "My younger brother caught a cold, but not only did he not take medicine, he even ate three bowls of ice cream in a row; as a result, his cough became more and more serious.",
     {
      "voice": "book",
@@ -3104,7 +3104,7 @@
    [
     "to come out",
     "那輛汽車突然從路口開了出來， 把我嚇了一跳。",
-    "Nà liàng qìchē tūrán cóng lùkǒu kāi le chūlái, bǎ wǒ xià le yī tiào.",
+    "Nà liàng qìchē túrán cóng lùkǒu kāi le chūlái, bǎ wǒ xià le yí tiào.",
     "That car suddenly drove out from the intersection and startled me.",
     null,
     null
@@ -3124,7 +3124,7 @@
    [
     "to go abroad; to leave the country",
     "上次出國時，到了機場才發現沒帶護照，這次我絕對不會再忘了。",
-    "Shàng cì chūguó shí, dào le jīchǎng cái fāxiàn méi dài hùzhào, zhè cì wǒ juéduì bù huì zài wàng le.",
+    "Shàng cì chūguó shí, dào le jīchǎng cái fāxiàn méi dài hùzhào, zhè cì wǒ juéduì bú huì zài wàng le.",
     "Last time I went abroad, I only discovered at the airport that I hadn't brought my passport; this time I absolutely will not forget again.",
     {
      "voice": "book",
@@ -3159,7 +3159,7 @@
    [
     "to arise",
     "通常第一名只有一位，但有時也會出現例外的情況。",
-    "Tōngcháng dì yī míng zhǐyǒu yī wèi, dàn yǒushí yě huì chūxiàn lìwài de qíngkuàng.",
+    "Tōngcháng dì yī míng zhǐyǒu yí wèi, dàn yǒushí yě huì chūxiàn lìwài de qíngkuàng.",
     "Usually there is only one first place, but sometimes there are exceptions.",
     null,
     null
@@ -3320,7 +3320,7 @@
    [
     "don't be fooled by the fact that",
     "你別看她一臉害羞的樣子，在熟人面前她可是很開朗的。",
-    "Nǐ bié kàn tā yī liǎn hàixiū de yàngzi, zài shúrén miànqián tā kěshì hěn kāilǎng de.",
+    "Nǐ bié kàn tā yì liǎn hàixiū de yàngzi, zài shúrén miànqián tā kěshì hěn kāilǎng de.",
     "Don't judge her by her shy appearance; in front of acquaintances she is actually very cheerful.",
     null,
     null
@@ -3348,7 +3348,7 @@
    [
     "to expire (visa etc)",
     "他們的合同在這個月底到期。",
-    "Tāmen de hétóng zài zhè ge yuèdǐ dàoqī.",
+    "Tāmen de hétóng zài zhè ge yuèdǐ dàoqí.",
     "Their contract is to run out at the end of this month.",
     null,
     "tatoeba.org #305174 (CM) & #332799 (fucongcong)"
@@ -3381,7 +3381,7 @@
    [
     "to use a credit card (or swipe card, smart card, etc.)",
     "刷卡購物時，店員會先確認你的簽名是不是和信用卡上的相同。",
-    "Shuākǎ gòuwù shí, diànyuán huì xiān quèrèn nǐ de qiānmíng shì bùshì hé xìnyòngkǎ shàng de xiāngtóng.",
+    "Shuākǎ gòuwù shí, diànyuán huì xiān quèrèn nǐ de qiānmíng shì búshì hé xìnyòngkǎ shàng de xiāngtóng.",
     "When paying by credit card, the clerk will first confirm whether your signature is the same as the one on the credit card.",
     {
      "voice": "book",
@@ -3416,7 +3416,7 @@
    [
     "front",
     "一大早就有不少民眾在寺廟前的廣場上運動。",
-    "Yī dàzǎo jiù yǒu bùshǎo mínzhòng zài sìmiào qián de guǎngchǎng shàng yùndòng.",
+    "Yí dàzǎo jiù yǒu bùshǎo mínzhòng zài sìmiào qián de guǎngchǎng shàng yùndòng.",
     "Early in the morning, quite a few people are already exercising in the square in front of the temple.",
     {
      "voice": "book",
@@ -3646,7 +3646,7 @@
    [
     "to perform an operation, have an operation",
     "根據手術的種類，病人在動手術前能吃的食物也不太相同。",
-    "Gēnjù shǒushù de zhǒnglèi, bìngrén zài dòng shǒushù qián néng chī de shíwù yě bù tài xiāngtóng.",
+    "Gēnjù shǒushù de zhǒnglèi, bìngrén zài dòng shǒushù qián néng chī de shíwù yě bú tài xiāngtóng.",
     "Depending on the type of surgery, the food patients can eat before undergoing surgery is also not quite the same.",
     null,
     null
@@ -3732,7 +3732,7 @@
    [
     "to include",
     "一般來說，面試時要準備的相關文件包括個人基本資料、畢業證書等等。",
-    "Yībān lái shuō, miànshì shí yào zhǔnbèi de xiāngguān wénjiàn bāokuò gèrén jīběn zīliào, bìyè zhèngshū děngděng.",
+    "Yìbān lái shuō, miànshì shí yào zhǔnbèi de xiāngguān wénjiàn bāokuò gèrén jīběn zīliào, bìyè zhèngshū děngděng.",
     "Generally speaking, the relevant documents to prepare for an interview include basic personal information, graduation certificate, and so on.",
     {
      "voice": "book",
@@ -3747,7 +3747,7 @@
    [
     "packaging; packing materials",
     "購物時不能只看包裝，品質才是最重要的。",
-    "Gòuwù shí bùnéng zhǐ kàn bāozhuāng, pǐnzhì cái shì zuì zhòngyào de.",
+    "Gòuwù shí bùnéng zhǐ kàn bāozhuāng, pǐnzhí cái shì zuì zhòngyào de.",
     "When shopping, you can't just look at the packaging; quality is what's most important.",
     null,
     null
@@ -3765,7 +3765,7 @@
    [
     "to put on make-up",
     "雲小姐最近突然開始化妝了，人也變美了。大家都猜她戀愛了。",
-    "Yún xiǎojiě zuìjìn tūrán kāishǐ huàzhuāng le, rén yě biàn měi le. Dàjiā dōu cāi tā liàn'ài le.",
+    "Yún xiǎojiě zuìjìn túrán kāishǐ huàzhuāng le, rén yě biàn měi le. Dàjiā dōu cāi tā liàn'ài le.",
     "Miss Yun recently suddenly started wearing makeup, and she has become prettier too. Everyone guesses that she is in love.",
     {
      "voice": "book",
@@ -3780,7 +3780,7 @@
    [
     "make-up, cosmetics",
     "有人說，男人的話題常跟政治有關，女人的話題不是名牌包、就是化妝品。你同意嗎？",
-    "Yǒu rén shuō, nánrén de huàtí cháng gēn zhèngzhì yǒuguān, nǚrén de huàtí bùshì míngpái bāo, jiùshì huàzhuāngpǐn. Nǐ tóngyì ma?",
+    "Yǒu rén shuō, nánrén de huàtí cháng gēn zhèngzhì yǒuguān, nǚrén de huàtí búshì míngpái bāo, jiùshì huàzhuāngpǐn. Nǐ tóngyì ma?",
     "Some people say that men's topics are often related to politics, and women's topics are either designer bags or cosmetics. Do you agree?",
     {
      "voice": "book",
@@ -3945,7 +3945,7 @@
    [
     "in the middle of the night",
     "哥哥只要睡前喝太多水，就會夢到半夜起床找不到廁所，這樣的夢真可怕！",
-    "Gēge zhǐyào shuì qián hē tài duō shuǐ, jiù huì mèng dào bànyè qǐchuáng zhǎo bù dào cèsuǒ, zhèyàng de mèng zhēn kěpà!",
+    "Gēge zhǐyào shuì qián hē tài duō shuǐ, jiù huì mèng dào bànyè qǐchuáng zhǎo bú dào cèsuǒ, zhèyàng de mèng zhēn kěpà!",
     "As long as my older brother drinks too much water before bed, he dreams of getting up in the middle of the night and not being able to find the toilet; such a dream is really scary!",
     {
      "voice": "book",
@@ -3975,7 +3975,7 @@
    [
     "doctor, PhD",
     "李博士在國際上相當有名，他的研究總能引發學者討論。",
-    "Lǐ bóshì zài guójì shàng xiāngdāng yǒumíng, tā de yánjiū zǒng néng yǐnfā xuézhě tǎolùn.",
+    "Lǐ bóshì zài guójì shàng xiāngdāng yǒumíng, tā de yánjiù zǒng néng yǐnfā xuézhě tǎolùn.",
     "Dr. Li is quite famous internationally; his research always sparks discussions among scholars.",
     null,
     null
@@ -4000,7 +4000,7 @@
    [
     "(loanword) card",
     "刷卡買東西很方便，用讀卡機器刷一下信用卡就能付錢了。",
-    "Shuākǎ mǎi dōngxī hěn fāngbiàn, yòng dúkǎ jīqì shuā yīxià xìnyòngkǎ jiù néng fù qián le.",
+    "Shuākǎ mǎi dōngxī hěn fāngbiàn, yòng dúkǎ jīqì shuā yíxià xìnyòngkǎ jiù néng fù qián le.",
     "Using a credit card to buy things is very convenient; with a card reader, you just swipe the credit card once and you can pay.",
     null,
     null
@@ -4058,7 +4058,7 @@
    [
     "danger",
     "碰到危險時，人的心跳總跳得很快。",
-    "Pèngdào wēixiǎn shí, rén de xīntiào zǒng tiào de hěn kuài.",
+    "Pèngdào wéixiǎn shí, rén de xīntiào zǒng tiào de hěn kuài.",
     "When encountering danger, a person's heartbeat always beats very fast.",
     null,
     null
@@ -4128,7 +4128,7 @@
    [
     "last year",
     "去年她送我一本書，今年我要送她一件衣服。",
-    "Qùnián tā sòng wǒ yī běn shū, jīnnián wǒ yào sòng tā yī jiàn yīfu.",
+    "Qùnián tā sòng wǒ yì běn shū, jīnnián wǒ yào sòng tā yí jiàn yīfu.",
     "Last year she gave me a book; this year I want to give her a piece of clothing.",
     {
      "voice": "book",
@@ -4143,7 +4143,7 @@
    [
     "reference",
     "這項研究計畫只針對少部分區域實驗，參考價值不高。",
-    "Zhè xiàng yánjiū jìhuà zhǐ zhēnduì shǎo bùfèn qūyù shíyàn, cānkǎo jiàzhí bù gāo.",
+    "Zhè xiàng yánjiù jìhuà zhǐ zhēnduì shǎo bùfèn qūyù shíyàn, cānkǎo jiàzhí bù gāo.",
     "This research project only conducts experiments in a small number of areas, so its reference value is not high.",
     null,
     null
@@ -4218,7 +4218,7 @@
    [
     "uncle; father's younger brother",
     "我打工的餐廳一到週末就客滿，忙不過來的時候，連老闆的叔叔都得來幫忙。",
-    "Wǒ dǎgōng de cāntīng yí dào zhōumò jiù kèmǎn, máng bú guòlái de shíhou, lián lǎobǎn de shūshu dōu děi lái bāngmáng.",
+    "Wǒ dǎgōng de cāntīng yí dào zhōumò jiù kèmǎn, máng bú guòlái de shíhou, lián lǎobǎn de shúshu dōu děi lái bāngmáng.",
     "The restaurant where I work part-time is full every weekend; when they are too busy to manage, even the boss's uncle has to come help.",
     {
      "voice": "book",
@@ -4261,7 +4261,7 @@
    [
     "to receive (praise, an education, punishment etc); to be ...ed (praised, educated, punished etc)",
     "王教授不但知識很豐富，研究成果也受到大家的肯定。",
-    "Wáng jiàoshòu búdàn zhīshi hěn fēngfù, yánjiū chéngguǒ yě shòudào dàjiā de kěndìng.",
+    "Wáng jiàoshòu búdàn zhīshi hěn fēngfù, yánjiù chéngguǒ yě shòudào dàjiā de kěndìng.",
     "Professor Wang not only has abundant knowledge, but his research results are also recognized by everyone.",
     {
      "voice": "book",
@@ -4456,7 +4456,7 @@
    [
     "cola",
     "媽媽說可樂太甜了，不讓我喝第二瓶。",
-    "Māma shuō kělè tài tián le, bù ràng wǒ hē dì-èr píng.",
+    "Māma shuō kělè tài tián le, bú ràng wǒ hē dì-èr píng.",
     "Mom said cola is too sweet and won't let me drink a second bottle.",
     null,
     null
@@ -4536,7 +4536,7 @@
    [
     "fig. to abandon oneself to a life of pleasure",
     "他每天只會吃喝玩樂，什麼都不做。",
-    "Tā měi tiān zhǐ huì chīhēwánlè, shénme dōu bù zuò.",
+    "Tā měi tiān zhǐ huì chīhēwánlè, shénme dōu bú zuò.",
     "Every day he only eats, drinks, plays, and has fun; he doesn't do anything.",
     null,
     null
@@ -4579,7 +4579,7 @@
    [
     "various regions",
     "這次地震的規模很大，連總統一時也很難掌握各地的災情。",
-    "Zhè cì dìzhèn de guīmó hěn dà, lián zǒngtǒng yīshí yě hěn nán zhǎngwò gèdì de zāiqíng.",
+    "Zhè cì dìzhèn de guīmó hěn dà, lián zǒngtǒng yìshí yě hěn nán zhǎngwò gèdì de zāiqíng.",
     "The scale of this earthquake was very large; even the president had difficulty grasping the disaster situation in various places for a while.",
     {
      "voice": "book",
@@ -4629,7 +4629,7 @@
    [
     "guitar",
     "A:為什麼活動中心連一個人都沒有？今天不是有吉他社的表演嗎？ B:你搞錯了，演出日期是下個星期三。",
-    "A: Wèishénme huódòng zhōngxīn lián yí ge rén dōu méiyǒu? Jīntiān bú shì yǒu jítā shè de biǎoyǎn ma? B: Nǐ gǎo cuò le, yǎnchū rìqī shì xià ge xīngqīsān.",
+    "A: Wèishénme huódòng zhōngxīn lián yí ge rén dōu méiyǒu? Jīntiān bú shì yǒu jítā shè de biǎoyǎn ma? B: Nǐ gǎo cuò le, yǎnchū rìqí shì xià ge xīngqísān.",
     "A: Why is there not a single person at the activity center? Isn't there a guitar club performance today? B: You got it wrong; the performance date is next Wednesday.",
     {
      "voice": "book",
@@ -4699,7 +4699,7 @@
    [
     "at the same time; simultaneously",
     "我的歷史作業寫完了，同時也把明天要報告的古蹟資料準備好了。",
-    "Wǒ de lìshǐ zuòyè xiě wán le, tóngshí yě bǎ míngtiān yào bàogào de gǔjì zīliào zhǔnbèi hǎo le.",
+    "Wǒ de lìshǐ zuòyè xiě wán le, tóngshí yě bǎ míngtiān yào bàogào de gǔjī zīliào zhǔnbèi hǎo le.",
     "I finished my history homework, and at the same time I also prepared the information on historical sites for tomorrow's report.",
     {
      "voice": "book",
@@ -4852,7 +4852,7 @@
    [
     "to take drugs",
     "有一些父母不讓孩子去夜店，主要是因為聽說那裡有人吸毒，也買得到毒品。",
-    "Yǒu yīxiē fùmǔ bù ràng háizi qù yèdiàn, zhǔyào shì yīnwèi tīngshuō nàlǐ yǒu rén xīdú, yě mǎi de dào dúpǐn.",
+    "Yǒu yìxiē fùmǔ bú ràng háizi qù yèdiàn, zhǔyào shì yīnwèi tīngshuō nàlǐ yǒu rén xīdú, yě mǎi de dào dúpǐn.",
     "Some parents don't let their children go to nightclubs, mainly because they've heard that people take drugs there and that drugs can be bought there.",
     {
      "voice": "book",
@@ -4912,7 +4912,7 @@
    [
     "peace",
     "假如人人都發揮人性美好的一面，就能給社會帶來和平。",
-    "Jiǎrú rénrén dōu fāhuī rénxìng měihǎo de yī miàn, jiù néng gěi shèhuì dàilái hépíng.",
+    "Jiǎrú rénrén dōu fāhuī rénxìng měihǎo de yí miàn, jiù néng gěi shèhuì dàilái hépíng.",
     "If everyone brings out the beautiful side of human nature, then it can bring peace to society.",
     null,
     null
@@ -4947,7 +4947,7 @@
    [
     "cough",
     "李先生經常咳嗽，可是他完全不在意。直到今天咳得說不出話來了，才肯去看醫生。",
-    "Lǐ xiānshēng jīngcháng késòu, kěshì tā wánquán bù zàiyì. Zhídào jīntiān ké de shuō bù chū huà lái le, cái kěn qù kàn yīshēng.",
+    "Lǐ xiānshēng jīngcháng késòu, kěshì tā wánquán bú zàiyì. Zhídào jīntiān ké de shuō bù chū huà lái le, cái kěn qù kàn yīshēng.",
     "Mr. Li often coughs, but he doesn't care at all. It was not until today, when he coughed so much that he couldn't speak, that he was willing to go see a doctor.",
     {
      "voice": "book",
@@ -4977,7 +4977,7 @@
    [
     "quality (of a product or service, or as in \"quality of life\", \"air quality\" etc)",
     "那家工廠生產的皮鞋、皮帶，不但品質好，價錢也不貴。",
-    "Nà jiā gōngchǎng shēngchǎn de píxié, pídài, bùdàn pǐnzhí hǎo, jiàqián yě bù guì.",
+    "Nà jiā gōngchǎng shēngchǎn de píxié, pídài, búdàn pǐnzhí hǎo, jiàqián yě bú guì.",
     "The leather shoes and belts that that factory produces are not only good in quality, but also not expensive in price.",
     {
      "voice": "book",
@@ -5177,7 +5177,7 @@
    [
     "commodity; goods; merchandise",
     "購物時，最好要貨比三家，才能買到品質較佳、價格較合理的商品。",
-    "Gòuwù shí, zuìhǎo yào huò bǐ sān jiā, cái néng mǎi dào pǐnzhì jiào jiā, jiàgé jiào hélǐ de shāngpǐn.",
+    "Gòuwù shí, zuìhǎo yào huò bǐ sān jiā, cái néng mǎi dào pǐnzhí jiào jiā, jiàgé jiào hélǐ de shāngpǐn.",
     "When shopping, it is best to compare goods at three stores; only then can you buy products with relatively better quality and relatively more reasonable prices.",
     {
      "voice": "book",
@@ -5392,7 +5392,7 @@
    [
     "mouth",
     "他的眼睛像爸爸，嘴巴像媽媽。",
-    "Tā de yǎnjing xiàng bàba, zuǐba xiàng māma.",
+    "Tā de yǎnjīng xiàng bàba, zuǐba xiàng māma.",
     "His eyes are like his dad's, and his mouth is like his mom's.",
     null,
     null
@@ -5467,7 +5467,7 @@
    [
     "to return; to come back",
     "有個騙子吃完了麵，假裝忘記帶錢包，騙老闆要回家拿錢，一離開就沒回來了。",
-    "Yǒu ge piànzi chī wán le miàn, jiǎzhuāng wàngjì dài qiánbāo, piàn lǎobǎn yào huí jiā ná qián, yī líkāi jiù méi huílái le.",
+    "Yǒu ge piànzi chī wán le miàn, jiǎzhuāng wàngjì dài qiánbāo, piàn lǎobǎn yào huí jiā ná qián, yì líkāi jiù méi huílái le.",
     "A cheater finished eating noodles and pretended to have forgotten his wallet; he tricked the owner into letting him go home to get money, and as soon as he left, he never came back.",
     {
      "voice": "book",
@@ -5492,7 +5492,7 @@
    [
     "to return to",
     "住在學校宿舍有一些限制，比如說晚上十點前必須回到宿舍。",
-    "Zhù zài xuéxiào sùshè yǒu yīxiē xiànzhì, bǐrú shuō wǎnshang shí diǎn qián bìxū huídào sùshè.",
+    "Zhù zài xuéxiào sùshè yǒu yìxiē xiànzhì, bǐrú shuō wǎnshang shí diǎn qián bìxū huídào sùshè.",
     "Living in the school dormitory has some restrictions, for example, you must return to the dormitory before ten o'clock at night.",
     {
      "voice": "book",
@@ -5640,7 +5640,7 @@
    [
     "(of the moon) full",
     "昨天晚上的月亮又大又圓，你看到了嗎？",
-    "Zuótiān wǎnshang de yuèliang yòu dà yòu yuán, nǐ kàn dào le ma?",
+    "Zuótiān wǎnshàng de yuèliàng yòu dà yòu yuán, nǐ kàndào le ma?",
     "Last night's moon was both big and round—did you see it?",
     null,
     null
@@ -5658,7 +5658,7 @@
    [
     "drawing",
     "何小姐是一名模特兒，也會自己設計服裝，這幾張圖裡的裙子都是她畫的。",
-    "Hé xiǎojiě shì yī míng mótè'ér, yě huì zìjǐ shèjì fúzhuāng, zhè jǐ zhāng tú lǐ de qúnzi dōu shì tā huà de.",
+    "Hé xiǎojiě shì yì míng mótèr, yě huì zìjǐ shèjì fúzhuāng, zhè jǐ zhāng tú lǐ de qúnzi dōu shì tā huà de.",
     "Miss He is a model and can also design clothes herself. The skirts in these pictures were all drawn by her.",
     {
      "voice": "book",
@@ -5842,8 +5842,8 @@
   "地點|dìdiǎn": [
    [
     "place",
-    "背包客為了解省交通費，經常搭別人的車到下一個地點。",
-    "Bèibāokè wèile jiéshěng jiāotōng fèi, jīngcháng dā biérén de chē dào xià yí ge dìdiǎn.",
+    "背包客為了節省交通費，經常搭別人的車到下一個地點。",
+    "Bēibāokè wèile jiéshěng jiāotōng fèi, jīngcháng dā biérén de chē dào xià yí ge dìdiǎn.",
     "In order to save on transportation costs, backpackers often hitch rides in other people's cars to the next place.",
     {
      "voice": "book",
@@ -5868,7 +5868,7 @@
    [
     "city; town",
     "台北是一個又熱鬧又方便的城市。",
-    "Táiběi shì yī gè yòu rènao yòu fāngbiàn de chéngshì.",
+    "Táiběi shì yí gè yòu rènao yòu fāngbiàn de chéngshì.",
     "Taipei is a city that is both lively and convenient.",
     {
      "voice": "book",
@@ -5883,7 +5883,7 @@
    [
     "Protestant Christianity",
     "我們全家都是信基督教的，不論教會舉辦什麼活動，我們都一定去參加。",
-    "Wǒmen quánjiā dōu shì xìn Jīdūjiào de, bùlùn jiàohuì jǔbàn shénme huódòng, wǒmen dōu yīdìng qù cānjiā.",
+    "Wǒmen quánjiā dōu shì xìn Jīdūjiào de, búlùn jiàohuì jǔbàn shénme huódòng, wǒmen dōu yídìng qù cānjiā.",
     "Our whole family is Christian; no matter what activities the church holds, we always go to participate.",
     null,
     null
@@ -5948,7 +5948,7 @@
    [
     "(of a form etc) to fill in",
     "報名衝浪課的手續很簡單，只要到辦公室填一張基本資料表就行了。",
-    "Bàomíng chōnglàng kè de shǒuxù hěn jiǎndān, zhǐyào dào bàngōngshì tián yī zhāng jīběn zīliào biǎo jiù xíng le.",
+    "Bàomíng chōnglàng kè de shǒuxù hěn jiǎndān, zhǐyào dào bàngōngshì tián yì zhāng jīběn zīliào biǎo jiù xíng le.",
     "The procedure for registering for the surfing class is very simple; you just need to go to the office and fill out one basic information form.",
     {
      "voice": "book",
@@ -6031,7 +6031,7 @@
    [
     "sunset",
     "淡水的夕陽很美，如此的美麗風景，是約會的極佳地點。",
-    "Dànshuǐ de xīyáng hěn měi, rúcǐ de měilì fēngjǐng, shì yuēhuì de jíjiā dìdiǎn.",
+    "Dànshuǐ de xìyáng hěn měi, rúcǐ de měilì fēngjǐng, shì yuēhuì de jíjiā dìdiǎn.",
     "The sunset in Tamsui is very beautiful; such a beautiful scenery is an excellent place for a date.",
     null,
     null
@@ -6041,7 +6041,7 @@
    [
     "outside",
     "開車時千萬別把頭探出車窗外，以免發生危險。",
-    "Kāichē shí qiānwàn bié bǎ tóu tàn chū chēchuāng wài, yǐmiǎn fāshēng wēixiǎn.",
+    "Kāichē shí qiānwàn bié bǎ tóu tàn chū chēchuāng wài, yǐmiǎn fāshēng wéixiǎn.",
     "When driving, by all means don't stick your head out of the car window, to avoid danger.",
     null,
     null
@@ -6051,7 +6051,7 @@
    [
     "diplomatic",
     "上次我出國旅行時，護照被偷了，幸好導遊通知了當地的外交人員，很快就辦好了新護照。",
-    "Shàngcì wǒ chūguó lǚxíng shí, hùzhào bèi tōu le, xìngkuī dǎoyóu tōngzhī le dāngdì de wàijiāo rényuán, hěn kuài jiù bàn hǎo le xīn hùzhào.",
+    "Shàngcì wǒ chūguó lǚxíng shí, hùzhào bèi tōu le, xìnghǎo dǎoyóu tōngzhī le dāngdì de wàijiāo rényuán, hěn kuài jiù bàn hǎo le xīn hùzhào.",
     "Last time I traveled abroad, my passport was stolen; fortunately, the tour guide notified the local diplomatic personnel, and a new passport was quickly issued.",
     {
      "voice": "book",
@@ -6194,7 +6194,7 @@
    [
     "majority, most",
     "一般來說，到舞廳跳舞的多數是年輕人。",
-    "Yībān lái shuō, dào wǔtīng tiàowǔ de duōshù shì niánqīngrén.",
+    "Yìbān lái shuō, dào wǔtīng tiàowǔ de duōshù shì niánqīngrén.",
     "Generally speaking, most of those who go to the dance hall to dance are young people.",
     null,
     null
@@ -6214,7 +6214,7 @@
    [
     "night club",
     "有一些父母不讓孩子去夜店，主要是因為聽說那裡有人吸毒，也買得到毒品。",
-    "Yǒu yīxiē fùmǔ bù ràng háizi qù yèdiàn, zhǔyào shì yīnwèi tīngshuō nàlǐ yǒu rén xīdú, yě mǎi de dào dúpǐn.",
+    "Yǒu yìxiē fùmǔ bú ràng háizi qù yèdiàn, zhǔyào shì yīnwèi tīngshuō nàlǐ yǒu rén xīdú, yě mǎi de dào dúpǐn.",
     "Some parents don't let their children go to nightclubs, mainly because they've heard that people take drugs there and that drugs can be bought there.",
     {
      "voice": "book",
@@ -6249,7 +6249,7 @@
    [
     "major event",
     "紀念郵票一般都是以歷史上的大事或重要人物當作主題。",
-    "Jìniàn yóupiào yībān dōu shì yǐ lìshǐ shàng de dàshì huò zhòngyào rénwù dàngzuò zhǔtí.",
+    "Jìniàn yóupiào yìbān dōu shì yǐ lìshǐ shàng de dàshì huò zhòngyào rénwù dàngzuò zhǔtí.",
     "Commemorative stamps generally use major historical events or important figures as their themes.",
     null,
     null
@@ -6299,7 +6299,7 @@
    [
     "large and small; of all sizes",
     "張太太一個人管三個孩子，家裡大大小小的事情也是她負責的，太辛苦了。",
-    "Zhāng tàitai yī gè rén guǎn sān gè háizi, jiālǐ dàdàxiǎoxiǎo de shìqíng yě shì tā fùzé de, tài xīngkǔ le.",
+    "Zhāng tàitai yí gè rén guǎn sān gè háizi, jiālǐ dàdàxiǎoxiǎo de shìqíng yě shì tā fùzé de, tài xīnkǔ le.",
     "Mrs. Zhang manages three children all by herself, and she is also responsible for all the big and small matters at home; it's too hard.",
     null,
     null
@@ -6369,7 +6369,7 @@
    [
     "coat",
     "小元昨天剛買了一件八千元的大衣，沒想到那家服裝店今天打三折，他太吃虧了。",
-    "Xiǎoyuán zuótiān gāng mǎi le yī jiàn bāqiān yuán de dàyī, méi xiǎngdào nà jiā fúzhuāngdiàn jīntiān dǎ sān zhé, tā tài chīkuī le.",
+    "Xiǎoyuán zuótiān gāng mǎi le yí jiàn bāqiān yuán de dàyī, méi xiǎngdào nà jiā fúzhuāngdiàn jīntiān dǎ sān zhé, tā tài chīkuī le.",
     "Xiaoyuan just bought an 8,000-yuan coat yesterday; unexpectedly, that clothing store is having a 70% off sale today—he really suffered a loss.",
     {
      "voice": "book",
@@ -6429,7 +6429,7 @@
    [
     "heaven; Paradise",
     "夏天的夜晚，在院子裡吹著涼快的風，欣賞天空美麗的星星， 簡直就像在天堂一樣。",
-    "Xiàtiān de yèwǎn, zài yuànzi lǐ chuīzhe liángkuai de fēng, xīnshǎng tiānkōng měilì de xīngxing, jiǎnzhí jiù xiàng zài tiāntáng yīyàng.",
+    "Xiàtiān de yèwǎn, zài yuànzi lǐ chuīzhe liángkuai de fēng, xīnshǎng tiānkōng měilì de xīngxing, jiǎnzhí jiù xiàng zài tiāntáng yíyàng.",
     "On a summer night, feeling the cool breeze in the yard and enjoying the beautiful stars in the sky, it's virtually like being in heaven.",
     {
      "voice": "book",
@@ -6459,7 +6459,7 @@
    [
     "sky",
     "天空突然下起了大雨，我的衣服和頭髮都濕了。",
-    "Tiānkōng tūrán xià qǐ le dà yǔ, wǒ de yīfu hé tóufa dōu shī le.",
+    "Tiānkōng túrán xià qǐ le dà yǔ, wǒ de yīfu hé tóufa dōu shī le.",
     "Suddenly it started raining heavily, and my clothes and hair all got wet.",
     {
      "voice": "book",
@@ -6474,7 +6474,7 @@
    [
     "to get dark",
     "天黑了，那個小孩子很害怕，不敢一個人去上廁所。",
-    "Tiān hēi le, nàge xiǎoháizi hěn hàipà, bù gǎn yīgè rén qù shàng cèsuǒ.",
+    "Tiān hēi le, nàge xiǎoháizi hěn hàipà, bù gǎn yígerén qù shàng cèsuǒ.",
     "It got dark, and that child was very afraid; he didn't dare go to the bathroom alone.",
     null,
     null
@@ -6509,7 +6509,7 @@
    [
     "Taroko National Park in Hualien County 花蓮縣 (Huā lián Xiàn), Taiwan",
     "花蓮太魯閣的確很漂亮，難怪每年都吸引許多觀光客去參觀。",
-    "Huālián Tàilǔgé dequè hěn piàoliang, nánguài měinián dōu xīyǐn xǔduō guānguāngkè qù cānguān.",
+    "Huālián Tàilǔgé díquè hěn piàoliang, nánguài měinián dōu xīyǐn xǔduō guānguāngkè qù cānguān.",
     "Hualien's Taroko Gorge is indeed very beautiful; no wonder it attracts many tourists to visit every year.",
     null,
     null
@@ -6544,7 +6544,7 @@
    [
     "woman",
     "照華人的傳統習慣，女人生完孩子就要坐月子，一直在家休息到孩子滿月。",
-    "Zhào Huárén de chuántǒng xíguàn, nǚrén shēng wán háizi jiù yào zuòyuèzi, yīzhí zài jiā xiūxi dào háizi mǎnyuè.",
+    "Zhào Huárén de chuántǒng xíguàn, nǚrén shēng wán háizi jiù yào zuòyuèzi, yìzhí zài jiā xiūxi dào háizi mǎnyuè.",
     "According to Chinese tradition, after a woman gives birth, she must practice confinement, resting at home until the baby is one month old.",
     {
      "voice": "book",
@@ -6559,7 +6559,7 @@
    [
     "woman, female",
     "一開始奧運僅安排男子比賽項目，後來才有女子項目的比賽。",
-    "Yī kāishǐ Àoyùn jǐn ānpái nánzǐ bǐsài xiàngmù, hòulái cái yǒu nǚzǐ xiàngmù de bǐsài.",
+    "Yì kāishǐ Àoyùn jǐn ānpái nánzǐ bǐsài xiàngmù, hòulái cái yǒu nǚzǐ xiàngmù de bǐsài.",
     "At first, the Olympics only arranged men's events; only later were there women's events.",
     null,
     null
@@ -6702,7 +6702,7 @@
    [
     "quite a few",
     "這課的漢字我都認得，但還不太會寫，所以筆試時好些字都寫錯了。",
-    "Zhè kè de Hànzì wǒ dōu rènde, dàn hái bù tài huì xiě, suǒyǐ bǐshì shí hǎoxiē zì dōu xiě cuò le.",
+    "Zhè kè de Hànzì wǒ dōu rènde, dàn hái bú tài huì xiě, suǒyǐ bǐshì shí hǎoxiē zì dōu xiě cuò le.",
     "I can recognize all the Chinese characters in this lesson, but I am not yet able to write them well, so I wrote many characters incorrectly on the written test.",
     null,
     null
@@ -6722,7 +6722,7 @@
    [
     "many",
     "好多人來這家店買蛋糕，他們的蛋糕一定很好吃吧？",
-    "Hǎo duō rén lái zhè jiā diàn mǎi dàngāo, tāmen de dàngāo yīdìng hěn hǎochī ba?",
+    "Hǎo duō rén lái zhè jiā diàn mǎi dàngāo, tāmen de dàngāo yídìng hěn hǎochī ba?",
     "Many people come to this shop to buy cakes; their cakes must be very delicious, right?",
     {
      "voice": "book",
@@ -6865,7 +6865,7 @@
    [
     "sisters",
     "那對雙胞胎姐妹不但長得很像，連性格也一樣開朗、大方。",
-    "Nà duì shuāngbāotāi jiěmèi bùdàn zhǎng de hěn xiàng, lián xìnggé yě yíyàng kāilǎng, dàfāng.",
+    "Nà duì shuāngbāotāi jiěmèi búdàn zhǎng de hěn xiàng, lián xìnggé yě yíyàng kāilǎng, dàfāng.",
     "That pair of twin sisters not only look very much alike, but even their personalities are equally cheerful and generous.",
     {
      "voice": "book",
@@ -6895,7 +6895,7 @@
    [
     "paternal aunt",
     "我姑姑跟姑丈結婚已經有二十年了，感情一直很好。",
-    "Wǒ gūgu gēn gūzhàng jiéhūn yǐjīng yǒu èrshí nián le, gǎnqíng yīzhí hěn hǎo.",
+    "Wǒ gūgu gēn gūzhàng jiéhūn yǐjīng yǒu èrshí nián le, gǎnqíng yìzhí hěn hǎo.",
     "My paternal aunt and her husband (my uncle) have been married for twenty years already, and their relationship has always been very good.",
     null,
     null
@@ -6905,7 +6905,7 @@
    [
     "girl",
     "這個山區種了許多茶樹，到了收穫季節，就會有一群採茶姑娘上山採茶。",
-    "Zhège shānqū zhòng le xǔduō cháshù, dào le shōuhuò jìjié, jiù huì yǒu yī qún cǎi chá gūniang shàngshān cǎi chá.",
+    "Zhège shānqū zhòng le xǔduō cháshù, dào le shōuhuò jìjié, jiù huì yǒu yì qún cǎi chá gūniang shàngshān cǎi chá.",
     "Many tea trees are planted in this mountainous area; when the harvest season comes, a group of tea-picking girls will go up the mountain to pick tea.",
     null,
     null
@@ -7080,7 +7080,7 @@
    [
     "semester",
     "你這學期的成績進步了，太好了！",
-    "Nǐ zhè xuéqī de chéngjī jìnbù le, tài hǎo le!",
+    "Nǐ zhè xuéqí de chéngjī jìnbù le, tài hǎo le!",
     "Your grades this semester have improved; that's great!",
     {
      "voice": "book",
@@ -7135,7 +7135,7 @@
    [
     "it",
     "我承認你的照相機是被我弄壞的，我一定負責把它修理好。",
-    "Wǒ chéngrèn nǐ de zhàoxiàngjī shì bèi wǒ nòng huài de, wǒ yīdìng fùzé bǎ tā xiūlǐ hǎo.",
+    "Wǒ chéngrèn nǐ de zhàoxiàngjī shì bèi wǒ nòng huài de, wǒ yídìng fùzé bǎ tā xiūlǐ hǎo.",
     "I admit that your camera was broken by me; I will definitely take responsibility for fixing it.",
     {
      "voice": "book",
@@ -7240,7 +7240,7 @@
    [
     "religion",
     "到底上帝存在不存在，科學與宗教的觀點不同，說法也不一樣。",
-    "Dàodǐ Shàngdì cúnzài bù cúnzài, kēxué yǔ zōngjiào de guāndiǎn bùtóng, shuōfǎ yě bù yīyàng.",
+    "Dàodǐ Shàngdì cúnzài bù cúnzài, kēxué yǔ zōngjiào de guāndiǎn bùtóng, shuōfǎ yě bù yíyàng.",
     "Whether God exists or not, the viewpoints of science and religion are different, and their explanations are also different.",
     {
      "voice": "book",
@@ -7285,7 +7285,7 @@
    [
     "limited to a fixed period of time",
     "黃小姐為家人買了定期健康保險，萬一有需要時就可以減輕負擔。",
-    "Huáng xiǎojiě wèi jiārén mǎi le dìngqī jiànkāng bǎoxiǎn, wànyī yǒu xūyào shí jiù kěyǐ jiǎnqīng fùdān.",
+    "Huáng xiǎojiě wèi jiārén mǎi le dìngqí jiànkāng bǎoxiǎn, wànyī yǒu xūyào shí jiù kěyǐ jiǎnqīng fùdān.",
     "Miss Huang bought regular health insurance for her family, so that if there is a need, it can reduce the burden.",
     null,
     null
@@ -7363,7 +7363,7 @@
    [
     "family members",
     "我每個星期天早上都跟家人去教堂。",
-    "Wǒ měi ge xīngqītiān zǎoshang dōu gēn jiārén qù jiàotáng.",
+    "Wǒ měi ge xīngqítiān zǎoshang dōu gēn jiārén qù jiàotáng.",
     "Every Sunday morning I go to church with my family.",
     {
      "voice": "book",
@@ -7393,7 +7393,7 @@
    [
     "to mail",
     "我要到郵局去寄信，也要買一些信封。",
-    "Wǒ yào dào yóujú qù jì xìn, yě yào mǎi yīxiē xìnfēng.",
+    "Wǒ yào dào yóujú qù jì xìn, yě yào mǎi yìxiē xìnfēng.",
     "I want to go to the post office to mail a letter, and also buy some envelopes.",
     {
      "voice": "book",
@@ -7423,7 +7423,7 @@
    [
     "strength",
     "參加這次總統選舉的人實力都不錯，最後是陳先生當選了。",
-    "Cānjiā zhè cì zǒngtǒng xuǎnjǔ de rén shílì dōu bùcuò, zuìhòu shì Chén xiānsheng dāngxuǎn le.",
+    "Cānjiā zhè cì zǒngtǒng xuǎnjǔ de rén shílì dōu búcuò, zuìhòu shì Chén xiānsheng dāngxuǎn le.",
     "The people who participated in this presidential election all had good qualifications; in the end, Mr. Chen was elected.",
     {
      "voice": "book",
@@ -7496,7 +7496,7 @@
    [
     "temple",
     "一大早就有不少民眾在寺廟前的廣場上運動。",
-    "Yī dàzǎo jiù yǒu bùshǎo mínzhòng zài sìmiào qián de guǎngchǎng shàng yùndòng.",
+    "Yí dàzǎo jiù yǒu bùshǎo mínzhòng zài sìmiào qián de guǎngchǎng shàng yùndòng.",
     "Early in the morning, quite a few people are already exercising in the square in front of the temple.",
     {
      "voice": "book",
@@ -7511,7 +7511,7 @@
    [
     "measure word for letters",
     "老闆收到一封寫滿越南文的信，辦公室沒人看得懂，非找人翻譯不可。",
-    "Lǎobǎn shōudào yī fēng xiě mǎn Yuènánwén de xìn, bàngōngshì méi rén kàn de dǒng, fēi zhǎo rén fānyì bùkě.",
+    "Lǎobǎn shōudào yì fēng xiě mǎn Yuènánwén de xìn, bàngōngshì méi rén kàn de dǒng, fēi zhǎo rén fānyì bùkě.",
     "The boss received a letter written entirely in Vietnamese; no one in the office could understand it, so he absolutely must find someone to translate it.",
     {
      "voice": "book",
@@ -7757,7 +7757,7 @@
    [
     "soup dumplings; xiaolongbao",
     "那家店正在推銷巧克力口味的小籠包，我們要不要去嘗試一下？",
-    "Nà jiā diàn zhèngzài tuīxiāo qiǎokèlì kǒuwèi de xiǎolóngbāo, wǒmen yào bù yào qù chángshì yīxià?",
+    "Nà jiā diàn zhèngzài tuīxiāo qiǎokèlì kǒuwèi de xiǎolóngbāo, wǒmen yào bú yào qù chángshì yíxià?",
     "That shop is promoting chocolate-flavored soup dumplings; shall we go try them?",
     {
      "voice": "book",
@@ -7772,7 +7772,7 @@
    [
     "team, group",
     "我父親是個警察，只要他負責的小組有重要任務時，就得出差一兩個星期。",
-    "Wǒ fùqīn shì ge jǐngchá, zhǐyào tā fùzé de xiǎozǔ yǒu zhòngyào rènwu shí, jiù děi chūchāi yī liǎng ge xīngqī.",
+    "Wǒ fùqīn shì ge jǐngchá, zhǐyào tā fùzé de xiǎozǔ yǒu zhòngyào rènwu shí, jiù děi chūchāi yì liǎng ge xīngqí.",
     "My father is a police officer; whenever the team he is responsible for has an important task, he has to go on a business trip for one or two weeks.",
     {
      "voice": "book",
@@ -7857,7 +7857,7 @@
    [
     "employment",
     "當你大學畢業，不再升學時，就得考慮就業問題了。",
-    "Dāng nǐ dàxué bìyè, bù zài shēngxué shí, jiù děi kǎolǜ jiùyè wèntí le.",
+    "Dāng nǐ dàxué bìyè, bú zài shēngxué shí, jiù děi kǎolǜ jiùyè wèntí le.",
     "When you graduate from university and are no longer pursuing further studies, you then have to consider the issue of employment.",
     null,
     null
@@ -7917,7 +7917,7 @@
    [
     "roof",
     "這個地區被颱風破壞得相當嚴重，不是樹木倒了，就是屋頂被吹走了，情況非常糟糕。",
-    "Zhège dìqū bèi táifēng pòhuài de xiāngdāng yánzhòng, bùshì shùmù dǎo le, jiùshì wūdǐng bèi chuī zǒu le, qíngkuàng fēicháng zāogāo.",
+    "Zhège dìqū bèi táifēng pòhuài de xiāngdāng yánzhòng, búshì shùmù dǎo le, jiùshì wūdǐng bèi chuī zǒu le, qíngkuàng fēicháng zāogāo.",
     "This area was damaged quite severely by the typhoon; either trees fell down or roofs were blown away—the situation is very bad.",
     {
      "voice": "book",
@@ -7972,7 +7972,7 @@
    [
     "job",
     "警察的工作主要是保護民眾，讓好人不被傷害。",
-    "Jǐngchá de gōngzuò zhǔyào shì bǎohù mínzhòng, ràng hǎorén bù bèi shānghài.",
+    "Jǐngchá de gōngzuò zhǔyào shì bǎohù mínzhòng, ràng hǎorén bú bèi shānghài.",
     "The police's job is mainly to protect the public, so that good people are not hurt.",
     {
      "voice": "book",
@@ -8248,7 +8248,7 @@
    [
     "safe and sound",
     "每年春節時，爸爸都會送隔壁鄰居一盒蘋果，祝他們每天都平安、如意。",
-    "Měi nián chūnjié shí, bàba dōu huì sòng gébì línjū yī hé píngguǒ, zhù tāmen měi tiān dōu píng'ān, rúyì.",
+    "Měi nián chūnjié shí, bàba dōu huì sòng gébì línjū yì hé píngguǒ, zhù tāmen měi tiān dōu píng'ān, rúyì.",
     "Every year during Spring Festival, Dad gives the neighbor next door a box of apples, wishing them peace and that everything goes as they wish every day.",
     {
      "voice": "book",
@@ -8263,7 +8263,7 @@
    [
     "ordinarily",
     "他的臉色白不是因為不舒服，是因為他平日很少出門。",
-    "Tā de liǎnsè bái bùshì yīnwèi bù shūfu, shì yīnwèi tā píngrì hěn shǎo chūmén.",
+    "Tā de liǎnsè bái búshì yīnwèi bù shūfu, shì yīnwèi tā píngrì hěn shǎo chūmén.",
     "His complexion is pale not because he feels unwell, but because he rarely goes out on ordinary days.",
     null,
     null
@@ -8271,7 +8271,7 @@
    [
     "everyday",
     "網路直播的內容各種各樣，甚至有人因為直播平日生活而變成明星。",
-    "Wǎnglù zhíbō de nèiróng gèzhǒng-gèyàng, shènzhì yǒu rén yīnwèi zhíbō píngrì shēnghuó ér biànchéng míngxīng.",
+    "Wǎnglù zhíbò de nèiróng gèzhǒng-gèyàng, shènzhì yǒu rén yīnwèi zhíbò píngrì shēnghuó ér biànchéng míngxīng.",
     "The content of live internet broadcasts is all kinds of things; some people even become stars because they live-broadcast their everyday life.",
     null,
     null
@@ -8281,7 +8281,7 @@
    [
     "tablet computer",
     "他參加百貨公司的活動，抽到一台價格六萬元的平板電腦， 真是太幸運了！",
-    "Tā cānjiā bǎihuò gōngsī de huódòng, chōu dào yī tái jiàgé liù wàn yuán de píngbǎn diànnǎo, zhēn shì tài xìngyùn le!",
+    "Tā cānjiā bǎihuò gōngsī de huódòng, chōu dào yì tái jiàgé liù wàn yuán de píngbǎn diànnǎo, zhēn shì tài xìngyùn le!",
     "He participated in a department store event and drew a tablet computer worth 60,000 yuan; he was really so lucky!",
     null,
     null
@@ -8399,7 +8399,7 @@
    [
     "bed sheet",
     "今天百貨公司有優惠活動，買一條床單就送一床被子(quilt)。",
-    "Jīntiān bǎihuò gōngsī yǒu yōuhuì huódòng, mǎi yī tiáo chuángdān jiù sòng yī chuáng bèizi.",
+    "Jīntiān bǎihuò gōngsī yǒu yōuhuì huódòng, mǎi yì tiáo chuángdān jiù sòng yì chuáng bèizi.",
     "Today the department store has a special promotion: buy one bed sheet and get one quilt free.",
     null,
     null
@@ -8444,7 +8444,7 @@
    [
     "measure word for large immovable objects such as buildings, mountains, bridges etc",
     "這座古蹟已經有兩百多年的歷史。",
-    "Zhè zuò gǔjì yǐjīng yǒu liǎngbǎi duō nián de lìshǐ.",
+    "Zhè zuò gǔjī yǐjīng yǒu liǎngbǎi duō nián de lìshǐ.",
     "This ancient relic already has a history of more than two hundred years.",
     {
      "voice": "book",
@@ -8459,7 +8459,7 @@
    [
     "cook, chef",
     "那個廚師很有一手，能用一條魚做出五道菜。",
-    "Nàge chúshī hěn yǒu yīshǒu, néng yòng yī tiáo yú zuò chū wǔ dào cài.",
+    "Nàge chúshī hěn yǒu yìshǒu, néng yòng yì tiáo yú zuò chū wǔ dào cài.",
     "That chef is very skilled; he can make five dishes from one fish.",
     null,
     null
@@ -8569,7 +8569,7 @@
    [
     "a copy (of a document)",
     "想申請獎學金的話，得先影印你的證件，再把影本寄給學校。",
-    "Xiǎng shēnqǐng jiǎngxuéjīn de huà, děi xiān yìngyìn nǐ de zhèngjiàn, zài bǎ yǐngběn jì gěi xuéxiào.",
+    "Xiǎng shēnqǐng jiǎngxuéjīn de huà, děi xiān yǐngyìn nǐ de zhèngjiàn, zài bǎ yǐngběn jì gěi xuéxiào.",
     "If you want to apply for a scholarship, you must first photocopy your ID, and then mail the photocopy to the school.",
     null,
     null
@@ -8649,7 +8649,7 @@
    [
     "(position) the back, the rear, (time) later, afterwards",
     "我話先說在前頭，要是你不照他所說的去做，等後頭出了問題，情況可就更複雜了。",
-    "Wǒ huà xiān shuō zài qiántou, yàoshi nǐ bù zhào tā suǒ shuō de qù zuò, děng hòutou chū le wèntí, qíngkuàng kě jiù gèng fúzá le.",
+    "Wǒ huà xiān shuō zài qiántou, yàoshi nǐ bú zhào tā suǒ shuō de qù zuò, děng hòutou chū le wèntí, qíngkuàng kě jiù gèng fùzá le.",
     "I'll say this first (up front): if you don't do as he says, when problems arise later, the situation will become even more complicated.",
     null,
     null
@@ -8689,7 +8689,7 @@
    [
     "never (if used in negative sentence)",
     "雖然我是臺灣人，不過臺灣有一些地方我可是從來都沒去過。",
-    "Suīrán wǒ shì Táiwān rén, bùguò Táiwān yǒu yīxiē dìfāng wǒ kěshì cónglái dōu méi qùguò.",
+    "Suīrán wǒ shì Táiwān rén, búguò Táiwān yǒu yìxiē dìfāng wǒ kěshì cónglái dōu méi qùguò.",
     "Although I am Taiwanese, there are indeed some places in Taiwan that I have never been to.",
     null,
     null
@@ -8709,7 +8709,7 @@
    [
     "heart",
     "王小姐的男朋友不愛她了，真的傷了她的心。",
-    "Wáng xiǎojiě de nánpéngyou bù ài tā le, zhēnde shāng le tā de xīn.",
+    "Wáng xiǎojiě de nánpéngyǒu bú ài tā le, zhēnde shāng le tā de xīn.",
     "Miss Wang's boyfriend doesn't love her anymore; it really broke her heart.",
     null,
     null
@@ -8729,7 +8729,7 @@
    [
     "psychology",
     "正常的生活作息，對身體和心理健康都很重要。",
-    "Zhèngcháng de shēnghuó zuòxī, duì shēntǐ hé xīnlǐ jiànkāng dōu hěn zhòngyào.",
+    "Zhèngcháng de shēnghuó zuòxí, duì shēntǐ hé xīnlǐ jiànkāng dōu hěn zhòngyào.",
     "A normal daily schedule is very important for both physical and mental health.",
     {
      "voice": "book",
@@ -8769,7 +8769,7 @@
    [
     "to endure; to put up with; to exercise patience",
     "A:怎麼回事？外面怎麼這麼吵？ B:鄰居在修理屋頂，快修理好了，你忍耐一下吧。",
-    "A: Zěnme huí shì? Wàimiàn zěnme zhème chǎo? B: Línjū zài xiūlǐ wūdǐng, kuài xiūlǐ hǎo le, nǐ rěnnài yīxià ba.",
+    "A: Zěnme huí shì? Wàimiàn zěnme zhème chǎo? B: Línjū zài xiūlǐ wūdǐng, kuài xiūlǐ hǎo le, nǐ rěnnài yíxià ba.",
     "A: What's the matter? Why is it so noisy outside? B: The neighbor is repairing the roof; it will be fixed soon, so please put up with it for a bit.",
     {
      "voice": "book",
@@ -8938,7 +8938,7 @@
    [
     "to restore",
     "那個地區昨天夜裡突然停水、停電，還好今天中午就恢復正常了。",
-    "Nàge dìqū zuótiān yèlǐ tūrán tíngshuǐ, tíngdiàn, hái hǎo jīntiān zhōngwǔ jiù huīfù zhèngcháng le.",
+    "Nàge dìqū zuótiān yèlǐ túrán tíngshuǐ, tíngdiàn, hái hǎo jīntiān zhōngwǔ jiù huīfù zhèngcháng le.",
     "That area suddenly had a water cut and power outage last night, but fortunately it returned to normal by noon today.",
     {
      "voice": "book",
@@ -8963,7 +8963,7 @@
    [
     "to congratulate",
     "華人在除夕那天，都會跟親人聚在一起吃年夜飯、給紅包，互相恭喜新年好。",
-    "Huárén zài chúxì nà tiān, dōu huì gēn qīnrén jù zài yīqǐ chī niányèfàn, gěi hóngbāo, hùxiāng gōngxǐ xīnnián hǎo.",
+    "Huárén zài chúxì nà tiān, dōu huì gēn qīnrén jù zài yìqǐ chī niányèfàn, gěi hóngbāo, hùxiāng gōngxǐ xīnnián hǎo.",
     "On New Year's Eve, Chinese people always gather with their kinsfolk to eat the New Year's Eve dinner, give red envelopes, and wish each other a Happy New Year.",
     {
      "voice": "book",
@@ -9011,7 +9011,7 @@
    [
     "Lover's Day, Valentine's Day",
     "這種巧克力是情人節最熱門的商品，總是一下子就賣光了。",
-    "Zhè zhǒng qiǎokèlì shì Qíngrénjié zuì rèmén de shāngpǐn, zǒngshì yīxiàzi jiù mài guāng le.",
+    "Zhè zhǒng qiǎokèlì shì Qíngrénjié zuì rèmén de shāngpǐn, zǒngshì yíxiàzi jiù mài guāng le.",
     "This kind of chocolate is the most popular product for Valentine's Day; it always sells out in no time.",
     null,
     null
@@ -9086,7 +9086,7 @@
    [
     "to call to mind",
     "每次當我回憶起大學的社團生活，就會想到那一群知心好友。",
-    "Měi cì dāng wǒ huíyì qǐ dàxué de shètuán shēnghuó, jiù huì xiǎngdào nà yī qún zhīxīn hǎoyǒu.",
+    "Měi cì dāng wǒ huíyì qǐ dàxué de shètuán shēnghuó, jiù huì xiǎngdào nà yì qún zhīxīn hǎoyǒu.",
     "Every time I recall my university club life, I think of that group of close friends.",
     null,
     null
@@ -9195,7 +9195,7 @@
    [
     "to cherish",
     "他非常不愛惜自己的東西，所以東西常不見。",
-    "Tā fēicháng bù àixī zìjǐ de dōngxi, suǒyǐ dōngxi cháng bùjiàn.",
+    "Tā fēicháng bú àixí zìjǐ de dōngxi, suǒyǐ dōngxi cháng bújiàn.",
     "He doesn't cherish his own things at all, so his things often go missing.",
     null,
     null
@@ -9266,7 +9266,7 @@
    [
     "to infect; infection",
     "他手上有傷，醫師建議他三日以內不要碰水，以免感染。",
-    "Tā shǒu shàng yǒu shāng, yīshī jiànyì tā sān rì yǐnèi bùyào pèng shuǐ, yǐmiǎn gǎnrǎn.",
+    "Tā shǒu shàng yǒu shāng, yīshī jiànyì tā sān rì yǐnèi búyào pèng shuǐ, yǐmiǎn gǎnrǎn.",
     "He has an injury on his hand, and the doctor advised him not to touch water for three days to avoid infection.",
     null,
     null
@@ -9369,7 +9369,7 @@
    [
     "(romantic) love",
     "在自由戀愛的時代中，還是有人透過相親的方式來認識另一半。",
-    "Zài zìyóu liàn'ài de shídài zhōng, háishì yǒu rén tòuguò xiāngqīn de fāngshì lái rènshi lìng yībàn.",
+    "Zài zìyóu liàn'ài de shídài zhōng, háishì yǒu rén tòuguò xiàngqīn de fāngshì lái rènshi lìng yíbàn.",
     "In this era of free love, there are still people who get to know their other half through blind dates.",
     null,
     null
@@ -9420,7 +9420,7 @@
    [
     "success",
     "有一份研究報告表示，對陌生環境適應能力越強的人，未來成功的機會也越高。",
-    "Yǒu yī fèn yánjiū bàogào biǎoshì, duì mòshēng huánjìng shìyìng nénglì yuè qiáng de rén, wèilái chénggōng de jīhuì yě yuè gāo.",
+    "Yǒu yí fèn yánjiù bàogào biǎoshì, duì mòshēng huánjìng shìyìng nénglì yuè qiáng de rén, wèilái chénggōng de jīhuì yě yuè gāo.",
     "A research report indicates that the stronger a person's ability to adapt to unfamiliar environments, the higher their chances of success in the future.",
     {
      "voice": "book",
@@ -9435,7 +9435,7 @@
    [
     "member",
     "這項規定是由大會成員一起討論後決定的，必須嚴格遵守。",
-    "Zhè xiàng guīdìng shì yóu dàhuì chéngyuán yīqǐ tǎolùn hòu juédìng de, bìxū yángé zūnshǒu.",
+    "Zhè xiàng guīdìng shì yóu dàhuì chéngyuán yìqǐ tǎolùn hòu juédìng de, bìxū yángé zūnshǒu.",
     "This regulation was decided after discussion by the assembly members together, and must be strictly followed.",
     null,
     null
@@ -9445,7 +9445,7 @@
    [
     "fully grown; adult",
     "在你的國家，成年的孩子常跟父母住在一起，還是滿十八歲就搬出去了？",
-    "Zài nǐ de guójiā, chéngnián de háizi cháng gēn fùmǔ zhù zài yīqǐ, háishì mǎn shíbā suì jiù bān chūqù le?",
+    "Zài nǐ de guójiā, chéngnián de háizi cháng gēn fùmǔ zhù zài yìqǐ, háishì mǎn shíbā suì jiù bān chūqù le?",
     "In your country, do children who have become adults often live with their parents, or do they move out as soon as they turn eighteen?",
     {
      "voice": "book",
@@ -9460,7 +9460,7 @@
    [
     "growth",
     "我們的成長經驗、教育背景都差不多，所以想法也很像。",
-    "Wǒmen de chéngzhǎng jīngyàn, jiàoyù bèijǐng dōu chàbuduō, suǒyǐ xiǎngfǎ yě hěn xiàng.",
+    "Wǒmen de chéngzhǎng jīngyàn, jiàoyù bèijǐng dōu chàbùduō, suǒyǐ xiǎngfǎ yě hěn xiàng.",
     "Our upbringing experiences and educational backgrounds are about the same, so our ideas are also very similar.",
     null,
     null
@@ -9523,7 +9523,7 @@
    [
     "(theatrical) play, show",
     "這部戲不但明星演得好，劇本也寫得不錯，所以票賣得非常好。",
-    "Zhè bù xì bùdàn míngxīng yǎn de hǎo, jùběn yě xiě de bùcuò, suǒyǐ piào mài de fēicháng hǎo.",
+    "Zhè bù xì búdàn míngxīng yǎn de hǎo, jùběn yě xiě de búcuò, suǒyǐ piào mài de fēicháng hǎo.",
     "Not only do the stars act well in this play, but the script is also written quite well, so the tickets sell very well.",
     {
      "voice": "book",
@@ -9553,7 +9553,7 @@
    [
     "outdoor",
     "在華語中心，每個學期老師都會帶領學生參加戶外教學的活動。",
-    "Zài Huáyǔ zhōngxīn, měi ge xuéqī lǎoshī dōu huì dàilǐng xuéshēng cānjiā hùwài jiàoxué de huódòng.",
+    "Zài Huáyǔ zhōngxīn, měi ge xuéqí lǎoshī dōu huì dàilǐng xuéshēng cānjiā hùwài jiàoxué de huódòng.",
     "At the Chinese language center, every semester the teacher leads students to participate in outdoor teaching activities.",
     {
      "voice": "book",
@@ -9668,7 +9668,7 @@
    [
     "process, procedure",
     "報名衝浪課的手續很簡單，只要到辦公室填一張基本資料表就行了。",
-    "Bàomíng chōnglàng kè de shǒuxù hěn jiǎndān, zhǐyào dào bàngōngshì tián yī zhāng jīběn zīliào biǎo jiù xíng le.",
+    "Bàomíng chōnglàng kè de shǒuxù hěn jiǎndān, zhǐyào dào bàngōngshì tián yì zhāng jīběn zīliào biǎo jiù xíng le.",
     "The procedure for registering for the surfing class is very simple; you just need to go to the office and fill out one basic information form.",
     {
      "voice": "book",
@@ -9743,7 +9743,7 @@
    [
     "(of students) to have a job outside of class time, or during vacation",
     "小張不想增加父親的負擔，為了負擔自己的學費，一下課就去打工。",
-    "Xiǎo Zhāng bù xiǎng zēngjiā fùqīn de fùdān, wèile fùdān zìjǐ de xuéfèi, yī xiàkè jiù qù dǎgōng.",
+    "Xiǎo Zhāng bù xiǎng zēngjiā fùqīn de fùdān, wèile fùdān zìjǐ de xuéfèi, yí xiàkè jiù qù dǎgōng.",
     "Little Zhang doesn't want to increase his father's burden; in order to shoulder his own tuition, he goes to work as soon as class is over.",
     null,
     null
@@ -9763,7 +9763,7 @@
    [
     "to have a discount",
     "那家義大利餐廳太貴了，除非打折，要不然我不會去。",
-    "Nà jiā Yìdàlì cāntīng tài guì le, chúfēi dǎzhé, yàobùrán wǒ bù huì qù.",
+    "Nà jiā Yìdàlì cāntīng tài guì le, chúfēi dǎzhé, yàobùrán wǒ bú huì qù.",
     "That Italian restaurant is too expensive; unless there's a discount, otherwise I won't go.",
     null,
     null
@@ -9944,7 +9944,7 @@
    [
     "investment",
     "大多數投資專家都不敢保證在房屋市場一定能賺錢。",
-    "Dàduōshù tóuzī zhuānjiā dōu bù gǎn bǎozhèng zài fángwū shìchǎng yīdìng néng zhuànqián.",
+    "Dàduōshù tóuzī zhuānjiā dōu bù gǎn bǎozhèng zài fángwū shìchǎng yídìng néng zhuànqián.",
     "Most investment experts do not dare to guarantee that you can definitely make money in the housing market.",
     null,
     null
@@ -9954,7 +9954,7 @@
    [
     "to break, to fracture, to snap, to suffer loss, to bend, to twist, to turn, to change direction, convinced, to convert into (currency), discount, rebate, tenth (in price), measure word for theatrical scenes, to fold, accounts book",
     "小元昨天剛買了一件八千元的大衣，沒想到那家服裝店今天打三折，他太吃虧了。",
-    "Xiǎoyuán zuótiān gāng mǎi le yī jiàn bāqiān yuán de dàyī, méi xiǎngdào nà jiā fúzhuāngdiàn jīntiān dǎ sān zhé, tā tài chīkuī le.",
+    "Xiǎoyuán zuótiān gāng mǎi le yí jiàn bāqiān yuán de dàyī, méi xiǎngdào nà jiā fúzhuāngdiàn jīntiān dǎ sān zhé, tā tài chīkuī le.",
     "Xiaoyuan just bought an 8,000-yuan coat yesterday; unexpectedly, that clothing store is having a 70% off sale today—he really suffered a loss.",
     {
      "voice": "book",
@@ -9994,7 +9994,7 @@
    [
     "to complain",
     "我在山上工作，手機的訊號很弱，朋友常抱怨我的電話不是打不通，就是聲音不清楚。",
-    "Wǒ zài shānshàng gōngzuò, shǒujī de xìnhào hěn ruò, péngyǒu cháng bàoyuàn wǒ de diànhuà bú shì dǎ bù tōng, jiù shì shēngyīn bù qīngchu.",
+    "Wǒ zài shānshàng gōngzuò, shǒujī de xùnhào hěn ruò, péngyǒu cháng bàoyuàn wǒ de diànhuà bú shì dǎ bù tōng, jiù shì shēngyīn bù qīngchu.",
     "I work in the mountains, and the cell phone signal is very weak. My friends often complain that my phone either can't be reached or the voice is unclear.",
     {
      "voice": "book",
@@ -10119,7 +10119,7 @@
    [
     "to take out",
     "我剛剛忘了把垃圾拿出去丟，還好你提醒我。",
-    "Wǒ gānggāng wàng le bǎ lèsè ná chūqù diū, háohǎo nǐ tíxǐng wǒ.",
+    "Wǒ gānggāng wàng le bǎ lèsè ná chūqù diū, háihǎo nǐ tíxǐng wǒ.",
     "I just forgot to take the garbage out to throw away—good thing you reminded me.",
     null,
     null
@@ -10169,7 +10169,7 @@
    [
     "to be willing to part with sth",
     "父母總是捨得給孩子最好的，卻捨不得對自己好一點兒。",
-    "Fùmǔ zǒngshì shědé gěi háizi zuì hǎo de, què shěbudé duì zìjǐ hǎo yīdiǎnr.",
+    "Fùmǔ zǒngshì shědé gěi háizi zuì hǎo de, què shěbudé duì zìjǐ hǎo yìdiǎnr.",
     "Parents are always willing to give their children the best, yet they can't bear to treat themselves a little better.",
     null,
     null
@@ -10179,7 +10179,7 @@
    [
     "to sweep the floor",
     "暑假的時候，我跟弟弟一起做家事。我掃地，他洗碗筷。",
-    "Shǔjià de shíhou, wǒ gēn dìdi yīqǐ zuò jiāshì. Wǒ sǎo dì, tā xǐ wǎnkuài.",
+    "Shǔjià de shíhòu, wǒ gēn dìdi yìqǐ zuò jiāshì. Wǒ sǎodì, tā xǐ wǎnkuài.",
     "During summer vacation, I do housework together with my younger brother. I sweep the floor, and he washes the dishes.",
     null,
     null
@@ -10199,7 +10199,7 @@
    [
     "(used after certain verbs to express completion, fulfillment, removal etc)",
     "我伯伯在鄉下有一塊土地，可是地點很偏僻，想賣也賣不掉。",
-    "Wǒ bóbo zài xiāngxià yǒu yī kuài tǔdì, kěshì dìdiǎn hěn piānpì, xiǎng mài yě mài bù diào.",
+    "Wǒ bóbo zài xiāngxià yǒu yí kuài tǔdì, kěshì dìdiǎn hěn piānpì, xiǎng mài yě mài bú diào.",
     "My uncle has a piece of land in the countryside, but the location is very remote; even if he wants to sell it, he can't sell it.",
     {
      "voice": "book",
@@ -10212,7 +10212,7 @@
    [
     "to fall, to drop",
     "你那一付筷子剛剛掉到地上弄髒了，我再幫你換一付新的。",
-    "Nǐ nà yī fù kuàizi gānggāng diào dào dìshàng nòng zāng le, wǒ zài bāng nǐ huàn yī fù xīn de.",
+    "Nǐ nà yí fù kuàizi gānggāng diào dào dìshàng nòng zāng le, wǒ zài bāng nǐ huàn yí fù xīn de.",
     "That pair of chopsticks of yours just fell on the ground and got dirty; I'll help you exchange them for a new pair.",
     null,
     null
@@ -10345,7 +10345,7 @@
    [
     "motorcycle",
     "我每天騎車上班前，總是習慣先檢查摩托車的輪子正不正常。",
-    "Wǒ měi tiān qí chē shàngbān qián, zǒngshì xíguàn xiān jiǎnchá mótuōchē de lúnzi zhèng bù zhèngcháng.",
+    "Wǒ měi tiān qí chē shàngbān qián, zǒngshì xíguàn xiān jiǎnchá mótuōchē de lúnzi zhèng bú zhèngcháng.",
     "Before I ride my bike to work every day, I always habitually first check whether the motorcycle's tires are normal.",
     null,
     null
@@ -10485,7 +10485,7 @@
    [
     "stand, stall, booth",
     "在路邊的攤子享受小吃，得注意他們處理食物的方式衛不衛生。",
-    "Zài lùbiān de tānzi xiǎngshòu xiǎochī, děi zhùyì tāmen chǔlǐ shíwù de fāngshì wèi bù wèishēng.",
+    "Zài lùbiān de tānzi xiǎngshòu xiǎochī, děi zhùyì tāmen chǔlǐ shíwù de fāngshì wèi bú wèishēng.",
     "When enjoying snacks at roadside stalls, you need to pay attention to whether their way of handling food is hygienic or not.",
     null,
     null
@@ -10530,7 +10530,7 @@
    [
     "to receive",
     "老闆收到一封寫滿越南文的信，辦公室沒人看得懂，非找人翻譯不可。",
-    "Lǎobǎn shōudào yī fēng xiě mǎn Yuènánwén de xìn, bàngōngshì méi rén kàn de dǒng, fēi zhǎo rén fānyì bùkě.",
+    "Lǎobǎn shōudào yì fēng xiě mǎn Yuènánwén de xìn, bàngōngshì méi rén kàn de dǒng, fēi zhǎo rén fānyì bùkě.",
     "The boss received a letter written entirely in Vietnamese; no one in the office could understand it, so he absolutely must find someone to translate it.",
     {
      "voice": "book",
@@ -10575,7 +10575,7 @@
    [
     "radio",
     "為了提高英文程度，我除了認真上課、寫作業，還每天聽收音機的英文廣播。",
-    "Wèile tígāo Yīngwén chéngdù, wǒ chúle rènzhēn shàngkè, xiě zuòyè, hái měi tiān tīng shōuyīnjī de Yīngwén guǎngbō.",
+    "Wèile tígāo Yīngwén chéngdù, wǒ chúle rènzhēn shàngkè, xiě zuòyè, hái měi tiān tīng shōuyīnjī de Yīngwén guǎngbò.",
     "In order to raise my English level, besides attending class seriously and doing homework, I also listen to English radio broadcasts every day.",
     {
      "voice": "book",
@@ -10705,7 +10705,7 @@
    [
     "teaching; instruction",
     "在華語中心，每個學期老師都會帶領學生參加戶外教學的活動。",
-    "Zài Huáyǔ zhōngxīn, měi ge xuéqī lǎoshī dōu huì dàilǐng xuéshēng cānjiā hùwài jiàoxué de huódòng.",
+    "Zài Huáyǔ zhōngxīn, měi ge xuéqí lǎoshī dōu huì dàilǐng xuéshēng cānjiā hùwài jiàoxué de huódòng.",
     "At the Chinese language center, every semester the teacher leads students to participate in outdoor teaching activities.",
     {
      "voice": "book",
@@ -10728,7 +10728,7 @@
    [
     "teacher",
     "孔子不僅是中國偉大教師的代表，他的教育和哲學思想，對華人的影響也很大。",
-    "Kǒngzǐ bùjǐn shì Zhōngguó wěidà jiàoshī de dàibiǎo, tā de jiàoyù hé zhéxué sīxiǎng, duì Huárén de yǐngxiàng yě hěn dà.",
+    "Kǒngzǐ bùjǐn shì Zhōngguó wěidà jiàoshī de dàibiǎo, tā de jiàoyù hé zhéxué sīxiǎng, duì Huárén de yǐngxiǎng yě hěn dà.",
     "Confucius is not only a representative of China's great teachers, but his educational and philosophical thoughts have also had a great influence on Chinese people.",
     {
      "voice": "book",
@@ -10778,7 +10778,7 @@
    [
     "to take a walk, to stroll",
     "我不太喜歡流很多汗，所以不常跑步，比較喜歡在公園散步。",
-    "Wǒ bù tài xǐhuān liú hěn duō hàn, suǒyǐ bù cháng pǎobù, bǐjiào xǐhuān zài gōngyuán sànbù.",
+    "Wǒ bú tài xǐhuān liú hěn duō hàn, suǒyǐ bù cháng pǎobù, bǐjiào xǐhuān zài gōngyuán sànbù.",
     "I don't really like to sweat a lot, so I don't run often; I prefer to take walks in the park.",
     {
      "voice": "book",
@@ -10879,7 +10879,7 @@
    [
     "document",
     "一般來說，面試時要準備的相關文件包括個人基本資料、畢業證書等等。",
-    "Yībān lái shuō, miànshì shí yào zhǔnbèi de xiāngguān wénjiàn bāokuò gèrén jīběn zīliào, bìyè zhèngshū děngděng.",
+    "Yìbān lái shuō, miànshì shí yào zhǔnbèi de xiāngguān wénjiàn bāokuò gèrén jīběn zīliào, bìyè zhèngshū děngděng.",
     "Generally speaking, the relevant documents to prepare for an interview include basic personal information, graduation certificate, and so on.",
     {
      "voice": "book",
@@ -10934,7 +10934,7 @@
    [
     "new type; new kind",
     "公司不斷推銷新型電子產品，通常是為了刺激客戶購買。",
-    "Gōngsī bùduàn tuīxiāo xīnxíng diànzǐ chǎnpǐn, tōngcháng shì wèile cìjī kèhù gòumǎi.",
+    "Gōngsī búduàn tuīxiāo xīnxíng diànzǐ chǎnpǐn, tōngcháng shì wèile cìjī kèhù gòumǎi.",
     "Companies constantly promote new types of electronic products, usually in order to stimulate customers to buy.",
     null,
     null
@@ -11047,7 +11047,7 @@
    [
     "Sun Moon Lake",
     "下課以後，我要跟同學討論去日月潭旅行的事情。",
-    "Xiàkè yǐhòu, wǒ yào gēn tóngxué tǎolùn qù Rìyuètán lǚxíng de shìqing.",
+    "Xiàkè yǐhòu, wǒ yào gēn tóngxué tǎolùn qù Rìyuè Tán lǚxíng de shìqíng.",
     "After class, I want to discuss the trip to Sun Moon Lake with my classmates.",
     null,
     null
@@ -11132,7 +11132,7 @@
    [
     "breakfast",
     "我每天睡覺前都會把明天的早餐預備好，這樣一起床只要加熱就能吃了。",
-    "Wǒ měitiān shuìjiào qián dōu huì bǎ míngtiān de zǎocān yùbèi hǎo, zhèyàng yī qǐchuáng zhǐyào jiārè jiù néng chī le.",
+    "Wǒ měitiān shuìjiào qián dōu huì bǎ míngtiān de zǎocān yùbèi hǎo, zhèyàng yì qǐchuáng zhǐyào jiārè jiù néng chī le.",
     "Every day before going to bed, I prepare tomorrow's breakfast, so that as soon as I get up, I just need to heat it up and can eat.",
     {
      "voice": "book",
@@ -11147,7 +11147,7 @@
    [
     "a little earlier",
     "老闆要我照確定的日期去南部出差，如果有什麼改變，他會早點兒通知我。",
-    "Lǎobǎn yào wǒ zhào quèdìng de rìqī qù nánbù chūchāi, rúguǒ yǒu shénme gǎibiàn, tā huì zǎodiǎnr tōngzhī wǒ.",
+    "Lǎobǎn yào wǒ zhào quèdìng de rìqí qù nánbù chūchāi, rúguǒ yǒu shénme gǎibiàn, tā huì zǎodiǎnr tōngzhī wǒ.",
     "The boss wants me to go on a business trip to the south according to the confirmed date; if there are any changes, he will notify me earlier.",
     null,
     null
@@ -11212,7 +11212,7 @@
    [
     "star (movie or television)",
     "這部戲不但明星演得好，劇本也寫得不錯，所以票賣得非常好。",
-    "Zhè bù xì bùdàn míngxīng yǎn de hǎo, jùběn yě xiě de bùcuò, suǒyǐ piào mài de fēicháng hǎo.",
+    "Zhè bù xì búdàn míngxīng yǎn de hǎo, jùběn yě xiě de búcuò, suǒyǐ piào mài de fēicháng hǎo.",
     "Not only do the stars act well in this play, but the script is also written quite well, so the tickets sell very well.",
     {
      "voice": "book",
@@ -11292,7 +11292,7 @@
    [
     "Sunday",
     "我每個星期天早上都跟家人去教堂。",
-    "Wǒ měi ge xīngqītiān zǎoshang dōu gēn jiārén qù jiàotáng.",
+    "Wǒ měi ge xīngqítiān zǎoshang dōu gēn jiārén qù jiàotáng.",
     "Every Sunday morning I go to church with my family.",
     {
      "voice": "book",
@@ -11327,7 +11327,7 @@
    [
     "spring",
     "春天來了，天氣變暖和了，院子裡開了各種顏色的花，給人帶來一種新的希望。",
-    "Chūntiān lái le, tiānqì biàn nuǎnhuo le, yuànzi lǐ kāi le gè zhǒng yánsè de huā, gěi rén dàilái yī zhǒng xīn de xīwàng.",
+    "Chūntiān lái le, tiānqì biàn nuǎnhuo le, yuànzi lǐ kāi le gè zhǒng yánsè de huā, gěi rén dàilái yì zhǒng xīn de xīwàng.",
     "Spring has come, the weather has become warmer, and flowers of various colors have blossomed in the yard, bringing people a new kind of hope.",
     {
      "voice": "book",
@@ -11425,7 +11425,7 @@
    [
     "fashion",
     "我認為多看時尚雜誌、多看模特兒怎麼穿衣服，應該就能使自己的穿著更有品味。",
-    "Wǒ rènwéi duō kàn shíshàng zázhì, duō kàn mótè'er zěnme chuān yīfu, yīnggāi jiù néng shǐ zìjǐ de chuānzhuó gèng yǒu pǐnwèi.",
+    "Wǒ rènwéi duō kàn shíshàng zázhì, duō kàn mótèr zěnme chuān yīfu, yīnggāi jiù néng shǐ zìjǐ de chuānzhuó gèng yǒu pǐnwèi.",
     "I think that by reading more fashion magazines and looking more at how models wear clothes, you should be able to make your own clothing more tasteful.",
     {
      "voice": "book",
@@ -11585,7 +11585,7 @@
    [
     "schoolbag",
     "那家文具店賣的文具種類很多，像筆、書包、本子等學生用品，不僅品質好，價錢也不貴。",
-    "Nà jiā wénjù diàn mài de wénjù zhǒnglèi hěn duō, xiàng bǐ, shūbāo, běnzi děng xuésheng yòngpǐn, bùjǐn pǐnzhì hǎo, jiàqián yě bù guì.",
+    "Nà jiā wénjù diàn mài de wénjù zhǒnglèi hěn duō, xiàng bǐ, shūbāo, běnzi děng xuésheng yòngpǐn, bùjǐn pǐnzhí hǎo, jiàqián yě bú guì.",
     "The stationery store sells many kinds of stationery, such as pens, backpacks, notebooks, and other student supplies; not only is the quality good, but the price is also not expensive.",
     null,
     null
@@ -11630,7 +11630,7 @@
    [
     "desk",
     "路旁有很多小白花，我常常摘一些放在書桌上，看著看著心情就愉快了。",
-    "Lù páng yǒu hěn duō xiǎo bái huā, wǒ chángcháng zhāi yīxiē fàng zài shūzhuō shàng, kàn zhe kàn zhe xīnqíng jiù yúkuài le.",
+    "Lù páng yǒu hěn duō xiǎo bái huā, wǒ chángcháng zhāi yìxiē fàng zài shūzhuō shàng, kàn zhe kàn zhe xīnqíng jiù yúkuài le.",
     "There are many small white flowers by the roadside; I often pick some and put them on my desk, and as I look at them, my mood becomes cheerful.",
     null,
     null
@@ -11690,7 +11690,7 @@
    [
     "lowest (amount)",
     "去旅行的話，我有法子讓你用最少的預算擁有最豐富的行程。",
-    "Qù lǚxíng de huà, wǒ yǒu fǎzi ràng nǐ yòng zuì shǎo de yùsuàn yǒngyǒu zuì fēngfù de xíngchéng.",
+    "Qù lǚxíng de huà, wǒ yǒu fázi ràng nǐ yòng zuì shǎo de yùsuàn yǒngyǒu zuì fēngfù de xíngchéng.",
     "If you go traveling, I have a way to let you have the richest itinerary with the smallest budget.",
     null,
     null
@@ -11775,7 +11775,7 @@
    [
     "sometimes",
     "每年冬天快到時，舅舅和舅媽就開始計畫去滑雪，有時還約我跟媽媽一起去。",
-    "Měi nián dōngtiān kuài dào shí, jiùjiu hé jiùmā jiù kāishǐ jìhuà qù huáxuě, yǒushí hái yuē wǒ gēn māma yīqǐ qù.",
+    "Měi nián dōngtiān kuài dào shí, jiùjiu hé jiùmā jiù kāishǐ jìhuà qù huáxuě, yǒushí hái yuē wǒ gēn māma yìqǐ qù.",
     "Every year when winter is approaching, my uncle and aunt start planning to go skiing, and sometimes they even invite me and my mom to go together.",
     {
      "voice": "book",
@@ -11855,7 +11855,7 @@
    [
     "friend",
     "他最近常常跟朋友一起玩。",
-    "Tā zuìjìn chángcháng gēn péngyǒu yīqǐ wán.",
+    "Tā zuìjìn chángcháng gēn péngyǒu yìqǐ wán.",
     "He often hangs out with friends recently.",
     {
      "voice": "book",
@@ -11880,7 +11880,7 @@
    [
     "waiter, waitress",
     "那位服務生不笑的時候，樣子看起來很兇，其實他對客人的態度很好。",
-    "Nà wèi fúwùshēng bù xiào de shíhou, yàngzi kàn qǐlái hěn xiōng, qíshí tā duì kèrén de tàidù hěn hǎo.",
+    "Nà wèi fúwùshēng bú xiào de shíhou, yàngzi kàn qǐlái hěn xiōng, qíshí tā duì kèrén de tàidù hěn hǎo.",
     "When that waiter doesn't smile, he looks very fierce, but actually his attitude toward customers is very good.",
     {
      "voice": "book",
@@ -11910,7 +11910,7 @@
    [
     "midterm",
     "期中測驗的結果明天就會公布，大家都很緊張。",
-    "Qīzhōng cèyàn de jiéguǒ míngtiān jiù huì gōngbù, dàjiā dōu hěn jǐnzhāng.",
+    "Qízhōng cèyàn de jiéguǒ míngtiān jiù huì gōngbù, dàjiā dōu hěn jǐnzhāng.",
     "The results of the midterm exam will be announced tomorrow, and everyone is very nervous.",
     null,
     null
@@ -11963,7 +11963,7 @@
    [
     "end of semester",
     "這個週末我過得很充實，不但完成了期末報告，還跟同學去游泳、衝浪。",
-    "Zhège zhōumò wǒ guò de hěn chōngshí, búdàn wánchéng le qīmò bàogào, hái gēn tóngxué qù yóuyǒng, chōnglàng.",
+    "Zhège zhōumò wǒ guò de hěn chōngshí, búdàn wánchéng le qímò bàogào, hái gēn tóngxué qù yóuyǒng, chōnglàng.",
     "This weekend I had a very full time—not only did I finish my final report, but I also went swimming and surfing with classmates.",
     {
      "voice": "book",
@@ -11978,7 +11978,7 @@
    [
     "final exam",
     "這次期末考的題目很難，大家的成績都不好，還有幾個人被當了。",
-    "Zhè cì qīmò kǎo de tímù hěn nán, dàjiā de chéngjì dōu bù hǎo, hái yǒu jǐ ge rén bèi dāng le.",
+    "Zhè cì qímò kǎo de tímù hěn nán, dàjiā de chéngjī dōu bù hǎo, hái yǒu jǐ ge rén bèi dāng le.",
     "The questions on this final exam were very difficult; everyone’s grades were bad, and several people even failed the course.",
     {
      "voice": "book",
@@ -12003,7 +12003,7 @@
    [
     "wood",
     "康先生把這塊木頭刻成了一隻鳥，這個藝術作品完成後，還能放在美術館呢！",
-    "Kāng xiānsheng bǎ zhè kuài mùtou kè chéng le yī zhī niǎo, zhège yìshù zuòpǐn wánchéng hòu, hái néng fàng zài měishùguǎn ne!",
+    "Kāng xiānsheng bǎ zhè kuài mùtou kè chéng le yì zhī niǎo, zhège yìshù zuòpǐn wánchéng hòu, hái néng fàng zài měishùguǎn ne!",
     "Mr. Kang carved this piece of wood into a bird; after this artwork is finished, it can even be placed in an art museum!",
     {
      "voice": "book",
@@ -12098,7 +12098,7 @@
    [
     "bunch",
     "我送了一束玫瑰花給女朋友，一共有二十朵。這幾朵玫瑰花好漂亮喔！",
-    "Wǒ sòng le yī shù méiguī huā gěi nǚpéngyǒu, yīgòng yǒu èrshí duǒ. Zhè jǐ duǒ méiguī huā hǎo piàoliang o!",
+    "Wǒ sòng le yí shù méiguī huā gěi nǚpéngyǒu, yígòng yǒu èrshí duǒ. Zhè jǐ duǒ méiguī huā hǎo piàoliang o!",
     "I gave a bouquet of roses to my girlfriend; there are twenty roses in total. These few roses are so pretty!",
     null,
     null
@@ -12178,7 +12178,7 @@
    [
     "measure word for airplanes",
     "擁有一架小飛機並親自在天空上駕駛，一直是孫小姐的夢想。",
-    "Yōngyǒu yí jià xiǎo fēijī bìng qīnzì zài tiānkōng shàng jiàshǐ, yìzhí shì Sūn xiǎojiě de mèngxiǎng.",
+    "Yǒngyǒu yí jià xiǎo fēijī bìng qīnzì zài tiānkōng shàng jiàshǐ, yìzhí shì Sūn xiǎojiě de mèngxiǎng.",
     "Owning a small airplane and piloting it in the sky oneself has always been Miss Sun's dream.",
     null,
     null
@@ -12198,7 +12198,7 @@
    [
     "measure word for long slender objects, e.g. cigarettes, guitar strings",
     "今天是我女兒十歲的生日，我在蛋糕上點上十根蠟燭，一根代表一歲。",
-    "Jīntiān shì wǒ nǚ'ér shí suì de shēngrì, wǒ zài dàngāo shàng diǎn shàng shí gēn làzhú, yī gēn dàibiǎo yī suì.",
+    "Jīntiān shì wǒ nǚ'ér shí suì de shēngrì, wǒ zài dàngāo shàng diǎn shàng shí gēn làzhú, yì gēn dàibiǎo yí suì.",
     "Today is my daughter's tenth birthday; I lit ten candles on the cake, each one representing one year of age.",
     {
      "voice": "book",
@@ -12248,7 +12248,7 @@
    [
     "bucket",
     "妹妹提了一個小桶水，很細心地幫爸爸擦櫃子。",
-    "Mèimei tí le yī gè xiǎo tǒng shuǐ, hěn xìxīn de bāng bàba cā guìzi.",
+    "Mèimei tí le yí gè xiǎo tǒng shuǐ, hěn xìxīn de bāng bàba cā guìzi.",
     "My younger sister carried a small bucket of water and carefully helped Dad wipe the cabinet.",
     null,
     null
@@ -12278,7 +12278,7 @@
    [
     "comforter, quilt",
     "這條棉被是用品質很好的棉花做的，裡面的棉又白又溫暖。",
-    "Zhè tiáo miánbèi shì yòng pǐnzhì hěn hǎo de miánhuā zuò de, lǐmiàn de mián yòu bái yòu wēnnuǎn.",
+    "Zhè tiáo miánbèi shì yòng pǐnzhí hěn hǎo de miánhuā zuò de, lǐmiàn de mián yòu bái yòu wēnnuǎn.",
     "This cotton quilt is made from high-quality cotton; the cotton inside is both white and warm.",
     null,
     null
@@ -12298,7 +12298,7 @@
    [
     "forest",
     "在山上烤肉時要非常注意，一不小心就可能引起森林火災。",
-    "Zài shānshàng kǎoròu shí yào fēicháng zhùyì, yī bù xiǎoxīn jiù kěnéng yǐnqǐ sēnlín huǒzāi.",
+    "Zài shānshàng kǎoròu shí yào fēicháng zhùyì, yí bù xiǎoxīn jiù kěnéng yǐnqǐ sēnlín huǒzāi.",
     "When having a barbecue in the mountains, you must be very careful; if you are not careful, it may cause a forest fire.",
     {
      "voice": "book",
@@ -12431,7 +12431,7 @@
    [
     "tree",
     "那位老先生走著走著，路旁的樹木突然倒了下來，他差一點就受傷了。",
-    "Nà wèi lǎo xiānshēng zǒuzhe zǒuzhe, lù páng de shùmù tūrán dǎo le xiàlái, tā chà yīdiǎn jiù shòushāng le.",
+    "Nà wèi lǎo xiānshēng zǒuzhe zǒuzhe, lù páng de shùmù túrán dǎo le xiàlái, tā chà yìdiǎn jiù shòushāng le.",
     "That elderly gentleman was walking and walking, when suddenly the trees beside the road fell down; he was almost injured.",
     {
      "voice": "book",
@@ -12461,7 +12461,7 @@
    [
     "air tickets",
     "張老闆開會開得太久，沒趕上飛機，只好花錢再買一張機票了。",
-    "Zhāng lǎobǎn kāihuì kāi de tài jiǔ, méi gǎnshàng fēijī, zhǐhǎo huā qián zài mǎi yī zhāng jīpiào le.",
+    "Zhāng lǎobǎn kāihuì kāi de tài jiǔ, méi gǎnshàng fēijī, zhǐhǎo huā qián zài mǎi yì zhāng jīpiào le.",
     "Boss Zhang's meeting went on too long, and he didn't catch the plane, so he had no choice but to spend money to buy another ticket.",
     null,
     null
@@ -12501,7 +12501,7 @@
    [
     "sales counter; front desk; bar",
     "我去醫院看完病後，醫生給了我一張單子去櫃檯付錢和領藥。",
-    "Wǒ qù yīyuàn kàn wán bìng hòu, yīshēng gěi le wǒ yī zhāng dānzi qù guìtái fù qián hé lǐng yào.",
+    "Wǒ qù yīyuàn kàn wán bìng hòu, yīshēng gěi le wǒ yì zhāng dānzi qù guìtái fù qián hé lǐng yào.",
     "After I finished seeing the doctor at the hospital, the doctor gave me a form to go to the counter to pay and pick up medicine.",
     null,
     null
@@ -12705,7 +12705,7 @@
    [
     "section, period",
     "因為工作太忙的關係，夏小姐已經有一段時間沒上街購物了。",
-    "Yīnwèi gōngzuò tài máng de guānxì, Xià xiǎojiě yǐjīng yǒu yī duàn shíjiān méi shàngjiē gòuwù le.",
+    "Yīnwèi gōngzuò tài máng de guānxì, Xià xiǎojiě yǐjīng yǒu yí duàn shíjiān méi shàngjiē gòuwù le.",
     "Because she is too busy with work, Miss Xia has not gone out shopping for some time.",
     {
      "voice": "book",
@@ -12720,7 +12720,7 @@
    [
     "to bargain, to haggle",
     "在夜市買東西的時候，有些人會跟老闆殺價。",
-    "Zài yèshì mǎi dōngxi de shíhou, yǒuxiē rén huì gēn lǎobǎn shājià.",
+    "Zài yèshì mǎi dōngxi de shíhòu, yǒuxiē rén huì gēn lǎobǎn shājià.",
     "When shopping at the night market, some people will bargain with the vendor.",
     null,
     null
@@ -12755,7 +12755,7 @@
    [
     "for example; for instance; such as",
     "這個我覺得最難忘的回憶應該是跟「第一次」相關的經驗，比如第一次戀愛、第一次當背包客等等。",
-    "Zhège wǒ juéde zuì nánwàng de huíyì yīnggāi shì gēn “dì yī cì” xiāngguān de jīngyàn, bǐrú dì yī cì liàn'ài, dì yī cì dāng bèibāokè děngděng.",
+    "Zhège wǒ juéde zuì nánwàng de huíyì yīnggāi shì gēn “dì yī cì” xiāngguān de jīngyàn, bǐrú dì yī cì liàn'ài, dì yī cì dāng bēibāokè děngděng.",
     "The most memorable memory for me, I think, should be experiences related to 'first times,' such as first love, being a backpacker for the first time, and so on.",
     {
      "voice": "book",
@@ -12780,7 +12780,7 @@
    [
     "to compete",
     "他跑得很快，如果跟他比賽，我沒有機會贏，一定會輸。",
-    "Tā pǎo de hěn kuài, rúguǒ gēn tā bǐsài, wǒ méiyǒu jīhuì yíng, yīdìng huì shū.",
+    "Tā pǎo de hěn kuài, rúguǒ gēn tā bǐsài, wǒ méiyǒu jīhuì yíng, yídìng huì shū.",
     "He runs very fast; if I compete with him, I have no chance of winning—I will definitely lose.",
     {
      "voice": "book",
@@ -13043,7 +13043,7 @@
    [
     "to be all right (out of danger or trouble)",
     "小張出車禍雖然賠了很多錢，不過好在人沒事。",
-    "Xiǎo Zhāng chū chēhuò suīrán péi le hěn duō qián, bùguò hǎozài rén méi shì.",
+    "Xiǎo Zhāng chū chēhuò suīrán péi le hěn duō qián, búguò hǎozài rén méi shì.",
     "Although Xiao Zhang had a car accident and paid a lot of money, fortunately no one was hurt.",
     null,
     null
@@ -13061,7 +13061,7 @@
    [
     "think nothing of it; it's my pleasure; you're welcome",
     "A:要不是你幫忙，現在我還找不到工作呢！ B:沒什麼，朋友之間本來就應該互相幫助。",
-    "A: Yàobùshì nǐ bāngmáng, xiànzài wǒ hái zhǎo bù dào gōngzuò ne! B: Méi shénme, péngyǒu zhījiān běnlái jiù yīnggāi hùxiāng bāngzhù.",
+    "A: Yàobúshì nǐ bāngmáng, xiànzài wǒ hái zhǎo bú dào gōngzuò ne! B: Méi shénme, péngyǒu zhījiān běnlái jiù yīnggāi hùxiāng bāngzhù.",
     "A: If it weren't for your help, I still wouldn't have found a job now! B: It's nothing; between friends, we should help each other by nature.",
     {
      "voice": "book",
@@ -13106,7 +13106,7 @@
    [
     "boring",
     "跟張先生聊天時，總是我問一句，他答一句，真沒意思。",
-    "Gēn Zhāng xiānsheng liáotiān shí, zǒngshì wǒ wèn yī jù, tā dá yī jù, zhēn méi yìsi.",
+    "Gēn Zhāng xiānsheng liáotiān shí, zǒngshì wǒ wèn yí jù, tā dá yí jù, zhēn méi yìsi.",
     "When chatting with Mr. Zhang, it's always I ask one sentence and he answers one sentence; it's really boring.",
     {
      "voice": "book",
@@ -13159,7 +13159,7 @@
    [
     "There is no way to, to be unable to",
     "因為學校缺乏經費，宿舍的電腦設備暫時沒辦法改善。",
-    "Yīnwèi xuéxiào quēfá jīngfèi, sùshè de diànnǎo shèbèi zànshí méi bànfǎ gǎishàn.",
+    "Yīnwèi xuéxiào quēfá jīngfèi, sùshè de diànnǎo shèbèi zhànshí méi bànfǎ gǎishàn.",
     "Because the school lacks funds, the computer equipment in the dormitory cannot be improved for the time being.",
     {
      "voice": "book",
@@ -13219,7 +13219,7 @@
    [
     "river",
     "黑板上畫著一條河、一個湖，學生們還想畫一些山和房子。",
-    "Hēibǎn shàng huàzhe yī tiáo hé, yī gè hú, xuéshēngmen hái xiǎng huà yīxiē shān hé fángzi.",
+    "Hēibǎn shàng huàzhe yì tiáo hé, yí gè hú, xuéshēngmen hái xiǎng huà yìxiē shān hé fángzi.",
     "On the blackboard, a river and a lake are drawn; the students also want to draw some mountains and houses.",
     {
      "voice": "book",
@@ -13264,7 +13264,7 @@
    [
     "law",
     "孔先生學法律，不但是為了當好律師，也是為了保護家人。",
-    "Kǒng xiānsheng xué fǎlǜ, bùdàn shì wèile dāng hǎo lǜshī, yě shì wèile bǎohù jiārén.",
+    "Kǒng xiānsheng xué fǎlǜ, búdàn shì wèile dāng hǎo lǜshī, yě shì wèile bǎohù jiārén.",
     "Mr. Kong studies law not only to become a good lawyer but also to protect his family.",
     {
      "voice": "book",
@@ -13342,7 +13342,7 @@
    [
     "to wash",
     "你的白襯衫上面有一個黑點，快脫下來，我幫你洗一洗。",
-    "Nǐ de bái chènshān shàngmiàn yǒu yī gè hēi diǎn, kuài tuō xiàlái, wǒ bāng nǐ xǐ yī xǐ.",
+    "Nǐ de bái chènshān shàngmiàn yǒu yí gè hēi diǎn, kuài tuō xiàlái, wǒ bāng nǐ xǐ yì xǐ.",
     "There is a black spot on your white shirt; quickly take it off, and I'll help you wash it.",
     null,
     null
@@ -13387,7 +13387,7 @@
    [
     "hole",
     "我的裙子破了個洞，還好室友有針和線，幫我補了起來。",
-    "Wǒ de qúnzi pòle ge dòng, háohǎo shìyǒu yǒu zhēn hé xiàn, bāng wǒ bǔle qǐlái.",
+    "Wǒ de qúnzi pòle ge dòng, háihǎo shìyǒu yǒu zhēn hé xiàn, bāng wǒ bǔle qǐlái.",
     "My skirt had a hole, but luckily my roommate had a needle and thread and helped me mend it.",
     null,
     null
@@ -13397,7 +13397,7 @@
    [
     "to live",
     "人生短短幾十年，一輩子很快就過去了，因此應該活得精彩、過得有意義。",
-    "Rénshēng duǎnduǎn jǐ shí nián, yībèizi hěn kuài jiù guòqù le, yīncǐ yīnggāi huó de jīngcǎi, guò de yǒu yìyì.",
+    "Rénshēng duǎnduǎn jǐ shí nián, yíbèizi hěn kuài jiù guòqù le, yīncǐ yīnggāi huó de jīngcǎi, guò de yǒu yìyì.",
     "Life is only a short few decades; a lifetime passes quickly, so one should live splendidly and meaningfully.",
     null,
     null
@@ -13435,7 +13435,7 @@
    [
     "to flow",
     "我不太喜歡流很多汗，所以不常跑步，比較喜歡在公園散步。",
-    "Wǒ bù tài xǐhuān liú hěn duō hàn, suǒyǐ bù cháng pǎobù, bǐjiào xǐhuān zài gōngyuán sànbù.",
+    "Wǒ bú tài xǐhuān liú hěn duō hàn, suǒyǐ bù cháng pǎobù, bǐjiào xǐhuān zài gōngyuán sànbù.",
     "I don't really like to sweat a lot, so I don't run often; I prefer to take walks in the park.",
     {
      "voice": "book",
@@ -13508,7 +13508,7 @@
    [
     "island (in the ocean)",
     "臺灣是一個海島國家，周圍的海底有豐富的珍貴資源。",
-    "Táiwān shì yī gè hǎidǎo guójiā, zhōuwéi de hǎidǐ yǒu fēngfù de zhēnguì zīyuán.",
+    "Táiwān shì yí gè hǎidǎo guójiā, zhōuwéi de hǎidǐ yǒu fēngfù de zhēnguì zīyuán.",
     "Taiwan is an island country; the seabed around it has rich and precious resources.",
     {
      "voice": "book",
@@ -13553,7 +13553,7 @@
    [
     "Tamsui or Danshui, district of New Taipei City 新北市 (Xīn běi shì), Taiwan",
     "淡水的夕陽很美，如此的美麗風景，是約會的極佳地點。",
-    "Dànshuǐ de xīyáng hěn měi, rúcǐ de měilì fēngjǐng, shì yuēhuì de jíjiā dìdiǎn.",
+    "Dànshuǐ de xìyáng hěn měi, rúcǐ de měilì fēngjǐng, shì yuēhuì de jíjiā dìdiǎn.",
     "The sunset in Tamsui is very beautiful; such a beautiful scenery is an excellent place for a date.",
     null,
     null
@@ -13581,7 +13581,7 @@
    [
     "very late at night",
     "在冬天的深夜裡，坐在溫暖的地毯上靜靜地看書是一種享受。",
-    "Zài dōngtiān de shēnyè lǐ, zuò zài wēnnuǎn de dìtǎn shàng jìngjìng de kànshū shì yī zhǒng xiǎngshòu.",
+    "Zài dōngtiān de shēnyè lǐ, zuò zài wēnnuǎn de dìtǎn shàng jìngjìng de kànshū shì yì zhǒng xiǎngshòu.",
     "In the late night of winter, sitting on a warm carpet and reading quietly is a kind of enjoyment.",
     null,
     null
@@ -13636,7 +13636,7 @@
    [
     "to lose weight",
     "妳身高一百七十公分，體重六十公斤，還不到減肥的程度。",
-    "Nǐ shēngāo yībǎi qīshí gōngfēn, tǐzhòng liùshí gōngjīn, hái bù dào jiǎnféi de chéngdù.",
+    "Nǐ shēngāo yìbǎi qīshí gōngfēn, tǐzhòng liùshí gōngjīn, hái bú dào jiǎnféi de chéngdù.",
     "You are 170 cm tall and weigh 60 kg; you are not yet at the level where you need to lose weight.",
     null,
     null
@@ -13822,7 +13822,7 @@
    [
     "skiing",
     "像衝浪、滑雪那樣的戶外活動，又刺激又好玩，不用說，絕對能吸引青少年。",
-    "Xiàng chōnglàng, huáxuě nàyàng de hùwài huódòng, yòu cìjī yòu hǎowán, bùyòng shuō, juéduì néng xīyǐn qīngshàonián.",
+    "Xiàng chōnglàng, huáxuě nàyàng de hùwài huódòng, yòu cìjī yòu hǎowán, búyòng shuō, juéduì néng xīyǐn qīngshàonián.",
     "Outdoor activities like surfing and skiing are both exciting and fun; needless to say, they can definitely attract teenagers.",
     {
      "voice": "book",
@@ -13870,7 +13870,7 @@
    [
     "to act, to perform",
     "這部戲不但明星演得好，劇本也寫得不錯，所以票賣得非常好。",
-    "Zhè bù xì bùdàn míngxīng yǎn de hǎo, jùběn yě xiě de bùcuò, suǒyǐ piào mài de fēicháng hǎo.",
+    "Zhè bù xì búdàn míngxīng yǎn de hǎo, jùběn yě xiě de búcuò, suǒyǐ piào mài de fēicháng hǎo.",
     "Not only do the stars act well in this play, but the script is also written quite well, so the tickets sell very well.",
     {
      "voice": "book",
@@ -13885,7 +13885,7 @@
    [
     "performance",
     "A:為什麼活動中心連一個人都沒有？今天不是有吉他社的表演嗎？ B:你搞錯了，演出日期是下個星期三。",
-    "A: Wèishénme huódòng zhōngxīn lián yí ge rén dōu méiyǒu? Jīntiān bú shì yǒu jítā shè de biǎoyǎn ma? B: Nǐ gǎo cuò le, yǎnchū rìqī shì xià ge xīngqīsān.",
+    "A: Wèishénme huódòng zhōngxīn lián yí ge rén dōu méiyǒu? Jīntiān bú shì yǒu jítā shè de biǎoyǎn ma? B: Nǐ gǎo cuò le, yǎnchū rìqí shì xià ge xīngqísān.",
     "A: Why is there not a single person at the activity center? Isn't there a guitar club performance today? B: You got it wrong; the performance date is next Wednesday.",
     {
      "voice": "book",
@@ -13925,7 +13925,7 @@
    [
     "concert",
     "這個週末有一場演唱會，你要不要跟我一起去看？",
-    "Zhè ge zhōumò yǒu yī chǎng yǎnchànghuì, nǐ yào bu yào gēn wǒ yīqǐ qù kàn?",
+    "Zhè ge zhōumò yǒu yì chǎng yǎnchànghuì, nǐ yào bu yào gēn wǒ yìqǐ qù kàn?",
     "This weekend there is a concert, do you want to go watch it with me?",
     {
      "voice": "book",
@@ -13990,7 +13990,7 @@
    [
     "wet",
     "天空突然下起了大雨，我的衣服和頭髮都濕了。",
-    "Tiānkōng tūrán xià qǐ le dà yǔ, wǒ de yīfu hé tóufa dōu shī le.",
+    "Tiānkōng túrán xià qǐ le dà yǔ, wǒ de yīfu hé tóufa dōu shī le.",
     "Suddenly it started raining heavily, and my clothes and hair all got wet.",
     {
      "voice": "book",
@@ -14175,7 +14175,7 @@
    [
     "hot water",
     "這種麵不必煮，只要倒進熱水、泡幾分鐘，就可以吃了。",
-    "Zhè zhǒng miàn bùbì zhǔ, zhǐyào dào jìn rèshuǐ, pào jǐ fēnzhōng, jiù kěyǐ chī le.",
+    "Zhè zhǒng miàn búbì zhǔ, zhǐyào dào jìn rèshuǐ, pào jǐ fēnzhōng, jiù kěyǐ chī le.",
     "This kind of noodles doesn't need to be boiled; just pour hot water over them, let them brew for a few minutes, and they're ready to eat.",
     null,
     null
@@ -14185,7 +14185,7 @@
    [
     "hotdog",
     "李先生從不吃泡麵、薯條、熱狗那樣的食物，因為他覺得不健康。",
-    "Lǐ xiānshēng cóngbù chī pàomiàn, shǔtiáo, règǒu nàyàng de shíwù, yīnwèi tā juéde bù jiànkāng.",
+    "Lǐ xiānshēng cóngbù chī pàomiàn, shǔtiáo, règǒu nàyàng de shíwù, yīnwèi tā juéde bú jiànkāng.",
     "Mr. Li never eats foods like instant noodles, French fries, or hot dogs, because he thinks they are unhealthy.",
     {
      "voice": "book",
@@ -14245,7 +14245,7 @@
    [
     "to go for a hike (especially in the hills or mountains)",
     "假日我常跟家人一塊兒去郊區爬山、野餐。",
-    "Jiàrì wǒ cháng gēn jiārén yīkuàir qù jiāoqū páshān, yěcān.",
+    "Jiàrì wǒ cháng gēn jiārén yíkuàir qù jiāoqū páshān, yěcān.",
     "On holidays, I often go hiking and picnicking in the suburbs together with my family.",
     {
      "voice": "book",
@@ -14310,7 +14310,7 @@
    [
     "measure word for slices, tablets, tract of land, area of water",
     "生命就像一片海洋，有時穩定有時瘋狂。",
-    "Shēngmìng jiù xiàng yī piàn hǎiyáng, yǒushí wěndìng yǒushí fēngkuáng.",
+    "Shēngmìng jiù xiàng yí piàn hǎiyáng, yǒushí wěndìng yǒushí fēngkuáng.",
     "Life is like an ocean, sometimes stable and sometimes crazy.",
     null,
     null
@@ -14380,7 +14380,7 @@
    [
     "jeans",
     "小何穿著綠色牛仔褲、紅襯衫，再戴上藍色的帽子，我覺得這些顏色配在一起很醜。",
-    "Xiǎo Hé chuānzhe lǜsè niúzǎikù, hóng chènshān, zài dài shàng lánsè de màozi, wǒ juéde zhèxiē yánsè pèi zài yīqǐ hěn chǒu.",
+    "Xiǎo Hé chuānzhe lǜsè niúzǎikù, hóng chènshān, zài dài shàng lánsè de màozi, wǒ juéde zhèxiē yánsè pèi zài yìqǐ hěn chǒu.",
     "Xiǎo Hé is wearing green jeans, a red shirt, and then puts on a blue hat; I think these colors paired together are very ugly.",
     {
      "voice": "book",
@@ -14395,7 +14395,7 @@
    [
     "steak",
     "顏先生對吃、喝都很講究，吃牛排時應該喝什麼酒，他也很有研究。",
-    "Yán xiānsheng duì chī, hē dōu hěn jiǎngjiū, chī niúpái shí yīnggāi hē shénme jiǔ, tā yě hěn yǒu yánjiū.",
+    "Yán xiānsheng duì chī, hē dōu hěn jiǎngjiù, chī niúpái shí yīnggāi hē shénme jiǔ, tā yě hěn yǒu yánjiù.",
     "Mr. Yan is very particular about eating and drinking; he has also studied what wine should be drunk when eating steak.",
     {
      "voice": "book",
@@ -14505,7 +14505,7 @@
    [
     "scholarship",
     "如果想得到獎學金，必須達成每科成績八十五分以上的要求。",
-    "Rúguǒ xiǎng dédào jiǎngxuéjīn, bìxū dáchéng měi kē chéngjì bāshíwǔ fēn yǐshàng de yāoqiú.",
+    "Rúguǒ xiǎng dédào jiǎngxuéjīn, bìxū dáchéng měi kē chéngjī bāshíwǔ fēn yǐshàng de yāoqiú.",
     "If you want to get the scholarship, you must fulfill the requirement of a score of eighty-five or above in every subject.",
     {
      "voice": "book",
@@ -14520,7 +14520,7 @@
    [
     "jade article",
     "這塊玉的品質不錯，如果做成玉器應該可以賣出好價錢。",
-    "Zhè kuài yù de pǐnzhì bùcuò, rúguǒ zuòchéng yùqì yīnggāi kěyǐ mài chū hǎo jiàqián.",
+    "Zhè kuài yù de pǐnzhí búcuò, rúguǒ zuòchéng yùqì yīnggāi kěyǐ mài chū hǎo jiàqián.",
     "The quality of this piece of jade is quite good; if it is made into jade ware, it should be able to sell for a good price.",
     null,
     null
@@ -14540,7 +14540,7 @@
    [
     "toy",
     "A:這個玩具雖然可愛，但是不適合送給剛滿月的孩子，我們還是送紅包吧！ B:也好。送紅包也不錯。",
-    "A: Zhège wánjù suīrán kě'ài, dànshì bù shìhé sòng gěi gāng mǎn yuè de háizi, wǒmen háishì sòng hóngbāo ba! B: Yě hǎo. Sòng hóngbāo yě bùcuò.",
+    "A: Zhège wánjù suīrán kě'ài, dànshì bú shìhé sòng gěi gāng mǎn yuè de háizi, wǒmen háishì sòng hóngbāo ba! B: Yě hǎo. Sòng hóngbāo yě búcuò.",
     "A: Although this toy is cute, it's not suitable to give to a child who has just turned one month old; we might as well give a red envelope! B: That's fine. Giving a red envelope is also good.",
     {
      "voice": "book",
@@ -14570,7 +14570,7 @@
    [
     "precious",
     "臺灣是一個海島國家，周圍的海底有豐富的珍貴資源。",
-    "Táiwān shì yī gè hǎidǎo guójiā, zhōuwéi de hǎidǐ yǒu fēngfù de zhēnguì zīyuán.",
+    "Táiwān shì yí gè hǎidǎo guójiā, zhōuwéi de hǎidǐ yǒu fēngfù de zhēnguì zīyuán.",
     "Taiwan is an island country; the seabed around it has rich and precious resources.",
     {
      "voice": "book",
@@ -14605,7 +14605,7 @@
    [
     "player",
     "球員的表現讓教練不斷搖頭，並表示得加強平常的訓練。",
-    "Qiúyuán de biǎoxiàn ràng jiàoliàn bùduàn yáotóu, bìng biǎoshì děi jiāqiáng píngcháng de xùnliàn.",
+    "Qiúyuán de biǎoxiàn ràng jiàoliàn búduàn yáotóu, bìng biǎoshì děi jiāqiáng píngcháng de xùnliàn.",
     "The players' performance made the coach constantly shake his head, and he indicated that they need to strengthen their regular training.",
     null,
     null
@@ -14615,7 +14615,7 @@
    [
     "sport field, ball court",
     "昨天棒球賽進行到一半時突然下起了大雨，雖然後來雨停了，但因為球場太溼，也無法繼續比賽了。",
-    "Zuótiān bàngqiúsài jìnxíng dào yíbàn shí tūrán xià qǐ le dàyǔ, suīrán hòulái yǔ tíng le, dàn yīnwèi qiúchǎng tài shī, yě wúfǎ jìxù bǐsài le.",
+    "Zuótiān bàngqiúsài jìnxíng dào yíbàn shí túrán xià qǐ le dàyǔ, suīrán hòulái yǔ tíng le, dàn yīnwèi qiúchǎng tài shī, yě wúfǎ jìxù bǐsài le.",
     "Yesterday, when the baseball game had proceeded to halfway, it suddenly started raining heavily. Although the rain stopped later, because the field was too wet, the game could not continue.",
     {
      "voice": "book",
@@ -14710,7 +14710,7 @@
    [
     "bottle",
     "媽媽把放在院子裡的一堆空瓶子、空罐子都扔了。",
-    "Māma bǎ fàng zài yuànzi lǐ de yī duī kōng píngzi, kōng guànzi dōu rēng le.",
+    "Māma bǎ fàng zài yuànzi lǐ de yì duī kōng píngzi, kōng guànzi dōu rēng le.",
     "Mom threw away all the empty bottles and empty cans that were placed in the yard.",
     null,
     null
@@ -14846,7 +14846,7 @@
    [
     "to be used for",
     "身分證是用來證明一個人的身分時使用的。",
-    "Shēnfènzhèng shì yòng lái zhèngmíng yī ge rén de shēnfèn shí shǐyòng de.",
+    "Shēnfènzhèng shì yòng lái zhèngmíng yí ge rén de shēnfèn shí shǐyòng de.",
     "An identity card is used when proving a person's identity.",
     null,
     null
@@ -14906,7 +14906,7 @@
    [
     "to eat a meal",
     "帶孩子到餐廳用餐，得提醒他們別到處奔跑，免得跌倒。",
-    "Dài háizi dào cāntīng yòngcān, děi tíxǐng tāmen bié dàochù bēnpǎo, miǎnde diēdǎo.",
+    "Dài háizi dào cāntīng yòngcān, děi tíxǐng tāmen bié dàochù bēnpǎo, miǎnde diédǎo.",
     "When taking children to a restaurant to eat, you must remind them not to run around, so they don't fall.",
     null,
     null
@@ -14951,7 +14951,7 @@
    [
     "men",
     "有人說，男人的話題常跟政治有關，女人的話題不是名牌包、就是化妝品。你同意嗎？",
-    "Yǒu rén shuō, nánrén de huàtí cháng gēn zhèngzhì yǒuguān, nǚrén de huàtí bùshì míngpái bāo, jiùshì huàzhuāngpǐn. Nǐ tóngyì ma?",
+    "Yǒu rén shuō, nánrén de huàtí cháng gēn zhèngzhì yǒuguān, nǚrén de huàtí búshì míngpái bāo, jiùshì huàzhuāngpǐn. Nǐ tóngyì ma?",
     "Some people say that men's topics are often related to politics, and women's topics are either designer bags or cosmetics. Do you agree?",
     {
      "voice": "book",
@@ -15054,7 +15054,7 @@
    [
     "painter, artist",
     "那位畫家的作品十分生動，畫裡的人物好像真的能從畫裡走出來一樣。",
-    "Nà wèi huàjiā de zuòpǐn shífēn shēngdòng, huà lǐ de rénwù hǎoxiàng zhēn de néng cóng huà lǐ zǒu chūlái yīyàng.",
+    "Nà wèi huàjiā de zuòpǐn shífēn shēngdòng, huà lǐ de rénwù hǎoxiàng zhēn de néng cóng huà lǐ zǒu chūlái yíyàng.",
     "That painter's works are extremely vivid; the figures in the paintings seem as if they could really walk out of the paintings.",
     {
      "voice": "book",
@@ -15157,7 +15157,7 @@
    [
     "sickness, illness, disease",
     "朋子看了好幾次醫生，吃了好幾個星期的藥，病總算好了。",
-    "Péngzǐ kàn le hǎo jǐ cì yīshēng, chī le hǎo jǐ gè xīngqī de yào, bìng zǒngsuàn hǎo le.",
+    "Péngzǐ kàn le hǎo jǐ cì yīshēng, chī le hǎo jǐ gè xīngqí de yào, bìng zǒngsuàn hǎo le.",
     "Pengzi saw the doctor several times and took medicine for several weeks, and her illness finally got better.",
     {
      "voice": "book",
@@ -15393,7 +15393,7 @@
    [
     "if, supposing",
     "爸爸常教導我做人要謙虛，太驕傲的話，不僅讓人討厭，做事也可能不順利。",
-    "Bàba cháng jiàodǎo wǒ zuòrén yào qiānxū, tài jiāo'ào de huà, bùjǐn ràng rén tǎoyàn, zuòshì yě kěnéng bù shùnlì.",
+    "Bàba cháng jiàodǎo wǒ zuòrén yào qiānxū, tài jiāo'ào de huà, bùjǐn ràng rén tǎoyàn, zuòshì yě kěnéng bú shùnlì.",
     "Dad often teaches me to be modest. If you are too arrogant, not only will people dislike you, but things may not go smoothly either.",
     {
      "voice": "book",
@@ -15418,7 +15418,7 @@
    [
     "leather belt",
     "那家工廠生產的皮鞋、皮帶，不但品質好，價錢也不貴。",
-    "Nà jiā gōngchǎng shēngchǎn de píxié, pídài, bùdàn pǐnzhí hǎo, jiàqián yě bù guì.",
+    "Nà jiā gōngchǎng shēngchǎn de píxié, pídài, búdàn pǐnzhí hǎo, jiàqián yě bú guì.",
     "The leather shoes and belts that that factory produces are not only good in quality, but also not expensive in price.",
     {
      "voice": "book",
@@ -15433,7 +15433,7 @@
    [
     "leather shoes",
     "那家工廠生產的皮鞋、皮帶，不但品質好，價錢也不貴。",
-    "Nà jiā gōngchǎng shēngchǎn de píxié, pídài, bùdàn pǐnzhí hǎo, jiàqián yě bù guì.",
+    "Nà jiā gōngchǎng shēngchǎn de píxié, pídài, búdàn pǐnzhí hǎo, jiàqián yě bú guì.",
     "The leather shoes and belts that that factory produces are not only good in quality, but also not expensive in price.",
     {
      "voice": "book",
@@ -15461,7 +15461,7 @@
    [
     "small box",
     "你放餅乾盒的時候輕一點兒，餅乾碎了就不好吃、不好拿了。",
-    "Nǐ fàng bǐnggān hé de shíhou qīng yīdiǎnr, bǐnggān suì le jiù bù hǎochī, bù hǎo ná le.",
+    "Nǐ fàng bǐnggān hé de shíhou qīng yìdiǎnr, bǐnggān suì le jiù bù hǎochī, bù hǎo ná le.",
     "When you put down the cookie box, be a bit gentler; if the cookies break into pieces, they won't taste good and won't be easy to pick up.",
     null,
     null
@@ -15526,7 +15526,7 @@
    [
     "theory of relativity",
     "著名的科學家愛因斯坦（ Àiyīnsītǎn, Albert Einstein）發明了相對論（Theory of Relativity），這個理論對後來的科學研究產生了重大的影響。",
-    "Zhùmíng de kēxuéjiā Àiyīnsītǎn fāmíng le xiāngduìlùn, zhège lǐlùn duì hòulái de kēxué yánjiū chǎnshēng le zhòngdà de yǐngxiǎng.",
+    "Zhùmíng de kēxuéjiā Àiyīnsītǎn fāmíng le xiāngduìlùn, zhège lǐlùn duì hòulái de kēxué yánjiù chǎnshēng le zhòngdà de yǐngxiǎng.",
     "The famous scientist Albert Einstein developed the theory of relativity; this theory had a major impact on later scientific research.",
     null,
     null
@@ -15729,7 +15729,7 @@
    [
     "to understand",
     "不要僅根據表面來判斷一個人或一件事，得花時間深入瞭解。",
-    "Bùyào jǐn gēnjù biǎomiàn lái pànduàn yī gè rén huò yī jiàn shì, děi huā shíjiān shēnrù liǎojiě.",
+    "Búyào jǐn gēnjù biǎomiàn lái pànduàn yí gè rén huò yí jiàn shì, děi huā shíjiān shēnrù liǎojiě.",
     "Don't judge a person or a matter based only on the surface; you must spend time to understand deeply.",
     null,
     null
@@ -15762,7 +15762,7 @@
    [
     "short (in length)",
     "歐先生有閱讀的障礙，就算一篇極短的文章，讀起來也覺得很困難。",
-    "Ōu xiānsheng yǒu yuèdú de zhàng'ài, jiùsuàn yī piān jí duǎn de wénzhāng, dú qǐlái yě juéde hěn kùnnán.",
+    "Ōu xiānsheng yǒu yuèdú de zhàng'ài, jiùsuàn yì piān jí duǎn de wénzhāng, dú qǐlái yě juéde hěn kùnnán.",
     "Mr. Ou has a reading obstacle; even a very short article feels difficult for him to read.",
     {
      "voice": "book",
@@ -15777,7 +15777,7 @@
    [
     "short pants",
     "弟弟愛穿短褲，不愛穿長褲。",
-    "Dìdi ài chuān duǎnkù, bù ài chuān chángkù.",
+    "Dìdi ài chuān duǎnkù, bú ài chuān chángkù.",
     "My younger brother loves to wear shorts, not long pants.",
     {
      "voice": "book",
@@ -15802,7 +15802,7 @@
    [
     "petroleum",
     "這兩個國家因為搶石油資源，而把對方當成了敵人。",
-    "Zhè liǎng ge guójiā yīnwèi qiǎng shíyóu zīyuán, ér bǎ duìfāng dāngchéng le dírén.",
+    "Zhè liǎng ge guójiā yīnwèi qiǎng shíyóu zīyuán, ér bǎ duìfāng dàngchéng le dírén.",
     "These two countries, because they are fighting over oil resources, have regarded each other as enemies.",
     {
      "voice": "book",
@@ -15817,7 +15817,7 @@
    [
     "stone, rock",
     "這個地區是個危險地帶，因為經常一下雨就有石頭掉下來，有時候連路都會塌了。",
-    "Zhège dìqū shì ge wēixiǎn dìdài, yīnwèi jīngcháng yí xià yǔ jiù yǒu shítou diào xiàlái, yǒu shíhou lián lù dōu huì tā le.",
+    "Zhège dìqū shì ge wéixiǎn dìdài, yīnwèi jīngcháng yí xià yǔ jiù yǒu shítou diào xiàlái, yǒu shíhou lián lù dōu huì tā le.",
     "This area is a dangerous zone, because whenever it rains, rocks often fall, and sometimes even the road collapses.",
     {
      "voice": "book",
@@ -15842,7 +15842,7 @@
    [
     "graduate school",
     "王教授推薦我去念那個研究所的翻譯課程。",
-    "Wáng jiàoshòu tuījiàn wǒ qù niàn nàge yánjiūsuǒ de fānyì kèchéng.",
+    "Wáng jiàoshòu tuījiàn wǒ qù niàn nàge yánjiùsuǒ de fānyì kèchéng.",
     "Professor Wang recommended that I go study the translation course at that graduate institute.",
     null,
     null
@@ -15955,7 +15955,7 @@
    [
     "community, apartment complex",
     "要維持社區良好的生活品質，就要從不亂丟垃圾、減少家庭噪音做起。",
-    "Yào wéichí shèqū liánghǎo de shēnghuó pǐnzhí, jiù yào cóng bù luàn diū lèsè, jiǎnshǎo jiātíng zàoyīn zuò qǐ.",
+    "Yào wéichí shèqū liánghǎo de shēnghuó pǐnzhí, jiù yào cóng bú luàn diū lèsè, jiǎnshǎo jiātíng zàoyīn zuò qǐ.",
     "To maintain a good quality of life in the community, we must start by not littering and reducing household noise.",
     {
      "voice": "book",
@@ -16015,7 +16015,7 @@
    [
     "father's mother; paternal grandmother",
     "錢小姐戴的那副耳環就像星光一樣美麗，聽說那是祖母留給她的回憶。",
-    "Qián xiǎojiě dài de nà fù ěrhuán jiù xiàng xīngguāng yīyàng měilì, tīngshuō nà shì zǔmǔ liú gěi tā de huíyì.",
+    "Qián xiǎojiě dài de nà fù ěrhuán jiù xiàng xīngguāng yíyàng měilì, tīngshuō nà shì zǔmǔ liú gěi tā de huíyì.",
     "That pair of earrings Miss Qian is wearing is as beautiful as starlight; I heard that they are a memory her grandmother left to her.",
     null,
     null
@@ -16035,7 +16035,7 @@
    [
     "to wish",
     "每年春節時，爸爸都會送隔壁鄰居一盒蘋果，祝他們每天都平安、如意。",
-    "Měi nián chūnjié shí, bàba dōu huì sòng gébì línjū yī hé píngguǒ, zhù tāmen měi tiān dōu píng'ān, rúyì.",
+    "Měi nián chūnjié shí, bàba dōu huì sòng gébì línjū yì hé píngguǒ, zhù tāmen měi tiān dōu píng'ān, rúyì.",
     "Every year during Spring Festival, Dad gives the neighbor next door a box of apples, wishing them peace and that everything goes as they wish every day.",
     {
      "voice": "book",
@@ -16060,7 +16060,7 @@
    [
     "mysterious",
     "在戶外的夜景中攝影，以月光當作背景可增加神秘的感覺。",
-    "Zài hùwài de yèjǐng zhōng shèyǐng, yǐ yuèguāng dāngzuò bèijǐng kě zēngjiā shénmì de gǎnjué.",
+    "Zài hùwài de yèjǐng zhōng shèyǐng, yǐ yuèguāng dàngzuò bèijǐng kě zēngjiā shénmì de gǎnjué.",
     "When photographing outdoor night scenes, using moonlight as the background can add a mysterious feeling.",
     null,
     null
@@ -16160,7 +16160,7 @@
    [
     "second",
     "這次世界運動會的一百公尺賽跑，美國運動員跑出了九點三七秒的新記錄。",
-    "Zhè cì shìjiè yùndònghuì de yībǎi gōngchǐ sàipǎo, Měiguó yùndòngyuán pǎochū le jiǔ diǎn sān qī miǎo de xīn jìlù.",
+    "Zhè cì shìjiè yùndònghuì de yìbǎi gōngchǐ sàipǎo, Měiguó yùndòngyuán pǎochū le jiǔ diǎn sān qī miǎo de xīn jìlù.",
     "In this World Games 100-meter race, the American athlete set a new record of 9.37 seconds.",
     null,
     null
@@ -16190,7 +16190,7 @@
    [
     "to grow, to plant",
     "我種了一些瓜，賣了五分之四，剩下的就全送人了。",
-    "Wǒ zhòng le yīxiē guā, mài le wǔ fēn zhī sì, shèngxià de jiù quán sòng rén le.",
+    "Wǒ zhòng le yìxiē guā, mài le wǔ fēn zhī sì, shèngxià de jiù quán sòng rén le.",
     "I grew some melons and sold four-fifths of them; the rest I gave all away.",
     null,
     null
@@ -16240,7 +16240,7 @@
    [
     "sudden; abrupt; unexpected",
     "他的突然出現，讓我們都感到驚訝。",
-    "Tā de tūrán chūxiàn, ràng wǒmen dōu gǎndào jīngyà.",
+    "Tā de túrán chūxiàn, ràng wǒmen dōu gǎndào jīngyà.",
     "His sudden appearance surprised us all.",
     null,
     "tatoeba.org #284074 (CK) & #479026 (biglion)"
@@ -16250,7 +16250,7 @@
    [
     "window",
     "窗外正下著大雨，我又沒帶傘，看來得在公司多留一會兒了。",
-    "Chuāngwài zhèng xiàzhe dàyǔ, wǒ yòu méi dài sǎn, kànlái děi zài gōngsī duō liú yīhuìr le.",
+    "Chuāngwài zhèng xiàzhe dàyǔ, wǒ yòu méi dài sǎn, kànlái děi zài gōngsī duō liú yìhuǐr le.",
     "It's raining heavily outside the window, and I didn't bring an umbrella, so it seems that I'll have to stay at the office a while longer.",
     null,
     null
@@ -16395,7 +16395,7 @@
    [
     "to answer",
     "跟張先生聊天時，總是我問一句，他答一句，真沒意思。",
-    "Gēn Zhāng xiānsheng liáotiān shí, zǒngshì wǒ wèn yī jù, tā dá yī jù, zhēn méi yìsi.",
+    "Gēn Zhāng xiānsheng liáotiān shí, zǒngshì wǒ wèn yí jù, tā dá yí jù, zhēn méi yìsi.",
     "When chatting with Mr. Zhang, it's always I ask one sentence and he answers one sentence; it's really boring.",
     {
      "voice": "book",
@@ -16463,7 +16463,7 @@
    [
     "signature",
     "刷卡購物時，店員會先確認你的簽名是不是和信用卡上的相同。",
-    "Shuākǎ gòuwù shí, diànyuán huì xiān quèrèn nǐ de qiānmíng shì bùshì hé xìnyòngkǎ shàng de xiāngtóng.",
+    "Shuākǎ gòuwù shí, diànyuán huì xiān quèrèn nǐ de qiānmíng shì búshì hé xìnyòngkǎ shàng de xiāngtóng.",
     "When paying by credit card, the clerk will first confirm whether your signature is the same as the one on the credit card.",
     {
      "voice": "book",
@@ -16476,7 +16476,7 @@
    [
     "to sign one's name, autograph",
     "紀先生的部落格擁有不少讀者，下個週末他要辦一場新書活動，買了新書的讀者都可以請他簽名。",
-    "Jì xiānsheng de bùluògé yōngyǒu bùshǎo dúzhě, xià gè zhōumò tā yào bàn yī chǎng xīnshū huódòng, mǎi le xīnshū de dúzhě dōu kěyǐ qǐng tā qiānmíng.",
+    "Jì xiānsheng de bùluògé yǒngyǒu bùshǎo dúzhě, xià gè zhōumò tā yào bàn yì chǎng xīnshū huódòng, mǎi le xīnshū de dúzhě dōu kěyǐ qǐng tā qiānmíng.",
     "Mr. Ji's blog has quite a few readers; next weekend he will hold a new book event, and readers who have bought the new book can ask him for an autograph.",
     {
      "voice": "book",
@@ -16667,7 +16667,7 @@
    [
     "classifier for grade and level",
     "他很聰明，成績又非常好，因此完成初級班的課程後，學校讓他跳過中級，到高級班學習，一連跳了兩級。",
-    "Tā hěn cōngmíng, chéngjì yòu fēicháng hǎo, yīncǐ wánchéng chūjí bān de kèchéng hòu, xuéxiào ràng tā tiàoguò zhōngjí, dào gāojí bān xuéxí, yīlián tiào le liǎng jí.",
+    "Tā hěn cōngmíng, chéngjī yòu fēicháng hǎo, yīncǐ wánchéng chūjí bān de kèchéng hòu, xuéxiào ràng tā tiàoguò zhōngjí, dào gāojí bān xuéxí, yìlián tiào le liǎng jí.",
     "He is very smart and his grades are also excellent, so after completing the beginner-level class curriculum, the school let him skip the intermediate level and study in the advanced class—he skipped two levels in a row.",
     null,
     null
@@ -16695,7 +16695,7 @@
    [
     "measure word for sets, series, groups of people, batteries",
     "同事搬新家，我們送他一組茶具，恭喜他吧。",
-    "Tóngshì bān xīn jiā, wǒmen sòng tā yī zǔ chájù, gōngxǐ tā ba.",
+    "Tóngshì bān xīn jiā, wǒmen sòng tā yì zǔ chájù, gōngxǐ tā ba.",
     "A colleague is moving to a new home; let's give him a tea set to congratulate him.",
     null,
     null
@@ -16756,7 +16756,7 @@
    [
     "outcome; result; consequence",
     "期中測驗的結果明天就會公布，大家都很緊張。",
-    "Qīzhōng cèyàn de jiéguǒ míngtiān jiù huì gōngbù, dàjiā dōu hěn jǐnzhāng.",
+    "Qízhōng cèyàn de jiéguǒ míngtiān jiù huì gōngbù, dàjiā dōu hěn jǐnzhāng.",
     "The results of the midterm exam will be announced tomorrow, and everyone is very nervous.",
     null,
     null
@@ -16839,7 +16839,7 @@
    [
     "green",
     "童先生穿著一件綠色的襯衫，配上一條咖啡色的褲子，看起來真像一棵樹。",
-    "Tóng xiānsheng chuānzhe yī jiàn lǜsè de chènshān, pèi shàng yī tiáo kāfēisè de kùzi, kàn qǐlái zhēn xiàng yī kē shù.",
+    "Tóng xiānsheng chuānzhe yí jiàn lǜsè de chènshān, pèi shàng yì tiáo kāfēisè de kùzi, kàn qǐlái zhēn xiàng yì kē shù.",
     "Mr. Tong is wearing a green shirt, matched with a brown pair of pants; he really looks like a tree.",
     {
      "voice": "book",
@@ -16879,7 +16879,7 @@
    [
     "internet friend, cyber acquaintance",
     "小李好幾次約女網友見面，都被拒絕，所以不再跟她聯絡了。",
-    "Xiǎo Lǐ hǎojǐ cì yuē nǚ wǎngyǒu jiànmiàn, dōu bèi jùjué, suǒyǐ bù zài gēn tā liánluò le.",
+    "Xiǎo Lǐ hǎojǐ cì yuē nǚ wǎngyǒu jiànmiàn, dōu bèi jùjué, suǒyǐ bú zài gēn tā liánluò le.",
     "Xiao Li asked his female online friend to meet several times but was rejected each time, so he no longer contacts her.",
     {
      "voice": "book",
@@ -17320,7 +17320,7 @@
    [
     "to stay in contact (with)",
     "小李好幾次約女網友見面，都被拒絕，所以不再跟她聯絡了。",
-    "Xiǎo Lǐ hǎojǐ cì yuē nǚ wǎngyǒu jiànmiàn, dōu bèi jùjué, suǒyǐ bù zài gēn tā liánluò le.",
+    "Xiǎo Lǐ hǎojǐ cì yuē nǚ wǎngyǒu jiànmiàn, dōu bèi jùjué, suǒyǐ bú zài gēn tā liánluò le.",
     "Xiao Li asked his female online friend to meet several times but was rejected each time, so he no longer contacts her.",
     {
      "voice": "book",
@@ -17373,7 +17373,7 @@
    [
     "listening ability",
     "為了提高英文的聽力水平，我除了聽收音機的英文廣播，也會看美國的電視新聞。",
-    "Wèi le tígāo Yīngwén de tīnglì shuǐpíng, wǒ chú le tīng shōuyīnjī de Yīngwén guǎngbō, yě huì kàn Měiguó de diànshì xīnwén.",
+    "Wèi le tígāo Yīngwén de tīnglì shuǐpíng, wǒ chú le tīng shōuyīnjī de Yīngwén guǎngbò, yě huì kàn Měiguó de diànshì xīnwén.",
     "In order to improve my English listening level, besides listening to English radio broadcasts, I also watch American TV news.",
     {
      "voice": "book",
@@ -17507,7 +17507,7 @@
    [
     "children's home, orphanage",
     "小藍從小在育幼院長大，最大的願望就是將來能有一個溫暖的家庭。",
-    "Xiǎo Lán cóngxiǎo zài yùyòuyuàn zhǎngdà, zuì dà de yuànwàng jiùshì jiānglái néng yǒu yī gè wēnnuǎn de jiātíng.",
+    "Xiǎo Lán cóngxiǎo zài yùyòuyuàn zhǎngdà, zuì dà de yuànwàng jiùshì jiānglái néng yǒu yí gè wēnnuǎn de jiātíng.",
     "Xiao Lan grew up in an orphanage; her greatest wish is to have a warm family in the future.",
     {
      "voice": "book",
@@ -17557,7 +17557,7 @@
    [
     "the back, the reverse side",
     "信用卡的正面和背面都有一組號碼，在線上刷卡時用得到。",
-    "Xìnyòngkǎ de zhèngmiàn hé bèimiàn dōu yǒu yī zǔ hàomǎ, zài xiànshàng shuākǎ shí yòng de dào.",
+    "Xìnyòngkǎ de zhèngmiàn hé bèimiàn dōu yǒu yì zǔ hàomǎ, zài xiànshàng shuākǎ shí yòng de dào.",
     "Both the front side and the back of a credit card have a set of numbers; they are used when swiping the card online.",
     null,
     null
@@ -17612,7 +17612,7 @@
    [
     "to take off (clothing)",
     "你的白襯衫上面有一個黑點，快脫下來，我幫你洗一洗。",
-    "Nǐ de bái chènshān shàngmiàn yǒu yī gè hēi diǎn, kuài tuō xiàlái, wǒ bāng nǐ xǐ yī xǐ.",
+    "Nǐ de bái chènshān shàngmiàn yǒu yí gè hēi diǎn, kuài tuō xiàlái, wǒ bāng nǐ xǐ yì xǐ.",
     "There is a black spot on your white shirt; quickly take it off, and I'll help you wash it.",
     null,
     null
@@ -17652,7 +17652,7 @@
    [
     "brain, mind",
     "黃先生這幾天一直發燒，腦子很不清楚，恐怕沒辦法寫劇本。",
-    "Huáng xiānsheng zhè jǐ tiān yīzhí fāshāo, nǎozi hěn bù qīngchu, kǒngpà méi bànfǎ xiě jùběn.",
+    "Huáng xiānsheng zhè jǐ tiān yìzhí fāshāo, nǎozi hěn bù qīngchu, kǒngpà méi bànfǎ xiě jùběn.",
     "Mr. Huang has had a fever for the past few days, his brain is very unclear, and I'm afraid he won't be able to write the script.",
     {
      "voice": "book",
@@ -17712,7 +17712,7 @@
    [
     "bedroom",
     "你的臥室看起來真漂亮！",
-    "Nǐ de wòshì kàn qǐlái zhēn piàoliang!",
+    "Nǐ de wòshì kànqǐlái zhēn piàoliàng!",
     "Your bedroom looks really beautiful!",
     null,
     null
@@ -17790,7 +17790,7 @@
    [
     "stinky",
     "這個地方到處都有垃圾，又髒又臭，誰要住在這裡呢？",
-    "Zhège dìfāng dàochù dōu yǒu lājī, yòu zāng yòu chòu, shéi yào zhù zài zhèlǐ ne?",
+    "Zhège dìfāng dàochù dōu yǒu lèsè, yòu zāng yòu chòu, shéi yào zhù zài zhèlǐ ne?",
     "This place has garbage everywhere; it's both dirty and smelly—who would want to live here?",
     null,
     null
@@ -17825,7 +17825,7 @@
    [
     "measure word for vehicles or machines",
     "這臺洗衣機不轉了，請你拿去修理一下。",
-    "Zhè tái xǐyījī bù zhuàn le, qǐng nǐ ná qù xiūlǐ yīxià.",
+    "Zhè tái xǐyījī bú zhuàn le, qǐng nǐ ná qù xiūlǐ yíxià.",
     "This washing machine has stopped rotating; please take it to be repaired.",
     null,
     null
@@ -17850,7 +17850,7 @@
    [
     "aunt (wife of mother's brother)",
     "每年冬天快到時，舅舅和舅媽就開始計畫去滑雪，有時還約我跟媽媽一起去。",
-    "Měi nián dōngtiān kuài dào shí, jiùjiu hé jiùmā jiù kāishǐ jìhuà qù huáxuě, yǒushí hái yuē wǒ gēn māma yīqǐ qù.",
+    "Měi nián dōngtiān kuài dào shí, jiùjiu hé jiùmā jiù kāishǐ jìhuà qù huáxuě, yǒushí hái yuē wǒ gēn māma yìqǐ qù.",
     "Every year when winter is approaching, my uncle and aunt start planning to go skiing, and sometimes they even invite me and my mom to go together.",
     {
      "voice": "book",
@@ -17913,7 +17913,7 @@
    [
     "dance (performance art), dancing",
     "我們吃完早餐，就動身去舞蹈教室練習舞蹈。",
-    "Wǒmen chī wán zǎocān, jiù dòngshēn qù wǔdǎo jiàoshì liànxí wǔdǎo.",
+    "Wǒmen chī wán zǎocān, jiù dòngshēn qù wǔdào jiàoshì liànxí wǔdào.",
     "After we finished breakfast, we set off for the dance studio to practice dance.",
     null,
     null
@@ -18076,7 +18076,7 @@
    [
     "grassland, lawn",
     "林明生躺在草地上看星星，他感覺真輕鬆。",
-    "Lín Míngshēng tǎng zài cǎodì shàng kàn xīngxing, tā gǎnjué zhēn qīngsōng.",
+    "Lín Míngshēng tǎng zài cǎodì shàng kàn xīngxīng, tā gǎnjué zhēn qīngsōng.",
     "Lin Mingsheng lies on the grass looking at the stars; he feels truly relaxed.",
     null,
     null
@@ -18224,7 +18224,7 @@
    [
     "french fries",
     "李先生從不吃泡麵、薯條、熱狗那樣的食物，因為他覺得不健康。",
-    "Lǐ xiānshēng cóngbù chī pàomiàn, shǔtiáo, règǒu nàyàng de shíwù, yīnwèi tā juéde bù jiànkāng.",
+    "Lǐ xiānshēng cóngbù chī pàomiàn, shǔtiáo, règǒu nàyàng de shíwù, yīnwèi tā juéde bú jiànkāng.",
     "Mr. Li never eats foods like instant noodles, French fries, or hot dogs, because he thinks they are unhealthy.",
     {
      "voice": "book",
@@ -18329,7 +18329,7 @@
    [
     "radish",
     "媽媽煎了一條魚，又煮了蘿蔔湯，看起來都很好吃。",
-    "Māma jiān le yī tiáo yú, yòu zhǔ le luóbo tāng, kàn qǐlái dōu hěn hǎochī.",
+    "Māma jiān le yì tiáo yú, yòu zhǔ le luóbo tāng, kàn qǐlái dōu hěn hǎochī.",
     "Mom pan-fried a fish and also cooked radish soup; they both look delicious.",
     null,
     null
@@ -18417,7 +18417,7 @@
    [
     "(UK) blood group, (US) blood type",
     "經過血液檢查，人們就可以知道自己的血型。",
-    "Jīngguò xuèyè jiǎnchá, rénmen jiù kěyǐ zhīdào zìjǐ de xuèxíng.",
+    "Jīngguò xiěyè jiǎnchá, rénmen jiù kěyǐ zhīdào zìjǐ de xiěxíng.",
     "Through a blood test, people can know their own blood type.",
     null,
     null
@@ -18480,7 +18480,7 @@
    [
     "surfing",
     "報名衝浪課的手續很簡單，只要到辦公室填一張基本資料表就行了。",
-    "Bàomíng chōnglàng kè de shǒuxù hěn jiǎndān, zhǐyào dào bàngōngshì tián yī zhāng jīběn zīliào biǎo jiù xíng le.",
+    "Bàomíng chōnglàng kè de shǒuxù hěn jiǎndān, zhǐyào dào bàngōngshì tián yì zhāng jīběn zīliào biǎo jiù xíng le.",
     "The procedure for registering for the surfing class is very simple; you just need to go to the office and fill out one basic information form.",
     {
      "voice": "book",
@@ -18505,7 +18505,7 @@
    [
     "closet, wardrobe",
     "這個衣櫃有點兒淺，這件厚大衣掛不進去，就算掛進去了， 門也關不起來。",
-    "Zhège yīguì yǒudiǎnr qiǎn, zhè jiàn hòu dàyī guà bù jìnqù, jiùsuàn guà jìnqù le, mén yě guān bù qǐlái.",
+    "Zhège yīguì yǒudiǎnr qiǎn, zhè jiàn hòu dàyī guà bú jìnqù, jiùsuàn guà jìnqù le, mén yě guān bù qǐlái.",
     "This wardrobe is a bit shallow; this thick coat can't hang inside, and even if it could, the door wouldn't close.",
     null,
     null
@@ -18568,7 +18568,7 @@
    [
     "bag",
     "我打開袋子，看見裡面都是垃圾。",
-    "Wǒ dǎkāi dàizi, kànjiàn lǐmiàn dōu shì lājī.",
+    "Wǒ dǎkāi dàizi, kànjiàn lǐmiàn dōu shì lèsè.",
     "I opened the bag and saw that it was all garbage inside.",
     null,
     null
@@ -18578,7 +18578,7 @@
    [
     "blanket; quilt",
     "今天百貨公司有優惠活動，買一條床單就送一床被子(quilt)。",
-    "Jīntiān bǎihuò gōngsī yǒu yōuhuì huódòng, mǎi yī tiáo chuángdān jiù sòng yī chuáng bèizi.",
+    "Jīntiān bǎihuò gōngsī yǒu yōuhuì huódòng, mǎi yì tiáo chuángdān jiù sòng yì chuáng bèizi.",
     "Today the department store has a special promotion: buy one bed sheet and get one quilt free.",
     null,
     null
@@ -18658,7 +18658,7 @@
    [
     "socks",
     "我想買一雙黑色的鞋子和一雙白色的襪子。",
-    "Wǒ xiǎng mǎi yī shuāng hēisè de xiézi hé yī shuāng báisè de wàzi.",
+    "Wǒ xiǎng mǎi yì shuāng hēisè de xiézi hé yì shuāng báisè de wàzi.",
     "I want to buy a pair of black shoes and a pair of white socks.",
     {
      "voice": "book",
@@ -18811,7 +18811,7 @@
    [
     "tourism",
     "在觀光景點銷售紀念品，價格通常比一般商店高一些。",
-    "Zài guānguāng jǐngdiǎn xiāoshòu jìniànpǐn, jiàgé tōngcháng bǐ yībān shāngdiàn gāo yīxiē.",
+    "Zài guānguāng jǐngdiǎn xiāoshòu jìniànpǐn, jiàgé tōngcháng bǐ yìbān shāngdiàn gāo yìxiē.",
     "Souvenirs sold at tourist attractions are usually a bit more expensive than those in regular stores.",
     null,
     null
@@ -18859,7 +18859,7 @@
    [
     "to explain",
     "有一些研究科學的人，對不科學、無法合理解釋的現象都不太相信。",
-    "Yǒu yìxiē yánjiū kēxué de rén, duì bù kēxué, wúfǎ hélǐ jiěshì de xiànxiàng dōu bú tài xiāngxìn.",
+    "Yǒu yìxiē yánjiù kēxué de rén, duì bù kēxué, wúfǎ hélǐ jiěshì de xiànxiàng dōu bú tài xiāngxìn.",
     "Some people who study science do not really believe in unscientific phenomena that cannot be reasonably explained.",
     {
      "voice": "book",
@@ -18962,7 +18962,7 @@
    [
     "training",
     "我們的足球教練認為，比賽前跑步是必要的訓練，從明天起每天得跑一個小時。",
-    "Wǒmen de zúqiú jiàoliàn rènwéi, bǐsài qián pǎobù shì bìyào de xùnliàn, cóng míngtiān qǐ měitiān děi pǎo yī ge xiǎoshí.",
+    "Wǒmen de zúqiú jiàoliàn rènwéi, bǐsài qián pǎobù shì bìyào de xùnliàn, cóng míngtiān qǐ měitiān děi pǎo yí ge xiǎoshí.",
     "Our soccer coach believes that running before a game is necessary training; starting tomorrow, we have to run for an hour every day.",
     {
      "voice": "book",
@@ -19022,7 +19022,7 @@
    [
     "to set up; to establish",
     "臺灣企業到發展中國家設立工廠，是因為當地的人工便宜。",
-    "Táiwān qǐyè dào fāzhǎnzhōng guójiā shèlì gōngchǎng, shì yīnwèi dāngdì de réngōng piányi.",
+    "Táiwān qìyè dào fāzhǎnzhōng guójiā shèlì gōngchǎng, shì yīnwèi dāngdì de réngōng piányi.",
     "Taiwanese enterprises set up factories in developing countries because local labor is cheap.",
     null,
     null
@@ -19057,7 +19057,7 @@
    [
     "to try sth out",
     "今天客人跟著小溫去參觀工廠，也試用了新產品，一切安排都令他十分滿意。",
-    "Jīntiān kèrén gēnzhe Xiǎo Wēn qù cānguān gōngchǎng, yě shìyòng le xīn chǎnpǐn, yīqiè ānpái dōu lìng tā shífēn mǎnyì.",
+    "Jīntiān kèrén gēnzhe Xiǎo Wēn qù cānguān gōngchǎng, yě shìyòng le xīn chǎnpǐn, yíqiè ānpái dōu lìng tā shífēn mǎnyì.",
     "Today the guests followed Xiao Wen to visit the factory and also tried out new products; all the arrangements made him very satisfied.",
     {
      "voice": "book",
@@ -19137,7 +19137,7 @@
    [
     "to know",
     "她很害羞，不敢跟不認識的人說話。",
-    "Tā hěn hàixiū, bù gǎn gēn bù rènshi de rén shuōhuà.",
+    "Tā hěn hàixiū, bù gǎn gēn bú rènshì de rén shuōhuà.",
     "She is very shy and doesn't dare talk to people she doesn't know.",
     null,
     null
@@ -19217,7 +19217,7 @@
    [
     "to be in a romantic relationship; to go steady; to be dating",
     "佳佳認為談戀愛的對象，年齡不重要，容不容易溝通、個性適不適合才是最重要的。",
-    "Jiājiā rènwéi tán liàn'ài de duìxiàng, niánlíng bù zhòngyào, róng bù róngyì gōutōng, gèxìng shì bù shìhé cái shì zuì zhòngyào de.",
+    "Jiājiā rènwéi tán liàn'ài de duìxiàng, niánlíng bú zhòngyào, róng bù róngyì gōutōng, gèxìng shì bú shìhé cái shì zuì zhòngyào de.",
     "Jiajia believes that for a romantic partner, age is not important; whether it is easy to communicate with them and whether their personality suits you are the most important things.",
     {
      "voice": "book",
@@ -19440,7 +19440,7 @@
    [
     "to read",
     "歐先生有閱讀的障礙，就算一篇極短的文章，讀起來也覺得很困難。",
-    "Ōu xiānsheng yǒu yuèdú de zhàng'ài, jiùsuàn yī piān jí duǎn de wénzhāng, dú qǐlái yě juéde hěn kùnnán.",
+    "Ōu xiānsheng yǒu yuèdú de zhàng'ài, jiùsuàn yì piān jí duǎn de wénzhāng, dú qǐlái yě juéde hěn kùnnán.",
     "Mr. Ou has a reading obstacle; even a very short article feels difficult for him to read.",
     {
      "voice": "book",
@@ -19573,7 +19573,7 @@
    [
     "to be responsible for; to be in charge of; to bear responsibility for",
     "我承認你的照相機是被我弄壞的，我一定負責把它修理好。",
-    "Wǒ chéngrèn nǐ de zhàoxiàngjī shì bèi wǒ nòng huài de, wǒ yīdìng fùzé bǎ tā xiūlǐ hǎo.",
+    "Wǒ chéngrèn nǐ de zhàoxiàngjī shì bèi wǒ nòng huài de, wǒ yídìng fùzé bǎ tā xiūlǐ hǎo.",
     "I admit that your camera was broken by me; I will definitely take responsibility for fixing it.",
     {
      "voice": "book",
@@ -19586,7 +19586,7 @@
    [
     "conscientious",
     "小馬做事又負責又認真，答應別人的事情也一定會做到，是個很可靠的人。",
-    "Xiǎo Mǎ zuòshì yòu fùzé yòu rènzhēn, dāying biérén de shìqíng yě yīdìng huì zuòdào, shì gè hěn kěkào de rén.",
+    "Xiǎo Mǎ zuòshì yòu fùzé yòu rènzhēn, dāying biérén de shìqíng yě yídìng huì zuòdào, shì gè hěn kěkào de rén.",
     "Xiao Ma is both responsible and serious in doing things, and he will definitely do what he promises others; he is a very reliable person.",
     {
      "voice": "book",
@@ -19651,7 +19651,7 @@
    [
     "material",
     "有一些網路上的資料或影片是被保護的，不能隨便下載。",
-    "Yǒu yīxiē wǎnglù shàng de zīliào huò yǐngpiàn shì bèi bǎohù de, bùnéng suíbiàn xiàzài.",
+    "Yǒu yìxiē wǎnglù shàng de zīliào huò yǐngpiàn shì bèi bǎohù de, bùnéng suíbiàn xiàzài.",
     "Some materials or videos on the internet are protected and cannot be downloaded casually.",
     {
      "voice": "book",
@@ -19686,7 +19686,7 @@
    [
     "to earn money",
     "大多數投資專家都不敢保證在房屋市場一定能賺錢。",
-    "Dàduōshù tóuzī zhuānjiā dōu bù gǎn bǎozhèng zài fángwū shìchǎng yīdìng néng zhuànqián.",
+    "Dàduōshù tóuzī zhuānjiā dōu bù gǎn bǎozhèng zài fángwū shìchǎng yídìng néng zhuànqián.",
     "Most investment experts do not dare to guarantee that you can definitely make money in the housing market.",
     null,
     null
@@ -19706,7 +19706,7 @@
    [
     "race (running)",
     "這次世界運動會的一百公尺賽跑，美國運動員跑出了九點三七秒的新記錄。",
-    "Zhè cì shìjiè yùndònghuì de yībǎi gōngchǐ sàipǎo, Měiguó yùndòngyuán pǎochū le jiǔ diǎn sān qī miǎo de xīn jìlù.",
+    "Zhè cì shìjiè yùndònghuì de yìbǎi gōngchǐ sàipǎo, Měiguó yùndòngyuán pǎochū le jiǔ diǎn sān qī miǎo de xīn jìlù.",
     "In this World Games 100-meter race, the American athlete set a new record of 9.37 seconds.",
     null,
     null
@@ -19724,7 +19724,7 @@
    [
     "to win",
     "他跑得很快，如果跟他比賽，我沒有機會贏，一定會輸。",
-    "Tā pǎo de hěn kuài, rúguǒ gēn tā bǐsài, wǒ méiyǒu jīhuì yíng, yīdìng huì shū.",
+    "Tā pǎo de hěn kuài, rúguǒ gēn tā bǐsài, wǒ méiyǒu jīhuì yíng, yídìng huì shū.",
     "He runs very fast; if I compete with him, I have no chance of winning—I will definitely lose.",
     {
      "voice": "book",
@@ -19785,7 +19785,7 @@
    [
     "starting from (a time, place, price etc)",
     "去年生日爸爸送了我一輛自行車，從那天起，我就天天騎著它去上學。",
-    "Qùnián shēngrì bàba sòng le wǒ yī liàng zìxíngchē, cóng nà tiān qǐ, wǒ jiù tiāntiān qí zhe tā qù shàngxué.",
+    "Qùnián shēngrì bàba sòng le wǒ yí liàng zìxíngchē, cóng nà tiān qǐ, wǒ jiù tiāntiān qí zhe tā qù shàngxué.",
     "Last year on my birthday, Dad gave me a bicycle; from that day on, I have ridden it to school every day.",
     {
      "voice": "book",
@@ -19860,7 +19860,7 @@
    [
     "to take advantage of",
     "李小姐趁出國時，在機場買了一瓶有名的香水。",
-    "Lǐ xiǎojiě chèn chūguó shí, zài jīchǎng mǎi le yī píng yǒumíng de xiāngshuǐ.",
+    "Lǐ xiǎojiě chèn chūguó shí, zài jīchǎng mǎi le yì píng yǒumíng de xiāngshuǐ.",
     "Ms. Li, while taking advantage of going abroad, bought a bottle of famous perfume at the airport.",
     null,
     null
@@ -20111,7 +20111,7 @@
    [
     "beat (for heart)",
     "碰到危險時，人的心跳總跳得很快。",
-    "Pèngdào wēixiǎn shí, rén de xīntiào zǒng tiào de hěn kuài.",
+    "Pèngdào wéixiǎn shí, rén de xīntiào zǒng tiào de hěn kuài.",
     "When encountering danger, a person's heartbeat always beats very fast.",
     null,
     null
@@ -20121,7 +20121,7 @@
    [
     "long jump (athletics)",
     "我不太會跳高，跳遠倒是跳得還不錯。",
-    "Wǒ bù tài huì tiàogāo, tiàoyuǎn dàoshì tiào de hái bùcuò.",
+    "Wǒ bú tài huì tiàogāo, tiàoyuǎn dàoshì tiào de hái búcuò.",
     "I am not very good at high jump, but as for long jump, I am actually not bad.",
     null,
     null
@@ -20141,7 +20141,7 @@
    [
     "to lie (down)",
     "林明生躺在草地上看星星，他感覺真輕鬆。",
-    "Lín Míngshēng tǎng zài cǎodì shàng kàn xīngxing, tā gǎnjué zhēn qīngsōng.",
+    "Lín Míngshēng tǎng zài cǎodì shàng kàn xīngxīng, tā gǎnjué zhēn qīngsōng.",
     "Lin Mingsheng lies on the grass looking at the stars; he feels truly relaxed.",
     null,
     null
@@ -20316,7 +20316,7 @@
    [
     "farmer",
     "學校安排我們到鄉下當「一日農民」，體驗農夫的辛苦。",
-    "Xuéxiào ānpái wǒmen dào xiāngxià dāng “yī rì nóngmín”, tǐyàn nóngfū de xīnkǔ.",
+    "Xuéxiào ānpái wǒmen dào xiāngxià dāng “yí rì nóngmín”, tǐyàn nóngfū de xīnkǔ.",
     "The school arranged for us to go to the countryside to be a 'farmer for a day' and experience the hardships of farmers.",
     null,
     null
@@ -20419,7 +20419,7 @@
    [
     "to escape, to evade, to avoid, to shirk",
     "做事不順利時別只想著逃避，得好好面對才行。",
-    "Zuòshì bù shùnlì shí bié zhǐ xiǎngzhe táobì, děi hǎohǎo miànduì cái xíng.",
+    "Zuòshì bú shùnlì shí bié zhǐ xiǎngzhe táobì, děi hǎohǎo miànduì cái xíng.",
     "When things don't go smoothly, don't just think about escaping; you must face them properly.",
     null,
     null
@@ -20575,7 +20575,7 @@
    [
     "Monday",
     "週一可以嗎？",
-    "Zhōuyī kěyǐ ma?",
+    "Zhōuyì kěyǐ ma?",
     "Is Monday OK?",
     null,
     "tatoeba.org #2248475 (CK) & #8765060 (crescat)"
@@ -20670,7 +20670,7 @@
    [
     "athlete",
     "這次世界運動會的一百公尺賽跑，美國運動員跑出了九點三七秒的新記錄。",
-    "Zhè cì shìjiè yùndònghuì de yībǎi gōngchǐ sàipǎo, Měiguó yùndòngyuán pǎochū le jiǔ diǎn sān qī miǎo de xīn jìlù.",
+    "Zhè cì shìjiè yùndònghuì de yìbǎi gōngchǐ sàipǎo, Měiguó yùndòngyuán pǎochū le jiǔ diǎn sān qī miǎo de xīn jìlù.",
     "In this World Games 100-meter race, the American athlete set a new record of 9.37 seconds.",
     null,
     null
@@ -20705,7 +20705,7 @@
    [
     "luck",
     "那所非常有名的大學每年只錄取一千名新生，除了得成績夠好，還需要一點兒運氣才進得去。",
-    "Nà suǒ fēicháng yǒumíng de dàxué měi nián zhǐ lùqǔ yīqiān míng xīnshēng, chúle děi chéngjì gòu hǎo, hái xūyào yīdiǎnr yùnqi cái jìn de qù.",
+    "Nà suǒ fēicháng yǒumíng de dàxué měi nián zhǐ lùqǔ yìqiān míng xīnshēng, chúle děi chéngjī gòu hǎo, hái xūyào yìdiǎnr yùnqi cái jìn de qù.",
     "That very famous university only admits one thousand new students each year; besides needing good enough grades, you also need a bit of luck to get in.",
     {
      "voice": "book",
@@ -20745,7 +20745,7 @@
    [
     "to go over; to pass by",
     "每個人的一生都應該好好規劃，日子才不會白白地過去。",
-    "Měi gè rén de yīshēng dōu yīnggāi hǎohǎo guīhuà, rìzi cái bù huì báibái de guòqù.",
+    "Měi gè rén de yìshēng dōu yīnggāi hǎohǎo guīhuà, rìzi cái bú huì báibái de guòqù.",
     "Everyone should plan their life well so that days won't pass for nothing.",
     null,
     null
@@ -21002,7 +21002,7 @@
    [
     "like that; in that way; to that extent",
     "小王手裡提著那麼多東西，好像很重，我們過去幫他提一些吧！",
-    "Xiǎo Wáng shǒu lǐ tízhe nàme duō dōngxi, hǎoxiàng hěn zhòng, wǒmen guòqù bāng tā tí yīxiē ba!",
+    "Xiǎo Wáng shǒu lǐ tízhe nàme duō dōngxi, hǎoxiàng hěn zhòng, wǒmen guòqù bāng tā tí yìxiē ba!",
     "Xiao Wang is carrying so many things in his hands; they look heavy. Let's go over and help him carry some!",
     {
      "voice": "book",
@@ -21017,7 +21017,7 @@
    [
     "suburb, outskirt",
     "假日我常跟家人一塊兒去郊區爬山、野餐。",
-    "Jiàrì wǒ cháng gēn jiārén yīkuàir qù jiāoqū páshān, yěcān.",
+    "Jiàrì wǒ cháng gēn jiārén yíkuàir qù jiāoqū páshān, yěcān.",
     "On holidays, I often go hiking and picnicking in the suburbs together with my family.",
     {
      "voice": "book",
@@ -21047,7 +21047,7 @@
    [
     "part, fraction",
     "我對人體各部分的功能很有興趣，不過我沒想過當醫生。",
-    "Wǒ duì réntǐ gè bùfèn de gōngnéng hěn yǒu xìngqù, bùguò wǒ méi xiǎngguò dāng yīshēng.",
+    "Wǒ duì réntǐ gè bùfèn de gōngnéng hěn yǒu xìngqù, búguò wǒ méi xiǎngguò dāng yīshēng.",
     "I'm very interested in the functions of the various parts of the human body, but I've never thought about becoming a doctor.",
     null,
     null
@@ -21122,7 +21122,7 @@
    [
     "city",
     "在熱鬧的都市裡，常見一些人在街頭表演。",
-    "Zài rènao de dūshì lǐ, cháng jiàn yīxiē rén zài jiētóu biǎoyǎn.",
+    "Zài rènao de dūshì lǐ, cháng jiàn yìxiē rén zài jiētóu biǎoyǎn.",
     "In bustling cities, you often see some people performing in the street.",
     null,
     null
@@ -21195,7 +21195,7 @@
    [
     "doctor",
     "火腿裡放了很多鹽巴，醫師不建議爺爺多吃。",
-    "Huǒtuǐ lǐ fàng le hěn duō yánbā, yīshī bù jiànyì yéye duō chī.",
+    "Huǒtuǐ lǐ fàng le hěn duō yánbā, yīshī bú jiànyì yéye duō chī.",
     "A lot of salt is put in ham; the doctor does not recommend that Grandpa eat much of it.",
     null,
     null
@@ -21300,7 +21300,7 @@
    [
     "picnic",
     "假日我常跟家人一塊兒去郊區爬山、野餐。",
-    "Jiàrì wǒ cháng gēn jiārén yīkuàir qù jiāoqū páshān, yěcān.",
+    "Jiàrì wǒ cháng gēn jiārén yíkuàir qù jiāoqū páshān, yěcān.",
     "On holidays, I often go hiking and picnicking in the suburbs together with my family.",
     {
      "voice": "book",
@@ -21406,7 +21406,7 @@
    [
     "sales (representative, agreement etc)",
     "如想通過那家企業的面試，就得先熟悉他們的產品特色與銷售方式。",
-    "Rú xiǎng tōngguò nà jiā qǐyè de miànshì, jiù děi xiān shúxī tāmen de chǎnpǐn tèsè yǔ xiāoshòu fāngshì.",
+    "Rú xiǎng tōngguò nà jiā qìyè de miànshì, jiù děi xiān shúxī tāmen de chǎnpǐn tèsè yǔ xiāoshòu fāngshì.",
     "If you want to pass that company's interview, you must first be familiar with their product features and sales methods.",
     {
      "voice": "book",
@@ -21421,7 +21421,7 @@
    [
     "piano",
     "媽媽替我報名了亞洲鋼琴比賽，她說只要我肯努力，一定會有好成績的。",
-    "Māma tì wǒ bàomíngle Yàzhōu gāngqín bǐsài, tā shuō zhǐyào wǒ kěn nǔlì, yīdìng huì yǒu hǎo chéngjī de.",
+    "Māma tì wǒ bàomíngle Yàzhōu gāngqín bǐsài, tā shuō zhǐyào wǒ kěn nǔlì, yídìng huì yǒu hǎo chéngjī de.",
     "My mother signed me up for the Asian Piano Competition. She said that as long as I am willing to work hard, I will definitely get good results.",
     {
      "voice": "book",
@@ -21529,7 +21529,7 @@
    [
     "hour",
     "我的平板最近不太正常，才用了一個鐘頭就沒電了。",
-    "Wǒ de píngbǎn zuìjìn bù tài zhèngcháng, cái yòng le yī ge zhōngtóu jiù méi diàn le.",
+    "Wǒ de píngbǎn zuìjìn bú tài zhèngcháng, cái yòng le yí ge zhōngtóu jiù méi diàn le.",
     "My tablet hasn't been quite normal lately—it ran out of power after only one hour of use.",
     null,
     null
@@ -21584,7 +21584,7 @@
    [
     "long-term; for a protracted period",
     "這家超商食品賣不完就丟掉的作法，不但白白浪費食物，回收處理的成本也增加了，長期下來十分浪費。",
-    "Zhè jiā chāoshāng shípǐn mài bù wán jiù diū diào de zuòfǎ, bùdàn báibái làngfèi shíwù, huíshōu chǔlǐ de chéngběn yě zēngjiā le, chángqī xiàlái shífēn làngfèi.",
+    "Zhè jiā chāoshāng shípǐn mài bù wán jiù diū diào de zuòfǎ, búdàn báibái làngfèi shíwù, huíshōu chǔlǐ de chéngběn yě zēngjiā le, chángqí xiàlái shífēn làngfèi.",
     "This convenience store's practice of throwing away food that isn't sold out not only wastes food for nothing, but the cost of recycling processing also increases; over the long term, it is extremely wasteful.",
     null,
     null
@@ -21637,7 +21637,7 @@
    [
     "(of a student) to start school",
     "下週一開學。",
-    "Xià zhōuyī kāixué.",
+    "Xià zhōuyì kāixué.",
     "School starts next Monday.",
     null,
     "tatoeba.org #21522 (CK) & #431555 (fucongcong)"
@@ -21667,7 +21667,7 @@
    [
     "to exploit (a resource); to open up (for development); to develop",
     "為了發展工業而不斷開發，這樣下去森林早晚會被破壞光的。",
-    "Wèile fāzhǎn gōngyè ér bùduàn kāifā, zhèyàng xiàqù sēnlín zǎowǎn huì bèi pòhuài guāng de.",
+    "Wèile fāzhǎn gōngyè ér búduàn kāifā, zhèyàng xiàqù sēnlín zǎowǎn huì bèi pòhuài guāng de.",
     "Developing industry by constantly exploiting resources, if this continues, the forests will sooner or later be completely destroyed.",
     null,
     null
@@ -21710,7 +21710,7 @@
    [
     "reading",
     "歐先生有閱讀的障礙，就算一篇極短的文章，讀起來也覺得很困難。",
-    "Ōu xiānsheng yǒu yuèdú de zhàng'ài, jiùsuàn yī piān jí duǎn de wénzhāng, dú qǐlái yě juéde hěn kùnnán.",
+    "Ōu xiānsheng yǒu yuèdú de zhàng'ài, jiùsuàn yì piān jí duǎn de wénzhāng, dú qǐlái yě juéde hěn kùnnán.",
     "Mr. Ou has a reading obstacle; even a very short article feels difficult for him to read.",
     {
      "voice": "book",
@@ -21765,7 +21765,7 @@
    [
     "aunt; mother's sister",
     "阿姨的婚禮明天下午兩點在教堂舉行，這個重要時刻我一定不能遲到。",
-    "Āyí de hūnlǐ míngtiān xiàwǔ liǎng diǎn zài jiàotáng jǔxíng, zhège zhòngyào shíkè wǒ yīdìng bùnéng chídào.",
+    "Āyí de hūnlǐ míngtiān xiàwǔ liǎng diǎn zài jiàotáng jǔxíng, zhège zhòngyào shíkè wǒ yídìng bùnéng chídào.",
     "Auntie's wedding will be held at the church at two o'clock tomorrow afternoon; I absolutely must not be late for this important moment.",
     {
      "voice": "book",
@@ -21848,7 +21848,7 @@
    [
     "yard",
     "春天來了，天氣變暖和了，院子裡開了各種顏色的花，給人帶來一種新的希望。",
-    "Chūntiān lái le, tiānqì biàn nuǎnhuo le, yuànzi lǐ kāi le gè zhǒng yánsè de huā, gěi rén dàilái yī zhǒng xīn de xīwàng.",
+    "Chūntiān lái le, tiānqì biàn nuǎnhuo le, yuànzi lǐ kāi le gè zhǒng yánsè de huā, gěi rén dàilái yì zhǒng xīn de xīwàng.",
     "Spring has come, the weather has become warmer, and flowers of various colors have blossomed in the yard, bringing people a new kind of hope.",
     {
      "voice": "book",
@@ -21958,7 +21958,7 @@
    [
     "as one wishes",
     "有一些網路上的資料或影片是被保護的，不能隨便下載。",
-    "Yǒu yīxiē wǎnglù shàng de zīliào huò yǐngpiàn shì bèi bǎohù de, bùnéng suíbiàn xiàzài.",
+    "Yǒu yìxiē wǎnglù shàng de zīliào huò yǐngpiàn shì bèi bǎohù de, bùnéng suíbiàn xiàzài.",
     "Some materials or videos on the internet are protected and cannot be downloaded casually.",
     {
      "voice": "book",
@@ -22056,7 +22056,7 @@
    [
     "rooster; chicken",
     "下了好幾天的大雨，不但到處淹水，連我家養的雞、鴨也淹死了。",
-    "Xià le hǎo jǐ tiān de dàyǔ, bùdàn dàochù yānshuǐ, lián wǒ jiā yǎng de jī, yā yě yān sǐ le.",
+    "Xià le hǎo jǐ tiān de dàyǔ, búdàn dàochù yānshuǐ, lián wǒ jiā yǎng de jī, yā yě yān sǐ le.",
     "It rained heavily for several days; not only was there flooding everywhere, but even the chickens and ducks we raise at home drowned.",
     {
      "voice": "book",
@@ -22106,7 +22106,7 @@
    [
     "seldom",
     "難得出國旅行，一定要多照幾張相片留念。",
-    "Nándé chūguó lǚxíng, yīdìng yào duō zhào jǐ zhāng xiàngpiàn liúniàn.",
+    "Nándé chūguó lǚxíng, yídìng yào duō zhào jǐ zhāng xiàngpiàn liúniàn.",
     "It is rare to travel abroad, so you must take a few more photos to keep as souvenirs.",
     null,
     null
@@ -22251,7 +22251,7 @@
    [
     "telephone",
     "你記不記得張老師的電話號碼？",
-    "Nǐ jì bù jìde Zhāng lǎoshī de diànhuà hàomǎ?",
+    "Nǐ jì bú jìde Zhāng lǎoshī de diànhuà hàomǎ?",
     "Do you remember Teacher Zhang's phone number?",
     {
      "voice": "book",
@@ -22334,7 +22334,7 @@
    [
     "green vegetables",
     "在這家餐廳吃飯，要是滿兩千元，老闆就免費招待一盤炒青菜。",
-    "Zài zhè jiā cāntīng chīfàn, yàoshi mǎn liǎngqiān yuán, lǎobǎn jiù miǎnfèi zhāodài yī pán chǎo qīngcài.",
+    "Zài zhè jiā cāntīng chīfàn, yàoshi mǎn liǎngqiān yuán, lǎobǎn jiù miǎnfèi zhāodài yì pán chǎo qīngcài.",
     "If you spend at least two thousand dollars at this restaurant, the owner will treat you to a free plate of stir-fried greens.",
     {
      "voice": "book",
@@ -22414,7 +22414,7 @@
    [
     "shoes",
     "我想買一雙黑色的鞋子和一雙白色的襪子。",
-    "Wǒ xiǎng mǎi yī shuāng hēisè de xiézi hé yī shuāng báisè de wàzi.",
+    "Wǒ xiǎng mǎi yì shuāng hēisè de xiézi hé yì shuāng báisè de wàzi.",
     "I want to buy a pair of black shoes and a pair of white socks.",
     {
      "voice": "book",
@@ -22462,7 +22462,7 @@
    [
     "stereo",
     "大龍最近買了一套音響，每天回到家就聽他最愛的英國樂團的音樂。",
-    "Dàlóng zuìjìn mǎi le yī tào yīnxiǎng, měitiān huí dào jiā jiù tīng tā zuì ài de Yīngguó yuètuán de yīnyuè.",
+    "Dàlóng zuìjìn mǎi le yí tào yīnxiǎng, měitiān huí dào jiā jiù tīng tā zuì ài de Yīngguó yuètuán de yīnyuè.",
     "Dalong recently bought a stereo set; every day when he gets home, he listens to music by his favorite British band.",
     {
      "voice": "book",
@@ -22567,7 +22567,7 @@
    [
     "hair (on the head)",
     "天空突然下起了大雨，我的衣服和頭髮都濕了。",
-    "Tiānkōng tūrán xià qǐ le dà yǔ, wǒ de yīfu hé tóufa dōu shī le.",
+    "Tiānkōng túrán xià qǐ le dà yǔ, wǒ de yīfu hé tóufa dōu shī le.",
     "Suddenly it started raining heavily, and my clothes and hair all got wet.",
     {
      "voice": "book",
@@ -22612,7 +22612,7 @@
    [
     "customer",
     "想要吸引顧客來購買價格高的商品，除了品質好，服務態度也很重要。",
-    "Xiǎngyào xīyǐn gùkè lái gòumǎi jiàgé gāo de shāngpǐn, chúle pǐnzhì hǎo, fúwù tàidù yě hěn zhòngyào.",
+    "Xiǎngyào xīyǐn gùkè lái gòumǎi jiàgé gāo de shāngpǐn, chúle pǐnzhí hǎo, fúwù tàidù yě hěn zhòngyào.",
     "If you want to attract customers to buy high-priced products, in addition to good quality, service attitude is also very important.",
     {
      "voice": "book",
@@ -22642,7 +22642,7 @@
    [
     "cooked rice; meal",
     "我最近太胖了，應該多運動，少吃一點飯。",
-    "Wǒ zuìjìn tài pàng le, yīnggāi duō yùndòng, shǎo chī yīdiǎn fàn.",
+    "Wǒ zuìjìn tài pàng le, yīnggāi duō yùndòng, shǎo chī yìdiǎn fàn.",
     "I've gotten too fat recently; I should exercise more and eat a little less food.",
     {
      "voice": "book",
@@ -22787,7 +22787,7 @@
    [
     "perfume",
     "李小姐趁出國時，在機場買了一瓶有名的香水。",
-    "Lǐ xiǎojiě chèn chūguó shí, zài jīchǎng mǎi le yī píng yǒumíng de xiāngshuǐ.",
+    "Lǐ xiǎojiě chèn chūguó shí, zài jīchǎng mǎi le yì píng yǒumíng de xiāngshuǐ.",
     "Ms. Li, while taking advantage of going abroad, bought a bottle of famous perfume at the airport.",
     null,
     null
@@ -22807,7 +22807,7 @@
    [
     "horse",
     "故事中的女主角吻了白馬一下，白馬就變成了英俊的國王。",
-    "Gùshì zhōng de nǚzhǔjiǎo wěn le báimǎ yīxià, báimǎ jiù biànchéng le yīngjùn de guówáng.",
+    "Gùshì zhōng de nǚzhǔjiǎo wěn le báimǎ yíxià, báimǎ jiù biànchéng le yīngjùn de guówáng.",
     "The female protagonist in the story kissed the white horse once, and the white horse turned into a handsome king.",
     null,
     null
@@ -22827,7 +22827,7 @@
    [
     "road",
     "這條馬路高低不平，為了避免發生意外，開車經過時一定要小心。",
-    "Zhè tiáo mǎlù gāodī bù píng, wèile bìmiǎn fāshēng yìwài, kāichē jīngguò shí yīdìng yào xiǎoxīn.",
+    "Zhè tiáo mǎlù gāodī bù píng, wèile bìmiǎn fāshēng yìwài, kāichē jīngguò shí yídìng yào xiǎoxīn.",
     "This road is uneven (high and low, not flat); in order to avoid accidents, you must be careful when driving through.",
     {
      "voice": "book",
@@ -22873,7 +22873,7 @@
    [
     "to cheat sb",
     "那個老闆做生意不老實，一再跟客人保證商品沒問題，其實是騙人的。",
-    "Nàge lǎobǎn zuò shēngyì bù lǎoshí, yīzài gēn kèrén bǎozhèng shāngpǐn méi wèntí, qíshí shì piànrén de.",
+    "Nàge lǎobǎn zuò shēngyì bù lǎoshí, yízài gēn kèrén bǎozhèng shāngpǐn méi wèntí, qíshí shì piànrén de.",
     "That boss is not honest in doing business; he repeatedly assures customers that the products have no problems, but actually it's a scam.",
     {
      "voice": "book",
@@ -22888,7 +22888,7 @@
    [
     "liar, cheat",
     "有個騙子吃完了麵，假裝忘記帶錢包，騙老闆要回家拿錢，一離開就沒回來了。",
-    "Yǒu ge piànzi chī wán le miàn, jiǎzhuāng wàngjì dài qiánbāo, piàn lǎobǎn yào huí jiā ná qián, yī líkāi jiù méi huílái le.",
+    "Yǒu ge piànzi chī wán le miàn, jiǎzhuāng wàngjì dài qiánbāo, piàn lǎobǎn yào huí jiā ná qián, yì líkāi jiù méi huílái le.",
     "A cheater finished eating noodles and pretended to have forgotten his wallet; he tricked the owner into letting him go home to get money, and as soon as he left, he never came back.",
     {
      "voice": "book",
@@ -23056,7 +23056,7 @@
    [
     "muffin, waffle, pancake",
     "王老闆舉辦了一個免費吃鬆餅的活動，目的是調查哪種口味的鬆餅最受歡迎。",
-    "Wáng lǎobǎn jǔbàn le yīgè miǎnfèi chī sōngbǐng de huódòng, mùdì shì diàochá nǎ zhǒng kǒuwèi de sōngbǐng zuì shòu huānyíng.",
+    "Wáng lǎobǎn jǔbàn le yígè miǎnfèi chī sōngbǐng de huódòng, mùdì shì diàochá nǎ zhǒng kǒuwèi de sōngbǐng zuì shòu huānyíng.",
     "Boss Wang held an event with free waffles; the purpose was to investigate which flavor of waffle is most popular.",
     {
      "voice": "book",
@@ -23099,7 +23099,7 @@
    [
     "duck",
     "下了好幾天的大雨，不但到處淹水，連我家養的雞、鴨也淹死了。",
-    "Xià le hǎo jǐ tiān de dàyǔ, bùdàn dàochù yānshuǐ, lián wǒ jiā yǎng de jī, yā yě yān sǐ le.",
+    "Xià le hǎo jǐ tiān de dàyǔ, búdàn dàochù yānshuǐ, lián wǒ jiā yǎng de jī, yā yě yān sǐ le.",
     "It rained heavily for several days; not only was there flooding everywhere, but even the chickens and ducks we raise at home drowned.",
     {
      "voice": "book",
@@ -23197,7 +23197,7 @@
    [
     "blackboard",
     "黑板上畫著一條河、一個湖，學生們還想畫一些山和房子。",
-    "Hēibǎn shàng huàzhe yī tiáo hé, yī gè hú, xuéshēngmen hái xiǎng huà yīxiē shān hé fángzi.",
+    "Hēibǎn shàng huàzhe yì tiáo hé, yí gè hú, xuéshēngmen hái xiǎng huà yìxiē shān hé fángzi.",
     "On the blackboard, a river and a lake are drawn; the students also want to draw some mountains and houses.",
     {
      "voice": "book",
@@ -23212,7 +23212,7 @@
    [
     "monochrome",
     "彩色照片看起來很真實，不過黑白照片給人的感覺也很特別。",
-    "Cǎisè zhàopiàn kàn qǐlái hěn zhēnshí, bùguò hēibái zhàopiàn gěi rén de gǎnjué yě hěn tèbié.",
+    "Cǎisè zhàopiàn kàn qǐlái hěn zhēnshí, búguò hēibái zhàopiàn gěi rén de gǎnjué yě hěn tèbié.",
     "Color photos look very realistic, but black-and-white photos also give people a very special feeling.",
     null,
     null
@@ -23260,7 +23260,7 @@
    [
     "to order dishes",
     "在這家餐廳，沒有人替你服務，點菜、拿碗筷等一切都得自助。",
-    "Zài zhè jiā cāntīng, méiyǒu rén tì nǐ fúwù, diǎncài, ná wǎnkuài děng yīqiè dōu děi zìzhù.",
+    "Zài zhè jiā cāntīng, méiyǒu rén tì nǐ fúwù, diǎncài, ná wǎnkuài děng yíqiè dōu děi zìzhù.",
     "In this restaurant, no one serves you; ordering dishes, getting bowls and chopsticks, and everything else must be self-service.",
     null,
     null
@@ -23270,7 +23270,7 @@
    [
     "o'clock",
     "台灣的夏天，差不多五點鐘天就亮了。",
-    "Táiwān de xiàtiān, chàbuduō wǔ diǎn zhōng tiān jiù liàng le.",
+    "Táiwān de xiàtiān, chàbùduō wǔ diǎnzhōng tiān jiù liàng le.",
     "In summer in Taiwan, the sky is bright at about five o'clock.",
     null,
     null
