@@ -284,6 +284,7 @@ test('every kind of separable word matches a sentence that splits it, and both p
   const parts = (text: string, form: string) => splitWordRanges(text, [form]).map(([start, end]) => text.slice(start, end));
   assert.deepEqual(parts(sentence, '傷心'), ['傷', '心']);
   assert.deepEqual(parts('媽媽把我嚇了一跳。', '嚇一跳'), ['嚇', '一跳']);
+  assert.equal(sentenceMatchesForms('媽媽把我嚇了一跳。', ['嚇一跳'], 'Ph'), true);
   // The closest pair, not the 救 in 救護車.
   assert.deepEqual(splitWordRanges('救護車要救人一命。', ['救命']), [[4, 5], [7, 8]]);
   assert.deepEqual(splitWordRanges('我的頭很疼，你可以幫我去藥房買藥嗎？', ['藥局']), []);

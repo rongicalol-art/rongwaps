@@ -95,7 +95,7 @@ export function extractWordVariants(front: string, traditional?: string, simplif
  * or — for separable verb-object cards (`pos` has `-sep`: V-sep 找錢, Vs-sep 傷心,
  * Vp-sep 發財) — the sentence splits it, as in 找您七百八十五塊錢 and 放四天假
  * (`splitWordRanges`). The split form is only tried for those cards, so ordinary
- * words keep exact block matching.
+ * words keep exact block matching. The phrase 嚇一跳 takes 了 after its verb: 把我嚇了一跳.
  */
 export function sentenceMatchesForms(
   sentence: string | undefined,
@@ -104,6 +104,7 @@ export function sentenceMatchesForms(
 ): boolean {
   if (!sentence) return false;
   if (forms.some((form) => form && sentence.includes(form))) return true;
+  if (pos === 'Ph') return forms.some((form) => /^.一.$/.test(form) && sentence.includes(form.replace('一', '了一')));
   return Boolean(pos?.includes('-sep')) && splitWordRanges(sentence, forms).length > 0;
 }
 
