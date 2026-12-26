@@ -11,8 +11,10 @@ A learner can choose Bahasa Indonesia or Tiếng Việt instead of English (Sett
 ## Lessons
 
 - `<language>/book-N.json`: `words` (course word id → meaning, without the measure word, which the exporter adds) and `text` (English → translation, exactly as it stands in the pack). Titles like "Reading · Meeting New Friends" are looked up part by part.
-- After a change to Book 2's English, or here: `npm run help:export`. It writes `public/data/help/` and lists what is still in English and what is no longer used. `tests/content/helpLanguages.test.ts` keeps the gap small.
-- Book 2 is covered completely; Books 1, 3 and 4 only with their words, so a quiz never gives an answer away by its language. Still in English everywhere: explanations after a lesson test, memory hooks, long picture descriptions.
+- After a change to a book's English, or here: `npm run help:export`. It writes `public/data/help/` and lists what is still in English and what is no longer used. `tests/content/helpLanguages.test.ts` keeps the gap small.
+- All four books are covered completely (Book 4 has only cards). Still in English everywhere: the lines and questions of a lesson test (they stay behind its "English" switch), memory hooks, picture descriptions.
+- A text that stands in two books is translated once, in either file.
+- The export makes three files of a book, so a screen loads no more than it shows: `cards-N` (the words and the sentences on their cards), `lessons-N` (grammar and readings) and `tests-N` (the reasons after a lesson test). A card's sentences come from every book, so "Show more examples" loads the cards' files of all of them.
 
 ## Dictionary
 
@@ -34,21 +36,6 @@ A learner can choose Bahasa Indonesia or Tiếng Việt instead of English (Sett
 - An explanation that compares with English compares with the learner's language instead, or just gives the Chinese rule.
 - Word meanings are as short as the English; two words of a book never have the same meaning when their English differs, because the quiz shows meanings as answers. A race is planned on the English meanings, so players who read in different languages get the same questions (`src/utils/vocabulary/sharedQuiz.ts`).
 - Chinese and pinyin inside a text, `A:` / `B:`, names and numbers stay.
+- Names, forms of address, grammar words and every term that is settled: `id/STYLE.md` and `vi/STYLE.md`.
 
-| | Indonesian | Vietnamese |
-| --- | --- | --- |
-| You (explanations) | kamu | bạn |
-| Friends | aku / kamu | mình / bạn |
-| 您, clerk to customer | Anda | quý khách, anh / chị |
-| 先生 / 太太 / 小姐 | Pak / Bu / Nona | anh, ông / bà, cô / cô |
-| verb, noun, adjective | kata kerja, kata benda, kata sifat | động từ, danh từ, tính từ |
-| measure word, question word | kata satuan, kata tanya | lượng từ, từ để hỏi |
-| subject, object | subjek, objek | chủ ngữ, tân ngữ |
-| 中文 | bahasa Mandarin | tiếng Trung |
-| 塊, 元 | dolar | Đài tệ (đồng in set phrases) |
-| 雞排 | fillet ayam goreng | gà phi lê |
-| 打球 | main basket | chơi bóng |
-| places in Taiwan | as in English | Đài Bắc, Hoa Liên, Gia Nghĩa, A Lý Sơn, Cao Hùng |
-| numbers | 36.000 | 36.000 |
-
-Written and checked by two readers each on 2026-12-25; not yet read by a native speaker outside the team.
+Every line was written, then read against the Chinese by a second reader (2026-12-25 to 27); not yet read by a native speaker outside the team.

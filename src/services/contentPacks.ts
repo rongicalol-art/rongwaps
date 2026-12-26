@@ -1,4 +1,4 @@
-import { studyPartKey, type LoadedStudyPack } from '../utils/vocabulary/studyPack';
+import { studyPartBook, studyPartKey, type LoadedStudyPack } from '../utils/vocabulary/studyPack';
 import { lookupDictionaryApi } from './dictionaryApi';
 import { flashcardExtrasKey, flashcardExtrasShard, lessonExtras, type FlashcardExtras } from '../utils/vocabulary/flashcardExtrasPack';
 import { debugLogger } from '../utils/debug/debugLogger';
@@ -7,7 +7,7 @@ import type { Flashcard } from '../data/flashcards';
 import type { CourseExampleRecord, ReadingRecord, InteractiveGrammarPart, DialogueAlignment } from '../types/models';
 import type { LessonTestFile, LessonTestPack } from '../types/lessonTest';
 import { createPackLoader, type PackLoader } from './packLoader';
-import { dictionaryFolder } from '../utils/helpText';
+import { dictionaryFolder, HELP_BOOKS, helpFileKey, TEST_FIELDS } from '../utils/helpText';
 import { helpLanguage, toLearnerLanguage } from './helpLanguage';
 import { fetchContent, fetchStaticJson } from './staticContentService';
 import {
@@ -16,6 +16,7 @@ import {
   type CharacterStrokes,
   getBreakdownShard,
   vocabularyPackBook,
+  lessonTestPartBook,
   lessonTestPartKey,
   recordsToExampleCards,
   resolveMnemonicFromMap,
@@ -33,18 +34,27 @@ export * from '../utils/packValidators';
 const loaders = new Map<ContentPackKind, PackLoader<GenericContentManifest, unknown>>();
 /** Part of the dictionary, which has files of its own in every language (`dictionaryFolder`). */
 const DICTIONARY_PACKS = new Set<ContentPackKind>(['dictionary', 'dictionary-examples', 'dictionary-usage']);
-/** Packs with meanings and explanations a learner reads, shown in the language they chose (`helpLanguage.ts`). */
-const EXPLAINED_PACKS = new Set<ContentPackKind>(['study', 'flashcard-extras', 'vocabulary', 'course-examples', 'readings', 'grammar']);
+const cardsOf = (book: number) => [helpFileKey('cards', book)];
+const lessonsOf = (book: number) => [helpFileKey('cards', book), helpFileKey('lessons', book)];
+const testsOf = (book: number) => [helpFileKey('tests', book)];
+/** Packs with meanings and explanations a learner reads, shown in the language they chose (`helpLanguage.ts`), and the help files that hold them. */
+const EXPLAINED_PACKS: Partial<Record<ContentPackKind, (key: number) => number[]>> = {
+  study: (key) => cardsOf(studyPartBook(key)), vocabulary: cardsOf, 'course-examples': cardsOf,
+  // A card's sentences come from every book.
+  'flashcard-extras': () => HELP_BOOKS.flatMap(cardsOf),
+  readings: lessonsOf, grammar: lessonsOf, 'lesson-tests': testsOf, 'lesson-test': (key) => testsOf(lessonTestPartBook(key)),
+};
 
 function getLoader<TLoaded = unknown>(kind: ContentPackKind): PackLoader<GenericContentManifest, TLoaded> {
   let loader = loaders.get(kind);
   if (!loader) {
     const config = PACK_CONFIGS[kind] as unknown as Parameters<typeof createPackLoader<GenericContentManifest, unknown, TLoaded>>[0];
     const inFolder = (path: string) => path.replace(/^\/data/, dictionaryFolder(helpLanguage));
+    const helpFiles = EXPLAINED_PACKS[kind];
     loader = createPackLoader<GenericContentManifest, unknown, TLoaded>({
       ...config,
       ...(DICTIONARY_PACKS.has(kind) ? { manifestPath: inFolder(config.manifestPath), partPathPrefix: inFolder(config.partPathPrefix) } : {}),
-      ...(EXPLAINED_PACKS.has(kind) ? { prepare: toLearnerLanguage } : {}),
+      ...(helpFiles ? { prepare: (pack: unknown, key: number) => toLearnerLanguage(pack, helpFiles(key), kind.startsWith('lesson-test') ? TEST_FIELDS : undefined) } : {}),
     });
     loaders.set(kind, loader);
   }

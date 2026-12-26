@@ -151,6 +151,7 @@ export function isValidLessonTestPack(pack: unknown, bookId: number, expectedCou
 
 /** Part key of one lesson's test file (Book 3 Lesson 5 -> 305). */
 export const lessonTestPartKey = (bookId: number, lessonId: number) => bookId * 100 + lessonId;
+export const lessonTestPartBook = (key: number) => Math.floor(key / 100);
 
 export function isValidLessonTestFile(pack: unknown, partKey: number): boolean {
   if (!pack || typeof pack !== 'object') return false;

@@ -67,13 +67,16 @@ Vocabulary forms are authored with notation, and matching expands it fully:
 - Within a ranked group the sentence using the longest form leads (a `一點兒`
   hit outranks a bare `點` hit), and highlighting uses the same expanded terms
   longest-first.
-- Substring matching is deliberate: a short core (點, 事) is still a real word,
-  so occurrences inside other words (點心, 同事) are included but sink below
-  sentences where the form does real work.
-- Separable verb-object words (`pos` = `V-sep`, e.g. 找錢, 放假) also match when
-  the verb and the object appear in order — 找錢 finds 找您七百八十五塊錢 and
-  他找你多少錢？. The split form is only tried for V-sep cards; ordinary words
-  keep exact block matching.
+- A single character that only stands inside other course words with another meaning
+  (盤 in 鍵盤, 水 in 水果) does not count: that sentence teaches the other word
+  (`utils/vocabulary/otherWords.ts`, by comparing the English meanings).
+- Separable verb-object words (`pos` with `-sep`, e.g. 找錢, 放假) also match when a
+  sentence splits them: 找錢 finds 找您七百八十五塊錢 and 他找你多少錢？. Only what
+  belongs inside the phrase may stand between the two parts (了, how many, how long,
+  whose; no comma, no 有, no adverb), and neither part may belong to another word:
+  路上有很多車 is not 上車, 今天上午學校… is not 上學 (`splitWordRanges` in
+  `shared/wordForms.ts`, `onlyInsideOtherWords`).
+- One line printed twice ("A:" and "A：", 臺灣 and 台灣) shows once, with its recording.
 
 ## Book 1 import
 

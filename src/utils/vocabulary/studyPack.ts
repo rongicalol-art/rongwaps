@@ -4,6 +4,7 @@ import type { RankedExample } from './courseExamples';
 import { isValidFlashcardExtrasRow, type FlashcardExtras } from './flashcardExtrasPack';
 
 export const studyPartKey = (bookId: number, lessonId: number, partId: number) => bookId * 1_000_000 + lessonId * 1000 + partId;
+export const studyPartBook = (key: number) => Math.floor(key / 1_000_000);
 export interface StudyPart {
   key: number; bookId: number; lessonId: number; partId: number;
   count: number; ids: string[]; path: string; bytes: number; sha256: string;

@@ -87,6 +87,13 @@ export function scopeProblems(lesson: LessonTestLesson, ctx: LessonTestContext):
   return problems;
 }
 
+/** "The first picture", "choice B", "so D joins both". A and B alone are often the two speakers. */
+const NAMES_A_PLACE = [
+  /\b(?:first|second|third|fourth|last) (?:choice|option|picture)s?\b/i,
+  /\b(?:[Cc]hoice|[Oo]ption|[Aa]nswer|[Pp]icture)s? [A-F]\b/,
+  /(?<![\p{L}’'-])[C-F](?=[ ,.;])/u,
+];
+
 /** TOCFL shape: versions, ids, parts, choices, keys, blanks, word ids, reasons. */
 export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestContext): string[] {
   const problems: string[] = [];
@@ -163,6 +170,7 @@ export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestConte
           else if (!isTaughtWord(id, lesson.bookId, lesson.lessonId)) problems.push(`${question.id}: ${id} is not taught yet`);
         }
         if (!question.why.trim() || !question.focus.zh || !question.focus.en) problems.push(`${question.id}: needs a reason and a focus`);
+        if (NAMES_A_PLACE.some((place) => place.test(question.why))) problems.push(`${question.id}: the reason names a choice by its place or letter, and the app deals the choices in a new order each run`);
       }
     }
   }

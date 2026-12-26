@@ -8,23 +8,24 @@ export interface CurriculumPosition {
   itemId?: number;
 }
 
+/** Books and parts count from 1, lessons from 0: Lesson 0 is Book 1's Introduction. */
+const isPlace = ({ bookId, lessonId, partId }: CurriculumPosition) =>
+  [bookId, lessonId, partId].every(Number.isSafeInteger) && bookId > 0 && lessonId >= 0 && partId > 0;
+
 export function getCardPosition(card: Pick<Flashcard, 'id' | 'bookId' | 'lessonId' | 'partId'>): CurriculumPosition | null {
   const parsed = parseVocabularyId(card.id);
-  const bookId = card.bookId || parsed?.bookId || 0;
-  const lessonId = card.lessonId || parsed?.lessonId || 0;
-  const partId = card.partId || parsed?.partId || 0;
-
-  if (![bookId, lessonId, partId].every((value) => Number.isSafeInteger(value) && value > 0)) {
-    return null;
-  }
-
-  return { bookId, lessonId, partId, itemId: parsed?.itemId };
+  const position = {
+    bookId: card.bookId || parsed?.bookId || 0,
+    lessonId: card.lessonId || parsed?.lessonId || 0,
+    partId: card.partId || parsed?.partId || 0,
+    itemId: parsed?.itemId,
+  };
+  return isPlace(position) ? position : null;
 }
 
 export function getIdPosition(id: string): CurriculumPosition | null {
   const parsed = parseVocabularyId(id);
-  if (!parsed || parsed.bookId <= 0 || parsed.lessonId <= 0 || parsed.partId <= 0) return null;
-  return parsed;
+  return parsed && isPlace(parsed) ? parsed : null;
 }
 
 /**

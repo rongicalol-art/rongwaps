@@ -40,37 +40,35 @@ export async function loadInterfaceLanguage(): Promise<void> {
   }
 }
 
-/** `words`: course word id → meaning. `text`: `textKey` of an English text → the same text in the learner's language. */
+/** `words`: course word id → meaning. `text`: `textKey` of an English text → the same text in the learner's language. `bookId`: the file's number (`helpFileKey`). */
 interface HelpPack { schemaVersion: number; bookId: number; count: number; words: Record<string, string>; text: Record<string, string> }
 
 let loader: PackLoader<GenericContentManifest, HelpPack> | null = null;
-let source: Promise<HelpSource | null> | null = null;
 
-function loadSource(): Promise<HelpSource | null> {
+/** What these files say together. */
+async function loadSource(files: readonly number[]): Promise<HelpSource | null> {
   const folder = `/data/help/${helpLanguage}/`;
   loader ??= createPackLoader<GenericContentManifest, HelpPack, HelpPack>({
     namespace: 'help', manifestPath: `${folder}manifest.json`, manifestLabel: 'Help manifest', partPathPrefix: folder,
-    partLabel: (bookId) => `Help book ${bookId}`,
+    partLabel: (key) => `Help file ${key}`,
     validateManifest: (manifest) => manifest.schemaVersion === 1 && typeof manifest.version === 'string' && Array.isArray(manifest.books),
     getParts: getBookParts,
     validatePack: (pack, part) => pack.schemaVersion === 1 && pack.bookId === part.key && pack.count === part.count
       && Object.keys(pack.words ?? {}).length + Object.keys(pack.text ?? {}).length === part.count,
   });
-  source ??= loader.loadAllParts().then((books) => {
-    const words = new Map(books.flatMap((book) => Object.entries(book.words)));
-    const text = new Map(books.flatMap((book) => Object.entries(book.text)));
-    return { word: (id: string) => words.get(id), text: (english: string) => text.get(textKey(english)) };
-  }).catch((error) => {
+  try {
+    const packs = (await Promise.all(files.map(loader.loadPart))).filter((pack) => pack !== null);
+    const find = (list: 'words' | 'text', key: string) => packs.find((pack) => pack[list][key])?.[list][key];
+    return { word: (id) => find('words', id), text: (english) => find('text', textKey(english)) };
+  } catch (error) {
     debugLogger.warn('Cache', 'Help texts unavailable; showing English.', error);
-    source = null;
     return null;
-  });
-  return source;
+  }
 }
 
-/** Puts a freshly loaded content file into the learner's language, in place. English needs nothing; without the help files the English stays. */
-export async function toLearnerLanguage(pack: unknown): Promise<void> {
+/** Puts a freshly loaded content file into the learner's language, in place, from the help `files` that hold its texts. English needs nothing; without the files the English stays. */
+export async function toLearnerLanguage(pack: unknown, files: readonly number[], fields?: ReadonlySet<string>): Promise<void> {
   if (helpLanguage === 'en') return;
-  const help = await loadSource();
-  if (help) translateContent(pack, help);
+  const help = await loadSource(files);
+  if (help) translateContent(pack, help, fields);
 }

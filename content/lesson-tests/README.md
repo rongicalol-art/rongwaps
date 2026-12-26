@@ -62,7 +62,8 @@ Each slot holds **2–3 interchangeable versions** (same kind, same number of qu
 shows different questions. A `review` slot's versions practise earlier lessons.
 
 Every question has: `id`, `key` (index of the right choice), `why` (one plain-English line, shown in the
-Fix round), `focus: { zh, en }` (the "to fix" row), `lesson` (the lesson it practises), `wordIds`
+Fix round; it never names a choice by its letter or place, because the app deals the choices in a new order
+each run), `focus: { zh, en }` (the "to fix" row), `lesson` (the lesson it practises), `wordIds`
 (vocabulary card ids it tests; missed ones go back to review) and optional `grammarIds`. Chinese text is
 always `{ traditional, simplified, pinyin, english }` with tone-mark pinyin.
 

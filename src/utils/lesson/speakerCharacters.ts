@@ -61,7 +61,7 @@ export const CHARACTER_PROFILES: Record<RongWapsCharacter, CharacterProfileInfo>
     nameTraditional: '馬國安',
     nameSimplified: '马国安',
     pinyin: 'Mǎ Guó’ān',
-    englishName: 'Guoan',
+    englishName: 'Guo’an',
     gender: 'male',
     role: 'Student',
     description: 'Practical supporter. Short dark layered hair, green hoodie under navy jacket.',
@@ -258,7 +258,7 @@ const SPEAKER_ALIASES: Record<string, RongWapsCharacter> = {
   'yiwen': 'yiwen',
   'yíwén': 'yiwen',
 
-  // Guoan
+  // Guo’an
   '國安': 'guoan',
   '国安': 'guoan',
   '馬國安': 'guoan',
