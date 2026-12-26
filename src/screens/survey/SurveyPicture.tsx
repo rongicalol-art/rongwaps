@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { LottieRefCurrentProps } from 'lottie-react';
 import { LottiePlayer } from '../../lib/widgets';
@@ -36,6 +36,9 @@ function Bird() {
 /** The first and last screen: one quiet picture on top, a few words on the plain page under it, one button. */
 export function SurveyPicture({ title, children, note, action }: { title: string; children: ReactNode; note?: string; action: ReactNode }) {
   const reduceMotion = useReducedMotion();
+  const heading = useRef<HTMLHeadingElement>(null);
+  // The button that led here is gone (the last answer, Continue): screen readers and the keyboard start at the title.
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   const rise = (step: number) => ({
     initial: reduceMotion ? false as const : { opacity: 0, y: 14 },
     animate: { opacity: 1, y: 0 },
@@ -52,7 +55,7 @@ export function SurveyPicture({ title, children, note, action }: { title: string
         <div className="absolute bottom-7.5 left-1/2 w-(--bird) -translate-x-1/2" style={{ aspectRatio: '416 / 430' } as CSSProperties}><Bird /></div>
       </div>
       <div className="shrink-0 px-6 pt-3 text-center tall:min-h-[34%] tall:pt-5.5 md:tall:min-h-50">
-        <motion.h1 {...rise(0)} className="mb-2 text-balance text-[28px] font-black leading-[1.1] text-ui-ink-strong tall:mb-3 tall:text-[32px]">{title}</motion.h1>
+        <motion.h1 ref={heading} tabIndex={-1} {...rise(0)} className="mb-2 outline-none text-balance text-[28px] font-black leading-[1.1] text-ui-ink-strong tall:mb-3 tall:text-[32px]">{title}</motion.h1>
         <motion.p {...rise(1)} className="mx-auto mb-2 max-w-85 text-balance text-[17px] font-bold leading-[1.38] text-ui-ink tall:mb-2.5 tall:text-lg tall:leading-[1.42] md:max-w-115">{children}</motion.p>
         {note && <motion.p {...rise(2)} className="text-base font-bold text-ui-muted-strong">{note}</motion.p>}
       </div>
