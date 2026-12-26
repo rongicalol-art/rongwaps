@@ -34,6 +34,8 @@ type AudioEntry = {
 
 const json = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 const hanOnly = (sentence: string) => [...sentence.replaceAll('臺', '台')].filter((char) => /\p{Script=Han}/u.test(char)).join('');
+/** A card's second and third sentence sit under `<card id>-E02` and `-E03`. */
+const cardOf = (sourceId: string) => sourceId.replace(/-E0[23]$/, '');
 
 test('Books 1, 2 and 3 have complete example coverage and only verified recorded ranges', () => {
   const audioManifest = json<{
@@ -48,14 +50,19 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
   const book2Index = json<Record<'vocabularyTracks' | 'dialogueTracks' | 'readingTracks', Array<{ file: string; id: string }>>>(
     'content/audio/audio_index_book2.json',
   );
-  const book3Index = json<{ vocabularyTracks: Array<{ file: string; id: string }> }>(
+  const book3Index = json<Record<'vocabularyTracks' | 'dialogueTracks', Array<{ file: string; id: string }>>>(
     'content/audio/audio_index_book3.json',
   );
   const book1Tracks = new Map(book1Manifest.files.map((track) => [track.file, track]));
   // A word the vocabulary page gives no sentence borrows one, often from its lesson's dialogue or text.
   const book2Tracks = new Map([...book2Index.vocabularyTracks, ...book2Index.dialogueTracks, ...book2Index.readingTracks]
     .map((track) => [track.file, track]));
-  const book3Tracks = new Map(book3Index.vocabularyTracks.map((track) => [track.file, track]));
+  const book3Tracks = new Map([...book3Index.vocabularyTracks, ...book3Index.dialogueTracks].map((track) => [track.file, track]));
+  const entriesBySentence = new Map<string, AudioEntry[]>();
+  for (const entry of Object.values(audioManifest.examples)) {
+    const key = `${entry.sourceCardId}:${hanOnly(entry.traditional)}`;
+    entriesBySentence.set(key, [...(entriesBySentence.get(key) ?? []), entry]);
+  }
   let expectedCount = 0;
 
   for (const bookId of [1, 2, 3]) {
@@ -67,11 +74,9 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     expectedCount += Object.keys(source).length;
 
     for (const [sourceId, sourceExample] of Object.entries(source)) {
-      const sourceCardId = sourceId.replace(/-E02$/, ''); // a card's second sentence
+      const sourceCardId = cardOf(sourceId);
       const sentenceKey = `${sourceCardId}:${hanOnly(sourceExample.chinese)}`;
-      const matches = Object.values(audioManifest.examples).filter((entry) => (
-        `${entry.sourceCardId}:${hanOnly(entry.traditional)}` === sentenceKey
-      ));
+      const matches = entriesBySentence.get(sentenceKey) ?? [];
       assert.equal(matches.length, 1, `expected one audio range for ${sourceCardId}`);
       const entry = matches[0];
       assert.equal(entry.bookId, bookId, `${sourceCardId} book provenance`);
@@ -114,8 +119,9 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
       const packed = packedItems.get(sourceCardId);
       assert.ok(packed, `${sourceCardId} appears in Book ${bookId} vocabulary pack`);
       const packedExamples = typeof packed.examples === 'string' ? JSON.parse(packed.examples) as Array<{ chinese: string; audio?: SentenceAudio }> : [];
-      assert.equal(packedExamples.length, `${sourceCardId}-E02` in source ? 2 : 1, `${sourceCardId} has its authored sentences and no more`);
-      const packedExample = packedExamples[sourceId === sourceCardId ? 0 : 1];
+      const authored = Object.keys(source).filter((id) => cardOf(id) === sourceCardId);
+      assert.equal(packedExamples.length, authored.length, `${sourceCardId} has its authored sentences and no more`);
+      const packedExample = packedExamples[sourceId === sourceCardId ? 0 : Number(sourceId.slice(-1)) - 1];
       assert.equal(packedExample.chinese, sourceExample.chinese, `${sourceId} is packed in order`);
       if (!entry.audio && (bookId <= 2 || (bookId === 3 && entry.lessonId <= 5))) {
         // The book's own recording first; Books 1–2 and Book 3 L1–5 fall back to our studio recording only without one.
@@ -128,7 +134,7 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
 
   const book1Source = json<Record<string, SourceExample>>('content/vocabulary/book-1-examples.json');
   const primaryBook1Keys = new Set(Object.entries(book1Source).map(([sourceId, example]) => (
-    `${sourceId.replace(/-E02$/, '')}:${hanOnly(example.chinese)}`
+    `${cardOf(sourceId)}:${hanOnly(example.chinese)}`
   )));
   const coursePack = json<{
     records: Array<{ id: string; sourceCardId: string; traditional: string; audio?: SentenceAudio }>;
@@ -143,9 +149,7 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
 
   for (const record of courseVocabularyExamples) {
     const key = `${record.sourceCardId}:${hanOnly(record.traditional)}`;
-    const matches = Object.values(audioManifest.examples).filter((entry) => (
-      `${entry.sourceCardId}:${hanOnly(entry.traditional)}` === key
-    ));
+    const matches = entriesBySentence.get(key) ?? [];
     assert.equal(matches.length, 1, `${record.id} has one manifest result`);
     if (matches[0].audio) {
       assert.deepEqual(record.audio, matches[0].audio, `${record.id} course-pack audio`);
@@ -156,7 +160,7 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     }
   }
 
-  assert.equal(expectedCount, 2616, 'authored vocabulary sentences, second ones included');
+  assert.equal(expectedCount, 2957, 'authored vocabulary sentences, second and third ones included');
   assert.equal(
     Object.keys(audioManifest.examples).length,
     expectedCount + extraCourseExamples.length,

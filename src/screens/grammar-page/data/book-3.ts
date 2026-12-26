@@ -11,7 +11,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     title: "You Could Say That...",
     focus: "可以說是",
     pattern: ["Subject","可以說是 / 可說是","Noun / Description"],
-    rule: "可以說是 means you could say it is. It explains or sums up what was just said, and 可說是 means the same. It does not mean being able to speak. For that, use 可以說 without 是. For plain facts like who someone is, use ordinary 是.",
+    rule: "可以說是 means you could say it is. It explains or sums up what was just said, and 可說是 means the same. It does not mean being able to speak a language. For plain facts like who someone is, use ordinary 是.",
     examples: [
       { tokens: [["她","tā","she"], ["演","yǎn","to act"], ["了","le","completion particle"], ["三十","sānshí","thirty"], ["年","nián","year"], ["的","de","possessive particle"], ["戲","xì","play"], "，", ["可以說是","kěyǐ shuō shì","you could say",1], ["最","zuì","most"], ["有名","yǒumíng","famous"], ["的","de","possessive particle"], ["演員","yǎnyuán","actor"], "。"],
         pinyin: "Tā yǎn le sānshí nián de xì, kěyǐ shuō shì zuì yǒumíng de yǎnyuán.", english: "She has acted for thirty years. You could say she's the most famous actress." },
@@ -514,7 +514,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     examples: [
       { tokens: [["衝浪","chōnglàng","to surf"], ["刺激","cìjī","exciting"], ["倒是","dàoshì","indeed",1], ["刺激","cìjī","exciting"], "，", ["可是","kěshì","but",1], ["很","hěn","very"], ["危險","wéixiǎn","dangerous"], "。"],
         pinyin: "Chōnglàng cìjī dàoshì cìjī, kěshì hěn wéixiǎn.", english: "Surfing is exciting, sure, but it's dangerous." },
-      { tokens: [["這","zhè","this"], ["家","jiā","measure word (shops)"], ["餐廳","cāntīng","restaurant"], ["好吃","hǎochī","delicious"], ["是","shì","to be",1], ["好吃","hǎochī","delicious"], "，", ["不過","búguò","but",1], ["太","tài","too"], ["貴","guì","expensive"], ["了","le","completion particle"], "。"],
+      { tokens: [["這","zhè","this"], ["家","jiā","measure word (shops)"], ["餐廳","cāntīng","restaurant"], ["好吃","hǎochī","delicious"], ["是","shì","to be",1], ["好吃","hǎochī","delicious"], "，", ["不過","búguò","only",1], ["太","tài","too"], ["貴","guì","expensive"], ["了","le","completion particle"], "。"],
         pinyin: "Zhè jiā cāntīng hǎochī shì hǎochī, búguò tài guì le.", english: "This restaurant is good, but it's too expensive." },
     ],
     exercise: { tokens: [["想","xiǎng","to think"], ["倒是","dàoshì","indeed",1], ["想","xiǎng","to think"], "，", ["可是","kěshì","but",1], ["很","hěn","very"], ["忙","máng","busy"], "。"],
@@ -632,7 +632,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     pattern: ["（不過／可是／但是）話說回來，……"],
     rule: "話說回來 means \"but then again\". You add another side or return to the main point without disagreeing. Put it at the start with a comma: 不過話說回來，網路上的資料不一定都是對的. 不過, 可是 or 但是 often comes right before it, but it can also stand alone. It is softer than a plain 可是: it does not push back at the other person.",
     examples: [
-      { tokens: [["這","zhè","this"], ["家","jiā","measure word (shops)"], ["店","diàn","store"], ["很","hěn","very"], ["貴","guì","expensive"], "，", ["不過","búguò","but",1], ["話說回來","huà shuō huílái","then again",1], "，", ["品質","pǐnzhí","quality"], ["很","hěn","very"], ["好","hǎo","good"], "。"],
+      { tokens: [["這","zhè","this"], ["家","jiā","measure word (shops)"], ["店","diàn","store"], ["很","hěn","very"], ["貴","guì","expensive"], "，", ["不過","búguò","only",1], ["話說回來","huà shuō huílái","then again",1], "，", ["品質","pǐnzhí","quality"], ["很","hěn","very"], ["好","hǎo","good"], "。"],
         pinyin: "Zhè jiā diàn hěn guì, búguò huà shuō huílái, pǐnzhí hěn hǎo.", english: "This shop is expensive, but then again, the quality is good." },
       { tokens: [["一個人","yígerén","alone"], ["旅行","lǚxíng","travel"], ["很","hěn","very"], ["自由","zìyóu","free"], "，", ["可是","kěshì","but",1], ["話說回來","huà shuō huílái","then again",1], "，", ["也","yě","also"], ["比較","bǐjiào","relatively"], ["危險","wéixiǎn","dangerous"], "。"],
         pinyin: "Yígerén lǚxíng hěn zìyóu, kěshì huà shuō huílái, yě bǐjiào wéixiǎn.", english: "Traveling alone is freeing, but then again, it's riskier." },

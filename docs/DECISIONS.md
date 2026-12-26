@@ -10,6 +10,12 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-27 — Books 3 and 4 too: a sentence on every card, both languages, and a reason never names a place
+
+- Chosen: all 4,067 cards have a sentence of their own, and everything the app says in English is in Indonesian and Vietnamese, so the note about what is still English is gone from Settings. Of Book 3's 246 cards without one, 216 borrow a line their lesson recorded and 30 are new; of Book 4's 99, 70 take a sentence the book has for another word and 29 are new. The English of about 2,000 older card sentences was rewritten from the Chinese; 19 had the English of another sentence or a wrong meaning. Cards were read against the printed word pages and their own sentences, and 17 corrected (不過 “merely, just”; 必需, not 必須, in Book 4). The app deals the choices of a test question in a new order each run, so its reason says what a choice says, never “the first choice” or “B”, and quotes only what the passage says.
+- Reason: owner, 2026-12-26: "all books". 13 reasons pointed learners at the wrong choice, because they named its place.
+- Affects: `content/vocabulary/`, `content/help/` (with `id/STYLE.md`, `vi/STYLE.md`), `content/lesson-tests/`, `scripts/content/lessonTestRules.ts`, `shared/wordForms.ts`, `src/app/components/{HelpLanguageSetting,HelpLanguageOffer}.tsx`, `tests/content/{flashcardExtrasParity,helpLanguages}.test.ts`.
+
 ### 2026-12-26 — Every flashcard gets a sentence and every book the learner's language, one book at a time
 
 - Chosen: Book 1 now stands where Book 2 does. Its 254 cards without a sentence of their own have one: 197 borrow a line their lesson recorded, 57 are new and use only words taught by then. Everything it says in English is in Indonesian and Vietnamese too, and in both books so are the long explanations ("Full") and the reasons after a lesson test. A test's own lines stay in English, behind its "English" switch. A separable word split in two counts only when both parts stand alone (今天上午學校… is not 上學), and a line printed twice shows once. A book's translations are three files (cards, lessons, tests), so a screen loads no more than it shows, and a word inside a Book 1 grammar sentence is looked up in the learner's language instead of showing its English. Book 3 follows, then Book 4.

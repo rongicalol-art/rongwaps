@@ -1,0 +1,29 @@
+{
+  "fixes": [
+    {
+      "id": "B1L02-1-18",
+      "field": "pos",
+      "value": "Adv",
+      "reason": "book page 53, entry 10, prints Adv for 沒 (not)."
+    },
+    {
+      "id": "B1L04-2-07",
+      "field": "pos",
+      "value": "Vs",
+      "reason": "book page 102 prints Vs for 女 (female)."
+    },
+    {
+      "id": "B1L04-2-08",
+      "field": "pos",
+      "value": "Vs",
+      "reason": "book page 102 prints Vs for 男 (male)."
+    },
+    {
+      "id": "B1L05-1-15",
+      "field": "pos",
+      "value": "Vs",
+      "reason": "the lesson's word list prints Vs for 有空 (free; at leisure; available)."
+    }
+  ],
+  "newCards": []
+}

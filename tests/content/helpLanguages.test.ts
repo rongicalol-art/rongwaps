@@ -5,10 +5,8 @@ import { HELP_BOOKS as BOOKS, HELP_KINDS, HELP_LANGUAGES, helpFileKey, textKey, 
 import { normalizeMeaning } from '../../src/utils/vocabulary/meaningChoices';
 import { readJson } from '../acceptance_helpers';
 
-/** content/help/: the finished books, and the words of every book, in the languages a learner can choose instead of English. */
+/** content/help/: every book in the languages a learner can choose instead of English. */
 const languages = HELP_LANGUAGES.map(({ value }) => value).filter((language) => language !== 'en');
-/** Books translated completely; the others (so far) only with their words. */
-const COVERED = [1, 2];
 const helpFile = (language: string, kind: string, bookId: number) =>
   readJson<{ count: number; words: Record<string, string>; text: Record<string, string> }>(`public/data/help/${language}/${kind}-${bookId}.json`);
 const han = (text: string) => (text.match(/\p{Script=Han}+/gu) ?? []).sort().join(' ');
@@ -16,14 +14,13 @@ const han = (text: string) => (text.match(/\p{Script=Han}+/gu) ?? []).sort().joi
 const MAY_WAIT = 0.01;
 
 for (const language of languages) {
-  test(`${language}: the finished books are covered, and every word of the others`, async () => {
+  test(`${language}: every word and text of every book is covered`, async () => {
     const known = await translationsOf(language);
     for (const bookId of BOOKS) {
       const source = await readHelpFile(language, bookId);
       const english = await englishOfBook(bookId);
       assert.ok(source, `content/help/${language}/book-${bookId}.json`);
       assert.deepEqual([...english.words.keys()].filter((id) => !source.words[id]), []);
-      if (!COVERED.includes(bookId)) continue;
       const translated = known(bookId);
       const missing = [...english.text].filter((text) => !translated[text]);
       assert.ok(missing.length <= english.text.size * MAY_WAIT, `Book ${bookId}: ${missing.length} texts without a translation, first: ${missing.slice(0, 5).join(' | ')}`);

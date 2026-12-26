@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "df3c26c8828e06cf",
-  "generatedAt": "2026-12-26T12:25:17.872Z",
+  "version": "898302bab3be8b2e",
+  "generatedAt": "2026-12-26T17:12:47.239Z",
   "totalCount": 4067,
   "books": [
     {
       "bookId": 1,
       "count": 825,
       "path": "/data/vocabulary/book-1.json",
-      "sha256": "7f73a7e7df778aed1f4282ea4737b3d425ff30f20f61a9fee21da14270e36e5a",
-      "bytes": 411805
+      "sha256": "813c091c735f87c8927f4e5f95c93b80a1432bb0f875bdf42ab249002dae078c",
+      "bytes": 411809
     },
     {
       "bookId": 2,
@@ -22,15 +22,15 @@
       "bookId": 3,
       "count": 1022,
       "path": "/data/vocabulary/book-3.json",
-      "sha256": "4e9ad7dd4f7c88f3bc67a3e120d31524e5fa18e9b5ea3e63998cc3adbb5a9a4a",
-      "bytes": 631950
+      "sha256": "cbbb3cd1c44c816111da24b26248650026a30e44b5005192038f6f305ca10ccd",
+      "bytes": 724741
     },
     {
       "bookId": 4,
       "count": 1253,
       "path": "/data/vocabulary/book-4.json",
-      "sha256": "d5b52ee7e8df8958e087e1aedfa2f725bbd58111f0f6cd75c8b972da87d9bd3f",
-      "bytes": 686903
+      "sha256": "eeeb24fa7d6880d87eb848b5a536dad4ef900ddaca959fd4090b0e2735ec056e",
+      "bytes": 710954
     }
   ]
 }

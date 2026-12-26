@@ -125,6 +125,18 @@ test('search variants support slash alternatives, full-width separators, and opt
   assert.deepEqual(extractSearchVariants('常（常）'), ['常常', '常']);
 });
 
+test('a saying keeps its comma, and a pattern finds its parts around the gap', () => {
+  assert.deepEqual(extractSearchVariants('臺上一分鐘，臺下十年功'), ['臺上一分鐘，臺下十年功']);
+  assert.deepEqual(extractSearchVariants('這還用說嗎？'), ['這還用說嗎']);
+  assert.deepEqual(extractSearchVariants('……之一'), ['之一']);
+  const [pattern] = extractSearchVariants('哪裡有……的道理？');
+  assert.equal(pattern, '哪裡有……的道理');
+  const sentence = '許多國家都承認那所大學的學位，貴國哪裡有不承認的道理？';
+  assert.equal(sentenceMatchesForms(sentence, [pattern], 'Ph'), true);
+  assert.deepEqual(splitWordRanges(sentence, [pattern]).map(([start, end]) => sentence.slice(start, end)), ['哪裡有', '的道理']);
+  assert.equal(sentenceMatchesForms('他說的道理，哪裡有人懂？', [pattern], 'Ph'), false);
+});
+
 test('optional groups expand to every real spoken form, longest first', () => {
   assert.deepEqual(extractSearchVariants('（一）點（兒）'), ['一點兒', '一點', '點兒', '點']);
   assert.deepEqual(extractSearchVariants('有（一）點（兒）'), ['有一點兒', '有一點', '有點兒', '有點']);
@@ -284,6 +296,7 @@ test('every kind of separable word matches a sentence that splits it, and both p
   const parts = (text: string, form: string) => splitWordRanges(text, [form]).map(([start, end]) => text.slice(start, end));
   assert.deepEqual(parts(sentence, '傷心'), ['傷', '心']);
   assert.deepEqual(parts('媽媽把我嚇了一跳。', '嚇一跳'), ['嚇', '一跳']);
+  assert.equal(sentenceMatchesForms('媽媽把我嚇了一跳。', ['嚇一跳'], 'Ph'), true);
   // The closest pair, not the 救 in 救護車.
   assert.deepEqual(splitWordRanges('救護車要救人一命。', ['救命']), [[4, 5], [7, 8]]);
   assert.deepEqual(splitWordRanges('我的頭很疼，你可以幫我去藥房買藥嗎？', ['藥局']), []);
