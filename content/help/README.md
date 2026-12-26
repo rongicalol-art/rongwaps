@@ -11,8 +11,10 @@ A learner can choose Bahasa Indonesia or Tiếng Việt instead of English (Sett
 ## Lessons
 
 - `<language>/book-N.json`: `words` (course word id → meaning, without the measure word, which the exporter adds) and `text` (English → translation, exactly as it stands in the pack). Titles like "Reading · Meeting New Friends" are looked up part by part.
-- After a change to Book 2's English, or here: `npm run help:export`. It writes `public/data/help/` and lists what is still in English and what is no longer used. `tests/content/helpLanguages.test.ts` keeps the gap small.
-- Book 2 is covered completely; Books 1, 3 and 4 only with their words, so a quiz never gives an answer away by its language. Still in English everywhere: explanations after a lesson test, memory hooks, long picture descriptions.
+- After a change to a finished book's English, or here: `npm run help:export`. It writes `public/data/help/` and lists what is still in English and what is no longer used. `tests/content/helpLanguages.test.ts` keeps the gap small.
+- Books 1 and 2 are covered completely; Books 3 and 4 only with their words, so a quiz never gives an answer away by its language. Still in English everywhere: the lines and questions of a lesson test (they stay behind its "English" switch), memory hooks, picture descriptions.
+- A text that stands in two books is translated once, in either file.
+- The export makes three files of a book, so a screen loads no more than it shows: `cards-N` (the words and the sentences on their cards), `lessons-N` (grammar and readings) and `tests-N` (the reasons after a lesson test). A card's sentences come from every book, so "Show more examples" loads the cards' files of all of them.
 
 ## Dictionary
 

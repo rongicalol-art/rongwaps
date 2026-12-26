@@ -57,7 +57,7 @@ export interface PackLoaderOptions<TManifest, TPack, TLoaded> {
   /** Feature-owned pack validation. Return false to reject. */
   validatePack: (pack: TPack, part: PackPart, manifest: TManifest) => boolean;
   /** Optional last change to a valid pack before it is mapped, in place (the learner's language). */
-  prepare?: (pack: TPack) => Promise<void>;
+  prepare?: (pack: TPack, key: number) => Promise<void>;
   /** Optional post-validation mapping (e.g. index items by key). */
   transform?: (pack: TPack) => TLoaded;
   partLabel: (key: number) => string;
@@ -147,7 +147,7 @@ export function createPackLoader<TManifest, TPack, TLoaded>(
       throw new PackValidationError(`${partLabel(key)} failed validation`);
     }
 
-    await options.prepare?.(pack);
+    await options.prepare?.(pack, key);
     const loaded = transform(pack);
     partCache.set(key, loaded);
     pruneParts();

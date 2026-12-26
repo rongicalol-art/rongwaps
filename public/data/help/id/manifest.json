@@ -1,33 +1,75 @@
 {
   "schemaVersion": 1,
-  "version": "a2aae0fe63a884cc",
-  "totalCount": 9278,
+  "version": "fda5576dd90ce6ce",
+  "totalCount": 16061,
   "books": [
     {
       "bookId": 1,
-      "count": 825,
-      "path": "/data/help/id/book-1.json",
-      "sha256": "bcb58aa3a2f18e1792a35b0c8c47064d9a5a0d70a834527977bff9433962116e",
-      "bytes": 25011
+      "count": 1748,
+      "path": "/data/help/id/cards-1.json",
+      "sha256": "3c8bdd6fb9a2c199e81cabe0f2fb571235a3ae3a58d9776a6bc124ce031711d5",
+      "bytes": 89237
+    },
+    {
+      "bookId": 11,
+      "count": 3104,
+      "path": "/data/help/id/lessons-1.json",
+      "sha256": "3d2989de42ad82a308d659f87c387b605dc3bfb95ef358860993dd5730250894",
+      "bytes": 253802
+    },
+    {
+      "bookId": 21,
+      "count": 1350,
+      "path": "/data/help/id/tests-1.json",
+      "sha256": "c368453bc9fc95c07273eb1b147e4b95e72dceb25bc3277cd95bc9a8aff2175f",
+      "bytes": 121074
     },
     {
       "bookId": 2,
-      "count": 6178,
-      "path": "/data/help/id/book-2.json",
-      "sha256": "f416b3c03fb4685d4e7d782206803607132454d69a8cf4c6df76913b96ad134e",
-      "bytes": 519925
+      "count": 1821,
+      "path": "/data/help/id/cards-2.json",
+      "sha256": "43be12143be05669d3abae14a76a9aa22b88352b16251ab4e2ff8daea6ffa13b",
+      "bytes": 110705
+    },
+    {
+      "bookId": 12,
+      "count": 4490,
+      "path": "/data/help/id/lessons-2.json",
+      "sha256": "96ef5a887e194b0a2ad6272ccdabe2c97b28db5f442ee08dc1bb60efa5149c71",
+      "bytes": 446358
+    },
+    {
+      "bookId": 22,
+      "count": 1221,
+      "path": "/data/help/id/tests-2.json",
+      "sha256": "5237f0a689822f03c05b158715f46bce66c5eb5ea741fc6abcf12fd49608a8d6",
+      "bytes": 174205
     },
     {
       "bookId": 3,
       "count": 1022,
-      "path": "/data/help/id/book-3.json",
+      "path": "/data/help/id/cards-3.json",
       "sha256": "6d8465d296fcaa56b975ced4407a94e8e7b21d06f0b6cbf9c7c2b21a82ccd2fb",
       "bytes": 31777
     },
     {
+      "bookId": 13,
+      "count": 41,
+      "path": "/data/help/id/lessons-3.json",
+      "sha256": "023fde73941d2dd8f6c3b953b35b84f4717de8e4a308b70eb8f77372eeba700b",
+      "bytes": 1094
+    },
+    {
+      "bookId": 23,
+      "count": 11,
+      "path": "/data/help/id/tests-3.json",
+      "sha256": "feab29baef1008e4681d80df1c88571eeeb76b07fd20e5e040918f4d05f07333",
+      "bytes": 375
+    },
+    {
       "bookId": 4,
       "count": 1253,
-      "path": "/data/help/id/book-4.json",
+      "path": "/data/help/id/cards-4.json",
       "sha256": "0784b960196d3ba858a6325a421eb5d8ec87de0d0562c303a7bf4f5fadd0c857",
       "bytes": 40930
     }

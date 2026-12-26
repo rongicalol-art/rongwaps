@@ -16,11 +16,11 @@ const WORDS: Record<HelpLanguage, { title: string; line: string; meaning: string
     meaning: 'friend', zhuyin: 'Zhuyin 注音', language: 'App language', reading: 'Pronunciation', done: 'Start studying', close: 'Close',
   },
   id: {
-    title: 'Belajar dalam bahasamu', line: 'Menu, kamus, arti kata, dan penjelasan di Buku 2 kini berbahasa Indonesia. Bisa diubah kapan saja di Pengaturan.',
+    title: 'Belajar dalam bahasamu', line: 'Menu, kamus, arti kata, dan penjelasan di Buku 1 dan 2 kini berbahasa Indonesia. Bisa diubah kapan saja di Pengaturan.',
     meaning: 'teman', zhuyin: 'Zhuyin 注音', language: 'Bahasa aplikasi', reading: 'Pelafalan', done: 'Mulai belajar', close: 'Tutup',
   },
   vi: {
-    title: 'Học bằng tiếng Việt', line: 'Menu, từ điển, nghĩa của từ và phần giải thích trong Quyển 2 nay đã có tiếng Việt. Có thể đổi bất cứ lúc nào trong Cài đặt.',
+    title: 'Học bằng tiếng Việt', line: 'Menu, từ điển, nghĩa của từ và phần giải thích trong Quyển 1 và 2 nay đã có tiếng Việt. Có thể đổi bất cứ lúc nào trong Cài đặt.',
     meaning: 'bạn bè', zhuyin: 'Chú âm 注音', language: 'Ngôn ngữ ứng dụng', reading: 'Phát âm', done: 'Bắt đầu học', close: 'Đóng',
   },
 };

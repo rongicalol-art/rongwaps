@@ -4,6 +4,7 @@ import type { Flashcard } from '../../src/data/flashcards';
 import {
   findSmartExamplesForWord,
   groupRankedExamples,
+  includeVocabularyAudioExamples,
   onlyInsideOtherWords,
 } from '../../src/utils/vocabulary/courseExamples';
 import { createOtherWordFinder } from '../../src/utils/vocabulary/otherWords';
@@ -257,6 +258,15 @@ test('a sentence on several cards shows once, at its best rank, keeping a record
   assert.equal(examples[0].audio?.file, 'b1l11.mp3');
 });
 
+test('a line printed twice with other marks is one sentence, and the recording goes to the copy that stays', () => {
+  const book = plateCard('B1L01-1-17', 1, 1, '台灣', 'A：你喜歡臺灣嗎？ B：我喜歡臺灣。');
+  const own = plateCard('B1L01-1-17', 1, 1, '台灣', 'A:你喜歡台灣嗎？ B:我喜歡台灣。', 'b1l01.mp3');
+  const merged = includeVocabularyAudioExamples([book], [own], 'B1L01-1-17');
+  assert.deepEqual(merged[0].examples?.map((example) => [example.chinese, example.audio?.file]), [['A：你喜歡臺灣嗎？ B：我喜歡臺灣。', 'b1l01.mp3']]);
+  const neighbour = plateCard('B1L01-1-18', 1, 1, '嗎', 'A: 你喜歡臺灣嗎? B: 我喜歡臺灣。');
+  assert.equal(findSmartExamplesForWord([own, neighbour], ['台灣', '臺灣'], 'B1L01-1-17', 'N').length, 1);
+});
+
 test('a sentence that has the character only inside another word is left out, except on the card itself', () => {
   const cards = [
     plateCard('B1L11-3-06', 11, 3, '盤', '這個鍵盤是我的。'),
@@ -279,11 +289,26 @@ test('every kind of separable word matches a sentence that splits it, and both p
   assert.deepEqual(splitWordRanges('我的頭很疼，你可以幫我去藥房買藥嗎？', ['藥局']), []);
 });
 
+test('only the inside of a phrase may stand between the two parts of a separable word', () => {
+  const split = (sentence: string, form: string) => sentenceMatchesForms(sentence, [form], 'V-sep');
+  assert.equal(split('下個月放四天假，我打算去旅行。', '放假'), true);
+  assert.equal(split('可以請你幫我一個忙嗎？', '幫忙'), true);
+  assert.equal(split('路上有很多車。', '上車'), false);
+  assert.equal(split('你往前走，過第二個十字路口，就到了。', '走路'), false);
+  assert.equal(split('拜完祖先才能吃年夜飯。', '拜年'), false);
+  assert.equal(split('下個星期華語課有期中考。', '下課'), false);
+  assert.equal(split('我本來打算下星期騎車環島。', '下車'), false);
+});
+
 test('onlyInsideOtherWords needs every use covered and at least one use', () => {
   assert.equal(onlyInsideOtherWords('我愛吃水果。', ['水'], ['水果']), true);
   assert.equal(onlyInsideOtherWords('我愛吃水果，也愛喝水。', ['水'], ['水果']), false);
   assert.equal(onlyInsideOtherWords('找您七百塊錢。', ['找錢'], ['找錢包']), false);
   assert.equal(onlyInsideOtherWords('我愛吃水果。', ['水'], []), false);
+  // In two parts, one of them lost in another word is enough.
+  assert.equal(onlyInsideOtherWords('我每天早上七點去學校運動。', ['上學'], ['早上']), true);
+  assert.equal(onlyInsideOtherWords('我常上網訂車票。', ['上車'], ['車票']), true);
+  assert.equal(onlyInsideOtherWords('找您七百塊錢。', ['找錢'], ['錢包']), false);
 });
 
 test('other words: only for one character, and only when the longer word means something else', () => {
@@ -302,4 +327,24 @@ test('other words: only for one character, and only when the longer word means s
   assert.deepEqual(find(['換'], 'to change'), []);
   assert.deepEqual(find(['生活'], 'life'), []);
   assert.deepEqual(find(['盤'], ''), []);
+});
+
+test('other words of a separable word: what its verb or its object can be lost in', () => {
+  const vocab = [
+    { id: 'a', front: '上課', back: 'to go to class', pos: 'V-sep' },
+    { id: 'b', front: '早上', back: 'morning', pos: 'N' },
+    { id: 'c', front: '課本', back: 'textbook', pos: 'N' },
+    { id: 'd', front: '功課', back: 'homework', pos: 'N' },
+    { id: 'e', front: '中文課', back: 'Chinese class', pos: 'N' },
+    { id: 'f', front: '上課時間', back: 'class hours', pos: 'N' },
+    { id: 'g', front: '下課', back: 'to finish', pos: 'V-sep' },
+    { id: 'h', front: '肚子', back: 'belly', pos: 'N' },
+    { id: 'i', front: '話', back: 'words', pos: 'N' },
+    { id: 'j', front: '的話', back: 'if', pos: 'Ptc' },
+  ].map((entry) => ({ ...entry, bookId: 1, lessonId: 1 }) as Flashcard);
+  const find = createOtherWordFinder(vocab);
+  assert.deepEqual(find(['上課', '上课'], 'to go to class', 'V-sep'), ['早上', '課本', '功課']);
+  assert.deepEqual(find(['上課', '上课'], 'to go to class', 'V'), []);
+  assert.deepEqual(find(['拉肚子'], 'to have diarrhea', 'V-sep'), []);
+  assert.deepEqual(find(['說話'], 'to speak', 'V-sep'), []);
 });

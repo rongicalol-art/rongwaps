@@ -683,7 +683,8 @@ body {
 
 /* Lesson test: the Test tab's label catches a shine now and then. */
 .rw-test-tab-shine::after {
-  content: attr(data-word); position: absolute; inset: 0; pointer-events: none; color: transparent;
+  content: attr(data-word); content: attr(data-word) / ""; /* drawn over the word, not read out a second time */
+  position: absolute; inset: 0; pointer-events: none; color: transparent;
   background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.6) 50%, transparent 60%) no-repeat;
   background-size: 300% 100%; background-position: 150% 0; -webkit-background-clip: text; background-clip: text;
 }

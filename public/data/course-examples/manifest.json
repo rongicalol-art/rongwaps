@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "1bc06cc59f2b53ae",
-  "generatedAt": "2026-12-26T07:51:28.170Z",
+  "version": "49950e3e74dacacd",
+  "generatedAt": "2026-12-26T11:44:58.071Z",
   "totalCount": 378,
   "books": [
     {
       "bookId": 1,
       "count": 378,
       "path": "/data/course-examples/book-1.json",
-      "sha256": "baa01f629bbabc38b5424aed4e51dea0e3c500376dcad48fc5ac07c3d5d56abb",
-      "bytes": 269970
+      "sha256": "138ee898b1b0ba93247e18ff0791d843123da4ec1cade0ee5e95928fc68af5c1",
+      "bytes": 269945
     }
   ]
 }

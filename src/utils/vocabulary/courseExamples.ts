@@ -1,6 +1,6 @@
 import type { Flashcard } from '../../data/flashcards';
 import type { SentenceAudio } from '../../types/models';
-import { extractSearchVariants, sentenceMatchesForms } from './wordForms';
+import { extractSearchVariants, sentenceMatchesForms, splitWordRanges } from './wordForms';
 import {
   getCardPosition,
   getIdPosition,
@@ -32,9 +32,13 @@ export interface RankedExampleGroup {
   examples: RankedExample[];
 }
 
+/** What makes two sentences one: "A:你好嗎？" and "A：你好嗎?", 臺灣 and 台灣 are the same line printed twice. */
+const sentenceKey = (text: string) => text.replace(/臺/g, '台').replace(/[^\p{L}\p{N}]/gu, '');
+
 /**
  * Keep richer course sentences while adding official recordings from vocab packs. The word's own card
- * (`ownCardId`) brings its sentences with or without a recording: they were written for this word.
+ * (`ownCardId`) brings its sentences with or without a recording: they were chosen for this word, also when
+ * the same line hangs on the card as part of its lesson's text.
  */
 export function includeVocabularyAudioExamples(primary: Flashcard[], vocabulary: Flashcard[], ownCardId?: string): Flashcard[] {
   const merged = new Map(primary.map((card) => [card.id, card]));
@@ -50,9 +54,12 @@ export function includeVocabularyAudioExamples(primary: Flashcard[], vocabulary:
 
     const examples = [...(existing.examples ?? [])];
     for (const audioExample of audioExamples) {
-      const index = examples.findIndex((example) => example.chinese === audioExample.chinese);
+      const index = examples.findIndex((example) => sentenceKey(example.chinese) === sentenceKey(audioExample.chinese));
       if (index === -1) examples.push(audioExample);
-      else if (!examples[index].audio) examples[index] = { ...examples[index], audio: audioExample.audio };
+      else {
+        const line = examples[index];
+        examples[index] = { ...line, audio: line.audio ?? audioExample.audio, fromText: line.fromText && source.id !== ownCardId };
+      }
     }
     merged.set(source.id, { ...existing, examples });
   }
@@ -94,8 +101,8 @@ export function groupRankedExamples(examples: readonly RankedExample[]): RankedE
 
 /**
  * True when the sentence uses the word only inside longer, different words: 盤 in 鍵盤 ("keyboard"),
- * 水 in 水果 ("fruit"). Such a sentence teaches the other word, not this one. Needs at least one
- * contiguous use, so a split separable verb (找…錢) is never counted as hidden.
+ * 水 in 水果 ("fruit"). Such a sentence teaches the other word, not this one. A separable word in two
+ * parts is lost when another word holds one of them: 今天上午學校… is not 上學.
  */
 export function onlyInsideOtherWords(sentence: string, forms: readonly string[], containingWords: readonly string[]): boolean {
   const spans: Array<[number, number]> = [];
@@ -111,7 +118,7 @@ export function onlyInsideOtherWords(sentence: string, forms: readonly string[],
       if (!spans.some(([start, end]) => start <= at && at + form.length <= end)) return false;
     }
   }
-  return used;
+  return used || splitWordRanges(sentence, forms).some(([from, to]) => spans.some(([start, end]) => start <= from && to <= end));
 }
 
 export interface SmartExampleOptions {
@@ -223,6 +230,9 @@ export function findSmartExamplesForWord(
     const lengthDelta = b._matchLength - a._matchLength;
     if (lengthDelta !== 0) return lengthDelta;
 
+    // The sentence under the word is one that can be heard, when the card has two.
+    if (a.rank === 1 && Boolean(a.audio) !== Boolean(b.audio)) return a.audio ? -1 : 1;
+
     // Sentences written for a word beat dialogue lines; then the shorter one is simpler.
     if (a._fromText !== b._fromText) return a._fromText ? 1 : -1;
     if (a.rank <= 3 && a.chinese.length !== b.chinese.length) return a.chinese.length - b.chinese.length;
@@ -266,7 +276,7 @@ export function findSmartExamplesForWord(
   // The best-ranked copy stays and borrows a recording from a later copy when it has none.
   const firstByText = new Map<string, (typeof results)[number]>();
   const unique = results.filter((result) => {
-    const text = result.chinese.replace(/\s+/g, '');
+    const text = sentenceKey(result.chinese);
     const first = firstByText.get(text);
     if (!first) {
       firstByText.set(text, result);

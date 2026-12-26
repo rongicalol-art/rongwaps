@@ -14,8 +14,9 @@ interface VocabularyExampleAudioManifest {
   }>;
 }
 
+/** The page may print 臺灣 where our card says 台灣: one sentence, one recording. */
 export function vocabularyExampleKey(sourceCardId: string, sentence: string): string {
-  const han = [...sentence].filter((char) => /\p{Script=Han}/u.test(char)).join('');
+  const han = [...sentence.replaceAll('臺', '台')].filter((char) => /\p{Script=Han}/u.test(char)).join('');
   return sourceCardId && han ? `${sourceCardId}:${han}` : '';
 }
 

@@ -93,9 +93,9 @@ export function extractWordVariants(front: string, traditional?: string, simplif
 /**
  * True when the sentence uses the word: it contains one of the expanded forms,
  * or — for separable verb-object cards (`pos` has `-sep`: V-sep 找錢, Vs-sep 傷心,
- * Vp-sep 發財) — the verb and the object appear in order, as in 找您七百八十五塊錢
- * and 放四天假. The split form is only tried for those cards, so ordinary words
- * keep exact block matching.
+ * Vp-sep 發財) — the sentence splits it, as in 找您七百八十五塊錢 and 放四天假
+ * (`splitWordRanges`). The split form is only tried for those cards, so ordinary
+ * words keep exact block matching.
  */
 export function sentenceMatchesForms(
   sentence: string | undefined,
@@ -104,15 +104,15 @@ export function sentenceMatchesForms(
 ): boolean {
   if (!sentence) return false;
   if (forms.some((form) => form && sentence.includes(form))) return true;
-  if (!pos?.includes('-sep')) return false;
-  return forms.some((form) => {
-    if (form.length < 2) return false;
-    const verb = form.slice(0, 1);
-    const object = form.slice(1);
-    const verbIndex = sentence.indexOf(verb);
-    return verbIndex !== -1 && sentence.indexOf(object, verbIndex + verb.length) !== -1;
-  });
+  return Boolean(pos?.includes('-sep')) && splitWordRanges(sentence, forms).length > 0;
 }
+
+/**
+ * What may stand between the verb and the object of a separable word: 了, how many, how long, whose. A comma ends the
+ * phrase; 有, an adverb or a helping verb starts another one, so 路上有很多車 is not 上車 and 拜完祖先才能吃年夜飯 not 拜年.
+ * 上 and 下 before a week or a month are "last" and "next": 下個星期的華語課 is not 下課.
+ */
+const INSIDE_A_WORD = /^(?![個个]?(?:星期|[週周次月]|禮拜|礼拜))[^，。？！；：、,.?!;:\s有才就也都還还又能會会想要在是]{1,8}$/;
 
 /**
  * Where a separable word stands when the sentence splits it: [start, end] of the verb and of the object in
@@ -126,7 +126,7 @@ export function splitWordRanges(sentence: string, forms: readonly string[]): Arr
     if (!object) continue;
     for (let at = sentence.indexOf(object); at !== -1; at = sentence.indexOf(object, at + 1)) {
       const verbAt = at > 0 ? sentence.lastIndexOf(verb, at - 1) : -1;
-      if (verbAt === -1 || at - verbAt >= gap) continue;
+      if (verbAt === -1 || at - verbAt >= gap || !INSIDE_A_WORD.test(sentence.slice(verbAt + 1, at))) continue;
       gap = at - verbAt;
       best = [[verbAt, verbAt + 1], [at, at + object.length]];
     }

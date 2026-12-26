@@ -1,33 +1,75 @@
 {
   "schemaVersion": 1,
-  "version": "6eec3f041a37c5b1",
-  "totalCount": 9280,
+  "version": "ff2bf8e41c1873a7",
+  "totalCount": 16068,
   "books": [
     {
       "bookId": 1,
-      "count": 825,
-      "path": "/data/help/vi/book-1.json",
-      "sha256": "c443d59268356631e570ef1523106eb74674975d47060de1de49a3beff44d1cb",
-      "bytes": 26057
+      "count": 1748,
+      "path": "/data/help/vi/cards-1.json",
+      "sha256": "f1ac3746352c1fc5a8bfadcc1bdbc6aec8be3b93a33687316a485ff6787a1427",
+      "bytes": 99940
+    },
+    {
+      "bookId": 11,
+      "count": 3105,
+      "path": "/data/help/vi/lessons-1.json",
+      "sha256": "af150516cac6e049eb990a4d9e18429705950d75b83dc756eb8651fe010b15c7",
+      "bytes": 282078
+    },
+    {
+      "bookId": 21,
+      "count": 1351,
+      "path": "/data/help/vi/tests-1.json",
+      "sha256": "312034f311cb8fa8cbcc457c829ae8e8894608e0012b8f2b84d35a404ac81f68",
+      "bytes": 132644
     },
     {
       "bookId": 2,
-      "count": 6180,
-      "path": "/data/help/vi/book-2.json",
-      "sha256": "5ace48efc9742899ea49a6a98c6adc47fd6c4c34cc8ccf05e4aa0fdcf26e0a83",
-      "bytes": 564862
+      "count": 1822,
+      "path": "/data/help/vi/cards-2.json",
+      "sha256": "f2e374ec38f1527583e902df2e60decd39ba99a72e703657192d678e666d0b0d",
+      "bytes": 122190
+    },
+    {
+      "bookId": 12,
+      "count": 4491,
+      "path": "/data/help/vi/lessons-2.json",
+      "sha256": "acf47b776be85ebae2951054e47c6e06f8109fc1ba4d992b4028514480ff4e82",
+      "bytes": 482816
+    },
+    {
+      "bookId": 22,
+      "count": 1224,
+      "path": "/data/help/vi/tests-2.json",
+      "sha256": "54a37b7b456c743b94310f08c8758829e578de5314d66a106011906a0f1750f3",
+      "bytes": 189879
     },
     {
       "bookId": 3,
       "count": 1022,
-      "path": "/data/help/vi/book-3.json",
+      "path": "/data/help/vi/cards-3.json",
       "sha256": "56463be888eab690cd0030b7fcff50b8d5fbb8ae093992dcace861e586735ece",
       "bytes": 32697
     },
     {
+      "bookId": 13,
+      "count": 41,
+      "path": "/data/help/vi/lessons-3.json",
+      "sha256": "bd7c3278956eeb71a4ca7067a03a980e5f0b2fcae42f1fc0f3ef5f7b8830bcb1",
+      "bytes": 1222
+    },
+    {
+      "bookId": 23,
+      "count": 11,
+      "path": "/data/help/vi/tests-3.json",
+      "sha256": "5c47ac34a11fa5a68f4a8359eedd77fca3093130c8517bfe598efbcc79dec160",
+      "bytes": 423
+    },
+    {
       "bookId": 4,
       "count": 1253,
-      "path": "/data/help/vi/book-4.json",
+      "path": "/data/help/vi/cards-4.json",
       "sha256": "ace8b8e159718e29f49605dfb72dc8e844446f992f3ae7247d946fb1a67bec95",
       "bytes": 41749
     }
