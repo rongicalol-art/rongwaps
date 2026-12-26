@@ -73,7 +73,9 @@ const found = async (engine: ReturnType<typeof openDictionary>['engine'], query:
 test('a learner searches the dictionary in Indonesian, in English, by pinyin or by characters', async () => {
   const { engine, loaded } = openDictionary('id');
   assert.deepEqual((await found(engine, 'rumah sakit', 1))[0], { word: '醫院', meaning: 'rumah sakit' });
-  assert.ok((await found(engine, 'makan')).some(({ word, meaning }) => word === '吃' && meaning === 'makan'));
+  // 用 also means "(sopan) makan; minum": a labelled sense comes after the words that simply mean it.
+  assert.deepEqual((await found(engine, 'makan', 1))[0], { word: '吃', meaning: 'makan' });
+  assert.deepEqual((await found(engine, 'minum', 1))[0], { word: '喝', meaning: 'minum' });
   assert.ok(!loaded.includes('/data/search/common-words.json'), 'an Indonesian word needs no English');
   // Typed in English, shown in Indonesian.
   assert.deepEqual((await found(engine, 'water', 1))[0], { word: '水', meaning: 'air' });
@@ -86,6 +88,7 @@ test('Vietnamese is found with or without its marks, and marks that were typed c
   const { engine, loaded } = openDictionary('vi');
   const friend = { word: '朋友', meaning: 'bạn bè' };
   for (const query of ['bạn bè', 'BẠN BÈ']) assert.deepEqual((await found(engine, query, 1))[0], friend);
+  assert.deepEqual((await found(engine, 'ăn', 1))[0], { word: '吃', meaning: 'ăn' });
   await engine.search('nướ', 5);
   assert.ok(!loaded.includes('/data/search/common-words.json'), 'a word with marks is never English');
   assert.deepEqual((await found(engine, 'ban be', 1))[0], friend);

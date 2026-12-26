@@ -86,6 +86,8 @@ interface PreparedGloss {
   defIndex: number;
   /** The gloss with its marks, in a language that has them: "bạn" typed with its mark is not "bàn". */
   marked?: string;
+  /** Not in English: the sense opens with a label, "(sopan) makan", so it is a special use of the word (用) and gets no bonus for an exact match. */
+  special?: boolean;
 }
 
 interface PreparedEntry {
@@ -170,7 +172,7 @@ function prepareGlossesForDefs(defs: string[], language: GlossLanguage): Prepare
         stems,
         stemmedPhrase: stems.join(' '),
         defIndex: dIdx,
-        ...(language === 'other' ? { marked: ` ${part.normalize('NFC').replace(/[^\p{L}\p{N}' -]/gu, ' ').replace(/\s+/g, ' ').trim()} ` } : {}),
+        ...(language === 'other' ? { marked: ` ${part.normalize('NFC').replace(/[^\p{L}\p{N}' -]/gu, ' ').replace(/\s+/g, ' ').trim()} `, special: /^\s*\(/.test(definition) } : {}),
       });
     }
   }
@@ -635,7 +637,7 @@ export function searchInIndex(
           if (g.raw === queryLower) {
             // Exact literal headword match ("procrastination" == "procrastination" or "to delay" == "delay")
             gTier = 6;
-            gBonus += 160;
+            if (!g.special) gBonus += 160;
           } else if (queryStemmed.length >= 2 && g.stemmedPhrase === queryStemmed) {
             // Exact derivational/inflected headword match ("procrastination" <-> "to procrastinate", "went" <-> "to go")
             gTier = 6;
