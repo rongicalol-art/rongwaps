@@ -18,7 +18,8 @@ type AudioEntry = {
   traditional: string;
   audio?: SentenceAudio | null;
   issue?: string;
-  alignment: {
+  /** Absent in the Introduction, whose words the book never recorded. */
+  alignment?: {
     score: number;
     alignedSyllables: number;
     syllableCount: number;
@@ -32,7 +33,7 @@ type AudioEntry = {
 };
 
 const json = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
-const hanOnly = (sentence: string) => [...sentence].filter((char) => /\p{Script=Han}/u.test(char)).join('');
+const hanOnly = (sentence: string) => [...sentence.replaceAll('臺', '台')].filter((char) => /\p{Script=Han}/u.test(char)).join('');
 
 test('Books 1, 2 and 3 have complete example coverage and only verified recorded ranges', () => {
   const audioManifest = json<{
@@ -74,10 +75,11 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
       assert.equal(matches.length, 1, `expected one audio range for ${sourceCardId}`);
       const entry = matches[0];
       assert.equal(entry.bookId, bookId, `${sourceCardId} book provenance`);
-      const trackHash = audioManifest.tracks[entry.alignment.track]?.sha256;
-      assert.equal(trackHash, entry.alignment.trackSha256, `${sourceCardId} track hash provenance`);
+      if (entry.alignment) assert.equal(audioManifest.tracks[entry.alignment.track]?.sha256, entry.alignment.trackSha256, `${sourceCardId} track hash provenance`);
+      else assert.match(entry.issue ?? '', /^written for this card/, `${sourceCardId} has no track`);
 
       if (entry.audio) {
+        assert.ok(entry.alignment, `${sourceCardId} recording has its track`);
         assert.equal(entry.audio.voice, 'book', `${sourceCardId} recording source`);
         assert.ok(Number.isFinite(entry.audio.start) && entry.audio.start >= 0, `${sourceCardId} start`);
         assert.ok(Number.isFinite(entry.audio.end) && entry.audio.end > entry.audio.start, `${sourceCardId} end`);
@@ -125,8 +127,8 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
   }
 
   const book1Source = json<Record<string, SourceExample>>('content/vocabulary/book-1-examples.json');
-  const primaryBook1Keys = new Set(Object.entries(book1Source).map(([sourceCardId, example]) => (
-    `${sourceCardId}:${hanOnly(example.chinese)}`
+  const primaryBook1Keys = new Set(Object.entries(book1Source).map(([sourceId, example]) => (
+    `${sourceId.replace(/-E02$/, '')}:${hanOnly(example.chinese)}`
   )));
   const coursePack = json<{
     records: Array<{ id: string; sourceCardId: string; traditional: string; audio?: SentenceAudio }>;
@@ -136,8 +138,8 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     !primaryBook1Keys.has(`${record.sourceCardId}:${hanOnly(record.traditional)}`)
   ));
   assert.equal(courseVocabularyExamples.length, 189, 'Book 1 vocabulary-page course examples');
-  // B1L02-1-19's card example now uses the book page's A-then-B order, so that page example is no longer extra.
-  assert.equal(extraCourseExamples.length, 25, 'additional Book 1 vocabulary-page examples');
+  // A page example that is not one of its card's own sentences (often because it lacks the word: 白色 on the page has 我喜歡白的).
+  assert.equal(extraCourseExamples.length, 15, 'additional Book 1 vocabulary-page examples');
 
   for (const record of courseVocabularyExamples) {
     const key = `${record.sourceCardId}:${hanOnly(record.traditional)}`;
@@ -154,7 +156,7 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     }
   }
 
-  assert.equal(expectedCount, 2360, 'authored vocabulary sentences, second ones included');
+  assert.equal(expectedCount, 2616, 'authored vocabulary sentences, second ones included');
   assert.equal(
     Object.keys(audioManifest.examples).length,
     expectedCount + extraCourseExamples.length,

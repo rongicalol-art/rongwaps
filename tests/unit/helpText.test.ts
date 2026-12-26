@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { languageToOffer, textKey, translateContent, type HelpSource } from '../../src/utils/helpText';
+import { languageToOffer, TEST_FIELDS, textKey, translateContent, type HelpSource } from '../../src/utils/helpText';
 import { createOtherWordFinder } from '../../src/utils/vocabulary/otherWords';
 import { prepareVocabulary } from '../../src/utils/vocabulary/vocabularyMapping';
 import { getSmartScore } from '../../src/utils/vocabulary/vocabularySearchScoring';
@@ -29,6 +29,25 @@ test('meanings, sentences, titles and notes take the learner’s language; Chine
   assert.deepEqual([grammar.summary, grammar.patternColumns, grammar.examples[0].text.english], [['Letakkan di akhir.', 'Untranslated.'], ['Subjek', '最好'], 'Silakan masuk!']);
   // A repair is matched by its tile, which is no text to translate.
   assert.deepEqual(grammar.repairs[0], { placed: ['Subject'], note: 'Letakkan di akhir.' });
+});
+
+test('a page’s long explanation and the reasons after a test are translated; a test’s lines and unseen parts are not', () => {
+  const page = {
+    id: 'p1', explanation: 'Put it last.', explanationEnglish: 'Come in!', subsections: [{ id: 's1', explanation: 'Put it last.' }], questions: [{ hint: 'Put it last.' }],
+    examples: [{ text: { words: [{ id: 'w1', traditional: '請', pinyin: 'qǐng', meaning: 'please' }] } }],
+  };
+  translateContent(page, help);
+  assert.deepEqual([page.explanationEnglish, page.explanation], ['Silakan masuk!', 'Put it last.'], 'only the explanation the page shows');
+  assert.equal(page.subsections[0].explanation, 'Letakkan di akhir.');
+  assert.equal(page.questions[0].hint, 'Put it last.');
+  // Without its English a word inside a sentence is looked up, and the lookup speaks the learner's language.
+  assert.equal(page.examples[0].text.words[0].meaning, '');
+  const cells = [{ id: 'c1', traditional: 'at home', simplified: 'at home', meaning: '' }, { id: 'c2', traditional: '家', simplified: '家', meaning: '' }];
+  translateContent(cells, { word: () => undefined, text: (english) => (english === 'at home' ? 'di rumah' : undefined) });
+  assert.deepEqual(cells.map((cell) => [cell.traditional, cell.simplified]), [['di rumah', 'di rumah'], ['家', '家']], 'a table cell in English');
+  const item = { lines: [{ english: 'Come in!' }], questions: [{ why: 'Put it last.', focus: { zh: '家', en: 'At home' } }] };
+  translateContent(item, help, TEST_FIELDS);
+  assert.deepEqual(item, { lines: [{ english: 'Come in!' }], questions: [{ why: 'Letakkan di akhir.', focus: { zh: '家', en: 'Di rumah' } }] });
 });
 
 test('the sentences a word card keeps as JSON text are translated too', () => {

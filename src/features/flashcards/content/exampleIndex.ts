@@ -109,7 +109,7 @@ export function buildExampleIndex(records: CourseExampleRecord[], vocab: Flashca
         ? includeVocabularyAudioExamples(rich, vocabularyMatches, card.id)
         : vocabularyMatches;
 
-      return findSmartExamplesForWord(matching, searchWords, card.id, card.pos, { containingWords: otherWords(terms, englishMeaning(card)) });
+      return findSmartExamplesForWord(matching, searchWords, card.id, card.pos, { containingWords: otherWords(terms, englishMeaning(card), card.pos) });
     },
   };
 }

@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "version": "9be9358a8607b188",
-  "generatedAt": "2026-12-26T07:55:11.573Z",
+  "generatedAt": "2026-12-26T11:44:59.466Z",
   "totalCount": 112,
   "books": [
     {
       "bookId": 1,
       "count": 48,
       "path": "/data/readings/book-1.json",
-      "sha256": "0d4f761907473fe237ae6d7f71174606f3bc7f4c02eca20ccff10439c5b06e5d",
-      "bytes": 138995
+      "sha256": "d16e7dfc511799a98e3648de954d15666515f4a3dc8464b331e99d87e47865e0",
+      "bytes": 139001
     },
     {
       "bookId": 2,
