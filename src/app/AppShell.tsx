@@ -3,12 +3,13 @@ import { HeaderSocialProvider, LoadingScreen, ReadingStyleProvider, preloadPlayf
 import { AppWorkspace } from './components/AppWorkspace';
 import { AppOverlays } from './components/AppOverlays';
 import { LegalUpdateNotice } from './components/LegalUpdateNotice';
-import { HelpLanguageOffer } from './components/HelpLanguageOffer';
+import { StudyYourWayLauncher } from './components/StudyYourWayLauncher';
 import { LocalSaveNotice } from './components/LocalSaveNotice';
 import { PwaUpdatePrompt } from './components/PwaUpdatePrompt';
 import { SurveyLauncher } from './components/SurveyLauncher';
 import { ResumeLaunch } from '../features/practice';
-import { offeredLanguage } from '../services/helpLanguage';
+import { isStudyYourWaySeen } from './studyYourWay';
+import { useIsPlainLearn } from './hooks/useIsPlainLearn';
 import { useAppShell } from './hooks/useAppShell';
 import { useAppStore } from '../store/useAppStore';
 import { LazyLandingPage } from '../screens/landing/LazyLandingPage';
@@ -45,8 +46,9 @@ export default function AppShell() {
   const ready = !isLoading && !isSignedOut;
   useEffect(() => { if (ready) dismissPrerender(); }, [ready]);
   const [socialReady, setSocialReady] = useState(false);
-  // The language comes first: choosing one starts the app again, with the other notices in that language.
-  const [isLanguageOpen, setIsLanguageOpen] = useState(offeredLanguage !== null);
+  // Language and reading come first: another language starts the app again, with the other notices in it.
+  const [isChoiceDue, setIsChoiceDue] = useState(() => !isStudyYourWaySeen());
+  const isPlainLearn = useIsPlainLearn(nav.activeTab !== 'path' || Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending));
   useEffect(() => {
     if (!ready) return;
     const run = () => {
@@ -160,10 +162,10 @@ export default function AppShell() {
         </Suspense>
       )}
 
-      <SurveyLauncher isBusy={nav.activeTab !== 'path' || Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending)} />
-      {isLanguageOpen && <HelpLanguageOffer isBusy={Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending)} onAnswered={() => setIsLanguageOpen(false)} />}
+      {isChoiceDue && <StudyYourWayLauncher isHome={isPlainLearn} onAnswered={() => setIsChoiceDue(false)} />}
+      <SurveyLauncher isHome={isPlainLearn && !isChoiceDue} />
       <PwaUpdatePrompt />
-      {!isLanguageOpen && <LegalUpdateNotice />}
+      {!(isChoiceDue && isPlainLearn) && <LegalUpdateNotice />}
       <LocalSaveNotice />
     </HeaderSocialProvider>
     </ReadingStyleProvider>

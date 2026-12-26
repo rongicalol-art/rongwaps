@@ -190,22 +190,23 @@ function adoptOtherTabState(evenIfHidden = false): void {
 }
 if (tabChannel) tabChannel.onmessage = () => { otherTabSaved = true; adoptOtherTabState(); };
 
-function flushPendingPersist(): void {
+/** Writes a waiting change to this device now. Resolves when it is saved (or could not be), for a caller about to restart the app. */
+export function flushPendingPersist(): Promise<void> {
   if (persistTimer) {
     clearTimeout(persistTimer);
     persistTimer = null;
   }
   const pending = pendingWrite;
-  if (!pending) return;
+  if (!pending) return Promise.resolve();
   pendingWrite = null;
   // Queued before this hidden tab heard a newer save from another tab: that save wins, so load it instead.
-  if (otherTabSaved && isHidden()) { adoptOtherTabState(true); return; }
+  if (otherTabSaved && isHidden()) { adoptOtherTabState(true); return Promise.resolve(); }
 
-  if (typeof indexedDB === 'undefined') return;
+  if (typeof indexedDB === 'undefined') return Promise.resolve();
   pendingWriteLastValue = pending.value;
   // Never blocks the store, but never fails silently: the learner is told their
   // progress lives only in memory (localSaveFailed) until a write lands again.
-  void Promise.resolve()
+  return Promise.resolve()
     .then(() => set(pending.name, pending.value))
     .then(() => { tabChannel?.postMessage('saved'); setLocalSaveFailed(false); }, (error: unknown) => {
       // Forget the failed value so the next store change retries the write.
@@ -222,10 +223,10 @@ function setLocalSaveFailed(failed: boolean): void {
 }
 
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
-  window.addEventListener('pagehide', flushPendingPersist);
+  window.addEventListener('pagehide', () => void flushPendingPersist());
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') flushPendingPersist();
+      if (document.visibilityState === 'hidden') void flushPendingPersist();
       else adoptOtherTabState();
     });
   }
@@ -277,7 +278,7 @@ const idbStorage: PersistStorage<Partial<AppState>> = {
 
       pendingWrite = { name, value };
       if (!persistTimer) {
-        persistTimer = setTimeout(flushPendingPersist, PERSIST_DEBOUNCE_MS);
+        persistTimer = setTimeout(() => void flushPendingPersist(), PERSIST_DEBOUNCE_MS);
       }
     } catch (error) {
       // Graceful degradation: cache write failed; never block the in-memory store

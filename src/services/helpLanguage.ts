@@ -20,7 +20,7 @@ export const helpLanguage = savedLanguage();
 /** The voice that reads a meaning aloud. */
 export const helpSpeech = HELP_LANGUAGES.find(({ value }) => value === helpLanguage)!.speech;
 
-/** Asked about once on this device (`HelpLanguageOffer`). */
+/** Asked about once on this device: on the landing page (`HelpLanguageOffer`), or picked ahead in the pop-up after sign-in (`StudyYourWay`). */
 export const offeredLanguage = typeof window === 'undefined' ? null : languageToOffer(readString(STORAGE_KEY), navigator.languages ?? []);
 
 export function chooseHelpLanguage(next: HelpLanguage): void {
