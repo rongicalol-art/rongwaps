@@ -53,6 +53,24 @@
       "field": "pinyin",
       "value": "mǎtou",
       "reason": "book 15-1 entry 30 (p.382, scan page_366) prints mǎtou, neutral tone on tou."
+    },
+    {
+      "id": "B3L05-1-28",
+      "field": "pinyin",
+      "value": "bò",
+      "reason": "book 5-1 entry 21 (p.126, scan page_110) prints 播 bò, as in guǎngbò above it."
+    },
+    {
+      "id": "B3L10-2-11",
+      "field": "pinyin",
+      "value": "zhǔjiǎo/zhǔjué",
+      "reason": "book 10-2 entry 11 (scan page_254) prints zhǔjiǎo/zhǔjué."
+    },
+    {
+      "id": "B3L15-1-31",
+      "field": "pinyin",
+      "value": "xìyáng",
+      "reason": "book 15-1 entry 31 (scan page_366) prints xìyáng (Taiwan reading)."
     }
   ],
   "newCards": [

@@ -50,7 +50,7 @@
   "中毒": [
    [
     "那個病人不知道中了哪一種毒，不僅皮膚變黑，也昏迷好幾天了。",
-    "Nàge bìngrén bù zhīdào zhòng le nǎ yī zhǒng dú, bùjǐn pífū biàn hēi, yě hūnmí hǎo jǐ tiān le.",
+    "Nàge bìngrén bù zhīdào zhòng le nǎ yì zhǒng dú, bùjǐn pífū biàn hēi, yě hūnmí hǎo jǐ tiān le.",
     "That patient doesn't know what kind of poison he was poisoned with; not only has his skin turned black, but he has also been in a coma for several days.",
     null
    ]
@@ -58,7 +58,7 @@
   "休假": [
    [
     "我叔叔總是說工作很累想休息，可是休了假之後又覺得無聊。",
-    "Wǒ shūshu zǒngshì shuō gōngzuò hěn lèi xiǎng xiūxi, kěshì xiū le jià zhīhòu yòu juéde wúliáo.",
+    "Wǒ shúshu zǒngshì shuō gōngzuò hěn lèi xiǎng xiūxi, kěshì xiū le jià zhīhòu yòu juéde wúliáo.",
     "My uncle always says work is tiring and he wants to rest, but after taking a vacation, he feels bored again.",
     null
    ]
@@ -99,7 +99,7 @@
   "傷心": [
    [
     "王小姐的男朋友不愛她了，真的傷了她的心。",
-    "Wáng xiǎojiě de nánpéngyou bù ài tā le, zhēnde shāng le tā de xīn.",
+    "Wáng xiǎojiě de nánpéngyǒu bú ài tā le, zhēnde shāng le tā de xīn.",
     "Miss Wang's boyfriend doesn't love her anymore; it really broke her heart.",
     null
    ]
@@ -115,7 +115,7 @@
   "加班": [
    [
     "我這個星期很忙，每天下班後都得加三個小時的班。",
-    "Wǒ zhège xīngqī hěn máng, měitiān xiàbān hòu dōu děi jiā sān ge xiǎoshí de bān.",
+    "Wǒ zhège xīngqí hěn máng, měitiān xiàbān hòu dōu děi jiā sān ge xiǎoshí de bān.",
     "I am very busy this week; every day after work I have to work three hours of overtime.",
     null
    ]
@@ -123,7 +123,7 @@
   "受傷": [
    [
     "那個孩子受了傷，好像快死了，媽媽請醫生快點兒救救他。",
-    "Nàge háizi shòu le shāng, hǎoxiàng kuài sǐ le, māma qǐng yīshēng kuài diǎnr jiùjiu tā.",
+    "Nàge háizi shòu le shāng, hǎoxiàng kuài sǐ le, māma qǐng yīshēng kuài diǎnr jiù jiù tā.",
     "That child got hurt and seemed close to dying; the mother asked the doctor to save him quickly.",
     null
    ]
@@ -142,7 +142,7 @@
    ],
    [
     "王先生跟女朋友吵了一架，現在兩個人不說話了。",
-    "Wáng xiānsheng gēn nǚpéngyou chǎo le yì jià, xiànzài liǎng ge rén bù shuōhuà le.",
+    "Wáng xiānshēng gēn nǚpéngyǒu chǎo le yí jià, xiànzài liǎng ge rén bù shuōhuà le.",
     "Mr. Wang had an argument with his girlfriend; now the two of them are not speaking to each other.",
     null
    ]
@@ -188,7 +188,7 @@
   "念書": [
    [
     "你得多念一點兒書，將來才有能力當教授。",
-    "Nǐ děi duō niàn yīdiǎnr shū, jiānglái cái yǒu nénglì dāng jiàoshòu.",
+    "Nǐ děi duō niàn yìdiǎnr shū, jiānglái cái yǒu nénglì dāng jiàoshòu.",
     "You need to study a bit more, so that in the future you will have the ability to be a professor.",
     null
    ]
@@ -231,7 +231,7 @@
   "探病": [
    [
     "他現在的身體狀況很糟，請暫時先別去探他的病。",
-    "Tā xiànzài de shēntǐ zhuàngkuàng hěn zāo, qǐng zànshí xiān bié qù tàn tā de bìng.",
+    "Tā xiànzài de shēntǐ zhuàngkuàng hěn zāo, qǐng zhànshí xiān bié qù tàn tā de bìng.",
     "His current health condition is very bad; please don't go visit him while he's sick for now.",
     null
    ]
@@ -245,7 +245,7 @@
    ],
    [
     "同事搬新家，我們送他一組茶具，恭喜他吧。",
-    "Tóngshì bān xīn jiā, wǒmen sòng tā yī zǔ chájù, gōngxǐ tā ba.",
+    "Tóngshì bān xīn jiā, wǒmen sòng tā yì zǔ chájù, gōngxǐ tā ba.",
     "A colleague is moving to a new home; let's give him a tea set to congratulate him.",
     null
    ]
@@ -266,7 +266,7 @@
   "救命": [
    [
     "救護車開得很快，因為要救人一命。",
-    "Jiùhùchē kāi de hěn kuài, yīnwèi yào jiù rén yī mìng.",
+    "Jiùhùchē kāi de hěn kuài, yīnwèi yào jiù rén yí mìng.",
     "The ambulance drove very fast, because it needed to save a person's life.",
     null
    ]
@@ -274,7 +274,7 @@
   "散步": [
    [
     "夏天的晚上，我喜歡去公園散散步、吹吹風。",
-    "Xiàtiān de wǎnshang, wǒ xǐhuan qù gōngyuán sànsanbù, chuīchuifēng.",
+    "Xiàtiān de wǎnshàng, wǒ xǐhuān qù gōngyuán sàn sànbù, chuī chuī fēng.",
     "On summer evenings, I like to go to the park for a walk and to enjoy the breeze.",
     null
    ]
@@ -290,7 +290,7 @@
   "流汗": [
    [
     "我不太喜歡流很多汗，所以不常跑步，比較喜歡在公園散步。",
-    "Wǒ bù tài xǐhuān liú hěn duō hàn, suǒyǐ bù cháng pǎobù, bǐjiào xǐhuān zài gōngyuán sànbù.",
+    "Wǒ bú tài xǐhuān liú hěn duō hàn, suǒyǐ bù cháng pǎobù, bǐjiào xǐhuān zài gōngyuán sànbù.",
     "I don't really like to sweat a lot, so I don't run often; I prefer to take walks in the park.",
     {
      "voice": "book",
@@ -329,13 +329,13 @@
   "省錢": [
    [
     "他很愛惜東西，所以東西都能用很久，省了不少錢。",
-    "Tā hěn àixī dōngxi, suǒyǐ dōngxi dōu néng yòng hěn jiǔ, shěng le bùshǎo qián.",
+    "Tā hěn àixí dōngxi, suǒyǐ dōngxi dōu néng yòng hěn jiǔ, shěng le bùshǎo qián.",
     "He really cherishes things, so things can all be used for a long time, and he has saved quite a bit of money.",
     null
    ],
    [
     "在台北市租房子太貴了，住在郊區可以省一點兒錢。",
-    "Zài Táiběi shì zū fángzi tài guì le, zhù zài jiāoqū kěyǐ shěng yīdiǎnr qián.",
+    "Zài Táiběi shì zū fángzi tài guì le, zhù zài jiāoqū kěyǐ shěng yìdiǎnr qián.",
     "Renting a house in Taipei City is too expensive; living in the suburbs can save a little money.",
     null
    ]
@@ -349,7 +349,7 @@
    ],
    [
     "我去醫院看完病後，醫生給了我一張單子去櫃檯付錢和領藥。",
-    "Wǒ qù yīyuàn kàn wán bìng hòu, yīshēng gěi le wǒ yī zhāng dānzi qù guìtái fù qián hé lǐng yào.",
+    "Wǒ qù yīyuàn kàn wán bìng hòu, yīshēng gěi le wǒ yì zhāng dānzi qù guìtái fù qián hé lǐng yào.",
     "After I finished seeing the doctor at the hospital, the doctor gave me a form to go to the counter to pay and pick up medicine.",
     null
    ]
@@ -357,7 +357,7 @@
   "睡覺": [
    [
     "很濃的茶跟很濃的咖啡一樣，都會讓人睡不著覺。",
-    "Hěn nóng de chá gēn hěn nóng de kāfēi yīyàng, dōu huì ràng rén shuì bù zháo jiào.",
+    "Hěn nóng de chá gēn hěn nóng de kāfēi yíyàng, dōu huì ràng rén shuì bù zháo jiào.",
     "Strong tea, like strong coffee, will keep people from sleeping.",
     null
    ]
@@ -373,7 +373,7 @@
   "結婚": [
    [
     "對某一些人來說，結了婚還能不能有其他情人，這是道德問題。",
-    "Duì mǒu yīxiē rén lái shuō, jié le hūn hái néng bù néng yǒu qítā qíngrén, zhè shì dàodé wèntí.",
+    "Duì mǒu yìxiē rén lái shuō, jié le hūn hái néng bù néng yǒu qítā qíngrén, zhè shì dàodé wèntí.",
     "For some people, whether one can still have other lovers after getting married is a moral issue.",
     {
      "voice": "book",
@@ -418,7 +418,7 @@
   "走路": [
    [
     "我奶奶八十歲了，走起路來腳步仍像年輕人一樣。",
-    "Wǒ nǎinai bāshí suì le, zǒu qǐ lù lái jiǎobù réng xiàng niánqīngrén yīyàng.",
+    "Wǒ nǎinai bāshí suì le, zǒu qǐ lù lái jiǎobù réng xiàng niánqīngrén yíyàng.",
     "My grandmother is eighty years old, but when she walks, her footsteps are still like those of a young person.",
     null
    ],
@@ -437,7 +437,7 @@
   "造句": [
    [
     "老師說得寫了生字、造了句，才可以下課。",
-    "Lǎoshī shuō de xiěle shēngzì, zàole jù, cái kěyǐ xiàkè.",
+    "Lǎoshī shuō děi xiě le shēngzì, zào le jù, cái kěyǐ xiàkè.",
     "The teacher said that only after writing the new vocabulary and making sentences can we leave class.",
     null
    ]

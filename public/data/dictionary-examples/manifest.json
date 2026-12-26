@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "421e3833d8105626",
+  "version": "380365caf05df2c5",
   "totalCount": 1826,
   "shardCount": 64,
   "shardStrategy": "word-hash-modulo",
@@ -9,449 +9,449 @@
       "shard": 0,
       "count": 39,
       "path": "/data/dictionary-examples/shard-00.json",
-      "sha256": "514a1544ae01b4c5bab687bef197db62c3ff2f0c5f897ea52a50a600c77a3238",
+      "sha256": "d02dfa8650f36e6b510663d0fc1c2a467d201c5a5f24f9f02769590611485c2d",
       "bytes": 11701
     },
     {
       "shard": 1,
       "count": 30,
       "path": "/data/dictionary-examples/shard-01.json",
-      "sha256": "abe0142233472f506a3533a0cf4f79a60b9d685bc9e3ffecffe90332c3e86b80",
-      "bytes": 10044
+      "sha256": "2e6d0a0cf26bbefbfa8889a3512dcf026327d863fe0a263596fb63845ee415a7",
+      "bytes": 10045
     },
     {
       "shard": 2,
       "count": 35,
       "path": "/data/dictionary-examples/shard-02.json",
-      "sha256": "7dacbf5a5e7391df6ecc34d577296fdb0a37de493a627b38396ffb83e16e6d98",
+      "sha256": "7bc0d378b20e884e1b74d5069d4bd9193dea357ba572afd5605acb4ea5fe77a5",
       "bytes": 11490
     },
     {
       "shard": 3,
       "count": 25,
       "path": "/data/dictionary-examples/shard-03.json",
-      "sha256": "2c6d44b2157eeeea0ca65f86c2b70208518cd50c8ba0e49e5470ffbf4853c6cf",
-      "bytes": 8318
+      "sha256": "c3481080ee6edbb7a5809967947d84f2751f56d1650b73477d88b963c3fd1bac",
+      "bytes": 8319
     },
     {
       "shard": 4,
       "count": 16,
       "path": "/data/dictionary-examples/shard-04.json",
-      "sha256": "688f8a238c7ae053718af74a362220a37056e0c41917c14ef518fe4e753fc499",
+      "sha256": "f9a84f74edae03344d5176f471c0099949748c32175dc7e66c4a8eb7cd524362",
       "bytes": 5867
     },
     {
       "shard": 5,
       "count": 25,
       "path": "/data/dictionary-examples/shard-05.json",
-      "sha256": "c08f1a16c6de8b1439eeb92ba98d1935c8ecc218caaf93e22a1cfe26fc2e991e",
+      "sha256": "0c2bc60bf1ec1938c873f99cf4fc5525efa7b712e1995a2eca09bd9fcebfac20",
       "bytes": 8691
     },
     {
       "shard": 6,
       "count": 31,
       "path": "/data/dictionary-examples/shard-06.json",
-      "sha256": "dd16af310bc41b19af1e232700bc6305bb92ded2987a2b7fddd75b4ce6e53ff1",
+      "sha256": "b14b573ffee16016d2101a0ba50a5a3de5fde1c3a7d4f45dca25ccd0e09fba0b",
       "bytes": 9869
     },
     {
       "shard": 7,
       "count": 33,
       "path": "/data/dictionary-examples/shard-07.json",
-      "sha256": "7bca0e291c1aab949d963177f774b539b7d61b1a64c3f48a8d149a168aeabae6",
-      "bytes": 12373
+      "sha256": "f2b3da60dfcb663b82c12f8ee8dd3b626ccae23b8cbf09cf8401177b8dccbf4c",
+      "bytes": 12374
     },
     {
       "shard": 8,
       "count": 32,
       "path": "/data/dictionary-examples/shard-08.json",
-      "sha256": "7002763cda4ade4e0528f2ef7a9a37c63bcf6e23dadb524acfaa134533ae86b5",
-      "bytes": 10967
+      "sha256": "d835c0877e6048de6b0e74e61d9bb1a0c0c305e0a82f7f424c5d92705db00f05",
+      "bytes": 10965
     },
     {
       "shard": 9,
       "count": 31,
       "path": "/data/dictionary-examples/shard-09.json",
-      "sha256": "81051e3bd8bc8000099aab6718fd84f155ece72abd6a5680d23b2b00fae42703",
+      "sha256": "7d8717519a0e715a71138fcc94d3c6651b9e74667640cbbddb68f0966c9aee43",
       "bytes": 11045
     },
     {
       "shard": 10,
       "count": 34,
       "path": "/data/dictionary-examples/shard-10.json",
-      "sha256": "c8fb8c311381d5fc09d75af4e3edc6515b89d1f80e9f03a1c8cccb3350c7dd8e",
-      "bytes": 10423
+      "sha256": "1a61424a3865734da2d38a98950fe666e89544d71669eadef87820a487afabcc",
+      "bytes": 10426
     },
     {
       "shard": 11,
       "count": 27,
       "path": "/data/dictionary-examples/shard-11.json",
-      "sha256": "9c215c7764f610ff01967497c8e0e48516faaf03bf30bd7b2d8d9eb27891c973",
+      "sha256": "d9b4fd62ac876fb540aff50091af36211d445a6dae6d063049350ada6ac27134",
       "bytes": 9759
     },
     {
       "shard": 12,
       "count": 37,
       "path": "/data/dictionary-examples/shard-12.json",
-      "sha256": "88de552b99e8cd5975206bcfb55040177f33616f7e942a9386851eed2e0b37ef",
+      "sha256": "6e15037774a06385e57d771d756515330391be1f09951e34ef258239aa82b285",
       "bytes": 12576
     },
     {
       "shard": 13,
       "count": 32,
       "path": "/data/dictionary-examples/shard-13.json",
-      "sha256": "d3bd74d8e676d011d60606dd81744f608addef8d289d7f685a236cfb9dd3ff97",
+      "sha256": "247e7cc2eff48dbb1b5f7a1dfefd3dd05d6cf33e5d80d8dee7496f89eea7a8c6",
       "bytes": 10793
     },
     {
       "shard": 14,
       "count": 27,
       "path": "/data/dictionary-examples/shard-14.json",
-      "sha256": "29eb007ae36a580b8c63d26a077241baece25b8bb8128e2f5965bc63aa863703",
-      "bytes": 9115
+      "sha256": "2d75e4dc53f2766bf7c2ee33e760cd7f8cdfb0fce08d938bdcd57423e14a1c48",
+      "bytes": 9116
     },
     {
       "shard": 15,
       "count": 26,
       "path": "/data/dictionary-examples/shard-15.json",
-      "sha256": "4bac97e92aaa9cef66a6c19eab450b308aa796644bc0355539627754a976a498",
+      "sha256": "70f60dbfbf25819522ad95f1c9137b4a18c5160eedc5414ab287487fb2e0afad",
       "bytes": 10693
     },
     {
       "shard": 16,
       "count": 22,
       "path": "/data/dictionary-examples/shard-16.json",
-      "sha256": "9f9874c9d9abe1a62eb74687d00791b47e93dda47378312dc805ef70bfb79300",
+      "sha256": "5b4cadecc78d3d65ea7d9e08a66c026679bdd35cc069f23059d7bd020c889075",
       "bytes": 6340
     },
     {
       "shard": 17,
       "count": 35,
       "path": "/data/dictionary-examples/shard-17.json",
-      "sha256": "3bb9617460ff0b57f652d93a30fcc9fc352bcd052aaf697513094d5287fc487f",
+      "sha256": "2461a2d027915572297d79016ccbe8e675717d8a161dc2a570b2683929911d41",
       "bytes": 11117
     },
     {
       "shard": 18,
       "count": 28,
       "path": "/data/dictionary-examples/shard-18.json",
-      "sha256": "880ff8991ee0bcee5e27ae7f56e80d07424a9bff6717f2432d3912c06c194ee1",
+      "sha256": "f143a2b6ef0dafb01a2b403b7e8d77d8175210099725de28c0473c4d8255860b",
       "bytes": 11377
     },
     {
       "shard": 19,
       "count": 24,
       "path": "/data/dictionary-examples/shard-19.json",
-      "sha256": "ab6851de24b6873876ca3d742dbab52545acab839fb0c8403faf8d827e0a057f",
-      "bytes": 7875
+      "sha256": "844525bae048f5a1d3358df6e873374cde02574def7171fdfb6a35e26060abed",
+      "bytes": 7876
     },
     {
       "shard": 20,
       "count": 30,
       "path": "/data/dictionary-examples/shard-20.json",
-      "sha256": "3e9756452fc8373b529293534215ac0a5ff9840deeba92a340da9a50a0ec474b",
+      "sha256": "be925ed5dbb23cbb766d28a223d49102f3d196e5b572a7211db8b77dfa3adbb3",
       "bytes": 10305
     },
     {
       "shard": 21,
       "count": 21,
       "path": "/data/dictionary-examples/shard-21.json",
-      "sha256": "c33195a6d0b6fe47821608631e9dfa19ebeee95b9f9230afbcd24cf4c317cf9e",
+      "sha256": "2dcb0c690a541a6b8f423214d852d036b050f6f4f54c2f4b6a61b9ea67a526bc",
       "bytes": 6837
     },
     {
       "shard": 22,
       "count": 35,
       "path": "/data/dictionary-examples/shard-22.json",
-      "sha256": "38d8bf0e615ecc7803d8b19276b97b91e99925222398bb34e8a5a461a8f60c24",
-      "bytes": 11467
+      "sha256": "94bdc5728f41dac5642f2343f3998ec6a6d6f175d1dfbd4e417825edc4dd4e92",
+      "bytes": 11464
     },
     {
       "shard": 23,
       "count": 38,
       "path": "/data/dictionary-examples/shard-23.json",
-      "sha256": "0c37ecdd249d861d9c5a1eefa7e160d57194b59b82f85db8911613c333baca4e",
+      "sha256": "115032c867376dc217e021d4cc71e1e2f2ba97c6a8379b3fb083be0fea4d1204",
       "bytes": 13027
     },
     {
       "shard": 24,
       "count": 29,
       "path": "/data/dictionary-examples/shard-24.json",
-      "sha256": "80b9dc6d7e4d0db18117c301cda3f4b4ee6761498c4b532f832445081791cc38",
-      "bytes": 11749
+      "sha256": "2e36443dcdc3798f8f1c24687eb5af0da7b48c55b675c54261e5520f5b1b4201",
+      "bytes": 11747
     },
     {
       "shard": 25,
       "count": 26,
       "path": "/data/dictionary-examples/shard-25.json",
-      "sha256": "57879f8ff3dc3cb8fb23424ce0405f320ccaa11cda1b4354566870cb5a6a8772",
+      "sha256": "0191413b5907af8e3607501e6b1ca5c46e4ec1d5433e853e28498f89da8e209f",
       "bytes": 8609
     },
     {
       "shard": 26,
       "count": 35,
       "path": "/data/dictionary-examples/shard-26.json",
-      "sha256": "15caf6bec773669e2e57f464bc0dfeb33b1cfa7d59bb7e472c5888f3265c5e54",
+      "sha256": "08daf3598cfba9b20f04de1eaad7d76c060c46867df9c03a0c1548cd42bf873d",
       "bytes": 11488
     },
     {
       "shard": 27,
       "count": 31,
       "path": "/data/dictionary-examples/shard-27.json",
-      "sha256": "a98505251b6e0f0425590cded6a6f590ad77cb783d57985d57c4840522063bb3",
+      "sha256": "2229717bca27626e94f4925fc9865d21b8337ffe819b2625c86d067b31ec54ce",
       "bytes": 10606
     },
     {
       "shard": 28,
       "count": 21,
       "path": "/data/dictionary-examples/shard-28.json",
-      "sha256": "4664dd1f460b31e60908d955ebc8d0b569a7681e2334e3f5b1af62ae318e4b64",
+      "sha256": "e24f63aa161bd6fb4771cf888018a077a98191bf6fbfb475b5fd599de144d4a8",
       "bytes": 6740
     },
     {
       "shard": 29,
       "count": 28,
       "path": "/data/dictionary-examples/shard-29.json",
-      "sha256": "536006b902c73caba5eb20556140c3c7d9f05ddd8f8ea115d4ee0dd6026944bb",
+      "sha256": "41b71b1bd46bc190a1c6a4a1a46bd7fd7578db7386212fdb8901044d106ba884",
       "bytes": 9574
     },
     {
       "shard": 30,
       "count": 28,
       "path": "/data/dictionary-examples/shard-30.json",
-      "sha256": "4eaa808d15af6909f9838295ecd8626ca78fda1d4422cb9314910c40884b2acc",
+      "sha256": "5ef43baff6114f6fc65ae63558fdcbcf62b6cda0dbc5a5419ebdb8e13ab09c20",
       "bytes": 10720
     },
     {
       "shard": 31,
       "count": 36,
       "path": "/data/dictionary-examples/shard-31.json",
-      "sha256": "ade0cbc4b165c198a44e6d6285017d2c47315d9979aa3630dcf243c3f65666cf",
+      "sha256": "1d176a5be7acc51f101478e0c9846e00401794c35cec94c9f70612f9af75e77c",
       "bytes": 12251
     },
     {
       "shard": 32,
       "count": 44,
       "path": "/data/dictionary-examples/shard-32.json",
-      "sha256": "088db1aaccf4b055438ddc7b4faec0c1650677cc1f8d506eba6b67ef850ef73e",
+      "sha256": "4f0d33880839191ad1a85813d29fedaa4ae0dc7885e2fd3c28690e93e2c3b241",
       "bytes": 13476
     },
     {
       "shard": 33,
       "count": 32,
       "path": "/data/dictionary-examples/shard-33.json",
-      "sha256": "f1e33268f46dcc765355c795f2d170a2017b086bc2c9e93139f101a823fa44ec",
+      "sha256": "7320e8c89c1bf3325554fc4be783b108a56f516bdd3eb8ce69fc40dd7e82f298",
       "bytes": 10177
     },
     {
       "shard": 34,
       "count": 20,
       "path": "/data/dictionary-examples/shard-34.json",
-      "sha256": "3fcc02c53f17cf1bb966751f3e618aa28df5556d6894dae821695b64e88abcc6",
+      "sha256": "25407411c2ebb7fdf9cbd7d676d5c056e1824c7a9d0a8589e157349a444d1177",
       "bytes": 7050
     },
     {
       "shard": 35,
       "count": 21,
       "path": "/data/dictionary-examples/shard-35.json",
-      "sha256": "6c0e140939198a67db67aaa2bdfcb633bc1117da6ea27516b7ad0e86ddf51acf",
+      "sha256": "0dd6a26e3f77a278dba1d7e35db7bc098486483573480107a57bc801ebaa703c",
       "bytes": 7619
     },
     {
       "shard": 36,
       "count": 27,
       "path": "/data/dictionary-examples/shard-36.json",
-      "sha256": "da5bfa18c03eac425d15e71fae0ccea1f84ed39882f84a7b9d5c2724dcf40748",
+      "sha256": "ef4a7f6e94196f1935ee2cc2b82636dd8e285eccbe3e0b765096730d32a76abf",
       "bytes": 9237
     },
     {
       "shard": 37,
       "count": 28,
       "path": "/data/dictionary-examples/shard-37.json",
-      "sha256": "eedea53fd3a7114b51c8178770b8273fb524df4251d213b5fb6241b9ea9da0dd",
+      "sha256": "7002c4b9dbac73694a214f7f241957c372a644a474a328ac928098423c846924",
       "bytes": 9016
     },
     {
       "shard": 38,
       "count": 27,
       "path": "/data/dictionary-examples/shard-38.json",
-      "sha256": "446f49ae97aafd216963c1c657f2de3ef2abe8cfccbbbf994e2e61f042824d1b",
-      "bytes": 9425
+      "sha256": "a0b9b0c11fcfbff9d67f9656d9829d7a75e6aa742228c0c4e7c3106b0fe107e7",
+      "bytes": 9426
     },
     {
       "shard": 39,
       "count": 38,
       "path": "/data/dictionary-examples/shard-39.json",
-      "sha256": "6d32e09b3ebc8f9b8d4c660257543363fa49911e1b39a7450bc2714b43982a48",
-      "bytes": 13591
+      "sha256": "1e7bccd18ef40f128cede38adfa637c50b7cdec6bc97c579b8e8f10c962e702c",
+      "bytes": 13592
     },
     {
       "shard": 40,
       "count": 31,
       "path": "/data/dictionary-examples/shard-40.json",
-      "sha256": "a9303a5edcf154d925a4d514af8ccb36c2d38610489e6effc9c36f26d763adc9",
+      "sha256": "dc6850a5b12151947d7aaf16da338427b41754a784939188778d1df664fc1756",
       "bytes": 10418
     },
     {
       "shard": 41,
       "count": 21,
       "path": "/data/dictionary-examples/shard-41.json",
-      "sha256": "5cc4bc5edd197db449434813dd36196d125bac1d518bca305ef50ed5faf0bd0a",
+      "sha256": "09a5635e09401a10b6e0f5f92ed20264a00e7adb2b91fe3495ccf6c7120cb06e",
       "bytes": 6300
     },
     {
       "shard": 42,
       "count": 27,
       "path": "/data/dictionary-examples/shard-42.json",
-      "sha256": "fa5f7799e5f15196b9eacb3e409059c01782f85db30d97091ac668381f2652f7",
+      "sha256": "ff1e587f810677477d598e21c5bd42c7b4199aacc7910e6f475763eee0d6ec44",
       "bytes": 8844
     },
     {
       "shard": 43,
       "count": 25,
       "path": "/data/dictionary-examples/shard-43.json",
-      "sha256": "c338ba42640c2f970f53d764266b1e9157654e569e9fb0e1baf41161aefa20f9",
-      "bytes": 8488
+      "sha256": "e9523082f541b25d88b34098eb158ed762f0296156f8d02532b13dab59dc9df3",
+      "bytes": 8489
     },
     {
       "shard": 44,
       "count": 29,
       "path": "/data/dictionary-examples/shard-44.json",
-      "sha256": "99c7bc00d447bc711d948266b8cce1e0907af7882c42cc1121de9cbaa1354325",
+      "sha256": "d8086a12255fa69bc82de70ec1c8cdf7b969c0a32ed69cc24be2c440e573d684",
       "bytes": 8675
     },
     {
       "shard": 45,
       "count": 29,
       "path": "/data/dictionary-examples/shard-45.json",
-      "sha256": "28084d95f45f66c86b0c3a09cd950583881a1c39f6e0d68036377788b33cfaa7",
+      "sha256": "3877ba6983fd01a45b97cfa2dd2632bc39e0513daf6d458a15a753f1cfc4698e",
       "bytes": 10184
     },
     {
       "shard": 46,
       "count": 24,
       "path": "/data/dictionary-examples/shard-46.json",
-      "sha256": "63722b84e8a9ae7b843c1ca0f7682b67a699d0d46054938d1571de24065001d9",
+      "sha256": "71b2c493e3e62f15cc78895e21212871c46ce3b61b47e85a041aeb937766630b",
       "bytes": 8239
     },
     {
       "shard": 47,
       "count": 24,
       "path": "/data/dictionary-examples/shard-47.json",
-      "sha256": "6ac7beaa3f86b80c329485ad38e7b7c7900514c45cae249a4b39e2e0abbe4a17",
+      "sha256": "782ec784645c264769089b6e0c5f502b4c32baba100a325218c7f3dad5c9334c",
       "bytes": 7435
     },
     {
       "shard": 48,
       "count": 20,
       "path": "/data/dictionary-examples/shard-48.json",
-      "sha256": "de39d08617da7e06678d7f6518e3a48671d4edd83712f58a57a886f19a2e0178",
+      "sha256": "e20193f56c76dc7fd56883146f24e0ba07d94a3e698af1b85fa70cce428f8ab2",
       "bytes": 7403
     },
     {
       "shard": 49,
       "count": 32,
       "path": "/data/dictionary-examples/shard-49.json",
-      "sha256": "6a71636259e2c30a17781c5e3bc28c2f1f2fa85211c0286c31f0c6bf0585412f",
+      "sha256": "86f125610f65cdaa6fa11d81b712737faa1db32a0fa65696155f69e7d041a7c6",
       "bytes": 8962
     },
     {
       "shard": 50,
       "count": 25,
       "path": "/data/dictionary-examples/shard-50.json",
-      "sha256": "3fbbf6ff4f918007605a2ff1cf33292cbf5e1a384a600b7bd91a16430c4c869b",
+      "sha256": "7a321db00a322f4d915525c1482a4cda12eaeac71bc39909c3d37e7b964bb7ef",
       "bytes": 8221
     },
     {
       "shard": 51,
       "count": 32,
       "path": "/data/dictionary-examples/shard-51.json",
-      "sha256": "1c87cdc7698cc36660afa6bd2b3ac9fe38ab3594719c0c7e00d439390b14f466",
+      "sha256": "d6b86626c43d8f6de84a302f22d279c1114212f440a1a61ff9a56230cee69164",
       "bytes": 10647
     },
     {
       "shard": 52,
       "count": 30,
       "path": "/data/dictionary-examples/shard-52.json",
-      "sha256": "8dc728882c8250f761342ed63f709cc26a2e9482f9c3bf82fe75fb197633f58a",
+      "sha256": "1486b2c8c07b252fc9cf15e5cd5387ec130004e0f96ec74f3d329ec6df8d9ef9",
       "bytes": 9626
     },
     {
       "shard": 53,
       "count": 25,
       "path": "/data/dictionary-examples/shard-53.json",
-      "sha256": "1fd8b7721f8f6729746741822d388c3860b9618d65f1f4ff0a0b4f4d21f14d0a",
+      "sha256": "a28fa974243242c9740447ac53f533f8dde6353bf7834bade60b58bf321ed6a9",
       "bytes": 7525
     },
     {
       "shard": 54,
       "count": 29,
       "path": "/data/dictionary-examples/shard-54.json",
-      "sha256": "35d708bbf05d373311c34ddd5805b3c269e89e1c0250c924e863dbf9d62e95cb",
+      "sha256": "1596ab1a2276da8ee81a55161adc06891b66892b3600111d9f19b2d2e951b97e",
       "bytes": 10155
     },
     {
       "shard": 55,
       "count": 26,
       "path": "/data/dictionary-examples/shard-55.json",
-      "sha256": "24b712342576fffe1f98a8f42d512e0e6a0e7e103ee99973ef88004091b393f5",
-      "bytes": 9202
+      "sha256": "8572059980f4610ee7720031a8da8dfdf39bd2aa28819442f3267bf171b50fee",
+      "bytes": 9203
     },
     {
       "shard": 56,
       "count": 27,
       "path": "/data/dictionary-examples/shard-56.json",
-      "sha256": "85bb216e541250c645ddf72ceb77e0442faee8e43e58745520eaf05d155a6117",
+      "sha256": "6b498b483c5f3e3c006532e7373216ca6bb26e01772e20f135d943b1194be2af",
       "bytes": 8965
     },
     {
       "shard": 57,
       "count": 27,
       "path": "/data/dictionary-examples/shard-57.json",
-      "sha256": "9621d6feb956f6f59cfd343e06be5b95f5a0f8bd2e1727b2e07ec78ae093aea4",
+      "sha256": "8d03bbce1c8268d8c64d1d35ae611f3588eeab14c80d1946acb9f9aeccf67a26",
       "bytes": 11077
     },
     {
       "shard": 58,
       "count": 23,
       "path": "/data/dictionary-examples/shard-58.json",
-      "sha256": "7a1ee8e1dbb5cc8d9bc950db4dd89294c2062ac8f747449a6bb85c869b7dd666",
-      "bytes": 6734
+      "sha256": "afd7125e6653163789a761e2c2d344c624276ef864cf86ba2bddb9654c3ee3a7",
+      "bytes": 6735
     },
     {
       "shard": 59,
       "count": 33,
       "path": "/data/dictionary-examples/shard-59.json",
-      "sha256": "87e7fb90ebcfbbbc17a61037f70334254f74feaee01c7691fe6542d7e7980691",
+      "sha256": "7a7eb516acdd213bbc3cfd5a02c8a642c261c3de9229da99cc29dc819db3687e",
       "bytes": 11136
     },
     {
       "shard": 60,
       "count": 18,
       "path": "/data/dictionary-examples/shard-60.json",
-      "sha256": "c58fa720b4648701c0bbb844823bb7a86904a685725cd90e247b29eacbb0007d",
-      "bytes": 6223
+      "sha256": "ea747eb0e64cb9ebdd789f25f9266ec1b875cb8a54510fe9777f4fbf5f2bc07d",
+      "bytes": 6224
     },
     {
       "shard": 61,
       "count": 25,
       "path": "/data/dictionary-examples/shard-61.json",
-      "sha256": "2e3ab2ba1f2a36e2382b69fce2b1f5e4a181f515da2c55982f5db02ffe36aabb",
-      "bytes": 9379
+      "sha256": "766899b9e3f6626d0f2b9b13d39fdb81d5595abed77c4d03590736fee0264d8d",
+      "bytes": 9378
     },
     {
       "shard": 62,
       "count": 32,
       "path": "/data/dictionary-examples/shard-62.json",
-      "sha256": "f8d6886202457e3153538e638c2ae1d06ae3887af732a196135e526d976fd996",
-      "bytes": 11680
+      "sha256": "399a7c41d5ac0f669f5152f626c6713b496d96e1e79e905d10cefaec66f994ed",
+      "bytes": 11681
     },
     {
       "shard": 63,
       "count": 28,
       "path": "/data/dictionary-examples/shard-63.json",
-      "sha256": "bf2b058633a727878ea3cce8b6db87f8ecbaba47515f5fb4565b0b17a674cd50",
-      "bytes": 9677
+      "sha256": "4000a393ab9941cf9805fc7a3dbf529bf5c8d6ba756b90715a254d8cd052effa",
+      "bytes": 9678
     }
   ]
 }

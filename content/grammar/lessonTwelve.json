@@ -2691,7 +2691,7 @@
         "number": 1,
         "text": {
           "traditional": "A：你會用毛筆寫字嗎？B：不會，你可以教我嗎？",
-          "pinyin": "A: Nǐ huì yòng máobǐ xiě zì ma? B: Bù huì, nǐ kěyǐ jiāo wǒ ma?",
+          "pinyin": "A: Nǐ huì yòng máobǐ xiě zì ma? B: Bú huì, nǐ kěyǐ jiāo wǒ ma?",
           "english": "A: Can you write characters with a brush? B: No. Can you teach me?",
           "words": [
             {
@@ -7206,7 +7206,7 @@
             "number": 1,
             "text": {
               "traditional": "A：你會用毛筆寫字嗎？B：不會，你可以教我嗎？",
-              "pinyin": "A: Nǐ huì yòng máobǐ xiě zì ma? B: Bù huì, nǐ kěyǐ jiāo wǒ ma?",
+              "pinyin": "A: Nǐ huì yòng máobǐ xiě zì ma? B: Bú huì, nǐ kěyǐ jiāo wǒ ma?",
               "english": "A: Can you write characters with a brush? B: No. Can you teach me?",
               "words": [
                 {
@@ -14700,7 +14700,7 @@
           "text": {
             "traditional": "這樣你在學校的成績，不會有問題嗎？",
             "simplified": "这样你在学校的成绩，不会有问题吗？",
-            "pinyin": "Zhèyàng nǐ zài xuéxiào de chéngjì, bú huì yǒu wèntí ma?",
+            "pinyin": "Zhèyàng nǐ zài xuéxiào de chéngjī, bú huì yǒu wèntí ma?",
             "english": "Does it affect your studies?",
             "words": [
               {
@@ -14739,7 +14739,7 @@
                 "id": "l12d2-3-word-6",
                 "traditional": "成績",
                 "simplified": "成绩",
-                "pinyin": "chéngjì",
+                "pinyin": "chéngjī",
                 "meaning": "grades"
               },
               {
