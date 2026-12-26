@@ -3,7 +3,8 @@ import { createDictionaryIndex } from '../../shared/dictionaryIndex';
 import { definitionStrings, sanitizeDictionaryDefinitions } from '../../shared/dictionaryDefinitions';
 import { getDictionaryShard } from '../../shared/dictionaryShard';
 import { parseMembers, type PartsIndex } from '../../shared/parts';
-import { courseFields, firstPosTag, posTagsKey, rankExactRows, searchByCharacterComponents, searchEntryKey, segmentChineseQuery, segmentPinyinQuery, type CompactSearchEntry, type SearchResult } from '../../shared/dictionarySearch';
+import { stripPinyinTones } from '../../shared/pinyinNormalize';
+import { courseFields, firstPosTag, posTagsKey, rankExactRows, searchByCharacterComponents, searchEntryKey, searchInIndex, segmentChineseQuery, segmentPinyinQuery, type CompactSearchEntry, type SearchResult } from '../../shared/dictionarySearch';
 import type { Flashcard } from '../data/flashcards';
 import type { CourseExampleRecord, WordExample } from '../types/models';
 import type { StudyPack, StudyPart } from '../utils/vocabulary/studyPack';
@@ -72,6 +73,10 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
     return firstPosTag((await pack)[posTagsKey(row.traditional, row.pinyin_accented)]);
   }
 
+  /** Dictionary row → its Taiwan reading, for the rows CC-CEDICT spells the mainland way. Without the file those are shown. */
+  const taiwanFile = once(async () => new Map(Object.entries((await json<{ readings: Record<string, string> }>('/data/pronunciation/taiwan-words.json')).readings)));
+  const taiwanWords = () => taiwanFile().catch(() => new Map<string, string>());
+
   async function lookup(words: string[]) {
     const result: Record<string, DBDictionaryRow[]> = {};
     const byShard = new Map<number, Set<string>>();
@@ -91,14 +96,15 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
         shards.set(key, promise);
         if (shards.size > 12) shards.delete(shards.keys().next().value!);
       }
-      const pack = await promise;
+      const [pack, taiwan] = await Promise.all([promise, taiwanWords()]);
       if (pack.schemaVersion === 2) {
         for (const [id, simplified, rawTraditional, pinyin_accented, english, translated] of pack.items as [number, string, string, string, string[], (string | null)[]?][]) {
           const traditional = rawTraditional || simplified;
           const matchTrad = group.has(traditional);
           const matchSimp = simplified !== traditional && group.has(simplified);
           if (!matchTrad && !matchSimp) continue;
-          const row: DBDictionaryRow = { id, simplified, traditional, pinyin_accented, pinyin_flat: null,
+          const taiwan_pinyin = taiwan.get(String(id));
+          const row: DBDictionaryRow = { id, simplified, traditional, pinyin_accented, ...(taiwan_pinyin ? { taiwan_pinyin } : {}), pinyin_flat: null,
             definitions: translated ? english.map((sense, place) => translated[place] ?? sense) : english, ...(translated ? { english } : {}) };
           if (matchTrad) result[traditional].push(row);
           if (matchSimp) result[simplified].push(row);
@@ -213,6 +219,24 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
     return (found.length ? found : mergeRanked(index.search(query, limit), english?.search(query, limit) ?? []))
       .map(row => ({ ...row, ...sanitizeDictionaryDefinitions(byId.get(row.id)?.[5] ?? []) }));
   }
+  /** The words Taiwan also spells otherwise (垃圾 lā jī, lèsè), under the Taiwan spelling and without their meanings. */
+  const taiwanSpelled = once(async () => {
+    const [{ items }, readings] = await Promise.all([searchData(), taiwanFile()]);
+    return items.flatMap(([id, simplified, traditional, , flat, , frequency]): CompactSearchEntry[] => {
+      const reading = readings.get(String(id));
+      const taiwanFlat = reading ? stripPinyinTones(reading).replace(/[^a-z]/g, '') : flat;
+      return reading && taiwanFlat !== flat ? [[id, simplified, traditional, reading, taiwanFlat, [], frequency]] : [];
+    });
+  });
+  /** A learner types the reading the app shows them, so it finds the word too; the row found is the dictionary's own. */
+  async function searchTaiwanSpelling(query: string, limit: number): Promise<SearchResult[]> {
+    if (/[\p{Script=Han}*?＊？]/u.test(query)) return [];
+    const { byId } = await searchData();
+    return searchInIndex(await taiwanSpelled().catch(() => []), query, limit, false, 'other').map(row => {
+      const [, , , pinyin_accented, , definitions] = byId.get(row.id)!;
+      return { ...row, pinyin_accented, ...sanitizeDictionaryDefinitions(definitions) };
+    });
+  }
   const cache = new Map<string, SearchResult[]>();
 
   async function search(query: string, limit: number): Promise<SearchResult[]> {
@@ -221,7 +245,7 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
     if (cached) return cached;
     const [{ items, parts, index, byId }, { byRow }] = await Promise.all([searchData(), courseData()]);
     let results = searchByCharacterComponents(items, parts, query, limit);
-    if (!results.length) results = isEnglish ? index.search(query, limit) : await searchBoth(query, limit);
+    if (!results.length) results = mergeRanked(isEnglish ? index.search(query, limit) : await searchBoth(query, limit), await searchTaiwanSpelling(query, limit));
     if (!results.length) results = /\p{Script=Han}/u.test(query) ? segmentChineseQuery(items, query, limit) : segmentPinyinQuery(items, query, limit);
     // The compact search corpus excludes rare stubs; exact dictionary entries still lead.
     const exactRows = !/[\s+＋*?＊？a-z]/i.test(query) && /\p{Script=Han}/u.test(query) ? rankExactRows((await lookup([query]))[query], query, row => byId.get(row.id)?.[6]) : [];
@@ -243,12 +267,14 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
       const rows = new Map(Object.values(await lookup([...new Set(bare.map(row => row.traditional))])).flat().map(row => [row.id, row]));
       results = results.map(row => (row.definitions.length ? row : { ...row, ...sanitizeDictionaryDefinitions(rows.get(row.id)?.definitions) }));
     }
-    // The lesson's meaning and tag, else the word type of the dictionary's first sense.
+    // The lesson's meaning, reading and tag; else the Taiwan reading and the word type of the dictionary's first sense.
+    const taiwan = await taiwanWords();
     results = await Promise.all(results.map(async row => {
       const card = byRow.get(row.id);
       if (card) return { ...row, ...courseFields(row, card) };
       const pos = byId.has(row.id) ? byId.get(row.id)![7] : await wordTypeOf(row);
-      return pos ? { ...row, pos } : row;
+      const coursePinyin = taiwan.get(String(row.id));
+      return { ...row, ...(coursePinyin ? { coursePinyin } : {}), ...(pos ? { pos } : {}) };
     }));
     cache.set(key, results);
     if (cache.size > 96) cache.delete(cache.keys().next().value!);

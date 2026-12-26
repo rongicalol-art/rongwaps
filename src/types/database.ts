@@ -14,6 +14,8 @@ export interface DBDictionaryRow {
   traditional: string;
   simplified: string;
   pinyin_accented: string | null;
+  /** The Taiwan reading, when `pinyin_accented` is the mainland one (public/data/pronunciation/taiwan-words.json): this is the one to show and to say. */
+  taiwan_pinyin?: string;
   pinyin_flat: string | null;
   definitions: string[] | Record<string, string> | null;
   /**

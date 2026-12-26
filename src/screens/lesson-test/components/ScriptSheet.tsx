@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Drawer, DrawerTitle, SpeakerIcon } from '../../../lib/widgets';
+import { Drawer, DrawerTitle, SpeakerIcon, useReadingStyle } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import { cn } from '../../../utils/cn';
 import type { AudioStep } from '../testAudioSequence';
@@ -90,6 +90,7 @@ function LineRow({ row, index, scriptPreference, shown, speaking, onPlay }: { ro
  * looked up; the sheet steps aside while the dictionary is open and comes back after.
  */
 export function ScriptSheet({ open, onClose, script, scriptPreference, audio }: ScriptSheetProps) {
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const lookingUp = useAppStore((state) => state.dictionaryWord !== null);
   // Chinese only to start, as in Scripts & answers; the switches stay as set for the rest of the round.
   const [shown, setShown] = useState<Shown>({ pinyin: false, english: false });
@@ -112,7 +113,7 @@ export function ScriptSheet({ open, onClose, script, scriptPreference, audio }: 
           <DrawerTitle>Script</DrawerTitle>
           {script.kind === 'lines' && (
             <div className="ml-auto flex gap-2">
-              <ViewSwitch label="Pinyin" on={shown.pinyin} onToggle={() => setShown((now) => ({ ...now, pinyin: !now.pinyin }))} />
+              <ViewSwitch label={zhuyin ? 'Zhuyin' : 'Pinyin'} on={shown.pinyin} onToggle={() => setShown((now) => ({ ...now, pinyin: !now.pinyin }))} />
               <ViewSwitch label="English" on={shown.english} onToggle={() => setShown((now) => ({ ...now, english: !now.english }))} />
             </div>
           )}

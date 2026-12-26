@@ -9,7 +9,7 @@
 - Never hand-roll what a widget owns: `fixed inset-0` + nav padding (use `WorkspaceWindow`), the popover surface (`popover-surface` in `src/index.css`), on/off rows (`SwitchRow`), header fade recipes (`ScreenHeader` `variant` + `tone`).
 - Canvas ownership: `LayoutShell` paints the workspace canvas. Route containers and in-flow headers stay transparent; only full-screen windows and sticky fades reference canvas tokens. Loading/empty/error surfaces inherit the tone of the window they live in (`LoadingScreen` `tone`).
 - Icons: add a semantic name to `AppIcon` rather than importing another icon set.
-- Compound widgets (`Dialog`, `Drawer`, `DetailShell`, `FloatingDock`) also accept single-tag usage.
+- Compound widgets `Drawer` and `DetailShell` also accept single-tag usage; `Dialog` and `FloatingDock` are compound only.
 
 ## Actions and selectors
 
@@ -44,8 +44,8 @@
 | Widget | File | Purpose / notes |
 | --- | --- | --- |
 | ActivityModalWrapper | `ActivityModalWrapper.tsx` | Workspace-bounded activity dialog; requires `id`, `ariaLabel`, `onClose`. |
-| Dialog | `Dialog.tsx` | Modal primitive; `Dialog.Root/Backdrop/Content/Header/Title/Description/Close/Body/Footer`; `size` and `depth` tiers, focus trap, portal. |
-| Drawer | `Drawer.tsx` | Bottom sheet below `md` (drag-dismiss), floating card at `md+`, or a full-height, square right dock flush with the screen edge via `mdPlacement="side"` (add `phoneSheet` to keep the bottom sheet below `md`); opens and closes instantly; `tone` `surface`/`practice`/`canvas`; `Drawer.Root/Backdrop/Content/Handle/StickyHeader/Title/Close/Body`. |
+| Dialog | `Dialog.tsx` | Modal primitive; `Dialog.Root/Backdrop/Content/Header/Title/Description/Close/Body`; `size` and `depth` tiers, focus trap, portal. |
+| Drawer | `Drawer.tsx` | Bottom sheet below `md` (drag-dismiss), floating card at `md+`, or a full-height, square right dock flush with the screen edge via `mdPlacement="side"` (add `phoneSheet` to keep the bottom sheet below `md`); opens and closes instantly; `tone` `surface`/`practice`/`canvas`; `Drawer.Root/Backdrop/Content/Title/Close/Body`. |
 | WorkspaceWindow | `WorkspaceWindow.tsx` | Frame for any surface taking over the workspace (Reader, Grammar, details, settings). `tone`; `layer` `overlay`/`window`/`window-detail`. Open/close motion comes from `windowMotion.ts` (`sheet`/`focus`/`pop`/`rise` all use a 120ms fade; reduced motion is instant). The frame owns the open motion: content inside mounts without its own entrance, defaulted by layer; never pass raw motion props. |
 | DetailShell | `DetailShell.tsx` | Workspace-bounded detail view; `.Root/.Scroller/.Content/.Floating`. `windowed` opens it as its own `WorkspaceWindow`. |
 | ConfirmationDialog | `ConfirmationDialog.tsx` | Destructive confirm on `Dialog`; focus starts on Cancel; `children` + `confirmDisabled` for type-to-confirm. |
@@ -86,6 +86,7 @@
 | CharacterGlyph | `CharacterGlyph.tsx` | Character glyph with a puzzle-piece fallback when the active Chinese font cannot render it. |
 | LevelTag | `LevelTag.tsx` | Course `Bk1 · L3` or TOCFL fallback from `ResolvedLevel` (`resolveLevel`/`useLevel`, `src/utils/lesson/levels.ts`); `row` or `chip`. One scale everywhere: Novice, A1 … C2, Rare. Guessed levels (`estimate`) never render (`shownLevel`). `chip` with `onClick` is a button; `levelExplanation` is its one-line meaning. Lesson wins over TOCFL. |
 | SearchField | `SearchField.tsx` | Pressable search field with a clear button that appears once there is text; `large` for the dictionary, `inputRef` to refocus after clearing. |
+| Reading, ReadText, ReadingUnder | `Reading.tsx` | Every pinyin or zhuyin a learner sees, in the style they chose (`ReadingStyleProvider` in the app shell; pinyin outside it). `Reading`: a reading on one line (`both`: zhuyin and pinyin, where a word is looked up). `ReadText` + `ReadingUnder`: Chinese with pinyin on a line under it, or zhuyin beside its characters. `useSyllablesBeside` gives `SmartSentence`/`ContextualChineseText` their `syllables`; `useReadingText`, `useReadingsInText` and `useChoiceText` do labels, explanations and quiz answers. `WithZhuyin` is one character with its column. `tests/unit/readingsShown.test.ts` fails when a screen prints a reading itself. |
 | SmartSentence | `SmartSentence.tsx` | Shared Chinese lookup and tooltip; authored `tokens`, `highlightTerms`, validated word boundaries; hover/focus and dictionary click. Marked as Chinese (`lang` from `characterPreference`); each word button is named by its word. |
 | TranslationLines | `TranslationLines.tsx` | A translation one line per speaker with the label (A, B…) hanging in the margin; place inside the styled translation `<p>`/`<span>`. |
 

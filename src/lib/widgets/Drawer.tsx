@@ -30,19 +30,11 @@ export const DRAWER_TONE_BG_CLASSES: Record<DrawerTone, string> = {
   canvas: 'bg-ui-canvas',
 };
 
-export const DRAWER_TONE_STICKY_GRADIENTS: Record<DrawerTone, string> = {
-  surface: 'from-ui-surface via-ui-surface/95 to-transparent',
-  practice: 'from-ui-practice-canvas via-ui-practice-canvas/95 to-transparent',
-  canvas: 'from-ui-canvas via-ui-canvas/95 to-transparent',
-};
-
 export interface DrawerRootProps {
   open: boolean;
   onClose: () => void;
   tone?: DrawerTone;
-  workspaceBound?: boolean;
   zIndexClassName?: string;
-  portalTarget?: HTMLElement | null;
   children: ReactNode;
 }
 
@@ -65,7 +57,6 @@ interface DrawerContextValue {
   dragControls: DragControls;
   titleId: string;
   tone: DrawerTone;
-  workspaceBound: boolean;
 }
 
 const DrawerContext = createContext<DrawerContextValue | null>(null);
@@ -80,19 +71,17 @@ export function DrawerRoot({
   open,
   onClose,
   tone = 'surface',
-  workspaceBound = true,
   zIndexClassName = 'z-drawer',
-  portalTarget,
   children,
 }: DrawerRootProps) {
   const dragControls = useDragControls();
   const titleId = useId();
   const [portalNode] = useState<HTMLElement | null>(() =>
-    typeof document !== 'undefined' ? (portalTarget ?? document.body) : null
+    typeof document !== 'undefined' ? document.body : null
   );
 
   const output = (
-    <DrawerContext.Provider value={{ open, onClose, dragControls, titleId, tone, workspaceBound }}>
+    <DrawerContext.Provider value={{ open, onClose, dragControls, titleId, tone }}>
       {open && (
         <div className={cn('fixed inset-0 pointer-events-none', zIndexClassName)}>
           {children}
@@ -127,7 +116,7 @@ export function DrawerContent({
   className,
   children,
 }: DrawerContentProps) {
-  const { open, onClose, dragControls, titleId, tone, workspaceBound } = useDrawerContext();
+  const { open, onClose, dragControls, titleId, tone } = useDrawerContext();
   const isCard = useMediaQuery('(min-width: 768px)');
   const isSide = mdPlacement === 'side';
   const sheetBelowMd = isSide && phoneSheet;
@@ -137,9 +126,8 @@ export function DrawerContent({
   return (
     <div
       className={cn(
-        'pointer-events-none absolute inset-y-0 right-0 md:flex md:p-6',
+        'pointer-events-none absolute inset-y-0 right-0 workspace-window md:flex md:p-6',
         isSide ? 'md:justify-end md:p-0' : 'md:items-center md:justify-center',
-        workspaceBound ? 'workspace-window' : 'left-0'
       )}
     >
       <motion.div
@@ -178,7 +166,7 @@ export function DrawerContent({
   );
 }
 
-export function DrawerHandle({ className }: { className?: string }) {
+function DrawerHandle({ className }: { className?: string }) {
   const { dragControls } = useDrawerContext();
   return (
     <div
@@ -187,21 +175,6 @@ export function DrawerHandle({ className }: { className?: string }) {
       style={{ touchAction: 'none' }}
     >
       <div className="w-12 h-1.5 bg-ui-divider rounded-full" />
-    </div>
-  );
-}
-
-export function DrawerStickyHeader({ className, children }: { className?: string; children: ReactNode }) {
-  const { tone } = useDrawerContext();
-  return (
-    <div
-      className={cn(
-        'sticky top-0 z-20 flex w-full shrink-0 flex-col pb-2 pt-2 bg-gradient-to-b',
-        DRAWER_TONE_STICKY_GRADIENTS[tone],
-        className
-      )}
-    >
-      {children}
     </div>
   );
 }
@@ -255,19 +228,14 @@ export interface DrawerProps {
   className?: string;
   contentClassName?: string;
   title?: ReactNode;
-  topAccessory?: ReactNode;
   ariaLabel?: string;
-  workspaceBound?: boolean;
   tone?: DrawerTone;
   size?: DrawerSize;
   heightClassName?: string;
   mdPlacement?: DrawerContentProps['mdPlacement'];
   phoneSheet?: boolean;
   closeLabel?: string;
-  showCloseButton?: boolean;
-  dragToDismiss?: boolean;
   zIndexClassName?: string;
-  portalTarget?: HTMLElement | null;
 }
 
 
@@ -284,68 +252,33 @@ export function Drawer({
   className,
   contentClassName,
   title,
-  topAccessory,
   ariaLabel,
-  workspaceBound = true,
   tone = 'surface',
   size = 'md',
   heightClassName = 'max-h-[85vh]',
   mdPlacement,
   phoneSheet = false,
   closeLabel = 'Close drawer',
-  showCloseButton = true,
-  dragToDismiss = true,
   zIndexClassName = 'z-drawer',
-  portalTarget,
 }: DrawerProps) {
-  const hasHeader = Boolean(title || showCloseButton);
-
   return (
-    <DrawerRoot
-      open={isOpen}
-      onClose={onClose}
-      tone={tone}
-      workspaceBound={workspaceBound}
-      zIndexClassName={zIndexClassName}
-      portalTarget={portalTarget}
-    >
+    <DrawerRoot open={isOpen} onClose={onClose} tone={tone} zIndexClassName={zIndexClassName}>
       <DrawerBackdrop />
       <DrawerContent
         size={size}
         heightClassName={heightClassName}
         mdPlacement={mdPlacement}
         phoneSheet={phoneSheet}
-        dragToDismiss={dragToDismiss}
         ariaLabel={title ? undefined : (ariaLabel ?? 'Drawer')}
         className={className}
       >
-        {topAccessory && (
-          <div className="absolute bottom-[calc(100%-18px)] left-0 right-0 w-full flex justify-start z-10 pointer-events-none px-4 md:px-6">
-            <div className="pointer-events-auto w-full">{topAccessory}</div>
-          </div>
-        )}
+        {(mdPlacement !== 'side' || phoneSheet) && <DrawerHandle className="pt-4 pb-2" />}
+        <div className="flex items-center justify-between px-6 pb-4 pt-4 md:pt-6">
+          {title && typeof title === 'string' ? <DrawerTitle>{title}</DrawerTitle> : title}
+          <DrawerClose label={closeLabel} className="h-11 w-11 rounded-full" />
+        </div>
 
-        <>
-          {(mdPlacement !== 'side' || phoneSheet) && <DrawerHandle className="pt-4 pb-2" />}
-          {hasHeader && (
-            <div className="flex items-center justify-between px-6 pb-4 pt-4 md:pt-6">
-              {title &&
-                (typeof title === 'string' ? (
-                  <DrawerTitle>{title}</DrawerTitle>
-                ) : (
-                  title
-                ))}
-              {showCloseButton && (
-                <DrawerClose
-                  label={closeLabel}
-                  className="h-11 w-11 rounded-full"
-                />
-              )}
-            </div>
-          )}
-        </>
-
-        <DrawerBody className={cn(contentClassName)}>{children}</DrawerBody>
+        <DrawerBody className={contentClassName}>{children}</DrawerBody>
       </DrawerContent>
     </DrawerRoot>
   );
@@ -355,8 +288,6 @@ export function Drawer({
 Drawer.Root = DrawerRoot;
 Drawer.Backdrop = DrawerBackdrop;
 Drawer.Content = DrawerContent;
-Drawer.Handle = DrawerHandle;
-Drawer.StickyHeader = DrawerStickyHeader;
 Drawer.Title = DrawerTitle;
 Drawer.Close = DrawerClose;
 Drawer.Body = DrawerBody;

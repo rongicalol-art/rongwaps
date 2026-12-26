@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { AppIcon, IconActionButton } from '../../../lib/widgets';
+import { AppIcon, IconActionButton, useReadingStyle } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import type { LessonTestLesson } from '../../../types/lessonTest';
 import { LESSON_TEST_PARTS, lessonItemIndex, type LessonTestPlan } from '../../../utils/lesson/lessonTestPlan';
@@ -32,6 +32,7 @@ const NO_WORDS: string[] = [];
  * Chinese word can be looked up (hover for its meaning, tap to open it in the dictionary).
  */
 export function TestBooklet({ lesson, plan, answers, onClose, footer, rise = false }: TestBookletProps) {
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const reduceMotion = useReducedMotion();
   const script = useAppStore((state) => state.characterPreference);
   const [pinyin, setPinyin] = useState(false);
@@ -85,7 +86,7 @@ export function TestBooklet({ lesson, plan, answers, onClose, footer, rise = fal
           {/* The title gives way to the switches on phones. */}
           <h2 className="truncate text-center text-lg font-black text-ui-ink-strong max-sm:invisible">Lesson {lesson.lessonId} test</h2>
           <div className="flex justify-self-end gap-2">
-            <ViewSwitch label="Pinyin" on={pinyin} onToggle={() => setPinyin((on) => !on)} />
+            <ViewSwitch label={zhuyin ? 'Zhuyin' : 'Pinyin'} on={pinyin} onToggle={() => setPinyin((on) => !on)} />
             <ViewSwitch label="English" on={english} onToggle={() => setEnglish((on) => !on)} />
           </div>
         </div>

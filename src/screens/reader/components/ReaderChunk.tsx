@@ -9,6 +9,7 @@ import type {
   ReaderPointerUpHandler,
   useReaderWordInteractions,
 } from '../hooks/useReaderWordInteractions';
+import { useReadingStyle, WithZhuyin } from '../../../lib/widgets';
 
 /** Ruby type scale for one reading surface, per text size and syllable length. */
 export interface RubyTypeScale {
@@ -77,6 +78,8 @@ export interface ReaderChunkProps {
   isHovered: boolean;
   /** One of this part's new words: underlined in the book accent. */
   isNewWord?: boolean;
+  /** A comma or full stop follows. */
+  beforeMark?: boolean;
   showPinyin: boolean;
   textSize: ReaderTextSize;
   appearance: ReaderChunkAppearance;
@@ -111,6 +114,7 @@ export const ReaderChunk = memo(function ReaderChunk({
   isActive,
   isHovered,
   isNewWord = false,
+  beforeMark = false,
   showPinyin,
   textSize,
   appearance,
@@ -123,6 +127,7 @@ export const ReaderChunk = memo(function ReaderChunk({
   onPointerUp,
   onPointerCancel,
 }: ReaderChunkProps) {
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const chunkKey = `${keyPrefix}-${chunkIdx}`;
   const wordStart = typeof chunk.start === 'number' ? chunk.start : fallbackStart;
 
@@ -170,7 +175,10 @@ export const ReaderChunk = memo(function ReaderChunk({
         // Plain text: a word never breaks across lines (教師 | 節). Not with pinyin: Chrome then finds no break
         // between unbreakable ruby words at all, and the line overflows.
         !showPinyin && 'whitespace-nowrap',
-        isNewWord && 'underline decoration-brand-primary decoration-[3px] underline-offset-[6px] [text-decoration-skip-ink:none]',
+        // An underline would break off under each zhuyin column.
+        isNewWord && (showPinyin && zhuyin
+          ? 'border-b-[3px] border-brand-primary'
+          : 'underline decoration-brand-primary decoration-[3px] underline-offset-[6px] [text-decoration-skip-ink:none]'),
         isActive
           ? 'bg-brand-primary-soft-edge text-ui-ink-strong'
           : isHovered
@@ -182,6 +190,18 @@ export const ReaderChunk = memo(function ReaderChunk({
         chunk.rubyItems.map((item, itemIdx) => {
           if (item.isPunctuation || !item.pinyin) {
             return <span key={itemIdx} className="inline">{item.char}</span>;
+          }
+          if (zhuyin) {
+            return (
+              <WithZhuyin
+                key={itemIdx}
+                syllable={item.pinyin}
+                beforeMark={beforeMark && itemIdx === chunk.rubyItems.length - 1}
+                className="font-chinese"
+              >
+                {item.char}
+              </WithZhuyin>
+            );
           }
           const isLongSyllable = item.pinyin.length >= 5;
           return (
@@ -271,6 +291,7 @@ function renderSegmentChunks({ segment, currentTime, newWordChunks, wordInteract
         isActive={wordInteractions.holdingChunkKey === chunkKey || isWordActive}
         isHovered={wordInteractions.hoveredChunkKey === chunkKey}
         isNewWord={newWordChunks.has(chunk)}
+        beforeMark={Boolean(segment.chunks[chunkIdx + 1]?.isPunctuation)}
         onPointerEnter={wordInteractions.handlePointerEnter}
         onPointerLeave={wordInteractions.handlePointerLeave}
         onPointerDown={wordInteractions.handlePointerDown}

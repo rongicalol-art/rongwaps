@@ -1,8 +1,7 @@
 import type { DBCharacterBreakdown } from '../../../../types/database';
 import type { ResolvedSoundClue } from '../../hooks/useSoundClue';
-import { AppIcon, LevelTag, DetailShell } from '../../../../lib/widgets';
+import { AppIcon, LevelTag, DetailShell, Reading } from '../../../../lib/widgets';
 import { useLevel } from '../../../../hooks/useLevels';
-import { numberToToneMarks } from '../../../../utils/pinyin/pinyin';
 import { V3RuntimeTree } from './V3RuntimeTree';
 
 export function V3TreeScreen({
@@ -41,7 +40,7 @@ export function V3TreeScreen({
           <span className="font-chinese text-[62px] leading-none text-ui-ink-strong">{character}</span>
           {(pinyin || meaning) && (
             <span className="min-w-0 text-left">
-              {pinyin && <span className="block text-sm font-black text-brand-primary-text">{numberToToneMarks(pinyin)}</span>}
+              {pinyin && <span className="block text-sm font-black text-brand-primary-text"><Reading pinyin={pinyin} /></span>}
               {meaning && <span className="block max-w-[18rem] truncate text-xs font-bold text-ui-muted-strong">{meaning}</span>}
               {level && <span className="mt-1.5 block"><LevelTag variant="chip" level={level} /></span>}
             </span>

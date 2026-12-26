@@ -3,7 +3,7 @@ import type { GrammarPatternRow, GrammarWordToken, InteractiveGrammarPage } from
 import { getPatternRowGroups, getPatternSectionLayout } from '../../../utils/grammar/grammarPatternLayout';
 import { isHanziChar } from '../../../utils/characters/hanzi';
 import { cn } from '../../../utils/cn';
-import { IconActionButton, SpeakerIcon } from '../../../lib/widgets';
+import { IconActionButton, SpeakerIcon, useReadingStyle } from '../../../lib/widgets';
 import { playSentence } from '../../../services/audio/sentenceAudio';
 import { GrammarExampleItem } from './GrammarExamplesSection';
 import { PlaceValueTable } from './PlaceValueTable';
@@ -88,12 +88,14 @@ export function GrammarPatternSection({
   const activeColumns = patternColumns ?? page.patternColumns;
   const activeDetails = patternColumnDetails ?? page.patternColumnDetails;
   const activeRows = patternRows ?? page.patternRows;
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const layout = getPatternSectionLayout({
     patternColumns: activeColumns,
     patternColumnDetails: activeDetails,
     patternRows: activeRows,
     characterPreference,
     showPinyin,
+    zhuyin,
     sideColumnSizing: 'proportional',
   });
 

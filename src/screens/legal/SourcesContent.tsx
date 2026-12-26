@@ -125,6 +125,10 @@ export function SourcesContent() {
               the pronunciation data derived from it are shared under the same license.
             </>,
             <>
+              Taiwan readings of dictionary words were checked against the Ministry of Education’s{' '}
+              <Ext href="https://dict.revised.moe.edu.tw/">重編國語辭典修訂本</Ext> (中華民國教育部). Nothing of that dictionary is in the app.
+            </>,
+            <>
               Dictionary in Indonesian and Vietnamese: the meanings come from{' '}
               <Ext href="https://cidict.org/">CC-CIDICT</Ext> (Harmony Mandarin, published by MDBG) and{' '}
               <Ext href="https://github.com/ph0ngp/CVDICT">CVDICT</Ext> (Phong Phan), both made from CC-CEDICT and licensed under{' '}

@@ -25,10 +25,10 @@ function openDictionary(language: HelpLanguage = 'en') {
 test('the on-device dictionary answers from the content packs, loading each part only when first needed', async () => {
   const { engine, loaded } = openDictionary();
 
-  // Tapping a word reads one small shard, by its content-addressed name; never the search index.
+  // Tapping a word reads one small shard, by its content-addressed name, and the Taiwan readings; never the search index.
   const rows = await engine.lookup(['你好']);
   assert.ok(JSON.stringify(rows).includes('你好'));
-  assert.deepEqual(loaded.map(path => path.replace(/shard-\d+\.json\?v=[a-f0-9]{16}$/, 'shard')), ['/data/dictionary/manifest.json', '/data/dictionary/shard']);
+  assert.deepEqual(loaded.map(path => path.replace(/shard-\d+\.json\?v=[a-f0-9]{16}$/, 'shard')), ['/data/dictionary/manifest.json', '/data/pronunciation/taiwan-words.json', '/data/dictionary/shard']);
   assert.ok(JSON.stringify(await engine.course(['你好'])).includes('你好'));
   assert.ok((await engine.examples('同學', 3)).length);
   assert.ok(!loaded.includes('/data/search/dictionary-search-index.json'));
@@ -48,6 +48,16 @@ test('the on-device dictionary answers from the content packs, loading each part
   const batches = Array.from({ length: 15 }, (_, i) => Array.from({ length: 30 }, (_, j) => String.fromCodePoint(0x4e00 + i * 30 + j)));
   assert.equal((await Promise.all(batches.map(batch => engine.lookup(batch)))).length, 15);
   console.log(JSON.stringify({ coldDictionaryMs: Math.round(coldMs), warmDictionaryMs: Math.round(warmMs) }));
+});
+
+test('a word Taiwan spells otherwise is found by either spelling, as the same row', async () => {
+  const { engine } = openDictionary();
+  for (const query of ['lese', 'lèsè', 'laji']) {
+    const row = (await engine.search(query, 30)).find(({ traditional }) => traditional === '垃圾');
+    assert.deepEqual([row?.pinyin_accented, row?.coursePinyin, row?.definitions[0]], ['lā jī', 'lèsè', 'trash'], query);
+  }
+  assert.equal((await engine.search('lese', 30))[0].traditional, '垃圾');
+  assert.equal((await engine.search('laji', 30)).filter(({ traditional }) => traditional === '垃圾').length, 1);
 });
 
 test('a pack that fails to load is asked for again on the next request', async () => {
@@ -73,7 +83,9 @@ const found = async (engine: ReturnType<typeof openDictionary>['engine'], query:
 test('a learner searches the dictionary in Indonesian, in English, by pinyin or by characters', async () => {
   const { engine, loaded } = openDictionary('id');
   assert.deepEqual((await found(engine, 'rumah sakit', 1))[0], { word: '醫院', meaning: 'rumah sakit' });
-  assert.ok((await found(engine, 'makan')).some(({ word, meaning }) => word === '吃' && meaning === 'makan'));
+  // 用 also means "(sopan) makan; minum": a labelled sense comes after the words that simply mean it.
+  assert.deepEqual((await found(engine, 'makan', 1))[0], { word: '吃', meaning: 'makan' });
+  assert.deepEqual((await found(engine, 'minum', 1))[0], { word: '喝', meaning: 'minum' });
   assert.ok(!loaded.includes('/data/search/common-words.json'), 'an Indonesian word needs no English');
   // Typed in English, shown in Indonesian.
   assert.deepEqual((await found(engine, 'water', 1))[0], { word: '水', meaning: 'air' });
@@ -86,6 +98,7 @@ test('Vietnamese is found with or without its marks, and marks that were typed c
   const { engine, loaded } = openDictionary('vi');
   const friend = { word: '朋友', meaning: 'bạn bè' };
   for (const query of ['bạn bè', 'BẠN BÈ']) assert.deepEqual((await found(engine, query, 1))[0], friend);
+  assert.deepEqual((await found(engine, 'ăn', 1))[0], { word: '吃', meaning: 'ăn' });
   await engine.search('nướ', 5);
   assert.ok(!loaded.includes('/data/search/common-words.json'), 'a word with marks is never English');
   assert.deepEqual((await found(engine, 'ban be', 1))[0], friend);

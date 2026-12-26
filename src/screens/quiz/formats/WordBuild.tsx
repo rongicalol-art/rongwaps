@@ -9,6 +9,7 @@ import { useWordBuildAudio } from '../hooks/useWordBuildAudio';
 import { cn } from '../../../utils/cn';
 import { CARD_SURFACE_CLASS } from '../../flashcard';
 import { useAppStore } from '../../../store/useAppStore';
+import { useReadingsInText } from '../../../lib/widgets';
 
 interface WordBuildProps {
   card: Flashcard;
@@ -32,6 +33,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
   const reduceMotion = useReducedMotion();
   const chineseLang = useChineseLang();
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
+  const readingsInText = useReadingsInText();
   const answer = Array.from(card.front);
   /** Tile index in each slot (null = empty). */
   const [slots, setSlots] = useState<Array<number | null>>(() => answer.map(() => null));
@@ -109,7 +111,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
     >
       <div className={cn(CARD_SURFACE_CLASS, 'flex min-h-28 w-full items-center justify-center rounded-control border-2 border-b-[length:var(--depth-md)] border-ui-border py-6 sm:min-h-32')}>
         <span className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
-          {(simpleDefinitions && card.simple) ? card.simple : card.back}
+          {readingsInText((simpleDefinitions && card.simple) ? card.simple : card.back)}
         </span>
       </div>
 

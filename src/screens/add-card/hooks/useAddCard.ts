@@ -74,7 +74,7 @@ export function useAddCard(onClose: () => void) {
       ...cardData,
       front: entry.traditional || entry.simplified,
       meaning: firstDef,
-      pinyin: entry.pinyin_accented || '',
+      pinyin: entry.coursePinyin || entry.pinyin_accented || '',
       availableMeanings: defs,
       measureWords: entry.measure_words || []
     });
@@ -95,7 +95,7 @@ export function useAddCard(onClose: () => void) {
       if (exactMatch && newMeanings.length === 0) {
         newMeanings = Array.isArray(exactMatch.definitions) ? exactMatch.definitions : [];
         if (!newMeaning && newMeanings.length > 0) newMeaning = newMeanings[0];
-        if (!newPinyin) newPinyin = exactMatch.pinyin_accented || '';
+        if (!newPinyin) newPinyin = exactMatch.coursePinyin || exactMatch.pinyin_accented || '';
         if (newMeasureWords.length === 0 && exactMatch.measure_words) newMeasureWords = exactMatch.measure_words;
       }
 

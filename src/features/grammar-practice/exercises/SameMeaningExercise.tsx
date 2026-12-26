@@ -4,6 +4,7 @@ import { checkSameMeaning } from '../../../utils/grammar/grammarPracticePicks';
 import { PracticeChoiceButton } from '../../practice';
 import { PracticePrompt } from '../components/PracticePrompt';
 import { textIn, type PracticeExerciseProps } from '../practiceTypes';
+import { ReadingUnder, ReadText } from '../../../lib/widgets';
 
 const CHOICES = [true, false] as const;
 
@@ -30,9 +31,9 @@ export function SameMeaningExercise({
         {item.sentences.map((sentence, index) => (
           <div key={index} className="py-6 first:pt-0 last:pb-0 sm:py-8">
             <p className="font-chinese font-semibold text-3xl leading-relaxed text-ui-ink-strong sm:text-center" lang={script === 'simplified' ? 'zh-Hans' : 'zh-Hant'}>
-              {textIn(sentence, script)}
+              <ReadText text={textIn(sentence, script)} pinyin={sentence.pinyin} show={showPinyin} />
             </p>
-            {showPinyin && <p className="mt-1 text-sm font-extrabold text-ui-muted-strong sm:text-center">{sentence.pinyin}</p>}
+            <ReadingUnder text={textIn(sentence, script)} pinyin={sentence.pinyin} show={showPinyin} as="p" className="mt-1 text-sm font-extrabold text-ui-muted-strong sm:text-center" />
           </div>
         ))}
       </div>

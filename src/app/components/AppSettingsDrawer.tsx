@@ -1,10 +1,12 @@
 import { debugLogger } from '../../utils/debug/debugLogger';
 import { useEffect, useState } from 'react';
-import { AppIcon, ConfirmationDialog, Drawer, SettingsDropdownPicker } from '../../lib/widgets';
+import { AppIcon, ConfirmationDialog, Drawer, SettingsDropdownPicker, useReadingStyle, WithZhuyin } from '../../lib/widgets';
 import { isIosDevice, isStandaloneDisplay } from '../../utils/browser/pwaInstall';
 import { useAppStore } from '../../store/useAppStore';
+import { cn } from '../../utils/cn';
 import {
   CharacterAppearanceSection,
+  ReadingStyleSection,
   SPEED_OPTIONS,
   SettingsPageSection,
   SettingsToggleRow,
@@ -16,6 +18,21 @@ import { StudyReminderSettings } from './StudyReminderSettings';
 import { BlockedPeople, StudyTogetherSettings } from '../../features/social';
 import { setToneOrigin } from '../../hooks/useReviewTone';
 
+const SAMPLE = [['謝', 'xiè'], ['謝', 'xie'], ['老', 'lǎo'], ['師', 'shī']] as const;
+
+/** 謝謝老師！ in the chosen font, with the chosen reading. */
+function SampleSentence() {
+  const zhuyin = useReadingStyle() === 'zhuyin';
+  return (
+    <>
+      {SAMPLE.map(([char, syllable], index) => (zhuyin
+        ? <WithZhuyin key={index} syllable={syllable} beforeMark={index === SAMPLE.length - 1}>{char}</WithZhuyin>
+        : <ruby key={index} className="mx-0.5">{char}<rt className="pb-0.5 font-sans text-[11px] font-bold leading-none text-ui-muted-strong">{syllable}</rt></ruby>))}
+      ！
+    </>
+  );
+}
+
 export interface AppSettingsDrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -26,6 +43,7 @@ export function AppSettingsDrawer({ isOpen, onClose, onResetProgress }: AppSetti
   const characterFont = useAppStore((state) => state.characterFont);
   const appearance = useAppStore((state) => state.appearance);
   const showPinyin = useAppStore((state) => state.showPinyin);
+  const readingStyle = useAppStore((state) => state.readingStyle);
   const toneColors = useAppStore((state) => state.toneColors);
   const autoPlayAudio = useAppStore((state) => state.autoPlayAudio);
   const pronunciationRate = useAppStore((state) => state.pronunciationRate);
@@ -97,11 +115,20 @@ export function AppSettingsDrawer({ isOpen, onClose, onResetProgress }: AppSetti
                   characterFont={characterFont}
                   onCharacterFontChange={(font) => updatePreferences({ characterFont: font })}
                 />
-                <p className="mt-3 text-center font-chinese text-2xl text-ui-ink-strong">我是學生，謝謝老師。</p>
+              </SettingsPageSection>
+
+              <SettingsPageSection title="Pronunciation">
+                <ReadingStyleSection
+                  readingStyle={readingStyle}
+                  onReadingStyleChange={(style) => updatePreferences({ readingStyle: style })}
+                />
+                <p className={cn('mt-3 text-center font-chinese text-2xl text-ui-ink-strong', readingStyle === 'pinyin' && 'leading-[1.9]')}>
+                  <SampleSentence />
+                </p>
               </SettingsPageSection>
 
               <SettingsPageSection title="While studying">
-                <SettingsToggleRow checked={showPinyin} onClick={() => updatePreferences({ showPinyin: !showPinyin })} label="Pinyin" className="border-b-0" />
+                <SettingsToggleRow checked={showPinyin} onClick={() => updatePreferences({ showPinyin: !showPinyin })} label={readingStyle === 'zhuyin' ? 'Zhuyin' : 'Pinyin'} className="border-b-0" />
                 <SettingsToggleRow checked={toneColors} onClick={() => updatePreferences({ toneColors: !toneColors })} label="Tone colors" className="border-b-0" />
                 <SettingsToggleRow checked={autoPlayAudio} onClick={() => updatePreferences({ autoPlayAudio: !autoPlayAudio })} label="Play audio automatically" className="border-b-0" />
                 <div className="px-2 pt-2">

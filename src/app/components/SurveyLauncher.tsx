@@ -1,21 +1,15 @@
 import { AnimatePresence } from 'motion/react';
-import { useLocation } from 'react-router';
-import { useAppStore } from '../../store/useAppStore';
 import { preloadedModule } from '../../utils/browser/preloadAssets';
 import { useLearnerSurvey } from '../hooks/useLearnerSurvey';
+import { wasStudyYourWayJustSeen } from '../studyYourWay';
 
 const surveyScreen = preloadedModule(() => import('../../screens/survey'));
 /** The survey opens complete: its code, pictures and the bird are in memory first. */
 const prepareSurvey = () => surveyScreen.load().then((module) => module.preloadSurvey());
 
-/** Asks the learner survey over the Learn screen when the app is opened. `isBusy`: something else is open. */
-export function SurveyLauncher({ isBusy }: { isBusy: boolean }) {
-  const { pathname } = useLocation();
-  const isLessonWindowOpen = useAppStore((state) => state.isLessonWindowOpen);
-  const isSocialOpen = useAppStore((state) => state.socialPanel !== null);
-  // A folder invite or a classmate's challenge brought them here: that comes first.
-  const isLinkOpen = /^\/(join|c)\//.test(pathname);
-  const survey = useLearnerSurvey(!isBusy && !isLessonWindowOpen && !isSocialOpen && !isLinkOpen, prepareSurvey);
+/** Asks the learner survey over the plain Learn screen (`isHome`) when the app is opened, but not right after the language pop-up. */
+export function SurveyLauncher({ isHome }: { isHome: boolean }) {
+  const survey = useLearnerSurvey(isHome && !wasStudyYourWayJustSeen(), prepareSurvey);
   const SurveyWindow = surveyScreen.get()?.SurveyWindow;
   return (
     <AnimatePresence>

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { LevelTag } from '../../../lib/widgets';
+import { LevelTag, Reading, useReadingText, useReadingsInText } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import { formatPosLabel } from '../../../utils/vocabulary/posLabels';
 import { isBoundForm, senseText, type EntryReading, type EntrySense, type WordEntry } from '../../../utils/vocabulary/wordEntry';
@@ -17,7 +17,7 @@ function SenseItem({ sense, number, simple, speakerId, onOpenWord }: {
   speakerId: string;
   onOpenWord: (word: string) => void;
 }) {
-  const text = senseText(sense, simple);
+  const text = useReadingsInText()(senseText(sense, simple));
   return (
     <li className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2.5 gap-y-1.5">
       <span aria-hidden className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-xs border-2 border-ui-border text-xs font-black text-ui-muted-strong">
@@ -53,6 +53,7 @@ function ReadingSenses({ word, reading, lead, onSelectReading, onOpenWord }: {
   onOpenWord: (word: string) => void;
 }) {
   const simple = useAppStore((state) => state.simpleDefinitions);
+  const readingText = useReadingText();
   const [expanded, setExpanded] = useState(false);
   useEffect(() => setExpanded(false), [word, reading.key]);
   const taught = reading.cards.length > 0;
@@ -64,11 +65,11 @@ function ReadingSenses({ word, reading, lead, onSelectReading, onOpenWord }: {
         <button
           type="button"
           onClick={() => onSelectReading(reading.key)}
-          aria-label={`Show ${word} read ${reading.pinyin} first`}
+          aria-label={`Show ${word} read ${readingText(reading.pinyin)} first`}
           className="-ml-1 flex w-fit items-center gap-2 rounded-compact px-1 py-0.5 transition-colors hover:bg-ui-hover focus-ring"
         >
           <span className="font-chinese text-2xl leading-none text-ui-ink-strong">{word}</span>
-          <span className="text-xl font-black leading-none text-brand-primary-text">{reading.pinyin}</span>
+          <span className="text-xl font-black leading-none text-brand-primary-text"><Reading pinyin={reading.pinyin} /></span>
           {reading.cards[0] && <LevelTag bookId={reading.cards[0].bookId} lessonId={reading.cards[0].lessonId} />}
         </button>
       )}
@@ -106,14 +107,14 @@ function ReadingSenses({ word, reading, lead, onSelectReading, onOpenWord }: {
           {reading.measureWords.map((measure) => (
             <span key={measure.char} className="inline-flex items-baseline gap-1">
               <span className="font-chinese text-base text-ui-ink">{measure.char}</span>
-              {measure.pinyin && <span>{measure.pinyin}</span>}
+              {measure.pinyin && <span><Reading pinyin={measure.pinyin} /></span>}
             </span>
           ))}
         </NoteLine>
       )}
       {reading.otherReading && (
         <NoteLine label={reading.otherReading.region}>
-          <span className="text-base font-extrabold text-ui-ink">{reading.otherReading.pinyin}</span>
+          <span className="text-base font-extrabold text-ui-ink"><Reading pinyin={reading.otherReading.pinyin} both /></span>
         </NoteLine>
       )}
     </div>
@@ -142,6 +143,7 @@ export function EntrySenses({ entry, leadKey, onSelectReading, onOpenWord }: {
   onSelectReading: (key: string) => void;
   onOpenWord: (word: string) => void;
 }) {
+  const readingsInText = useReadingsInText();
   const lead = entry.readings.find((reading) => reading.key === leadKey) ?? entry.readings[0];
   if (!lead) return null;
   const others = entry.readings.filter((reading) => reading !== lead && !reading.reference);
@@ -161,11 +163,11 @@ export function EntrySenses({ entry, leadKey, onSelectReading, onOpenWord }: {
             const sense = reading.groups[0]?.senses[0];
             return (
               <span key={reading.key} className="inline-flex flex-wrap items-baseline gap-1.5">
-                <span className="font-black text-brand-primary-text">{reading.pinyin}</span>
+                <span className="font-black text-brand-primary-text"><Reading pinyin={reading.pinyin} /></span>
                 {sense?.ref ? (
-                  <button type="button" onClick={() => onOpenWord(sense.ref!.word)} className="rounded-xs hover:underline focus-ring-inline">{senseText(sense)}</button>
+                  <button type="button" onClick={() => onOpenWord(sense.ref!.word)} className="rounded-xs hover:underline focus-ring-inline">{readingsInText(senseText(sense))}</button>
                 ) : (
-                  <span>{sense && senseText(sense)}</span>
+                  <span>{sense && readingsInText(senseText(sense))}</span>
                 )}
               </span>
             );

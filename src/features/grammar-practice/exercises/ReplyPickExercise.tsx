@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ContextualChineseText } from '../../../lib/widgets';
+import { ContextualChineseText, Reading } from '../../../lib/widgets';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
 import type { ReplyPickItem } from '../../../types/models';
 import { checkReplyPick, fillReplyOption, replyFills, replySlotCompletion } from '../../../utils/grammar/grammarPracticePicks';
@@ -68,7 +68,7 @@ export function ReplyPickExercise({ item, script, status, retryKey, contextToken
             <span className="font-chinese font-semibold text-xl leading-snug">
               {tightBlanks(textIn(choice, script)).split('～').map((part, at) => <span key={at}>{at > 0 && <span className="text-brand-primary-text">～</span>}{part}</span>)}
             </span>
-            {showPinyin && choice.pinyin && <span className="text-xs font-extrabold text-ui-muted-strong">{choice.pinyin}</span>}
+            {showPinyin && choice.pinyin && <span className="text-xs font-extrabold text-ui-muted-strong"><Reading pinyin={choice.pinyin} /></span>}
           </span>
         </PracticeChoiceButton>
       )), trayHost)}

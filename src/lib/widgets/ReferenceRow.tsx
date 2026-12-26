@@ -24,7 +24,7 @@ export function ReferenceRow({
   glyph: string;
   accentClassName?: string;
   glyphClassName?: string;
-  primary?: string;
+  primary?: ReactNode;
   secondary?: string;
   loading?: boolean;
   trailing?: ReactNode;

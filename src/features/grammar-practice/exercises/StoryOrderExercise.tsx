@@ -5,6 +5,7 @@ import { checkStoryOrder } from '../../../utils/grammar/grammarPracticeSequence'
 import { PracticeChoiceButton, type PracticeChoiceState } from '../../practice';
 import { PracticePrompt } from '../components/PracticePrompt';
 import { textIn, type PracticeExerciseProps } from '../practiceTypes';
+import { ReadingUnder, ReadText } from '../../../lib/widgets';
 
 /**
  * Story order: short sentences in a column; tap them in the order they happen and each
@@ -64,8 +65,8 @@ export function StoryOrderExercise({
                   {position === -1 ? '' : position + 1}
                 </span>
                 <span className="flex flex-col">
-                  <span className="font-chinese font-semibold text-xl leading-snug text-balance">{textIn(step, script)}</span>
-                  {showPinyin && <span className="text-xs font-extrabold text-ui-muted-strong">{step.pinyin}</span>}
+                  <span className="font-chinese font-semibold text-xl leading-snug text-balance"><ReadText text={textIn(step, script)} pinyin={step.pinyin} show={showPinyin} /></span>
+                  <ReadingUnder text={textIn(step, script)} pinyin={step.pinyin} show={showPinyin} className="text-xs font-extrabold text-ui-muted-strong" />
                   {showTranslation && <span className="text-xs font-extrabold text-ui-muted-strong">{step.english}</span>}
                 </span>
               </span>

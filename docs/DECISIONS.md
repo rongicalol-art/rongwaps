@@ -10,6 +10,18 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-26 — One pop-up tells everyone about languages and zhuyin
+
+- Chosen: every learner sees it once per device, on the plain Learn screen: a sample word that changes as they pick a language and pinyin or zhuyin, then one button that applies both. Closing it changes nothing. It replaces the "use the app in Indonesian?" question after sign-in (the landing page keeps that one), opens before the other notices, and the learner survey waits 30 minutes after it. The reading is saved before the app starts again in the new language.
+- Reason: owner, 2026-12-26: "make a pop up that language can now be changed and zhuyin". A choice in Settings that nobody hears about helps nobody.
+- Affects: `src/app/components/{StudyYourWay,StudyYourWayLauncher,SurveyLauncher}.tsx`, `src/app/{studyYourWay.ts,hooks/useIsPlainLearn.ts}`, `src/features/practice/settings/ChoiceTiles.tsx`, `src/store/useAppStore.ts` (`flushPendingPersist`), `tests/e2e/studyYourWay.spec.ts`.
+
+### 2026-12-26 — Zhuyin instead of pinyin, and Taiwan readings in the dictionary
+
+- Chosen: Settings has one choice for every reading in the app, Pinyin (default) or Zhuyin, kept on the device like the font. Only pinyin is stored; zhuyin is made from it as a screen draws (`src/utils/pinyin/zhuyin.ts`), so switching back loses nothing and quiz answers are still compared in pinyin. It stands beside each character after the Ministry of Education's handbook, with the tone mark at the last symbol, and each character keeps its column when a line breaks. "Type the pinyin", cards you write yourself and the public pages stay pinyin. Dictionary words that CC-CEDICT spells the mainland way get the Taiwan reading in both styles (研究 yánjiù): 3,565 words, only where the Ministry's 重編國語辭典修訂本 confirms it. The dictionary rows keep their own spelling, because word types and examples are keyed on it and a search should find both; `public/data/pronunciation/taiwan-words.json` holds the reading to show and say. Course cards keep the book's reading.
+- Reason: owner, 2026-12-26: "kai zhuyin go". Storing zhuyin beside pinyin would double 300,000 readings that can drift apart. A test fails when a screen prints a reading itself, so a new screen can't forget zhuyin.
+- Affects: `src/lib/widgets/Reading.tsx`, `src/utils/pinyin/zhuyin.ts`, `src/index.css` (`.zy*`), `public/fonts/zhuyin-*`, `scripts/fonts/zhuyin-fonts.py`, `scripts/pronunciation/{moeReadings.py,buildTaiwanWords.ts}`, `src/services/dictionaryEngine.ts`, `src/utils/vocabulary/wordEntry.ts`, `tests/unit/{readingsShown,zhuyin}.test.ts`, `tests/content/taiwanWords.test.ts`.
+
 ### 2026-12-26 — The whole app in the learner's language: buttons, menus and the dictionary too
 
 - Chosen: Indonesian and Vietnamese now also cover the interface (1,940 texts), the dictionary (all 111,228 words a search can find) and the words of Books 3 and 4. Screens stay written in English: a Vite plugin sends JSX through `src/lib/interface/`, which looks each text up as React shows it, so no component calls a translate function and English users run without a table. The dictionary comes from two free dictionaries made from the same CC-CEDICT rows as ours, lined up sense by sense; rules about a sense (pointers, word types, vulgar words) keep reading the English. Each language has its own search index: a learner types their language (Vietnamese with or without marks), pinyin, characters or English.

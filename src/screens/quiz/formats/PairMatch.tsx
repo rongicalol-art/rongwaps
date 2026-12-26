@@ -3,12 +3,11 @@ import { motion, useReducedMotion } from 'motion/react';
 import type { Flashcard } from '../../../data/flashcards';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import { PracticeChoiceButton, type PracticeChoiceState } from '../../../features/practice';
-import { AppIcon } from '../../../lib/widgets';
+import { AppIcon, Reading, useReadingsInText } from '../../../lib/widgets';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
 import { useChineseLang } from '../../../hooks/useChineseLang';
 import { audioService } from '../../../services/audioService';
 import { useAppStore } from '../../../store/useAppStore';
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { cn } from '../../../utils/cn';
 
 interface PairMatchProps {
@@ -47,7 +46,7 @@ const SoundFace: React.FC<{ card: Flashcard; playing: boolean; matched: boolean 
     return (
       <span className="flex items-center justify-center gap-2.5">
         <span lang={chineseLang} className="font-chinese text-2xl font-bold text-ui-ink-strong sm:text-3xl">{card.front}</span>
-        {card.pinyin && <span className="text-sm font-extrabold text-ui-muted-strong">{numberToToneMarks(card.pinyin)}</span>}
+        {card.pinyin && <span className="text-sm font-extrabold text-ui-muted-strong"><Reading pinyin={card.pinyin} /></span>}
       </span>
     );
   }
@@ -74,6 +73,7 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
   const reduceMotion = useReducedMotion();
   const rate = useAppStore((state) => state.pronunciationRate);
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
+  const readingsInText = useReadingsInText();
   const [picked, setPicked] = useState<{ side: Side; id: string } | null>(null);
   const [matched, setMatched] = useState<ReadonlySet<string>>(new Set());
   const [flash, setFlash] = useState<{ left: string; right: string } | null>(null);
@@ -179,7 +179,7 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
                 className="min-h-20"
               >
                 <span className="text-base leading-snug sm:text-lg">
-                  {(simpleDefinitions && meaning.simple) ? meaning.simple : meaning.back}
+                  {readingsInText((simpleDefinitions && meaning.simple) ? meaning.simple : meaning.back)}
                 </span>
               </PracticeChoiceButton>
             )}

@@ -1,4 +1,4 @@
-import { LevelTag } from '../../../lib/widgets';
+import { LevelTag, Reading, useReadingsInText } from '../../../lib/widgets';
 import React from 'react';
 import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { DESIGN_TOKENS } from '../../../data/designTokens';
@@ -72,6 +72,7 @@ export const BreakdownWordInfo: React.FC<BreakdownWordInfoProps> = ({
   const rawMeaning = (isReferenceDefinition && dictDef)
     ? dictDef
     : (charData?.definition || charCardsInfo?.[0]?.back || dictDef);
+  const readingsInText = useReadingsInText();
   const characterPreference = useAppStore((state) => state.characterPreference);
   const meaning = rawMeaning
     ? sanitizeDictionaryDefinitions(rawMeaning, { preferredScript: characterPreference }).definitions[0] || rawMeaning
@@ -91,7 +92,7 @@ export const BreakdownWordInfo: React.FC<BreakdownWordInfoProps> = ({
            {/* Big Character focus */}
            <div className="flex flex-col items-center">
              <div className="mb-3 text-[14px] font-extrabold tracking-[0.2em] text-ui-muted sm:text-[16px]">
-               {pinyin ? numberToToneMarks(pinyin) : ' '}
+               {pinyin ? <Reading pinyin={pinyin} both /> : ' '}
              </div>
              <div className="mb-5">
                <StrokeOrderBox char={activeChar} size={140} accentHex={activeBook.accentHex || DESIGN_TOKENS.color.brand.primary} />
@@ -106,7 +107,7 @@ export const BreakdownWordInfo: React.FC<BreakdownWordInfoProps> = ({
                    Dictionary
                  </div>
                  <p className="w-full text-left text-[17px] font-bold leading-snug text-ui-ink sm:text-[19px]">
-                   {meaning || 'No definition recorded'}
+                   {meaning ? readingsInText(meaning) : 'No definition recorded'}
                  </p>
              </div>
 
@@ -125,7 +126,7 @@ export const BreakdownWordInfo: React.FC<BreakdownWordInfoProps> = ({
                            <div key={idx} className="flex flex-row gap-3 items-baseline text-left w-full justify-start">
                               <LevelTag bookId={card.bookId} lessonId={card.lessonId} />
                               <p className="break-words text-left text-[15px] font-bold leading-snug text-ui-ink sm:text-[16px]">
-                                {card.back}
+                                {readingsInText(card.back)}
                               </p>
                            </div>
                          );

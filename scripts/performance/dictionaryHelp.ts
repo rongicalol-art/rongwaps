@@ -133,7 +133,8 @@ export async function buildDictionaryHelp(root: string, language: HelpLanguage, 
   });
   assets.set(`${folder}/search/dictionary-search-index.json`, toBytes({ ...index, items }));
 
-  for (const [path, bytes] of courseSearchFiles(folder, lookup, items.map((item, place) => (item[5].length ? item : index.items[place])))) assets.set(path, bytes);
+  const { readings: taiwan } = await json<{ readings: Record<string, string> }>('/data/pronunciation/taiwan-words.json');
+  for (const [path, bytes] of courseSearchFiles(folder, lookup, items.map((item, place) => (item[5].length ? item : index.items[place])), taiwan)) assets.set(path, bytes);
   assets.set(`${folder}/characters.json`, toBytes(help.characters));
   return assets;
 }

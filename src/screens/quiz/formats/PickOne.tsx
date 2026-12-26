@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import type { Flashcard } from '../../../data/flashcards';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import { PracticeChoiceButton, getPracticeChoiceState } from '../../../features/practice';
-import { ActionButton, SpeakerIcon } from '../../../lib/widgets';
+import { ActionButton, SpeakerIcon, useReadingsInText } from '../../../lib/widgets';
 import { useAudioPending } from '../../../hooks/useAudioPending';
 import { audioService } from '../../../services/audioService';
 import { useAppStore } from '../../../store/useAppStore';
@@ -94,6 +94,7 @@ export const PickOne: React.FC<PickOneProps> = ({
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const reduceMotion = useReducedMotion();
   const chineseLang = useChineseLang();
+  const readingsInText = useReadingsInText();
   const gridRef = useRef<HTMLDivElement>(null);
   const promptRef = useRef<HTMLDivElement>(null);
   const landing = useQuizShuffle(handoff, gridRef, promptRef);
@@ -132,7 +133,7 @@ export const PickOne: React.FC<PickOneProps> = ({
           )}
           {prompt === 'meaning' && (
             <span className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
-              {(simpleDefinitions && card.simple) ? card.simple : card.back}
+              {readingsInText((simpleDefinitions && card.simple) ? card.simple : card.back)}
             </span>
           )}
         </div>
@@ -152,7 +153,7 @@ export const PickOne: React.FC<PickOneProps> = ({
               selectedEdgeColor={activeBook.accentHex}
             >
               <span lang={choice === 'hanzi' ? chineseLang : undefined} className={choice === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
-                {choice === 'hanzi' ? option.front : ((simpleDefinitions && option.simple) ? option.simple : option.back)}
+                {choice === 'hanzi' ? option.front : readingsInText((simpleDefinitions && option.simple) ? option.simple : option.back)}
               </span>
             </PracticeChoiceButton>
           ))}

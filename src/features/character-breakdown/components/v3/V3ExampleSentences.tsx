@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Skeleton, SmartSentence, LevelTag, SpeakerIcon, TranslationLines } from '../../../../lib/widgets';
-import { numberToToneMarks } from '../../../../utils/pinyin/pinyin';
+import { Skeleton, SmartSentence, LevelTag, SpeakerIcon, TranslationLines, Reading } from '../../../../lib/widgets';
 import { alignSentenceSyllables } from '../../../../utils/pinyin/pinyinTones';
 import { useAppStore } from '../../../../store/useAppStore';
 import { playSentence } from '../../../../services/audio/sentenceAudio';
@@ -72,7 +71,7 @@ export function V3ExampleSentences({ character, sentences, isLoading }: { charac
                 </div>
                 {!hideExamplePinyin && !alignSentenceSyllables(sentence.chinese, sentence.pinyin) && (
                   <span className="text-[13px] font-extrabold leading-tight text-brand-primary-text sm:text-sm">
-                    {numberToToneMarks(sentence.pinyin)}
+                    <Reading pinyin={sentence.pinyin} />
                   </span>
                 )}
                 <span className="ui-translation text-sm leading-snug sm:text-base">

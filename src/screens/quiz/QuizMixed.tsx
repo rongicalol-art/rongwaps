@@ -11,7 +11,7 @@ import { PickOne, type PickChoice, type PickPrompt } from './formats/PickOne';
 import { PinyinType } from './formats/PinyinType';
 import { WordBuild } from './formats/WordBuild';
 import { useQuizAudioPreparation } from './hooks/useQuizAudioPreparation';
-import { ActionButton, AudioPreparation, EmptyState, LoadingScreen } from '../../lib/widgets';
+import { ActionButton, AudioPreparation, EmptyState, LoadingScreen, useReadingsInText } from '../../lib/widgets';
 import { useRaceQuiz, useRaceReady } from '../../features/social';
 import { numberToToneMarks } from '../../utils/pinyin/pinyin';
 
@@ -84,6 +84,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
   const isMatch = matchCards.length > 0;
   const missedFeedback = status === 'wrong' && isMatch;
   const showPinyin = useAppStore((state) => state.showPinyin);
+  const readingsInText = useReadingsInText();
   const matchPairType = useAppStore((state) => seed ? 'mixed' : state.matchPairType);
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const matchVariant: 'sound' | 'hanzi' = matchPairType === 'audio'
@@ -108,7 +109,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
         : undefined}
       wide
       status={status}
-      correctAnswer={missedFeedback ? session.missedLabel : isPinyin ? numberToToneMarks(currentCard?.pinyin || '') : currentCard ? `${currentCard.front}  ${currentCard.back}` : ''}
+      correctAnswer={missedFeedback ? session.missedLabel : isPinyin ? numberToToneMarks(currentCard?.pinyin || '') : currentCard ? `${currentCard.front}  ${readingsInText(currentCard.back)}` : ''}
       pinyin={!missedFeedback && !isPinyin && showPinyin ? currentCard?.pinyin : undefined}
       word={single && currentCard ? { hanzi: currentCard.front, pinyin: currentCard.pinyin, meaning: currentCard.back, simple: simpleDefinitions ? currentCard.simple : undefined } : undefined}
       answerGiven={answerGiven}

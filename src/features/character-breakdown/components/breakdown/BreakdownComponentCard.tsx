@@ -1,11 +1,10 @@
 import React from 'react';
 import { SAMPLE_BOOKS } from '../../../../data/books';
-import { LevelTag, Skeleton } from '../../../../lib/widgets';
+import { LevelTag, Skeleton, Reading, useReadingsInText } from '../../../../lib/widgets';
 import { useLevels } from '../../../../hooks/useLevels';
 import { resolveLevel } from '../../../../utils/lesson/levels';
 import { useCharBreakdown } from '../../../../hooks/useCharBreakdown';
 import { useComponentVocabRelation } from '../../../../hooks/useComponentVocabRelation';
-import { numberToToneMarks } from '../../../../utils/pinyin/pinyin';
 import { formatCompactMeaning } from '../../../../utils/vocabulary/dictionaryDefinitions';
 
 type CourseBook = (typeof SAMPLE_BOOKS)[number];
@@ -24,6 +23,7 @@ export const BreakdownComponentCard: React.FC<BreakdownComponentCardProps> = ({
   setDictionaryWord
 }) => {
   const levels = useLevels();
+  const readingsInText = useReadingsInText();
   const data = useCharBreakdown(c);
   const { firstLesson } = useComponentVocabRelation(c);
 
@@ -39,7 +39,7 @@ export const BreakdownComponentCard: React.FC<BreakdownComponentCardProps> = ({
       <div className="mb-1.5 flex h-[18px] w-full items-center justify-center gap-1.5 px-1 text-xs font-bold leading-none tracking-widest text-ui-muted">
         <div className="flex items-center justify-center h-[18px] min-w-8">
           <span className="line-clamp-1 truncate text-center w-full block">
-            {data ? (data.pinyin?.[0] ? numberToToneMarks(data.pinyin[0]) : ' ') : <Skeleton className="w-8 h-3 rounded-xs" />}
+            {data ? (data.pinyin?.[0] ? <Reading pinyin={data.pinyin[0]} /> : ' ') : <Skeleton className="w-8 h-3 rounded-xs" />}
           </span>
         </div>
         {firstLesson ? <LevelTag bookId={firstLesson.bookId} lessonId={firstLesson.lessonId} /> : <LevelTag level={resolveLevel(c, levels)} />}
@@ -49,7 +49,7 @@ export const BreakdownComponentCard: React.FC<BreakdownComponentCardProps> = ({
       </span>
       <div className="mb-1 flex h-4 min-h-4 w-full items-center justify-center px-1 text-xs font-bold text-ui-ink">
         <span className="line-clamp-1 truncate text-center w-full">
-          {data ? (data.definition ? formatCompactMeaning(data.definition) : ' ') : <Skeleton className="w-16 h-3 rounded-xs mx-auto" />}
+          {data ? (data.definition ? readingsInText(formatCompactMeaning(data.definition)) : ' ') : <Skeleton className="w-16 h-3 rounded-xs mx-auto" />}
         </span>
       </div>
     </button>

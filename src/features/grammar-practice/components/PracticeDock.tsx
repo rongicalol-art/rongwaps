@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import { ActionButton, AppIcon } from '../../../lib/widgets';
+import { ActionButton, AppIcon, ReadingUnder, ReadText, useReadingsInText } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import type { PracticeResult, PracticeScript, PracticeStatus } from '../practiceTypes';
 import { textIn } from '../practiceTypes';
@@ -41,6 +41,7 @@ export function PracticeDock({
   host, status, ready, hasCheck, checking, result, script, shortcutsDisabled, onTrayRef, onCheck, onSkip, onBack, onContinue,
 }: PracticeDockProps) {
   const reduceMotion = useReducedMotion();
+  const readingsInText = useReadingsInText();
   const checked = status !== 'idle';
   const correct = status === 'correct';
   const action = checked ? onContinue : ready ? onCheck : checking ? null : onSkip;
@@ -135,13 +136,13 @@ export function PracticeDock({
               {result?.sentence && (
                 <>
                   <div className="mt-1 flex items-center gap-1">
-                    <p className="font-chinese font-semibold text-xl text-ui-ink-strong">{textIn(result.sentence, script)}</p>
+                    <p className="font-chinese font-semibold text-xl text-ui-ink-strong"><ReadText text={textIn(result.sentence, script)} pinyin={result.sentence.pinyin} /></p>
                     {correct && <SentencePlayButton sentence={result.sentence} script={script} />}
                   </div>
-                  <p className="text-sm font-extrabold text-ui-muted-strong">{result.sentence.pinyin} · {result.sentence.english}</p>
+                  <p className="text-sm font-extrabold text-ui-muted-strong"><ReadingUnder text={textIn(result.sentence, script)} pinyin={result.sentence.pinyin} className="after:whitespace-pre after:content-['_·_']" />{result.sentence.english}</p>
                 </>
               )}
-              {result?.note && <p className="mt-1 text-base font-extrabold leading-snug text-ui-ink">{result.note}</p>}
+              {result?.note && <p className="mt-1 text-base font-extrabold leading-snug text-ui-ink">{readingsInText(result.note)}</p>}
             </div>
             <div className="shrink-0 md:min-w-44">
               <ActionButton variant={correct ? 'success' : 'danger'} size="md" fullWidth onClick={onContinue}>

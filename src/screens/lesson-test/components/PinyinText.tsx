@@ -3,11 +3,19 @@ import type { RubyItem } from '../../../types/ruby';
 import { testRubyItems } from '../testPinyin';
 import { ChineseText, TestWords } from './ChineseText';
 import { LookupWords, useTestLookup, useWordSegments, type Lookup } from './TestLookup';
+import { CLOSING_MARK, Reading, useReadingStyle, WithZhuyin } from '../../../lib/widgets';
 
 const HAN = /\p{Script=Han}/u;
 
-/** Each character with its syllable over it, the rest as plain text. */
-function RubyChars({ items }: { items: RubyItem[] }) {
+type ShownItem = RubyItem & { beforeMark?: boolean };
+
+/** Each character with its syllable over it (its zhuyin beside it), the rest as plain text. */
+function RubyChars({ items }: { items: ShownItem[] }) {
+  if (useReadingStyle() === 'zhuyin') {
+    return items.map((item, index) => (item.pinyin && HAN.test(item.char)
+      ? <WithZhuyin key={index} syllable={item.pinyin} beforeMark={item.beforeMark}>{item.char}</WithZhuyin>
+      : item.char));
+  }
   return items.map((item, index) => (item.pinyin && HAN.test(item.char) ? (
     <ruby key={index} className="mx-px [ruby-position:over]">
       {item.char}
@@ -17,7 +25,7 @@ function RubyChars({ items }: { items: RubyItem[] }) {
 }
 
 /** The ruby grouped into words to look up: each word takes the characters that start inside it. */
-function LookupRuby({ items, lookup }: { items: RubyItem[]; lookup: Lookup }) {
+function LookupRuby({ items, lookup }: { items: ShownItem[]; lookup: Lookup }) {
   const words = useContext(TestWords);
   const segments = useWordSegments(items.map((item) => item.char).join(''), words);
   const starts: number[] = [];
@@ -29,7 +37,12 @@ function LookupRuby({ items, lookup }: { items: RubyItem[]; lookup: Lookup }) {
 /** One run of ruby, the Reader's way: each character with its syllable over it. Under a `TestLookup`, word by word. */
 export function RubyRun({ items }: { items: RubyItem[] }) {
   const lookup = useTestLookup();
-  return lookup ? <LookupRuby items={items} lookup={lookup} /> : <RubyChars items={items} />;
+  const zhuyin = useReadingStyle() === 'zhuyin';
+  const shown = useMemo<ShownItem[]>(() => (
+    zhuyin ? items.map((item, index) => ({ ...item, beforeMark: CLOSING_MARK.test(items[index + 1]?.char ?? '') })) : items
+  ), [zhuyin, items]);
+  const run = lookup ? <LookupRuby items={shown} lookup={lookup} /> : <RubyChars items={shown} />;
+  return zhuyin ? <span className="zy-text">{run}</span> : run;
 }
 
 /**
@@ -43,7 +56,7 @@ export function PinyinText({ text, pinyin, show }: { text: string; pinyin?: stri
     return (
       <>
         <ChineseText text={text} />
-        <span className="block font-sans text-[15px] font-bold leading-snug text-ui-muted-strong">{pinyin}</span>
+        <span className="block font-sans text-[15px] font-bold leading-snug text-ui-muted-strong"><Reading pinyin={pinyin} /></span>
       </>
     );
   }

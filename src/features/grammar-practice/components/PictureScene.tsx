@@ -4,6 +4,7 @@ import type { PracticeCastMember } from '../../../types/models';
 import wangThinking from '../../../assets/images/grammar-practice/wang-thinking.webp';
 import { bookPagePath } from '../../../utils/grammar/bookPagePath';
 import { generatedPictureAssets, pictureArtKey } from './generatedPictureAssets';
+import { Reading } from '../../../lib/widgets';
 
 interface PictureSceneProps {
   /** The book the page is from; Book 1 when left out. */
@@ -123,7 +124,7 @@ function CastCaption({ person }: { person: PracticeCastMember }) {
   return (
     <figcaption className="mt-1 flex flex-col items-center leading-tight">
       <span className="font-chinese font-semibold text-sm text-ui-ink-strong sm:text-base">{person.name}</span>
-      <span className="text-[10px] font-extrabold text-ui-muted-strong sm:text-xs">{person.pinyin}</span>
+      <span className="text-[10px] font-extrabold text-ui-muted-strong sm:text-xs"><Reading pinyin={person.pinyin} /></span>
       <span className="mt-0.5 font-chinese font-semibold text-xs text-ui-ink">{person.note}</span>
     </figcaption>
   );

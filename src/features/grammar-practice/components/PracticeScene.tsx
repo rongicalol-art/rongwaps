@@ -6,6 +6,7 @@ import { MonthScene } from './MonthScene';
 import { CastScene, IllustratedPicture, PictureScene } from './PictureScene';
 import { generatedSceneAssets, sceneArtKey } from './generatedPictureAssets';
 import { RouteScene } from './RouteScene';
+import { Reading } from '../../../lib/widgets';
 
 interface PracticeSceneProps {
   scene: Scene;
@@ -28,7 +29,7 @@ export function PracticeScene({ scene, arrived, renderChinese, reelPlace }: Prac
         {scene.people.map((person) => (
           <span key={person.name} className="flex flex-col items-center">
             <span className="font-chinese font-semibold text-sm text-ui-ink-strong sm:text-base">{person.name}</span>
-            <span className="font-sans text-[10px] font-extrabold text-ui-muted-strong sm:text-xs">{person.pinyin}</span>
+            <span className="font-sans text-[10px] font-extrabold text-ui-muted-strong sm:text-xs"><Reading pinyin={person.pinyin} /></span>
           </span>
         ))}
       </span>

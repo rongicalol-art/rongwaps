@@ -1,7 +1,7 @@
 import type { Flashcard } from '../../../../data/flashcards';
 import { numberToToneMarks } from '../../../../utils/pinyin/pinyin';
 import { characterReadings } from '../../../../utils/pinyin/characterReadings';
-import { LevelTag } from '../../../../lib/widgets';
+import { LevelTag, Reading } from '../../../../lib/widgets';
 import { useLevels } from '../../../../hooks/useLevels';
 import { officialLevel, resolveLevel } from '../../../../utils/lesson/levels';
 import type { LevelIndex } from '../../../../utils/packValidators';
@@ -73,7 +73,7 @@ export function V3WordsList({ relatedWords, activeChar, readings, setDictionaryW
         ? groups.map((reading) => (
           <div key={reading.key} className="flex min-w-0 flex-col">
             <h3 className="px-1 pb-1 pt-3 text-sm font-black text-ui-muted-strong first:pt-1">
-              Read <span className="text-brand-primary-text">{reading.pinyin}</span>
+              Read <span className="text-brand-primary-text"><Reading pinyin={reading.pinyin} /></span>
             </h3>
             {byReading.get(reading.key)!.slice(0, MAX_ROWS_PER_READING).map(row)}
           </div>
