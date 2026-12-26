@@ -1235,7 +1235,7 @@
                 }
               ],
               "key": 1,
-              "why": "押金是兩個月的房租: two months of 12,000 is 24,000. 除了房租，還要付水費跟電費, so the rent does not include them, and the new air conditioner comes only if she signs today.",
+              "why": "押金是兩個月的房租: two months of 12,000 is 24,000. 除了房租，每個月還要付水費跟電費, so the rent does not include them, and the new air conditioner comes only if she signs today.",
               "focus": {
                 "zh": "押金和房租",
                 "en": "deposit and rent"

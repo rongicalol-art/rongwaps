@@ -1368,7 +1368,7 @@
                 }
               ],
               "key": 2,
-              "why": "不一樣高 rules out the first picture, and 妹妹比較矮 means the girl is the shorter one, so the boy is taller.",
+              "why": "不一樣高 rules out the picture where both are the same height, and 妹妹比較矮 means the girl is the shorter one, so the boy is taller.",
               "focus": {
                 "zh": "不一樣高",
                 "en": "not the same height"

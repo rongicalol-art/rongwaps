@@ -11,7 +11,7 @@ export const PAGES: Readonly<Record<string, GrammarPageData>> = {
     title: "You Could Say That...",
     focus: "可以說是",
     pattern: ["Subject","可以說是 / 可說是","Noun / Description"],
-    rule: "可以說是 means you could say it is. It explains or sums up what was just said, and 可說是 means the same. It does not mean being able to speak. For that, use 可以說 without 是. For plain facts like who someone is, use ordinary 是.",
+    rule: "可以說是 means you could say it is. It explains or sums up what was just said, and 可說是 means the same. It does not mean being able to speak a language. For plain facts like who someone is, use ordinary 是.",
     examples: [
       { tokens: [["她","tā","she"], ["演","yǎn","to act"], ["了","le","completion particle"], ["三十","sānshí","thirty"], ["年","nián","year"], ["的","de","possessive particle"], ["戲","xì","play"], "，", ["可以說是","kěyǐ shuō shì","you could say",1], ["最","zuì","most"], ["有名","yǒumíng","famous"], ["的","de","possessive particle"], ["演員","yǎnyuán","actor"], "。"],
         pinyin: "Tā yǎn le sānshí nián de xì, kěyǐ shuō shì zuì yǒumíng de yǎnyuán.", english: "She has acted for thirty years. You could say she's the most famous actress." },
