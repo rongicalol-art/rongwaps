@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { motion } from 'motion/react';
 import { DBDictionaryEntry } from '../../../types/database';
 import { UserFlashcard } from '../../../types/models';
-import { AppIcon } from '../../../lib/widgets';
+import { AppIcon, Reading } from '../../../lib/widgets';
 import { useMenuTrigger, type MenuPoint } from '../../../lib/widgets';
 
 type LibraryCardItem = DBDictionaryEntry | UserFlashcard;
@@ -98,7 +98,7 @@ function SpellCardBase({ item, activeTab, onRemove, onOpen, onMenu, index, selec
 
           {pinyinStr && (
             <span className="text-center text-sm font-extrabold text-ui-muted">
-              {pinyinStr}
+              <Reading pinyin={pinyinStr} />
             </span>
           )}
 

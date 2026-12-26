@@ -3,6 +3,8 @@ import type { GrammarPatternRow, GrammarWordToken } from '../../types/models';
 const CJK_WEIGHT = 1;
 const LATIN_WEIGHT = 0.45;
 const PINYIN_WEIGHT = 0.45;
+/** A character with its zhuyin column beside it. */
+const CJK_ZHUYIN_WEIGHT = 1.6;
 const MIN_WEIGHT = 1;
 const MAX_WEIGHT = 5;
 
@@ -60,15 +62,17 @@ function groupScore(
   tokens: GrammarWordToken[],
   characterPreference: 'traditional' | 'simplified',
   showPinyin: boolean,
+  zhuyin: boolean,
 ): number {
+  const cjkWeight = showPinyin && zhuyin ? CJK_ZHUYIN_WEIGHT : CJK_WEIGHT;
   let score = 0;
   for (const token of tokens) {
     for (const char of getDisplayText(token, characterPreference)) {
       if (char === ' ') continue;
-      score += isCjk(char) ? CJK_WEIGHT : LATIN_WEIGHT;
+      score += isCjk(char) ? cjkWeight : LATIN_WEIGHT;
     }
   }
-  if (showPinyin && tokens.length > 0) {
+  if (showPinyin && !zhuyin && tokens.length > 0) {
     const longestPinyin = Math.max(...tokens.map((token) => token.pinyin.length));
     score = Math.max(score, longestPinyin * PINYIN_WEIGHT);
   }
@@ -81,6 +85,8 @@ export interface PatternSectionLayoutOptions {
   patternRows: GrammarPatternRow[];
   characterPreference: 'traditional' | 'simplified';
   showPinyin: boolean;
+  /** The readings are zhuyin, beside the characters instead of under the word. */
+  zhuyin?: boolean;
   /**
    * How columns are distributed next to the content sizing:
    * - `min-content` (narrow viewports): a single flexible `1fr` track absorbs
@@ -165,11 +171,12 @@ function getSectionColumnScore(
   detail: string | undefined,
   characterPreference: 'traditional' | 'simplified',
   showPinyin: boolean,
+  zhuyin: boolean,
 ): number {
   const contentScore = columnGroups.length === 0
     ? 0
     : Math.max(...columnGroups.map((group) => group.length > 0
-      ? groupScore(group, characterPreference, showPinyin)
+      ? groupScore(group, characterPreference, showPinyin, zhuyin)
       : 0));
   // Header labels are authored to fit one line (see `grammarTableHeaders` test),
   // so their whole width is what the column has to carry. The tooltip-only
@@ -196,6 +203,7 @@ export function getPatternSectionLayout({
   patternRows,
   characterPreference,
   showPinyin,
+  zhuyin = false,
 }: PatternSectionLayoutOptions): PatternSectionLayout {
   const sourceColumnCount = Math.max(
     patternColumns.length,
@@ -213,6 +221,7 @@ export function getPatternSectionLayout({
     patternColumnDetails[sourceIndex],
     characterPreference,
     showPinyin,
+    zhuyin,
   ));
   const shares = clampShares(weights);
   const gridTemplateColumns = safeSourceColumns.length === 1

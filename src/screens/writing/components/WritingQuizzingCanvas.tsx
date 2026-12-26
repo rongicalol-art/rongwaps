@@ -1,9 +1,9 @@
 import { motion } from 'motion/react';
 import { cn } from '../../../utils/cn';
 import { SingleChar, type WritingStroke } from '../HanziCanvas';
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import type { Flashcard } from '../../../data/flashcards';
+import { Reading, useReadingsInText } from '../../../lib/widgets';
 
 type CourseBook = (typeof SAMPLE_BOOKS)[number];
 
@@ -130,6 +130,7 @@ export function WritingQuizzingCanvas({
   onStroke,
   jumpToChar,
 }: WritingQuizzingCanvasProps) {
+  const readingsInText = useReadingsInText();
   return (
     <motion.div
       key={`quizzing-${currentCard.id}`}
@@ -142,11 +143,11 @@ export function WritingQuizzingCanvas({
       {/* Meaning and Pinyin Above */}
       <div className="mb-3 mt-2 flex w-full shrink-0 flex-col items-center justify-center px-4 select-none sm:mb-5 sm:mt-4">
         <p className="text-center text-xl font-extrabold leading-tight text-ui-ink sm:text-2xl">
-          {currentCard.back}
+          {readingsInText(currentCard.back)}
         </p>
         {currentCard.pinyin && (
           <p className="mt-1 text-center text-base font-bold tracking-widest text-ui-muted select-none sm:text-lg">
-            {numberToToneMarks(currentCard.pinyin)}
+            <Reading pinyin={currentCard.pinyin} />
           </p>
         )}
       </div>

@@ -4,6 +4,7 @@ import { sanitizeDictionaryDefinitions } from '../../../utils/vocabulary/diction
 import { useAppStore } from '../../../store/useAppStore';
 import { useCharDictionaryEntry } from '../hooks/useCharDictionaryEntry';
 import type { DBDictionaryEntry } from '../../../types/database';
+import { Reading, useReadingsInText } from '../../../lib/widgets';
 
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -67,13 +68,14 @@ export function useExtendedDefinitions(char?: string, entriesProp?: DBDictionary
 /** The expanded details list. */
 export function ExtendedDefinitionsPanel({ data }: { data: ExtendedDefinitionsData }) {
   const { definitions, measureWords, measureDetails, hasLevel, levelLabel, hasExtraDefinitions } = data;
+  const readingsInText = useReadingsInText();
   return (
     <div className="flex flex-col gap-3.5">
       {hasExtraDefinitions && (
         <ul className="flex flex-col gap-2">
           {definitions.map((definition, index) => (
             <li key={index} className="text-sm font-bold leading-relaxed text-ui-ink">
-              {definition}
+              {readingsInText(definition)}
             </li>
           ))}
         </ul>
@@ -86,7 +88,7 @@ export function ExtendedDefinitionsPanel({ data }: { data: ExtendedDefinitionsDa
             <span key={mw.char} className="inline-flex items-baseline gap-1 font-bold">
               {i > 0 && <span aria-hidden className="mr-1 text-ui-divider">·</span>}
               <span className="font-chinese text-ui-ink">{mw.char}</span>
-              {mw.pinyin && <span>{mw.pinyin}</span>}
+              {mw.pinyin && <span><Reading pinyin={mw.pinyin} /></span>}
             </span>
           ))}
         </p>

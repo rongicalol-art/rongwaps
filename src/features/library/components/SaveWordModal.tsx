@@ -1,7 +1,7 @@
 import { debugLogger } from '../../../utils/debug/debugLogger';
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { ActionButton, AppIcon, DropdownMenu, DropdownMenuItem, Drawer, FolderSvg } from '../../../lib/widgets';
+import { ActionButton, AppIcon, DropdownMenu, DropdownMenuItem, Drawer, FolderSvg, Reading, useReadingsInText } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import { isTechnicalSense, useSaveWordDestination } from '../hooks/useSaveWordDestination';
 import { FOLDER_COLOR_PALETTE, STARRED_FOLDER_COLOR, resolveFolderColor } from '../../../utils/folderColors';
@@ -12,6 +12,7 @@ export function SaveWordModal() {
   const setSaveWordTarget = useAppStore((state) => state.setSaveWordTarget);
 
   const isOpen = Boolean(saveWordTarget);
+  const readingsInText = useReadingsInText();
 
   const {
     headword,
@@ -86,10 +87,10 @@ export function SaveWordModal() {
                   {headword}
                 </span>
                 <span className="min-w-0 flex-1 text-left">
-                  {pinyin && <span className="block text-sm font-black text-brand-primary-text">{pinyin}</span>}
+                  {pinyin && <span className="block text-sm font-black text-brand-primary-text"><Reading pinyin={pinyin} /></span>}
                   {selectedSense && (
                     <span className="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug text-ui-ink">
-                      {selectedSense}
+                      {readingsInText(selectedSense)}
                     </span>
                   )}
                 </span>
@@ -114,7 +115,7 @@ export function SaveWordModal() {
                     {headword}
                   </span>
                   <span className="min-w-0 flex-1 text-left">
-                    {pinyin && <span className="block text-sm font-black text-brand-primary-text">{pinyin}</span>}
+                    {pinyin && <span className="block text-sm font-black text-brand-primary-text"><Reading pinyin={pinyin} /></span>}
                     <input
                       autoFocus
                       type="text"
@@ -188,7 +189,7 @@ export function SaveWordModal() {
                           isTechnicalSense(sense) && sense !== selectedSense && 'font-semibold text-ui-muted',
                         )}
                       >
-                        {sense}
+                        {readingsInText(sense)}
                       </span>
                     </DropdownMenuItem>
                   ))}

@@ -1,4 +1,4 @@
-import { AppIcon } from '../../lib/widgets';
+import { AppIcon, Reading, useReadingsInText } from '../../lib/widgets';
 import { cn } from '../../utils/cn';
 import { renderHookText } from './hookText';
 import { useMemoryHook } from './useMemoryHook';
@@ -31,6 +31,7 @@ function tileMetrics(word: string): { tile: string; glyph: string } {
 export function MemoryHookBlock({ cacheKey, word, pinyin, className }: MemoryHookBlockProps) {
   const { hook, loaded } = useMemoryHook(cacheKey, true);
   const metrics = tileMetrics(word);
+  const readingsInText = useReadingsInText();
   if (loaded && !hook) return null;
 
   return (
@@ -56,7 +57,7 @@ export function MemoryHookBlock({ cacheKey, word, pinyin, className }: MemoryHoo
         </span>
         {pinyin && (
           <span className="relative max-w-full px-2 text-center text-[10px] font-black leading-tight tracking-wide text-feedback-on-warning/70 sm:text-[11px]">
-            {pinyin}
+            <Reading pinyin={pinyin} />
           </span>
         )}
       </div>
@@ -71,7 +72,7 @@ export function MemoryHookBlock({ cacheKey, word, pinyin, className }: MemoryHoo
 
         {loaded && hook ? (
           <p className="text-sm sm:text-base font-bold leading-relaxed text-ui-ink">
-            {renderHookText(hook)}
+            {renderHookText(readingsInText(hook))}
           </p>
         ) : (
           <div className="flex flex-col justify-start gap-2 pt-1">

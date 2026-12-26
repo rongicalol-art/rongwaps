@@ -100,8 +100,9 @@ export interface DictionaryListEntry {
   traditional: string;
   pinyin_accented: string;
   definitions: string | string[] | Record<string, unknown>;
-  /** The lesson's meaning, reading and simple gloss when a lesson teaches this row's reading. */
+  /** The lesson's meaning and simple gloss when a lesson teaches this row's reading. */
   courseDefinition?: string;
+  /** The Taiwan reading, when the dictionary's own is the mainland one. */
   coursePinyin?: string;
   courseSimple?: string;
   bookId?: number;

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useAddCard } from './hooks/useAddCard';
-import { ActionButton, AppIcon, ScreenHeader } from '../../lib/widgets';
+import { ActionButton, AppIcon, ScreenHeader, Reading } from '../../lib/widgets';
 import { cn } from '../../utils/cn';
 import { say } from '../../utils/interfaceText';
 import { DictionaryRow } from '../search';
@@ -95,7 +95,7 @@ export function AddCardScreen({ onClose }: AddCardScreenProps) {
               <li key={s.id}>
                 <DictionaryRow
                   glyph={word}
-                  pinyin={s.pinyin_accented}
+                  pinyin={s.coursePinyin || s.pinyin_accented}
                   meaning={Array.isArray(s.definitions) ? s.definitions[0] : ''}
                   onOpen={() => handleSelectSuggestion(s)}
                   actionLabel="Use this word"
@@ -116,7 +116,7 @@ export function AddCardScreen({ onClose }: AddCardScreenProps) {
       className={cn(faceBase, 'flip-face-back', faceTone)}
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-1.5 text-center">
-        {cardData.pinyin && <span className="text-xl font-black tracking-wide text-brand-primary-text">{cardData.pinyin}</span>}
+        {cardData.pinyin && <span className="text-xl font-black tracking-wide text-brand-primary-text"><Reading pinyin={cardData.pinyin} /></span>}
         <span className={cn('font-chinese font-black leading-tight text-ui-ink-strong', backWordSize(Array.from(cardData.front).length))}>
           {cardData.front}
         </span>

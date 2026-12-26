@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from 'react';
-import { AppIcon, IconActionButton } from '../../../lib/widgets';
+import { AppIcon, IconActionButton, Reading } from '../../../lib/widgets';
 import type { PracticeSentence } from '../../../types/models';
 import { cn } from '../../../utils/cn';
 import type { PracticeScript } from '../practiceTypes';
@@ -75,7 +75,7 @@ interface ExerciseResultProps {
 export function ExerciseResult({ sentence, script, showPinyin, showEnglish = true, onReport }: ExerciseResultProps) {
   return (
     <div>
-      {showPinyin && <p className="mt-1 text-base font-bold text-ui-muted-strong sm:text-lg">{sentence.pinyin}</p>}
+      {showPinyin && <p className="mt-1 text-base font-bold text-ui-muted-strong sm:text-lg"><Reading pinyin={sentence.pinyin} /></p>}
       <div className="mt-1 flex items-start gap-2">
         {showEnglish && <p className="min-w-0 text-base font-bold leading-snug text-ui-muted-strong sm:text-lg">{sentence.english}</p>}
         <SentencePlayButton sentence={sentence} script={script} />

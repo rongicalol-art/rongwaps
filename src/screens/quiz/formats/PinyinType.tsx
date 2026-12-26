@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { Flashcard } from '../../../data/flashcards';
-import { AppIcon } from '../../../lib/widgets';
+import { AppIcon, useReadingsInText } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
 import { isPinyinAnswerAccepted } from '../../../utils/pinyin/pinyinAnswer';
@@ -30,6 +30,7 @@ export const PinyinType: React.FC<PinyinTypeProps> = ({
   const reduceMotion = useReducedMotion();
   const promptType = useAppStore((state) => state.typingPromptType);
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
+  const readingsInText = useReadingsInText();
   const isChecked = status !== 'idle';
 
   const submit = useCallback((value = input) => {
@@ -71,7 +72,7 @@ export const PinyinType: React.FC<PinyinTypeProps> = ({
       {promptType === 'meaning' ? (
         <div className="flex w-full items-center justify-center px-4 pb-7 pt-8">
           <span className="text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
-            {(simpleDefinitions && card.simple) ? card.simple : card.back}
+            {readingsInText((simpleDefinitions && card.simple) ? card.simple : card.back)}
           </span>
         </div>
       ) : (

@@ -3,7 +3,7 @@ import type { PracticePreferences } from '../../../store/useAppStore';
 import { DetailShell, ScreenHeader, SettingsDropdownPicker } from '../../../lib/widgets';
 import { SettingsPageSection, SettingsToggleRow } from '../settings/PracticeSettingControls';
 import { PRACTICE_DOCK_STYLE_OPTIONS } from '../../../store/slices/practicePreferencesSlice';
-import { CharacterAppearanceSection } from '../settings/CharacterAppearanceSection';
+import { CharacterAppearanceSection, ReadingStyleSection } from '../settings/CharacterAppearanceSection';
 
 export interface PracticeSettingsScreenProps extends React.HTMLAttributes<HTMLDivElement> {
   isOpen: boolean;
@@ -70,6 +70,7 @@ export function PracticeSettingsScreen({
   ...props
 }: PracticeSettingsScreenProps) {
   if (!isOpen) return null;
+  const zhuyin = preferences.readingStyle === 'zhuyin';
 
   const toggle = (key: BooleanPreferenceKey) => () => {
     const patch: Partial<PracticePreferences> = {};
@@ -102,11 +103,18 @@ export function PracticeSettingsScreen({
               />
             </SettingsPageSection>
 
+            <SettingsPageSection title="Pronunciation">
+              <ReadingStyleSection
+                readingStyle={preferences.readingStyle}
+                onReadingStyleChange={(readingStyle) => onPreferencesChange({ readingStyle })}
+              />
+            </SettingsPageSection>
+
             <SettingsPageSection title="Card display">
               <SettingsToggleRow
                 checked={preferences.showPinyin}
                 onClick={toggle('showPinyin')}
-                label="Pinyin"
+                label={zhuyin ? 'Zhuyin' : 'Pinyin'}
                 className="border-b-0"
               />
               <SettingsToggleRow
@@ -118,7 +126,7 @@ export function PracticeSettingsScreen({
               <SettingsToggleRow
                 checked={preferences.hideExamplePinyin}
                 onClick={toggle('hideExamplePinyin')}
-                label="Hide pinyin on example sentences"
+                label={zhuyin ? 'Hide zhuyin on example sentences' : 'Hide pinyin on example sentences'}
                 className="border-b-0"
               />
               <SettingsToggleRow

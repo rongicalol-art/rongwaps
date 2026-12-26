@@ -7,6 +7,7 @@ import { PracticeChoiceButton } from '../../practice';
 import { PracticePrompt } from '../components/PracticePrompt';
 import { ITEM_FADE } from '../practiceMotion';
 import { textIn, type PracticeExerciseProps } from '../practiceTypes';
+import { ReadingUnder, ReadText } from '../../../lib/widgets';
 
 const GROUPS = [0, 1] as const;
 
@@ -48,8 +49,8 @@ export function SortGroupsExercise({
               exit={reduceMotion ? undefined : { opacity: 0, transition: ITEM_FADE }}
               className="flex flex-col gap-1"
             >
-              <p className="font-chinese font-semibold text-3xl leading-snug text-balance text-ui-ink-strong sm:text-4xl">{textIn(current.sentence, script)}</p>
-              {showPinyin && <p className="text-sm font-extrabold text-ui-muted-strong">{current.sentence.pinyin}</p>}
+              <p className="font-chinese font-semibold text-3xl leading-snug text-balance text-ui-ink-strong sm:text-4xl"><ReadText text={textIn(current.sentence, script)} pinyin={current.sentence.pinyin} show={showPinyin} /></p>
+              <ReadingUnder text={textIn(current.sentence, script)} pinyin={current.sentence.pinyin} show={showPinyin} as="p" className="text-sm font-extrabold text-ui-muted-strong" />
             </motion.div>
           )}
         </AnimatePresence>

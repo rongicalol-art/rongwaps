@@ -78,6 +78,7 @@
     "hooks:review": "tsx scripts/memory-hooks/cli.ts review-page",
     "hooks:export": "tsx scripts/memory-hooks/cli.ts export",
     "pronunciation:build": "tsx scripts/pronunciation/buildPronunciation.ts",
+    "pronunciation:taiwan": "tsx scripts/pronunciation/buildTaiwanWords.ts",
     "relations:build": "tsx scripts/relations/buildParts.ts",
     "levels:build": "tsx scripts/levels/buildLevels.ts",
     "jev:check": "tsx scripts/jev/client.ts --check",

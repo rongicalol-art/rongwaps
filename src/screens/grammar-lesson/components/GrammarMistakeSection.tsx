@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
-import { AppIcon } from '../../../lib/widgets';
+import { AppIcon, ReadingUnder, ReadText } from '../../../lib/widgets';
 import { useChineseLang } from '../../../hooks/useChineseLang';
 import { useWordFlip } from '../../../hooks/useWordFlip';
 import type { CorrectedSentence, GrammarMistake, GrammarWordToken, SentenceEntry } from '../../../types/models';
@@ -38,7 +38,7 @@ function SentenceLine({ sentence, fixed, script, showPinyin }: { sentence: Corre
   // A missing word leaves a red blank where it belongs, so the wrong line shows what is wrong with it.
   const missing = !fixed && sentence.wrongAt === undefined;
   return (
-    <span lang={lang} className="flex min-w-0 flex-wrap gap-y-1.5 text-2xl font-black leading-tight text-ui-ink-strong">
+    <span lang={lang} className="flex min-w-0 flex-wrap gap-y-1.5 text-2xl [--zy-leading:1.5] font-black leading-tight text-ui-ink-strong">
       {clauses(sentenceUnits(sentence, fixed || missing ? 'right' : 'wrong')).map((clause) => (
         <span key={clause[0].key} className="flex flex-wrap">
           {clause.map((unit) => (
@@ -52,9 +52,9 @@ function SentenceLine({ sentence, fixed, script, showPinyin }: { sentence: Corre
                   data-changed={unit.changed ? '' : undefined}
                   className={cn('inline-flex flex-col items-center', unit.changed && (fixed ? 'text-feedback-success-text' : 'text-feedback-danger-text'))}
                 >
-                  <span className="font-chinese">{textOf(unit.word)}</span>
+                  <span className="font-chinese"><ReadText text={textOf(unit.word)} pinyin={unit.word.pinyin} show={showPinyin} /></span>
                   {/* Under the word, as in the examples above. */}
-                  {showPinyin && <span className={cn('mx-0.5 mt-1 text-[11px] font-extrabold leading-none sm:text-xs', !unit.changed && 'text-brand-primary-text')}>{unit.word.pinyin}</span>}
+                  <ReadingUnder text={textOf(unit.word)} pinyin={unit.word.pinyin} show={showPinyin} className={cn('mx-0.5 mt-1 text-[11px] font-extrabold leading-none sm:text-xs', !unit.changed && 'text-brand-primary-text')} />
                 </span>
               )}
               {unit.after.map((mark) => <span key={mark.key} data-word={mark.key} className="font-chinese">{textOf(mark.text)}</span>)}

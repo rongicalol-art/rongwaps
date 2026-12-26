@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ActionButton, AppIcon, SpeakerIcon } from '../../../lib/widgets';
+import { ActionButton, AppIcon, SpeakerIcon, Reading } from '../../../lib/widgets';
 import type { ClozeItem, LessonTestItem, LessonTestQuestion, ParagraphBankItem, TestChoice, TestText } from '../../../types/lessonTest';
 import type { PlannedItem } from '../../../utils/lesson/lessonTestPlan';
 import { cn } from '../../../utils/cn';
@@ -160,7 +160,7 @@ function Choices({ question, order, picked, view }: { question: LessonTestQuesti
 /** Words to pick from, in the order shown: the right one green, a wrong pick crossed out red. */
 function WordChips({ words, order, right, picked, view }: { words: TestChoice[]; order: number[]; right: number; picked: number | undefined; view: BookletView }) {
   return (
-    <span className="flex flex-wrap gap-1.5">
+    <span className="flex flex-wrap items-center gap-1.5">
       {order.map((index) => (
         <span
           key={index}
@@ -254,7 +254,7 @@ function FilledPassage({ item, answers, firstNumber, view }: { item: ClozeItem |
           );
         })}
       </p>
-      {!ruby && view.pinyin && <p className="mt-2 font-sans text-[15px] font-bold leading-snug text-ui-muted-strong">{item.passage.pinyin}</p>}
+      {!ruby && view.pinyin && <p className="mt-2 font-sans text-[15px] font-bold leading-snug text-ui-muted-strong"><Reading pinyin={item.passage.pinyin} /></p>}
     </div>
   );
 }

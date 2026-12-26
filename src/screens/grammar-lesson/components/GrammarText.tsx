@@ -1,4 +1,4 @@
-import { ContextualChineseText } from '../../../lib/widgets';
+import { ContextualChineseText, ReadingUnder, useSyllablesBeside } from '../../../lib/widgets';
 import type { GrammarLessonText, GrammarWordToken } from '../../../types/models';
 import { splitDialogueText } from '../utils/grammarDialogueLayout';
 
@@ -20,6 +20,27 @@ interface GrammarTextProps {
   onOpenWord: (word: string) => void;
 }
 
+/** One line of Chinese with its reading: pinyin under it, zhuyin beside the characters. */
+function ChineseLine({ text, pinyin, characterPreference, showPinyin, contextTokens, onOpenWord }: {
+  text: string;
+  pinyin?: string;
+} & Pick<GrammarTextProps, 'characterPreference' | 'showPinyin' | 'contextTokens' | 'onOpenWord'>) {
+  return (
+    <>
+      <p className="font-chinese text-xl font-black leading-relaxed text-ui-ink-strong sm:text-2xl">
+        <ContextualChineseText
+          text={text}
+          syllables={useSyllablesBeside(text, pinyin, showPinyin)}
+          tokens={contextTokens}
+          characterPreference={characterPreference}
+          onOpenWord={onOpenWord}
+        />
+      </p>
+      <ReadingUnder as="p" text={text} pinyin={pinyin} show={showPinyin} className="mt-1 text-[13px] font-bold leading-relaxed text-brand-primary-text sm:text-sm" />
+    </>
+  );
+}
+
 export function GrammarText({
   text,
   characterPreference,
@@ -35,19 +56,7 @@ export function GrammarText({
       <div className="flex flex-col gap-4">
         {dialogue.turns.map((turn, i) => (
           <div key={i} className="min-w-0">
-            <p className="font-chinese text-xl font-black leading-relaxed text-ui-ink-strong sm:text-2xl">
-              <ContextualChineseText
-                text={turn.raw}
-                tokens={contextTokens}
-                characterPreference={characterPreference}
-                onOpenWord={onOpenWord}
-              />
-            </p>
-            {showPinyin && turn.pinyin && (
-              <p className="mt-1 text-[13px] font-bold leading-relaxed text-brand-primary-text sm:text-sm">
-                {turn.pinyin}
-              </p>
-            )}
+            <ChineseLine text={turn.raw} pinyin={turn.pinyin} {...{ characterPreference, showPinyin, contextTokens, onOpenWord }} />
             {showTranslation && turn.english && (
               <p className="ui-translation mt-1 text-[15px] sm:text-base">
                 {turn.english}
@@ -61,17 +70,7 @@ export function GrammarText({
 
   return (
     <div>
-      <p className="font-chinese text-xl font-black leading-relaxed text-ui-ink-strong sm:text-2xl">
-        <ContextualChineseText
-          text={getGrammarText(text, characterPreference)}
-          tokens={contextTokens}
-          characterPreference={characterPreference}
-          onOpenWord={onOpenWord}
-        />
-      </p>
-      {showPinyin && text.pinyin && (
-        <p className="mt-1 text-[13px] font-bold leading-relaxed text-brand-primary-text sm:text-sm">{text.pinyin}</p>
-      )}
+      <ChineseLine text={getGrammarText(text, characterPreference)} pinyin={text.pinyin} {...{ characterPreference, showPinyin, contextTokens, onOpenWord }} />
       {showTranslation && text.english && (
         <p className="ui-translation mt-1.5 text-[15px] sm:text-base">{text.english}</p>
       )}

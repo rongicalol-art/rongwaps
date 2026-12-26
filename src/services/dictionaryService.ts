@@ -168,7 +168,7 @@ function mapContainingWord(row: unknown, text: string): DictionaryContainingWord
   const word = traditional.includes(text) ? traditional : simplified.includes(text) ? simplified : '';
   if (!word || word === text || Array.from(word).length < 2) return null;
 
-  const pinyin = typeof record.pinyin_accented === 'string'
+  const pinyin = typeof record.coursePinyin === 'string' ? record.coursePinyin : typeof record.pinyin_accented === 'string'
     ? record.pinyin_accented
     : typeof record.pinyin_flat === 'string'
       ? record.pinyin_flat
@@ -254,7 +254,7 @@ function mapRowToEntry(row: DBDictionaryEntryRow): DBDictionaryEntry {
   return {
     traditional: row.traditional,
     simplified: row.simplified,
-    pinyin: [(row.pinyin_accented || row.pinyin_flat || '')],
+    pinyin: [(row.taiwan_pinyin || row.pinyin_accented || row.pinyin_flat || '')],
     definitions: row.definitions,
     ...(row.english ? { english: row.english } : {}),
     frequency_score: row.frequency_score,

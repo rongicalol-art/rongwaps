@@ -50,6 +50,7 @@ const EXPECTED_PERSISTED_KEYS = [
   'completedPartIds',
   // Lesson progress (readings read, lessons marked done, study days, old-rule check per book)
   'readReadingIds',
+  'readingStyle',
   'lessonDoneMarks',
   'studyDays',
   'legacyDoneBooks',

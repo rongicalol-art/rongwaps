@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { PinyinTone } from '../../../utils/pinyin/pinyinTones';
+import { toZhuyin } from '../../../utils/pinyin/zhuyin';
 import { cn } from '../../../utils/cn';
 import {
   GUIDE_LEVELS, classifyStroke, contourPath, lerpContour, levelToY, resampleStroke, toneContour, yToLevel, type TonePoint,
 } from '../utils/toneShapes';
 import { humAt, stopHum } from '../utils/toneHum';
 import type { ToneTarget } from '../utils/toneTargets';
+import { Reading, useReadingStyle } from '../../../lib/widgets';
 
 /** A drawn syllable: the tone it read as, and the line (resampled) the learner drew. */
 export interface ToneAttempt {
@@ -221,6 +223,7 @@ interface ToneStripProps {
  * draw its tone in, left to right.
  */
 export function ToneStrip({ targets, showPinyin, singKey, onReplay, onSyllable, onDone, keyboardEnabled = true }: ToneStripProps) {
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const reduceMotion = useReducedMotion();
   const [attempts, setAttempts] = useState<ToneAttempt[]>([]);
   const attemptsRef = useRef<ToneAttempt[]>([]);
@@ -296,10 +299,10 @@ export function ToneStrip({ targets, showPinyin, singKey, onReplay, onSyllable, 
                     transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
                     className="inline-block text-ui-ink-strong"
                   >
-                    {target.syllable}
+                    <Reading pinyin={target.syllable} />
                   </motion.span>
                 ) : (
-                  <span className={cn('text-ui-muted-strong', !showPinyin && 'invisible')}>{target.base}</span>
+                  <span className={cn('text-ui-muted-strong', !showPinyin && 'invisible')}>{zhuyin ? <span className="zy-line">{toZhuyin(target.base)?.symbols.join('') ?? target.base}</span> : target.base}</span>
                 )}
               </span>
             </span>
