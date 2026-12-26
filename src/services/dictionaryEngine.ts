@@ -3,7 +3,8 @@ import { createDictionaryIndex } from '../../shared/dictionaryIndex';
 import { definitionStrings, sanitizeDictionaryDefinitions } from '../../shared/dictionaryDefinitions';
 import { getDictionaryShard } from '../../shared/dictionaryShard';
 import { parseMembers, type PartsIndex } from '../../shared/parts';
-import { courseFields, firstPosTag, posTagsKey, rankExactRows, searchByCharacterComponents, searchEntryKey, segmentChineseQuery, segmentPinyinQuery, type CompactSearchEntry, type SearchResult } from '../../shared/dictionarySearch';
+import { stripPinyinTones } from '../../shared/pinyinNormalize';
+import { courseFields, firstPosTag, posTagsKey, rankExactRows, searchByCharacterComponents, searchEntryKey, searchInIndex, segmentChineseQuery, segmentPinyinQuery, type CompactSearchEntry, type SearchResult } from '../../shared/dictionarySearch';
 import type { Flashcard } from '../data/flashcards';
 import type { CourseExampleRecord, WordExample } from '../types/models';
 import type { StudyPack, StudyPart } from '../utils/vocabulary/studyPack';
@@ -218,6 +219,24 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
     return (found.length ? found : mergeRanked(index.search(query, limit), english?.search(query, limit) ?? []))
       .map(row => ({ ...row, ...sanitizeDictionaryDefinitions(byId.get(row.id)?.[5] ?? []) }));
   }
+  /** The words Taiwan also spells otherwise (垃圾 lā jī, lèsè), under the Taiwan spelling and without their meanings. */
+  const taiwanSpelled = once(async () => {
+    const [{ items }, readings] = await Promise.all([searchData(), taiwanFile()]);
+    return items.flatMap(([id, simplified, traditional, , flat, , frequency]): CompactSearchEntry[] => {
+      const reading = readings.get(String(id));
+      const taiwanFlat = reading ? stripPinyinTones(reading).replace(/[^a-z]/g, '') : flat;
+      return reading && taiwanFlat !== flat ? [[id, simplified, traditional, reading, taiwanFlat, [], frequency]] : [];
+    });
+  });
+  /** A learner types the reading the app shows them, so it finds the word too; the row found is the dictionary's own. */
+  async function searchTaiwanSpelling(query: string, limit: number): Promise<SearchResult[]> {
+    if (/[\p{Script=Han}*?＊？]/u.test(query)) return [];
+    const { byId } = await searchData();
+    return searchInIndex(await taiwanSpelled().catch(() => []), query, limit, false, 'other').map(row => {
+      const [, , , pinyin_accented, , definitions] = byId.get(row.id)!;
+      return { ...row, pinyin_accented, ...sanitizeDictionaryDefinitions(definitions) };
+    });
+  }
   const cache = new Map<string, SearchResult[]>();
 
   async function search(query: string, limit: number): Promise<SearchResult[]> {
@@ -226,7 +245,7 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
     if (cached) return cached;
     const [{ items, parts, index, byId }, { byRow }] = await Promise.all([searchData(), courseData()]);
     let results = searchByCharacterComponents(items, parts, query, limit);
-    if (!results.length) results = isEnglish ? index.search(query, limit) : await searchBoth(query, limit);
+    if (!results.length) results = mergeRanked(isEnglish ? index.search(query, limit) : await searchBoth(query, limit), await searchTaiwanSpelling(query, limit));
     if (!results.length) results = /\p{Script=Han}/u.test(query) ? segmentChineseQuery(items, query, limit) : segmentPinyinQuery(items, query, limit);
     // The compact search corpus excludes rare stubs; exact dictionary entries still lead.
     const exactRows = !/[\s+＋*?＊？a-z]/i.test(query) && /\p{Script=Han}/u.test(query) ? rankExactRows((await lookup([query]))[query], query, row => byId.get(row.id)?.[6]) : [];

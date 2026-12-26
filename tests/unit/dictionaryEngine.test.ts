@@ -50,6 +50,16 @@ test('the on-device dictionary answers from the content packs, loading each part
   console.log(JSON.stringify({ coldDictionaryMs: Math.round(coldMs), warmDictionaryMs: Math.round(warmMs) }));
 });
 
+test('a word Taiwan spells otherwise is found by either spelling, as the same row', async () => {
+  const { engine } = openDictionary();
+  for (const query of ['lese', 'lèsè', 'laji']) {
+    const row = (await engine.search(query, 30)).find(({ traditional }) => traditional === '垃圾');
+    assert.deepEqual([row?.pinyin_accented, row?.coursePinyin, row?.definitions[0]], ['lā jī', 'lèsè', 'trash'], query);
+  }
+  assert.equal((await engine.search('lese', 30))[0].traditional, '垃圾');
+  assert.equal((await engine.search('laji', 30)).filter(({ traditional }) => traditional === '垃圾').length, 1);
+});
+
 test('a pack that fails to load is asked for again on the next request', async () => {
   let fail = true;
   const engine = createDictionaryEngine(async <T>(path: string) => {

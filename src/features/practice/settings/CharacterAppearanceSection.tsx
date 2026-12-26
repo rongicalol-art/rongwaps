@@ -9,8 +9,8 @@ export interface CharacterAppearanceSectionProps {
 }
 
 const FONT_OPTIONS: ReadonlyArray<ChoiceTile<CharacterFont>> = [
-  { value: 'huninn', label: 'Rounded 圓體', preview: <span className="font-chinese-huninn text-[58px] font-normal leading-[1.15] text-ui-ink-strong">學</span> },
-  { value: 'kai', label: 'Kai 楷體', preview: <span className="font-kaiti-tc text-[58px] font-normal leading-[1.15] text-ui-ink-strong">學</span> },
+  { value: 'huninn', label: 'Rounded 圓體', preview: <span lang="zh-Hant" className="font-chinese-huninn text-[58px] font-normal leading-[1.15] text-ui-ink-strong">學</span> },
+  { value: 'kai', label: 'Kai 楷體', preview: <span lang="zh-Hant" className="font-kaiti-tc text-[58px] font-normal leading-[1.15] text-ui-ink-strong">學</span> },
 ];
 
 /** Character font picker. */
@@ -26,7 +26,7 @@ const READING_OPTIONS: ReadonlyArray<ChoiceTile<ReadingStyle>> = [
     preview: (
       <span className={READING_PREVIEW}>
         <span className="text-[15px] font-extrabold leading-none text-ui-ink">xué</span>
-        <span className="font-chinese text-[46px] font-normal leading-[1.1]">學</span>
+        <span lang="zh-Hant" className="font-chinese text-[46px] font-normal leading-[1.1]">學</span>
       </span>
     ),
   },
@@ -35,7 +35,7 @@ const READING_OPTIONS: ReadonlyArray<ChoiceTile<ReadingStyle>> = [
     label: 'Zhuyin 注音',
     preview: (
       <span className={READING_PREVIEW}>
-        <span className="font-chinese text-[46px] font-normal leading-[1.1]"><span className="zy">學<ZhuyinColumn syllable="xué" /></span></span>
+        <span lang="zh-Hant" className="font-chinese text-[46px] font-normal leading-[1.1]"><span className="zy">學<ZhuyinColumn syllable="xué" /></span></span>
       </span>
     ),
   },
