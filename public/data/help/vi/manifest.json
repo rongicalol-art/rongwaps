@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "742e042d601a1cea",
-  "totalCount": 21035,
+  "version": "7e96859fc5e7be96",
+  "totalCount": 21039,
   "books": [
     {
       "bookId": 1,
@@ -68,10 +68,10 @@
     },
     {
       "bookId": 4,
-      "count": 2450,
+      "count": 2454,
       "path": "/data/help/vi/cards-4.json",
-      "sha256": "20fdf73516cdebb53e9ecd7a8d82b1ea51b869e329bff6f9a5c489d11d0183b9",
-      "bytes": 203480
+      "sha256": "1613a1e02f0a36dfd2f3840ae31891570694228757eb351bd58b2760b9b56577",
+      "bytes": 203530
     }
   ]
 }

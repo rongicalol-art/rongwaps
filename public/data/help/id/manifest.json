@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "c2b2d6b0f6d99469",
-  "totalCount": 21026,
+  "version": "db6a1f1ccbe723f9",
+  "totalCount": 21030,
   "books": [
     {
       "bookId": 1,
@@ -68,10 +68,10 @@
     },
     {
       "bookId": 4,
-      "count": 2450,
+      "count": 2454,
       "path": "/data/help/id/cards-4.json",
-      "sha256": "8abbc5a4fd7444137d05e3092f7d142d00b24947492da19c64c2150fd43463da",
-      "bytes": 185348
+      "sha256": "b41d179d5f2d5a682fd75d9182eb8b4c33b92cf0abfcfeb67971f020ce3ffb46",
+      "bytes": 185412
     }
   ]
 }
