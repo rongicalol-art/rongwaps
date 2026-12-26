@@ -14,7 +14,6 @@ export function HelpLanguageSetting() {
         options={HELP_LANGUAGES.map(({ value, label }) => ({ value, label }))}
         onChange={(language) => void flushPendingPersist().finally(() => chooseHelpLanguage(language))}
       />
-      <p className="mt-2 text-xs font-bold text-ui-muted-strong">Indonesian, Vietnamese: menus, dictionary, words, and the lessons of Books 1 and 2. The lessons of Books 3 and 4 are still in English.</p>
     </div>
   );
 }
