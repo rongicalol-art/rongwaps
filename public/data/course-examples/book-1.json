@@ -4026,7 +4026,11 @@
       "printedPage": 114,
       "sourceOcrId": "B1L05-V06",
       "provenance": "textbook-ocr",
-      "confidence": "high"
+      "confidence": "high",
+      "audio": {
+        "voice": "studio",
+        "file": "grammar-studio/v1/a3c8670fc327.mp3"
+      }
     },
     {
       "id": "B1L05-2-01-D02L01",
@@ -4250,7 +4254,7 @@
       "confidence": "high",
       "audio": {
         "voice": "studio",
-        "file": "grammar-studio/v1/efdd37b972af.mp3"
+        "file": "grammar-studio/v1/a34016dbf12f.mp3"
       }
     },
     {

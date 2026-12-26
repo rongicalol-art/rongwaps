@@ -40,6 +40,27 @@
       "contentChecked": true
     }
   },
+  "一年有十二個月": {
+    "file": "grammar-studio/v1/7734d53ccc7d.mp3",
+    "sha256": "7734d53ccc7d37e0b2270fa896f93217c0a88b9129ae47a2397530f0a9b002b9",
+    "duration": 2.104,
+    "spoken": "一年有十二個月。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.1,
+      "truePeakDbfs": -1.6,
+      "transcript": "一年有十二個月。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.073,
+      "voicedPace": 3.65,
+      "contentChecked": true
+    }
+  },
   "一百一十五": {
     "file": "grammar-studio/v1/92a1c77cb87c.mp3",
     "sha256": "dc3131429314ae54ae76de9a695e15757ce37ec7562a71802e25bf1aaf511b1d",
@@ -357,6 +378,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.169,
       "voicedPace": 3.54,
+      "contentChecked": true
+    }
+  },
+  "上個星期我們有考試": {
+    "file": "grammar-studio/v1/0a3dc0f30ab3.mp3",
+    "sha256": "0a3dc0f30ab34c73550040ef6740c7b6c7430ee4a6747e742d7ac079cc621844",
+    "duration": 2.57,
+    "spoken": "上個星期我們有考試。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.3,
+      "transcript": "上個星期我們有考試。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.069,
+      "voicedPace": 3.81,
       "contentChecked": true
     }
   },
@@ -2088,6 +2130,27 @@
       "truePeakDbfs": -2.6
     }
   },
+  "今天學校的人很少": {
+    "file": "grammar-studio/v1/04ae276d8ac1.mp3",
+    "sha256": "04ae276d8ac17edecfb4d21bbe91cfb1910fc05954147c35b924ccbcd39119f9",
+    "duration": 2.773,
+    "spoken": "今天學校的人很少。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12,
+      "truePeakDbfs": -1.5,
+      "transcript": "今天學校的人很少。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.134,
+      "voicedPace": 3.1,
+      "contentChecked": true
+    }
+  },
   "今天幾號": {
     "file": "grammar-studio/v1/58a8abf6ae22.mp3",
     "sha256": "58a8abf6ae223ba0850d9b3f647f7747d4b24a657699bb3b3d4722a691073990",
@@ -2290,6 +2353,27 @@
     "quality": {
       "integratedLufs": -12.4,
       "truePeakDbfs": -1.9
+    }
+  },
+  "今天是星期天我沒有課": {
+    "file": "grammar-studio/v1/c4b3a7911708.mp3",
+    "sha256": "c4b3a7911708de9e9349f3363db71792c1e7722accff984b348a77877621a503",
+    "duration": 4.45,
+    "spoken": "今天是星期天，我沒有課。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.3,
+      "truePeakDbfs": -1.5,
+      "transcript": "今天是星期天，我没有课。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.086,
+      "voicedPace": 2.82,
+      "contentChecked": true
     }
   },
   "今天是星期幾今天是星期一": {
@@ -2990,6 +3074,27 @@
       "contentChecked": true
     }
   },
+  "他們兩個人面對面坐著": {
+    "file": "grammar-studio/v1/3ce2088ef17a.mp3",
+    "sha256": "3ce2088ef17a74e3073826693219c9db897a60cf3693ca2bc764a68b08f0f423",
+    "duration": 2.297,
+    "spoken": "他們兩個人面對面坐著。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.97",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 3,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.5,
+      "truePeakDbfs": -3.2,
+      "transcript": "他們兩個人面對面坐着。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.211,
+      "voicedPace": 4.85,
+      "contentChecked": true
+    }
+  },
   "他們去圖書館了沒有還沒他們決定明天去": {
     "file": "grammar-studio/v1/1c8b49fa4f35.mp3",
     "sha256": "1c8b49fa4f35bf3f55ec7d12cb5cc2683a800290d373646fdc87c0e259cca4c8",
@@ -3273,6 +3378,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.284,
       "voicedPace": 3.51,
+      "contentChecked": true
+    }
+  },
+  "他們是老師": {
+    "file": "grammar-studio/v1/53ce12a0051e.mp3",
+    "sha256": "53ce12a0051e4f0655d081df6929ee6b646978b937fcbd4a831b32025a0d9532",
+    "duration": 1.857,
+    "spoken": "他們是老師。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.2,
+      "truePeakDbfs": -1.7,
+      "transcript": "他們是老師。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.103,
+      "voicedPace": 3.01,
       "contentChecked": true
     }
   },
@@ -4199,6 +4325,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.159,
       "voicedPace": 3.95,
+      "contentChecked": true
+    }
+  },
+  "他家有十隻雞": {
+    "file": "grammar-studio/v1/b2f1e8026aa5.mp3",
+    "sha256": "b2f1e8026aa50597bddcb950a69a5cdf019dc6d71a361046f5dc60cf587d20d2",
+    "duration": 1.846,
+    "spoken": "他家有十隻雞。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -2.1,
+      "transcript": "他家有十只雞。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.332,
+      "voicedPace": 3.66,
       "contentChecked": true
     }
   },
@@ -5364,6 +5511,27 @@
       "contentChecked": true
     }
   },
+  "他是英國人不是美國人": {
+    "file": "grammar-studio/v1/2391fe615b4d.mp3",
+    "sha256": "2391fe615b4d66bee46b394469007f293528e2b4fbb9933e0c95a022f43d6e92",
+    "duration": 4.679,
+    "spoken": "他是英國人，不是美國人。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -2.4,
+      "transcript": "他是英國人，不是美國人。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.141,
+      "voicedPace": 2.67,
+      "contentChecked": true
+    }
+  },
   "他是韓國人吧": {
     "file": "grammar-studio/v1/13010f10dac5.mp3",
     "sha256": "13010f10dac5a4449c5fd3350b676d10f856da576c108370ee58e784e54c5a82",
@@ -6278,6 +6446,27 @@
     "quality": {
       "integratedLufs": -12.7,
       "truePeakDbfs": -2
+    }
+  },
+  "他要在跨年晚會上演唱": {
+    "file": "grammar-studio/v1/19af02f4c723.mp3",
+    "sha256": "19af02f4c723e69e484467f4fecbf5a35180f6dc8dff1565babee47e63985204",
+    "duration": 2.608,
+    "spoken": "他要在跨年晚會上演唱。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2,
+      "transcript": "他要在跨年晚会上演唱。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.197,
+      "voicedPace": 4.24,
+      "contentChecked": true
     }
   },
   "他要打電話給女朋友": {
@@ -7287,6 +7476,27 @@
       "contentChecked": true
     }
   },
+  "你們是學生嗎": {
+    "file": "grammar-studio/v1/2bf803fb7c10.mp3",
+    "sha256": "2bf803fb7c10864d89e84167e341a713285bd7d0e7bba468a1616a07c8baf81a",
+    "duration": 2.018,
+    "spoken": "你們是學生嗎？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -11,
+      "truePeakDbfs": -1.5,
+      "transcript": "你們是學生嗎？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.088,
+      "voicedPace": 3.3,
+      "contentChecked": true
+    }
+  },
   "你們為什麼都很累因為我們昨天都工作了十個小時所以今天都很累": {
     "file": "grammar-studio/v1/47fb6a4d004c.mp3",
     "sha256": "47fb6a4d004cca414ee6f74c2692a5f57f8823aa331b97145ed802d7a3964e84",
@@ -8128,6 +8338,27 @@
       "contentChecked": true
     }
   },
+  "你好你叫什麼名字": {
+    "file": "grammar-studio/v1/430b650f32de.mp3",
+    "sha256": "430b650f32de890fc0ab3d1a1d58216c7672e4d0c0631bbd2f03f981283c40c9",
+    "duration": 3.128,
+    "spoken": "你好！你叫什麼名字？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.9,
+      "truePeakDbfs": -2.5,
+      "transcript": "你好，你叫什么名字？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.137,
+      "voicedPace": 2.96,
+      "contentChecked": true
+    }
+  },
   "你妹妹多大": {
     "file": "grammar-studio/v1/adf3a3e2f9c0.mp3",
     "sha256": "adf3a3e2f9c0a5de1ed6076c9468f527eb6785026389e7ba9e4d6c98320e4d24",
@@ -8320,6 +8551,27 @@
       "medianSpeechFrameCorrelation": 0.9981,
       "speechFrameCorrelationP10": 0.9893,
       "contentCheck": "Independent ASR matched spoken syllables; approved speech waveform and duration preserved",
+      "contentChecked": true
+    }
+  },
+  "你幾點吃早飯": {
+    "file": "grammar-studio/v1/4928b829cecd.mp3",
+    "sha256": "4928b829cecd47682ddc5bc4a72392ff8e5f4b2d8bef634d36918a2ec95a7aeb",
+    "duration": 2.271,
+    "spoken": "你幾點吃早飯？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -1.9,
+      "transcript": "你幾點吃早飯？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.109,
+      "voicedPace": 2.91,
       "contentChecked": true
     }
   },
@@ -9729,6 +9981,48 @@
       "contentChecked": true
     }
   },
+  "你的老師是男的還是女的": {
+    "file": "grammar-studio/v1/0419b2c7857d.mp3",
+    "sha256": "0419b2c7857d0625bded810c4a830d47ef9c83438df8851f8445ab16f0e893e2",
+    "duration": 3.618,
+    "spoken": "你的老師是男的還是女的？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12,
+      "truePeakDbfs": -1.1,
+      "transcript": "你的老師是男的還是女的？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.122,
+      "voicedPace": 3.25,
+      "contentChecked": true
+    }
+  },
+  "你的臉很紅你發燒了嗎": {
+    "file": "grammar-studio/v1/356a590a8870.mp3",
+    "sha256": "356a590a887013253fb8f66fbe81822a936b4e5b43dba57dec89b80b368a9d25",
+    "duration": 3.384,
+    "spoken": "你的臉很紅，你發燒了嗎？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.5,
+      "truePeakDbfs": -2,
+      "transcript": "你的臉很紅。你發燒了吗？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.325,
+      "voicedPace": 3.91,
+      "contentChecked": true
+    }
+  },
   "你的車停在公園旁邊沒被偷啊": {
     "file": "grammar-studio/v1/8580dd2cc3ca.mp3",
     "sha256": "8580dd2cc3ca0db186baac1b12ee2b697585be080c9be2b291ad63827f77b5a3",
@@ -10244,6 +10538,27 @@
       "contentChecked": true
     }
   },
+  "你週末有空嗎": {
+    "file": "grammar-studio/v1/a3c8670fc327.mp3",
+    "sha256": "a3c8670fc3276c53407b1ad5093b5bf1c16e6dc8ac6701f19018cf588d965aba",
+    "duration": 2.073,
+    "spoken": "你週末有空嗎？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -11.8,
+      "truePeakDbfs": -1.6,
+      "transcript": "你周末有空吗？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.075,
+      "voicedPace": 3.3,
+      "contentChecked": true
+    }
+  },
   "你還沒把功課寫好不能出去踢足球": {
     "file": "grammar-studio/v1/5935300842db.mp3",
     "sha256": "5935300842db1501fd63e6aa82107df17c2957ae5045c971d10191a6792c79c4",
@@ -10485,6 +10800,27 @@
     "quality": {
       "integratedLufs": -12.3,
       "truePeakDbfs": -1.2
+    }
+  },
+  "信箱裡有一封你的信": {
+    "file": "grammar-studio/v1/3a83b3ddcaf0.mp3",
+    "sha256": "3a83b3ddcaf001d79f89fc424e88424fff33112814f438db61a1dbcc8fc42f2a",
+    "duration": 2.155,
+    "spoken": "信箱裡有一封你的信。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.87",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -2.1,
+      "transcript": "信箱里有一封你的信。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.289,
+      "voicedPace": 4.59,
+      "contentChecked": true
     }
   },
   "修這輛老舊的機車要花幾萬元我看買台新的算了": {
@@ -13078,6 +13414,27 @@
       "contentChecked": true
     }
   },
+  "台灣的冬天不太冷": {
+    "file": "grammar-studio/v1/2c65cf3c9a8c.mp3",
+    "sha256": "2c65cf3c9a8ca054ba2dee561d0acd34fdc1d507432db7e51d4e04df748eabab",
+    "duration": 2.671,
+    "spoken": "台灣的冬天不太冷。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -2.6,
+      "transcript": "台灣的冬天不太冷。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.117,
+      "voicedPace": 3.39,
+      "contentChecked": true
+    }
+  },
   "台灣的月餅像月亮一樣圓": {
     "file": "grammar-studio/v1/c43d56335bb6.mp3",
     "sha256": "c43d56335bb6fc1128520142e759c77ce242b85783041063d30353ed07849e46",
@@ -13096,6 +13453,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.114,
       "voicedPace": 4.01,
+      "contentChecked": true
+    }
+  },
+  "台灣的石油大部分是從國外買來的": {
+    "file": "grammar-studio/v1/d27a63905cb5.mp3",
+    "sha256": "d27a63905cb51b05c10a26cab1741538b468ca563d328a2efd21861fc4c40b44",
+    "duration": 3.575,
+    "spoken": "台灣的石油大部分是從國外買來的。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -1.5,
+      "transcript": "台灣的石油大部分是从國外買來的。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.161,
+      "voicedPace": 4.46,
       "contentChecked": true
     }
   },
@@ -14942,6 +15320,27 @@
       "contentChecked": true
     }
   },
+  "在這家銀行換錢手續很簡單": {
+    "file": "grammar-studio/v1/ba01bccdb665.mp3",
+    "sha256": "ba01bccdb665a4e9975b1e3c3a101c9a5d58dab04a90ed8766851248f4e6ac85",
+    "duration": 3.556,
+    "spoken": "在這家銀行換錢，手續很簡單。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -1.5,
+      "transcript": "在这家银行换钱，手续很简单。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.106,
+      "voicedPace": 3.9,
+      "contentChecked": true
+    }
+  },
   "在這裡看醫生貴得不得了沒錢的人看不起": {
     "file": "grammar-studio/v1/74c3cfa4a926.mp3",
     "sha256": "74c3cfa4a92607f539d304fbdbd85177782f9c29d715962e5054dfe7c0f6b169",
@@ -15425,6 +15824,27 @@
     "quality": {
       "integratedLufs": -12.1,
       "truePeakDbfs": -1.7
+    }
+  },
+  "大家晚安": {
+    "file": "grammar-studio/v1/7b3e9d4c8daa.mp3",
+    "sha256": "7b3e9d4c8daaa46c690d0ba665681353f59513da5692d150629973c77fb87950",
+    "duration": 1.619,
+    "spoken": "大家晚安！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -3.6,
+      "transcript": "大家晚安。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.165,
+      "voicedPace": 2.9,
+      "contentChecked": true
     }
   },
   "大家玩得非常開心": {
@@ -16137,6 +16557,27 @@
       "contentChecked": true
     }
   },
+  "她是中國人嗎": {
+    "file": "grammar-studio/v1/ce970530890a.mp3",
+    "sha256": "ce970530890a8b979f94fdd270931714b52679dc26373cd2f4928e31aad0794f",
+    "duration": 2.099,
+    "spoken": "她是中國人嗎？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -11.7,
+      "truePeakDbfs": -1.9,
+      "transcript": "他是中國人嗎？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.121,
+      "voicedPace": 3.16,
+      "contentChecked": true
+    }
+  },
   "她是昨天去的她是怎麼去的她不是跟友美一起去的是跟她妹妹一起去的": {
     "file": "grammar-studio/v1/3b6c051fe30c.mp3",
     "sha256": "3b6c051fe30c8360282ed5e405064e6c76a71d024da2703939c0a1f17f12a02f",
@@ -16307,6 +16748,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.181,
       "voicedPace": 3.85,
+      "contentChecked": true
+    }
+  },
+  "她的頭髮很長": {
+    "file": "grammar-studio/v1/19f3ea0bbc88.mp3",
+    "sha256": "19f3ea0bbc8876f40ed1f7c78e884411c6bfcaf829b67435a53b1f2413f23ee0",
+    "duration": 1.827,
+    "spoken": "她的頭髮很長。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.2,
+      "transcript": "他的頭髮很長。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.08,
+      "voicedPace": 3.66,
       "contentChecked": true
     }
   },
@@ -17056,6 +17518,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.299,
       "voicedPace": 3.7,
+      "contentChecked": true
+    }
+  },
+  "姐姐在房間裡聽音樂": {
+    "file": "grammar-studio/v1/f0c1f0d0165c.mp3",
+    "sha256": "f0c1f0d0165ce7efe289595e9589675c9920c29f76120fa6750f5ec857d720dc",
+    "duration": 3.06,
+    "spoken": "姐姐在房間裡聽音樂。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -2,
+      "transcript": "姐姐在房间里聽音樂。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.133,
+      "voicedPace": 3.17,
       "contentChecked": true
     }
   },
@@ -18388,6 +18871,27 @@
     "quality": {
       "integratedLufs": -12.9,
       "truePeakDbfs": -2.3
+    }
+  },
+  "客廳裡有一張木桌": {
+    "file": "grammar-studio/v1/bc107148df58.mp3",
+    "sha256": "bc107148df58b369c645f2922a1e516e42ba771f27779f03deee86eccd1ba5ca",
+    "duration": 2.052,
+    "spoken": "客廳裡有一張木桌。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.7,
+      "transcript": "客厅里有一张木桌。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.112,
+      "voicedPace": 4.3,
+      "contentChecked": true
     }
   },
   "室友常常把髒衣服丟在地上所以房間的味道真不好": {
@@ -19959,6 +20463,27 @@
       "contentChecked": true
     }
   },
+  "弟弟在公園裡玩球": {
+    "file": "grammar-studio/v1/813986bcc09c.mp3",
+    "sha256": "813986bcc09cd6b30d2f0e8641352e80fab0968bbba6c594b5a7422992f10de7",
+    "duration": 2.133,
+    "spoken": "弟弟在公園裡玩球。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.1,
+      "truePeakDbfs": -2.1,
+      "transcript": "弟弟在公園裡玩球。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.14,
+      "voicedPace": 4.21,
+      "contentChecked": true
+    }
+  },
   "弟弟很生氣所以打了哥哥一拳": {
     "file": "grammar-studio/v1/530cd92073f0.mp3",
     "sha256": "530cd92073f0f103473ac94c74dd54235e34c76cd6f338a204704167dc33d451",
@@ -19977,6 +20502,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.127,
       "voicedPace": 4.01,
+      "contentChecked": true
+    }
+  },
+  "弟弟很高我很矮": {
+    "file": "grammar-studio/v1/3dd29f9f73df.mp3",
+    "sha256": "3dd29f9f73dff78950429a5f7abc97a2651439aaa51ecdcc611a4fca4ba132f1",
+    "duration": 3.319,
+    "spoken": "弟弟很高，我很矮。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.1,
+      "truePeakDbfs": -3.3,
+      "transcript": "弟弟很高，我很矮。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.263,
+      "voicedPace": 2.94,
       "contentChecked": true
     }
   },
@@ -20101,6 +20647,27 @@
       "contentChecked": true
     }
   },
+  "弟弟每天下課以後都去補習班學英文": {
+    "file": "grammar-studio/v1/00eebdd96724.mp3",
+    "sha256": "00eebdd96724f637ea42e07ecec8a810a233cd7f04a505a1fe771c89ca102ff0",
+    "duration": 3.634,
+    "spoken": "弟弟每天下課以後都去補習班學英文。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.1,
+      "transcript": "弟弟每天下课以后都去补习班学英文。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.234,
+      "voicedPace": 4.68,
+      "contentChecked": true
+    }
+  },
   "弟弟每天都高高興興地去上學": {
     "file": "grammar-studio/v1/35f7be15d327.mp3",
     "sha256": "35f7be15d327c6fdaa027b31dd3847921a0734fa587217274cff0040afabc00b",
@@ -20140,6 +20707,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.313,
       "voicedPace": 4.38,
+      "contentChecked": true
+    }
+  },
+  "弟弟的書包很重": {
+    "file": "grammar-studio/v1/d9698b62df8b.mp3",
+    "sha256": "d9698b62df8bda7fe047a353abe77567e936b7fb21f8528e7db2f099efb022e5",
+    "duration": 1.64,
+    "spoken": "弟弟的書包很重。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.92",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 2,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -2.1,
+      "transcript": "弟弟的書包很重。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.319,
+      "voicedPace": 4.93,
       "contentChecked": true
     }
   },
@@ -21494,6 +22082,27 @@
       "contentChecked": true
     }
   },
+  "我上午有課下午沒有課": {
+    "file": "grammar-studio/v1/0c5aebe4101a.mp3",
+    "sha256": "0c5aebe4101af27b89c0f5c5b3e6f1cba47ec4dd20e8f87f7ce6f12dcdf9647c",
+    "duration": 4.358,
+    "spoken": "我上午有課，下午沒有課。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -1.5,
+      "transcript": "我上午有課，下午沒有課。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.152,
+      "voicedPace": 2.92,
+      "contentChecked": true
+    }
+  },
   "我上課遲到了應該向老師說對不起": {
     "file": "grammar-studio/v1/f4ea76faaf2c.mp3",
     "sha256": "f4ea76faaf2cd5a46278114f2ce2878269a784542bcaf3dfa9510f7a626a7d2c",
@@ -21859,6 +22468,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.121,
       "voicedPace": 3.78,
+      "contentChecked": true
+    }
+  },
+  "我不老我很年輕": {
+    "file": "grammar-studio/v1/6f3d4fe5bed9.mp3",
+    "sha256": "6f3d4fe5bed9f74e5135f183553070523c0e548081b5c41353a2e3a3c4a44f49",
+    "duration": 3.394,
+    "spoken": "我不老，我很年輕！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -2.3,
+      "transcript": "我不老，我很年轻。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.074,
+      "voicedPace": 2.8,
       "contentChecked": true
     }
   },
@@ -22629,6 +23259,27 @@
       "contentChecked": true
     }
   },
+  "我們九點上課": {
+    "file": "grammar-studio/v1/33d9fe9f92d0.mp3",
+    "sha256": "33d9fe9f92d089f4a8fad26e6f92b05e885db9be08894e77b8903537c65beb9b",
+    "duration": 2.277,
+    "spoken": "我們九點上課。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -1.7,
+      "transcript": "我們九點上課。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.124,
+      "voicedPace": 2.97,
+      "contentChecked": true
+    }
+  },
   "我們什麼時候考試我還沒準備怎麼辦我們下個禮拜才考你還有時間準備": {
     "file": "grammar-studio/v1/8a288e916f84.mp3",
     "sha256": "8a288e916f845f6c2be3cd29071e55bb0566bb82c3b130b25d7c05fccdbf087a",
@@ -22736,6 +23387,28 @@
       "endingRatio": 0.124,
       "voicedPace": 3.87,
       "contentChecked": true
+    }
+  },
+  "我們六點吃晚飯": {
+    "file": "grammar-studio/v1/2b5f4df31091.mp3",
+    "sha256": "2b5f4df31091be7b23ed0e6350933d2971d455a4c4c41178296cd6ec9761547b",
+    "duration": 2.352,
+    "spoken": "我們六點吃晚 飯。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.3",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.1,
+      "truePeakDbfs": -1.8,
+      "transcript": "我們六點吃晚餐。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.229,
+      "voicedPace": 3.27,
+      "contentChecked": true,
+      "asrReview": "The clip says 晚飯: Qwen3-ASR 1.7B hears 晚飯 and the MMS aligner matches fan (can is far worse); the 0.6B model writes 晚餐."
     }
   },
   "我們再等等看吧": {
@@ -23337,6 +24010,27 @@
       "contentChecked": true
     }
   },
+  "我們是中學同學": {
+    "file": "grammar-studio/v1/2cf125f57e56.mp3",
+    "sha256": "2cf125f57e56cb472c50503cb9199bade1481739d6f0544ad1cbf195dba02724",
+    "duration": 2.138,
+    "spoken": "我們是中學同學。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -3.3,
+      "transcript": "我们是中学同學。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.28,
+      "voicedPace": 3.65,
+      "contentChecked": true
+    }
+  },
   "我們是兩年以前在日本認識的": {
     "file": "grammar-studio/v1/cd7bf3986e20.mp3",
     "sha256": "cd7bf3986e203b9c0aa1d1c3cd20e1b11ef36a3c7c872c1a496efb35bf59e111",
@@ -23692,6 +24386,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.219,
       "voicedPace": 3.75,
+      "contentChecked": true
+    }
+  },
+  "我公公跟婆婆住在台南": {
+    "file": "grammar-studio/v1/b0166a89378b.mp3",
+    "sha256": "b0166a89378bfd1c7091d127dbd63b5c067930252469d0d58d2b8d8625e70151",
+    "duration": 2.534,
+    "spoken": "我公公跟婆婆住在台南。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -2.3,
+      "transcript": "我公公跟婆婆住在台南。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.367,
+      "voicedPace": 4.46,
       "contentChecked": true
     }
   },
@@ -24175,6 +24890,27 @@
       "contentChecked": true
     }
   },
+  "我哥哥有一百八十公分高": {
+    "file": "grammar-studio/v1/81b509a4d87c.mp3",
+    "sha256": "81b509a4d87c0c63c2458698034038569da468513357ae113cfd56cee637bf90",
+    "duration": 2.759,
+    "spoken": "我哥哥有一百八十公分高。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -1.8,
+      "transcript": "我哥哥有一百八十公分高。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.149,
+      "voicedPace": 4.66,
+      "contentChecked": true
+    }
+  },
   "我哥哥開朗活潑高大英俊難怪有很多女生追求他": {
     "file": "grammar-studio/v1/6303da92db32.mp3",
     "sha256": "eb6184e8863cbbff39ded757dc2e189da4a97361d589b41da0bef9a47dea3f4a",
@@ -24377,6 +25113,27 @@
       "contentChecked": true
     }
   },
+  "我喜歡藍的不喜歡紅的": {
+    "file": "grammar-studio/v1/90c7967e7fe7.mp3",
+    "sha256": "90c7967e7fe7b45dd9a3bccca8213b67ebdd60fb9de9ae899248cdf8689d2d6f",
+    "duration": 4.07,
+    "spoken": "我喜歡藍的，不喜歡紅的。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -1.9,
+      "transcript": "我喜欢蓝的，不喜欢红的。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.149,
+      "voicedPace": 3.09,
+      "contentChecked": true
+    }
+  },
   "我喜歡藝術活動運動嘛我不太感興趣": {
     "file": "grammar-studio/v1/fd342582307f.mp3",
     "sha256": "fd342582307faf9f41666c9ab41f5aa259f24a2452061f24bb043420d2caee9b",
@@ -24482,6 +25239,27 @@
       "contentChecked": true
     }
   },
+  "我喝水他喝茶": {
+    "file": "grammar-studio/v1/fb1f62b1a842.mp3",
+    "sha256": "fb1f62b1a842e622551c36628e2e22a24d2bf4a3ea3d916a6c4d28f653c88b7d",
+    "duration": 3.132,
+    "spoken": "我喝水，他喝茶。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.5,
+      "transcript": "我喝水，他喝茶。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.098,
+      "voicedPace": 2.65,
+      "contentChecked": true
+    }
+  },
   "我回宿舍以前要去買杯咖啡": {
     "file": "grammar-studio/v1/5dd8006937f4.mp3",
     "sha256": "5dd8006937f49238a7b0a90b43a797cdbb7e4efe484cf66d5fd08a53266cf449",
@@ -24584,6 +25362,27 @@
       "truePeakDbfs": -1.8
     }
   },
+  "我在日本住過一段時間": {
+    "file": "grammar-studio/v1/c81d68796cb5.mp3",
+    "sha256": "c81d68796cb5eb1afb67237f0c2bb04fc2408cd67db54785a33e61438c9dc39e",
+    "duration": 2.654,
+    "spoken": "我在日本住過一段時間。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.2,
+      "transcript": "我在日本住過一段時間。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.094,
+      "voicedPace": 4.2,
+      "contentChecked": true
+    }
+  },
   "我在樓下叫了弟弟好幾次他才從樓上慢慢地走下來": {
     "file": "grammar-studio/v1/18dcf3f20540.mp3",
     "sha256": "18dcf3f2054071dda0512e7b75c042e28a23807d204e16c9cf39fe181c0775b3",
@@ -24679,6 +25478,27 @@
     "quality": {
       "integratedLufs": -12,
       "truePeakDbfs": -2.4
+    }
+  },
+  "我外公跟外婆都很喜歡喝茶": {
+    "file": "grammar-studio/v1/f693518684cb.mp3",
+    "sha256": "f693518684cb57e5f092f40b775728c7b159fd9a8f7b61944a5e5ce979496615",
+    "duration": 3.166,
+    "spoken": "我外公跟外婆都很喜歡喝茶。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.6,
+      "transcript": "我外公跟外婆都很喜欢喝茶。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.074,
+      "voicedPace": 4.11,
+      "contentChecked": true
     }
   },
   "我太晚起床沒趕上火車": {
@@ -25217,6 +26037,27 @@
       "contentChecked": true
     }
   },
+  "我家離學校只有五百公尺": {
+    "file": "grammar-studio/v1/7427a4f3123c.mp3",
+    "sha256": "7427a4f3123cc6d8898f141e27d189dfb4ddd7dcc10116dc1225ded72923cbcf",
+    "duration": 3.146,
+    "spoken": "我家離學校只有五百公尺。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.7,
+      "truePeakDbfs": -2.4,
+      "transcript": "我家离学校只有五百公尺。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.362,
+      "voicedPace": 3.87,
+      "contentChecked": true
+    }
+  },
   "我家離捷運站很近走三分鐘就到了": {
     "file": "grammar-studio/v1/3ebea54ef505.mp3",
     "sha256": "3ebea54ef5051369354d853e3d206ee772a05967fbf3859d42e49531935232b5",
@@ -25306,6 +26147,27 @@
       "voicedPace": 3.09,
       "contentChecked": true,
       "asrReview": "Owner listened on the Book 2 review page (Check first) and approved all, 2026-11-17: recognizer slip (垃圾 lèsè, boss, 網路/網絡, names, digits)."
+    }
+  },
+  "我屬蛇你屬什麼": {
+    "file": "grammar-studio/v1/95877fde1bd2.mp3",
+    "sha256": "95877fde1bd2470980a0f200b5d040edb3a1602a6131ba7838070c3723007c2b",
+    "duration": 2.91,
+    "spoken": "我屬蛇，你屬什麼？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.3,
+      "truePeakDbfs": -1,
+      "transcript": "我属蛇，你属什么？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.313,
+      "voicedPace": 3.37,
+      "contentChecked": true
     }
   },
   "我差點兒忘了今天要考試還好你告訴我要不然這門課我一定會被當": {
@@ -26159,6 +27021,27 @@
       "contentChecked": true
     }
   },
+  "我想買一支新手機": {
+    "file": "grammar-studio/v1/93fe90ae2a70.mp3",
+    "sha256": "93fe90ae2a700b05fdc8cff20228b523400031cafb4c5e8f0735b39e2ba2142f",
+    "duration": 3.072,
+    "spoken": "我想買一支新手機。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -2.1,
+      "transcript": "我想买一只新手机。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.115,
+      "voicedPace": 2.9,
+      "contentChecked": true
+    }
+  },
   "我想買這種蛋糕": {
     "file": "grammar-studio/v1/767b1fe119eb.mp3",
     "sha256": "767b1fe119ebd9c6583e6cece30e5cd9d3435ad65e364468ff91a1ebb98ecb27",
@@ -26219,6 +27102,48 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.146,
       "voicedPace": 2.69,
+      "contentChecked": true
+    }
+  },
+  "我愛我的家人": {
+    "file": "grammar-studio/v1/150e629f2b00.mp3",
+    "sha256": "150e629f2b007370fa5c94bfceeff0abdc6bd1c644162fe23839cac9815d8f18",
+    "duration": 1.978,
+    "spoken": "我愛我的家人。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.1,
+      "truePeakDbfs": -2.7,
+      "transcript": "我爱我的家人。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.16,
+      "voicedPace": 3.45,
+      "contentChecked": true
+    }
+  },
+  "我房間的電燈壞了": {
+    "file": "grammar-studio/v1/d917a2359f58.mp3",
+    "sha256": "d917a2359f583381609178c790efe02724e38201215d8d6c9e57fe4b40b6a647",
+    "duration": 1.972,
+    "spoken": "我房間的電燈壞了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -2.8,
+      "transcript": "我房间的電燈壞了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.169,
+      "voicedPace": 4.55,
       "contentChecked": true
     }
   },
@@ -27034,6 +27959,27 @@
       "contentChecked": true
     }
   },
+  "我是學生": {
+    "file": "grammar-studio/v1/fd20dc2ff147.mp3",
+    "sha256": "fd20dc2ff14794ce2f19fc982618fad7f9af785e7cd439ce21dacbf2cfdd9d08",
+    "duration": 1.709,
+    "spoken": "我是學生。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -11.6,
+      "truePeakDbfs": -1,
+      "transcript": "我是學生。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.159,
+      "voicedPace": 2.63,
+      "contentChecked": true
+    }
+  },
   "我是從學校來的": {
     "file": "grammar-studio/v1/0fd89c8224a1.mp3",
     "sha256": "0fd89c8224a11d2fe506bb9e91fca1b463d0628b195c03a5f19e2b2b7c6ffa02",
@@ -27224,6 +28170,48 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.131,
       "voicedPace": 3.76,
+      "contentChecked": true
+    }
+  },
+  "我有一輛新腳踏車": {
+    "file": "grammar-studio/v1/fd0f26ed3e3a.mp3",
+    "sha256": "fd0f26ed3e3abd6780f3edf69c070fabce09191a82817e3b3c4bcf2469ae1cac",
+    "duration": 2.81,
+    "spoken": "我有一輛新腳踏車。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -1.1,
+      "transcript": "我有一輛新腳踏車。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.138,
+      "voicedPace": 3.17,
+      "contentChecked": true
+    }
+  },
+  "我有一顆牙很痛": {
+    "file": "grammar-studio/v1/7d724bdc53d4.mp3",
+    "sha256": "7d724bdc53d4b21b75c35a04f693b761f30335ebfb794de97bb6414b296c3897",
+    "duration": 1.817,
+    "spoken": "我有一顆牙很痛。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.1,
+      "truePeakDbfs": -2.2,
+      "transcript": "我有一颗牙，很痛。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.185,
+      "voicedPace": 4.43,
       "contentChecked": true
     }
   },
@@ -28164,26 +29152,45 @@
       "contentChecked": true
     }
   },
-  "我的房間不太大": {
-    "file": "grammar-studio/v1/efdd37b972af.mp3",
-    "sha256": "efdd37b972afa1d15b71b89e8fe3eb2987c1f223bb6f62309c320f896b10a041",
-    "duration": 2.106,
-    "spoken": "我的房間不太大。",
-    "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit",
-    "voice": "Vivian",
-    "instruct": "用台灣國語的口音朗讀，像台灣的華語老師在課堂上清楚地示範，語氣溫和自然，語速適中，不要捲舌音太重。 面向初學者，語速稍慢，像老師耐心示範完整的句子。在詞組和標點之間自然停頓，保持連貫、溫暖的語氣。不要趕著說，不要逐字念，也不要拖長字音。只朗讀提供的文字，不增添、不省略任何字詞。",
-    "seed": 43,
-    "approved": "owner 2026-11-01 (Book 1 gaps: voice OK'd in chat; cut-off and dragging takes redone; 48 kbps delivery as asked)",
-    "mastering": "acompressor=mode=upward:threshold=0.4:ratio=4:attack=5:release=100,volume=1.78,alimiter=limit=0.66:level=0:latency=1",
+  "我的嘴巴很痛不想吃東西": {
+    "file": "grammar-studio/v1/41d07e3a6aba.mp3",
+    "sha256": "41d07e3a6abacd2f3459933ffa10f74aacb36e004bf7162b4191ae115af3d475",
+    "duration": 3.405,
+    "spoken": "我的嘴巴很痛，不想吃東西。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
     "deliveryBitrate": "48k",
-    "masterSha256": "6a9d298377b21e09ee831490a41072752c16d65006a161fde3a17c9f38e0e068",
     "quality": {
-      "integratedLufs": -12.8,
-      "truePeakDbfs": -3.6,
+      "integratedLufs": -15.9,
+      "truePeakDbfs": -1.3,
+      "transcript": "我的嘴巴很痛，不想吃东西。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.324,
+      "voicedPace": 4.44,
+      "contentChecked": true
+    }
+  },
+  "我的房間不太大": {
+    "file": "grammar-studio/v1/a34016dbf12f.mp3",
+    "sha256": "a34016dbf12f752958d4ed34eb0a3c580dbabddffa4c36ffdb5bb65b31331d15",
+    "duration": 2.027,
+    "spoken": "我的房間不太大。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.8,
+      "truePeakDbfs": -3.2,
       "transcript": "我的房间不太大。",
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
-      "endingRatio": 0.266,
-      "voicedPace": 3.65,
+      "endingRatio": 0.078,
+      "voicedPace": 3.98,
       "contentChecked": true
     }
   },
@@ -28312,6 +29319,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.066,
       "voicedPace": 3.53,
+      "contentChecked": true
+    }
+  },
+  "我的腳踏車是藍色的": {
+    "file": "grammar-studio/v1/143ef435ca28.mp3",
+    "sha256": "143ef435ca28f05517199199474c0ea8efbefd7524fd200c18747b322b26efe9",
+    "duration": 3.186,
+    "spoken": "我的腳踏車是藍色的。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -2.1,
+      "transcript": "我的腳踏車是藍色的。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.206,
+      "voicedPace": 3.19,
       "contentChecked": true
     }
   },
@@ -28729,6 +29757,48 @@
       "contentChecked": true
     }
   },
+  "我祖母很會做菜": {
+    "file": "grammar-studio/v1/158f7169cc76.mp3",
+    "sha256": "158f7169cc760c5e8cb786fc0810ce54e62ddba36ee8f9dc0aa7551fc7bea2a4",
+    "duration": 1.679,
+    "spoken": "我祖母很會做菜。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.87",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.1,
+      "transcript": "我祖母很会做菜。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.074,
+      "voicedPace": 4.93,
+      "contentChecked": true
+    }
+  },
+  "我祖父今年八十歲了": {
+    "file": "grammar-studio/v1/be4c29b30587.mp3",
+    "sha256": "be4c29b30587bf4c5dbab37ac984757fc57cc50b12919056c5f7cadcace39e83",
+    "duration": 2.138,
+    "spoken": "我祖父今年八十歲了。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.87",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -2,
+      "transcript": "我祖父今年八十歲了。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.113,
+      "voicedPace": 4.74,
+      "contentChecked": true
+    }
+  },
   "我等了一個小時一班公車都沒來": {
     "file": "grammar-studio/v1/97ff62f22f8b.mp3",
     "sha256": "97ff62f22f8b589c0f59ed161c557d73c50dc39d3e732dbdd77fe0fed72f2969",
@@ -28970,6 +30040,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.195,
       "voicedPace": 3.01,
+      "contentChecked": true
+    }
+  },
+  "我要寄一封信": {
+    "file": "grammar-studio/v1/dced52bc8d4d.mp3",
+    "sha256": "dced52bc8d4dffd14dbac5f5b9386efe755737cda4b5c4d987fa291d16e404e1",
+    "duration": 2.158,
+    "spoken": "我要寄一封信。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -1.8,
+      "transcript": "我要寄一封信。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.253,
+      "voicedPace": 3.09,
       "contentChecked": true
     }
   },
@@ -29811,6 +30902,27 @@
       "contentChecked": true
     }
   },
+  "我跟日本朋友做語言交換": {
+    "file": "grammar-studio/v1/f0a78de82e3e.mp3",
+    "sha256": "f0a78de82e3e20d41a478d644d7ee980e7ee0484be8190a92fd8b7dc4c093719",
+    "duration": 2.944,
+    "spoken": "我跟日本朋友做語言交換。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.1,
+      "truePeakDbfs": -3.2,
+      "transcript": "我跟日本朋友做語言交換。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.249,
+      "voicedPace": 4.14,
+      "contentChecked": true
+    }
+  },
   "我跟莫以凡的中文老師是同一位": {
     "file": "grammar-studio/v1/7aecb72f451c.mp3",
     "sha256": "7aecb72f451c51a573c315c140e323002583c02acb898728938c2ec73c2a3034",
@@ -30384,6 +31496,27 @@
       "truePeakDbfs": -2.2
     }
   },
+  "搭台灣高鐵到高雄很快": {
+    "file": "grammar-studio/v1/8242943c943e.mp3",
+    "sha256": "8242943c943ea81c923bec8033ae48274737ad7cf9f2e98ad5c96eac145e0dd2",
+    "duration": 2.799,
+    "spoken": "搭台灣高鐵到高雄很快。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.6,
+      "truePeakDbfs": -2.6,
+      "transcript": "搭台灣高鐵到高雄很快。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.122,
+      "voicedPace": 3.97,
+      "contentChecked": true
+    }
+  },
   "搭太魯閣號去花蓮不但很快還很舒服": {
     "file": "grammar-studio/v1/226bd7f1ea73.mp3",
     "sha256": "226bd7f1ea7366a4e3a2c5dd7daeca3e2fa34598bb1ef67f0e9b9cedb0b13c97",
@@ -30604,6 +31737,27 @@
       "voicedPace": 3.42,
       "contentChecked": true,
       "asrReview": "Owner listened on the Book 2 review page (Check first) and approved all, 2026-11-17: recognizer slip (垃圾 lèsè, boss, 網路/網絡, names, digits)."
+    }
+  },
+  "新同學請自我介紹": {
+    "file": "grammar-studio/v1/aeee6a44da5e.mp3",
+    "sha256": "aeee6a44da5ea37054e29ab72f7b6cd110306d6b53957e33223b056fe787b3f8",
+    "duration": 4.106,
+    "spoken": "新同學，請自我介紹。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.4,
+      "truePeakDbfs": -3.1,
+      "transcript": "新同學，請自我介紹。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.072,
+      "voicedPace": 2.5,
+      "contentChecked": true
     }
   },
   "新年到高雄的高鐵票都讓人買光了一張都不剩": {
@@ -31127,6 +32281,27 @@
       "contentChecked": true
     }
   },
+  "明年我想去日本玩": {
+    "file": "grammar-studio/v1/007e8772949b.mp3",
+    "sha256": "007e8772949bc857b3e139a2ca032b4471e57df4ac2881432c49f96d8d663e4a",
+    "duration": 2.695,
+    "spoken": "明年我想去日本玩。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -11.9,
+      "truePeakDbfs": -1.7,
+      "transcript": "明年我想去日本玩。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.095,
+      "voicedPace": 3.2,
+      "contentChecked": true
+    }
+  },
   "星期天不用上班公司連一個人都沒有": {
     "file": "grammar-studio/v1/d56429238227.mp3",
     "sha256": "d5642923822774aa7d4a0853d74b8fff186656109b5c23366a83b198841d0085",
@@ -31166,6 +32341,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.077,
       "voicedPace": 3.31,
+      "contentChecked": true
+    }
+  },
+  "春天有很多漂亮的花": {
+    "file": "grammar-studio/v1/192b899dab89.mp3",
+    "sha256": "192b899dab89bcb4747d1062b62f5d2535f8dd6dcbe25b4dde4f508f387dcde9",
+    "duration": 2.979,
+    "spoken": "春天有很多漂亮的花。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.3,
+      "truePeakDbfs": -1.4,
+      "transcript": "春天有很多漂亮的花。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.132,
+      "voicedPace": 3.24,
       "contentChecked": true
     }
   },
@@ -32993,6 +34189,27 @@
       "contentChecked": true
     }
   },
+  "桌子上有一堆書": {
+    "file": "grammar-studio/v1/24e4834252c9.mp3",
+    "sha256": "24e4834252c94fd115480ea69861a03e6c8c2171076443aac2a35b1e0eb63d88",
+    "duration": 1.905,
+    "spoken": "桌子上有一堆書。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -1.1,
+      "transcript": "桌子上有一堆書。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.083,
+      "voicedPace": 4.12,
+      "contentChecked": true
+    }
+  },
   "桌子上面有很多東西": {
     "file": "grammar-studio/v1/698376237347.mp3",
     "sha256": "c632ffe9bfa426a3a32e1eebe14e5471f90940e4d638550ceacddc4cd83a8ed1",
@@ -33240,6 +34457,27 @@
     "quality": {
       "integratedLufs": -12.5,
       "truePeakDbfs": -1.9
+    }
+  },
+  "沒問題明天見": {
+    "file": "grammar-studio/v1/267a5373bbef.mp3",
+    "sha256": "267a5373bbef8fc556657d76dd02eb219f96225c16b0d3f86345928797f81bc1",
+    "duration": 3.098,
+    "spoken": "沒問題，明天見！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -2.4,
+      "transcript": "沒問題，明天見。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.158,
+      "voicedPace": 2.65,
+      "contentChecked": true
     }
   },
   "沒幾個只有兩個": {
@@ -34585,6 +35823,27 @@
       "contentChecked": true
     }
   },
+  "牆上的日曆是去年的": {
+    "file": "grammar-studio/v1/717bd9abd417.mp3",
+    "sha256": "717bd9abd417c20532ebf75c5d8b2242bcfe9982239c2ad59c7fde7cb66a87c0",
+    "duration": 2.125,
+    "spoken": "牆上的日曆是去年的。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.87",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.2,
+      "truePeakDbfs": -1.6,
+      "transcript": "牆上的日曆是去年的。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.212,
+      "voicedPace": 4.64,
+      "contentChecked": true
+    }
+  },
   "牛肉餃子比豬肉餃子貴三塊錢": {
     "file": "grammar-studio/v1/57e9c8cc8900.mp3",
     "sha256": "57e9c8cc8900afd614843bf0ca2ac0cb507c51ae6671cc09594f8abe05c62559",
@@ -35676,6 +36935,27 @@
       "contentChecked": true
     }
   },
+  "盤子裡有很多水果": {
+    "file": "grammar-studio/v1/4b524f8d36d2.mp3",
+    "sha256": "4b524f8d36d293ce83a1fcd207bb4d5ef519b0c23346b14f87fe45d7613966f8",
+    "duration": 2.244,
+    "spoken": "盤子裡有很多水果。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -2,
+      "transcript": "盤子裡有很多水果。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.227,
+      "voicedPace": 4,
+      "contentChecked": true
+    }
+  },
   "看中文電影對學中文有幫助": {
     "file": "grammar-studio/v1/1701a6b3b871.mp3",
     "sha256": "1701a6b3b87166efb087d8fe4c59542b22a3a5f0642410e85222c1c2a6f0fa5e",
@@ -35811,6 +37091,27 @@
     "quality": {
       "integratedLufs": -12.5,
       "truePeakDbfs": -2
+    }
+  },
+  "祝你新的一年事事如意": {
+    "file": "grammar-studio/v1/6850218c39f4.mp3",
+    "sha256": "6850218c39f4b3b0234364bd7621305358e147ff6091e0441252bc502a23d158",
+    "duration": 2.474,
+    "spoken": "祝你新的一年事事如意！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.1,
+      "truePeakDbfs": -1.4,
+      "transcript": "祝你新的一年事事如意。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.166,
+      "voicedPace": 4.42,
+      "contentChecked": true
     }
   },
   "萬一發生意外買保險就不必擔心": {
@@ -36407,6 +37708,48 @@
       "contentChecked": true
     }
   },
+  "老師再見明天見": {
+    "file": "grammar-studio/v1/534b3bb2f83f.mp3",
+    "sha256": "534b3bb2f83fb06632512207df4926ea2ba352b75465eeb32d4560c8c6ba8c79",
+    "duration": 3.389,
+    "spoken": "老師再見，明天見！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -1.5,
+      "transcript": "老師，再見，明天見。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.142,
+      "voicedPace": 2.82,
+      "contentChecked": true
+    }
+  },
+  "老師午安": {
+    "file": "grammar-studio/v1/04871bb8ada6.mp3",
+    "sha256": "04871bb8ada62cb29e622b168cf4bca6d7ba3b6299c8c5261b8bff975fa06ccf",
+    "duration": 2.74,
+    "spoken": "老師，午安！",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.1,
+      "truePeakDbfs": -1.7,
+      "transcript": "老师，午安。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.113,
+      "voicedPace": 2.17,
+      "contentChecked": true
+    }
+  },
   "老師可以從考試的成績中知道學生學得怎麼樣": {
     "file": "grammar-studio/v1/3c856273b3e6.mp3",
     "sha256": "3c856273b3e619fdb3be8718965bb9009a88b9c097e619fe47074c8bedac0dd9",
@@ -36797,6 +38140,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.375,
       "voicedPace": 4.33,
+      "contentChecked": true
+    }
+  },
+  "聽眾都很喜歡他的歌": {
+    "file": "grammar-studio/v1/d75f78797526.mp3",
+    "sha256": "d75f78797526f41687105984b05c423f2881abd320e3e83464cf8d8aa7955b1e",
+    "duration": 2.324,
+    "spoken": "聽眾都很喜歡他的歌。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -2.3,
+      "transcript": "聽眾都很喜歡他的歌。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.39,
+      "voicedPace": 4.41,
       "contentChecked": true
     }
   },
@@ -37754,6 +39118,27 @@
       "contentChecked": true
     }
   },
+  "菲律賓在台灣的南邊": {
+    "file": "grammar-studio/v1/3cad1339bbcd.mp3",
+    "sha256": "3cad1339bbcd8f6434de613d2df563bff1267564f16e3e854b8075562cb19c17",
+    "duration": 2.416,
+    "spoken": "菲律賓在台灣的南邊。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -1.2,
+      "transcript": "菲律賓在台灣的南邊。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.219,
+      "voicedPace": 4.09,
+      "contentChecked": true
+    }
+  },
   "董事長親自出席頒獎典禮": {
     "file": "grammar-studio/v1/4b426f8f64d2.mp3",
     "sha256": "92cf87b00002b4b5dc6a203f288afd3a3b3ae3c88cadf8bd9fee5f8d32e6a60d",
@@ -38463,6 +39848,27 @@
       "contentChecked": true
     }
   },
+  "請問你的姓名是什麼": {
+    "file": "grammar-studio/v1/9235c46d83be.mp3",
+    "sha256": "9235c46d83bea6737455eee9651758358e428e83a7a2876aa5008112b7e4d71c",
+    "duration": 3.189,
+    "spoken": "請問你的姓名是什麼？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.4,
+      "truePeakDbfs": -2.4,
+      "transcript": "請問你的姓名是什麼？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.093,
+      "voicedPace": 3,
+      "contentChecked": true
+    }
+  },
   "請問從這裡走到台北去要多久不太遠大概十分鐘就走到了": {
     "file": "grammar-studio/v1/e60072b1f2f5.mp3",
     "sha256": "e60072b1f2f57b1b12fc1ca2a3129873053a72574b7d8d755b54bc78df8e6337",
@@ -38564,6 +39970,27 @@
       "transcript": "請把你的地址寫下來。",
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.29,
+      "voicedPace": 4.02,
+      "contentChecked": true
+    }
+  },
+  "請給我一份報紙": {
+    "file": "grammar-studio/v1/dca02d8c0ff7.mp3",
+    "sha256": "dca02d8c0ff7a67c70c903be5e29eb71fbcd2b90adab45b37aec57bb4a39a5c2",
+    "duration": 1.971,
+    "spoken": "請給我一份報紙。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -2.1,
+      "transcript": "请给我一份报纸。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.073,
       "voicedPace": 4.02,
       "contentChecked": true
     }
@@ -38704,6 +40131,27 @@
     "quality": {
       "integratedLufs": -12.3,
       "truePeakDbfs": -2.7
+    }
+  },
+  "買了東西別忘了拿發票": {
+    "file": "grammar-studio/v1/b2805f4f084a.mp3",
+    "sha256": "b2805f4f084ae3ccd4a96f39cfdc08838fa4de8bc649a65bde46f57a78d089f0",
+    "duration": 2.583,
+    "spoken": "買了東西，別忘了拿發票。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -2.3,
+      "transcript": "买了东西，别忘了拿发票。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.144,
+      "voicedPace": 4.81,
+      "contentChecked": true
     }
   },
   "買床時試躺看看舒不舒服": {
@@ -38874,6 +40322,27 @@
     "quality": {
       "integratedLufs": -12.4,
       "truePeakDbfs": -2.2
+    }
+  },
+  "超商很了解客人的需求": {
+    "file": "grammar-studio/v1/322f8a785fcc.mp3",
+    "sha256": "322f8a785fcc16df260fea77397318e30c7b95211130ccc564de462dcffea03a",
+    "duration": 2.556,
+    "spoken": "超商很了解客人的需求。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.7,
+      "truePeakDbfs": -2,
+      "transcript": "超商很了解客人的需求。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.136,
+      "voicedPace": 4.31,
+      "contentChecked": true
     }
   },
   "超商提供飲料試喝看看新口味": {
@@ -39295,6 +40764,27 @@
       "contentChecked": true
     }
   },
+  "這一課的重點是什麼": {
+    "file": "grammar-studio/v1/f26c2869c6d7.mp3",
+    "sha256": "f26c2869c6d74e9b0097c894820564b24509298cb78d96a0acbedf23af424f6e",
+    "duration": 2.063,
+    "spoken": "這一課的重點是什麼？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -1.6,
+      "transcript": "這一刻的重點是什麼？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.244,
+      "voicedPace": 4.95,
+      "contentChecked": true
+    }
+  },
   "這三件衣服很漂亮": {
     "file": "grammar-studio/v1/12ac0ff68d27.mp3",
     "sha256": "12ac0ff68d27dfc0538e914cf634b704aa303883f666e76f83e734beb1b8b82b",
@@ -39419,6 +40909,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.127,
       "voicedPace": 4.04,
+      "contentChecked": true
+    }
+  },
+  "這些書是給兒童看的": {
+    "file": "grammar-studio/v1/c451f64bca30.mp3",
+    "sha256": "c451f64bca305d7a9ad4a934a8216f9e718d42b8add114e14aed1d5636feec02",
+    "duration": 2.23,
+    "spoken": "這些書是給兒童看的。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.9,
+      "transcript": "這些書是給兒童看的。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.07,
+      "voicedPace": 4.37,
       "contentChecked": true
     }
   },
@@ -39769,6 +41280,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.116,
       "voicedPace": 4.27,
+      "contentChecked": true
+    }
+  },
+  "這位房東對房客很好": {
+    "file": "grammar-studio/v1/2962cda0aa08.mp3",
+    "sha256": "2962cda0aa089e1167dfcdd5c0fbfad189aae00328c8266c84ee0894970a53c5",
+    "duration": 2.246,
+    "spoken": "這位房東對房客很好。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.87",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.9,
+      "truePeakDbfs": -1.6,
+      "transcript": "这位房东对房客很好。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.106,
+      "voicedPace": 4.46,
       "contentChecked": true
     }
   },
@@ -40376,6 +41908,27 @@
       "truePeakDbfs": -1.9
     }
   },
+  "這個瓶子很好看": {
+    "file": "grammar-studio/v1/12466e04ae60.mp3",
+    "sha256": "12466e04ae60507df7bae28639563c08cbbb102b5dd4d2cad1eae65cf22170ec",
+    "duration": 2.261,
+    "spoken": "這個瓶子很好看。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -2.9,
+      "transcript": "這個瓶子很好看。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.199,
+      "voicedPace": 3.68,
+      "contentChecked": true
+    }
+  },
   "這個皮包很便宜我沒花多少錢": {
     "file": "grammar-studio/v1/c9f5213bc897.mp3",
     "sha256": "c9f5213bc897b51e16f7da936c4b2c6d29e126a80d888bcad41183f1b7fa1567",
@@ -40474,6 +42027,28 @@
     "quality": {
       "integratedLufs": -12.3,
       "truePeakDbfs": -1.7
+    }
+  },
+  "這個綠色的杯子多少錢": {
+    "file": "grammar-studio/v1/184136b708c0.mp3",
+    "sha256": "184136b708c0d529e41de7752f875a309c8a860484c41c71895208dd2629f52f",
+    "duration": 3.388,
+    "spoken": "這個綠色的杯子多少錢？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.3",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13,
+      "truePeakDbfs": -2.1,
+      "transcript": "這個綠色的杯子多錢？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.071,
+      "voicedPace": 3.25,
+      "contentChecked": true,
+      "asrReview": "The clip says 多少錢: Qwen3-ASR 1.7B hears 多少錢 and the MMS aligner finds shao (0.99); the 0.6B model drops 少."
     }
   },
   "這個舞好難我學了兩天還是學不會": {
@@ -41531,6 +43106,27 @@
       "contentChecked": true
     }
   },
+  "這是他最有名的作品": {
+    "file": "grammar-studio/v1/b551146c86b4.mp3",
+    "sha256": "b551146c86b4e7e9a207004e7169b561fa9c930e2cd88d8d753a4f36b4854bd3",
+    "duration": 2.005,
+    "spoken": "這是他最有名的作品。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.87",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.2,
+      "truePeakDbfs": -1.1,
+      "transcript": "这是他最有名的作品。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.247,
+      "voicedPace": 5.29,
+      "contentChecked": true
+    }
+  },
   "這是公車不是公車你看錯了": {
     "file": "grammar-studio/v1/ead878ff96fe.mp3",
     "sha256": "ead878ff96feaadefc44958cdabc28f630ff195f90fc46f8fc10f94703140caf",
@@ -41587,6 +43183,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.083,
       "voicedPace": 4.03,
+      "contentChecked": true
+    }
+  },
+  "這本小說的作者很有名": {
+    "file": "grammar-studio/v1/566eef3f17d4.mp3",
+    "sha256": "566eef3f17d4f92aca12dfc4f65f6b6694fc10f564a966dd7ae8b3918fbf7c51",
+    "duration": 2.346,
+    "spoken": "這本小說的作者很有名。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.87",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -14.3,
+      "truePeakDbfs": -2,
+      "transcript": "這本小說的作者很有名。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.096,
+      "voicedPace": 4.63,
       "contentChecked": true
     }
   },
@@ -41967,6 +43584,27 @@
     "quality": {
       "integratedLufs": -13.3,
       "truePeakDbfs": -2.1
+    }
+  },
+  "這種水果一斤多少錢": {
+    "file": "grammar-studio/v1/26f4d9452f2d.mp3",
+    "sha256": "26f4d9452f2ddf185a4da31d5025b0ae461e36135132e33fd3c4d3a4db2abfd6",
+    "duration": 3.393,
+    "spoken": "這種水果一斤多少錢？",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.9,
+      "transcript": "這種水果一斤多少錢？",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.112,
+      "voicedPace": 2.85,
+      "contentChecked": true
     }
   },
   "這種水果很酸我不喜歡吃": {
@@ -42498,6 +44136,48 @@
       "truePeakDbfs": -2.2
     }
   },
+  "這隻小狗的毛很長": {
+    "file": "grammar-studio/v1/c4130123790b.mp3",
+    "sha256": "c4130123790b86d61896371d7a8d2ed88edeaa7df66f4b928ab0e214aef45f1c",
+    "duration": 1.951,
+    "spoken": "這隻小狗的毛很長。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.87",
+    "voice": "zh_en_female_1@0.87",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -2.1,
+      "transcript": "这只小狗的毛很长。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.276,
+      "voicedPace": 4.55,
+      "contentChecked": true
+    }
+  },
+  "這隻猴子很聰明": {
+    "file": "grammar-studio/v1/b4b4975c4552.mp3",
+    "sha256": "b4b4975c455245f4ba360fe3ef60de9375b396e80a3e154e0646c0b68d2e44ce",
+    "duration": 2.15,
+    "spoken": "這隻猴子很聰明。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.2,
+      "truePeakDbfs": -1.9,
+      "transcript": "這只猴子很聰明。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.081,
+      "voicedPace": 3.61,
+      "contentChecked": true
+    }
+  },
   "這雙球鞋的設計很特別在百貨公司的專櫃才買得到": {
     "file": "grammar-studio/v1/5811c613e95f.mp3",
     "sha256": "c728701e518271cfed5ec70df9b54f9195381914b56ac23ccf4ec6d2cd311d9f",
@@ -42530,6 +44210,27 @@
       "truePeakDbfs": -2.5
     }
   },
+  "這雙鞋現在僅賣三百元": {
+    "file": "grammar-studio/v1/4b220e64e733.mp3",
+    "sha256": "4b220e64e733f6ed4425f2a8d8d7d9d1f51c71e38877fa7c16b04b5466f01b13",
+    "duration": 2.592,
+    "spoken": "這雙鞋現在僅賣三百元。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.6,
+      "truePeakDbfs": -2.2,
+      "transcript": "這雙鞋現在僅賣三百元。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.313,
+      "voicedPace": 4.2,
+      "contentChecked": true
+    }
+  },
   "這雙鞋貴得不得了": {
     "file": "grammar-studio/v1/bab61701543b.mp3",
     "sha256": "bab61701543b678b4b747e52b5636bf6446a050e61ccd98eab802f33ee003b68",
@@ -42548,6 +44249,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.179,
       "voicedPace": 4.35,
+      "contentChecked": true
+    }
+  },
+  "這顆檸檬很酸": {
+    "file": "grammar-studio/v1/8fcd72f41b07.mp3",
+    "sha256": "8fcd72f41b07a4957e04ce3de7dbace571cd73e51a541f982226e7729fe2db3b",
+    "duration": 1.591,
+    "spoken": "這顆檸檬很酸。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.91",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 1,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.4,
+      "truePeakDbfs": -1,
+      "transcript": "這棵檸檬很酸。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.109,
+      "voicedPace": 4.29,
       "contentChecked": true
     }
   },
@@ -43486,6 +45208,27 @@
       "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
       "endingRatio": 0.141,
       "voicedPace": 4.07,
+      "contentChecked": true
+    }
+  },
+  "那個國家的總統很年輕": {
+    "file": "grammar-studio/v1/cd4932e729d7.mp3",
+    "sha256": "cd4932e729d7a81feccb4f29c62b34fef77b18b277a9733d8f7fe1d433af49f7",
+    "duration": 2.635,
+    "spoken": "那個國家的總統很年輕。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-0.96",
+    "voice": "zh_en_female_1@0.96",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.3,
+      "truePeakDbfs": -1.5,
+      "transcript": "那个国家的总统很年轻。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.191,
+      "voicedPace": 4.24,
       "contentChecked": true
     }
   },
@@ -44656,6 +46399,27 @@
       "asrReview": "Owner listened on the Book 2 review page (Check first) and approved all, 2026-11-17: recognizer slip (垃圾 lèsè, boss, 網路/網絡, names, digits)."
     }
   },
+  "那裡有兩架飛機": {
+    "file": "grammar-studio/v1/48edbb6c5460.mp3",
+    "sha256": "48edbb6c5460e01e372dfafeac9b42594a06d5a6dbc5fc39c1059acf9481e109",
+    "duration": 2.708,
+    "spoken": "那裡有兩架飛機。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.35",
+    "voice": "zh_en_female_1@1.35p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -12.8,
+      "truePeakDbfs": -1.8,
+      "transcript": "那里有兩架飛機。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.097,
+      "voicedPace": 2.8,
+      "contentChecked": true
+    }
+  },
   "那要看要去多久": {
     "file": "grammar-studio/v1/96002ebc9984.mp3",
     "sha256": "96002ebc9984be3ada17e95277fdba7e694d746e23642cc70c5710e767fe5f90",
@@ -44783,6 +46547,27 @@
       "truePeakDbfs": -2.5
     }
   },
+  "郵局在你的左邊": {
+    "file": "grammar-studio/v1/350c76149691.mp3",
+    "sha256": "350c76149691b4f14b9bf252f1da69b6f2b513663cf074c2e8a7da654560ef93",
+    "duration": 1.946,
+    "spoken": "郵局在你的左邊。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.5,
+      "truePeakDbfs": -2.1,
+      "transcript": "郵局在你的左邊。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.201,
+      "voicedPace": 4.22,
+      "contentChecked": true
+    }
+  },
   "醫生勸他少喝點酒但他就是不肯改掉這個壞習慣": {
     "file": "grammar-studio/v1/7168a3f43b7f.mp3",
     "sha256": "3e150a64d1f501a880e1cb5a03fdd59abdb6e9ad9843f1f2d9d70b926cd55c69",
@@ -44871,6 +46656,27 @@
     "quality": {
       "integratedLufs": -13.1,
       "truePeakDbfs": -2.5
+    }
+  },
+  "醫生我的手指很痛": {
+    "file": "grammar-studio/v1/f5667de30f44.mp3",
+    "sha256": "f5667de30f44b083f59edecd28e51c03c52f019468d64a96f85f75b85bcd6620",
+    "duration": 2.995,
+    "spoken": "醫生，我的手指很痛。",
+    "model": "yating-tts-v2/zh_en_female_1/speed-1.05",
+    "voice": "zh_en_female_1@1.05p",
+    "instruct": "",
+    "seed": 0,
+    "approved": "owner 2026-12-27 (card sentences of Books 1 and 3, go-ahead in chat)",
+    "deliveryBitrate": "48k",
+    "quality": {
+      "integratedLufs": -13.1,
+      "truePeakDbfs": -1.7,
+      "transcript": "医生，我的手指很痛。",
+      "asrModel": "mlx-community/Qwen3-ASR-0.6B-8bit",
+      "endingRatio": 0.161,
+      "voicedPace": 3.81,
+      "contentChecked": true
     }
   },
   "醫生的工作是讓病人恢復健康甚至把寶貴的生命救回來所以我們應該尊敬醫生": {
