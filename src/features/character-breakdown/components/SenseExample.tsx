@@ -1,21 +1,17 @@
-import type { ReactNode } from 'react';
-import { SpeakerIcon, TranslationLines } from '../../../lib/widgets';
+import { SpeakerIcon, TranslationLines, CLOSING_MARK, ReadingUnder, useSyllablesBeside, WithZhuyin } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import { useAudioPending } from '../../../hooks/useAudioPending';
 import { playSentence } from '../../../services/audio/sentenceAudio';
 import type { EntryExample } from '../../../utils/vocabulary/wordEntry';
 
-/** `chinese` with a separable verb's two halves picked out (上英文課 for 上…課), the first place they stand apart. */
-function withSplitHalves(chinese: string, [first, second]: readonly [string, string]): ReactNode {
-  const chars = Array.from(chinese);
+/** Where a separable verb's two halves stand (上英文課 for 上…課): the first place they stand apart. */
+function splitHalvesAt(chars: readonly string[], [first, second]: readonly [string, string]): number[] {
   for (const [at, char] of chars.entries()) {
     if (char !== first) continue;
     const end = chars.findIndex((item, index) => index > at + 1 && index <= at + 7 && item === second);
-    if (end === -1) continue;
-    const half = (text: string) => <span className="text-brand-primary-text">{text}</span>;
-    return <>{chars.slice(0, at).join('')}{half(first)}{chars.slice(at + 1, end).join('')}{half(second)}{chars.slice(end + 1).join('')}</>;
+    if (end !== -1) return [at, end];
   }
-  return chinese;
+  return [];
 }
 
 /** One example sentence under a meaning: Chinese with its recording, pinyin (unless hidden), English, any credit. */
@@ -28,11 +24,22 @@ export function SenseExample({ example, speakerId, splitHalves }: {
   const characterPreference = useAppStore((state) => state.characterPreference);
   const hideExamplePinyin = useAppStore((state) => state.hideExamplePinyin);
   const speaker = useAudioPending();
+  const syllables = useSyllablesBeside(example.chinese, example.pinyin, !hideExamplePinyin);
+  const chars = Array.from(example.chinese);
+  const halves = splitHalves ? splitHalvesAt(chars, splitHalves) : [];
   return (
     <div className="col-start-2 flex min-w-0 flex-col gap-0.5">
       <div className="flex min-w-0 items-start gap-1">
         <span className="font-chinese text-lg font-bold leading-snug text-ui-ink-strong sm:text-xl">
-          {splitHalves ? withSplitHalves(example.chinese, splitHalves) : example.chinese}
+          {syllables || halves.length > 0 ? (
+            <span className={syllables ? 'zy-text' : undefined}>
+              {chars.map((char, index) => (
+                <WithZhuyin key={index} syllable={syllables?.[index]?.text} beforeMark={CLOSING_MARK.test(chars[index + 1] ?? '')}>
+                  {halves.includes(index) ? <span className="text-brand-primary-text">{char}</span> : char}
+                </WithZhuyin>
+              ))}
+            </span>
+          ) : example.chinese}
         </span>
         <button
           type="button"
@@ -43,9 +50,7 @@ export function SenseExample({ example, speakerId, splitHalves }: {
           <SpeakerIcon status={speaker.status(speakerId)} size={16} />
         </button>
       </div>
-      {!hideExamplePinyin && example.pinyin && (
-        <span className="text-sm font-bold leading-snug text-ui-muted-strong">{example.pinyin}</span>
-      )}
+      <ReadingUnder text={example.chinese} pinyin={example.pinyin} show={!hideExamplePinyin} className="text-sm font-bold leading-snug text-ui-muted-strong" />
       <span className="ui-translation text-sm leading-snug sm:text-base">
         <TranslationLines text={example.english} />
       </span>

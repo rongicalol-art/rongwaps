@@ -12,6 +12,7 @@ import { getCardChoiceTarget } from '../../utils/vocabulary/meaningChoices';
 import { useQuizShuffle, type QuizHandoff } from './quizShuffle';
 import { CARD_SURFACE_CLASS } from '../flashcard';
 import { cn } from '../../utils/cn';
+import { Reading, useChoiceText, useReadingsInText, useReadingStyle } from '../../lib/widgets';
 
 interface QuizChoicesCardProps {
   currentCard: Flashcard;
@@ -34,6 +35,8 @@ const QuizChoicesCard: React.FC<QuizChoicesCardProps> = ({
   const reduceMotion = useReducedMotion();
   const chineseLang = useChineseLang();
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
+  const readingsInText = useReadingsInText();
+  const choiceText = useChoiceText(choiceType);
   const gridRef = useRef<HTMLDivElement>(null);
   const promptRef = useRef<HTMLDivElement>(null);
   const landing = useQuizShuffle(handoff, gridRef, promptRef);
@@ -64,11 +67,11 @@ const QuizChoicesCard: React.FC<QuizChoicesCardProps> = ({
           <QuizHanziPrompt front={currentCard.front} onOpenBreakdown={onOpenBreakdown} className="" />
         )}
         {questionType === 'pinyin' && (
-          <span className="px-4 text-center text-4xl font-extrabold tracking-normal text-ui-ink sm:text-5xl">{currentCard.pinyin}</span>
+          <span className="px-4 text-center text-4xl font-extrabold tracking-normal text-ui-ink sm:text-5xl"><Reading pinyin={currentCard.pinyin} /></span>
         )}
         {questionType === 'meaning' && (
           <span className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
-            {(simpleDefinitions && currentCard.simple) ? currentCard.simple : currentCard.back}
+            {readingsInText((simpleDefinitions && currentCard.simple) ? currentCard.simple : currentCard.back)}
           </span>
         )}
       </div>
@@ -93,7 +96,7 @@ const QuizChoicesCard: React.FC<QuizChoicesCardProps> = ({
               selectedEdgeColor={activeBook.accentHex}
             >
               <span lang={choiceType === 'hanzi' ? chineseLang : undefined} className={choiceType === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
-                {optionValue}
+                {choiceText(optionValue)}
               </span>
             </PracticeChoiceButton>
           );
@@ -116,6 +119,8 @@ export const QuizChoices: React.FC<QuizModeProps> = ({ cards, sessionKey, extraC
   const quizChoiceType = useAppStore((state) => state.quizChoiceType);
   const showPinyin = useAppStore((state) => state.showPinyin);
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
+  const choiceText = useChoiceText(quizChoiceType);
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const activeBook = SAMPLE_BOOKS.find((b) => b.id === shell.activeBookId) || SAMPLE_BOOKS[0];
 
   return (
@@ -123,10 +128,10 @@ export const QuizChoices: React.FC<QuizModeProps> = ({ cards, sessionKey, extraC
       {...shell}
       session={session}
       mode="quiz-choices"
-      title={CHOICE_TITLES[quizChoiceType]}
+      title={zhuyin && quizChoiceType === 'pinyin' ? 'Select the zhuyin' : CHOICE_TITLES[quizChoiceType]}
       wide
       status={!isChecked ? 'idle' : isCorrect ? 'correct' : 'wrong'}
-      correctAnswer={currentCard ? getCardChoiceTarget(currentCard, quizChoiceType, simpleDefinitions) : ''}
+      correctAnswer={currentCard ? choiceText(getCardChoiceTarget(currentCard, quizChoiceType, simpleDefinitions)) : ''}
       pinyin={showPinyin ? currentCard?.pinyin : undefined}
       word={currentCard ? { hanzi: currentCard.front, pinyin: currentCard.pinyin, meaning: currentCard.back, simple: simpleDefinitions ? currentCard.simple : undefined } : undefined}
       answerGiven={selectedOption ?? undefined}

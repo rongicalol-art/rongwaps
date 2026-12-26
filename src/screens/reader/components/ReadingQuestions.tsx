@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
-import { ActionButton, SmartSentence } from '../../../lib/widgets';
+import { ActionButton, SmartSentence, ReadingUnder, ReadText } from '../../../lib/widgets';
 import { PracticeChoiceButton } from '../../../features/practice';
 import { useChineseLang } from '../../../hooks/useChineseLang';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
@@ -88,8 +88,8 @@ export function ReadingQuestions({ reading, questions, characterPreference, show
                 state={done ? (option === question.answer ? 'correct' : 'muted') : missed.includes(option) ? 'wrong' : 'idle'}
                 onClick={() => choose(option)}
               >
-                <span lang={lang} className="block font-chinese text-xl font-semibold leading-snug text-ui-ink-strong">{textOf(question.options[option])}</span>
-                {showPinyin && <span className="mt-0.5 block text-sm font-extrabold text-ui-muted-strong">{question.options[option].pinyin}</span>}
+                <span lang={lang} className="block font-chinese text-xl font-semibold leading-snug text-ui-ink-strong"><ReadText text={textOf(question.options[option])} pinyin={question.options[option].pinyin} show={showPinyin} /></span>
+                <ReadingUnder text={textOf(question.options[option])} pinyin={question.options[option].pinyin} show={showPinyin} className="mt-0.5 block text-sm font-extrabold text-ui-muted-strong" />
               </PracticeChoiceButton>
             ))}
           </div>

@@ -84,6 +84,12 @@
   unicode-range: U+0101, U+0113, U+011B, U+012B, U+014D, U+016B, U+01CD-01DC, U+0261;
 }
 
+/* Zhuyin: 37 symbols and 4 tone marks (scripts/fonts/zhuyin-fonts.py). The app's Chinese faces lack most of the symbols or
+   the marks, and each phone would fill the gaps with a different font. Downloaded only when a page shows zhuyin. */
+@font-face { font-family: 'RW-Zhuyin'; src: url('/fonts/zhuyin-500.woff2') format('woff2'); font-weight: 100 599; font-style: normal; font-display: swap; }
+@font-face { font-family: 'RW-Zhuyin'; src: url('/fonts/zhuyin-700.woff2') format('woff2'); font-weight: 600 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'RW-Zhuyin-Kai'; src: url('/fonts/zhuyin-kai.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+3105-3129; }
+
 /* Room to breathe: `tall:` styles apply on screens at least 720px high; without it, small phones. */
 @custom-variant tall (@media (min-height: 720px));
 
@@ -132,6 +138,8 @@
   /* Character font: Rounded (Huninn) by default; the study setting writes
      `data-character-font="kai"` on <html> to swap in the calligraphy stack. */
   --font-chinese: var(--font-chinese-huninn);
+  /* Zhuyin matches the characters: rounded symbols, or the Ministry's Kai symbols (its tone marks come from the rounded face). */
+  --font-zhuyin: 'RW-Zhuyin', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 
   /* Soft off-white canvases keep white controls and cards visually distinct. */
   --color-ui-canvas: #f3f2f0;
@@ -312,6 +320,7 @@
      Traditional Chinese uses Taiwan MOE Standard Kai (school textbook font);
      Simplified Chinese uses Simplified Kai (LXGW-WenKai / KaiTi SC). */
   :root[data-character-font='kai'] {
+    --font-zhuyin: 'RW-Zhuyin-Kai', 'RW-Zhuyin', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     --font-chinese: var(--font-kaiti-tc);
     --font-chinese-sans: var(--font-kaiti-tc);
   }
@@ -432,6 +441,25 @@ body {
   -ms-overflow-style: none !important; /* IE and Edge */
   scrollbar-width: none !important; /* Firefox */
 }
+
+/* Zhuyin beside a character (src/lib/widgets/Reading.tsx), after the W3C's Chinese layout rules and the Ministry of
+   Education's handbook: right of the character, a third of its size, the tone mark at the upper right of the last symbol, the
+   light tone's dot on top. In a sentence it is grey, so the characters lead; clear air follows it, less before a comma.
+   nowrap: Chrome otherwise drops the column of a line's last character onto the next line. */
+.zy { position: relative; padding-right: calc(max(8.5px, 0.34em) * 1.82); white-space: nowrap; }
+.zy-end { padding-right: calc(max(8.5px, 0.34em) * 1.4); }
+.zy-col { position: absolute; right: 0.78em; top: 50%; display: flex; flex-direction: column; align-items: center; width: 1em; transform: translateY(-50%); font-family: var(--font-zhuyin); font-size: max(8.5px, 0.34em); font-weight: 500; line-height: 1; letter-spacing: 0; font-style: normal; text-indent: 0; white-space: nowrap; color: var(--color-ui-muted-strong); user-select: none; -webkit-user-select: none; }
+.zy-end > .zy-col { right: 0.36em; }
+.zy-col > b { height: 0.92em; line-height: 0.92em; font-weight: inherit; }
+.zy-col > i { position: absolute; left: 0.92em; bottom: 0.24em; font-style: normal; }
+.zy-col > u { height: 0.24em; line-height: 0.28em; text-decoration: none; }
+/* Text too small to carry a readable third grows. Tables and word tiles ask for closer lines (--zy-leading). */
+.zy-text { font-size: max(1em, 21px); line-height: var(--zy-leading, 2); text-decoration: inherit; }
+/* A flashcard's big word: its reading is the answer, in the word's own tone colour. */
+.zy-word { padding-right: 0.58em; }
+.zy-word > .zy-col { right: 0.86em; font-size: 0.32em; font-weight: 700; color: inherit; }
+/* On a line of its own, next to the word: a syllable and its tone mark stay together. */
+.zy-line { font-family: var(--font-zhuyin); font-size: max(1em, 13px); letter-spacing: 0; word-break: keep-all; }
 
 /* Flashcard answer: parts rise in one after another once the word has settled. Opt-in via [data-reveal]. */
 [data-reveal] .rw-rise { opacity: 0; transform: translateY(14px); transition: opacity 260ms ease-out, transform 420ms cubic-bezier(0.2, 0.9, 0.3, 1); }

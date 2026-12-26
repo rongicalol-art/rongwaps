@@ -10,7 +10,7 @@ import {
 } from "../../../utils/vocabulary/courseExamples";
 import { extractWordVariants } from "../../../utils/vocabulary/wordForms";
 import { isHanziChar } from "../../../utils/characters/hanzi";
-import { ActionButton, AppIcon, PosBadge } from "../../../lib/widgets";
+import { ActionButton, AppIcon, PosBadge, Reading, useReadingsInText, useReadingStyle, ZhuyinColumn } from "../../../lib/widgets";
 import { formatPosLabel } from "../../../utils/vocabulary/posLabels";
 import { FlashcardExamples } from "./FlashcardExamples";
 import { alignWordSyllables } from "../../../utils/pinyin/pinyinTones";
@@ -122,13 +122,15 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
     [card.front, card.traditional, card.simplified],
   );
 
-  // Each syllable sits over its own character when the pairing is certain;
+  // Each syllable sits with its own character when the pairing is certain;
   // otherwise pinyin stays one line above the word.
   const syllables = useMemo(
     () => alignWordSyllables(card.front, card.pinyin, card.traditional),
     [card.front, card.pinyin, card.traditional],
   );
   const stacked = showPinyin && syllables !== null;
+  const zhuyin = useReadingStyle() === "zhuyin";
+  const readingsInText = useReadingsInText();
   const pinyinTextClass = cn(
     "font-extrabold tracking-wide text-ui-ink",
     showHook
@@ -201,7 +203,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
             data-fc-word
             className={cn(
               "flex flex-row justify-center flex-wrap",
-              stacked ? "items-end gap-x-1" : "items-center",
+              stacked ? cn("items-end", !zhuyin && "gap-x-1") : "items-center",
               showHook ? "mb-1" : "mb-3",
             )}
           >
@@ -242,6 +244,24 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
 
               if (!stacked)
                 return <React.Fragment key={i}>{glyph}</React.Fragment>;
+              if (zhuyin)
+                return (
+                  <div key={i} className="relative flex items-center">
+                    {glyph}
+                    {syllable && (
+                      <span
+                        inert={answerHidden}
+                        className={cn(
+                          getBackFrontFontSize(frontLength),
+                          "zy zy-word rw-rise rw-rise-1 -ml-[0.07em] self-stretch",
+                          toneClass,
+                        )}
+                      >
+                        <ZhuyinColumn syllable={syllable.text} />
+                      </span>
+                    )}
+                  </div>
+                );
               return (
                 <div key={i} className="flex flex-col items-center">
                   <span
@@ -283,7 +303,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
                       ),
                 )}
               >
-                {primaryMeaning}
+                {readingsInText(primaryMeaning)}
               </h2>
               {formatPosLabel(card.pos) && (
                 <PosBadge
@@ -325,7 +345,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
                       <span lang={chineseLang} className="font-chinese text-ui-ink">
                         {mw.char}
                       </span>
-                      <span>{mw.pinyin}</span>
+                      <span><Reading pinyin={mw.pinyin} /></span>
                     </span>
                   ))}
                 </p>
@@ -354,7 +374,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
               {showMoreSenses && (
                 <ol className="w-full max-w-md list-decimal space-y-1 pl-6 pr-2 text-left text-sm font-bold leading-snug text-ui-muted-strong marker:text-ui-muted">
                   {moreSenses.map((sense, i) => (
-                    <li key={i}>{sense}</li>
+                    <li key={i}>{readingsInText(sense)}</li>
                   ))}
                 </ol>
               )}
@@ -375,7 +395,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
                   </span>
                 </div>
                 <p className="text-[13px] sm:text-[14px] md:text-[15px] font-bold leading-snug sm:leading-relaxed text-ui-ink">
-                  {renderHookText(hook)}
+                  {renderHookText(readingsInText(hook))}
                 </p>
               </div>
             </div>

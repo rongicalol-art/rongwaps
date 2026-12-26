@@ -1,5 +1,5 @@
 import { useRuntimeDecompositionTree } from '../../../features/character-breakdown';
-import { Skeleton } from '../../../lib/widgets';
+import { Skeleton, Reading, useReadingsInText } from '../../../lib/widgets';
 import type { BeginnerDictionaryTerm } from '../../../data/dictionaryHome';
 
 interface CharacterDailyCardProps {
@@ -13,6 +13,7 @@ interface CharacterDailyCardProps {
  * service and degrade gracefully (omitted) when unavailable.
  */
 export function CharacterDailyCard({ word, onOpenWord }: CharacterDailyCardProps) {
+  const readingsInText = useReadingsInText();
   const openWord = () => onOpenWord(word.traditional);
   const { root } = useRuntimeDecompositionTree(word.traditional);
 
@@ -42,10 +43,10 @@ export function CharacterDailyCard({ word, onOpenWord }: CharacterDailyCardProps
 
         <div className="min-w-0">
           <p className="truncate text-xl font-black leading-tight text-brand-primary-text">
-            {word.pinyin}
+            <Reading pinyin={word.pinyin} />
           </p>
           <p className="line-clamp-2 text-xl font-black leading-tight text-ui-ink-strong">
-            {word.meaning}
+            {readingsInText(word.meaning)}
           </p>
           
         </div>

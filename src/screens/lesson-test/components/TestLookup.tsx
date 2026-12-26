@@ -109,7 +109,7 @@ export function LookupWords({ segments, lookup, piece }: { segments: SentenceSeg
     let end = at + 1;
     while (end < segments.length && CLOSING.test(segments[end].segment)) end += 1;
     return end > at + 1
-      ? <span key={segment.index} className="whitespace-nowrap">{segments.slice(at, end).map(draw)}</span>
+      ? <span key={segment.index} className="whitespace-nowrap [text-decoration:inherit]">{segments.slice(at, end).map(draw)}</span>
       : draw(segment);
   });
 }

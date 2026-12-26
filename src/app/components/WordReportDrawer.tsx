@@ -1,12 +1,11 @@
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ActionButton, Drawer } from '../../lib/widgets';
+import { ActionButton, Drawer, Reading, useReadingsInText, useReadingStyle } from '../../lib/widgets';
 import { PracticeChoiceButton } from '../../features/practice';
 import { useChineseLang } from '../../hooks/useChineseLang';
 import { useNumberKeySelection } from '../../hooks/useNumberKeySelection';
 import { useAppStore } from '../../store/useAppStore';
 import type { WordReportTarget } from '../../store/slices/uiSlice';
-import { numberToToneMarks } from '../../utils/pinyin/pinyin';
 import { useFeedbackSend } from './useFeedbackSend';
 import { SOMETHING_ELSE, wordReportMessage, wordReportReasons } from './wordReport';
 
@@ -31,6 +30,8 @@ export function WordReportDrawer() {
 function WordReportForm({ target, active, onSent }: { target: WordReportTarget; active: boolean; onSent: () => void }) {
   const fieldId = useId();
   const chineseLang = useChineseLang();
+  const readingsInText = useReadingsInText();
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const reduceMotion = useReducedMotion();
   const reasons = wordReportReasons(target);
   const [reason, setReason] = useState<string | null>(null);
@@ -56,8 +57,8 @@ function WordReportForm({ target, active, onSent }: { target: WordReportTarget; 
       <div className="flex items-baseline gap-3 pb-5">
         <span lang={chineseLang} className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong">{card.front}</span>
         <span className="min-w-0 text-base font-bold leading-snug text-ui-muted-strong">
-          {card.pinyin && <span className="text-lg font-extrabold text-ui-ink-strong">{numberToToneMarks(card.pinyin)}</span>}
-          {card.pinyin && ' · '}{card.back}
+          {card.pinyin && <span className="text-lg font-extrabold text-ui-ink-strong"><Reading pinyin={card.pinyin} /></span>}
+          {card.pinyin && ' · '}{readingsInText(card.back)}
         </span>
       </div>
       <fieldset className="flex flex-col gap-2" disabled={sending}>
@@ -65,7 +66,7 @@ function WordReportForm({ target, active, onSent }: { target: WordReportTarget; 
         {reasons.map((label, index) => (
           <PracticeChoiceButton key={label} index={index} state={reason === label ? 'selected' : 'idle'}
             aria-pressed={reason === label} onClick={() => { setReason(label); setError(null); }}>
-            <span className="text-[17px] font-extrabold">{label}</span>
+            <span className="text-[17px] font-extrabold">{zhuyin && label === 'Wrong pinyin or tone' ? 'Wrong zhuyin or tone' : label}</span>
           </PracticeChoiceButton>
         ))}
       </fieldset>

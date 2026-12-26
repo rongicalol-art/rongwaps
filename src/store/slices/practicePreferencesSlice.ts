@@ -1,3 +1,5 @@
+import type { ReadingStyle } from '../../utils/pinyin/zhuyin';
+
 export type PracticePreset = 'comfortable' | 'balanced' | 'sprint' | 'custom';
 export type MistakeRepeat = 'off' | 'soon' | 'end';
 export type CharacterFont = 'huninn' | 'kai';
@@ -41,6 +43,8 @@ export interface PracticePreferences {
   replayAudioAfterAnswer: boolean;
   speakDefinition: boolean;
   showPinyin: boolean;
+  /** Pinyin, or zhuyin beside the characters. `showPinyin` and the other switches show or hide whichever is chosen. */
+  readingStyle: ReadingStyle;
   toneColors: boolean;
   showTranslation: boolean;
   simpleDefinitions: boolean;
@@ -110,6 +114,7 @@ export const DEFAULT_PREFERENCES: PracticePreferences = {
   replayAudioAfterAnswer: false,
   speakDefinition: true,
   showPinyin: true,
+  readingStyle: 'pinyin',
   toneColors: true,
   showTranslation: true,
   simpleDefinitions: false,
@@ -159,6 +164,7 @@ export const PRACTICE_PREFERENCES_PERSISTED_KEYS = [
   'replayAudioAfterAnswer',
   'speakDefinition',
   'showPinyin',
+  'readingStyle',
   'toneColors',
   'showTranslation',
   'simpleDefinitions',
@@ -196,6 +202,9 @@ export function normalizePracticePreferences(persisted: unknown): PracticePrefer
   }
   if (preferences.appearance !== 'light' && preferences.appearance !== 'dark') {
     preferences.appearance = DEFAULT_PREFERENCES.appearance;
+  }
+  if (preferences.readingStyle !== 'zhuyin') {
+    preferences.readingStyle = DEFAULT_PREFERENCES.readingStyle;
   }
   if (preferences.quizFormat !== 'mixed' && preferences.quizFormat !== 'fixed') {
     preferences.quizFormat = DEFAULT_PREFERENCES.quizFormat;

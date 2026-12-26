@@ -1,7 +1,7 @@
 import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion, type MotionValue } from 'motion/react';
-import { AppIcon, CharacterGlyph } from '../../lib/widgets';
+import { AppIcon, CharacterGlyph, Reading, useReadingsInText } from '../../lib/widgets';
 import { cn } from '../../utils/cn';
 import { renderHookText } from './hookText';
 import type { CharacterPartsState } from './useCharacterParts';
@@ -91,6 +91,7 @@ export function CharacterHoverCard({
   magneticY,
 }: CharacterHoverCardProps) {
   const reduceMotion = useReducedMotion();
+  const readingsInText = useReadingsInText();
   const cardRef = useRef<HTMLSpanElement>(null);
   const [placement, setPlacement] = useState<{
     left: number;
@@ -169,8 +170,8 @@ export function CharacterHoverCard({
       <span className="block rounded-compact border-2 border-ui-border border-b-[length:var(--depth-md)] bg-ui-surface px-3.5 py-3 text-left shadow-ambient-sm">
         <span className={cn('flex min-w-0 items-baseline gap-2', hasBody && 'mb-3 border-b-2 border-ui-divider pb-2.5')}>
           <CharacterGlyph character={char} className="text-2xl leading-none text-ui-ink-strong" />
-          {data.pinyin && <span className="text-base font-black text-brand-primary-text">{data.pinyin}</span>}
-          {data.meaning && <span className="min-w-0 truncate text-sm font-extrabold text-ui-ink">{data.meaning}</span>}
+          {data.pinyin && <span className="text-base font-black text-brand-primary-text"><Reading pinyin={data.pinyin} both /></span>}
+          {data.meaning && <span className="min-w-0 truncate text-sm font-extrabold text-ui-ink">{readingsInText(data.meaning)}</span>}
         </span>
 
         {!data.loaded ? (
@@ -199,15 +200,15 @@ export function CharacterHoverCard({
                   <Tile glyph={part.glyph} compact={isThreeParts} />
                   {part.pinyin && (
                     <span className="mt-1 block w-full truncate text-[11px] sm:text-xs font-black leading-tight text-brand-primary-text">
-                      {part.pinyin}
+                      <Reading pinyin={part.pinyin} />
                     </span>
                   )}
                   {part.meaning && (
                     <span
                       className="mt-0.5 block w-full line-clamp-2 break-words text-[10px] sm:text-[11px] font-extrabold leading-tight text-ui-muted-strong"
-                      title={part.meaning}
+                      title={readingsInText(part.meaning)}
                     >
-                      {part.meaning}
+                      {readingsInText(part.meaning)}
                     </span>
                   )}
                 </div>
@@ -237,8 +238,8 @@ export function CharacterHoverCard({
               <span key={`${part.glyph}-${index}`} className="grid min-w-0 grid-cols-[40px_minmax(0,1fr)] items-center gap-x-2 rounded-control border-2 border-ui-border border-b-[length:var(--depth-sm)] bg-ui-surface px-2 py-1.5">
                 <CharacterGlyph character={part.glyph} className="flex w-full items-center justify-center text-2xl leading-none text-ui-ink-strong" />
                 <span className="min-w-0">
-                  {part.pinyin && <span className="block truncate text-xs font-black leading-tight text-brand-primary-text">{part.pinyin}</span>}
-                  {part.meaning && <span className="block truncate text-xs font-extrabold leading-tight text-ui-ink">{part.meaning}</span>}
+                  {part.pinyin && <span className="block truncate text-xs font-black leading-tight text-brand-primary-text"><Reading pinyin={part.pinyin} /></span>}
+                  {part.meaning && <span className="block truncate text-xs font-extrabold leading-tight text-ui-ink">{readingsInText(part.meaning)}</span>}
                 </span>
               </span>
             ))}
@@ -249,7 +250,7 @@ export function CharacterHoverCard({
         ) : hook ? (
           <span className="flex items-start gap-2 rounded-control border-2 border-feedback-warning-edge/50 bg-feedback-warning-surface px-2.5 py-2">
             <AppIcon name="sparkles" size={14} className="mt-0.5 shrink-0 text-feedback-warning-text" />
-            <span className="text-[13px] font-bold leading-snug text-ui-ink">{renderHookText(hook)}</span>
+            <span className="text-[13px] font-bold leading-snug text-ui-ink">{renderHookText(readingsInText(hook))}</span>
           </span>
         ) : null}
       </span>

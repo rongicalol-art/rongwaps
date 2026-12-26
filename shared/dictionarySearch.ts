@@ -12,7 +12,7 @@ export interface SearchResult {
   definitions: string[] | string;
   measure_words?: string[];
   courseDefinition?: string;
-  /** The course's (Taiwan) reading of this row, shown instead of the dictionary's. */
+  /** The Taiwan reading of this row, shown and said instead of the dictionary's: the lesson's, else the Ministry of Education's. */
   coursePinyin?: string;
   /** The course's everyday gloss ("Simple definitions"). */
   courseSimple?: string;

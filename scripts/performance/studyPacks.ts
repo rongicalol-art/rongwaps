@@ -58,10 +58,12 @@ export async function buildStudyPacks(root: string): Promise<Map<string, Buffer>
   ]);
   const cards = prepareVocabulary(vocabulary.flatMap(pack => pack.items));
   const extras = new Map(extrasPacks.flatMap(pack => pack.items).map(row => [row.key, row]));
+  const { readings: taiwan } = await json<{ readings: Record<string, string> }>('/data/pronunciation/taiwan-words.json');
   const dictionary = new Map<string, DBDictionaryRow[]>();
   for (const pack of dictionaries) for (const item of pack.items) {
     const [id, simplified, traditional, pinyin_accented, definitions] = (Array.isArray(item) ? item : []) as [number, string, string, string, unknown];
     const row = pack.schemaVersion === 2 ? { id, simplified, traditional: traditional || simplified, pinyin_accented, pinyin_flat: null, definitions } as DBDictionaryRow : item as DBDictionaryRow;
+    if (taiwan[row.id]) row.taiwan_pinyin = taiwan[row.id];
     for (const word of new Set([row.traditional, row.simplified])) {
       const rows = dictionary.get(word) ?? []; rows.push(row); dictionary.set(word, rows);
     }
@@ -96,7 +98,7 @@ export async function buildStudyPacks(root: string): Promise<Map<string, Buffer>
     cards,
     entries: [...courseLookup].map(([key, card]) => [key, cardIds.get(card)!]),
     rows: [...courseByRow].map(([rowId, card]) => [rowId, cardIds.get(card)!]),
-  }, index)) assets.set(path, bytes);
+  }, index, taiwan)) assets.set(path, bytes);
 
   for (const [key, group] of groups) {
     const pack: StudyPack = { schemaVersion: 1, key, count: group.length, cards: group, sentences: [], extras: [], dictionary: [] };

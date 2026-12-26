@@ -5,6 +5,7 @@ import { checkMatchPair } from '../../../utils/grammar/grammarPracticePicks';
 import { PracticeChoiceButton, type PracticeChoiceState } from '../../practice';
 import { PracticePrompt } from '../components/PracticePrompt';
 import { textIn, type PracticeExerciseProps } from '../practiceTypes';
+import { ReadingUnder, ReadText } from '../../../lib/widgets';
 
 /** [line, reply] the learner paired. */
 type Pair = readonly [number, number];
@@ -75,9 +76,9 @@ export function MatchPairsExercise({
             {number !== null && (
               <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-xs border-2 border-feedback-success text-xs font-black text-feedback-success">{number}</span>
             )}
-            <span className="font-chinese font-semibold text-base leading-snug text-balance sm:text-xl">{textIn(sentence, script)}</span>
+            <span className="font-chinese font-semibold text-base leading-snug text-balance sm:text-xl"><ReadText text={textIn(sentence, script)} pinyin={sentence.pinyin} show={showPinyin} /></span>
           </span>
-          {showPinyin && <span className="text-xs font-extrabold text-ui-muted-strong">{sentence.pinyin}</span>}
+          <ReadingUnder text={textIn(sentence, script)} pinyin={sentence.pinyin} show={showPinyin} className="text-xs font-extrabold text-ui-muted-strong" />
           {showTranslation && <span className="text-xs font-extrabold text-ui-muted-strong">{sentence.english}</span>}
         </span>
       </PracticeChoiceButton>

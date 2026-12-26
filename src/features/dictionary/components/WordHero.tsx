@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import type { ResolvedLevel } from '../../../utils/lesson/levels';
 import type { Flashcard } from '../../../data/flashcards';
+import { Reading } from '../../../lib/widgets';
 import { HeroDetails, StrokeOrderBox, SummaryQuickActions } from '../../character-breakdown';
 
 const HANZI_RE = /[㐀-鿿]/u;
@@ -64,7 +65,7 @@ export function WordHero({
 
         <div className="flex min-w-0 max-w-full flex-1 flex-col items-start gap-1.5 text-left">
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            {pinyin && <span className="truncate text-2xl font-black leading-tight text-brand-primary-text sm:text-[26px]">{pinyin}</span>}
+            {pinyin && <span className="min-w-0 text-2xl font-black leading-tight text-brand-primary-text sm:text-[26px]"><Reading pinyin={pinyin} both /></span>}
             {alsoReadings}
             {!wide && (
               <SummaryQuickActions className="ml-0.5 flex items-center [&>button]:h-8 [&>button]:w-8" {...actions} />

@@ -36,7 +36,7 @@ export const DictionaryCard = memo(function DictionaryCard({
   const meaning = searchRowMeaning(entry, simpleDefinitions);
   const pinyin = entry.coursePinyin || entry.pinyin_accented;
   // A book recording, else the word said with this row's reading (a character's recorded syllable, or the cloud voice).
-  const sound = { front: entry.traditional, pinyin: entry.pinyin_accented || undefined, audio: entry.audio ?? undefined, source: 'dictionary' as const };
+  const sound = { front: entry.traditional, pinyin: pinyin || undefined, audio: entry.audio ?? undefined, source: 'dictionary' as const };
   const canPlayAudio = canPlayCard(sound);
 
   return (

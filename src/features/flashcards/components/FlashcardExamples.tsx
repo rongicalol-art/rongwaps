@@ -1,12 +1,11 @@
 import { memo, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Skeleton, SmartSentence, LevelTag, SpeakerIcon, TranslationLines } from '../../../lib/widgets';
+import { Skeleton, SmartSentence, LevelTag, SpeakerIcon, TranslationLines, Reading } from '../../../lib/widgets';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import {
   groupRankedExamples,
   type RankedExample,
 } from '../../../utils/vocabulary/courseExamples';
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { alignSentenceSyllables } from '../../../utils/pinyin/pinyinTones';
 import { cn } from '../../../utils/cn';
 import { useAppStore } from '../../../store/useAppStore';
@@ -101,7 +100,7 @@ const FlashcardExampleRow = memo(function FlashcardExampleRow({
       </div>
       {showPinyin && example.pinyin && !syllables && (
         <p className="text-sm font-semibold tracking-wide leading-snug text-ui-muted-strong sm:text-[15px]">
-          {numberToToneMarks(example.pinyin)}
+          <Reading pinyin={example.pinyin} />
         </p>
       )}
       {showTranslation && example.english && (

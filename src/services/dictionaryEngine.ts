@@ -72,6 +72,10 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
     return firstPosTag((await pack)[posTagsKey(row.traditional, row.pinyin_accented)]);
   }
 
+  /** Dictionary row → its Taiwan reading, for the rows CC-CEDICT spells the mainland way. Without the file those are shown. */
+  const taiwanFile = once(async () => new Map(Object.entries((await json<{ readings: Record<string, string> }>('/data/pronunciation/taiwan-words.json')).readings)));
+  const taiwanWords = () => taiwanFile().catch(() => new Map<string, string>());
+
   async function lookup(words: string[]) {
     const result: Record<string, DBDictionaryRow[]> = {};
     const byShard = new Map<number, Set<string>>();
@@ -91,14 +95,15 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
         shards.set(key, promise);
         if (shards.size > 12) shards.delete(shards.keys().next().value!);
       }
-      const pack = await promise;
+      const [pack, taiwan] = await Promise.all([promise, taiwanWords()]);
       if (pack.schemaVersion === 2) {
         for (const [id, simplified, rawTraditional, pinyin_accented, english, translated] of pack.items as [number, string, string, string, string[], (string | null)[]?][]) {
           const traditional = rawTraditional || simplified;
           const matchTrad = group.has(traditional);
           const matchSimp = simplified !== traditional && group.has(simplified);
           if (!matchTrad && !matchSimp) continue;
-          const row: DBDictionaryRow = { id, simplified, traditional, pinyin_accented, pinyin_flat: null,
+          const taiwan_pinyin = taiwan.get(String(id));
+          const row: DBDictionaryRow = { id, simplified, traditional, pinyin_accented, ...(taiwan_pinyin ? { taiwan_pinyin } : {}), pinyin_flat: null,
             definitions: translated ? english.map((sense, place) => translated[place] ?? sense) : english, ...(translated ? { english } : {}) };
           if (matchTrad) result[traditional].push(row);
           if (matchSimp) result[simplified].push(row);
@@ -243,12 +248,14 @@ export function createDictionaryEngine(json: DictionaryLoader, language: HelpLan
       const rows = new Map(Object.values(await lookup([...new Set(bare.map(row => row.traditional))])).flat().map(row => [row.id, row]));
       results = results.map(row => (row.definitions.length ? row : { ...row, ...sanitizeDictionaryDefinitions(rows.get(row.id)?.definitions) }));
     }
-    // The lesson's meaning and tag, else the word type of the dictionary's first sense.
+    // The lesson's meaning, reading and tag; else the Taiwan reading and the word type of the dictionary's first sense.
+    const taiwan = await taiwanWords();
     results = await Promise.all(results.map(async row => {
       const card = byRow.get(row.id);
       if (card) return { ...row, ...courseFields(row, card) };
       const pos = byId.has(row.id) ? byId.get(row.id)![7] : await wordTypeOf(row);
-      return pos ? { ...row, pos } : row;
+      const coursePinyin = taiwan.get(String(row.id));
+      return { ...row, ...(coursePinyin ? { coursePinyin } : {}), ...(pos ? { pos } : {}) };
     }));
     cache.set(key, results);
     if (cache.size > 96) cache.delete(cache.keys().next().value!);

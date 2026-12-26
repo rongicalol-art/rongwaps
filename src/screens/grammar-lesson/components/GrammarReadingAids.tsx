@@ -1,4 +1,4 @@
-import { AppIcon, SegmentedControl, SwitchRow } from '../../../lib/widgets';
+import { AppIcon, SegmentedControl, SwitchRow, useReadingStyle } from '../../../lib/widgets';
 import type { CharacterFont } from '../../../store/useAppStore';
 import type { GrammarExplanationView } from './GrammarStudyPage';
 
@@ -34,7 +34,7 @@ export function GrammarReadingAids({
 }: GrammarReadingAidsProps) {
   return (
     <div role="menu" aria-label="Lesson options" className="flex flex-col gap-1.5 text-left">
-      <SwitchRow label="Pinyin" checked={showPinyin} onToggle={onTogglePinyin} tinted />
+      <SwitchRow label={useReadingStyle() === 'zhuyin' ? 'Zhuyin' : 'Pinyin'} checked={showPinyin} onToggle={onTogglePinyin} tinted />
       <SwitchRow label="Translation" checked={showTranslation} onToggle={onToggleTranslation} tinted />
       <div className="my-1 flex flex-col gap-2">
         {onExplanationViewChange && explanationViews.length > 1 && (

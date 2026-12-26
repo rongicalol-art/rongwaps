@@ -25,10 +25,10 @@ function openDictionary(language: HelpLanguage = 'en') {
 test('the on-device dictionary answers from the content packs, loading each part only when first needed', async () => {
   const { engine, loaded } = openDictionary();
 
-  // Tapping a word reads one small shard, by its content-addressed name; never the search index.
+  // Tapping a word reads one small shard, by its content-addressed name, and the Taiwan readings; never the search index.
   const rows = await engine.lookup(['你好']);
   assert.ok(JSON.stringify(rows).includes('你好'));
-  assert.deepEqual(loaded.map(path => path.replace(/shard-\d+\.json\?v=[a-f0-9]{16}$/, 'shard')), ['/data/dictionary/manifest.json', '/data/dictionary/shard']);
+  assert.deepEqual(loaded.map(path => path.replace(/shard-\d+\.json\?v=[a-f0-9]{16}$/, 'shard')), ['/data/dictionary/manifest.json', '/data/pronunciation/taiwan-words.json', '/data/dictionary/shard']);
   assert.ok(JSON.stringify(await engine.course(['你好'])).includes('你好'));
   assert.ok((await engine.examples('同學', 3)).length);
   assert.ok(!loaded.includes('/data/search/dictionary-search-index.json'));

@@ -51,6 +51,7 @@ The one home for the owner's taste, for any AI (Claude, Codex, others). Read it 
 **Shapes and type.**
 - Buttons are compact with a confident height: not too round, not too long. One radius family per surface.
 - Nunito heavy for titles. Chinese text uses the study font (`font-chinese`), so the learner's chosen font applies everywhere.
+- Zhuyin stands beside the character, never above it, and matches the character font: the Ministry's Kai symbols with Kai, rounded symbols with Rounded. In a sentence it is quiet: a third of the character, medium weight, grey, with clear air after it. Black zhuyin at half the size looked "messy" (owner, 2026-12-26). On a flashcard's big word it takes the word's tone colour. Pinyin stays the default; a word's own page shows both.
 - Sibling blocks share exactly the same text styles; "text styles are inconsistent" is a recurring complaint. Short copy, no uppercase sentences.
 - App labels and titles are English, or the language the learner chose (Indonesian, Vietnamese; owner, 2026-12-26: "dictionary and app buttons should also translate"). Chinese characters belong to the study content, not to buttons, tabs or screen titles.
 - The book's name in page titles and search text is English first: "Modern Chinese (時代華語)". Chinese first looked bad in Google results, which also dropped the space after it, and most people search the English name.

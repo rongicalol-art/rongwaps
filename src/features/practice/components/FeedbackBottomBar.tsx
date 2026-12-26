@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { useAppStore } from '../../../store/useAppStore';
 import { useChineseLang } from '../../../hooks/useChineseLang';
-import { ActionButton, AppIcon, IconActionButton, KeyChip, type AppIconName } from '../../../lib/widgets';
+import { ActionButton, AppIcon, IconActionButton, KeyChip, type AppIconName, Reading, useReadingsInText } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import { isTappedFocus, watchTaps } from '../../../utils/browser/tappedFocus';
 import { usePracticeDockSlot } from './PracticeDockSlot';
@@ -77,6 +76,7 @@ export function FeedbackBottomBar({
   
   const reduceMotion = useReducedMotion();
   const chineseLang = useChineseLang();
+  const readingsInText = useReadingsInText();
   const isChecked = status !== 'idle';
   const isCorrect = status === 'correct';
   // WCAG 4.1.3: the checked feedback block mounts with the bar, which screen
@@ -247,15 +247,15 @@ export function FeedbackBottomBar({
                     >
                       <span lang={chineseLang} className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong sm:text-4xl">{word.hanzi}</span>
                       <span className="flex min-w-0 flex-1 flex-col">
-                        {word.pinyin && <span className="text-lg font-extrabold leading-tight text-ui-ink-strong">{numberToToneMarks(word.pinyin)}</span>}
-                        <span className="text-base font-bold leading-snug text-ui-muted-strong">{word.simple ?? word.meaning}</span>
+                        {word.pinyin && <span className="text-lg font-extrabold leading-tight text-ui-ink-strong"><Reading pinyin={word.pinyin} /></span>}
+                        <span className="text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(word.simple ?? word.meaning)}</span>
                       </span>
                     </button>
                   ) : !isCorrect && correctAnswer && (
                     // The answer sits on a tile like the app's cards: the thing to remember.
                     <div className={cn('mt-2 flex flex-col gap-0.5', layout !== 'stacked' && 'lg:mt-0 lg:min-w-0 lg:flex-1')}>
                       <div className="text-lg font-extrabold leading-snug text-ui-ink-strong">{correctAnswer}</div>
-                      {pinyin && <div className="text-base font-bold text-ui-muted-strong">{numberToToneMarks(pinyin)}</div>}
+                      {pinyin && <div className="text-base font-bold text-ui-muted-strong"><Reading pinyin={pinyin} /></div>}
                     </div>
                   )}
                 </motion.div>

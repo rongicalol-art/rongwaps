@@ -35,6 +35,7 @@ export interface DictionaryRowLike {
   traditional: string;
   simplified?: string;
   pinyin_accented?: string | null;
+  taiwan_pinyin?: string;
   definitions?: unknown;
   /** The English senses when `definitions` are in the learner's language (`DBDictionaryRow`). */
   english?: string[];
@@ -216,7 +217,7 @@ export interface EntrySenseGroup {
 
 export interface EntryReading {
   key: string;
-  /** Display reading: the course's (Taiwan) reading when a lesson teaches it. */
+  /** Display reading: the Taiwan one, the course's when a lesson teaches it. */
   pinyin: string;
   /** The dictionary's own spelling of this reading (Mainland tones: 行李 "xíng li" where the book says xínglǐ). */
   dictionaryPinyin: string;
@@ -419,7 +420,8 @@ function buildReading(key: string, rows: readonly DictionaryRowLike[], cards: re
   const lookupKey = posTagsKey(rows[0]?.traditional ?? '', rows[0]?.pinyin_accented);
   const tags = senseTags(posTags?.(lookupKey), allSenses);
   // A Taiwan-reading note is not a meaning: it becomes `otherReading` below.
-  const taiwan = allSenses.map((sense) => taiwanPronunciationOf(sense.text)).find(Boolean) ?? null;
+  const taiwanPinyin = rows.find((row) => row.taiwan_pinyin)?.taiwan_pinyin;
+  const taiwan = taiwanPinyin ?? allSenses.map((sense) => taiwanPronunciationOf(sense.text)).find(Boolean) ?? null;
   const dictionarySenses = allSenses
     .map((sense, index) => ({ sense: sense as EntrySense, tag: tags?.[index] ?? null }))
     .filter(({ sense }) => !taiwanPronunciationOf(sense.text) && sense.translated !== '')
@@ -440,7 +442,7 @@ function buildReading(key: string, rows: readonly DictionaryRowLike[], cards: re
   const rowPinyin = rows.find((row) => row.pinyin_accented)?.pinyin_accented ?? '';
   const pinyin = firstCard?.pinyin
     ? firstCard.pinyin.split('/').find((reading) => readingKey(reading) === key) ?? firstCard.pinyin.split('/')[0]
-    : rowPinyin;
+    : taiwanPinyin ?? rowPinyin;
   const headSense = groups[0]?.senses.find((sense) => !sense.ref) ?? groups[0]?.senses[0];
   const headline = headSense?.translated ?? headSense?.text ?? '';
   const display = pinyin.trim();
@@ -512,14 +514,14 @@ export function searchRowMeaning(row: { courseDefinition?: string; courseSimple?
 }
 
 /**
- * The books' (Taiwan) reading of a word page's word when it differs from the
+ * The Taiwan reading of a word page's word when it differs from the
  * dictionary's spelling of the same reading: 垃圾 lèsè (dictionary lājī),
  * 行李 xínglǐ (dictionary xíng li); null otherwise, so 東西 dōngxi, which the
  * dictionary spells the same, changes nothing. Lists of longer words on that
  * page use it (`withTaiwanReading`).
  */
 export function taiwanReadingOf(entry: WordEntry, reading: EntryReading | undefined): { word: string; pinyin: string } | null {
-  if (!reading || reading.cards.length === 0 || Array.from(entry.word).length < 2 || !reading.dictionaryPinyin) return null;
+  if (!reading || Array.from(entry.word).length < 2 || !reading.dictionaryPinyin) return null;
   return readingKey(reading.pinyin) !== readingKey(reading.dictionaryPinyin) ? { word: entry.word, pinyin: reading.pinyin } : null;
 }
 

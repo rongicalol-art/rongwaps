@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { AppIcon } from '../../lib/widgets';
+import { AppIcon, Reading, useReadingsInText } from '../../lib/widgets';
 import { useChineseLang } from '../../hooks/useChineseLang';
-import { numberToToneMarks } from '../../utils/pinyin/pinyin';
 
 export interface QuizPopWord {
   hanzi: string;
@@ -21,6 +20,7 @@ const POP_MS = 1600;
 export const QuizWordPop: React.FC<{ word: QuizPopWord | null; nonce: string; clear: boolean }> = ({ word, nonce, clear }) => {
   const reduceMotion = useReducedMotion();
   const chineseLang = useChineseLang();
+  const readingsInText = useReadingsInText();
   const [shown, setShown] = useState<{ word: QuizPopWord; nonce: string } | null>(null);
   // Each answer pops once, even if it is still on screen after the pop has gone.
   const [poppedNonce, setPoppedNonce] = useState<string | null>(null);
@@ -53,9 +53,9 @@ export const QuizWordPop: React.FC<{ word: QuizPopWord | null; nonce: string; cl
             <span lang={chineseLang} className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong">{shown.word.hanzi}</span>
             <span className="flex min-w-0 flex-1 flex-col">
               {shown.word.pinyin && (
-                <span className="text-lg font-extrabold leading-tight text-ui-ink-strong">{numberToToneMarks(shown.word.pinyin)}</span>
+                <span className="text-lg font-extrabold leading-tight text-ui-ink-strong"><Reading pinyin={shown.word.pinyin} /></span>
               )}
-              <span className="line-clamp-2 text-base font-bold leading-snug text-ui-muted-strong">{shown.word.simple ?? shown.word.meaning}</span>
+              <span className="line-clamp-2 text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(shown.word.simple ?? shown.word.meaning)}</span>
             </span>
           </motion.div>
         )}

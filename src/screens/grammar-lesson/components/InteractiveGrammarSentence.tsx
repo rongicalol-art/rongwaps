@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { SmartSentence } from '../../../lib/widgets';
+import { SmartSentence, Reading, useReadingStyle } from '../../../lib/widgets';
 import type { GrammarWordToken } from '../../../types/models';
 import { cn } from '../../../utils/cn';
+import { alignWordSyllables } from '../../../utils/pinyin/pinyinTones';
 import { getFocusTokenIds } from '../utils/grammarFocusTokens';
 import {
   getGrammarSemanticRole,
@@ -24,7 +25,8 @@ interface InteractiveGrammarSentenceProps {
 }
 
 const NO_FOCUS_TERMS: string[] = [];
-const CLOSING_PUNCTUATION = /^[。？！，」]+$/;
+/** Marks that never start a line. Content often keeps one at the front of the next word (，咖啡). */
+const LEADING_MARKS = /^[，。、；：？！」』）]+/;
 
 const TEACHING_TEXT_SIZE_CLASSES = {
   lg: 'text-2xl',
@@ -45,7 +47,9 @@ export function InteractiveGrammarSentence({
   onActiveAlignmentChange,
   onOpenWord,
 }: InteractiveGrammarSentenceProps) {
-  const teachingTextSizeClass = TEACHING_TEXT_SIZE_CLASSES[size];
+  const zhuyin = useReadingStyle() === 'zhuyin' && showPinyin;
+  // Zhuyin beside a character needs a character of at least 21px (.zy-text); the marks around it match.
+  const teachingTextSizeClass = zhuyin && size !== 'lg' ? 'text-[21px]' : TEACHING_TEXT_SIZE_CLASSES[size];
   const displayWords = words;
 
   const focusTokenIds = useMemo(
@@ -53,19 +57,20 @@ export function InteractiveGrammarSentence({
     [characterPreference, displayWords, focusTerms],
   );
 
-  // A closing mark that is its own token rides as the previous word's suffix, so it never wraps alone.
+  // A closing mark rides as the previous word's suffix, so it never starts a line.
   const shownWords = useMemo(() => displayWords.reduce<GrammarWordToken[]>((shown, word) => {
     const previous = shown[shown.length - 1];
-    if (previous && CLOSING_PUNCTUATION.test(word.traditional)) {
-      shown[shown.length - 1] = { ...previous, suffix: `${previous.suffix ?? ''}${word.traditional}` };
-    } else shown.push(word);
+    const mark = previous ? LEADING_MARKS.exec(word.prefix ?? word.traditional)?.[0] : undefined;
+    if (!mark) return [...shown, word];
+    shown[shown.length - 1] = { ...previous, suffix: `${previous.suffix ?? ''}${mark}` };
+    if (word.prefix) shown.push({ ...word, prefix: word.prefix.slice(mark.length).trimStart() || undefined });
     return shown;
   }, []), [displayWords]);
 
   return (
     <div
       className={cn(
-        'flex flex-wrap items-start gap-x-0 gap-y-3',
+        'flex flex-wrap items-start gap-x-0 gap-y-3 [--zy-leading:1.5]',
         align === 'center' && 'justify-center',
         className,
       )}
@@ -79,6 +84,7 @@ export function InteractiveGrammarSentence({
         const role = isFocus ? (word.mark ? 'number' : getGrammarSemanticRole(text)) : undefined;
         const roleColorClass = role ? getSemanticRoleClasses(role) : undefined;
         const roleSoftBgClass = role ? getSemanticRoleSoftBgClasses(role) : 'hover:bg-brand-primary-soft focus-visible:bg-brand-primary-soft active:bg-brand-primary-soft';
+        const syllables = zhuyin && !skipped ? alignWordSyllables(text, word.pinyin) : null;
         const isAligned = Boolean(word.alignmentId && word.alignmentId === activeAlignmentId);
 
         return (
@@ -91,6 +97,7 @@ export function InteractiveGrammarSentence({
               )}
               <SmartSentence
                 text={text}
+                syllables={syllables}
                 characterPreference={characterPreference}
                 onWordClick={(selectedWord) => {
                   onActiveAlignmentChange?.(word.alignmentId ?? null);
@@ -110,15 +117,15 @@ export function InteractiveGrammarSentence({
                 )}
               />
               {word.suffix && (
-                <span className={cn('-ml-0.5 font-chinese font-black leading-tight text-ui-ink-strong', teachingTextSizeClass)}>
+                <span className={cn(syllables ? '-ml-1.5' : '-ml-0.5', 'font-chinese font-black leading-tight text-ui-ink-strong', teachingTextSizeClass)}>
                   {word.suffix}
                 </span>
               )}
             </span>
 
-            {showPinyin && !skipped && (
+            {showPinyin && !skipped && !syllables && (
               <span className={cn('mx-0.5 mt-1 whitespace-nowrap text-[11px] font-extrabold leading-none sm:text-xs', isFocus && roleColorClass ? roleColorClass : 'text-brand-primary-text')}>
-                {word.pinyin}
+                <Reading pinyin={word.pinyin} />
               </span>
             )}
           </span>

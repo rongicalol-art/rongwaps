@@ -1,9 +1,8 @@
 import { memo, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { AppIcon, SentenceWordTooltipPortal, TranslationLines, sentenceLookupHandlers, useSentenceSegments, useSentenceWordHover } from '../../../lib/widgets';
+import { AppIcon, SentenceWordTooltipPortal, TranslationLines, sentenceLookupHandlers, useSentenceSegments, useSentenceWordHover, CLOSING_MARK, Reading, useReadingStyle, WithZhuyin } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import { alignSentenceSyllables } from '../../../utils/pinyin/pinyinTones';
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { splitDialogueTurns } from '../../../utils/lesson/dialogueTurns';
 import { cn } from '../../../utils/cn';
 import type { SentenceSegment } from '../../../types/sentenceLookup';
@@ -58,6 +57,7 @@ const SentenceCard = memo(function SentenceCard({
 }: SentenceCardProps) {
   const reduceMotion = useReducedMotion();
   const { record } = sentence;
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const chars = useMemo(() => Array.from(text), [text]);
   const codeUnitToCharIndex = useMemo(() => {
     const map = new Map<number, number>();
@@ -175,7 +175,9 @@ const SentenceCard = memo(function SentenceCard({
                           onContextMenu={(event) => event.preventDefault()}
                           className={cn('relative', highlighted[index] && 'text-brand-primary-text')}
                         >
-                          {stacked && isHan ? (
+                          {stacked && isHan && zhuyin ? (
+                            <WithZhuyin syllable={syllables?.[index]?.text} beforeMark={CLOSING_MARK.test(chars[index + 1] ?? '')}>{char}</WithZhuyin>
+                          ) : stacked && isHan ? (
                             <ruby className="[ruby-align:center]">
                               {char}
                               <rt className="pb-0.5 font-sans text-[11px] font-semibold tracking-normal text-ui-ink sm:text-[13px]">{syllables?.[index]?.text}</rt>
@@ -183,7 +185,7 @@ const SentenceCard = memo(function SentenceCard({
                           ) : char}
                           {peek === index && syllables?.[index] && (
                             <span className="pointer-events-none absolute bottom-full left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xs bg-ui-surface px-1 font-sans text-sm font-semibold leading-tight text-ui-ink">
-                              {syllables[index]?.text}
+                              <Reading pinyin={syllables[index]?.text} />
                             </span>
                           )}
                         </span>
@@ -219,7 +221,7 @@ const SentenceCard = memo(function SentenceCard({
           >
             <div className="mt-3 border-t-2 border-ui-divider pt-3">
               {!hidePinyin && record.pinyin && !isAligned && (
-                <p className="mb-1 text-base font-medium leading-snug text-ui-ink sm:text-lg">{numberToToneMarks(record.pinyin)}</p>
+                <p className="mb-1 text-base font-medium leading-snug text-ui-ink sm:text-lg"><Reading pinyin={record.pinyin} /></p>
               )}
               <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
                 <p className="ui-translation min-w-0 text-base sm:text-lg">

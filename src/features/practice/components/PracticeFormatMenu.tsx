@@ -4,6 +4,7 @@ import {
   AppIcon,
   Drawer,
   SegmentedControl,
+  useReadingStyle,
 } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import {
@@ -30,7 +31,7 @@ const FORMAT_OPTIONS = {
   meaning: { value: 'meaning', label: 'Meaning', icon: <AppIcon name="dictionary" size={16} /> },
 } as const;
 
-const formatOptions = <T extends FormatType>(...types: T[]) => types.map((type) => FORMAT_OPTIONS[type]);
+const ZHUYIN_OPTION = { value: 'pinyin', label: 'Zhuyin', icon: <span className="zy-line text-sm font-black">ㄅ</span> } as const;
 
 const FormatField: React.FC<{ label: string; aside?: React.ReactNode; children: React.ReactNode }> = ({ label, aside, children }) => (
   <div className="space-y-2">
@@ -46,7 +47,7 @@ const FormatField: React.FC<{ label: string; aside?: React.ReactNode; children: 
   </div>
 );
 
-function formatLabel(type: FormatType) {
+function formatLabel(type: FormatType, zhuyin: boolean) {
   switch (type) {
     case 'hanzi':
       return {
@@ -55,8 +56,8 @@ function formatLabel(type: FormatType) {
       };
     case 'pinyin':
       return {
-        icon: <span className="text-xs font-black leading-none text-brand-primary-text">pīn</span>,
-        text: 'Pinyin',
+        icon: <span className={cn('font-black leading-none text-brand-primary-text', zhuyin ? 'zy-line text-sm' : 'text-xs')}>{zhuyin ? 'ㄅ' : 'pīn'}</span>,
+        text: zhuyin ? 'Zhuyin' : 'Pinyin',
       };
     case 'meaning':
       return {
@@ -73,6 +74,8 @@ function formatLabel(type: FormatType) {
  */
 export function PracticeFormatMenu({ mode, isMatchPair = false, className = '' }: PracticeFormatMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const zhuyin = useReadingStyle() === 'zhuyin';
+  const formatOptions = <T extends FormatType>(...types: T[]) => types.map((type) => ({ ...(zhuyin && type === 'pinyin' ? ZHUYIN_OPTION : FORMAT_OPTIONS[type]), value: type }));
 
   const quizFormat = useAppStore((state) => state.quizFormat);
   const quizQuestionType = useAppStore((state) => state.quizQuestionType);
@@ -101,7 +104,7 @@ export function PracticeFormatMenu({ mode, isMatchPair = false, className = '' }
   };
 
   const flow = (() => {
-    const meta = (type: FormatType) => ({ ...formatLabel(type), tone: 'text-ui-ink' });
+    const meta = (type: FormatType) => ({ ...formatLabel(type, zhuyin), tone: 'text-ui-ink' });
     const audio = { icon: <AppIcon name="audio" size={15} />, text: 'Audio', tone: 'text-brand-primary' };
     const typing = { icon: <AppIcon name="keyboard" size={15} />, text: 'Typing', tone: 'text-brand-primary' };
     if (isMatchPair) {

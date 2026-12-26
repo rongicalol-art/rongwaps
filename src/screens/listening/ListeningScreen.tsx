@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { SAMPLE_BOOKS } from '../../data/books';
 import { FeedbackBottomBar, LessonComplete, PracticeFormatMenu } from '../../features/practice';
 import { CharacterBreakdownOverlay } from '../../features/character-breakdown';
-import { ActionButton, AppIcon, ScreenLayout } from '../../lib/widgets';
+import { ActionButton, AppIcon, ScreenLayout, useChoiceText, useReadingStyle } from '../../lib/widgets';
 import { useListening } from './hooks/useListening';
 import { AudioControls } from './AudioControls';
 import { ListeningOptions } from './ListeningOptions';
@@ -55,14 +55,16 @@ export function ListeningScreen({ activeBookId = 1, selectedLessons = [], isLibr
 
   const activeBook = SAMPLE_BOOKS.find(b => b.id === activeBookId) || SAMPLE_BOOKS[0];
   const showPinyin = useAppStore((state) => state.showPinyin);
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const autoAdvanceCorrect = useAppStore((state) => state.autoAdvanceCorrect);
   const autoAdvance = isCorrect ? autoAdvanceCorrect : false;
   const listeningChoiceType = useAppStore((state) => state.listeningChoiceType);
+  const choiceText = useChoiceText(listeningChoiceType);
 
   const listeningTitleMap: Record<ListeningChoiceType, string> = {
     meaning: 'Select the meaning',
     hanzi: 'Select the character',
-    pinyin: 'Select the pinyin',
+    pinyin: zhuyin ? 'Select the zhuyin' : 'Select the pinyin',
   };
 
   usePracticeHeaderRegistration({
@@ -158,7 +160,7 @@ export function ListeningScreen({ activeBookId = 1, selectedLessons = [], isLibr
 
       <FeedbackBottomBar 
         status={!isChecked ? 'idle' : (isCorrect ? 'correct' : 'wrong')}
-        correctAnswer={getCardChoiceTarget(currentCard, listeningChoiceType)}
+        correctAnswer={choiceText(getCardChoiceTarget(currentCard, listeningChoiceType))}
         pinyin={showPinyin ? currentCard.pinyin : undefined}
         onContinue={isCorrect ? handleCheck : retryAnswer}
         showCheck={false}

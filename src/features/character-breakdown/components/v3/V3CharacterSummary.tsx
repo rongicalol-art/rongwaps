@@ -17,6 +17,7 @@ import { useLevel } from '../../../../hooks/useLevels';
 import { useMediaQuery } from '../../../../hooks/useMediaQuery';
 import { readingHeadline, type EntryReading, type WordEntry } from '../../../../utils/vocabulary/wordEntry';
 import { AlsoReadings } from '../AlsoReadings';
+import { Reading } from '../../../../lib/widgets';
 
 export function V3CharacterSummary({
   character,
@@ -79,7 +80,7 @@ export function V3CharacterSummary({
         <CharacterHeroPanel character={character} accentHex={accentHex} />
         <div className="flex min-w-0 max-w-full flex-col items-start gap-1.5 text-left">
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            {pinyin && <span className="truncate text-2xl font-black sm:text-[26px] leading-tight text-brand-primary-text">{numberToToneMarks(pinyin)}</span>}
+            {pinyin && <span className="min-w-0 text-2xl font-black sm:text-[26px] leading-tight text-brand-primary-text"><Reading pinyin={pinyin} both /></span>}
             {entry && lead ? (
               <AlsoReadings readings={entry.readings} lead={lead} onSelect={onSelectReading} />
             ) : indexedOtherReadings.length > 0 && (
@@ -88,7 +89,7 @@ export function V3CharacterSummary({
                 {indexedOtherReadings.map((reading, index) => (
                   <span key={reading.pinyin}>
                     {index > 0 && ' · '}
-                    <span className="text-brand-primary">{reading.pinyin}</span>
+                    <span className="text-brand-primary"><Reading pinyin={reading.pinyin} /></span>
                   </span>
                 ))}
               </span>
