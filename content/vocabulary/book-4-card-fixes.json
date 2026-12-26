@@ -1,0 +1,17 @@
+{
+  "fixes": [
+    {
+      "id": "B4L09-1-45",
+      "field": "pinyin",
+      "value": "qiǎngpò",
+      "reason": "強迫 is qiǎngpò in the Ministry of Education's 重編國語辭典修訂本 and in CC-CEDICT; no dictionary has qiángpò."
+    },
+    {
+      "id": "B4L03-1-39",
+      "field": "pinyin",
+      "value": "nǎlǐ/nǎr",
+      "reason": "哪兒 is one syllable, as the same word's card in Book 1 (B1L05-1-03) has it."
+    }
+  ],
+  "newCards": []
+}

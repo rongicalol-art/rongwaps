@@ -5236,14 +5236,20 @@
       "bookId": 1,
       "lessonId": 6,
       "partId": 2,
-      "traditional": "聽說這部電影很有趣，我們晚一起去看，好不好？",
+      "traditional": "聽說這部電影很有趣，我們晚上一起去看，好不好？",
       "simplified": "听说这部电影很有趣，我们晚上一起去看，好不好？",
       "pinyin": "Tīngshuō zhè bù diànyǐng hěn yǒuqù. Wǒmen wǎnshang yìqǐ qù kàn, hǎo bù hǎo?",
       "english": "I heard that this movie is very interesting. How about we go to see it tonight?",
       "printedPage": 141,
       "sourceOcrId": "B1L06-D02-L01",
       "provenance": "textbook-ocr",
-      "confidence": "high"
+      "confidence": "high",
+      "audio": {
+        "voice": "book",
+        "file": "B1-06-2-1.mp3",
+        "start": 0.04,
+        "end": 8.08
+      }
     },
     {
       "id": "B1L06-2-01-D02L02",
@@ -8273,7 +8279,7 @@
       "lessonId": 15,
       "partId": 2,
       "traditional": "這個星期六是元宵節，妳跟友美會去看燈會嗎？",
-      "pinyin": "Zhè ge xīngqī liù shì Yuánxiāojié, nǐ gēn Yǒuměi huì qù kàn dēnghuì ma?",
+      "pinyin": "Zhè ge xīngqí liù shì Yuánxiāojié, nǐ gēn Yǒuměi huì qù kàn dēnghuì ma?",
       "english": "This Saturday is the Lantern Festival. Will you and Youmei go to see the Lantern Carnival?",
       "printedPage": 351,
       "sourceOcrId": "B1L15-D02-L06",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "df364096342aaf9c",
+  "version": "277e004833b22efc",
   "totalCount": 48,
   "books": [
     {
@@ -14,15 +14,15 @@
       "bookId": 2,
       "count": 16,
       "path": "/data/lesson-tests/book-2.json",
-      "sha256": "c498184c9cf3a6e048a0990395eb0f020f20f17c32a0f593809be74829b559ac",
+      "sha256": "a2288441208f5d23a40c1b025f3bfc42b1d4991944e33b765bd6c946bda7c894",
       "bytes": 1646536
     },
     {
       "bookId": 3,
       "count": 16,
       "path": "/data/lesson-tests/book-3.json",
-      "sha256": "630448ccce1df534b65c6f4837d71a7c608a074ef81a006e7b1bd7f954ece6f3",
-      "bytes": 1955164
+      "sha256": "7e5cf6ba470c424e5c3ad4e388e163fff82091042af0fcabac792ae8f1e27880",
+      "bytes": 1955165
     }
   ],
   "lessons": [
@@ -219,7 +219,7 @@
       "bookId": 2,
       "lessonId": 12,
       "path": "/data/lesson-tests/book-2/lesson12.json",
-      "sha256": "cbe3e828edbdfb286b9c9d984dd7d1ec1fda5d0f2a59d959eb45787cd3aa4add",
+      "sha256": "e605e0f8f78e312750b18a6e4809690e432eb979879fcc60034cf002fd20e3e0",
       "bytes": 104324
     },
     {
@@ -254,8 +254,8 @@
       "bookId": 3,
       "lessonId": 1,
       "path": "/data/lesson-tests/book-3/lesson01.json",
-      "sha256": "81cc84a8e2274ee35b5c21977f39fdaac1ef8fd3b637f1537fce9200214ad5ae",
-      "bytes": 129404
+      "sha256": "b62274fcfb526f7ee2dd2da787af6f8755a8003f0689c52dd5fa1add29fd2e1c",
+      "bytes": 129403
     },
     {
       "bookId": 3,
@@ -275,7 +275,7 @@
       "bookId": 3,
       "lessonId": 4,
       "path": "/data/lesson-tests/book-3/lesson04.json",
-      "sha256": "7cc736b99418b71292486e8e5bbd2c1adc59de076fa9c6f85ab74f39baec30cf",
+      "sha256": "ca0c3ac491547f6ba9a1ae8682adc2f920463eb6e3b0d6e9446f83e87a3a9ac0",
       "bytes": 117858
     },
     {
@@ -289,42 +289,42 @@
       "bookId": 3,
       "lessonId": 6,
       "path": "/data/lesson-tests/book-3/lesson06.json",
-      "sha256": "5a1782c3530ab897b9bdf2b5756cd2b52c4dcdf714ef4aae1ebacc1efc6b66f7",
+      "sha256": "0373c20d6d1833dadfe0102e464571a215e738ed4ed8956c63a2f8e1c24f1cc3",
       "bytes": 115005
     },
     {
       "bookId": 3,
       "lessonId": 7,
       "path": "/data/lesson-tests/book-3/lesson07.json",
-      "sha256": "0ee96bacd0c14aaca4f47a89bef498ee5afdf486a38fd04e4f913879eccab6db",
+      "sha256": "fa16fdb22c9ec9524934b6242719487c6bbbfc77d4de360f7ba0ae7311cc2715",
       "bytes": 117865
     },
     {
       "bookId": 3,
       "lessonId": 8,
       "path": "/data/lesson-tests/book-3/lesson08.json",
-      "sha256": "099c25dfcebb37795e7e5aa7c8b1d460a653d6a43575c666ef057d1a87d775d9",
-      "bytes": 118524
+      "sha256": "cfde7c83f45272a0e2feee75ab458ce91c151be7f228b2109664eb5c13f4c671",
+      "bytes": 118526
     },
     {
       "bookId": 3,
       "lessonId": 9,
       "path": "/data/lesson-tests/book-3/lesson09.json",
-      "sha256": "947520c9aa378b7f8b54eb67ad0375e2dc284fbd2ceceb7615f576b54957f33d",
+      "sha256": "cc9f2748c68444646704c63cb97b637dfa5dbf716043bc723f514a5970dab33d",
       "bytes": 117234
     },
     {
       "bookId": 3,
       "lessonId": 10,
       "path": "/data/lesson-tests/book-3/lesson10.json",
-      "sha256": "e40b486f18d08b72a14d0b8fc936e4ae19cbfa8e5b0cb3a5a2053d43a7c0fb88",
+      "sha256": "0388ba6057ef52a34900a7efb2b909725ce43a6c4228d2263cb97122ebf454e0",
       "bytes": 123934
     },
     {
       "bookId": 3,
       "lessonId": 11,
       "path": "/data/lesson-tests/book-3/lesson11.json",
-      "sha256": "f98e9166bd4276184e4ff769f9bd9b180e689c865df51f34d338280498e789ab",
+      "sha256": "a2ababe3faab6c66aef8297c6045771e902ed10a753017361b3c175ce1d23457",
       "bytes": 122753
     },
     {
@@ -338,28 +338,28 @@
       "bookId": 3,
       "lessonId": 13,
       "path": "/data/lesson-tests/book-3/lesson13.json",
-      "sha256": "c110967572460c606d2b7afa28d6ccd925467f47ce791e5215563ff645a593a9",
+      "sha256": "c967537fdd8dcdc3b0a27542726f022062305d529d0879b04349fb007cf9a372",
       "bytes": 125781
     },
     {
       "bookId": 3,
       "lessonId": 14,
       "path": "/data/lesson-tests/book-3/lesson14.json",
-      "sha256": "c78178c3b3e3f0bb8d32d2999ed2217d5e143f7d5637b5a0813b567c6f41608e",
+      "sha256": "55ccd3d3bf30ac43ff5a8de512ba4a41c9998e21d90ebc2aee2919e20bb92270",
       "bytes": 125326
     },
     {
       "bookId": 3,
       "lessonId": 15,
       "path": "/data/lesson-tests/book-3/lesson15.json",
-      "sha256": "fd505bdcbab2f5a85ae2e13b1c74d1d767e96df203b4ef7fcacbfc8c3f6e9b88",
+      "sha256": "647d267ac9fabf42868585c42464822ad6743ca9fde49f639a1b710804eb68ae",
       "bytes": 120999
     },
     {
       "bookId": 3,
       "lessonId": 16,
       "path": "/data/lesson-tests/book-3/lesson16.json",
-      "sha256": "864ea37d49525e76a1fdf5b68eaa859c89e1d0da04f657b49e0fa8d05a54bd7f",
+      "sha256": "019523ceb64ee890edba2500eba7ab6024fe8d1657229d1b44332499bac4d39a",
       "bytes": 123115
     }
   ]

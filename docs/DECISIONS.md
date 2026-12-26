@@ -10,6 +10,12 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-26 — A sentence's pinyin follows the book, and a test holds it there
+
+- Chosen: in every sentence 不 and 一 are written with their tone changes, and a course word reads as on its own card (研究 yánjiù). About 740 of the 3,514 card sentences, 380 dictionary examples and 100 lines in grammar, readings and tests were corrected; 18 sentences had a wrong or missing character. Book 3's were checked against the scan, the words against the Ministry's 重編國語辭典修訂本. Where the book and that dictionary disagree (場 chǎng, 當天 dāngtiān), the book stays. 一 keeps yī in dates, floors, orders and one o'clock.
+- Reason: owner, 2026-12-26: "fix". Zhuyin is made from this pinyin, and there is no Taiwanese reader to ask, so the check has to run by itself.
+- Affects: `tests/content/sentenceReadings.test.ts`, `content/vocabulary/`, `content/dictionary/`, `content/vocabulary/book-{3,4}-card-fixes.json`, `scripts/content/exportCourseExamples.ts`.
+
 ### 2026-12-26 — One pop-up tells everyone about languages and zhuyin
 
 - Chosen: every learner sees it once per device, on the plain Learn screen: a sample word that changes as they pick a language and pinyin or zhuyin, then one button that applies both. Closing it changes nothing. It replaces the "use the app in Indonesian?" question after sign-in (the landing page keeps that one), opens before the other notices, and the learner survey waits 30 minutes after it. The reading is saved before the app starts again in the new language.
