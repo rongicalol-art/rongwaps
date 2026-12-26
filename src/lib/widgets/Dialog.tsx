@@ -103,6 +103,8 @@ export function DialogBackdrop({
       exit={{ opacity: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.16 }}
       onClick={closeOnClick ? onClose : undefined}
+      // A tap that doesn't close must not take the focus out of the window: Escape and Tab still belong to it.
+      onMouseDown={closeOnClick ? undefined : (event) => event.preventDefault()}
       className={cn('absolute inset-0 bg-ui-scrim/40 cursor-pointer', className)}
     />
   );

@@ -34,7 +34,7 @@ const TEXT_NAMES = new Set(['aria-label', 'aria-description', 'ariaLabel', 'titl
   'cancelLabel', 'closeLabel', 'loadingLabel', 'confirmLoadingLabel', 'hint', 'subtitle', 'headline', 'line', 'emptyTitle', 'emptyDescription']);
 /** Names, what search engines read, and the question asked in the learner's own language. */
 const STAYS_ENGLISH = new Set(['TOCFL', 'Kai', 'Flashcard actions · safe preview', 'Failed to load animation']);
-const OWN_WORDS = /HelpLanguageOffer|landing\/landingContent|[a-z]Preview\.ts$/;
+const OWN_WORDS = /HelpLanguageOffer|StudyYourWay\.tsx|landing\/landingContent|[a-z]Preview\.ts$/;
 
 const files = readdirSync('src', { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile() && /\.tsx?$/.test(entry.name)).map((entry) => join(entry.parentPath, entry.name))

@@ -63,7 +63,9 @@ export function InteractiveGrammarSentence({
     const mark = previous ? LEADING_MARKS.exec(word.prefix ?? word.traditional)?.[0] : undefined;
     if (!mark) return [...shown, word];
     shown[shown.length - 1] = { ...previous, suffix: `${previous.suffix ?? ''}${mark}` };
+    // Only a token that is nothing but the mark goes; any other stays, without it.
     if (word.prefix) shown.push({ ...word, prefix: word.prefix.slice(mark.length).trimStart() || undefined });
+    else if (word.traditional !== mark) shown.push({ ...word, traditional: word.traditional.slice(mark.length), simplified: word.simplified?.replace(LEADING_MARKS, '') });
     return shown;
   }, []), [displayWords]);
 

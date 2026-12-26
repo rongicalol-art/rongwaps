@@ -75,7 +75,7 @@ function DigitCell({ token }: { token?: GrammarWordToken }) {
  * never scrolling sideways.
  */
 export function PlaceValueTable({ page, characterPreference, showPinyin, columns, rows }: PlaceValueTableProps) {
-  const zhuyin = useReadingStyle() === 'zhuyin';
+  const zhuyin = useReadingStyle() === 'zhuyin' && showPinyin;
   const [openId, setOpenId] = useState<string | null>(rows[0]?.id ?? null);
   const columnCount = columns.length;
   const half = Math.ceil(columnCount / 2);

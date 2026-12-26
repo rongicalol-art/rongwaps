@@ -8,7 +8,7 @@ const OFFERS = {
 };
 
 /**
- * Once, on a device set to Indonesian or Vietnamese: the app can be in that language. Either answer is kept; Settings
+ * On the landing page, once, on a device set to Indonesian or Vietnamese: the app can be in that language. Either answer is kept; Settings
  * changes it later. `isBusy`: the learner is studying or has something else open.
  */
 export function HelpLanguageOffer({ isBusy, onAnswered }: { isBusy: boolean; onAnswered: () => void }) {
