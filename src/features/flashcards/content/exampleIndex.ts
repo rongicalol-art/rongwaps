@@ -34,7 +34,7 @@ function candidates(postings: Postings, terms: string[]): number[] {
   const ids = new Set<number>();
   for (const term of terms) {
     let rarest: number[] | undefined;
-    for (const char of new Set(term)) {
+    for (const char of new Set(term.replaceAll('…', ''))) {
       const list = postings.get(char);
       if (!list) {
         rarest = undefined;

@@ -11,6 +11,18 @@
       "field": "pinyin",
       "value": "nǎlǐ/nǎr",
       "reason": "哪兒 is one syllable, as the same word's card in Book 1 (B1L05-1-03) has it."
+    },
+    {
+      "id": "B4L01-2-18",
+      "field": "traditional",
+      "value": "必需",
+      "reason": "Vs-attr “necessary” is 必需; 必須 is the adverb “must” of Book 2 (B2L15-2-01). The card's own sentence prints 必需的."
+    },
+    {
+      "id": "B4L01-2-18",
+      "field": "simplified",
+      "value": "必需",
+      "reason": "the same."
     }
   ],
   "newCards": []

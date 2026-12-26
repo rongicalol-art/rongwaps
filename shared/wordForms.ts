@@ -3,8 +3,15 @@
 const MAX_OPTIONAL_GROUPS = 3;
 
 /**
- * Expand the optional groups of one slash-free form. Notation is ASCII after
- * NFKC normalization: `(一)點(兒)` means 一 and 兒 are optional, so every
+ * The notation in ASCII, and only the notation: the comma inside a saying stays as its sentences print it
+ * (臺上一分鐘，臺下十年功). The gap before a pattern (……之一) and the mark after a question (這還用說嗎？) are not said.
+ */
+const plainForms = (word: string) => word.replace(/／/g, '/').replace(/（/g, '(').replace(/）/g, ')')
+  .split('/').map((form) => form.trim().replace(/^…+|[…？！。]+$/gu, '')).filter(Boolean);
+
+/**
+ * Expand the optional groups of one slash-free form (`plainForms`):
+ * `(一)點(兒)` means 一 and 兒 are optional, so every
  * combination is a real spoken form (一點兒, 一點, 點兒, 點).
  */
 function expandOptionalGroups(form: string): string[] {
@@ -59,15 +66,16 @@ function expandOptionalGroups(form: string): string[] {
  * - `(...)` means "optional": 有(一)點(兒) → 有一點兒, 有一點, 有點兒, 有點.
  * - Combined forms: 車(子)/汽車 → 車子, 汽車, 車.
  *
- * Everything else (～, 、, …, ASCII letters) is kept literally. Returns
+ * - `……` inside a pattern: 哪裡有……的道理 matches its parts in order (`gapRanges`).
+ *
+ * Everything else (～, 、, ASCII letters) is kept literally. Returns
  * longest-first so callers that scan for "the form actually present" hit the
  * most specific match first.
  */
 export function extractSearchVariants(word: string): string[] {
   if (!word) return [];
   const variants = new Set<string>();
-  const parts = word.normalize('NFKC').split('/').map((p) => p.trim()).filter(Boolean);
-  for (const part of parts) {
+  for (const part of plainForms(word)) {
     for (const form of expandOptionalGroups(part)) {
       if (form) variants.add(form);
     }
@@ -90,6 +98,17 @@ export function extractWordVariants(front: string, traditional?: string, simplif
   return Array.from(variants).sort((a, b) => b.length - a.length);
 }
 
+/** Where the parts of a pattern with a gap stand (哪裡有不承認的道理), one after the other; empty when one is missing. */
+function gapRanges(sentence: string, form: string): Array<[number, number]> {
+  const ranges: Array<[number, number]> = [];
+  for (const part of form.split(/…+/)) {
+    const at = sentence.indexOf(part, ranges.at(-1)?.[1] ?? 0);
+    if (at === -1) return [];
+    ranges.push([at, at + part.length]);
+  }
+  return ranges;
+}
+
 /**
  * True when the sentence uses the word: it contains one of the expanded forms,
  * or — for separable verb-object cards (`pos` has `-sep`: V-sep 找錢, Vs-sep 傷心,
@@ -103,7 +122,7 @@ export function sentenceMatchesForms(
   pos?: string,
 ): boolean {
   if (!sentence) return false;
-  if (forms.some((form) => form && sentence.includes(form))) return true;
+  if (forms.some((form) => form && (sentence.includes(form) || (form.includes('…') && gapRanges(sentence, form).length > 0)))) return true;
   if (pos === 'Ph') return forms.some((form) => /^.一.$/.test(form) && sentence.includes(form.replace('一', '了一')));
   return Boolean(pos?.includes('-sep')) && splitWordRanges(sentence, forms).length > 0;
 }
@@ -118,11 +137,17 @@ const INSIDE_A_WORD = /^(?![個个]?(?:星期|[週周次月]|禮拜|礼拜))[^�
 /**
  * Where a separable word stands when the sentence splits it: [start, end] of the verb and of the object in
  * 媽媽生他的氣. The closest pair wins (救護車要救人一命: the second 救). Empty when no form is split here.
+ * A pattern with a gap gives the place of each of its parts.
  */
 export function splitWordRanges(sentence: string, forms: readonly string[]): Array<[number, number]> {
   let best: Array<[number, number]> = [];
   let gap = Infinity;
   for (const form of forms) {
+    if (form.includes('…')) {
+      const ranges = gapRanges(sentence, form);
+      if (ranges.length > 0) return ranges;
+      continue;
+    }
     const [verb, object] = [form.slice(0, 1), form.slice(1)];
     if (!object) continue;
     for (let at = sentence.indexOf(object); at !== -1; at = sentence.indexOf(object, at + 1)) {

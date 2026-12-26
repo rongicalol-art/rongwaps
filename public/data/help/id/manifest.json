@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "fda5576dd90ce6ce",
+  "version": "6bd4f998ce272064",
   "totalCount": 16061,
   "books": [
     {
@@ -49,8 +49,8 @@
       "bookId": 3,
       "count": 1022,
       "path": "/data/help/id/cards-3.json",
-      "sha256": "6d8465d296fcaa56b975ced4407a94e8e7b21d06f0b6cbf9c7c2b21a82ccd2fb",
-      "bytes": 31777
+      "sha256": "6793a8a3d476f36623574d86434d1e33a2ed1b2c87cb7970c75a264dee53c1d4",
+      "bytes": 31802
     },
     {
       "bookId": 13,
