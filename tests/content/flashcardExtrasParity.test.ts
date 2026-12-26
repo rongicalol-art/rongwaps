@@ -69,8 +69,8 @@ test('no card back repeats a sentence, and ç›¤ "plate of" skips the keyboard (é
 });
 
 test('every card of a finished book has a sentence of its own right under its word', () => {
-  // The owner's wish of 2026-12-26; Book 4 follows.
-  const finished = [1, 2, 3];
+  // The owner's wish of 2026-12-26.
+  const finished = [1, 2, 3, 4];
   const { shards } = read<GenericContentManifest>('public/data/flashcard-extras/manifest.json');
   const rows = new Map(shards!.flatMap((shard) => read<{ items: FlashcardExtrasRow[] }>(`public${shard.path}`).items).map((row) => [row.key, row]));
   const cards = prepareVocabulary(finished.flatMap((book) => read<{ items: unknown[] }>(`public/data/vocabulary/book-${book}.json`).items));

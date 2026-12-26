@@ -23,6 +23,36 @@
       "field": "simplified",
       "value": "必需",
       "reason": "the same."
+    },
+    {
+      "id": "B4L11-1-36",
+      "field": "pinyin",
+      "value": "zhī",
+      "reason": "the card's own recording speaks a level tone; the Ministry of Education's 重編國語辭典修訂本 has zhī for the measure word 只."
+    },
+    {
+      "id": "B4L06-2-09",
+      "field": "pinyin",
+      "value": "níngyuàn",
+      "reason": "the card's own recording rises on 寧, like its neighbour 寧可 níngkě; the Ministry has níngyuàn."
+    },
+    {
+      "id": "B4L13-1-48",
+      "field": "pinyin",
+      "value": "yìjǔ liǎngdé",
+      "reason": "一 falls before a third tone, as recorded, and as the book writes its other 一 words (yìshǒu, yìkǒuqì)."
+    },
+    {
+      "id": "B4L15-1-44",
+      "field": "pinyin",
+      "value": "yìyán jiǔdǐng",
+      "reason": "一 falls before a second tone, as recorded, and as the book writes its other 一 words."
+    },
+    {
+      "id": "B4L13-1-49",
+      "field": "pinyin",
+      "value": "sōngle yì kǒuqì",
+      "reason": "一 falls before a third tone, as in 一口氣 yìkǒuqì (B4L16-1-31)."
     }
   ],
   "newCards": []
