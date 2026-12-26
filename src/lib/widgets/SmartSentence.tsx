@@ -213,7 +213,10 @@ export function SmartSentence({
   // Wrap at clause punctuation: a clause moves to the next line whole. A long one flows like plain text, so it can
   // share a phone's line with the play button instead of leaving the button on a line of its own.
   const [firstLine, fullLine] = zhuyin ? [FIRST_LINE_ZHUYIN, FULL_LINE_ZHUYIN] : [FIRST_LINE, FULL_LINE];
-  const renderRange = (start: number, end: number) => {
+  const textStart = turns?.[0].start ?? 0;
+  /** `labelEm`: the width a hanging speaker label takes from each of the turn's lines. */
+  const renderRange = (start: number, end: number, labelEm = 0) => {
+    const taken = Math.ceil((labelEm * fullLine) / FULL_LINE);
     const clauses: (typeof displaySegments)[] = [[]];
     displaySegments.forEach((seg) => {
       if (seg.index < start || seg.index >= end) return;
@@ -223,7 +226,7 @@ export function SmartSentence({
     });
     return clauses.filter((c) => c.length > 0).map((clause, i) => {
       const last = clause.at(-1)!;
-      const fits = last.index + last.segment.length - clause[0].index <= (clause[0].index === 0 ? firstLine : fullLine);
+      const fits = last.index + last.segment.length - clause[0].index <= (clause[0].index === textStart ? firstLine : fullLine) - taken;
       return <span key={i} className={fits ? 'inline-block max-w-full' : undefined}>{renderGlued(clause)}</span>;
     });
   };
@@ -250,7 +253,7 @@ export function SmartSentence({
                     <span className="text-[0.6em] font-black text-ui-muted">{turn.speaker}</span>
                   </span>
                 )}
-                {renderRange(turn.start, turn.end)}
+                {renderRange(turn.start, turn.end, turn.speaker ? (wideLabel ? 2.2 : 1.2) : 0)}
               </span>
             );
           })
