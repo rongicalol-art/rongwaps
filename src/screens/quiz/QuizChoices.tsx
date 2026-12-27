@@ -5,6 +5,7 @@ import { SAMPLE_BOOKS } from '../../data/books';
 import { PracticeChoiceButton, getPracticeChoiceState } from '../../features/practice';
 import { useQuizChoices } from './hooks/useQuiz';
 import { QuizHanziPrompt, QuizShell, type QuizModeProps } from './QuizShell';
+import { PROMPT_CARD_HEIGHT } from './formats/PickOne';
 import { useAppStore, type QuizQuestionType, type QuizChoiceType } from '../../store/useAppStore';
 import { useNumberKeySelection } from '../../hooks/useNumberKeySelection';
 import { useChineseLang } from '../../hooks/useChineseLang';
@@ -61,7 +62,7 @@ const QuizChoicesCard: React.FC<QuizChoicesCardProps> = ({
       <div
         ref={promptRef}
         data-quiz-card
-        className={cn(CARD_SURFACE_CLASS, 'flex h-[176px] w-full items-center justify-center sm:h-[220px] [@media(min-height:960px)]:md:h-[260px]')}
+        className={cn(CARD_SURFACE_CLASS, PROMPT_CARD_HEIGHT, 'flex w-full items-center justify-center')}
       >
         {questionType === 'hanzi' && (
           <QuizHanziPrompt front={currentCard.front} onOpenBreakdown={onOpenBreakdown} className="" />

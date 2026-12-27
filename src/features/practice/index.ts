@@ -6,6 +6,7 @@ export { CharacterAppearanceSection, ReadingStyleSection } from './settings/Char
 export { EmptyReviewState } from './components/EmptyReviewState';
 export { DOCK_SWAP, PracticeDockSlotOutlet, PracticeDockSlotProvider, usePracticeDockSlot } from './components/PracticeDockSlot';
 export { FeedbackBottomBar } from './components/FeedbackBottomBar';
+export { BarRoom, useBarCover } from './components/BarRoom';
 export { PracticeEmptyState } from './components/PracticeEmptyState';
 export { LessonComplete } from './components/LessonComplete';
 export { SessionComplete, StatTile, loadBird, BIRD_LAST_FRAME, formatTime } from './components/SessionComplete';
@@ -17,6 +18,7 @@ export { ResumeLaunch } from './components/ResumeLaunch';
 export { PracticeChoiceButton, getPracticeChoiceState } from './components/PracticeChoiceButton';
 export { PracticeFormatMenu } from './components/PracticeFormatMenu';
 
+export type { FeedbackWord } from './components/FeedbackBottomBar';
 export type { SessionStats } from './components/SessionComplete';
 export type { SessionNextStep } from './components/SessionNextStep';
 export type { PracticeChoiceState } from './components/PracticeChoiceButton';
