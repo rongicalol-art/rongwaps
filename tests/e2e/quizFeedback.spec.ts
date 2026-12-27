@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { createLearner, deviceFor, openLessonOne, signIn } from './support/learner.ts';
+import { createLearner, deviceFor, openHome, openLessonOne, signIn } from './support/learner.ts';
 
 // The result bar must never lie on the answers it is about: on a phone browser with its toolbars showing it once
 // covered the right answer. Every question type is one screen, so one type with three answers stands for the rest.
@@ -44,3 +44,43 @@ for (const [name, viewport] of [['a phone browser', { width: 390, height: 664 }]
     await device.close();
   });
 }
+
+// With several lessons the quiz has a dock. A wrong answer's bar sends it away and it comes back: it once came back on
+// top of the green tile that shows the word after the next right answer.
+test('after a wrong answer, the right-answer word still shows in front of the dock', async ({ browser }) => {
+  const learner = await createLearner({ school: true });
+  const device = await deviceFor(browser, await signIn(learner), { viewport: { width: 390, height: 664 } });
+  const page = await device.newPage();
+  await openHome(page);
+  await page.getByRole('button', { name: /^Lesson 2:/ }).click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Select' }).click();
+  await page.getByRole('button', { name: /^Lesson 3:/ }).click();
+  await page.getByRole('button', { name: /^Start/ }).click();
+  await page.getByRole('dialog', { name: 'Flashcards practice' }).getByRole('button', { name: /^Quiz/ }).click();
+  const quiz = page.getByRole('dialog', { name: 'Quiz practice' });
+  await quiz.getByText('Meaning', { exact: true }).click();
+  await quiz.getByRole('button', { name: 'Start quiz' }).click();
+  await expect(quiz.getByText('Select the meaning')).toBeVisible();
+
+  const gotIt = quiz.getByRole('button', { name: /^Got it/ });
+  const answers = quiz.locator('button[aria-pressed]:has(span.flex-1)');
+  const tile = quiz.locator('[data-quiz-word-pop] > div');
+  await expect(async () => {
+    if (!(await gotIt.isVisible())) await answers.first().click({ timeout: 2_000 });
+    await expect(gotIt).toBeVisible({ timeout: 1_500 });
+  }).toPass({ timeout: 40_000 });
+
+  await expect(async () => {
+    if (await gotIt.isVisible()) await gotIt.click();
+    await expect(gotIt).toBeHidden();
+    await answers.first().click({ timeout: 2_000 });
+    await expect(tile).toBeVisible({ timeout: 700 });
+    // The tile lets taps through, so it takes them for a moment to ask what is on top at its middle.
+    expect(await tile.evaluate((element) => {
+      element.style.pointerEvents = 'auto';
+      const box = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    })).toBe(true);
+  }).toPass({ timeout: 40_000 });
+  await device.close();
+});

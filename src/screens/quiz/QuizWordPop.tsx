@@ -19,7 +19,8 @@ const POP_MS = 1600;
 /**
  * A right answer that auto-advances skips the feedback bar, so its word pops up where the bar lives
  * (word, pinyin, meaning, no button) and slides away on its own. It never holds the next question. With a dock it
- * passes in front of it, in the lane the bar takes too: above the dock it would lie on the next question's answers.
+ * passes in front of it (one layer up: the dock comes back after a wrong answer and would paint over a tile on its own
+ * layer), in the lane the bar takes too: higher up it would lie on the next question's answers.
  */
 export const QuizWordPop: React.FC<{ word: QuizPopWord | null; nonce: string; clear: boolean }> = ({ word, nonce, clear }) => {
   const reduceMotion = useReducedMotion();
@@ -43,7 +44,7 @@ export const QuizWordPop: React.FC<{ word: QuizPopWord | null; nonce: string; cl
   }, [shown]);
 
   const pop = (
-    <div className={cn('pointer-events-none absolute inset-x-0 z-dock flex justify-center px-4 md:px-6', lane ? 'bottom-dock-safe' : 'bottom-0 pb-sheet-safe md:pb-8')}>
+    <div data-quiz-word-pop className={cn('pointer-events-none absolute inset-x-0 z-overlay flex justify-center px-4 md:px-6', lane ? 'bottom-dock-safe' : 'bottom-0 pb-sheet-safe md:pb-8')}>
       <AnimatePresence mode="popLayout">
         {shown && (
           <motion.div
