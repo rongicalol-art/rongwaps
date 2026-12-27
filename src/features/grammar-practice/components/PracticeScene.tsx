@@ -7,6 +7,7 @@ import { CastScene, IllustratedPicture, PictureScene } from './PictureScene';
 import { generatedSceneAssets, sceneArtKey } from './generatedPictureAssets';
 import { RouteScene } from './RouteScene';
 import { Reading } from '../../../lib/widgets';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 interface PracticeSceneProps {
   scene: Scene;
@@ -19,6 +20,7 @@ interface PracticeSceneProps {
 
 /** The picture an exercise is about. Pins may follow a reel's choice. */
 export function PracticeScene({ scene, arrived, renderChinese, reelPlace }: PracticeSceneProps) {
+  const zh = useChineseLang();
   // A clock or calendar is an illustration when one has been made for exactly what it shows.
   const art = generatedSceneAssets[sceneArtKey(scene) ?? ''];
   if (art) {
@@ -28,7 +30,7 @@ export function PracticeScene({ scene, arrived, renderChinese, reelPlace }: Prac
       <span className="grid grid-cols-4 gap-1 leading-tight">
         {scene.people.map((person) => (
           <span key={person.name} className="flex flex-col items-center">
-            <span className="font-chinese font-semibold text-sm text-ui-ink-strong sm:text-base">{person.name}</span>
+            <span lang={zh} className="font-chinese font-semibold text-sm text-ui-ink-strong sm:text-base">{person.name}</span>
             <span className="font-sans text-[10px] font-extrabold text-ui-muted-strong sm:text-xs"><Reading pinyin={person.pinyin} /></span>
           </span>
         ))}

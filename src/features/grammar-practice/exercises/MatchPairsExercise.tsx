@@ -6,6 +6,7 @@ import { PracticeChoiceButton, type PracticeChoiceState } from '../../practice';
 import { PracticePrompt } from '../components/PracticePrompt';
 import { textIn, type PracticeExerciseProps } from '../practiceTypes';
 import { ReadingUnder, ReadText } from '../../../lib/widgets';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 /** [line, reply] the learner paired. */
 type Pair = readonly [number, number];
@@ -18,6 +19,7 @@ type Pair = readonly [number, number];
 export function MatchPairsExercise({
   item, script, status, retryKey, showPinyin, showTranslation, onResult,
 }: PracticeExerciseProps<MatchPairsItem>) {
+  const zh = useChineseLang();
   const [matched, setMatched] = useState<Pair[]>([]);
   const [line, setLine] = useState<number | null>(null);
   const [reply, setReply] = useState<number | null>(null);
@@ -76,7 +78,7 @@ export function MatchPairsExercise({
             {number !== null && (
               <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-xs border-2 border-feedback-success text-xs font-black text-feedback-success">{number}</span>
             )}
-            <span className="font-chinese font-semibold text-base leading-snug text-balance sm:text-xl"><ReadText text={textIn(sentence, script)} pinyin={sentence.pinyin} show={showPinyin} /></span>
+            <span lang={zh} className="font-chinese font-semibold text-base leading-snug text-balance sm:text-xl"><ReadText text={textIn(sentence, script)} pinyin={sentence.pinyin} show={showPinyin} /></span>
           </span>
           <ReadingUnder text={textIn(sentence, script)} pinyin={sentence.pinyin} show={showPinyin} className="text-xs font-extrabold text-ui-muted-strong" />
           {showTranslation && <span className="text-xs font-extrabold text-ui-muted-strong">{sentence.english}</span>}
