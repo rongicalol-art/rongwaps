@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SAMPLE_BOOKS } from '../../data/books';
+import type { Flashcard } from '../../data/flashcards';
+import type { FeedbackWord } from '../../features/practice';
 import { useAppStore } from '../../store/useAppStore';
 import { buildMeasureWordChoices, createQuizRng, parseMeasureWord, type QuizFormat, type QuizTypeId } from '../../utils/vocabulary/quizDirector';
 import { sharedQuizText } from '../../utils/vocabulary/sharedQuiz';
@@ -93,6 +95,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
     ? 'hanzi'
     : beat?.format === 'sound-match' ? 'sound' : 'hanzi';
   const matchTitle = matchVariant === 'sound' ? 'Match the sounds' : 'Tap the pairs';
+  const feedbackWord = (card: Flashcard): FeedbackWord => ({ hanzi: card.front, pinyin: card.pinyin, meaning: card.back, simple: simpleDefinitions ? card.simple : undefined });
   const beatTitle = followUp === 'open' ? 'Choose the measure word' : isMatch ? matchTitle : beat ? TITLES[beat.format] : '';
   return (
     <QuizShell
@@ -109,9 +112,10 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
         : undefined}
       wide
       status={status}
-      correctAnswer={missedFeedback ? session.missedLabel : isPinyin ? numberToToneMarks(currentCard?.pinyin || '') : currentCard ? `${currentCard.front}  ${readingsInText(currentCard.back)}` : ''}
+      correctAnswer={missedFeedback ? session.missedPairs.map((card) => `${card.front} ${readingsInText(card.back)}`).join(', ') : isPinyin ? numberToToneMarks(currentCard?.pinyin || '') : currentCard ? `${currentCard.front}  ${readingsInText(currentCard.back)}` : ''}
       pinyin={!missedFeedback && !isPinyin && showPinyin ? currentCard?.pinyin : undefined}
-      word={single && currentCard ? { hanzi: currentCard.front, pinyin: currentCard.pinyin, meaning: currentCard.back, simple: simpleDefinitions ? currentCard.simple : undefined } : undefined}
+      word={single && currentCard ? feedbackWord(currentCard) : undefined}
+      missedWords={missedFeedback ? session.missedPairs.map(feedbackWord) : undefined}
       answerGiven={answerGiven}
       isCheckDisabled={needsSubmit ? !submitReady : status === 'idle'}
       onCheck={needsSubmit && status === 'idle' ? () => submitRef.current?.() : undefined}

@@ -161,7 +161,7 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
               aria-pressed={matched.has(card.id) ? undefined : picked?.side === 'left' && picked.id === card.id}
               selectedClassName={selected}
               selectedEdgeColor={activeBook.accentHex}
-              className="min-h-20"
+              className="min-h-17 tall:min-h-20"
             >
               {variant === 'sound'
                 ? <SoundFace card={card} playing={playingId === card.id} matched={matched.has(card.id)} />
@@ -176,7 +176,7 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
                 onClick={() => tap('right', meaning)}
                 selectedClassName={selected}
                 selectedEdgeColor={activeBook.accentHex}
-                className="min-h-20"
+                className="min-h-17 tall:min-h-20"
               >
                 <span className="text-base leading-snug sm:text-lg">
                   {readingsInText((simpleDefinitions && meaning.simple) ? meaning.simple : meaning.back)}

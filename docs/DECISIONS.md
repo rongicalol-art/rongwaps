@@ -10,6 +10,12 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-28 — A one-time pop-up shows how to pick several lessons
+
+- Chosen: every learner sees it once per device, on the plain Learn screen: three lesson tiles that a fingertip picks (hold, Select, tap the others), one line, one button. It names only what a learner can now do, not the fixes. Someone new chooses a language first and gets this at a later opening; the learner survey waits 30 minutes after it. For the next update, change `UPDATE_ID` and what the pop-up shows.
+- Reason: owner, 2026-12-28: "make a pop up for new update". The owner keeps the long press as the way in, and nothing in the app told learners about it.
+- Affects: `src/app/components/{UpdatePopup,UpdatePopupLauncher,SurveyLauncher}.tsx`, `src/app/updatePopup.ts`, `tests/e2e/updatePopup.spec.ts`.
+
 ### 2026-12-27 — Books 3 and 4 too: a sentence on every card, both languages, and a reason never names a place
 
 - Chosen: all 4,067 cards have a sentence of their own, and everything the app says in English is in Indonesian and Vietnamese, so the note about what is still English is gone from Settings. Of Book 3's 246 cards without one, 216 borrow a line their lesson recorded and 30 are new; of Book 4's 99, 70 take a sentence the book has for another word and 29 are new. The English of about 2,000 older card sentences was rewritten from the Chinese; 19 had the English of another sentence or a wrong meaning. Cards were read against the printed word pages and their own sentences, and 17 corrected (不過 “merely, just”; 必需, not 必須, in Book 4). The app deals the choices of a test question in a new order each run, so its reason says what a choice says, never “the first choice” or “B”, and quotes only what the passage says. The 85 card sentences of Books 1–3 that had no recording, and two printed Book 1 examples, are read by 雅婷, so no card in those books is left to the device's voice (Book 4 has no recordings). That voice reads 和 as hàn while the cards write hé, so a sentence it reads says 跟.

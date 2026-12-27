@@ -44,6 +44,7 @@ test('independent launch stays independent even with one selected lesson and an 
     selectedLessonParts: { '1:2': [1] }, lastActivity: 'tones' });
   navigation().startPathPractice();
   assert.equal(useAppStore.getState().practiceContext, 'independent');
+  assert.equal(useAppStore.getState().activeActivity, 'flashcards', 'several lessons open their cards, not the last mode used elsewhere');
   useAppStore.getState().setActiveActivity('writing');
   assert.equal(useAppStore.getState().practiceContext, 'independent');
 });

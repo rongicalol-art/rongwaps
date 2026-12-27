@@ -1,6 +1,7 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import type { LessonPartSelectionMap } from '../../../types/models';
 import { getSelectedLessonIds, setBookLessonSelection } from '../../../utils/lesson/lessonPartSelection';
+import { selectLesson, tapLesson, type LessonPicking } from '../../../utils/lesson/lessonPicking';
 
 interface UseLessonSelectionOptions {
   activeBookId: number;
@@ -20,11 +21,11 @@ export function resetClearedBooksForTesting() {
 }
 
 /**
- * Multi-lesson select mode, persisted in the same per-book deck selection the
- * practice screens use. Long-pressing a lesson enters it with that lesson
- * selected; tapping then toggles lessons. It ends on cancel, Escape, a book
- * switch to another book's saved selection, or when the last lesson is
- * deselected.
+ * The lessons picked on the Learn screen, persisted in the same per-book deck
+ * selection the practice screens use. "Select" in a lesson's menu (long press,
+ * right-click) starts picking several; a tap then adds or removes a lesson
+ * (`utils/lesson/lessonPicking.ts`). Cancel, opening one lesson, or taking out
+ * the last one ends it. A saved selection of several is picked up as it was.
  */
 export function useLessonSelection({
   activeBookId,
@@ -40,8 +41,9 @@ export function useLessonSelection({
     return typeof defaultId === 'number' ? [defaultId] : [];
   }, [activeBookId, defaultId, selectedLessonParts]);
 
-  const isSelecting = selectedIds.length > 0;
-  const isMultiSelecting = selectedIds.length > 1;
+  /** The book lessons are being picked in: kept apart from the count, so one lesson left is still picking. */
+  const [pickingBookId, setPickingBookId] = useState<number | null>(null);
+  const isPicking = pickingBookId === activeBookId || selectedIds.length > 1;
 
   const write = useCallback((ids: number[]) => {
     if (ids.length === 0) {
@@ -54,18 +56,23 @@ export function useLessonSelection({
     ));
   }, [activeBookId, availablePartsByLesson, setSelectedLessonParts]);
 
-  const enter = useCallback((id: number) => write([id]), [write]);
-  const exit = useCallback(() => {
-    clearedBooks.delete(activeBookId);
-    write(typeof defaultId === 'number' ? [defaultId] : []);
-  }, [activeBookId, defaultId, write]);
+  const apply = useCallback((next: LessonPicking) => {
+    setPickingBookId(next.isPicking ? activeBookId : null);
+    write(next.ids);
+  }, [activeBookId, write]);
 
-  const toggle = useCallback((id: number) => {
-    const next = selectedIds.includes(id)
-      ? selectedIds.filter((value) => value !== id)
-      : [...selectedIds, id];
-    write(next);
-  }, [selectedIds, write]);
+  /** Picks this lesson alone. */
+  const enter = useCallback((id: number) => apply({ ids: [id], isPicking: false }), [apply]);
+  const exit = useCallback(() => apply({ ids: typeof defaultId === 'number' ? [defaultId] : [], isPicking: false }), [apply, defaultId]);
+  const tap = useCallback((id: number) => {
+    const next = tapLesson({ ids: selectedIds, isPicking }, id);
+    // The last of several taken out: back to the lesson the learner is on, like Cancel, so Start never disappears.
+    if (isPicking && !next.isPicking) exit();
+    else apply(next);
+  }, [apply, exit, isPicking, selectedIds]);
+  const select = useCallback((id: number) => apply(selectLesson({ ids: selectedIds, isPicking }, id)), [apply, isPicking, selectedIds]);
+  /** Picks a run of lessons (Shift-click). */
+  const selectRange = useCallback((ids: number[]) => apply({ ids, isPicking: true }), [apply]);
 
-  return { selectedIds, isSelecting, isMultiSelecting, enter, exit, toggle, write };
+  return { selectedIds, isPicking, enter, exit, tap, select, selectRange };
 }

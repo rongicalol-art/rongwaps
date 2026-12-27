@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { FeedbackBottomBar } from '../../features/practice';
+import { FeedbackBottomBar, useBarCover } from '../../features/practice';
 import { ActionButton } from '../../lib/widgets';
 import { ScreenHeader } from '../../lib/widgets';
 import { useReviewTone } from '../../hooks/useReviewTone';
@@ -87,23 +87,9 @@ export function LessonTestScreen({ lesson, sounds, mode = 'both', onClose }: Les
   const downloading = !isFix && !download.ready && (examRecordings[run.screenIndex]?.length ?? 0) > 0;
   const audioReady = useTestAudioPreparation(recordings, position, screenKey);
   useEffect(() => { scrollerRef.current?.scrollTo({ top: 0 }); }, [screenKey]);
-  // The Fix round's bar grows with its explanation. The question keeps clear of it (--cover), and once
-  // checked it scrolls up with the bar, so the checked answers stay in view right above it.
-  const checkedRef = useRef(false);
-  checkedRef.current = isFix && run.checked;
-  const barRef = useCallback((bar: HTMLDivElement | null) => {
-    const scroller = scrollerRef.current;
-    if (!bar || !scroller) return undefined;
-    const observer = new ResizeObserver(() => {
-      scroller.style.setProperty('--cover', `${bar.offsetHeight}px`);
-      if (checkedRef.current) scroller.scrollTop = scroller.scrollHeight;
-    });
-    observer.observe(bar);
-    return () => {
-      observer.disconnect();
-      scroller.style.removeProperty('--cover');
-    };
-  }, []);
+  // The Fix round's bar grows with its explanation. The question keeps clear of it, and once checked it scrolls up
+  // with the bar, so the checked answers stay in view right above it.
+  const barRef = useBarCover(scrollerRef, isFix && run.checked);
 
   const openScript = () => setScriptOpen(true);
   const closeScript = () => setScriptOpen(false);
@@ -191,7 +177,7 @@ export function LessonTestScreen({ lesson, sounds, mode = 'both', onClose }: Les
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0, transition: { duration: 0.42, ease: [0.16, 1, 0.3, 1] } }}
           className={`flex flex-auto flex-col px-4 pt-[clamp(0.75rem,5vh,3.5rem)] sm:px-6 ${barShown ? '' : 'pb-36'}`}
-          style={barShown ? { paddingBottom: 'max(9rem, calc(var(--cover, 0px) + 1.5rem))' } : undefined}
+          style={barShown ? { paddingBottom: 'max(9rem, calc(var(--bar-cover, 0px) + 1.5rem))' } : undefined}
         >
           <QuestionBody
             item={item}
