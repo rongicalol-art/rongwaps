@@ -260,7 +260,7 @@ export function FeedbackBottomBar({
                     // The three columns line up across the rows, so the words read as one list.
                     <ul className="mt-2 grid grid-cols-[auto_auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1">
                       {words.map((missed) => (
-                        <li key={missed.hanzi} className="contents">
+                        <li key={`${missed.hanzi} ${missed.pinyin}`} className="contents">
                           <span lang={chineseLang} className="font-chinese text-xl font-bold leading-snug text-ui-ink-strong">{missed.hanzi}</span>
                           <span className="text-base font-extrabold leading-snug text-ui-ink-strong">{missed.pinyin && <Reading pinyin={missed.pinyin} />}</span>
                           <span className="text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(missed.simple ?? missed.meaning)}</span>

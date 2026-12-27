@@ -19,6 +19,9 @@ export type PickChoice = 'meaning' | 'hanzi';
 
 type Book = (typeof SAMPLE_BOOKS)[number];
 
+/** The prompt's card gives a short screen (a phone browser with its toolbars) its height back, so the answers and the result bar fit. */
+export const PROMPT_CARD_HEIGHT = 'h-[clamp(6.25rem,calc(100dvh-35.5rem),11rem)] sm:h-[clamp(8rem,calc(100dvh-33rem),13.75rem)] [@media(min-height:960px)]:md:h-65';
+
 /** Plays the word's audio; a tap is a user gesture, so it works in Safari. */
 export const PromptAudioButton: React.FC<{ card: Flashcard; className?: string }> = ({ card, className }) => {
   const rate = useAppStore((state) => state.pronunciationRate);
@@ -123,7 +126,7 @@ export const PickOne: React.FC<PickOneProps> = ({
         <div
           ref={promptRef}
           data-quiz-card
-          className={cn(CARD_SURFACE_CLASS, 'relative flex h-[clamp(6.25rem,calc(100dvh-35.5rem),11rem)] w-full flex-col items-center justify-center sm:h-[clamp(8rem,calc(100dvh-33rem),13.75rem)] [@media(min-height:960px)]:md:h-65')}
+          className={cn(CARD_SURFACE_CLASS, PROMPT_CARD_HEIGHT, 'relative flex w-full flex-col items-center justify-center')}
         >
           {prompt === 'hanzi' && (
             <>
