@@ -88,7 +88,8 @@ export function ContextMenu({ point, label, actions, onClose }: ContextMenuProps
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const { width, height } = el.getBoundingClientRect();
+    // Its real size: the menu grows in from 96%, and the box on screen would let it touch the edge.
+    const { offsetWidth: width, offsetHeight: height } = el;
     setPosition({
       x: Math.max(EDGE, Math.min(point.x, window.innerWidth - width - EDGE)),
       y: Math.max(EDGE, Math.min(point.y, window.innerHeight - height - EDGE)),

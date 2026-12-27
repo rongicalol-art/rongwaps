@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ActionButton, AppIcon } from '../../../lib/widgets';
+import { cn } from '../../../utils/cn';
 
 interface SelectionDockProps {
   count: number;
+  /** Several lessons are being picked: Cancel stands beside Start, also with one picked so far. */
+  isPicking: boolean;
   /** The one picked lesson, named on the button; null with several picked or before the lessons have loaded. */
   lesson: { id: number; verb: 'Start' | 'Continue' } | null;
   accentBgClassName: string;
@@ -36,10 +39,10 @@ function RollingNumber({ value }: { value: number }) {
   );
 }
 
-/** Bottom bar while lessons are being picked. One lesson: Start or Continue with its name (tap the row again to drop it). Several: Cancel and Start with the count. */
-export function SelectionDock({ count, lesson, accentBgClassName, edgeHex, disabled, loading = false, onStart, onCancel }: SelectionDockProps) {
+/** Bottom bar while lessons are being picked. One lesson: Start or Continue with its name (tap the row again to drop it). Picking several: Cancel, and Start says how many. */
+export function SelectionDock({ count, isPicking, lesson, accentBgClassName, edgeHex, disabled, loading = false, onStart, onCancel }: SelectionDockProps) {
   const reduceMotion = useReducedMotion();
-  const label = lesson ? `${lesson.verb} lesson ${lesson.id}` : 'Start';
+  const label = lesson ? `${lesson.verb} lesson ${lesson.id}` : count > 1 ? `Start ${count} lessons` : 'Start';
   return (
     <AnimatePresence>
       {count > 0 && (
@@ -51,13 +54,13 @@ export function SelectionDock({ count, lesson, accentBgClassName, edgeHex, disab
           className="workspace-window pointer-events-none fixed bottom-0 right-0 z-50 bg-gradient-to-t from-ui-canvas via-ui-canvas/95 to-transparent pb-sheet-safe pt-16"
         >
           <div className="mx-auto flex w-full max-w-md items-center gap-3 px-4 md:px-6">
-            {count > 1 && (
+            {isPicking && (
             <ActionButton
               variant="secondary"
               size="lg"
               edgeColor="var(--color-ui-divider)"
               onClick={onCancel}
-              className="pointer-events-auto min-h-14 !border-ui-divider px-5"
+              className="pointer-events-auto min-h-14 shrink-0 !border-ui-divider px-5 max-[359px]:px-3.5 max-[359px]:text-sm"
             >
               Cancel
             </ActionButton>
@@ -70,13 +73,13 @@ export function SelectionDock({ count, lesson, accentBgClassName, edgeHex, disab
               loadingLabel={label}
               onClick={onStart}
               edgeColor={edgeHex}
-              aria-label={count > 1 ? `Start with ${count} selected lessons` : label}
-              className={`pointer-events-auto min-h-14 btn-touch-primary ${accentBgClassName}`}
+              aria-label={label}
+              className={cn('pointer-events-auto min-h-14 min-w-0 btn-touch-primary', isPicking && 'px-3', accentBgClassName)}
             >
-              <AppIcon name="play" size={20} />
-              <span className="whitespace-nowrap">
-                {lesson ? <>{lesson.verb} lesson <RollingNumber value={lesson.id} /></> : 'Start'}
-                {count > 1 && <span className="opacity-80"> · {count}</span>}
+              {/* Beside Cancel on a small phone, "Mulai 16 pelajaran" needs all of the button. */}
+              <AppIcon name="play" size={20} className={cn('shrink-0', isPicking && 'max-[379px]:hidden')} />
+              <span className={cn('whitespace-nowrap', isPicking && 'max-[359px]:text-sm max-[359px]:tracking-normal')}>
+                {lesson ? <>{lesson.verb} lesson <RollingNumber value={lesson.id} /></> : label}
               </span>
             </ActionButton>
           </div>

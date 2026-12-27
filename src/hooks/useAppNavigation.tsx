@@ -15,7 +15,6 @@ export type { ActivityType } from '../types/models';
 export function useAppNavigation() {
   // Per-slice selectors: a whole-store destructure would re-render every
   // consumer on any unrelated store change.
-  const lastActivity = useAppStore((state) => state.lastActivity);
   const setLastActivity = useAppStore((state) => state.setLastActivity);
   const activeTab = useAppStore((state) => state.activeTab);
   const setActiveTab = useAppStore((state) => state.setActiveTab);
@@ -63,15 +62,15 @@ export function useAppNavigation() {
     setActiveTab(tab);
   }, [setActiveTab]);
 
-  /** Opens the last-used activity (flashcards by default) on the lessons already selected. */
+  /**
+   * Opens the flashcards of the lessons already selected. Always the same screen: the last mode used belongs to another
+   * lesson, and Start opening Tones or a quiz picker because of it was a surprise. The dock switches from there, and a
+   * quiz left halfway in these lessons is still offered first (`useResumeLaunch`).
+   */
   const startPathPractice = useCallback(() => {
     clearReviewContext();
-    const fallbackActivity = lastActivity === 'flashcards-review'
-      || (lastActivity as string) === 'flashcards-library'
-      ? 'flashcards'
-      : (lastActivity || 'flashcards');
-    handleSetActiveActivity(fallbackActivity as ActivityType, 'independent');
-  }, [clearReviewContext, handleSetActiveActivity, lastActivity]);
+    handleSetActiveActivity('flashcards', 'independent');
+  }, [clearReviewContext, handleSetActiveActivity]);
 
   /** Scopes the active book's selection to one or more lesson parts, then opens an activity on it. */
   const startPartPractice = useCallback((lessonId: number, partId: number | number[], activity: ActivityType) => {
