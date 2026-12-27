@@ -35,4 +35,5 @@ How the look is built. The look itself (taste, motion, pictures) is `.claude/OWN
 - Shell `main` is the single screen scroller; bounded overlays manage their own scrolling.
 - Top-level workspace headers use the canonical sticky fade (`StickyWorkspaceHeader`): `sticky top-0 z-40 bg-gradient-to-b from-ui-canvas from-85% to-transparent`, solid behind the title row and back button so scrolled text never shows through them, fading only along the bottom edge. They span edge to edge (`maxWidth="none"`), back/close far left, utilities far right, `px-4 sm:px-6 lg:px-10`; only content below is width-constrained.
 - Multi-tab dialogs and settings: segmented tabs in the header bar, stable height with internal scroll, so switching tabs doesn't shift the layout.
+- Room for the practice result bar is measured, never a fixed bottom padding: `BarRoom` and `useBarCover` (`src/features/practice`). A guessed padding covered the answers in a phone browser with its toolbars showing.
 - A change to the shared practice header is checked across flashcards, quiz, listening and writing together.

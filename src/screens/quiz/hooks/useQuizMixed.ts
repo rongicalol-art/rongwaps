@@ -62,7 +62,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
 
   const [status, setStatus] = useState<BeatStatus>('idle');
   const { answerAudioPlaying, playWord, stopAnswerAudio } = useQuizAnswerAudio();
-  const [missedLabel, setMissedLabel] = useState('');
+  const [missedPairs, setMissedPairs] = useState<Flashcard[]>([]);
   const [followUp, setFollowUp] = useState<FollowUpState>('closed');
   const [inBeatDone, setInBeatDone] = useState(0);
   const [pass, setPass] = useState(0);
@@ -75,7 +75,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   const resetBeat = useCallback(() => {
     stopAnswerAudio();
     setStatus('idle');
-    setMissedLabel('');
+    setMissedPairs([]);
     setFollowUp('closed');
     setInBeatDone(0);
     matchRef.current = { done: new Set(), missed: [] };
@@ -166,7 +166,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     if (!firstTry) match.missed.push(card);
     session.recordAnswer(card, firstTry ? 4 : 2);
     if (match.done.size < beat.cards.length) return;
-    setMissedLabel(match.missed.map((c) => `${c.front} ${c.back}`).join('  ·  '));
+    setMissedPairs(match.missed);
     setStatus(match.missed.length === 0 ? 'correct' : 'wrong');
   }, [beat, session]);
 
@@ -215,7 +215,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     isReviewPass,
     status,
     answerAudioPlaying,
-    missedLabel,
+    missedPairs,
     followUp,
     closeFollowUp: useCallback(() => setFollowUp('done'), []),
     resolveSingle,

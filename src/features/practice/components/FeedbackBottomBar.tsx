@@ -8,6 +8,8 @@ import { cn } from '../../../utils/cn';
 import { isTappedFocus, watchTaps } from '../../../utils/browser/tappedFocus';
 import { usePracticeDockSlot } from './PracticeDockSlot';
 
+export interface FeedbackWord { hanzi: string; pinyin?: string; meaning: string; simple?: string }
+
 export interface FeedbackBottomBarProps {
   status: 'idle' | 'correct' | 'wrong';
   correctAnswer?: string;
@@ -16,7 +18,9 @@ export interface FeedbackBottomBarProps {
   detail?: React.ReactNode;
   showResultLabel?: boolean;
   /** The word just practised: shown on a tile after every answer, right or wrong (replaces `correctAnswer`). */
-  word?: { hanzi: string; pinyin?: string; meaning: string; simple?: string };
+  word?: FeedbackWord;
+  /** Several words to remember (a match round's mix-ups), one row each (replaces `correctAnswer`). */
+  words?: FeedbackWord[];
   onContinue: () => void;
   /** Continue is queued until the answer's pronunciation finishes. */
   continueLoading?: boolean;
@@ -37,16 +41,15 @@ export interface FeedbackBottomBarProps {
     accentHex: string;
   };
   /**
-   * When mounted inside an embedded or narrow container (e.g. landing preview frame),
-   * keep the stacked result/action card rather than expanding to the wide single-row desktop layout.
-   * `wide`: the single row gets more room, for results with a long explanation (lesson tests).
+   * `stacked`: the button stays under the result at any window size, for a narrow frame (the landing previews).
+   * `wide`: the bar gets more room, for results with a long explanation (lesson tests).
    */
   layout?: 'auto' | 'stacked' | 'wide';
   /** The bar's box, so a screen can keep its content clear of it (its height changes with the result). */
   barRef?: React.Ref<HTMLDivElement>;
   /** A second action beside Continue once the answer shows (lesson tests: open the Script). */
   secondaryAction?: { label: string; icon: AppIconName; onPress: () => void };
-  /** Report this word: a quiet flag once the answer shows (beside the result on phones, before the buttons on desktop). */
+  /** Report this word: a quiet flag at the end of the result's line once the answer shows. */
   onReport?: () => void;
 }
 
@@ -57,6 +60,7 @@ export function FeedbackBottomBar({
   detail,
   showResultLabel = true,
   word,
+  words,
   onContinue, 
   continueLoading = false,
   onCheck, 
@@ -159,18 +163,10 @@ export function FeedbackBottomBar({
     showSkipAction,
   ]);
 
-  const reportButton = (className: string) => onReport && (
-    <IconActionButton
-      onClick={onReport}
-      size="md"
-      variant="quiet"
-      icon={<AppIcon name="report" size={20} />}
-      label="Report this word"
-      title="Report this word"
-      className={cn('text-ui-muted hover:text-ui-ink', className)}
-    />
-  );
-  const wideRow = layout !== 'stacked';
+  // From a tablet up: the result on the left, its button on the right, as wide as the question above.
+  const isRow = isChecked && layout === 'auto';
+  // A long explanation (lesson tests) needs a wider screen before its button can stand beside it.
+  const isWideRow = isChecked && layout === 'wide';
 
   return (
     <>
@@ -198,11 +194,12 @@ export function FeedbackBottomBar({
             <div
               className={cn(
                 'mx-auto flex w-full flex-col gap-3.5 px-4 pt-4 sm:gap-4 sm:pt-5 md:gap-5',
-                // Desktop: floating rounded tactile island card
-                'md:pointer-events-auto md:max-w-xl md:rounded-feature md:border-2 md:border-b-[length:var(--depth-lg)] md:border-ui-border md:bg-ui-surface md:p-6',
-                // Wide screens: one compact row (result + answer, then the action) instead of a tall card
-                isChecked && layout !== 'stacked' && 'lg:flex-row lg:items-center lg:gap-6 lg:py-4 lg:pl-6 lg:pr-4',
-                isChecked && layout !== 'stacked' && (layout === 'wide' ? 'lg:max-w-5xl' : 'lg:max-w-3xl'),
+                // Desktop: floating rounded tactile island card, edge to edge with the question's cards (640px less its padding)
+                'md:pointer-events-auto md:max-w-[592px] md:rounded-feature md:border-2 md:border-b-[length:var(--depth-lg)] md:border-ui-border md:bg-ui-surface md:p-6',
+                isRow && 'md:flex-row md:items-center md:gap-6 md:py-4 md:pr-4',
+                // A list of words needs the width to keep each one on a line.
+                isRow && words?.length && 'md:max-w-3xl',
+                isWideRow && 'lg:max-w-5xl lg:flex-row lg:items-center lg:gap-6 lg:py-4 lg:pr-4',
               )}
             >
               {isChecked && (
@@ -212,8 +209,9 @@ export function FeedbackBottomBar({
                   exit={{ opacity: 0, height: 0, scale: 0.95 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                   className={cn(
-                    'flex w-full flex-col px-2 origin-bottom md:px-0',
-                    layout !== 'stacked' && 'lg:min-w-0 lg:flex-1 lg:flex-row lg:items-center lg:gap-5',
+                    'flex w-full flex-col px-1 origin-bottom md:px-0',
+                    isRow && 'md:min-w-0 md:flex-1',
+                    isWideRow && 'lg:min-w-0 lg:flex-1',
                   )}
                 >
                   {showResultLabel && <div className={`flex shrink-0 items-center gap-2 text-[18px] font-extrabold sm:text-[20px] ${isCorrect ? 'text-feedback-success-text' : 'text-feedback-danger-text'}`}>
@@ -226,10 +224,20 @@ export function FeedbackBottomBar({
                       <AppIcon name={isCorrect ? 'check' : 'close'} size={28} />
                     </motion.span>
                     {isCorrect ? 'Correct' : 'Not quite'}
-                    {reportButton(cn('-my-2 ml-auto', wideRow && 'lg:hidden'))}
+                    {onReport && (
+                      <IconActionButton
+                        onClick={onReport}
+                        size="md"
+                        variant="quiet"
+                        icon={<AppIcon name="report" size={20} />}
+                        label="Report this word"
+                        title="Report this word"
+                        className="-my-2 -mr-2 ml-auto text-ui-muted hover:text-ui-ink"
+                      />
+                    )}
                   </div>}
                   {detail ? (
-                    <div className={cn('flex min-w-0 flex-col gap-0.5', showResultLabel && 'mt-2', layout !== 'stacked' && 'lg:mt-0 lg:flex-1', showResultLabel && layout !== 'stacked' && 'lg:border-l-2 lg:border-ui-divider lg:pl-5')}>
+                    <div className={cn('flex min-w-0 flex-col gap-0.5', showResultLabel && 'mt-2')}>
                       {detail}
                     </div>
                   ) : word ? (
@@ -240,10 +248,7 @@ export function FeedbackBottomBar({
                       disabled={!onBreakdown}
                       aria-label={`Open breakdown and memory hook for ${word.hanzi}`}
                       title={onBreakdown ? 'Breakdown and memory hook' : undefined}
-                      className={cn(
-                        '-mx-2 mt-2 flex items-center gap-3.5 rounded-control px-2 py-1.5 text-left transition-colors enabled:hover:bg-ui-hover focus-ring',
-                        layout !== 'stacked' && 'lg:mx-0 lg:mt-0 lg:min-w-0 lg:flex-1 lg:rounded-none lg:border-l-2 lg:border-ui-divider lg:py-0 lg:pl-5 lg:enabled:hover:bg-transparent',
-                      )}
+                      className="-mx-2 mt-1.5 flex items-center gap-3.5 rounded-control px-2 py-1.5 text-left transition-colors enabled:hover:bg-ui-hover focus-ring"
                     >
                       <span lang={chineseLang} className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong sm:text-4xl">{word.hanzi}</span>
                       <span className="flex min-w-0 flex-1 flex-col">
@@ -251,9 +256,20 @@ export function FeedbackBottomBar({
                         <span className="text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(word.simple ?? word.meaning)}</span>
                       </span>
                     </button>
+                  ) : words?.length ? (
+                    // The three columns line up across the rows, so the words read as one list.
+                    <ul className="mt-2 grid grid-cols-[auto_auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1">
+                      {words.map((missed) => (
+                        <li key={missed.hanzi} className="contents">
+                          <span lang={chineseLang} className="font-chinese text-xl font-bold leading-snug text-ui-ink-strong">{missed.hanzi}</span>
+                          <span className="text-base font-extrabold leading-snug text-ui-ink-strong">{missed.pinyin && <Reading pinyin={missed.pinyin} />}</span>
+                          <span className="text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(missed.simple ?? missed.meaning)}</span>
+                        </li>
+                      ))}
+                    </ul>
                   ) : !isCorrect && correctAnswer && (
                     // The answer sits on a tile like the app's cards: the thing to remember.
-                    <div className={cn('mt-2 flex flex-col gap-0.5', layout !== 'stacked' && 'lg:mt-0 lg:min-w-0 lg:flex-1')}>
+                    <div className="mt-2 flex flex-col gap-0.5">
                       <div className="text-lg font-extrabold leading-snug text-ui-ink-strong">{correctAnswer}</div>
                       {pinyin && <div className="text-base font-bold text-ui-muted-strong"><Reading pinyin={pinyin} /></div>}
                     </div>
@@ -263,9 +279,11 @@ export function FeedbackBottomBar({
 
 
               {(showSkipAction || showContinueAction || showCheckAction || showRetryAction) && (
-                <div className={cn('flex w-full items-center gap-3', isChecked && layout !== 'stacked' && (secondaryAction ? 'lg:w-auto lg:min-w-96 lg:shrink-0' : 'lg:w-72 lg:shrink-0'))}>
-                {/* Desktop: the flag leads the buttons, so the word keeps the row's full width. */}
-                {isChecked && reportButton(showResultLabel ? cn('hidden', wideRow && 'lg:inline-flex') : '')}
+                <div className={cn(
+                  'flex w-full items-center gap-3',
+                  isRow && ['md:shrink-0', showRetryAction || (onBreakdown && !word) ? 'md:w-72' : 'md:w-60'],
+                  isWideRow && ['lg:shrink-0', secondaryAction ? 'lg:w-auto lg:min-w-96' : 'lg:w-72'],
+                )}>
                 {isChecked && secondaryAction && (
                   <ActionButton
                     onClick={secondaryAction.onPress}

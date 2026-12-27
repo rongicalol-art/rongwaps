@@ -132,7 +132,8 @@ export function PracticeFormatMenu({ mode, isMatchPair = false, className = '' }
           className,
         )}
       >
-        <AppIcon name="menu" size={22} />
+        {/* Not the menu icon: the header above has that one, for all study settings. */}
+        <AppIcon name="controls" size={22} />
       </button>
 
       <Drawer

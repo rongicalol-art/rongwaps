@@ -44,14 +44,14 @@ const ListenPrompt: React.FC<{ card: Flashcard }> = ({ card }) => {
   const rate = useAppStore((state) => state.pronunciationRate);
   const speaker = useAudioPending();
   return (
-    <div className="flex justify-center py-4">
+    <div className="flex justify-center py-1 tall:py-4">
       <ActionButton
         aria-label="Play audio"
         data-quiz-launch-target
         size="lg"
         radius="feature"
         onClick={() => { speaker.claim(); void audioService.playCard(card, rate); }}
-        className="h-32 w-32 !p-0 md:h-36 md:w-36"
+        className="h-24 w-24 !p-0 tall:h-32 tall:w-32 tall:md:h-36 tall:md:w-36"
       >
         <SpeakerIcon status={speaker.status()} size={64} className="text-brand-on-primary" />
       </ActionButton>
@@ -123,7 +123,7 @@ export const PickOne: React.FC<PickOneProps> = ({
         <div
           ref={promptRef}
           data-quiz-card
-          className={cn(CARD_SURFACE_CLASS, 'relative flex h-44 w-full flex-col items-center justify-center sm:h-55 [@media(min-height:960px)]:md:h-65')}
+          className={cn(CARD_SURFACE_CLASS, 'relative flex h-[clamp(6.25rem,calc(100dvh-35.5rem),11rem)] w-full flex-col items-center justify-center sm:h-[clamp(8rem,calc(100dvh-33rem),13.75rem)] [@media(min-height:960px)]:md:h-65')}
         >
           {prompt === 'hanzi' && (
             <>
