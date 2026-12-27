@@ -289,6 +289,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
               )}
             >
               <h2
+                translate="no"
                 className={cn(
                   "min-w-0 break-words text-center text-ui-ink",
                   showHook
@@ -374,7 +375,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
               {showMoreSenses && (
                 <ol className="w-full max-w-md list-decimal space-y-1 pl-6 pr-2 text-left text-sm font-bold leading-snug text-ui-muted-strong marker:text-ui-muted">
                   {moreSenses.map((sense, i) => (
-                    <li key={i}>{readingsInText(sense)}</li>
+                    <li key={i} translate="no">{readingsInText(sense)}</li>
                   ))}
                 </ol>
               )}

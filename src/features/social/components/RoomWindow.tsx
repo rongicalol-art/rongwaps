@@ -117,7 +117,7 @@ function SeatSheet({ player, canRemove, onClose }: { player: RacePlayer; canRemo
     onClose();
   };
   return (
-    <Drawer isOpen onClose={onClose} title={<Drawer.Title>{player.name}</Drawer.Title>} tone="practice" size="sm" mdPlacement="side" heightClassName="max-h-[60vh] md:max-h-full"
+    <Drawer isOpen onClose={onClose} title={<Drawer.Title><span translate="no">{player.name}</span></Drawer.Title>} tone="practice" size="sm" mdPlacement="side" heightClassName="max-h-[60vh] md:max-h-full"
       className="top-auto h-auto rounded-t-3xl md:h-full md:rounded-none" contentClassName="pb-8">
       <div className="flex items-center gap-3.5">
         <Avatar name={player.name} color={socialColor(player.color)} src={player.image} size="xl" live={online} className="h-16 w-16 text-2xl" />

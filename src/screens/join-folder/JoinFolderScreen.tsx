@@ -14,7 +14,7 @@ export function JoinFolderScreen({ code }: { code: string }) {
       <div className="w-full max-w-sm">
         {state === 'ready' && folder ? <>
           <div className="mx-auto mb-5 aspect-[25/21] w-36"><FolderSvg colorFront={tone.front} colorBack={tone.back} /></div>
-          <h1 className="break-words text-3xl font-black text-ui-ink-strong">{folder.name}</h1>
+          <h1 translate="no" className="break-words text-3xl font-black text-ui-ink-strong">{folder.name}</h1>
           <p className="mt-3 break-words text-sm font-bold text-ui-muted-strong">{folder.owner_display_name || 'A learner'} shared this folder with you</p>
           <p className="mt-1 text-sm font-bold text-ui-muted">{folder.card_count} {folder.card_count === 1 ? 'card' : 'cards'} · {folder.member_count} {folder.member_count === 1 ? 'person' : 'people'}</p>
           {error && <p role="alert" className="mt-4 text-sm font-bold text-feedback-danger-text">{error}</p>}

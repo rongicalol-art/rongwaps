@@ -17,11 +17,12 @@ const NO_LINES: ChatMessage[] = [];
 const open = (thread: string) => useAppStore.getState().setSocial({ socialPanel: { kind: 'people', tab: 'chat', thread } });
 
 /** One row: a face (with the live dot), a name, one quiet line, and the time and count on the right. */
-function Row({ face, name, line, fresh, side, onOpen, action }: { face: ReactNode; name: string; line: ReactNode; fresh?: boolean; side?: ReactNode; onOpen?: () => void; action?: ReactNode }) {
+/** `group`: the class chat, whose name is the app's own; every other name is a person's, shown as they wrote it. */
+function Row({ face, name, line, fresh, side, onOpen, action, group }: { face: ReactNode; name: string; line: ReactNode; fresh?: boolean; side?: ReactNode; onOpen?: () => void; action?: ReactNode; group?: boolean }) {
   const body = <>
     {face}
     <span className="min-w-0 flex-1">
-      <span className="block truncate text-base font-black text-ui-ink-strong">{name}</span>
+      <span translate={group ? undefined : 'no'} className="block truncate text-base font-black text-ui-ink-strong">{name}</span>
       <span className={`block truncate text-sm ${fresh ? 'font-extrabold text-ui-ink-strong' : 'font-bold text-ui-muted'}`}>{line}</span>
     </span>
     {side && <span className="flex shrink-0 flex-col items-end gap-1 text-xs font-bold text-ui-muted">{side}</span>}
@@ -88,7 +89,7 @@ export function ChatList() {
       <div className="pb-2 pt-1">
         <ActionButton fullWidth size="sm" variant="secondary" onClick={() => open('add')}><AppIcon name="addFriend" size={18} />Add friends</ActionButton>
       </div>
-      <Row onOpen={() => open('class')} fresh={classUnread > 0}
+      <Row group onOpen={() => open('class')} fresh={classUnread > 0}
         face={<GroupFace lines={lines} />}
         name="Everyone"
         line={last ? <><span className="font-black">{last.u === me ? 'You' : last.n}:</span> <span translate="no" className="font-chinese">{last.t}</span></> : 'Say hi to everyone'}

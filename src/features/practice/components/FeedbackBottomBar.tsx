@@ -253,7 +253,7 @@ export function FeedbackBottomBar({
                       <span lang={chineseLang} className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong sm:text-4xl">{word.hanzi}</span>
                       <span className="flex min-w-0 flex-1 flex-col">
                         {word.pinyin && <span className="text-lg font-extrabold leading-tight text-ui-ink-strong"><Reading pinyin={word.pinyin} /></span>}
-                        <span className="text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(word.simple ?? word.meaning)}</span>
+                        <span translate="no" className="text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(word.simple ?? word.meaning)}</span>
                       </span>
                     </button>
                   ) : words?.length ? (
@@ -263,7 +263,7 @@ export function FeedbackBottomBar({
                         <li key={`${missed.hanzi} ${missed.pinyin}`} className="contents">
                           <span lang={chineseLang} className="font-chinese text-xl font-bold leading-snug text-ui-ink-strong">{missed.hanzi}</span>
                           <span className="text-base font-extrabold leading-snug text-ui-ink-strong">{missed.pinyin && <Reading pinyin={missed.pinyin} />}</span>
-                          <span className="text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(missed.simple ?? missed.meaning)}</span>
+                          <span translate="no" className="text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(missed.simple ?? missed.meaning)}</span>
                         </li>
                       ))}
                     </ul>
