@@ -5,7 +5,7 @@ import { createLearner, deviceFor, signIn } from './support/learner.ts';
 // The one-time pop-up about the app's language and zhuyin: both choices are kept through the restart, and it never comes back.
 
 test('a learner picks Indonesian and zhuyin in the pop-up, and both stay', async ({ browser }) => {
-  const device = await deviceFor(browser, await signIn(await createLearner({ school: true })), { popup: true });
+  const device = await deviceFor(browser, await signIn(await createLearner({ school: true })), { popup: 'language' });
   const page = await device.newPage();
   await page.goto('/');
   const popup = page.getByRole('dialog', { name: 'Study in your language' });
@@ -33,7 +33,7 @@ test('a learner picks Indonesian and zhuyin in the pop-up, and both stay', async
 });
 
 test('closing the pop-up changes nothing, and it does not come back', async ({ browser }) => {
-  const device = await deviceFor(browser, await signIn(await createLearner({ school: true })), { popup: true });
+  const device = await deviceFor(browser, await signIn(await createLearner({ school: true })), { popup: 'language' });
   const page = await device.newPage();
   await page.goto('/');
   const popup = page.getByRole('dialog', { name: 'Study in your language' });
