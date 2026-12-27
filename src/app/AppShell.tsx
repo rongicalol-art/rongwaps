@@ -4,11 +4,13 @@ import { AppWorkspace } from './components/AppWorkspace';
 import { AppOverlays } from './components/AppOverlays';
 import { LegalUpdateNotice } from './components/LegalUpdateNotice';
 import { StudyYourWayLauncher } from './components/StudyYourWayLauncher';
+import { UpdatePopupLauncher } from './components/UpdatePopupLauncher';
 import { LocalSaveNotice } from './components/LocalSaveNotice';
 import { PwaUpdatePrompt } from './components/PwaUpdatePrompt';
 import { SurveyLauncher } from './components/SurveyLauncher';
 import { ResumeLaunch } from '../features/practice';
 import { isStudyYourWaySeen } from './studyYourWay';
+import { isUpdatePopupDue } from './updatePopup';
 import { useIsPlainLearn } from './hooks/useIsPlainLearn';
 import { useAppShell } from './hooks/useAppShell';
 import { useAppStore } from '../store/useAppStore';
@@ -48,6 +50,7 @@ export default function AppShell() {
   const [socialReady, setSocialReady] = useState(false);
   // Language and reading come first: another language starts the app again, with the other notices in it.
   const [isChoiceDue, setIsChoiceDue] = useState(() => !isStudyYourWaySeen());
+  const [isUpdateDue, setIsUpdateDue] = useState(isUpdatePopupDue);
   const isPlainLearn = useIsPlainLearn(nav.activeTab !== 'path' || Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending));
   useEffect(() => {
     if (!ready) return;
@@ -163,9 +166,10 @@ export default function AppShell() {
       )}
 
       {isChoiceDue && <StudyYourWayLauncher isHome={isPlainLearn} onAnswered={() => setIsChoiceDue(false)} />}
-      <SurveyLauncher isHome={isPlainLearn && !isChoiceDue} />
+      {isUpdateDue && <UpdatePopupLauncher isHome={isPlainLearn} onSeen={() => setIsUpdateDue(false)} />}
+      <SurveyLauncher isHome={isPlainLearn && !isChoiceDue && !isUpdateDue} />
       <PwaUpdatePrompt />
-      {!(isChoiceDue && isPlainLearn) && <LegalUpdateNotice />}
+      {!((isChoiceDue || isUpdateDue) && isPlainLearn) && <LegalUpdateNotice />}
       <LocalSaveNotice />
     </HeaderSocialProvider>
     </ReadingStyleProvider>
