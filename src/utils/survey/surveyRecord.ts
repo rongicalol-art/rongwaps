@@ -1,5 +1,5 @@
 import { readSurveyDraft, type SurveyDraft, type SurveyPayload } from '../../../shared/learnerSurvey';
-import { readString, writeString } from '../browser/localStorage';
+import { keysStartingWith, readString, remove, writeString } from '../browser/localStorage';
 
 /** What this device remembers about one account's survey. */
 export interface SurveyRecord {
@@ -29,6 +29,11 @@ export function readSurveyRecord(survey: string, userId: string): SurveyRecord {
 
 export function writeSurveyRecord(survey: string, userId: string, record: SurveyRecord): void {
   writeString(key(survey, userId), JSON.stringify(record));
+}
+
+/** After the account is deleted: what this device kept of its surveys (typed words in a draft included) goes too. */
+export function forgetSurveyRecords(userId: string): void {
+  for (const saved of keysStartingWith('survey:')) if (saved.endsWith(`:${userId}`)) remove(saved);
 }
 
 /** Whether this device may ask now; the server still has the last word. */
