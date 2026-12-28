@@ -69,6 +69,8 @@ export function QuizScreen({
     window.clearTimeout(launchCleanup.current);
     return () => { launchCleanup.current = window.setTimeout(cancelQuizLaunch, 0); };
   }, []);
+  /** Change quiz opened the picker: the learner just left that quiz, so nothing is asked until they start one. */
+  const [changing, setChanging] = useState(false);
   const quizFormat = useAppStore((state) => state.quizFormat);
   const selectedLessonParts = useAppStore((state) => state.selectedLessonParts);
   /** Picked on Cards done, or here: opened from the quiz button, the mixed quiz asks first. */
@@ -114,7 +116,7 @@ export function QuizScreen({
               sessionStats={sessionStats}
               onEnd={onClose || (() => {})}
               onContinue={onContinue}
-              onChangeQuiz={!race && !isReviewDeck && mixed ? () => setPicked(null) : undefined}
+              onChangeQuiz={!race && !isReviewDeck && mixed ? () => { setChanging(true); setPicked(null); } : undefined}
               continueLabel={continueLabel}
             />
           ) : mixed ? (
@@ -125,6 +127,7 @@ export function QuizScreen({
                   entrance={entrance}
                   deck={cards}
                   deckKey={isReviewDeck ? undefined : sessionKey}
+                  asksFirst={!changing}
                   summary={selectedLessons.length > 1 ? `${selectedLessons.length} lessons · ${cards.length} words` : undefined}
                   onStart={(types) => { setPicked(types); onPickTypes?.(types); }}
                 />

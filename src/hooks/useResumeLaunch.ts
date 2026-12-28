@@ -38,7 +38,7 @@ export function useResumeLaunch(open: (activity: ActivityType, context?: Practic
       isReview: state.isReviewMode || activity === 'flashcards-review',
       isLibrary: activity === 'flashcards-library' || state.activeTab === 'library',
     };
-    // The quiz picker offers Continue or New itself, per quiz type. A daily review has one quiz only.
+    // The quiz picker asks Continue or New quiz itself, per quiz type. A daily review has one quiz only.
     if (activity === 'quiz' && state.quizFormat === 'mixed' && !deck.isReview) return false;
     const sessionKey = getDeckIdentityKey({
       activeBookId: deck.bookId,

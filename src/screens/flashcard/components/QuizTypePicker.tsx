@@ -1,11 +1,11 @@
 import { rectMorphFrames } from '../../../utils/browser/rectMorph';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
-import { ActionButton, PlayfulNavIcon } from '../../../lib/widgets';
+import { ActionButton, PlayfulNavIcon, ResumeDialog } from '../../../lib/widgets';
 import { QuizTypeIcon } from './QuizTypeIcon';
 import { PracticeChoiceButton, beginQuizLaunch } from '../../../features/practice';
 import type { Flashcard } from '../../../data/flashcards';
 import { useAppStore } from '../../../store/useAppStore';
-import { clearQuizSnapshot, getQuizResume, getSavedQuiz } from '../../../utils/srs/resumeState';
+import { RESUME_ICON, clearQuizSnapshot, getQuizResume, getSavedQuiz, resumeCopy, resumeDetail, type ResumeState } from '../../../utils/srs/resumeState';
 import { availableQuizTypes, wordsForQuizTypes, type QuizTypeId } from '../../../utils/vocabulary/quizDirector';
 import { cn } from '../../../utils/cn';
 import { EASE_OUT } from '../flashcardMotion';
@@ -41,8 +41,10 @@ interface QuizTypePickerProps {
   entrance: QuizPickerEntrance;
   /** The quiz's words: only types at least one of them can take are offered, and Mixed's cards show one. */
   deck: readonly Flashcard[];
-  /** The deck's session key: a quiz of the picked types left halfway is offered first. */
+  /** The deck's session key: a quiz left halfway asks Continue or New quiz before it is replaced. */
   deckKey?: string;
+  /** Ask about the quiz left last as the picker opens, not only when its types are started again. */
+  asksFirst?: boolean;
   /** Start with the picked types; [] means Mixed (tap formats). */
   onStart: (types: QuizTypeId[]) => void;
   /** Exposes Start to a parent that owns the keyboard (Cards done). */
@@ -81,21 +83,25 @@ function MiniDeck({ hanzi }: { hanzi: string }) {
  * Pick the quiz: Mixed (the default) or any set of single types. The Mixed card arrives first (morphing out of
  * the button that opened it, or rising in place), then the types slide out from under it to their slots.
  */
-export function QuizTypePicker({ entrance, deck, deckKey, onStart, startRef, summary }: QuizTypePickerProps) {
+export function QuizTypePicker({ entrance, deck, deckKey, asksFirst = false, onStart, startRef, summary }: QuizTypePickerProps) {
   const available = useMemo(() => availableQuizTypes(deck), [deck]);
   const hanzi = useMemo(() => mixedHanzi(deck), [deck]);
   const types = TYPES.filter((type) => available.has(type.id));
-  // Opens on the quiz left last, so Continue is one tap away.
+  // Opens on the quiz left last, the one the pop-up asks about.
   const [picked, setPicked] = useState<QuizTypeId[]>(() => {
     const last = (deckKey ? getQuizResume(deckKey, useAppStore.getState())?.quizTypes : null) ?? [];
     return last.every((type) => available.has(type)) ? last : [];
   });
-  const sessionProgressIndex = useAppStore((state) => state.sessionProgressIndex);
-  const sessionCardOrder = useAppStore((state) => state.sessionCardOrder);
-  const saved = deckKey ? getSavedQuiz(deckKey, picked, { sessionProgressIndex, sessionCardOrder }) : null;
-  const savedTotal = saved ? wordsForQuizTypes(deck, picked).length : 0;
-  const savedRef = useRef(saved);
-  savedRef.current = saved;
+  /** The unfinished quiz the pop-up is asking about; `starting` when Start quiz brought it up. */
+  const [ask, setAsk] = useState<{ quiz: ResumeState; starting: boolean } | null>(() => {
+    const { sessionProgressIndex, sessionCardOrder } = useAppStore.getState();
+    const quiz = deckKey && asksFirst ? getSavedQuiz(deckKey, picked, { sessionProgressIndex, sessionCardOrder }) : null;
+    return quiz && { quiz, starting: false };
+  });
+  const askRef = useRef(ask);
+  askRef.current = ask;
+  /** New quiz was chosen as the picker opened: starting those types again doesn't ask twice. */
+  const declined = useRef<string | null>(null);
   const pickedRef = useRef(picked);
   pickedRef.current = picked;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -123,12 +129,11 @@ export function QuizTypePicker({ entrance, deck, deckKey, onStart, startRef, sum
     current.includes(id) ? current.filter((type) => type !== id) : [...current, id],
   );
 
-  const start = () => {
+  const start = (chosen: QuizTypeId[] = pickedRef.current) => {
     const root = rootRef.current;
     if (leaving.current || !root) return;
     leaving.current = true;
     root.style.pointerEvents = 'none';
-    const chosen = savedRef.current?.quizTypes ?? pickedRef.current;
     if (entrance.kind === 'none') {
       onStart(chosen);
       return;
@@ -139,19 +144,32 @@ export function QuizTypePicker({ entrance, deck, deckKey, onStart, startRef, sum
     if (selected) beginQuizLaunch(root, selected);
     onStart(chosen);
   };
-  const startNew = () => {
-    if (leaving.current) return;
+  const startNew = (quiz: ResumeState) => {
     const { clearSessionProgressIndex } = useAppStore.getState();
-    savedRef.current?.keys.forEach((key) => { clearSessionProgressIndex(key); clearQuizSnapshot(key); });
+    quiz.keys.forEach((key) => { clearSessionProgressIndex(key); clearQuizSnapshot(key); });
     start();
   };
-  if (startRef) startRef.current = start;
-  const startNow = useRef(start);
-  startNow.current = start;
+  const requestStart = () => {
+    if (leaving.current || askRef.current) return;
+    const quiz = deckKey ? getSavedQuiz(deckKey, pickedRef.current, useAppStore.getState()) : null;
+    if (!quiz) start();
+    else if (quiz.keys[0] === declined.current) startNew(quiz);
+    else setAsk({ quiz, starting: true });
+  };
+  const onNewQuiz = () => {
+    if (!ask) return;
+    setAsk(null);
+    if (ask.starting) startNew(ask.quiz);
+    else declined.current = ask.quiz.keys[0];
+  };
+  if (startRef) startRef.current = requestStart;
+  const startNow = useRef(requestStart);
+  startNow.current = requestStart;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== ' ' && event.key !== 'Enter') return;
+      if (askRef.current) return;
       // Covered by another screen (the streak moment when leaving): its keys aren't ours.
       if (rootRef.current?.closest('[inert]')) return;
       if (event.target instanceof HTMLElement && event.target.closest('button')) return;
@@ -342,21 +360,27 @@ export function QuizTypePicker({ entrance, deck, deckKey, onStart, startRef, sum
         </div>
         {/* Pinned to the bottom of the free area (above the mode dock); the types scroll above it when the window is short. */}
         <div ref={dockRef} className="absolute inset-x-0 bottom-0 px-4 pb-sheet-safe pt-4 sm:px-8">
-          {/* One row either way, so picking another type never moves the types. */}
-          <div className="mx-auto flex w-full max-w-md gap-2 sm:gap-3">
-            {saved && (
-              <ActionButton variant="secondary" size="lg" className="shrink-0 whitespace-nowrap !px-3 max-[339px]:text-sm !text-ui-ink" onClick={startNew}>
-                <span>New quiz</span>
-              </ActionButton>
-            )}
-            <ActionButton size="lg" fullWidth className="min-w-0 whitespace-nowrap !px-3 max-[339px]:text-sm" onClick={start}>
-              <span>{saved ? 'Continue' : 'Start quiz'}</span>
-              {saved?.kind === 'quiz' && <span translate="no" className="tabular-nums">{saved.position}<span className="max-[379px]:hidden"> / {savedTotal}</span></span>}
+          <div className="mx-auto w-full max-w-md">
+            <ActionButton size="lg" fullWidth onClick={requestStart}>
+              <span>Start quiz</span>
             </ActionButton>
           </div>
         </div>
       </div>
       <div aria-hidden className="w-full shrink-0 pb-sheet-safe pt-2"><div className="h-14" /></div>
+      {ask && (
+        <ResumeDialog
+          title={resumeCopy(ask.quiz).title}
+          detail={resumeDetail(ask.quiz, wordsForQuizTypes(deck, ask.quiz.quizTypes ?? []).length)}
+          continueLabel={resumeCopy(ask.quiz).continueLabel}
+          startOverLabel="New quiz"
+          icon={RESUME_ICON[ask.quiz.kind]}
+          tone={ask.quiz.kind === 'review' ? 'review' : undefined}
+          onContinue={() => { setAsk(null); start(ask.quiz.quizTypes); }}
+          onStartOver={onNewQuiz}
+          onClose={() => setAsk(null)}
+        />
+      )}
     </div>
   );
 }

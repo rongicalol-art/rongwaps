@@ -20,7 +20,6 @@ test('a quiz left halfway can be continued or started new after switching modes'
   const quiz = page.getByRole('dialog', { name: 'Quiz practice' });
   await cards.getByRole('button', { name: /^Quiz/ }).click();
   await quiz.getByText('Meaning', { exact: true }).click();
-  await expect(quiz.getByRole('button', { name: 'New quiz' })).toHaveCount(0);
   await quiz.getByRole('button', { name: 'Start quiz' }).click();
 
   // Answer until one is wrong, then move on: the quiz is past its first question with a missed word.
@@ -36,13 +35,20 @@ test('a quiz left halfway can be continued or started new after switching modes'
   expect(Number(place.split(' / ')[0])).toBeGreaterThan(1);
   const question = await quiz.locator('[data-quiz-word]').innerText();
 
-  // Another type has no saved quiz; the flashcards are a tap away. Neither touches this one.
+  // The flashcards are a tap away, and coming back asks first. Closing the question leaves the quiz saved.
+  const ask = page.getByRole('dialog', { name: 'Pick up your quiz?' });
+  await quiz.getByRole('button', { name: /^Flashcards/ }).click();
+  await cards.getByRole('button', { name: /^Quiz/ }).click();
+  await expect(ask).toContainText(place.replace(/^(\d+) \/ (\d+)$/, 'Question $1 of $2'));
+  await ask.getByRole('button', { name: 'Continue quiz' }).click();
+  await expect(quiz.getByText(place, { exact: true })).toBeVisible();
+
+  // Change quiz goes back to the types without asking; starting the same type again asks.
   await quiz.getByRole('button', { name: 'Session controls' }).click();
   await page.getByRole('menuitem', { name: 'Change quiz' }).click();
-  const go = quiz.getByRole('button', { name: /^Continue/ });
-  await expect(go).toContainText(place);
-  await quiz.getByText('Listen', { exact: true }).click();
-  await expect(quiz.getByRole('button', { name: 'Start quiz' })).toBeVisible();
+  await expect(ask).toHaveCount(0);
+  await quiz.getByRole('button', { name: 'Start quiz' }).click();
+  await ask.getByRole('button', { name: 'Close' }).click();
   await quiz.getByRole('button', { name: /^Flashcards/ }).click();
   await expect(cards).toBeVisible();
 
@@ -52,9 +58,9 @@ test('a quiz left halfway can be continued or started new after switching modes'
   const again = await device.newPage();
   await startTwoLessons(again);
   const reopened = again.getByRole('dialog', { name: 'Quiz practice' });
-  const ask = again.getByRole('dialog', { name: 'Pick up your quiz?' });
-  await expect(ask.getByRole('button', { name: 'Flashcards' })).toBeVisible();
-  await ask.getByRole('button', { name: 'Continue quiz' }).click();
+  const reask = again.getByRole('dialog', { name: 'Pick up your quiz?' });
+  await expect(reask.getByRole('button', { name: 'Flashcards' })).toBeVisible();
+  await reask.getByRole('button', { name: 'Continue quiz' }).click();
   await expect(reopened.getByText(place, { exact: true })).toBeVisible();
   await expect(reopened.locator('[data-quiz-word]')).toHaveText(question);
 
@@ -76,7 +82,8 @@ test('a quiz left halfway can be continued or started new after switching modes'
   // New quiz starts at the first question.
   await reopened.getByRole('button', { name: 'Session controls' }).click();
   await again.getByRole('menuitem', { name: 'Change quiz' }).click();
-  await reopened.getByRole('button', { name: 'New quiz' }).click();
+  await reopened.getByRole('button', { name: 'Start quiz' }).click();
+  await reask.getByRole('button', { name: 'New quiz' }).click();
   await expect(reopened.getByText(place.replace(/^\d+/, '1'), { exact: true })).toBeVisible();
   await device.close();
 });
