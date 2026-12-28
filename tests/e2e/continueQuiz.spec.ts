@@ -1,17 +1,21 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 import { createLearner, deviceFor, openHome, signIn } from './support/learner.ts';
+
+async function startTwoLessons(page: Page) {
+  await openHome(page);
+  await page.getByRole('button', { name: /^Lesson 2:/ }).click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Select' }).click();
+  await page.getByRole('button', { name: /^Lesson 3:/ }).click();
+  await page.getByRole('button', { name: /^Start 2 lessons/ }).click();
+}
 
 // Leaving a quiz halfway keeps it: another type or the flashcards don't touch it, it can be continued (its missed
 // words included) or started new.
 test('a quiz left halfway can be continued or started new after switching modes', async ({ browser }) => {
   const device = await deviceFor(browser, await signIn(await createLearner({ school: true })), { viewport: { width: 390, height: 664 } });
   const page = await device.newPage();
-  await openHome(page);
-  await page.getByRole('button', { name: /^Lesson 2:/ }).click({ button: 'right' });
-  await page.getByRole('menuitem', { name: 'Select' }).click();
-  await page.getByRole('button', { name: /^Lesson 3:/ }).click();
-  await page.getByRole('button', { name: /^Start/ }).click();
+  await startTwoLessons(page);
   const cards = page.getByRole('dialog', { name: 'Flashcards practice' });
   const quiz = page.getByRole('dialog', { name: 'Quiz practice' });
   await cards.getByRole('button', { name: /^Quiz/ }).click();
@@ -46,10 +50,11 @@ test('a quiz left halfway can be continued or started new after switching modes'
   await page.waitForTimeout(1_000);
   await page.close();
   const again = await device.newPage();
-  await again.goto('/');
+  await startTwoLessons(again);
   const reopened = again.getByRole('dialog', { name: 'Quiz practice' });
-  await again.getByRole('dialog', { name: 'Flashcards practice' }).getByRole('button', { name: /^Quiz/ }).click();
-  await reopened.getByRole('button', { name: /^Continue/ }).click();
+  const ask = again.getByRole('dialog', { name: 'Pick up your quiz?' });
+  await expect(ask.getByRole('button', { name: 'Flashcards' })).toBeVisible();
+  await ask.getByRole('button', { name: 'Continue quiz' }).click();
   await expect(reopened.getByText(place, { exact: true })).toBeVisible();
   await expect(reopened.locator('[data-quiz-word]')).toHaveText(question);
 
