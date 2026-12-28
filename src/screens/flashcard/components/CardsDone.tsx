@@ -30,6 +30,8 @@ interface CardsDoneProps {
   cards: Flashcard[];
   /** The session's whole deck: the picker offers only the types its words can take. */
   deck: Flashcard[];
+  /** The deck's session key, so the picker can offer a quiz left halfway (not for a daily review). */
+  deckKey?: string;
   /** Words in the session (the subtitle). */
   wordCount: number;
   /** The flashcard stage (card area + answer bar); the answered card and answer bar are read from it. */
@@ -47,7 +49,7 @@ interface CardsDoneProps {
  * The bridge between the cards and the quiz. The last answered card shrinks into the sheet, the other words
  * are set down around it. Start quiz clears the sheet and turns into the quiz picker (`QuizTypePicker`).
  */
-export function CardsDone({ cards, deck, wordCount, stageRef, onTone, onStart, onReviewAgain, missedCount = 0 }: CardsDoneProps) {
+export function CardsDone({ cards, deck, deckKey, wordCount, stageRef, onTone, onStart, onReviewAgain, missedCount = 0 }: CardsDoneProps) {
   const reduceMotion = Boolean(useReducedMotion());
   const rootRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -389,6 +391,7 @@ export function CardsDone({ cards, deck, wordCount, stageRef, onTone, onStart, o
         <QuizTypePicker
           entrance={picker}
           deck={deck}
+          deckKey={deckKey}
           onStart={onStart}
           startRef={pickerStartRef}
         />

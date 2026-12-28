@@ -21,6 +21,7 @@ export type ReviewProgressUpdate = Pick<
 export interface ClearedReviewProgress extends ReviewProgressUpdate {
   sessionProgressIndex: Record<string, number>;
   sessionCardOrder: Record<string, string[]>;
+  sessionAnswers: Record<string, Record<string, number>>;
 }
 
 export function createEmptySessionProgress(): SessionProgress {
@@ -92,5 +93,6 @@ export function createClearedReviewProgress(): ClearedReviewProgress {
     sessionProgress: createEmptySessionProgress(),
     sessionProgressIndex: {},
     sessionCardOrder: {},
+    sessionAnswers: {},
   };
 }

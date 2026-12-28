@@ -90,6 +90,8 @@ export interface PracticeHeaderActions {
   onShuffleClick?: () => void;
   onFlowClick?: () => void;
   onRestartClick?: () => void;
+  /** Quiz only: back to the type picker; this quiz keeps its place. */
+  onChangeQuizClick?: () => void;
   isShuffled?: boolean;
   flowStatus?: PracticeFlowStatus;
 }

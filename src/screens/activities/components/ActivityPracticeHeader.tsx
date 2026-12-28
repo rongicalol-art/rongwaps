@@ -54,6 +54,7 @@ export function ActivityPracticeHeader({
         onShuffleClick={practiceHeaderActions.onShuffleClick}
         onFlowClick={practiceHeaderActions.onFlowClick}
         onRestartClick={practiceHeaderActions.onRestartClick}
+        onChangeQuizClick={practiceHeaderActions.onChangeQuizClick}
         isShuffled={practiceHeaderActions.isShuffled}
         flowStatus={practiceHeaderActions.flowStatus}
         showFlow={Boolean(practiceHeaderActions.onFlowClick)}

@@ -114,6 +114,7 @@ export function QuizScreen({
               sessionStats={sessionStats}
               onEnd={onClose || (() => {})}
               onContinue={onContinue}
+              onChangeQuiz={!race && !isReviewDeck && mixed ? () => setPicked(null) : undefined}
               continueLabel={continueLabel}
             />
           ) : mixed ? (
@@ -123,6 +124,7 @@ export function QuizScreen({
                 <QuizTypePicker
                   entrance={entrance}
                   deck={cards}
+                  deckKey={isReviewDeck ? undefined : sessionKey}
                   summary={selectedLessons.length > 1 ? `${selectedLessons.length} lessons · ${cards.length} words` : undefined}
                   onStart={(types) => { setPicked(types); onPickTypes?.(types); }}
                 />

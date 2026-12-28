@@ -10,8 +10,10 @@ export interface PendingResume {
   activity: NonNullable<ActivityType>;
   resume: ResumeState;
   context?: PracticeContext;
-  /** Every saved place for this deck (cards and quiz): Start over clears them all. */
+  /** What starting over clears: only the session it restarts, so the deck's other modes keep their place. */
   clearKeys: string[];
+  /** The second button: begin this session again, or open the flashcards and leave the quiz saved. */
+  startOverLabel: string;
   /** The deck the saved session belongs to, so the dialog can read its size. */
   deck: { bookId: number; lessons: number[]; isReview: boolean; isLibrary: boolean };
 }
@@ -36,6 +38,8 @@ export function useResumeLaunch(open: (activity: ActivityType, context?: Practic
       isReview: state.isReviewMode || activity === 'flashcards-review',
       isLibrary: activity === 'flashcards-library' || state.activeTab === 'library',
     };
+    // The quiz picker offers Continue or New itself, per quiz type. A daily review has one quiz only.
+    if (activity === 'quiz' && state.quizFormat === 'mixed' && !deck.isReview) return false;
     const sessionKey = getDeckIdentityKey({
       activeBookId: deck.bookId,
       selectedLessons: deck.lessons,
@@ -51,8 +55,10 @@ export function useResumeLaunch(open: (activity: ActivityType, context?: Practic
       ? (state.lastActivity === 'quiz' && quiz) || cards || quiz
       : quiz;
     if (!resume) return false;
-    const clearKeys = [...(cards?.keys ?? []), ...(quiz?.keys ?? [])];
-    setPending({ activity, resume, clearKeys, deck, context });
+    const opensCardsInstead = isFlashcards && resume.mode === 'quiz' && !deck.isReview;
+    const clearKeys = deck.isReview ? [...(cards?.keys ?? []), ...(quiz?.keys ?? [])] : opensCardsInstead ? [] : resume.keys;
+    const startOverLabel = !isFlashcards ? 'Restart quiz' : opensCardsInstead ? 'Flashcards' : 'Study again';
+    setPending({ activity, resume, clearKeys, startOverLabel, deck, context });
     return true;
   }, []);
 

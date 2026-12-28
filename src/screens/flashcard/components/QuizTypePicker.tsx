@@ -4,7 +4,9 @@ import { ActionButton, PlayfulNavIcon } from '../../../lib/widgets';
 import { QuizTypeIcon } from './QuizTypeIcon';
 import { PracticeChoiceButton, beginQuizLaunch } from '../../../features/practice';
 import type { Flashcard } from '../../../data/flashcards';
-import { availableQuizTypes, type QuizTypeId } from '../../../utils/vocabulary/quizDirector';
+import { useAppStore } from '../../../store/useAppStore';
+import { clearQuizSnapshot, getQuizResume, getSavedQuiz } from '../../../utils/srs/resumeState';
+import { availableQuizTypes, wordsForQuizTypes, type QuizTypeId } from '../../../utils/vocabulary/quizDirector';
 import { cn } from '../../../utils/cn';
 import { EASE_OUT } from '../flashcardMotion';
 
@@ -39,6 +41,8 @@ interface QuizTypePickerProps {
   entrance: QuizPickerEntrance;
   /** The quiz's words: only types at least one of them can take are offered, and Mixed's cards show one. */
   deck: readonly Flashcard[];
+  /** The deck's session key: a quiz of the picked types left halfway is offered first. */
+  deckKey?: string;
   /** Start with the picked types; [] means Mixed (tap formats). */
   onStart: (types: QuizTypeId[]) => void;
   /** Exposes Start to a parent that owns the keyboard (Cards done). */
@@ -77,11 +81,21 @@ function MiniDeck({ hanzi }: { hanzi: string }) {
  * Pick the quiz: Mixed (the default) or any set of single types. The Mixed card arrives first (morphing out of
  * the button that opened it, or rising in place), then the types slide out from under it to their slots.
  */
-export function QuizTypePicker({ entrance, deck, onStart, startRef, summary }: QuizTypePickerProps) {
+export function QuizTypePicker({ entrance, deck, deckKey, onStart, startRef, summary }: QuizTypePickerProps) {
   const available = useMemo(() => availableQuizTypes(deck), [deck]);
   const hanzi = useMemo(() => mixedHanzi(deck), [deck]);
   const types = TYPES.filter((type) => available.has(type.id));
-  const [picked, setPicked] = useState<QuizTypeId[]>([]);
+  // Opens on the quiz left last, so Continue is one tap away.
+  const [picked, setPicked] = useState<QuizTypeId[]>(() => {
+    const last = (deckKey ? getQuizResume(deckKey, useAppStore.getState())?.quizTypes : null) ?? [];
+    return last.every((type) => available.has(type)) ? last : [];
+  });
+  const sessionProgressIndex = useAppStore((state) => state.sessionProgressIndex);
+  const sessionCardOrder = useAppStore((state) => state.sessionCardOrder);
+  const saved = deckKey ? getSavedQuiz(deckKey, picked, { sessionProgressIndex, sessionCardOrder }) : null;
+  const savedTotal = saved ? wordsForQuizTypes(deck, picked).length : 0;
+  const savedRef = useRef(saved);
+  savedRef.current = saved;
   const pickedRef = useRef(picked);
   pickedRef.current = picked;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -114,7 +128,7 @@ export function QuizTypePicker({ entrance, deck, onStart, startRef, summary }: Q
     if (leaving.current || !root) return;
     leaving.current = true;
     root.style.pointerEvents = 'none';
-    const chosen = pickedRef.current;
+    const chosen = savedRef.current?.quizTypes ?? pickedRef.current;
     if (entrance.kind === 'none') {
       onStart(chosen);
       return;
@@ -124,6 +138,12 @@ export function QuizTypePicker({ entrance, deck, onStart, startRef, summary }: Q
       : gridRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
     if (selected) beginQuizLaunch(root, selected);
     onStart(chosen);
+  };
+  const startNew = () => {
+    if (leaving.current) return;
+    const { clearSessionProgressIndex } = useAppStore.getState();
+    savedRef.current?.keys.forEach((key) => { clearSessionProgressIndex(key); clearQuizSnapshot(key); });
+    start();
   };
   if (startRef) startRef.current = start;
   const startNow = useRef(start);
@@ -322,9 +342,16 @@ export function QuizTypePicker({ entrance, deck, onStart, startRef, summary }: Q
         </div>
         {/* Pinned to the bottom of the free area (above the mode dock); the types scroll above it when the window is short. */}
         <div ref={dockRef} className="absolute inset-x-0 bottom-0 px-4 pb-sheet-safe pt-4 sm:px-8">
-          <div className="mx-auto w-full max-w-md">
-            <ActionButton size="lg" fullWidth onClick={start}>
-              <span>Start quiz</span>
+          {/* One row either way, so picking another type never moves the types. */}
+          <div className="mx-auto flex w-full max-w-md gap-2 sm:gap-3">
+            {saved && (
+              <ActionButton variant="secondary" size="lg" className="shrink-0 whitespace-nowrap !px-3 max-[339px]:text-sm !text-ui-ink" onClick={startNew}>
+                <span>New quiz</span>
+              </ActionButton>
+            )}
+            <ActionButton size="lg" fullWidth className="min-w-0 whitespace-nowrap !px-3 max-[339px]:text-sm" onClick={start}>
+              <span>{saved ? 'Continue' : 'Start quiz'}</span>
+              {saved?.kind === 'quiz' && <span translate="no" className="tabular-nums">{saved.position}<span className="max-[379px]:hidden"> / {savedTotal}</span></span>}
             </ActionButton>
           </div>
         </div>

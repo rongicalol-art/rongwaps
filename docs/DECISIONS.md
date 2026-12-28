@@ -10,6 +10,12 @@ Record choices that should remain stable across tasks. Keep each entry short.
 - Reason:
 - Affects:
 
+### 2026-12-28 — A quiz left halfway: Continue or New quiz, per type
+
+- Chosen: the quiz type picker is where a learner continues or starts over. It opens on the quiz left last; when the picked types have an unfinished quiz, its button row is New quiz and Continue with the place (2 / 125). New quiz clears only that quiz, so other types, the flashcards and the other modes keep their place. "Change quiz" in the session menu goes back to the picker with the place kept. The question before opening flashcards also clears only what it restarts. Answers of an unfinished pass are saved with the place (`sessionAnswers`), so earlier misses still come back in the review round, and the round's seed lives in localStorage, so closing the app keeps the order.
+- Reason: the owner wants to swap modes without losing progress, or start a new quiz. Switching modes inside a session never asked, and starting over wiped the cards and every quiz of the deck.
+- Affects: `src/utils/srs/resumeState.ts`, `src/hooks/{useCardSession,useResumeLaunch}.ts`, `src/store/slices/learningSlice.ts`, `src/screens/flashcard/components/QuizTypePicker.tsx`, `src/screens/quiz/`, `src/features/practice/components/PracticeHeader.tsx`.
+
 ### 2026-12-28 — A one-time pop-up shows how to pick several lessons
 
 - Chosen: every learner sees it once per device, on the plain Learn screen: three lesson tiles that a fingertip picks (hold, Select, tap the others), one line, one button. It names only what a learner can now do, not the fixes. Someone new chooses a language first and gets this at a later opening; the learner survey waits 30 minutes after it. For the next update, change `UPDATE_ID` and what the pop-up shows.
