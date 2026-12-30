@@ -33,7 +33,8 @@ test('a quiz left halfway can be continued or started new after switching modes'
   await expect(gotIt).toBeHidden();
   const place = await quiz.getByText(/^\d+ \/ \d+$/).first().innerText();
   expect(Number(place.split(' / ')[0])).toBeGreaterThan(1);
-  const question = await quiz.locator('[data-quiz-word]').innerText();
+  // textContent, as toHaveText reads it: innerText puts a line break between a word's characters.
+  const question = (await quiz.locator('[data-quiz-word]').textContent()) ?? '';
 
   // The flashcards are a tap away, and coming back asks first. Closing the question leaves the quiz saved.
   const ask = page.getByRole('dialog', { name: 'Pick up your quiz?' });
