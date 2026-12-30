@@ -11,6 +11,8 @@ export interface StickyWorkspaceHeaderMenuToggle {
 export interface StickyWorkspaceHeaderProps {
   /** Page/section title rendered in the header. */
   title: string;
+  /** The title is a name the learner wrote (a folder): shown as written, in every app language. */
+  titleAsWritten?: boolean;
   /** Optional short uppercase line under the title (e.g. the study streak on Learn). */
   subtitle?: ReactNode;
   /** Optional icon shown next to the title (e.g. folder icon). */
@@ -39,6 +41,7 @@ export interface StickyWorkspaceHeaderProps {
  */
 export function StickyWorkspaceHeader({
   title,
+  titleAsWritten = false,
   subtitle,
   leftSlot,
   rightContent,
@@ -89,7 +92,7 @@ export function StickyWorkspaceHeader({
 
         <div className="flex min-w-0 max-w-full items-center justify-center gap-2">
           {leftSlot && <div className="shrink-0 text-ui-ink [&>svg]:h-6 [&>svg]:w-6">{leftSlot}</div>}
-          <h1 className="truncate text-xl font-extrabold tracking-tight text-ui-ink sm:text-2xl md:text-[26px]">
+          <h1 translate={titleAsWritten ? 'no' : undefined} className="truncate text-xl font-extrabold tracking-tight text-ui-ink sm:text-2xl md:text-[26px]">
             {title}
           </h1>
         </div>

@@ -329,6 +329,7 @@ function FolderTile({
         )}
       </div>
       <span
+        translate={isStarred || isNew ? undefined : 'no'}
         className={cn(
           'line-clamp-2 w-full px-1 text-center text-[14px] font-black',
           isSaved ? 'text-brand-primary' : 'text-ui-ink-strong',

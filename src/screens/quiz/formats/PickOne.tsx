@@ -135,7 +135,7 @@ export const PickOne: React.FC<PickOneProps> = ({
             </>
           )}
           {prompt === 'meaning' && (
-            <span className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
+            <span translate="no" className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
               {readingsInText((simpleDefinitions && card.simple) ? card.simple : card.back)}
             </span>
           )}
@@ -155,7 +155,7 @@ export const PickOne: React.FC<PickOneProps> = ({
               selectedClassName={`${activeBook.bg} ${activeBook.accentBorder} ${activeBook.accent}`}
               selectedEdgeColor={activeBook.accentHex}
             >
-              <span lang={choice === 'hanzi' ? chineseLang : undefined} className={choice === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
+              <span lang={choice === 'hanzi' ? chineseLang : undefined} translate="no" className={choice === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
                 {choice === 'hanzi' ? option.front : readingsInText((simpleDefinitions && option.simple) ? option.simple : option.back)}
               </span>
             </PracticeChoiceButton>

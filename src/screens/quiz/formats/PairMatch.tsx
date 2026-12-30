@@ -178,7 +178,7 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
                 selectedEdgeColor={activeBook.accentHex}
                 className="min-h-17 tall:min-h-20"
               >
-                <span className="text-base leading-snug sm:text-lg">
+                <span translate="no" className="text-base leading-snug sm:text-lg">
                   {readingsInText((simpleDefinitions && meaning.simple) ? meaning.simple : meaning.back)}
                 </span>
               </PracticeChoiceButton>

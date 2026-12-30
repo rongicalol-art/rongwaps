@@ -96,7 +96,7 @@ const QuizChoicesCard: React.FC<QuizChoicesCardProps> = ({
               selectedClassName={`${activeBook.bg} ${activeBook.accentBorder} ${activeBook.accent}`}
               selectedEdgeColor={activeBook.accentHex}
             >
-              <span lang={choiceType === 'hanzi' ? chineseLang : undefined} className={choiceType === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
+              <span lang={choiceType === 'hanzi' ? chineseLang : undefined} translate="no" className={choiceType === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
                 {choiceText(optionValue)}
               </span>
             </PracticeChoiceButton>

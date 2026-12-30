@@ -20,6 +20,8 @@ export function useAddCard(onClose: () => void) {
   const folderId = libraryActiveFolder;
   const targetFolder = customFolders.find(f => f.id === folderId);
   const folderName = folderId === 'starred' ? 'Starred' : targetFolder?.name || 'Library';
+  /** The learner named this folder: shown as written, in every app language. */
+  const folderWritten = folderId !== 'starred' && Boolean(targetFolder?.name);
   const folderAccent = folderId === 'starred'
     ? 'text-feedback-warning-text'
     : targetFolder
@@ -164,6 +166,7 @@ export function useAddCard(onClose: () => void) {
 
   return {
     folderName,
+    folderWritten,
     folderAccent,
     view,
     setView,

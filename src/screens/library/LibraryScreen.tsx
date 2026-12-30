@@ -157,6 +157,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
     <div className="relative flex flex-1 w-full flex-col text-ui-ink">
       <StickyWorkspaceHeader
         title={activeView === 'folder' ? (activeCollection.title ?? 'Folder') : 'Library'}
+        titleAsWritten={activeView === 'folder' && activeCollection.id !== 'starred' && Boolean(activeCollection.title)}
         menuToggle={activeView === 'home' ? menuToggle : undefined}
         leftSlot={activeView === 'folder' ? activeCollection.icon : undefined}
         rightContent={

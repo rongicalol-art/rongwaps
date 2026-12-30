@@ -24,7 +24,7 @@ function shareMarkup(role: UserFolder['role']) {
 
 test('share owner can change View/Edit and remove members; their own row stays Owner', () => {
   const html = shareMarkup('owner');
-  assert.match(html, /Ron \(you\)/);
+  assert.match(html, />Ron<\/span> \(you\)/);
   assert.match(html, /Owner/);
   assert.match(html, /Access for Mei/);
   assert.match(html, /aria-pressed="true"/);
