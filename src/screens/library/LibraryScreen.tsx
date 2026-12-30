@@ -116,8 +116,8 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
     const scroller = rootRef.current?.closest('main');
     if (!scroller || shownView.current === activeView) return;
     shownView.current = activeView;
-    if (activeView === 'folder') homeScroll.current = scroller.scrollTop;
     scroller.scrollTop = activeView === 'folder' ? 0 : homeScroll.current;
+    if (activeView === 'home') homeScroll.current = 0;
   }, [activeView]);
 
   const handleOpenCard = useCallback(
@@ -232,6 +232,8 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             onSelectCollection={(id) => {
+              // Read before the folder's shorter page moves it.
+              homeScroll.current = rootRef.current?.closest('main')?.scrollTop ?? 0;
               setLibraryActiveFolder(id);
               setSearchQuery('');
               setActiveView('folder');
