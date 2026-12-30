@@ -59,7 +59,7 @@ function LineRow({ row, index, scriptPreference, shown, speaking, onPlay }: { ro
           <PinyinText text={zh} pinyin={row.text.pinyin} show={shown.pinyin} />
           {row.audio && <LinePlay text={zh} speaking={speaking} tinted={Boolean(row.answer)} onPress={() => onPlay(index)} />}
         </span>
-        {shown.english && row.text.english && <span className="text-[15px] font-bold leading-snug text-ui-muted">{row.text.english}</span>}
+        {shown.english && row.text.english && <span translate="no" lang="en" className="text-[15px] font-bold leading-snug text-ui-muted">{row.text.english}</span>}
       </span>
       {row.number !== undefined && (
         <span className="grid h-6.5 min-w-6.5 shrink-0 place-items-center self-start rounded-xs bg-feedback-success px-1.5 text-[13px] font-black tabular-nums text-ui-on-solid">
@@ -156,7 +156,7 @@ export function ScriptSheet({ open, onClose, script, scriptPreference, audio }: 
           ))}
           {[script.pinyin, script.english].map((paragraphs, group) => paragraphs.length > 0 && (
             <div key={group} className={cn('flex flex-col gap-2 px-3 text-base font-bold leading-relaxed', group === 0 ? 'text-ui-muted-strong' : 'text-ui-muted')}>
-              {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              {paragraphs.map((paragraph, index) => <p key={index} translate="no" lang={group === 0 ? undefined : 'en'}>{paragraph}</p>)}
             </div>
           ))}
         </div>
