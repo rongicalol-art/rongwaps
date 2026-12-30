@@ -109,8 +109,10 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   // and picked types keep every format equally likely.
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the round key freezes the plan's inputs
   const strength = useMemo(() => seed || typesKey ? undefined : strengthsFor(sessionKey, snapshotRef.current!.value, activeCards), [planKey]);
+  // A review reopened later counts its passes from 0 again: every review pass shares one order, so the saved place still fits.
+  const round = seed ? pass : Number(isReviewPass);
   const planning = useQuizPlan(activeCards, {
-    seed: `${sessionKey}|${snapshotRef.current.value.nonce}|${pass}`,
+    seed: `${sessionKey}|${snapshotRef.current.value.nonce}|${round}`,
     reviewPass: isReviewPass, extraCards: review.extraCards?.length ? [...orderedCards, ...review.extraCards] : orderedCards, confusions: seed ? {} : useAppStore.getState().wordConfusions,
     types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType, strength, shared: Boolean(seed),
   }, planKey, !completed);

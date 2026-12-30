@@ -7,6 +7,7 @@ import type { PracticeResult, PracticeScript, PracticeStatus } from '../practice
 import { textIn } from '../practiceTypes';
 import { DOCK_IN, DOCK_SWAP } from '../practiceMotion';
 import { SentencePlayButton } from './SentencePlayButton';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 /** Skip and Back are quiet: neutral ink, not the book's blue. */
 const NEUTRAL = '!text-ui-muted-strong';
@@ -40,6 +41,7 @@ interface PracticeDockProps {
 export function PracticeDock({
   host, status, ready, hasCheck, checking, result, script, shortcutsDisabled, onTrayRef, onCheck, onSkip, onBack, onContinue,
 }: PracticeDockProps) {
+  const zh = useChineseLang();
   const reduceMotion = useReducedMotion();
   const readingsInText = useReadingsInText();
   const checked = status !== 'idle';
@@ -136,7 +138,7 @@ export function PracticeDock({
               {result?.sentence && (
                 <>
                   <div className="mt-1 flex items-center gap-1">
-                    <p className="font-chinese font-semibold text-xl text-ui-ink-strong"><ReadText text={textIn(result.sentence, script)} pinyin={result.sentence.pinyin} /></p>
+                    <p lang={zh} className="font-chinese font-semibold text-xl text-ui-ink-strong"><ReadText text={textIn(result.sentence, script)} pinyin={result.sentence.pinyin} /></p>
                     {correct && <SentencePlayButton sentence={result.sentence} script={script} />}
                   </div>
                   <p className="text-sm font-extrabold text-ui-muted-strong"><ReadingUnder text={textIn(result.sentence, script)} pinyin={result.sentence.pinyin} className="after:whitespace-pre after:content-['_·_']" />{result.sentence.english}</p>

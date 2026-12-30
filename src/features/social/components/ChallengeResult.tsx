@@ -151,7 +151,7 @@ export function ChallengeResult({ link, me, onContinue, onTryAgain, onReviewMiss
 
         <div data-rise className="mt-5 flex w-full items-center gap-3 py-1">
           <Avatar name={link.name} color={link.color} size="lg" />
-          <span className="min-w-0 flex-1 truncate text-base font-black text-ui-ink-strong">{link.name}</span>
+          <span translate="no" className="min-w-0 flex-1 truncate text-base font-black text-ui-ink-strong">{link.name}</span>
           {friends ? (
             <span className="flex items-center gap-1.5 text-sm font-black text-ui-muted"><AppIcon name="check" size={16} />Friends</span>
           ) : adding === 'requested' ? (

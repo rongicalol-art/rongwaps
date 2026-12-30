@@ -295,7 +295,13 @@ export function useCardSession(
       setSessionResults(previous => ({ ...previous, [card.id]: quality }));
       return;
     }
-    if (!wasMissed) setSessionResults(previous => ({ ...previous, [card.id]: quality }));
+    if (!wasMissed) {
+      sessionResultsRef.current = { ...sessionResultsRef.current, [card.id]: quality };
+      setSessionResults(previous => ({ ...previous, [card.id]: quality }));
+      // Saved at once, so closing the app on the wrong-answer bar keeps the miss. Here and not in an effect: a last
+      // answer that moves on by itself finishes the round first, and a later save would offer the finished quiz again.
+      if (keepsAnswersRef.current) persistProgress(sessionKeyRef.current);
+    }
     // Below Got it (flashcards' Hard is 3) the card stays in this round.
     if (quality <= missedQuality) {
       firstAttemptMissedRef.current.add(card.id);
@@ -305,7 +311,7 @@ export function useCardSession(
         setActiveCards(next);
       }
     }
-  }, [clock, markCardReviewed, missedQuality, options.observeOnly, options.source, repeatMistakes]);
+  }, [clock, markCardReviewed, missedQuality, options.observeOnly, options.source, persistProgress, repeatMistakes]);
 
   const advanceOrComplete = useCallback((): 'advanced' | 'completed' => {
     const current = currentIndexRef.current;

@@ -43,7 +43,7 @@ export function FolderShareDrawer({ folder, currentUserId, members, error, busy,
               const name = member.display_name || 'Learner';
               return <li key={member.user_id} className="flex items-center gap-2 sm:gap-3">
                 <Avatar name={name} color={memberAvatarColor(member.avatar_color)} />
-                <p className="min-w-0 flex-1 break-words text-sm font-extrabold text-ui-ink">{name}{member.user_id === currentUserId ? ' (you)' : ''}</p>
+                <p className="min-w-0 flex-1 break-words text-sm font-extrabold text-ui-ink"><span translate="no">{name}</span>{member.user_id === currentUserId ? ' (you)' : ''}</p>
                 {member.role === 'owner' ? <span className="text-sm font-bold text-ui-muted">Owner</span>
                   : owner ? <div className="flex shrink-0 items-center gap-1">
                     <div className="flex gap-1" role="group" aria-label={`Access for ${name}`}>

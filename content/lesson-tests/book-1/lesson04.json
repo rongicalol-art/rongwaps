@@ -1453,7 +1453,7 @@
                 }
               ],
               "key": 1,
-              "why": "120 + 35 = 155. Two coffees and a juice come to 175, and the noodles (120元) cost the most.",
+              "why": "120 + 35 = 155. Two coffees and a juice come to 175. The juice is 55, not 60, and the noodles (120元) cost the most.",
               "focus": {
                 "zh": "一共",
                 "en": "adding up prices"
@@ -1489,7 +1489,7 @@
                 "traditional": "中明點一碗牛肉麵，給小姐兩百塊。小姐找他多少錢？",
                 "simplified": "中明点一碗牛肉面，给小姐两百块。小姐找他多少钱？",
                 "pinyin": "Zhōngmíng diǎn yì wǎn niúròu miàn, gěi xiǎojiě liǎng bǎi kuài. Xiǎojiě zhǎo tā duōshǎo qián?",
-                "english": "Zhongming orders a bowl of beef noodles and gives the woman 200. How much change does she give him?"
+                "english": "Zhongming orders a bowl of beef noodles and gives the server 200. How much change does she give him?"
               },
               "choices": [
                 {

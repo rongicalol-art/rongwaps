@@ -26,12 +26,12 @@ export interface PracticeFormatMenuProps {
 type FormatType = QuizQuestionType | QuizChoiceType | ListeningChoiceType;
 
 const FORMAT_OPTIONS = {
-  hanzi: { value: 'hanzi', label: 'Character', icon: <span className="font-chinese font-black text-sm">字</span> },
-  pinyin: { value: 'pinyin', label: 'Pinyin', icon: <span className="text-xs font-black">pīn</span> },
+  hanzi: { value: 'hanzi', label: 'Character', icon: <span aria-hidden="true" className="font-chinese font-black text-sm">字</span> },
+  pinyin: { value: 'pinyin', label: 'Pinyin', icon: <span aria-hidden="true" className="text-xs font-black">pīn</span> },
   meaning: { value: 'meaning', label: 'Meaning', icon: <AppIcon name="dictionary" size={16} /> },
 } as const;
 
-const ZHUYIN_OPTION = { value: 'pinyin', label: 'Zhuyin', icon: <span className="zy-line text-sm font-black">ㄅ</span> } as const;
+const ZHUYIN_OPTION = { value: 'pinyin', label: 'Zhuyin', icon: <span aria-hidden="true" className="zy-line text-sm font-black">ㄅ</span> } as const;
 
 const FormatField: React.FC<{ label: string; aside?: React.ReactNode; children: React.ReactNode }> = ({ label, aside, children }) => (
   <div className="space-y-2">
@@ -51,12 +51,12 @@ function formatLabel(type: FormatType, zhuyin: boolean) {
   switch (type) {
     case 'hanzi':
       return {
-        icon: <span className="font-chinese font-black text-sm leading-none">字</span>,
+        icon: <span aria-hidden="true" className="font-chinese font-black text-sm leading-none">字</span>,
         text: 'Character',
       };
     case 'pinyin':
       return {
-        icon: <span className={cn('font-black leading-none text-brand-primary-text', zhuyin ? 'zy-line text-sm' : 'text-xs')}>{zhuyin ? 'ㄅ' : 'pīn'}</span>,
+        icon: <span aria-hidden="true" className={cn('font-black leading-none text-brand-primary-text', zhuyin ? 'zy-line text-sm' : 'text-xs')}>{zhuyin ? 'ㄅ' : 'pīn'}</span>,
         text: zhuyin ? 'Zhuyin' : 'Pinyin',
       };
     case 'meaning':
@@ -166,7 +166,7 @@ export function PracticeFormatMenu({ mode, isMatchPair = false, className = '' }
                 onChange={(val) => updatePreferences({ matchPairType: val })}
                 className="min-h-12"
                 options={[
-                  { value: 'characters', label: 'Characters', icon: <span className="font-chinese font-black text-sm">字</span> },
+                  { value: 'characters', label: 'Characters', icon: <span aria-hidden="true" className="font-chinese font-black text-sm">字</span> },
                   { value: 'audio', label: 'Audio', icon: <AppIcon name="audio" size={16} /> },
                   { value: 'mixed', label: 'Mixed', icon: <AppIcon name="cards" size={16} /> },
                 ]}

@@ -110,7 +110,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
       className="flex w-full flex-col items-center gap-4"
     >
       <div className={cn(CARD_SURFACE_CLASS, 'flex min-h-28 w-full items-center justify-center rounded-control border-2 border-b-[length:var(--depth-md)] border-ui-border py-6 sm:min-h-32')}>
-        <span className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
+        <span translate="no" className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
           {readingsInText((simpleDefinitions && card.simple) ? card.simple : card.back)}
         </span>
       </div>

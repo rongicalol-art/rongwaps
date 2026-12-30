@@ -23,6 +23,7 @@ function backWordSize(length: number) {
 export function AddCardScreen({ onClose }: AddCardScreenProps) {
   const {
     folderName,
+    folderWritten,
     folderAccent,
     view,
     cardData,
@@ -162,7 +163,7 @@ export function AddCardScreen({ onClose }: AddCardScreenProps) {
         leftContent={(
           <span className="flex min-w-0 items-center gap-2 text-sm font-black text-ui-ink-strong sm:text-base">
             <AppIcon name="folder" size={22} className={folderAccent} />
-            <span className="truncate max-w-40">{folderName}</span>
+            <span translate={folderWritten ? 'no' : undefined} className="truncate max-w-40">{folderName}</span>
           </span>
         )}
         progress={isBack ? 100 : 50}

@@ -2,8 +2,8 @@ import { debugLogger } from '../utils/debug/debugLogger';
 import { readString, writeString } from '../utils/browser/localStorage';
 import { setInterfaceTable } from '../utils/interfaceText';
 import { HELP_LANGUAGES, languageToOffer, textKey, translateContent, type HelpLanguage, type HelpSource } from '../utils/helpText';
-import { getBookParts, type GenericContentManifest } from '../utils/packValidators';
-import { createPackLoader, type PackLoader } from './packLoader';
+import type { GenericContentManifest } from '../utils/packValidators';
+import type { PackLoader } from './packLoader';
 
 const STORAGE_KEY = 'rongwaps:help-language';
 
@@ -48,15 +48,17 @@ let loader: PackLoader<GenericContentManifest, HelpPack> | null = null;
 /** What these files say together. */
 async function loadSource(files: readonly number[]): Promise<HelpSource | null> {
   const folder = `/data/help/${helpLanguage}/`;
-  loader ??= createPackLoader<GenericContentManifest, HelpPack, HelpPack>({
-    namespace: 'help', manifestPath: `${folder}manifest.json`, manifestLabel: 'Help manifest', partPathPrefix: folder,
-    partLabel: (key) => `Help file ${key}`,
-    validateManifest: (manifest) => manifest.schemaVersion === 1 && typeof manifest.version === 'string' && Array.isArray(manifest.books),
-    getParts: getBookParts,
-    validatePack: (pack, part) => pack.schemaVersion === 1 && pack.bookId === part.key && pack.count === part.count
-      && Object.keys(pack.words ?? {}).length + Object.keys(pack.text ?? {}).length === part.count,
-  });
   try {
+    // Loaded here, not with the app: only a learner studying in another language ever needs them.
+    const [{ createPackLoader }, { getBookParts }] = await Promise.all([import('./packLoader'), import('../utils/packValidators')]);
+    loader ??= createPackLoader<GenericContentManifest, HelpPack, HelpPack>({
+      namespace: 'help', manifestPath: `${folder}manifest.json`, manifestLabel: 'Help manifest', partPathPrefix: folder,
+      partLabel: (key) => `Help file ${key}`,
+      validateManifest: (manifest) => manifest.schemaVersion === 1 && typeof manifest.version === 'string' && Array.isArray(manifest.books),
+      getParts: getBookParts,
+      validatePack: (pack, part) => pack.schemaVersion === 1 && pack.bookId === part.key && pack.count === part.count
+        && Object.keys(pack.words ?? {}).length + Object.keys(pack.text ?? {}).length === part.count,
+    });
     const packs = (await Promise.all(files.map(loader.loadPart))).filter((pack) => pack !== null);
     const find = (list: 'words' | 'text', key: string) => packs.find((pack) => pack[list][key])?.[list][key];
     return { word: (id) => find('words', id), text: (english) => find('text', textKey(english)) };

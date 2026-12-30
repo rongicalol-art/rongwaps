@@ -58,7 +58,7 @@ function WordReportForm({ target, active, onSent }: { target: WordReportTarget; 
         <span lang={chineseLang} className="font-chinese text-3xl font-bold leading-none text-ui-ink-strong">{card.front}</span>
         <span className="min-w-0 text-base font-bold leading-snug text-ui-muted-strong">
           {card.pinyin && <span className="text-lg font-extrabold text-ui-ink-strong"><Reading pinyin={card.pinyin} /></span>}
-          {card.pinyin && ' · '}{readingsInText(card.back)}
+          {card.pinyin && ' · '}<span translate="no">{readingsInText(card.back)}</span>
         </span>
       </div>
       <fieldset className="flex flex-col gap-2" disabled={sending}>

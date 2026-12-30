@@ -70,9 +70,10 @@ export function SummaryQuickActions({
    * page so it never guesses (長大 zhǎngdà, 銀行 yínháng). Only text it can't be told the reading of falls back to a guess.
    */
   const speak = () => {
+    const onUnavailable = () => useAppStore.getState().showFeedbackToast('Sound isn’t available right now.');
     const text = ttsText || (characterPreference === 'traditional' ? headword : primary?.simplified || headword);
     const bopomofo = wordBopomofo(text, reading);
-    if (bopomofo) { void audioService.speakReading(text, bopomofo).catch(() => {}); return; }
+    if (bopomofo) { void audioService.speakReading(text, bopomofo, undefined, { onUnavailable }).catch(() => {}); return; }
     const language = characterPreference === 'traditional' ? 'zh-TW' : 'zh-CN';
     void audioService.speakText(text, language).catch(() => {});
   };

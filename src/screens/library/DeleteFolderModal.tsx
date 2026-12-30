@@ -20,7 +20,7 @@ export function DeleteFolderModal({
       title={!isFolderOwner(deleteFolderTarget) ? 'Leave folder?' : 'Delete folder?'}
       description={
         <>
-          <p className="font-extrabold text-ui-ink">"{deleteFolderTarget.name}"</p>
+          <p translate="no" className="font-extrabold text-ui-ink">"{deleteFolderTarget.name}"</p>
           <p className="mt-1 text-sm font-bold leading-relaxed text-ui-muted-strong">
             {!isFolderOwner(deleteFolderTarget)
               ? "You'll lose access to this folder and its cards. Cards you added stay in it."

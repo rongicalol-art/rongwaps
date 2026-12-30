@@ -61,7 +61,7 @@ export const QuizWordPop: React.FC<{ word: QuizPopWord | null; nonce: string; cl
               {shown.word.pinyin && (
                 <span className="text-lg font-extrabold leading-tight text-ui-ink-strong"><Reading pinyin={shown.word.pinyin} /></span>
               )}
-              <span className="line-clamp-2 text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(shown.word.simple ?? shown.word.meaning)}</span>
+              <span translate="no" className="line-clamp-2 text-base font-bold leading-snug text-ui-muted-strong">{readingsInText(shown.word.simple ?? shown.word.meaning)}</span>
             </span>
           </motion.div>
         )}

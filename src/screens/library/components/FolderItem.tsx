@@ -62,7 +62,7 @@ export function FolderItem({
         />
       </div>
       <div className="flex flex-col items-center gap-0.5">
-        <span className="block w-full max-w-[170px] line-clamp-2 px-1 text-center text-base font-black leading-tight text-ui-ink-strong">
+        <span translate={id === 'starred' || isNewButton ? undefined : 'no'} className="block w-full max-w-[170px] line-clamp-2 px-1 text-center text-base font-black leading-tight text-ui-ink-strong">
           {title}
         </span>
         {!isNewButton && count !== undefined && (

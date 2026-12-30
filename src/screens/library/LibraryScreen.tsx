@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '../../utils/cn';
 import {
@@ -105,6 +105,20 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
 
   const isStarred = libraryActiveFolder === 'starred';
   const totalCount = activeCollection?.count ?? 0;
+  /** The open folder's name inside a sentence: quoted, a learner's own name is never put through the interface translator. */
+  const folderName = isStarred ? activeCollection.title : activeCollection.title && `“${activeCollection.title}”`;
+
+  // Home and an open folder scroll in the same area: a folder opens at its top, and Back returns to where home was left.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const homeScroll = useRef(0);
+  const shownView = useRef(activeView);
+  useLayoutEffect(() => {
+    const scroller = rootRef.current?.closest('main');
+    if (!scroller || shownView.current === activeView) return;
+    shownView.current = activeView;
+    scroller.scrollTop = activeView === 'folder' ? 0 : homeScroll.current;
+    if (activeView === 'home') homeScroll.current = 0;
+  }, [activeView]);
 
   const handleOpenCard = useCallback(
     (card: DBDictionaryEntry | UserFlashcard) => {
@@ -154,9 +168,10 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
   ];
 
   return (
-    <div className="relative flex flex-1 w-full flex-col text-ui-ink">
+    <div ref={rootRef} className="relative flex flex-1 w-full flex-col text-ui-ink">
       <StickyWorkspaceHeader
         title={activeView === 'folder' ? (activeCollection.title ?? 'Folder') : 'Library'}
+        titleAsWritten={activeView === 'folder' && activeCollection.id !== 'starred' && Boolean(activeCollection.title)}
         menuToggle={activeView === 'home' ? menuToggle : undefined}
         leftSlot={activeView === 'folder' ? activeCollection.icon : undefined}
         rightContent={
@@ -196,8 +211,8 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
         <SearchField
           value={searchQuery}
           onChange={setSearchQuery}
-          placeholder={activeView === 'folder' ? `Search ${activeCollection.title ?? 'folder'}` : 'Search folders'}
-          label={activeView === 'folder' ? `Search ${activeCollection.title ?? 'folder'}` : 'Search the library'}
+          placeholder={activeView === 'folder' ? folderName ? `Search ${folderName}` : 'Search folder' : 'Search folders'}
+          label={activeView === 'folder' ? folderName ? `Search ${folderName}` : 'Search folder' : 'Search the library'}
         />
       </div>
 
@@ -217,6 +232,8 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             onSelectCollection={(id) => {
+              // Read before the folder's shorter page moves it.
+              homeScroll.current = rootRef.current?.closest('main')?.scrollTop ?? 0;
               setLibraryActiveFolder(id);
               setSearchQuery('');
               setActiveView('folder');
@@ -261,7 +278,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
                 iconBg="bg-ui-surface"
                 iconColor="text-ui-muted"
                 title="No matching cards"
-                description={`Nothing in ${activeCollection.title ?? 'this folder'} matches your search.`}
+                description={folderName ? `Nothing in ${folderName} matches your search.` : 'Nothing in this folder matches your search.'}
                 action={
                   <ActionButton variant="secondary" size="sm" onClick={() => setSearchQuery('')}>
                     Clear search
@@ -309,7 +326,7 @@ export function LibraryScreen({ onStartReview, onStartMoreReview, onNavigateToPa
         mode={editFolderId ? 'edit' : 'create'}
       />
       <EditCardDialog card={editCardTarget} onSave={saveEditedCard} onClose={() => setEditCardTarget(null)} />
-      {menu && <ContextMenu point={menu.point} label={menu.kind === 'folder' ? `${menu.name} folder options` : `${menu.name} card options`} actions={menuActions} onClose={closeMenu} />}
+      {menu && <ContextMenu point={menu.point} label={menu.kind === 'folder' ? `“${menu.name}” folder options` : `“${menu.name}” card options`} actions={menuActions} onClose={closeMenu} />}
       <DeleteCardModal
         deleteTargetId={deleteTargetId}
         setDeleteTargetId={setDeleteTargetId}
