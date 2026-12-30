@@ -101,13 +101,24 @@ test('pairs matched before closing the app stay matched', async ({ browser }) =>
   await quiz.getByText('Match pairs', { exact: true }).click();
   await quiz.getByRole('button', { name: 'Start quiz' }).click();
 
-  const tiles = quiz.locator('button[aria-pressed]');
-  const matched = (at: typeof quiz) => at.locator('.grid button:disabled');
-  await expect(quiz.getByText(/^(Tap the pairs|Match the sounds)$/).first()).toBeVisible();
+  const board = (at: typeof quiz) => at.locator('.grid.max-w-md');
+  const matched = (at: typeof quiz) => board(at).locator('button:disabled');
   await expect(quiz.getByRole('button', { name: 'Start quiz' })).toBeHidden();
-  await expect(tiles).not.toHaveCount(0);
-  const words = (await tiles.count()) / 2;
+  // The picker is still sliding away: a tap now would land on the first question.
+  await page.waitForTimeout(1_500);
+  // A word that can't share a match (two words with one meaning) gets a question of its own, sometimes the first.
+  const title = quiz.getByRole('heading', { level: 2 });
+  await expect(async () => {
+    await expect(title).toBeVisible({ timeout: 5_000 });
+    if (!/^(Tap the pairs|Match the sounds)$/.test(await title.innerText())) {
+      const next = quiz.getByRole('button', { name: /^(Got it|Continue|Skip)/ }).first();
+      await (await next.isVisible() ? next : quiz.locator('button[aria-pressed]:has(span.flex-1)').first()).click({ timeout: 1_000 });
+    }
+    await expect(title).toHaveText(/^(Tap the pairs|Match the sounds)$/, { timeout: 1_500 });
+  }).toPass({ timeout: 40_000 });
   // Try the first word against each meaning until one fits.
+  const tiles = board(quiz).locator('button');
+  const words = (await tiles.count()) / 2;
   for (let meaning = 0; meaning < words && await matched(quiz).count() === 0; meaning += 1) {
     await tiles.nth(0).click();
     await tiles.nth(meaning * 2 + 1).click();
