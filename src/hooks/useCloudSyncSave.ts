@@ -98,7 +98,11 @@ export function useCloudSyncSave({
       if (result.updatedAt && pulledAt && Date.parse(result.updatedAt) < Date.parse(pulledAt)) return;
       lastSyncedSettingsRef.current = settings;
       const synced = checkpointForUser(useAppStore.getState().syncCheckpoint, userId);
-      if (synced) useAppStore.getState().setSyncCheckpoint({ ...synced, favorites: settings.favorites });
+      if (synced) useAppStore.getState().setSyncCheckpoint({
+        ...synced,
+        favorites: settings.favorites,
+        lessonChoice: { activeBookId: settings.activeBookId, selectedLessons: settings.selectedLessons },
+      });
       // Server time, never this device's clock: the pull compares it with the
       // profile's (server-stamped) updated_at to decide whose settings are newer.
       if (result.updatedAt) useAppStore.getState().setLastCloudUpdate(result.updatedAt);

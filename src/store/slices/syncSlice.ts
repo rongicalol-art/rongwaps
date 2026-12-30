@@ -19,6 +19,14 @@ export interface SyncCheckpoint {
    * older versions and for accounts whose settings were never saved.
    */
   favorites?: string[];
+  /** The lesson choice last known to be on the server, so a pull can tell another device's new choice from this device's own old one (see `resolveCloudMetadataPatch`). */
+  lessonChoice?: LessonChoice;
+}
+
+/** What the account stores of the lessons being studied: the book and its lesson numbers. The parts stay on the device. */
+export interface LessonChoice {
+  activeBookId: number;
+  selectedLessons: number[];
 }
 
 export interface SyncState {

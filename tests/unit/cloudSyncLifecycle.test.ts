@@ -576,3 +576,21 @@ test('a save refused every time gives up for now and leaves the change to retry'
   assert.equal(f.store.getState().syncStatus, 'error');
   assert.deepEqual(r.lastSyncedSettingsRef.current, { favorites: [] }, 'nothing is marked as saved');
 });
+
+test('reopening the app keeps the lesson parts; a choice made on another device still arrives', async t => {
+  const f = fixture(t);
+  const choice = (activeBookId: number, selectedLessons: number[], lastUpdated: string): UserSyncState => ({ ...cloud(), settings: { activeBookId, selectedLessons }, lastUpdated });
+  // The first pull on a device follows the account.
+  f.service.getSyncState = async () => choice(1, [2], '2026-11-02T00:00:00Z');
+  await pullAfter(f);
+  assert.deepEqual(f.store.getState().selectedLessonParts, { '1:2': [1] });
+  // The learner picks Parts 2 and 3, and closes the app before anything is saved.
+  f.store.setState({ selectedLessonParts: { '1:2': [2, 3] } });
+  await pullAfter(f, 'A', coldStart(f));
+  assert.deepEqual(f.store.getState().selectedLessonParts, { '1:2': [2, 3] });
+  // Another device moves on to Book 2.
+  f.service.getSyncState = async () => choice(2, [1], '2026-11-03T00:00:00Z');
+  await pullAfter(f, 'A', coldStart(f));
+  assert.equal(f.store.getState().activeBookId, 2);
+  assert.deepEqual(f.store.getState().selectedLessonParts, { '1:2': [2, 3], '2:1': [1] });
+});

@@ -1,4 +1,5 @@
 import { normalizeProfileSettings, PROFILE_PERSISTED_KEYS, type ProfileSettings } from '../../store/slices/profileSlice';
+import type { LessonChoice } from '../../store/slices/syncSlice';
 import type { LessonPartSelectionMap } from '../../types/models';
 import { lessonsToPartSelection } from '../lesson/lessonPartSelection';
 import { GRAMMAR_PROGRESS_PERSISTED_KEYS } from '../../store/slices/grammarProgressSlice';
@@ -65,23 +66,63 @@ export function numberArray(value: unknown): number[] | null {
     : null;
 }
 
-/**
- * The next book id: cloud wins when present, account switches reset to book
- * 1, otherwise local state stands.
- */
-function nextActiveBookId(
+/** The lesson choice in a settings object; undefined when it holds none. */
+export function lessonChoiceOf(metadata: Record<string, unknown>): LessonChoice | undefined {
+  const selectedLessons = numberArray(metadata.selectedLessons);
+  return typeof metadata.activeBookId === 'number' && selectedLessons
+    ? { activeBookId: metadata.activeBookId, selectedLessons }
+    : undefined;
+}
+
+const isSameChoice = (a: LessonChoice, b: LessonChoice) => a.activeBookId === b.activeBookId
+  && [...a.selectedLessons].sort((x, y) => x - y).join() === [...b.selectedLessons].sort((x, y) => x - y).join();
+
+export interface CloudMetadataOptions {
+  isAccountSwitch: boolean;
+  favoritesBase?: string[] | null;
+  /**
+   * The lesson choice last known to be on the server. The account stores no parts, so its copy is applied only when
+   * another device really chose something else since; otherwise every start of the app would put this device back on
+   * Part 1. `'unknown'`: this device synced the account before that was kept, so its own choice stands.
+   */
+  lessonChoiceBase?: LessonChoice | 'unknown';
+  /** A practice is open on this device: its words are never swapped under the learner. */
+  isPractising?: boolean;
+}
+
+/** The book and lessons to study after a pull (see `lessonChoiceBase`). */
+function resolveLessonChoice(
   metadata: Record<string, unknown>,
   local: CloudMetadataLocalState,
-  isAccountSwitch: boolean,
-): number {
-  if (typeof metadata.activeBookId === 'number') return metadata.activeBookId;
-  return isAccountSwitch ? 1 : local.activeBookId;
+  { isAccountSwitch, lessonChoiceBase: base, isPractising }: CloudMetadataOptions,
+): Pick<CloudMetadataPatch, 'activeBookId' | 'selectedLessonParts'> {
+  const theirs = lessonChoiceOf(metadata);
+  if (!isAccountSwitch && (isPractising || base === 'unknown' || (base && theirs && isSameChoice(base, theirs)))) return {};
+
+  const patch: Pick<CloudMetadataPatch, 'activeBookId' | 'selectedLessonParts'> = {};
+  const activeBookId = typeof metadata.activeBookId === 'number' ? metadata.activeBookId : isAccountSwitch ? 1 : local.activeBookId;
+  if (activeBookId !== local.activeBookId) patch.activeBookId = activeBookId;
+
+  const lessons = numberArray(metadata.selectedLessons);
+  if (lessons || isAccountSwitch) {
+    // The account's flat list replaces the active book's lessons; other books keep theirs. A lesson this device
+    // already studies keeps its parts, any other starts at Part 1.
+    const inBook = (key: string) => key.startsWith(`${activeBookId}:`);
+    const entries = Object.entries(local.selectedLessonParts);
+    const chosen = lessonsToPartSelection(activeBookId, lessons ?? []);
+    patch.selectedLessonParts = {
+      ...Object.fromEntries(entries.filter(([key]) => !inBook(key))),
+      ...chosen,
+      ...(isAccountSwitch ? {} : Object.fromEntries(entries.filter(([key]) => key in chosen))),
+    };
+  }
+  return patch;
 }
 
 export function resolveCloudMetadataPatch(
   metadata: Record<string, unknown>,
   local: CloudMetadataLocalState,
-  options: { isAccountSwitch: boolean; favoritesBase?: string[] | null },
+  options: CloudMetadataOptions,
 ): CloudMetadataPatch {
   const { isAccountSwitch } = options;
   const patch: CloudMetadataPatch = {};
@@ -97,29 +138,10 @@ export function resolveCloudMetadataPatch(
       : favorites ?? [];
   }
 
-  const activeBookId = nextActiveBookId(metadata, local, isAccountSwitch);
-  if (activeBookId !== local.activeBookId) {
-    patch.activeBookId = activeBookId;
-  }
+  Object.assign(patch, resolveLessonChoice(metadata, local, options));
 
   if (isAccountSwitch) {
     patch.characterPreference = 'traditional';
-  }
-
-  const lessons = numberArray(metadata.selectedLessons);
-  if (lessons || isAccountSwitch) {
-    // Cloud lesson selections arrive as the legacy flat list; they convert
-    // into the canonical per-book parts map for the active book (the only
-    // book the derived lesson list ever applies to). Replacing this book's
-    // entries matches the previous wholesale replace of the flat array.
-    const otherBooks = Object.fromEntries(
-      Object.entries(local.selectedLessonParts)
-        .filter(([key]) => !key.startsWith(`${activeBookId}:`)),
-    );
-    patch.selectedLessonParts = {
-      ...otherBooks,
-      ...lessonsToPartSelection(activeBookId, lessons ?? []),
-    };
   }
 
   const selectedBooks = numberArray(metadata.selectedBooks);
