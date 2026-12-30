@@ -155,6 +155,30 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     }
   }, [beat, isReviewPass, playWord, session]);
 
+  /**
+   * Pairs of this question that already have their answer: after closing the app halfway through, they come back
+   * matched instead of being asked, and counted, again. A daily review with every word answered starts over instead.
+   */
+  const { sessionResults } = session;
+  const pairsDone = useMemo(() => (
+    beat && beat.cards.length > 1 && !(review.daily && activeCards.every((card) => card.id in sessionResults))
+      ? beat.cards.filter((card) => card.id in sessionResults)
+      : []
+  ), [activeCards, beat, review.daily, sessionResults]);
+
+  const finishMatch = useCallback(() => {
+    const { missed } = matchRef.current;
+    setMissedPairs(missed);
+    setStatus(missed.length === 0 ? 'correct' : 'wrong');
+  }, []);
+
+  useEffect(() => {
+    if (!beat || completed || status !== 'idle' || matchRef.current.done.size > 0 || pairsDone.length === 0) return;
+    matchRef.current = { done: new Set(pairsDone.map((card) => card.id)), missed: pairsDone.filter((card) => sessionResults[card.id] <= 2) };
+    setInBeatDone(pairsDone.length);
+    if (pairsDone.length === beat.cards.length) finishMatch();
+  }, [beat, completed, finishMatch, pairsDone, sessionResults, status]);
+
   /** A match pair resolved: the word is recorded now, the beat ends when every pair is matched. */
   const resolvePair = useCallback((card: Flashcard, firstTry: boolean) => {
     if (!beat) return;
@@ -167,10 +191,8 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     // interrupts the clip that is already playing when the right tile matches.
     if (!firstTry) match.missed.push(card);
     session.recordAnswer(card, firstTry ? 4 : 2);
-    if (match.done.size < beat.cards.length) return;
-    setMissedPairs(match.missed);
-    setStatus(match.missed.length === 0 ? 'correct' : 'wrong');
-  }, [beat, session]);
+    if (match.done.size === beat.cards.length) finishMatch();
+  }, [beat, finishMatch, session]);
 
   /** A wrong match pair: the two words were mixed up. */
   const resolveMismatch = useCallback((cardId: string, otherId: string) => {
@@ -218,6 +240,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     status,
     answerAudioPlaying,
     missedPairs,
+    pairsDone,
     followUp,
     closeFollowUp: useCallback(() => setFollowUp('done'), []),
     resolveSingle,

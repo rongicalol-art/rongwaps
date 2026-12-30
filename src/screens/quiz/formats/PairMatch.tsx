@@ -17,6 +17,8 @@ interface PairMatchProps {
   /** Right-column order. */
   meanings: Flashcard[];
   activeBook: (typeof SAMPLE_BOOKS)[number];
+  /** Pairs matched before the app was closed: they start matched. Read once. */
+  alreadyMatched?: readonly Flashcard[];
   /** A pair was matched; `firstTry` is false when either tile was in an earlier wrong pair. */
   onPair: (card: Flashcard, firstTry: boolean) => void;
   /** A wrong pair: these two words were mixed up. */
@@ -68,14 +70,14 @@ const SoundFace: React.FC<{ card: Flashcard; playing: boolean; matched: boolean 
   );
 };
 
-export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, activeBook, onPair, onMismatch }) => {
+export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, activeBook, alreadyMatched = [], onPair, onMismatch }) => {
   const chineseLang = useChineseLang();
   const reduceMotion = useReducedMotion();
   const rate = useAppStore((state) => state.pronunciationRate);
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const readingsInText = useReadingsInText();
   const [picked, setPicked] = useState<{ side: Side; id: string } | null>(null);
-  const [matched, setMatched] = useState<ReadonlySet<string>>(new Set());
+  const [matched, setMatched] = useState<ReadonlySet<string>>(() => new Set(alreadyMatched.map((card) => card.id)));
   const [flash, setFlash] = useState<{ left: string; right: string } | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const activeAudio = useRef<{ id: string; request: number } | null>(null);
@@ -136,7 +138,7 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
     onDebugAnswer: () => {
       setPicked(null);
       setMatched(new Set(cards.map((card) => card.id)));
-      for (const card of cards) onPair(card, !touched.current.has(card.id));
+      for (const card of cards.filter(({ id }) => !matched.has(id))) onPair(card, !touched.current.has(card.id));
     },
   });
 
