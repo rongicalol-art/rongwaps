@@ -7,6 +7,8 @@ import { rankExactRows } from '../utils/vocabulary/dictionarySearch';
 import { courseWordOf, linkCourseReadings, orderReadingKeys, readingKey } from '../utils/vocabulary/wordEntry';
 import { allReadings } from '../utils/pinyin/pronunciation';
 import type { DBDictionaryRow } from '../types/database';
+import { BEGINNER_DICTIONARY_TERMS } from '../data/dictionaryHome';
+import { say } from '../utils/interfaceText';
 
 const remoteSearchPromises = new Map<string, Promise<unknown[]>>();
 const searchListeners = new Map<string, Set<(results: unknown[]) => void>>();
@@ -262,6 +264,12 @@ function mapRowToEntry(row: DBDictionaryEntryRow): DBDictionaryEntry {
   };
 }
 
+/** 多少錢 is saved for every new learner, but it is a phrase the dictionary has no row for. */
+function starterEntry(word: string): DBDictionaryEntry[] {
+  const term = BEGINNER_DICTIONARY_TERMS.find(({ traditional }) => traditional === word);
+  return term ? [{ traditional: word, simplified: term.simplified ?? word, pinyin: [term.pinyin], definitions: [say(term.meaning)] }] : [];
+}
+
 export async function getDictionaryEntries(word: string): Promise<DBDictionaryEntry[]> {
 
   if (!word || word.trim() === '') return [];
@@ -277,7 +285,7 @@ export async function getDictionaryEntries(word: string): Promise<DBDictionaryEn
     // 2. Prefer the static shard packs (IndexedDB-cached, zero network)
     const packed = await fetchDictionaryRowsFromPacks([trimmedWord]);
     const packedRows = await orderWordRows(trimmedWord, packed.get(trimmedWord) ?? []);
-    const results = packedRows.length > 0 ? await dereferenceEntries(packedRows.map(mapRowToEntry)) : [];
+    const results = packedRows.length > 0 ? await dereferenceEntries(packedRows.map(mapRowToEntry)) : starterEntry(trimmedWord);
     dictionaryCache.set(trimmedWord, results);
     return results;
   } catch (err) {
@@ -321,7 +329,9 @@ export async function getDictionaryEntriesBatch(words: string[], signal?: AbortS
       dictionaryCache.set(word, dereferenced);
       result.set(word, dereferenced[0]);
     } else {
-      dictionaryCache.set(word, []);
+      const starter = starterEntry(word);
+      dictionaryCache.set(word, starter);
+      if (starter[0]) result.set(word, starter[0]);
     }
   }));
 

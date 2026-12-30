@@ -110,6 +110,8 @@ export function useLibrary() {
   
   const customFlashcards = useUserFlashcards();
   const [favoriteResults, setFavoriteResults] = useState<DBDictionaryEntry[]>([]);
+  /** Saved words the dictionary doesn't know: they have no card, so the count leaves them out. */
+  const [unknownFavorites, setUnknownFavorites] = useState(0);
   const [isLoadingFavs, setIsLoadingFavs] = useState(false);
 
   const [showFolderModal, setShowFolderModalOpen] = useState(false);
@@ -143,18 +145,19 @@ export function useLibrary() {
       };
     });
 
-    const starredCount = favorites.length;
+    const starredCount = Math.max(0, favorites.length - unknownFavorites);
     return [
       { ...COLLECTIONS[0], count: starredCount },
       ...dynFolders
     ];
-  }, [customFolders, favorites.length, customFlashcards]);
+  }, [customFolders, favorites.length, unknownFavorites, customFlashcards]);
 
   useEffect(() => {
     let cancelled = false;
     async function fetchFavorites() {
       if (favorites.length === 0) {
         setFavoriteResults([]);
+        setUnknownFavorites(0);
         return;
       }
       setIsLoadingFavs(true);
@@ -167,7 +170,8 @@ export function useLibrary() {
             results.push(batchResults.get(word)!);
           }
         }
-        if (!cancelled) setFavoriteResults(results);
+        setFavoriteResults(results);
+        setUnknownFavorites(favorites.length - results.length);
       } catch (err) {
         debugLogger.error('Supabase', "Error fetching library favorites:", err);
       } finally {
