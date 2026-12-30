@@ -139,11 +139,11 @@ function renderEmphasis(text: string): ReactNode {
   if (parts.length < 3) return text;
   return parts.map((part, index) =>
     index % 2 === 1 ? (
-      <strong key={index} className={EMPHASIS_CLASS}>
+      <strong key={index} translate="no" className={EMPHASIS_CLASS}>
         {part}
       </strong>
     ) : (
-      <span key={index}>{part}</span>
+      <span key={index} translate="no">{part}</span>
     ),
   );
 }
@@ -152,31 +152,32 @@ function renderEmphasis(text: string): ReactNode {
  * Renders a hook for display: `字(label)` glosses drop the parentheses and
  * bold the English label (`口 mouth`); legacy `(字)` / `(字 + 字)` references
  * bold the English word they gloss (`Knowing the **way** 道`) with the glyph
- * left plain; `**emphasis**` stays supported.
+ * left plain; `**emphasis**` stays supported. Hooks are written in English only, so no piece is ever looked up
+ * as a button text (`translate="no"`).
  */
 export function renderHookText(text: string): ReactNode {
   return tokenizeHookText(text).map((segment, index) => {
     if (segment.kind === 'token') {
       return (
-        <span key={index}>
+        <span key={index} translate="no">
           {segment.glyph}
           {' '}
-          <strong className={EMPHASIS_CLASS}>{segment.label}</strong>
+          <strong translate="no" className={EMPHASIS_CLASS}>{segment.label}</strong>
         </span>
       );
     }
     if (segment.kind === 'gloss') {
-      return <strong key={index} className={EMPHASIS_CLASS}>{segment.word}</strong>;
+      return <strong key={index} translate="no" className={EMPHASIS_CLASS}>{segment.word}</strong>;
     }
     if (segment.kind === 'glyphRef') {
       return (
-        <span key={index}>
+        <span key={index} translate="no">
           {segment.glyphs.flatMap((glyph, glyphIndex) =>
             glyphIndex === 0 ? [glyph] : [' + ', glyph],
           )}
         </span>
       );
     }
-    return <span key={index}>{renderEmphasis(segment.text)}</span>;
+    return <span key={index} translate="no">{renderEmphasis(segment.text)}</span>;
   });
 }

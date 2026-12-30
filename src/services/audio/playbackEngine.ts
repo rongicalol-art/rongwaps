@@ -68,6 +68,7 @@ function watchAudioProgress(
   let waiting = false;
   let stopped = false;
   let timer: ReturnType<typeof setTimeout> | null = null;
+  let stalledAt = 0;
 
   const clearTimer = () => {
     if (timer !== null) clearTimeout(timer);
@@ -83,15 +84,25 @@ function watchAudioProgress(
     if (stopped) return;
     started = true;
     clearTimer();
-    if (waiting) {
-      timer = setTimeout(timeout, stallTimeoutMs);
-    }
+    if (waiting) watchStall();
   }
   function markWaiting() {
     if (stopped) return;
     waiting = true;
     if (!started || timer !== null) return;
-    timer = setTimeout(timeout, stallTimeoutMs);
+    watchStall();
+  }
+  /**
+   * `stalled` only says the download paused: Safari fires it while buffered sound plays on, and `playing` doesn't
+   * follow then. So the clip is given up only when it hasn't moved since.
+   */
+  function watchStall() {
+    stalledAt = audio.currentTime;
+    timer = setTimeout(() => {
+      if (audio.currentTime === stalledAt) { timeout(); return; }
+      timer = null;
+      waiting = false;
+    }, stallTimeoutMs);
   }
   function detach() {
     if (typeof audio.removeEventListener !== 'function') return;

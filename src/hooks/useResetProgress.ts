@@ -57,6 +57,7 @@ export function useResetProgress({
       sessionProgress: appState.sessionProgress,
       sessionProgressIndex: appState.sessionProgressIndex,
       sessionCardOrder: appState.sessionCardOrder,
+      sessionAnswers: appState.sessionAnswers,
       lastActivity: appState.lastActivity,
       isReviewMode: appState.isReviewMode,
       activeReviewSessionCards: appState.activeReviewSessionCards,
