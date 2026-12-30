@@ -85,6 +85,13 @@ test('speed changes preserve pitch through native media; cold files, seeked trac
   Context.latest.dispatchEvent(new Event('statechange'));
   assert.ok(settled, 'background interruption must release waiting flow');
   assert.ok(Context.latest.sources[0].stopped, 'resuming must not replay a stale clip');
+  Context.latest.state = 'running';
+  let interrupted = 0;
+  clips.play('blob:word', 1, 0, () => assert.fail('a call is not a finished play'), () => assert.fail('nor a missing clip'), () => { interrupted += 1; });
+  await new Promise((resolve) => setImmediate(resolve));
+  Context.latest.state = 'suspended';
+  Context.latest.dispatchEvent(new Event('statechange'));
+  assert.equal(interrupted, 1);
 }));
 
 test('decoded memory and entry counts are bounded; long and large recordings remain streamed', async (t) => fixture(t, async () => {

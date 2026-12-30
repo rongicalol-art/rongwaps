@@ -50,6 +50,14 @@ const surname = (language: HelpLanguage, sense: string) => {
   return name ? `${SURNAME[language]} ${name}` : null;
 };
 
+/** "also pr. [shui2]": a second reading, which the free dictionaries leave in English. */
+const ALSO_READ: Partial<Record<HelpLanguage, string>> = { id: 'juga dibaca', vi: 'cũng đọc là' };
+const OR: Partial<Record<HelpLanguage, string>> = { id: 'atau', vi: 'hoặc' };
+const alsoRead = (language: HelpLanguage, sense: string) => {
+  const readings = /^also pr\. (\[[^\]]+\](?: or \[[^\]]+\])*)$/.exec(sense.trim())?.[1];
+  return readings ? `${ALSO_READ[language]} ${readings.replaceAll(' or ', ` ${OR[language]} `)}` : null;
+};
+
 /** content/help/<language>/: the free dictionary's senses under our own, characters, and every other text by its English. */
 export async function readDictionaryHelp(root: string, language: HelpLanguage) {
   const folder = resolve(root, 'content/help', language);
@@ -70,7 +78,7 @@ export async function readDictionaryHelp(root: string, language: HelpLanguage) {
       const senses: Senses = found?.word === (traditional || simplified) && found.texts.length === english.length
         ? found.texts.map((text) => (text === '=' ? null : text && readable(text))) : english.map(() => null);
       for (const { place, english: meant, text } of ours.get(id) ?? []) if (english[place]?.trim() === meant) senses[place] = readable(text);
-      const known = senses.some(Boolean) ? senses : english.map((sense) => surname(language, sense));
+      const known = senses.some(Boolean) ? senses.map((text, place) => text ?? alsoRead(language, english[place])) : english.map((sense) => surname(language, sense));
       return known.some(Boolean) ? known : null;
     },
     characters: Object.fromEntries([...characters, ...ownCharacters.map(([character, , text]) => [character, text])]) as Record<string, string>,

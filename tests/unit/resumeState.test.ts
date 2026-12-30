@@ -98,6 +98,9 @@ test('each picked set of types keeps its own quiz, and the latest one is offered
   assert.equal(getSavedQuiz('k', [], saved)?.position, 61);
   assert.deepEqual(getSavedQuiz('k', ['meaning', 'listen'], saved)?.keys, ['k|types:listen+meaning'], 'tapped in another order');
   assert.equal(getSavedQuiz('k', ['listen'], saved), null);
+  const twice = { ...none, sessionProgressIndex: { 'k|types:meaning+listen': 9, 'k|types:listen': 1, 'k|types:listen+meaning': 4 } };
+  assert.equal(getSavedQuiz('k', ['listen', 'meaning'], twice)?.position, 5);
+  assert.deepEqual(getSavedQuiz('k', ['listen', 'meaning'], twice)?.keys, ['k|types:meaning+listen', 'k|types:listen+meaning'], 'an old copy in another order goes with it');
   const latest = getQuizResume('k', saved);
   assert.deepEqual(latest?.quizTypes, ['listen', 'meaning']);
   assert.deepEqual(latest?.keys, ['k|quiz', 'k|types:listen+meaning']);

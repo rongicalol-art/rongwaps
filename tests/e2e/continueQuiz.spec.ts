@@ -57,7 +57,9 @@ test('a quiz left halfway can be continued or started new after switching modes'
   await page.waitForTimeout(1_000);
   await page.close();
   const again = await device.newPage();
-  await startTwoLessons(again);
+  // The same lessons and parts are still chosen: nothing to pick again.
+  await openHome(again);
+  await again.getByRole('button', { name: /^Start 2 lessons/ }).click();
   const reopened = again.getByRole('dialog', { name: 'Quiz practice' });
   const reask = again.getByRole('dialog', { name: 'Pick up your quiz?' });
   await expect(reask.getByRole('button', { name: 'Flashcards' })).toBeVisible();
@@ -86,5 +88,50 @@ test('a quiz left halfway can be continued or started new after switching modes'
   await reopened.getByRole('button', { name: 'Start quiz' }).click();
   await reask.getByRole('button', { name: 'New quiz' }).click();
   await expect(reopened.getByText(place.replace(/^\d+/, '1'), { exact: true })).toBeVisible();
+  await device.close();
+});
+
+// Pairs already matched are answered: leaving halfway through them must not ask, and count, those words again.
+test('pairs matched before closing the app stay matched', async ({ browser }) => {
+  const device = await deviceFor(browser, await signIn(await createLearner({ school: true })), { viewport: { width: 390, height: 664 } });
+  const page = await device.newPage();
+  await startTwoLessons(page);
+  await page.getByRole('dialog', { name: 'Flashcards practice' }).getByRole('button', { name: /^Quiz/ }).click();
+  const quiz = page.getByRole('dialog', { name: 'Quiz practice' });
+  await quiz.getByText('Match pairs', { exact: true }).click();
+  await quiz.getByRole('button', { name: 'Start quiz' }).click();
+
+  const board = (at: typeof quiz) => at.locator('.grid.max-w-md');
+  const matched = (at: typeof quiz) => board(at).locator('button:disabled');
+  await expect(quiz.getByRole('button', { name: 'Start quiz' })).toBeHidden();
+  // The picker is still sliding away: a tap now would land on the first question.
+  await page.waitForTimeout(1_500);
+  // A word that can't share a match (two words with one meaning) gets a question of its own, sometimes the first.
+  const title = quiz.getByRole('heading', { level: 2 });
+  await expect(async () => {
+    await expect(title).toBeVisible({ timeout: 5_000 });
+    if (!/^(Tap the pairs|Match the sounds)$/.test(await title.innerText())) {
+      const next = quiz.getByRole('button', { name: /^(Got it|Continue|Skip)/ }).first();
+      await (await next.isVisible() ? next : quiz.locator('button[aria-pressed]:has(span.flex-1)').first()).click({ timeout: 1_000 });
+    }
+    await expect(title).toHaveText(/^(Tap the pairs|Match the sounds)$/, { timeout: 1_500 });
+  }).toPass({ timeout: 40_000 });
+  // Try the first word against each meaning until one fits.
+  const tiles = board(quiz).locator('button');
+  const words = (await tiles.count()) / 2;
+  for (let meaning = 0; meaning < words && await matched(quiz).count() === 0; meaning += 1) {
+    await tiles.nth(0).click();
+    await tiles.nth(meaning * 2 + 1).click();
+    await page.waitForTimeout(700);
+  }
+  await expect(matched(quiz)).toHaveCount(2);
+  await page.waitForTimeout(1_500);
+  await page.close();
+
+  const again = await device.newPage();
+  await openHome(again);
+  await again.getByRole('button', { name: /^Start 2 lessons/ }).click();
+  await again.getByRole('dialog', { name: 'Pick up your quiz?' }).getByRole('button', { name: 'Continue quiz' }).click();
+  await expect(matched(again.getByRole('dialog', { name: 'Quiz practice' }))).toHaveCount(2);
   await device.close();
 });

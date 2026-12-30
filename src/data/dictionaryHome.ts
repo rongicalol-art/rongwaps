@@ -1,5 +1,7 @@
 export interface BeginnerDictionaryTerm {
   traditional: string;
+  /** Only where it differs and the dictionary has no row to say so. */
+  simplified?: string;
   pinyin: string;
   meaning: string;
   /** Audio file in the vocabulary-audio bucket (book recording when available). */
@@ -11,7 +13,7 @@ export const BEGINNER_DICTIONARY_TERMS: BeginnerDictionaryTerm[] = [
   { traditional: '謝謝', pinyin: 'xiè xie', meaning: 'thank you' },
   { traditional: '請問', pinyin: 'qǐng wèn', meaning: 'excuse me' },
   { traditional: '可以', pinyin: 'kě yǐ', meaning: 'can; may' },
-  { traditional: '多少錢', pinyin: 'duō shǎo qián', meaning: 'how much?' },
+  { traditional: '多少錢', simplified: '多少钱', pinyin: 'duō shǎo qián', meaning: 'how much?' },
 ];
 
 export const FEATURED_DICTIONARY_TERMS: BeginnerDictionaryTerm[] = [

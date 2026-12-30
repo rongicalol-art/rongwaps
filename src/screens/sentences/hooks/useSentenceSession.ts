@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useCardSession } from '../../../hooks/useCardSession';
 import { useAppStore } from '../../../store/useAppStore';
 import { audioService } from '../../../services/audioService';
+import { interruptions } from '../../../services/audio/interruptions';
 import { playFlowSentence, playSentence } from '../../../services/audio/sentenceAudio';
 import { unlockSpeech } from '../../../services/audio/speechEngine';
 import type { Flashcard } from '../../../data/flashcards';
@@ -125,6 +126,9 @@ export function useSentenceSession(sentences: LessonSentence[], sessionKey: stri
     unlockSpeech();
     setFlowStatus('playing');
   }, [pauseFlow]);
+
+  // A call or unplugged headphones: the sentences wait instead of reading on by themselves.
+  useEffect(() => interruptions.subscribe(pauseFlow), [pauseFlow]);
 
   /** Flow (header menu): open the card, play it (English and repeat pause per settings), move on; after the last one it loops to the first. */
   useEffect(() => {

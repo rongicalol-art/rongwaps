@@ -18,6 +18,7 @@ import {
   resolveGuestFolderMigration,
   stringArray,
 } from '../utils/sync/cloudMetadata';
+import { knownAfterPull, lessonChoiceOf } from '../utils/sync/lessonChoiceSync';
 import { mergeLessonProgress } from '../utils/lesson/lessonCompletion';
 import { mergeLessonTests } from '../store/slices/lessonTestSlice';
 
@@ -99,9 +100,9 @@ export function useCloudSyncFetch({
         useAppStore.getState().resetGrammarProgress();
         useAppStore.getState().resetLessonProgress();
         useAppStore.getState().resetLessonTests();
-        // No local progress is known to be on the server any more. Saved words are: a reset keeps them.
-        const favorites = checkpointForUser(useAppStore.getState().syncCheckpoint, currentUser.id)?.favorites;
-        setSyncCheckpoint({ userId: currentUser.id, cursor: null, srs: {}, ...(favorites ? { favorites } : {}) });
+        // No local progress is known to be on the server any more. Saved words and the lesson choice are: a reset keeps them.
+        const { favorites, lessonChoice, waitingLessonChoice } = checkpointForUser(useAppStore.getState().syncCheckpoint, currentUser.id) ?? {};
+        setSyncCheckpoint({ userId: currentUser.id, cursor: null, srs: {}, ...(favorites ? { favorites } : {}), ...(lessonChoice ? { lessonChoice, waitingLessonChoice } : {}) });
         // An incremental pull omits rows older than the cursor, which the wipe
         // just dropped locally: refetch everything.
         srsAtPullStart = epoch.srsData;
@@ -118,6 +119,7 @@ export function useCloudSyncFetch({
       const localLastUpdate = useAppStore.getState().lastCloudUpdate;
       const localTime = localLastUpdate ? new Date(localLastUpdate).getTime() : 0;
       const cloudFavorites = stringArray(cloudData.settings.favorites);
+      let knownChoice: ReturnType<typeof knownAfterPull> = {};
 
       if (isAccountSwitch || cloudData.hasDelta || cloudTime > localTime) {
         const metadataIsNewer = isAccountSwitch || cloudTime > localTime;
@@ -126,6 +128,9 @@ export function useCloudSyncFetch({
           setLastCloudUpdate(cloudData.lastUpdated || null);
           const local = useAppStore.getState();
           const checkpoint = checkpointForUser(local.syncCheckpoint, currentUser.id);
+          const lessonChoiceBase = lessonChoiceOf(checkpoint?.lessonChoice) ?? (hadCheckpoint ? 'unknown' : undefined);
+          const isPractising = local.activeActivity != null;
+          knownChoice = knownAfterPull(cloudData.settings, local, { isAccountSwitch, base: lessonChoiceBase, isPractising });
           const patch = resolveCloudMetadataPatch(
             cloudData.settings,
             {
@@ -139,11 +144,15 @@ export function useCloudSyncFetch({
               // that synced this account before that list was kept can't tell its unsaved words from words removed
               // elsewhere, so it keeps both lists this once. A device new to the account follows the cloud.
               favoritesBase: stringArray(checkpoint?.favorites) ?? (hadCheckpoint ? [] : null),
+              lessonChoiceBase,
+              isPractising,
             },
           );
           // The merged list and its new starting point are stored together, so a crash can't separate them. A first
           // pull has no checkpoint yet; it gets one at the end.
-          const nextCheckpoint = checkpoint && cloudFavorites ? { syncCheckpoint: { ...checkpoint, favorites: cloudFavorites } } : {};
+          const nextCheckpoint = checkpoint
+            ? { syncCheckpoint: { ...checkpoint, ...(cloudFavorites ? { favorites: cloudFavorites } : {}), ...knownChoice } }
+            : {};
           useAppStore.setState({ ...patch, ...nextCheckpoint });
         }
 
@@ -213,6 +222,7 @@ export function useCloudSyncFetch({
       const checkpoint = checkpointForUser(useAppStore.getState().syncCheckpoint, currentUser.id);
       // An older cloud copy than this device last saw (a save finished during the pull) is no starting point.
       const favorites = stringArray(checkpoint?.favorites) ?? (cloudTime >= localTime ? cloudFavorites : null);
+      const { lessonChoice, waitingLessonChoice } = checkpoint?.lessonChoice ? checkpoint : knownChoice;
       setSyncCheckpoint({
         userId: currentUser.id,
         cursor: cloudData.cursor ?? checkpoint?.cursor ?? null,
@@ -221,6 +231,7 @@ export function useCloudSyncFetch({
         ...(!lastCursor || epoch?.wiped ? { learned: cloudData.learnedCards }
           : checkpoint?.learned ? { learned: [...new Set([...checkpoint.learned, ...cloudData.learnedCards])] } : {}),
         ...(favorites ? { favorites } : {}),
+        ...(lessonChoice ? { lessonChoice, waitingLessonChoice } : {}),
       });
       setSyncStatus('success');
       setSyncError(null);

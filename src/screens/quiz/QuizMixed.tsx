@@ -138,6 +138,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
               cards={matchCards}
               meanings={beat.options ?? matchCards}
               activeBook={activeBook}
+              alreadyMatched={session.pairsDone}
               onPair={session.resolvePair}
               onMismatch={session.resolveMismatch}
             />

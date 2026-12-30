@@ -74,9 +74,11 @@ export function startCloudSpeech(
       cacheObjectUrl(objectUrls, speech.fileName, url, speech.blob.size, audioBlobCachedAt(speech.blob));
     }
     let failed = false;
-    setCleanup(playHtmlAudio(audio, url, rate, finish, () => {
+    setCleanup(playHtmlAudio(audio, url, rate, finish, (error) => {
       if (failed || !isCurrent()) return;
       failed = true;
+      // A call stopped it: no other voice takes over.
+      if (error instanceof DOMException && error.name === 'AbortError') { finish(); return; }
       try { audio.pause(); } catch (e) { debugLogger.warn('Audio', 'Pause on cloud speech failure failed', e); }
       otherwise();
     }, 0));

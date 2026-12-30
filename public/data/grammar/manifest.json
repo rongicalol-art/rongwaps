@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "version": "bf3134599a15ef52",
-  "generatedAt": "2026-12-26T17:04:19.533Z",
+  "generatedAt": "2026-12-30T05:53:56.472Z",
   "totalCount": 97,
   "books": [
     {
       "bookId": 1,
       "count": 33,
       "path": "/data/grammar/book-1.json",
-      "sha256": "fea4cd1f62098a87aff851a416f4232282487911437df6a299e9b8dba4f3bc47",
-      "bytes": 2501032
+      "sha256": "db474e30c56da752e9f9b770a4b256c706ac99b4a4cee239a80952f68741dcad",
+      "bytes": 2501042
     },
     {
       "bookId": 2,
