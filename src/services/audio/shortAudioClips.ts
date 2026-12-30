@@ -1,3 +1,4 @@
+import { interruptions } from './interruptions';
 import { soundThroughSilentSwitch, webAudioFollowsSilentSwitch } from './silentSwitch';
 
 /** Short recordings decode off the tap path; long tracks and speed changes keep native media playback. */
@@ -109,7 +110,7 @@ export class ShortAudioClips {
       this.idle();
     };
     const ended = () => { if (!settled) { cleanup(); onEnd(); } };
-    const interrupted = () => { if (started && !settled && context.state !== 'running') { cleanup(); onInterrupted(); } };
+    const interrupted = () => { if (started && !settled && context.state !== 'running') { cleanup(); interruptions.notify(); onInterrupted(); } };
     source.onended = ended;
     context.addEventListener('statechange', interrupted);
     const fail = () => { if (!settled) { cleanup(); onUnavailable(); } };

@@ -173,7 +173,8 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   }, []);
 
   useEffect(() => {
-    if (!beat || completed || status !== 'idle' || matchRef.current.done.size > 0 || pairsDone.length === 0) return;
+    // Also after a deck change mid-question planned the round again: the pairs noted before belong to the old question.
+    if (!beat || completed || status !== 'idle' || pairsDone.every((card) => matchRef.current.done.has(card.id))) return;
     matchRef.current = { done: new Set(pairsDone.map((card) => card.id)), missed: pairsDone.filter((card) => sessionResults[card.id] <= 2) };
     setInBeatDone(pairsDone.length);
     if (pairsDone.length === beat.cards.length) finishMatch();
@@ -186,12 +187,13 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     if (match.done.has(card.id)) return;
     match.done.add(card.id);
     // Each matched pair moves the bar; Continue's advance lands on the same count.
-    setInBeatDone(match.done.size);
+    const matched = beat.cards.filter(({ id }) => match.done.has(id)).length;
+    setInBeatDone(matched);
     // PairMatch plays the word when its left tile is selected. Replaying it here
     // interrupts the clip that is already playing when the right tile matches.
     if (!firstTry) match.missed.push(card);
     session.recordAnswer(card, firstTry ? 4 : 2);
-    if (match.done.size === beat.cards.length) finishMatch();
+    if (matched === beat.cards.length) finishMatch();
   }, [beat, finishMatch, session]);
 
   /** A wrong match pair: the two words were mixed up. */

@@ -1,4 +1,5 @@
 import { debugLogger } from '../../utils/debug/debugLogger';
+import { interruptions } from './interruptions';
 
 export interface PlayRangeOptions {
   rate?: number;
@@ -135,15 +136,24 @@ export const interruptedError = () => new DOMException('Playback was interrupted
 
 /** Calls back once when something other than the app pauses a clip. Stop watching before the app pauses it. */
 function watchInterruption(audio: HTMLAudioElement, onInterrupted: () => void): () => void {
+  let atEnd: ReturnType<typeof setTimeout> | undefined;
   const paused = () => {
+    clearTimeout(atEnd);
     // Playing again: the event belongs to the clip before this one. A clip that reached its end pauses too.
-    if (!audio.paused || audio.ended || audio.currentTime >= audio.duration - 0.1) return;
+    if (!audio.paused || audio.ended) return;
+    // A browser can pause a hair before `ended`: give that a moment to come.
+    if (audio.currentTime >= audio.duration - 0.1) { atEnd = setTimeout(interrupted, 500); return; }
+    interrupted();
+  };
+  const interrupted = () => {
+    if (!audio.paused || audio.ended) return;
     stop();
     // Some phones start the sound again after the call; by then no button would show it.
     try { audio.load?.(); } catch (err) { debugLogger.warn('Audio', 'Could not reset an interrupted clip', err); }
+    interruptions.notify();
     onInterrupted();
   };
-  const stop = () => audio.removeEventListener?.('pause', paused);
+  const stop = () => { clearTimeout(atEnd); audio.removeEventListener?.('pause', paused); };
   audio.addEventListener?.('pause', paused);
   return stop;
 }

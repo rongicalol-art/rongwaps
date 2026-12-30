@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Flashcard } from '../../../data/flashcards';
 import type { PracticeFlowStatus } from '../../../types/models';
 import { audioService } from '../../../services/audioService';
+import { interruptions } from '../../../services/audio/interruptions';
 import { recordedOnly } from '../../../services/audio/recordingFile';
 import { playFlowSentence } from '../../../services/audio/sentenceAudio';
 import { unlockSpeech } from '../../../services/audio/speechEngine';
@@ -155,6 +156,9 @@ export function useCardFlow({
   }, [characterPreference, currentCard, currentIndex, flowBackDelayMs, flowExamples, flowFrontDelayMs, flowRepeatPause, flowSpeakTranslation, flowStatus, flowStep, pronunciationRate, simpleDefinitions, speakDefinition, totalCount]);
 
   useEffect(() => () => audioService.stop(), []);
+
+  // A call or unplugged headphones: the cards wait instead of reading on, out loud, by themselves.
+  useEffect(() => interruptions.subscribe(pauseFlow), [pauseFlow]);
 
   // Note: the flow deliberately does NOT pause when the document is hidden
   // (tab switch). Timers get throttled by the browser while hidden, so the

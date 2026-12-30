@@ -594,3 +594,25 @@ test('reopening the app keeps the lesson parts; a choice made on another device 
   assert.equal(f.store.getState().activeBookId, 2);
   assert.deepEqual(f.store.getState().selectedLessonParts, { '1:2': [2, 3], '2:1': [1] });
 });
+
+test('lessons chosen on another device wait for the practice open here, and are never overwritten by it', async t => {
+  const f = fixture(t);
+  const { useCloudSync } = await loadHook<typeof import('../../src/hooks/useCloudSync')>('useCloudSync');
+  let server = { settings: { activeBookId: 1, selectedLessons: [9] } as Record<string, unknown>, at: '2026-11-03T00:00:00Z' };
+  f.service.getSyncState = async () => ({ ...cloud(), settings: server.settings, lastUpdated: server.at });
+  f.service.syncSettings = async (settings) => { server = { settings, at: '2026-11-04T00:00:00Z' }; return { saved: true, updatedAt: server.at }; };
+  // This phone was left inside a Lesson 2 quiz; meanwhile the laptop moved on to Lesson 9.
+  f.store.setState({
+    activeActivity: 'quiz', lastActiveUserId: 'A', selectedLessonParts: { '1:2': [2] }, favorites: ['new here'],
+    syncCheckpoint: checkpoint({ lessonChoice: { activeBookId: 1, selectedLessons: [2] } }),
+  });
+  useCloudSync();
+  effects(f);
+  for (let i = 0; i < 8; i += 1) await setImmediate();
+  assert.deepEqual(f.store.getState().selectedLessonParts, { '1:2': [2] }, 'the open quiz keeps its words');
+  assert.deepEqual(server.settings.favorites, ['new here'], 'this phone did save');
+  assert.deepEqual(server.settings.selectedLessons, [9], 'without putting the laptop back on Lesson 2');
+  f.store.setState({ activeActivity: null });
+  assert.deepEqual(f.store.getState().selectedLessonParts, { '1:9': [1] });
+  assert.equal(f.store.getState().syncCheckpoint?.waitingLessonChoice, undefined);
+});
