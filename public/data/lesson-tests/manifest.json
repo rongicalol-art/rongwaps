@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "version": "5103c63200c94ec9",
+  "version": "fc653d338e7066a7",
   "totalCount": 48,
   "books": [
     {
       "bookId": 1,
       "count": 16,
       "path": "/data/lesson-tests/book-1.json",
-      "sha256": "df6becd971ba6cfb94847a35f1b98b25b65574d25dcfd7464ea2e2e8368fc56c",
-      "bytes": 999032
+      "sha256": "22e42442cc92915bbe5891fbd66bdb95a8fa11879232a05fe7c4fe839e89bd12",
+      "bytes": 999121
     },
     {
       "bookId": 2,
@@ -51,8 +51,8 @@
       "bookId": 1,
       "lessonId": 4,
       "path": "/data/lesson-tests/book-1/lesson04.json",
-      "sha256": "2daa5e9a98aaa9754248f5c360cf3bf21c4e12c9867ae387a20a6b2bd2a0b615",
-      "bytes": 51625
+      "sha256": "7a0dcd632868de57caacfb0337e2b46174e4adbc58d8e2ddc9b50ca43586d903",
+      "bytes": 51651
     },
     {
       "bookId": 1,
@@ -72,8 +72,8 @@
       "bookId": 1,
       "lessonId": 7,
       "path": "/data/lesson-tests/book-1/lesson07.json",
-      "sha256": "2f14a616088331217511e29bfd723f73fc70431434a796980dc983f77e912497",
-      "bytes": 64100
+      "sha256": "1e7add7e9152b4d9e831da4272ae04616d6d6dfb20715e6a6ab750c02d6adf59",
+      "bytes": 64113
     },
     {
       "bookId": 1,
@@ -107,15 +107,15 @@
       "bookId": 1,
       "lessonId": 12,
       "path": "/data/lesson-tests/book-1/lesson12.json",
-      "sha256": "21acdb7269b9801d4dc3eae31d78d0780b5d35bf21e21736dc38c39f20a230fe",
-      "bytes": 64546
+      "sha256": "5e9cb1e0a0e3a7c9c3a7417015ec92e2eb1d211e3a4d484bac83ee185f9e0e36",
+      "bytes": 64602
     },
     {
       "bookId": 1,
       "lessonId": 13,
       "path": "/data/lesson-tests/book-1/lesson13.json",
-      "sha256": "d3d8739c8edfc22587948f7def54e1cd96686863fa4245743acd9342cd437a02",
-      "bytes": 63716
+      "sha256": "583b1924d373417b29b264e5879fa03b247f6455db53e69bcb5c94db4f24fe9a",
+      "bytes": 63717
     },
     {
       "bookId": 1,
@@ -135,8 +135,8 @@
       "bookId": 1,
       "lessonId": 16,
       "path": "/data/lesson-tests/book-1/lesson16.json",
-      "sha256": "9ada82b4f87fc1d21dcb94b8adf7529db84484287fdf684fae3a6f1972d3150b",
-      "bytes": 68524
+      "sha256": "86f10894f6716bbc20f36420f79be3c2850da323fb1db6a82d75be77e317d1a1",
+      "bytes": 68517
     },
     {
       "bookId": 2,
