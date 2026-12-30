@@ -24,6 +24,7 @@ export function HelpLanguageOffer({ isBusy, onAnswered }: { isBusy: boolean; onA
       onDismiss={() => { chooseHelpLanguage('en'); onAnswered(); }}
       actionLabel={yes}
       onAction={() => chooseHelpLanguage(offeredLanguage!)}
+      lang={offeredLanguage}
     />
   );
 }

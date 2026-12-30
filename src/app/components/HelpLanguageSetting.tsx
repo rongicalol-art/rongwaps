@@ -11,7 +11,7 @@ export function HelpLanguageSetting() {
         label="App language"
         ariaLabel="App language"
         value={helpLanguage}
-        options={HELP_LANGUAGES.map(({ value, label }) => ({ value, label }))}
+        options={HELP_LANGUAGES.map(({ value, label }) => ({ value, label, lang: value }))}
         onChange={(language) => void flushPendingPersist().finally(() => chooseHelpLanguage(language))}
       />
     </div>

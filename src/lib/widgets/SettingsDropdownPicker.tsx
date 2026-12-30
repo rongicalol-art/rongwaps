@@ -6,6 +6,8 @@ import { DropdownMenu, DropdownMenuItem } from './DropdownMenu';
 export interface SettingsDropdownPickerOption<T extends string> {
   value: T;
   label: string;
+  /** The label's language, when it isn't the page's (a language named in itself: "Tiếng Việt"). */
+  lang?: string;
 }
 
 export interface SettingsDropdownPickerProps<T extends string> {
@@ -53,7 +55,7 @@ export function SettingsDropdownPicker<T extends string>({
             aria-label={current ? `${ariaLabel}: ${current.label}` : ariaLabel}
             className="flex w-full items-center justify-between gap-3 rounded-control border-2 border-ui-border border-b-[length:var(--depth-md)] bg-ui-surface px-4 py-2.5 outline-none transition-[background-color,border-color] hover:bg-ui-hover focus-ring active:scale-[0.99]"
           >
-            <span className="truncate text-sm font-black uppercase tracking-widest text-ui-muted-strong">
+            <span lang={current?.lang} className="truncate text-sm font-black uppercase tracking-widest text-ui-muted-strong">
               {current?.label}
             </span>
             <motion.span
@@ -71,6 +73,7 @@ export function SettingsDropdownPicker<T extends string>({
           <DropdownMenuItem
             key={option.value}
             active={option.value === value}
+            lang={option.lang}
             onClick={() => {
               setOpen(false);
               onChange(option.value);
