@@ -1,8 +1,10 @@
 import { createPortal } from 'react-dom';
 import type { DragState } from '../useTileDrag';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 /** The copy of a word that follows the pointer: lifted, a touch larger, riding above the fingertip. */
 export function TileGhost({ drag }: { drag: DragState | null }) {
+  const zh = useChineseLang();
   if (!drag) return null;
   const target = drag.returning ?? { x: drag.x, y: drag.y };
   return createPortal(
@@ -20,7 +22,7 @@ export function TileGhost({ drag }: { drag: DragState | null }) {
         (drag.returning ? 'transition-[left,top,opacity] duration-150 ease-out motion-reduce:transition-none opacity-70' : '')
       }
     >
-      <span className="font-chinese font-semibold text-[22px] leading-none text-ui-ink-strong">{drag.text}</span>
+      <span lang={zh} className="font-chinese font-semibold text-[22px] leading-none text-ui-ink-strong">{drag.text}</span>
     </div>,
     document.body,
   );

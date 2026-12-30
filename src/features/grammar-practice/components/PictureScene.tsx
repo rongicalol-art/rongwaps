@@ -5,6 +5,7 @@ import wangThinking from '../../../assets/images/grammar-practice/wang-thinking.
 import { bookPagePath } from '../../../utils/grammar/bookPagePath';
 import { generatedPictureAssets, pictureArtKey } from './generatedPictureAssets';
 import { Reading } from '../../../lib/widgets';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 interface PictureSceneProps {
   /** The book the page is from; Book 1 when left out. */
@@ -78,12 +79,13 @@ export function PictureScene(props: PictureSceneProps) {
 }
 
 export function IllustratedPicture({ src, caption, ...props }: PictureSceneProps & { src: string; caption?: ReactNode }) {
+  const zh = useChineseLang();
   const [failed, setFailed] = useState(false);
   if (failed) return <BookPictureScene {...props} />;
   return (
     <figure className="mx-auto w-full max-w-sm">
       <img src={src} alt={props.alt} onError={() => setFailed(true)} draggable={false} className="mx-auto block h-auto max-h-[196px] w-auto max-w-full select-none rounded-control sm:max-h-60" />
-      {caption && <figcaption className="mt-2 text-center font-chinese font-semibold text-sm text-ui-ink">{caption}</figcaption>}
+      {caption && <figcaption lang={zh} className="mt-2 text-center font-chinese font-semibold text-sm text-ui-ink">{caption}</figcaption>}
     </figure>
   );
 }
@@ -121,11 +123,12 @@ function BookPictureScene({ book, page, box, alt }: PictureSceneProps) {
 
 /** One person: the picture, then the name, its pinyin and the note exactly as the book prints them. */
 function CastCaption({ person }: { person: PracticeCastMember }) {
+  const zh = useChineseLang();
   return (
     <figcaption className="mt-1 flex flex-col items-center leading-tight">
-      <span className="font-chinese font-semibold text-sm text-ui-ink-strong sm:text-base">{person.name}</span>
+      <span lang={zh} className="font-chinese font-semibold text-sm text-ui-ink-strong sm:text-base">{person.name}</span>
       <span className="text-[10px] font-extrabold text-ui-muted-strong sm:text-xs"><Reading pinyin={person.pinyin} /></span>
-      <span className="mt-0.5 font-chinese font-semibold text-xs text-ui-ink">{person.note}</span>
+      <span lang={zh} className="mt-0.5 font-chinese font-semibold text-xs text-ui-ink">{person.note}</span>
     </figcaption>
   );
 }

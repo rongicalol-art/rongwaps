@@ -11,6 +11,7 @@ import { PracticeChoiceButton, type PracticeChoiceState } from '../../practice';
 import { textIn, type PracticeScript } from '../practiceTypes';
 import { ExerciseFrame, ExerciseResult } from './ExerciseFrame';
 import { NoteText } from './NoteText';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 interface FixExerciseItemProps {
   ref?: Ref<HTMLLIElement>;
@@ -35,9 +36,10 @@ const TASK = {
 } as const;
 
 function WordTile({ text, state, onClick, label }: { text: string; state: PracticeChoiceState; onClick?: () => void; label: string }) {
+  const zh = useChineseLang();
   return (
     <PracticeChoiceButton compact disabled={!onClick} state={state} onClick={onClick} aria-label={label} className="w-auto" faceClassName="px-2 py-2.5">
-      <span className={cn('min-w-5 font-chinese text-lg font-semibold leading-none sm:text-xl', state === 'correct' ? 'text-feedback-success-text' : 'text-ui-ink-strong')}>{text}</span>
+      <span lang={zh} className={cn('min-w-5 font-chinese text-lg font-semibold leading-none sm:text-xl', state === 'correct' ? 'text-feedback-success-text' : 'text-ui-ink-strong')}>{text}</span>
     </PracticeChoiceButton>
   );
 }
@@ -48,6 +50,7 @@ function WordTile({ text, state, onClick, label }: { text: string; state: Practi
  * under the sentence; a word that does not belong leaves. The words travel, so the correction can be watched.
  */
 export const FixExerciseItem = memo(function FixExerciseItem({ ref, item, index, active, script, showPinyin, shortcutsDisabled, onActivate, onDone, onReport }: FixExerciseItemProps) {
+  const zh = useChineseLang();
   const kind = correctionOf(item);
   const rootRef = useRef<HTMLDivElement>(null);
   const ways = useMemo(() => waysToFix(item), [item]);
@@ -125,7 +128,7 @@ export const FixExerciseItem = memo(function FixExerciseItem({ ref, item, index,
     );
   };
   const mark = (entry: { key: string; text: SentenceEntry }) => (
-    <span key={entry.key} data-word={entry.key} className="self-center font-chinese text-xl font-semibold text-ui-ink-strong">{textIn(entry.text, script)}</span>
+    <span key={entry.key} data-word={entry.key} lang={zh} className="self-center font-chinese text-xl font-semibold text-ui-ink-strong">{textIn(entry.text, script)}</span>
   );
 
   return (

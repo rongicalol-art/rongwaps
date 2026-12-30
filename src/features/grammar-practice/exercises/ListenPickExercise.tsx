@@ -7,6 +7,7 @@ import { ClipButton } from '../components/ClipButton';
 import { PracticePrompt } from '../components/PracticePrompt';
 import { textIn, type PracticeExerciseProps } from '../practiceTypes';
 import { ReadingUnder, ReadText } from '../../../lib/widgets';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 /**
  * Hear and pick: the recording on top, the written sentences in the dock. One tap is the
@@ -16,6 +17,7 @@ import { ReadingUnder, ReadText } from '../../../lib/widgets';
 export function ListenPickExercise({
   item, script, status, showPinyin, shortcutsDisabled, trayHost, onResult,
 }: PracticeExerciseProps<ListenPickItem>) {
+  const zh = useChineseLang();
   const locked = status !== 'idle';
   const choose = (choice: number) => {
     if (locked) return;
@@ -35,7 +37,7 @@ export function ListenPickExercise({
           <div key={option.traditional} className="w-full shrink-0 select-none md:w-auto">
             <PracticeChoiceButton compact disabled={locked} onClick={() => choose(index)} className="w-full md:w-auto">
               <span className="flex flex-col items-start">
-                <span className="font-chinese font-semibold text-xl leading-snug"><ReadText text={textIn(option, script)} pinyin={option.pinyin} show={showPinyin} /></span>
+                <span lang={zh} className="font-chinese font-semibold text-xl leading-snug"><ReadText text={textIn(option, script)} pinyin={option.pinyin} show={showPinyin} /></span>
                 <ReadingUnder text={textIn(option, script)} pinyin={option.pinyin} show={showPinyin} className="text-xs font-extrabold text-ui-muted-strong" />
               </span>
             </PracticeChoiceButton>
