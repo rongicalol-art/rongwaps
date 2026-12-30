@@ -3,7 +3,8 @@ import { useAuth } from './useAuth';
 import { useAppStore } from '../store/useAppStore';
 import { useCloudSyncFetch } from './useCloudSyncFetch';
 import { useCloudSyncSave } from './useCloudSyncSave';
-import { getNextCloudSyncBackoff } from '../utils/sync/cloudSyncQueue';
+import { checkpointForUser, getNextCloudSyncBackoff } from '../utils/sync/cloudSyncQueue';
+import { releaseWaitingChoice } from '../utils/sync/lessonChoiceSync';
 import { debugLogger } from '../utils/debug/debugLogger';
 
 /**
@@ -79,6 +80,17 @@ export function useCloudSync() {
       document.removeEventListener('visibilitychange', visible);
     };
   }, [currentUser, fetchFromCloud, requestSave]);
+
+  // Lessons chosen on another device while a practice was open here arrive once it closes.
+  useEffect(() => {
+    if (!currentUser) return;
+    return useAppStore.subscribe((state, previous) => {
+      if (state.activeActivity || !previous.activeActivity) return;
+      const checkpoint = checkpointForUser(state.syncCheckpoint, currentUser.id);
+      const released = releaseWaitingChoice(state, checkpoint);
+      if (checkpoint && released) useAppStore.setState({ ...released.patch, syncCheckpoint: { ...checkpoint, ...released.known } });
+    });
+  }, [currentUser]);
 
   return { fetchFromCloud, requestSave };
 }

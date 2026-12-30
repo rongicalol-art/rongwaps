@@ -5,7 +5,7 @@ import {
   preloadAudioFiles, publicAudioUrl, readCachedAudioBlob, MAX_AUDIO_MEMORY_BYTES, type AudioPreloadProgress,
 } from './audio/audioCache';
 import { speakUtterance, releaseSpeechUtterance, wait } from './audio/speechEngine';
-import { afterPaint, playHtmlAudio, prepareAudioElement, playRangeOnAudioElement, silenceAudio, type PlayRangeOptions } from './audio/playbackEngine';
+import { afterPaint, interruptedError, playHtmlAudio, prepareAudioElement, playRangeOnAudioElement, silenceAudio, type PlayRangeOptions } from './audio/playbackEngine';
 import type { Flashcard } from '../data/flashcards';
 import { getCharacterAudio } from './pronunciationAudio';
 import { ShortAudioClips } from './audio/shortAudioClips';
@@ -271,7 +271,7 @@ export class AudioService {
             finish();
           }, handleAudioFailure, startTime);
         };
-        this.activePlaybackCleanup = this.shortClips.play(this.objectUrls.get(audioFileName) ?? url, effectiveRate, startTime, finish, playNative) ?? null;
+        this.activePlaybackCleanup = this.shortClips.play(this.objectUrls.get(audioFileName) ?? url, effectiveRate, startTime, finish, playNative, () => handleAudioFailure(interruptedError())) ?? null;
         if (this.activePlaybackCleanup) playbackWaiting.started();
         else playNative();
       });

@@ -64,11 +64,16 @@ export function getQuizResume(deckKey: string, saved: Saved): ResumeState | null
   return latest ? { ...latest, keys: quizzes.flatMap((quiz) => quiz.keys) } : null;
 }
 
-/** The unfinished quiz of exactly these types, in whatever order they were tapped. */
+/**
+ * The unfinished quiz of exactly these types, in whatever order they were tapped. Older versions kept one per order:
+ * `keys` covers them all, so a new quiz never opens an old one halfway.
+ */
 export function getSavedQuiz(deckKey: string, types: readonly QuizTypeId[], saved: Saved): ResumeState | null {
-  return savedQuizzes(deckKey, saved).findLast(({ quizTypes = [] }) => (
+  const quizzes = savedQuizzes(deckKey, saved).filter(({ quizTypes = [] }) => (
     quizTypes.length === types.length && quizTypes.every((type) => types.includes(type))
-  )) ?? null;
+  ));
+  const latest = quizzes.at(-1);
+  return latest ? { ...latest, keys: quizzes.flatMap((quiz) => quiz.keys) } : null;
 }
 
 const RESUME_COPY: Record<ResumeKind, { title: string; continueLabel: string }> = {

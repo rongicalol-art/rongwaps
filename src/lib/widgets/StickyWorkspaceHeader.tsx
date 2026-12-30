@@ -53,21 +53,14 @@ export function StickyWorkspaceHeader({
 }: StickyWorkspaceHeaderProps) {
   const socialButton = useHeaderSocial(social, true);
 
-  // Left controls (back button / menu toggle) are ~44px wide at left-3, so the
-  // title row needs ~64px of horizontal padding at every breakpoint to avoid
-  // overlapping them. Clear the padding zone whenever either control is present.
-  const hasLeftControl = Boolean(onBack || menuToggle);
-  const rowPaddingClass = hasLeftControl ? 'px-16 md:px-16' : 'px-16 md:px-4';
-
   return (
     <div
       className={`sticky top-0 z-40 flex w-full origin-top flex-col items-center bg-gradient-to-b from-ui-canvas from-85% to-transparent pb-1 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] md:pb-2 md:pt-2 ${className}`}
     >
-      <div
-        className={`relative z-20 flex h-14 w-full flex-col items-center justify-center text-center ${rowPaddingClass}`}
-      >
-        {menuToggle && (
-          <div className="absolute left-3 top-1/2 z-20 flex -translate-y-1/2 items-center">
+      {/* The title sits in the middle while there is room, and gives way to wider buttons (a shared folder's faces) instead of running under them. */}
+      <div className="relative z-20 grid h-14 w-full grid-cols-[minmax(max-content,1fr)_minmax(0,auto)_minmax(max-content,1fr)] items-center gap-x-2 px-4 text-center md:px-6">
+        <div className="-ml-1 flex items-center md:-ml-3">
+          {menuToggle && (
             <IconActionButton
               onClick={menuToggle.onClick}
               variant="quiet"
@@ -75,11 +68,8 @@ export function StickyWorkspaceHeader({
               label={menuToggle.label ?? 'Menu'}
               icon={<AppIcon name="menu" size={22} />}
             />
-          </div>
-        )}
-
-        {onBack && (
-          <div className="absolute left-3 top-1/2 z-20 flex -translate-y-1/2 items-center">
+          )}
+          {onBack && (
             <IconActionButton
               onClick={onBack}
               variant="quiet"
@@ -87,27 +77,27 @@ export function StickyWorkspaceHeader({
               label={backLabel}
               icon={<AppIcon name="back" size={22} />}
             />
-          </div>
-        )}
-
-        <div className="flex min-w-0 max-w-full items-center justify-center gap-2">
-          {leftSlot && <div className="shrink-0 text-ui-ink [&>svg]:h-6 [&>svg]:w-6">{leftSlot}</div>}
-          <h1 translate={titleAsWritten ? 'no' : undefined} className="truncate text-xl font-extrabold tracking-tight text-ui-ink sm:text-2xl md:text-[26px]">
-            {title}
-          </h1>
+          )}
         </div>
-        {subtitle && (
-          <p className="mt-0.5 text-[11px] font-black uppercase tracking-widest text-ui-muted md:text-[12px]">
-            {subtitle}
-          </p>
-        )}
 
-        {(socialButton || rightContent) && (
-          <div className="absolute right-4 top-1/2 z-20 flex -translate-y-1/2 items-center justify-end gap-1 md:right-6">
-            {rightContent}
-            {socialButton}
+        <div className="min-w-0">
+          <div className="flex min-w-0 items-center justify-center gap-2">
+            {leftSlot && <div className="shrink-0 text-ui-ink [&>svg]:h-6 [&>svg]:w-6">{leftSlot}</div>}
+            <h1 translate={titleAsWritten ? 'no' : undefined} className="truncate text-xl font-extrabold tracking-tight text-ui-ink sm:text-2xl md:text-[26px]">
+              {title}
+            </h1>
           </div>
-        )}
+          {subtitle && (
+            <p className="mt-0.5 text-[11px] font-black uppercase tracking-widest text-ui-muted md:text-[12px]">
+              {subtitle}
+            </p>
+          )}
+        </div>
+
+        <div className="flex items-center justify-end gap-1">
+          {rightContent}
+          {socialButton}
+        </div>
       </div>
     </div>
   );

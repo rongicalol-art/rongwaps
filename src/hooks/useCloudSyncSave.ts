@@ -12,6 +12,7 @@ import {
   getNextAutoSaveDelay,
   getNextCloudSyncBackoff,
 } from '../utils/sync/cloudSyncQueue';
+import { knownAfterSave, lessonChoiceToSave } from '../utils/sync/lessonChoiceSync';
 import { registerCloudSave } from '../utils/sync/cloudSaveNow';
 import { getSelectedLessonIds } from '../utils/lesson/lessonPartSelection';
 import {
@@ -75,7 +76,11 @@ export function useCloudSyncSave({
       });
     }
 
-    let settings = buildMetadataPayload(store);
+    const payload = (state: typeof store) => ({
+      ...buildMetadataPayload(state),
+      ...lessonChoiceToSave(state, checkpointForUser(state.syncCheckpoint, userId)),
+    });
+    let settings = payload(store);
     // Settings are stored as one object, so the server takes a copy only while nobody saved since this device last
     // looked. Refused: pull and merge the other device's copy (saved words, progress), then upload the merged result.
     for (let attempt = 1; hasMetadataChanged(lastSyncedSettingsRef.current, settings); attempt += 1) {
@@ -90,7 +95,7 @@ export function useCloudSyncSave({
           useAppStore.getState().setLastCloudUpdate(null);
         }
         if (!await pullRef.current?.() || !isCurrent()) throw new Error('Settings changed on another device; retrying after a pull.');
-        settings = buildMetadataPayload(useAppStore.getState());
+        settings = payload(useAppStore.getState());
         continue;
       }
       // A pull that ran while this answer was on its way already saw a newer copy: don't move back to this one.
@@ -98,7 +103,11 @@ export function useCloudSyncSave({
       if (result.updatedAt && pulledAt && Date.parse(result.updatedAt) < Date.parse(pulledAt)) return;
       lastSyncedSettingsRef.current = settings;
       const synced = checkpointForUser(useAppStore.getState().syncCheckpoint, userId);
-      if (synced) useAppStore.getState().setSyncCheckpoint({ ...synced, favorites: settings.favorites });
+      if (synced) useAppStore.getState().setSyncCheckpoint({
+        ...synced,
+        favorites: settings.favorites,
+        ...knownAfterSave(settings, synced),
+      });
       // Server time, never this device's clock: the pull compares it with the
       // profile's (server-stamped) updated_at to decide whose settings are newer.
       if (result.updatedAt) useAppStore.getState().setLastCloudUpdate(result.updatedAt);

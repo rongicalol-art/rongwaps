@@ -1,6 +1,6 @@
 import { normalizeProfileSettings, PROFILE_PERSISTED_KEYS, type ProfileSettings } from '../../store/slices/profileSlice';
 import type { LessonPartSelectionMap } from '../../types/models';
-import { lessonsToPartSelection } from '../lesson/lessonPartSelection';
+import { pullLessonChoice, type LessonChoicePull } from './lessonChoiceSync';
 import { GRAMMAR_PROGRESS_PERSISTED_KEYS } from '../../store/slices/grammarProgressSlice';
 import type { GrammarProgress } from './cloudSyncTransforms';
 
@@ -65,23 +65,19 @@ export function numberArray(value: unknown): number[] | null {
     : null;
 }
 
-/**
- * The next book id: cloud wins when present, account switches reset to book
- * 1, otherwise local state stands.
- */
-function nextActiveBookId(
-  metadata: Record<string, unknown>,
-  local: CloudMetadataLocalState,
-  isAccountSwitch: boolean,
-): number {
-  if (typeof metadata.activeBookId === 'number') return metadata.activeBookId;
-  return isAccountSwitch ? 1 : local.activeBookId;
+export interface CloudMetadataOptions {
+  isAccountSwitch: boolean;
+  favoritesBase?: string[] | null;
+  /** See `LessonChoicePull.base`. */
+  lessonChoiceBase?: LessonChoicePull['base'];
+  /** A practice is open on this device: its words are never swapped under the learner. */
+  isPractising?: boolean;
 }
 
 export function resolveCloudMetadataPatch(
   metadata: Record<string, unknown>,
   local: CloudMetadataLocalState,
-  options: { isAccountSwitch: boolean; favoritesBase?: string[] | null },
+  options: CloudMetadataOptions,
 ): CloudMetadataPatch {
   const { isAccountSwitch } = options;
   const patch: CloudMetadataPatch = {};
@@ -97,29 +93,10 @@ export function resolveCloudMetadataPatch(
       : favorites ?? [];
   }
 
-  const activeBookId = nextActiveBookId(metadata, local, isAccountSwitch);
-  if (activeBookId !== local.activeBookId) {
-    patch.activeBookId = activeBookId;
-  }
+  Object.assign(patch, pullLessonChoice(metadata, local, { isAccountSwitch, base: options.lessonChoiceBase, isPractising: options.isPractising }));
 
   if (isAccountSwitch) {
     patch.characterPreference = 'traditional';
-  }
-
-  const lessons = numberArray(metadata.selectedLessons);
-  if (lessons || isAccountSwitch) {
-    // Cloud lesson selections arrive as the legacy flat list; they convert
-    // into the canonical per-book parts map for the active book (the only
-    // book the derived lesson list ever applies to). Replacing this book's
-    // entries matches the previous wholesale replace of the flat array.
-    const otherBooks = Object.fromEntries(
-      Object.entries(local.selectedLessonParts)
-        .filter(([key]) => !key.startsWith(`${activeBookId}:`)),
-    );
-    patch.selectedLessonParts = {
-      ...otherBooks,
-      ...lessonsToPartSelection(activeBookId, lessons ?? []),
-    };
   }
 
   const selectedBooks = numberArray(metadata.selectedBooks);
