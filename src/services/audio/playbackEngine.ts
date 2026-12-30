@@ -130,6 +130,24 @@ function watchAudioProgress(
   return { markStarted, stop };
 }
 
+/** The phone stopped the sound itself (a call, unplugged headphones): the clip neither finished nor failed to load. */
+export const interruptedError = () => new DOMException('Playback was interrupted', 'AbortError');
+
+/** Calls back once when something other than the app pauses a clip. Stop watching before the app pauses it. */
+function watchInterruption(audio: HTMLAudioElement, onInterrupted: () => void): () => void {
+  const paused = () => {
+    // Playing again: the event belongs to the clip before this one. A clip that reached its end pauses too.
+    if (!audio.paused || audio.ended || audio.currentTime >= audio.duration - 0.1) return;
+    stop();
+    // Some phones start the sound again after the call; by then no button would show it.
+    try { audio.load?.(); } catch (err) { debugLogger.warn('Audio', 'Could not reset an interrupted clip', err); }
+    onInterrupted();
+  };
+  const stop = () => audio.removeEventListener?.('pause', paused);
+  audio.addEventListener?.('pause', paused);
+  return stop;
+}
+
 function playbackTimeoutError(): Error {
   const error = new Error('Audio did not start in time');
   error.name = 'TimeoutError';
@@ -170,10 +188,12 @@ export function playHtmlAudio(
   let settled = false;
   let progressWatch: AudioProgressWatch | null = null;
   let metadataSeek: (() => void) | null = null;
+  let stopInterruptionWatch: (() => void) | null = null;
   const cleanup = () => {
     if (settled) return;
     settled = true;
     progressWatch?.stop();
+    stopInterruptionWatch?.();
     if (metadataSeek) audio.removeEventListener?.('loadedmetadata', metadataSeek);
     metadataSeek = null;
     audio.onended = null;
@@ -230,6 +250,7 @@ export function playHtmlAudio(
     // events are not failures of this play; actual cancellation rejects play().
 
     progressWatch = watchAudioProgress(audio, () => fail(playbackTimeoutError()), waitFor(src), waitFor(src));
+    stopInterruptionWatch = watchInterruption(audio, () => fail(interruptedError()));
 
     const playPromise = audio.play();
     playPromise?.then(() => progressWatch?.markStarted()).catch((err: unknown) => {
@@ -260,11 +281,13 @@ export function playRangeOnAudioElement(
   let rafHandle: number | null = null;
   let progressWatch: AudioProgressWatch | null = null;
   let loadedMetadataListener: (() => void) | null = null;
+  let stopInterruptionWatch: (() => void) | null = null;
 
   const cleanup = (ended = false) => {
     if (settled) return;
     settled = true;
     progressWatch?.stop();
+    stopInterruptionWatch?.();
     if (loadedMetadataListener) {
       audio.removeEventListener?.('loadedmetadata', loadedMetadataListener);
       loadedMetadataListener = null;
@@ -358,6 +381,8 @@ export function playRangeOnAudioElement(
       }
       fail();
     }, 10_000, 10_000);
+    // Stopped where it was, like a pause: the recording itself is fine.
+    stopInterruptionWatch = watchInterruption(audio, () => cleanup());
 
     const raf = typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function'
       ? window.requestAnimationFrame.bind(window)
