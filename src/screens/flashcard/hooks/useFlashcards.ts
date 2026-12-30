@@ -118,6 +118,7 @@ export function useFlashcards(activeBookId: number, selectedLessons: number[], i
   }).map((card) => [card.id, card])).values());
 
   return {
+    sessionKey,
     cards: activeCards,
     isExtraReview,
     missedCards,

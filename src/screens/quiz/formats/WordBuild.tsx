@@ -138,7 +138,7 @@ export const WordBuild: React.FC<WordBuildProps> = ({
                       disabled={isChecked}
                       aria-description={isChecked ? undefined : 'Remove'}
                       className={cn(
-                        'flex h-full w-full items-center justify-center rounded-control border-2 border-b-[length:var(--depth-md)] border-ui-border bg-ui-surface font-chinese text-4xl font-bold text-ui-ink-strong focus-ring',
+                        'flex h-full w-full items-center justify-center rounded-control border-2 border-b-[length:var(--depth-md)] border-brand-primary bg-brand-primary-soft font-chinese text-4xl font-bold text-ui-ink-strong focus-ring',
                         isChecked && (right
                           ? 'border-feedback-success bg-feedback-success-surface'
                           : 'border-feedback-danger bg-feedback-danger-surface'),
@@ -154,8 +154,8 @@ export const WordBuild: React.FC<WordBuildProps> = ({
           })}
         </div>
 
-        {/* Placed tiles leave the tray; the rest slide together to close the gap. */}
-        <div className="flex min-h-21 max-w-130 flex-wrap justify-center gap-3">
+        {/* The word being built wears the picked look and stands apart from the tray. Placed tiles leave the tray; the rest slide together to close the gap. */}
+        <div className="mt-4 flex min-h-21 max-w-130 flex-wrap justify-center gap-3">
           {tiles.map((char, i) => (slots.includes(i) ? null : (
             <motion.div key={i} layout layoutId={tileId(i)} transition={move}>
               <PracticeChoiceButton

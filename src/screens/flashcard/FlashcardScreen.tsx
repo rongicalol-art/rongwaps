@@ -97,6 +97,7 @@ export function FlashcardScreen({
     progressInfo,
     isLoading,
     error,
+    sessionKey,
   } = useFlashcards(activeBookId, selectedLessons, isReviewDeck, isLibraryDeck);
 
   const dailyPlan = useAppStore(state => state.dailyReviewPlan);
@@ -434,6 +435,7 @@ export function FlashcardScreen({
           <CardsDone
             cards={sheetCards(deckCards, currentCard, quizFirstId)}
             deck={deckCards}
+            deckKey={isReviewDeck ? undefined : sessionKey}
             wordCount={deckCards.length}
             stageRef={stageRef}
             onTone={() => setToneReleased(true)}

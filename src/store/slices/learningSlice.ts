@@ -63,12 +63,15 @@ export interface LearningState {
   sessionProgressIndex: Record<string, number>;
   /** Card ids in the order a shuffled session was left in; absent when the deck is in its natural order. */
   sessionCardOrder: Record<string, string[]>;
+  /** Card id → answer quality in an unfinished pass, so a continued quiz still brings its earlier misses back. */
+  sessionAnswers: Record<string, Record<string, number>>;
   /**
    * Saves where a session stopped; pass the card order only when it is shuffled, and
    * `reviewIds` (the missed cards, in order) only while a flashcard review pass is running.
-   * Review ids live in `sessionCardOrder` under `reviewSessionKey(key)`.
+   * Review ids live in `sessionCardOrder` under `reviewSessionKey(key)`. `answers` keeps the pass's results.
+   * The key saved last is the last key of `sessionProgressIndex`.
    */
-  setSessionProgressIndex: (key: string, index: number, cardOrder?: string[] | null, reviewIds?: string[] | null) => void;
+  setSessionProgressIndex: (key: string, index: number, cardOrder?: string[] | null, reviewIds?: string[] | null, answers?: Record<string, number> | null) => void;
   clearSessionProgressIndex: (key: string) => void;
 
   // Deck Exclusions
@@ -104,6 +107,7 @@ interface LearningSetState {
   lastActivity: LearningState['lastActivity'];
   sessionProgressIndex: Record<string, number>;
   sessionCardOrder: Record<string, string[]>;
+  sessionAnswers: Record<string, Record<string, number>>;
   deckExclusions: Record<string, string[]>;
   // Cross-domain flags cleared by the manual progress reset.
   isReviewMode: boolean;
@@ -213,14 +217,22 @@ export function createLearningSlice(set: SetState): LearningState {
 
     sessionProgressIndex: {},
     sessionCardOrder: {},
-    setSessionProgressIndex: (key, index, cardOrder = null, reviewIds = null) => set((s) => {
+    sessionAnswers: {},
+    setSessionProgressIndex: (key, index, cardOrder = null, reviewIds = null, answers = null) => set((s) => {
       const nextOrder = { ...s.sessionCardOrder };
       if (cardOrder) nextOrder[key] = cardOrder;
       else delete nextOrder[key];
       if (reviewIds) nextOrder[reviewSessionKey(key)] = reviewIds;
       else delete nextOrder[reviewSessionKey(key)];
+      const nextProgress = { ...s.sessionProgressIndex };
+      delete nextProgress[key];
+      nextProgress[key] = index;
+      const nextAnswers = { ...s.sessionAnswers };
+      if (answers && Object.keys(answers).length > 0) nextAnswers[key] = answers;
+      else delete nextAnswers[key];
       return {
-        sessionProgressIndex: { ...s.sessionProgressIndex, [key]: index },
+        sessionProgressIndex: nextProgress,
+        sessionAnswers: nextAnswers,
         sessionCardOrder: nextOrder,
       };
     }),
@@ -230,7 +242,9 @@ export function createLearningSlice(set: SetState): LearningState {
       delete nextProgress[key];
       delete nextOrder[key];
       delete nextOrder[reviewSessionKey(key)];
-      return { sessionProgressIndex: nextProgress, sessionCardOrder: nextOrder };
+      const nextAnswers = { ...s.sessionAnswers };
+      delete nextAnswers[key];
+      return { sessionProgressIndex: nextProgress, sessionCardOrder: nextOrder, sessionAnswers: nextAnswers };
     }),
 
     deckExclusions: {},
@@ -291,6 +305,7 @@ export const LEARNING_PERSISTED_KEYS = [
   'learnedCards',
   'sessionProgressIndex',
   'sessionCardOrder',
+  'sessionAnswers',
   'deckExclusions',
   'progressResetSeen',
   'streakCelebratedDay',
@@ -310,6 +325,7 @@ export const LEARNING_ACCOUNT_SWITCH_DEFAULTS = {
   sessionProgress: createEmptySessionProgress(),
   sessionProgressIndex: {},
   sessionCardOrder: {},
+  sessionAnswers: {},
   lastActivity: null,
   // Deck curation is user-scoped content: it must not leak across accounts.
   deckExclusions: {},

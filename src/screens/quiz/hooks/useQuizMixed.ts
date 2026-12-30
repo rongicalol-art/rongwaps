@@ -22,11 +22,11 @@ interface RoundSnapshot extends SavedRoundStrength {
 /** The round's seed, frozen at its start so a reload resumes the same plan. */
 function readSnapshot(sessionKey: string): RoundSnapshot {
   try {
-    const saved = JSON.parse(window.sessionStorage.getItem(quizSnapshotKey(sessionKey)) ?? 'null') as RoundSnapshot | null;
+    const saved = JSON.parse(window.localStorage.getItem(quizSnapshotKey(sessionKey)) ?? 'null') as RoundSnapshot | null;
     if (saved?.nonce) return saved;
   } catch { /* storage unavailable: the plan just isn't resumable */ }
   const fresh: RoundSnapshot = { nonce: Math.random().toString(36).slice(2, 10) };
-  try { window.sessionStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify(fresh)); } catch { /* ignore */ }
+  try { window.localStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify(fresh)); } catch { /* ignore */ }
   return fresh;
 }
 
@@ -42,14 +42,14 @@ function strengthsFor(sessionKey: string, snapshot: RoundSnapshot, cards: readon
     { owner: currentUser?.id ?? null, ready, srsData, events: reviewEvents });
   if (!next) return strength;
   try {
-    window.sessionStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify({ ...snapshot, ...next }));
+    window.localStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify({ ...snapshot, ...next }));
   } catch { return undefined; }
   Object.assign(snapshot, next);
   return strength;
 }
 
 function clearSnapshot(sessionKey: string) {
-  try { window.sessionStorage.removeItem(quizSnapshotKey(sessionKey)); } catch { /* ignore */ }
+  try { window.localStorage.removeItem(quizSnapshotKey(sessionKey)); } catch { /* ignore */ }
 }
 
 /**

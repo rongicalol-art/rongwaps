@@ -95,6 +95,7 @@ test('reset clears local SRS and session progress', () => {
     },
     sessionProgressIndex: {},
     sessionCardOrder: {},
+    sessionAnswers: {},
   });
 });
 

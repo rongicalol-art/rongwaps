@@ -24,6 +24,8 @@ export interface QuizModeProps {
   cards: Flashcard[];
   onEnd: () => void;
   onContinue?: () => void;
+  /** Back to the type picker, keeping this quiz's place. */
+  onChangeQuiz?: () => void;
   continueLabel?: string;
   activeBookId: number;
   sessionKey: string;
@@ -144,7 +146,7 @@ interface QuizShellProps extends Omit<QuizModeProps, 'cards' | 'sessionKey'> {
 /** Shared quiz chrome: header registration, completion, title, feedback bar and breakdown overlay. */
 export const QuizShell: React.FC<QuizShellProps> = ({
   session, mode, title, wide, preparation, status, correctAnswer, pinyin, word, missedWords, answerGiven, isCheckDisabled, onCheck, rise, hideBreakdown, isMatchPair = false, holdAutoAdvance, landsReviewGhost, children,
-  activeBookId, onEnd, onContinue, sessionStats, daily = false, challengeTypes = null,
+  activeBookId, onEnd, onContinue, onChangeQuiz, sessionStats, daily = false, challengeTypes = null,
 }) => {
   const [activeBreakdown, setActiveBreakdown] = useState<string | null>(null);
   const [breakdownIndex, setBreakdownIndex] = useState(0);
@@ -261,6 +263,7 @@ export const QuizShell: React.FC<QuizShellProps> = ({
     // The deck is fixed while the review intro plays.
     onShuffleClick: () => { if (!introActive) toggleShuffle(); },
     onRestartClick: restart,
+    onChangeQuizClick: onChangeQuiz,
     isShuffled,
   });
 

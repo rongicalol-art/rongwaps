@@ -358,6 +358,7 @@ const PERSISTED_RECORD_KEYS = [
   'learningBatches',
   'sessionProgressIndex',
   'sessionCardOrder',
+  'sessionAnswers',
   'deckExclusions',
   'progressResetSeen',
   'wordConfusions',
