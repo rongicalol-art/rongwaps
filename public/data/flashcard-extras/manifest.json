@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": "72e1b2d9d8905585",
+  "version": "5a2407d20f85cf73",
   "sourceVersions": {
-    "vocabulary": "3e15bf04304f44ee",
+    "vocabulary": "34e724d3f90fd3d7",
     "course-examples": "47913453ac71b686",
     "memory-hooks": "623f40ffe3a19728e6f685cee26bb4977b163fc12695b44c21a27e38d0b29384"
   },
@@ -147,8 +147,8 @@
       "shard": 19,
       "count": 21,
       "path": "/data/flashcard-extras/shard-19.json",
-      "sha256": "b29e30faea70ce867ea6558a51b7cbee80d8b8a949933f30c49d846498005c41",
-      "bytes": 46305
+      "sha256": "eba611fba44088ea2ee629a7a2bcb0b26a35080b2bb0a1d74045f06343e091b7",
+      "bytes": 46306
     },
     {
       "shard": 20,
@@ -175,8 +175,8 @@
       "shard": 23,
       "count": 13,
       "path": "/data/flashcard-extras/shard-23.json",
-      "sha256": "73ffbd751e57987255ef295ef9ba168d852d8f865f67e371061e806381c9856f",
-      "bytes": 41741
+      "sha256": "b1cbd57ea06ab8054821cfc076d5aec89ec89a0cd4a615f2c7257102bef5ca4b",
+      "bytes": 41742
     },
     {
       "shard": 24,
@@ -301,8 +301,8 @@
       "shard": 41,
       "count": 22,
       "path": "/data/flashcard-extras/shard-41.json",
-      "sha256": "07661b9d10c192d95f3ed70c5a51b187843165ca82714f45325222365b9509bb",
-      "bytes": 78376
+      "sha256": "60724ae7645a7bc2301b9939dc43f2f3aa637c8fe5dd5bca0bcd4ef4294ecbf3",
+      "bytes": 78377
     },
     {
       "shard": 42,
@@ -371,8 +371,8 @@
       "shard": 51,
       "count": 17,
       "path": "/data/flashcard-extras/shard-51.json",
-      "sha256": "a160c1cafc7d181739e193ef11d563a73174302ca7512ad01bc6ebfe1cb440b8",
-      "bytes": 453632
+      "sha256": "f8dc2b9041b1d8cf08d123accc9d5e6019ca5462ae29700c7a212baa41f86606",
+      "bytes": 453633
     },
     {
       "shard": 52,
@@ -427,8 +427,8 @@
       "shard": 59,
       "count": 13,
       "path": "/data/flashcard-extras/shard-59.json",
-      "sha256": "78f19c0169ac6ef5508ea4e526831e25ca2cac9b0e780cfaaae8a04eeeae09b8",
-      "bytes": 168679
+      "sha256": "35dedd00313b7069c4b193bce2ccd1e64f1fca0d197a60b9add31809312e1a57",
+      "bytes": 168680
     },
     {
       "shard": 60,
@@ -574,8 +574,8 @@
       "shard": 80,
       "count": 20,
       "path": "/data/flashcard-extras/shard-80.json",
-      "sha256": "25064ba2e8b85f079186cc1c3ef9b594fb65c5747e8a6efc26c0a231292c2030",
-      "bytes": 98932
+      "sha256": "cfed5d65b89d39ca26f3ac4fe43a1b5091ee1f8e226994c0061747c8dde10af3",
+      "bytes": 98933
     },
     {
       "shard": 81,
@@ -588,8 +588,8 @@
       "shard": 82,
       "count": 13,
       "path": "/data/flashcard-extras/shard-82.json",
-      "sha256": "d86ea382c09ffa54ddb909dbb03cf2fc752fe7c4e1151d1921f420ec4186df58",
-      "bytes": 27020
+      "sha256": "153c8ac01e756d4339bb9c6f87a7ed26f286e6a3f552f6934b40e7d6b82e223b",
+      "bytes": 27021
     },
     {
       "shard": 83,
@@ -637,15 +637,15 @@
       "shard": 89,
       "count": 18,
       "path": "/data/flashcard-extras/shard-89.json",
-      "sha256": "af9e3bf62b60cf4a23e66f7a6869e70c6f2307fc4527bc61ccbf4505a40d7101",
-      "bytes": 113986
+      "sha256": "41350328735487c2c70ae562171fd2a48b4fbf3be963e6a209ed66730e8ab0d6",
+      "bytes": 113987
     },
     {
       "shard": 90,
       "count": 14,
       "path": "/data/flashcard-extras/shard-90.json",
-      "sha256": "f0a0793203bf06bddcbdc2ae5d41bbd050d0e218694a9ce5a083d459ea9190ca",
-      "bytes": 232610
+      "sha256": "81cf2bdcea3cc9988553512942ccba97599f437387e497d845d8290a71905e36",
+      "bytes": 232611
     },
     {
       "shard": 91,
@@ -672,8 +672,8 @@
       "shard": 94,
       "count": 17,
       "path": "/data/flashcard-extras/shard-94.json",
-      "sha256": "e91a9024e988013f2727e2adbecf5e6cfc872874e58141f84d638d5e935da7da",
-      "bytes": 44371
+      "sha256": "1d9ebae2f7da544a862c5ab7e9e0e6fd4827301fa333281bd1e8b23b87174363",
+      "bytes": 44372
     },
     {
       "shard": 95,
@@ -784,8 +784,8 @@
       "shard": 110,
       "count": 25,
       "path": "/data/flashcard-extras/shard-110.json",
-      "sha256": "fff23c32956578109f1e4826c28b5b41055a0a54233149938b167ce02a323f51",
-      "bytes": 383789
+      "sha256": "19494a8c07b38e709c704b73081ccca2b2e36c0edd33c6bc25b18570918d7b5f",
+      "bytes": 383790
     },
     {
       "shard": 111,
@@ -805,15 +805,15 @@
       "shard": 113,
       "count": 13,
       "path": "/data/flashcard-extras/shard-113.json",
-      "sha256": "3cc11c53cdb48b9b201573256e5eea0000a1ceb7d60e30be278d32a38dcd5738",
-      "bytes": 155353
+      "sha256": "b92e835debf38c541f0c540dbeeee1620927b99e6c0a1cf136f4c8678a580d0f",
+      "bytes": 155354
     },
     {
       "shard": 114,
       "count": 23,
       "path": "/data/flashcard-extras/shard-114.json",
-      "sha256": "32e3eb979b763c796145eab2b690db1347f6d1f52c49366b05f102fc6cfa65fe",
-      "bytes": 73006
+      "sha256": "9ff701030a8af95f2d94263b6b115373b032057f20688fe1e7a0fca23ad4b7cd",
+      "bytes": 73007
     },
     {
       "shard": 115,
@@ -868,8 +868,8 @@
       "shard": 122,
       "count": 17,
       "path": "/data/flashcard-extras/shard-122.json",
-      "sha256": "e1abaedc2290343cf296eeae3b840d3c49c82408462b3d24521ef0430e142570",
-      "bytes": 35808
+      "sha256": "21725d734070893031cea57a68fccf12f2b8ba15b1ea94422126dd3b2ce71f23",
+      "bytes": 35809
     },
     {
       "shard": 123,
@@ -1008,8 +1008,8 @@
       "shard": 142,
       "count": 17,
       "path": "/data/flashcard-extras/shard-142.json",
-      "sha256": "91b29a16fda0ced77a49fe0270f80d036600b80e21eae9ecda306d4f09b7335d",
-      "bytes": 164102
+      "sha256": "bd8b57eb2558e0c152dbbe32f35166361098ef804dc7ea9772d6742093235470",
+      "bytes": 164103
     },
     {
       "shard": 143,
@@ -1043,8 +1043,8 @@
       "shard": 147,
       "count": 17,
       "path": "/data/flashcard-extras/shard-147.json",
-      "sha256": "3657199fa643e1c907862be990a2d7f7b419709ba8b419f48fb31a8c5f69f012",
-      "bytes": 174574
+      "sha256": "6bda4d4394bd19c106b6cc05f09642ee895b72ca4d1d78b5b0d3267d369978d0",
+      "bytes": 174575
     },
     {
       "shard": 148,
@@ -1078,15 +1078,15 @@
       "shard": 152,
       "count": 15,
       "path": "/data/flashcard-extras/shard-152.json",
-      "sha256": "8fb4ba531d990571db81eaafc62c37b59a5ae1c689de589ede422fdc2edd2a04",
-      "bytes": 211105
+      "sha256": "5c9a35bdb30949c0ab4b70edf9b79cf8a3f7682b9dd0dce741a1a297be7a27df",
+      "bytes": 211106
     },
     {
       "shard": 153,
       "count": 17,
       "path": "/data/flashcard-extras/shard-153.json",
-      "sha256": "6ee07dcf499c073649985c7c4e1e827530b4a36236766b96c6fde100fd246ea3",
-      "bytes": 23798
+      "sha256": "a18c272c2c598ee951b35effaf021c2c4e864d920e5f55032984f516fcc96193",
+      "bytes": 23799
     },
     {
       "shard": 154,
@@ -1176,8 +1176,8 @@
       "shard": 166,
       "count": 18,
       "path": "/data/flashcard-extras/shard-166.json",
-      "sha256": "07a501c18fb1922cd4e4e1039ec4b5c2b5a6bd255ebaad20af2d041dfe074c67",
-      "bytes": 207051
+      "sha256": "d3e29361a11b22ddccdfad0cd733c30c5d94d3523afa47844e0a0f9988bfb092",
+      "bytes": 207052
     },
     {
       "shard": 167,
@@ -1274,15 +1274,15 @@
       "shard": 180,
       "count": 22,
       "path": "/data/flashcard-extras/shard-180.json",
-      "sha256": "8977381fcc2b521b2d4e1b36ab21a0aca43732657c770f878954cbfca3060b58",
-      "bytes": 125639
+      "sha256": "e2e5a730b425821a46fdbd25656133d15350dc0473f190ffd45bcb10f10fd130",
+      "bytes": 125640
     },
     {
       "shard": 181,
       "count": 12,
       "path": "/data/flashcard-extras/shard-181.json",
-      "sha256": "2c01945966e97b01ac4917193d4a134f498248283e7ced420dcc64dc964dbb8f",
-      "bytes": 185051
+      "sha256": "a7398ab3556e6b88ef57d4874e3b525be1527f2dbf73eaf517443295c5d34b48",
+      "bytes": 185053
     },
     {
       "shard": 182,
@@ -1302,8 +1302,8 @@
       "shard": 184,
       "count": 21,
       "path": "/data/flashcard-extras/shard-184.json",
-      "sha256": "cdf6dc93acfda0b8b70c38f59c272429cbd4394202f93ed52dacf25ac2f0d3ac",
-      "bytes": 389783
+      "sha256": "e5ac6c731ce010f9f1b8ccc28d45edd8439eae35f6926c7ffe129683d5240a48",
+      "bytes": 389784
     },
     {
       "shard": 185,
@@ -1463,8 +1463,8 @@
       "shard": 207,
       "count": 19,
       "path": "/data/flashcard-extras/shard-207.json",
-      "sha256": "a2243e63607fe560cd948fedb79da6f44a126390c86896cbcf6a71e3b3637730",
-      "bytes": 145910
+      "sha256": "c5fe80561a0646589b3945f87ae49c3f031aa89fe2e451bde969a2a7fa3005eb",
+      "bytes": 145911
     },
     {
       "shard": 208,
@@ -1659,8 +1659,8 @@
       "shard": 235,
       "count": 22,
       "path": "/data/flashcard-extras/shard-235.json",
-      "sha256": "e8d576648521b709bd5c8b87bba4b68f89db68470baa5c1329d530e5bf841c24",
-      "bytes": 123818
+      "sha256": "9c1d8df7fd397389a6286a084d7aadbb20a05313c42364c1ce5c6136ee02aa4d",
+      "bytes": 123819
     },
     {
       "shard": 236,
@@ -1687,8 +1687,8 @@
       "shard": 239,
       "count": 12,
       "path": "/data/flashcard-extras/shard-239.json",
-      "sha256": "3f4699dfa7281c85a20ff4638b6b6d0902acb8e98683f13c4506d7f9ef24e1e6",
-      "bytes": 80670
+      "sha256": "542a38464ef4e7b33e164198040176f08d03f0806abb52f1d95c5f60650a2230",
+      "bytes": 80671
     },
     {
       "shard": 240,
@@ -1701,8 +1701,8 @@
       "shard": 241,
       "count": 28,
       "path": "/data/flashcard-extras/shard-241.json",
-      "sha256": "19ff394c0d6387acc598063dd0a082120eb38222cdf5959375ff8ba36bb0cee0",
-      "bytes": 101597
+      "sha256": "b6a77a6379f4ec1812d866231ace2e0bca7d23b45090e6073060270bec5a00e7",
+      "bytes": 101598
     },
     {
       "shard": 242,
@@ -1911,8 +1911,8 @@
       "shard": 271,
       "count": 17,
       "path": "/data/flashcard-extras/shard-271.json",
-      "sha256": "eda94b390906d081f65bf37e379fe544b116d302de48ec765ff0543dae1774ab",
-      "bytes": 81133
+      "sha256": "08a232707765f917276c68bb69db09af97acda292a9bafce32a875f1ff57cf0e",
+      "bytes": 81134
     },
     {
       "shard": 272,
@@ -2009,8 +2009,8 @@
       "shard": 285,
       "count": 20,
       "path": "/data/flashcard-extras/shard-285.json",
-      "sha256": "08f67ade7785b43b65bed9391789f2c4409779868795676dca3fb4a32f940f98",
-      "bytes": 152795
+      "sha256": "2653d85089b8f67cd5727d3a007ad1c7defe195a1c3ea9a9f13ec2cc7284e25f",
+      "bytes": 152796
     },
     {
       "shard": 286,
@@ -2044,15 +2044,15 @@
       "shard": 290,
       "count": 16,
       "path": "/data/flashcard-extras/shard-290.json",
-      "sha256": "d296aa0908bddb0a30fb5dba148ec5eb02e3ef111936a06122ab6cf76626cb86",
-      "bytes": 221481
+      "sha256": "3ecda91eda9a02bb509c1183aa69e942feeec5063be7ce47414583eb79c5a101",
+      "bytes": 221482
     },
     {
       "shard": 291,
       "count": 7,
       "path": "/data/flashcard-extras/shard-291.json",
-      "sha256": "eeb00179d3caca0a4f95197363e8628c1d22c24ac1237e90a8ff2922c724d6f6",
-      "bytes": 114177
+      "sha256": "f321f266ac55d82cf240829783bc81684e2e8b4d90f276c5d63916c9eed990a8",
+      "bytes": 114178
     },
     {
       "shard": 292,
@@ -2247,8 +2247,8 @@
       "shard": 319,
       "count": 21,
       "path": "/data/flashcard-extras/shard-319.json",
-      "sha256": "a69a89389d9a52762965106bb6d6838e506d34bf602fe1a2aba8bbe2aa8522c0",
-      "bytes": 497982
+      "sha256": "c74c0869f0ad823c7e3c1eca89eb24a05c234f6b0c92dee5fce9070b36e37055",
+      "bytes": 497984
     },
     {
       "shard": 320,
@@ -2317,8 +2317,8 @@
       "shard": 329,
       "count": 17,
       "path": "/data/flashcard-extras/shard-329.json",
-      "sha256": "245a0ab6203712cccbab804e343cf5f9c3a268ad95651dc9cf830cef7b29bd99",
-      "bytes": 150503
+      "sha256": "0172307c6bef13116070003c4f21a6e28a2109ea526ae4d0dd86a9547320dccf",
+      "bytes": 150504
     },
     {
       "shard": 330,
@@ -2492,8 +2492,8 @@
       "shard": 354,
       "count": 20,
       "path": "/data/flashcard-extras/shard-354.json",
-      "sha256": "3cc77ba9080cd08145f60436fceb4da36f40b7830c4451f5d318afe2e5a2bf67",
-      "bytes": 118554
+      "sha256": "cbab3d3ef65d8f2787d2378c9af9b35f1bdfaef94ca35562ee26cb7630cea877",
+      "bytes": 118555
     },
     {
       "shard": 355,
@@ -2527,8 +2527,8 @@
       "shard": 359,
       "count": 14,
       "path": "/data/flashcard-extras/shard-359.json",
-      "sha256": "9f4dbb99d6532b8e2198dda5614f33b2e97d7aafbe6d423970435fac29200e26",
-      "bytes": 158781
+      "sha256": "d3315ad7d1786eee183bc4f919e0a938d402ce450dffbfc37c90dcf5dffac512",
+      "bytes": 158782
     },
     {
       "shard": 360,
@@ -2583,8 +2583,8 @@
       "shard": 367,
       "count": 22,
       "path": "/data/flashcard-extras/shard-367.json",
-      "sha256": "339b54e36819a73cbc15404fe7e7c32077889f91504b35093bcd1550b605762c",
-      "bytes": 113208
+      "sha256": "7cc640a931444b1f5d513d51167dd24c577be8c216bd610f9f596321a7e4ede0",
+      "bytes": 113209
     },
     {
       "shard": 368,
@@ -2604,8 +2604,8 @@
       "shard": 370,
       "count": 14,
       "path": "/data/flashcard-extras/shard-370.json",
-      "sha256": "c840508158d5eb65023c98c939472aaa8b022da7c18757077d4b5f17e165d775",
-      "bytes": 138608
+      "sha256": "3ac789307f3627fc0d008cdc7b28e764ea26ed6889371b9a5c883fc28a59b7bf",
+      "bytes": 138609
     },
     {
       "shard": 371,
@@ -2765,8 +2765,8 @@
       "shard": 393,
       "count": 22,
       "path": "/data/flashcard-extras/shard-393.json",
-      "sha256": "1562ee229c41fd9746e2087581c1a8cc8d23ee9c9044868828be479b3e88adec",
-      "bytes": 108999
+      "sha256": "1f72a70797697e4a7601696df33994b0a18d7bf7caadffae18c98fdfe618cde8",
+      "bytes": 109000
     },
     {
       "shard": 394,
@@ -2828,8 +2828,8 @@
       "shard": 402,
       "count": 12,
       "path": "/data/flashcard-extras/shard-402.json",
-      "sha256": "db272125e7653d5aaee8af67617798c8eccb4160b5dc55bceb274402f4d1d429",
-      "bytes": 107675
+      "sha256": "ccb348489dd8fa695365c05c808c3b41305cc24d3773b9d3b5b919a746dcb4ec",
+      "bytes": 107676
     },
     {
       "shard": 403,
@@ -2996,8 +2996,8 @@
       "shard": 426,
       "count": 20,
       "path": "/data/flashcard-extras/shard-426.json",
-      "sha256": "7d07fd0e7f79f663a97ad35faab7c10496b3ff59270d8b38095738a0a2a647b6",
-      "bytes": 51488
+      "sha256": "3cc987c5111244c393a015ec9023f0258c9d730a4afbd1ac30834430d49bfcdc",
+      "bytes": 51489
     },
     {
       "shard": 427,
@@ -3094,8 +3094,8 @@
       "shard": 440,
       "count": 17,
       "path": "/data/flashcard-extras/shard-440.json",
-      "sha256": "adca09a8d29444b6d3ea9a32df5141bfe2952878cbfbff8812ef41671495b647",
-      "bytes": 111939
+      "sha256": "0923c9b5575a9332cadbe3e7bd71d633519472e02a3138d82758f3b04436b8a8",
+      "bytes": 111940
     },
     {
       "shard": 441,
@@ -3283,8 +3283,8 @@
       "shard": 467,
       "count": 18,
       "path": "/data/flashcard-extras/shard-467.json",
-      "sha256": "aec60667bbf0019f3c1c82cb5da4e6edef585d28f42bf841e56010155f4a6de4",
-      "bytes": 99219
+      "sha256": "bc4d844f5002b5d5e81f98addf2f51ec9fcb0f8292bde6eeb08e14f27713b380",
+      "bytes": 99220
     },
     {
       "shard": 468,
@@ -3297,8 +3297,8 @@
       "shard": 469,
       "count": 19,
       "path": "/data/flashcard-extras/shard-469.json",
-      "sha256": "d586539681ae0c872813dbdd3c71c1453a94d96f221fc81c1020a165c0967125",
-      "bytes": 359690
+      "sha256": "8ba296fb31cd13cae9bbcd374c46275828ea0addd0e54d3ab9f7ce29dea256fe",
+      "bytes": 359691
     },
     {
       "shard": 470,
@@ -3381,8 +3381,8 @@
       "shard": 481,
       "count": 19,
       "path": "/data/flashcard-extras/shard-481.json",
-      "sha256": "f4022bd51793529bff49f8acfb7d43d76b98c430dc75e537233a6149813d3cc0",
-      "bytes": 135152
+      "sha256": "f6eb4f154c8616c146843a3dd1ce3de40c3826fb5c7ffd91ead84aa887ad368e",
+      "bytes": 135153
     },
     {
       "shard": 482,
@@ -3563,8 +3563,8 @@
       "shard": 507,
       "count": 15,
       "path": "/data/flashcard-extras/shard-507.json",
-      "sha256": "bebd51ffa8adf2384d1b52760c1b12edd71f9d1239e95ce03636c11add18bee0",
-      "bytes": 107225
+      "sha256": "232cfaca4aa61aeca47306ad57d07a3d9ffdfc0e0764ef8e88e8707a8dc7e01c",
+      "bytes": 107226
     },
     {
       "shard": 508,
