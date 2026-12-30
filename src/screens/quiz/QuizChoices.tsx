@@ -71,7 +71,7 @@ const QuizChoicesCard: React.FC<QuizChoicesCardProps> = ({
           <span className="px-4 text-center text-4xl font-extrabold tracking-normal text-ui-ink sm:text-5xl"><Reading pinyin={currentCard.pinyin} /></span>
         )}
         {questionType === 'meaning' && (
-          <span className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
+          <span translate="no" className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
             {readingsInText((simpleDefinitions && currentCard.simple) ? currentCard.simple : currentCard.back)}
           </span>
         )}

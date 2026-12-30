@@ -71,7 +71,7 @@ export const PinyinType: React.FC<PinyinTypeProps> = ({
     >
       {promptType === 'meaning' ? (
         <div className="flex w-full items-center justify-center px-4 pb-7 pt-8">
-          <span className="text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
+          <span translate="no" className="text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
             {readingsInText((simpleDefinitions && card.simple) ? card.simple : card.back)}
           </span>
         </div>

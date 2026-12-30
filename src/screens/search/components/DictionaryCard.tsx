@@ -57,7 +57,9 @@ export const DictionaryCard = memo(function DictionaryCard({
               onClick={() => {
                 audioService.stop();
                 speaker.claim();
-                void audioService.playCard(sound).catch(() => undefined);
+                void audioService.playCard(sound, undefined, {
+                  onUnavailable: () => useAppStore.getState().showFeedbackToast('Sound isn’t available right now.'),
+                }).catch(() => undefined);
               }}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-compact text-ui-muted transition-colors hover:bg-ui-hover hover:text-brand-primary active:scale-95 focus-ring"
             >
