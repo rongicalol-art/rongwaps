@@ -1,0 +1,75 @@
+/* Start here's own colours and the few movements that teach something. Everything else is the app's utilities. */
+.sh-root {
+  /* The three pieces of a syllable, the same wherever they appear. */
+  --sh-ini: #2c6f9c;
+  --sh-fin: #a8650f;
+  --sh-tone: #c2473f;
+  --sh-portrait: #f3e4d3;
+}
+:root[data-theme='dark'] .sh-root {
+  --sh-ini: #8fc3e6;
+  --sh-fin: #e6b566;
+  --sh-tone: #f0958e;
+  --sh-portrait: #4a3b2f;
+}
+.sh-ini { color: var(--sh-ini); }
+.sh-fin { color: var(--sh-fin); }
+.sh-tone { color: var(--sh-tone); }
+/* Where only the tune matters, the letters are plain ink. */
+.sh-plain :is(.sh-ini, .sh-fin) { color: var(--color-ui-ink-strong); opacity: 1; }
+
+/* The tail of the speech bubble, towards her picture. */
+.sh-bubble::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 16px;
+  width: 14px;
+  height: 14px;
+  background: var(--color-ui-surface);
+  border-left: 2px solid var(--color-ui-border);
+  border-bottom: 2px solid var(--color-ui-border);
+  border-bottom-left-radius: 3px;
+  transform: rotate(45deg);
+}
+
+/* Everything on the stage takes its size from the stage, so it fits a small phone as well as a wide screen: a share of
+   the height (cqh), never wider than its letters allow (--sh-n of them), and never larger than is good to read. */
+.sh-fit { container-type: size; }
+.sh-hanzi { font-size: min(10rem, 46cqh, calc(88cqw / var(--sh-n, 1)), calc(12rem - 2.25rem * (var(--sh-n, 1) - 1))); }
+.sh-reading { font-size: min(2.5rem, 14cqh); }
+.sh-meaning { font-size: clamp(1rem, 7cqh, 1.375rem); }
+.sh-pieces { font-size: min(9rem, 44cqh, calc(155cqw / var(--sh-n, 1))); }
+.sh-tune-lines { height: min(8.5rem, 34cqh); }
+.sh-tune-word { font-size: min(4.75rem, 21cqh); }
+.sh-tune-beats { font-size: min(2.75rem, 15cqh); }
+.sh-tune-answer { height: min(3.25rem, 16cqh); }
+.sh-character { width: min(12rem, 56cqh); height: min(12rem, 56cqh); margin-block: 2cqh; }
+/* The mouth comes close: the empty rim of the drawing (360 x 264) is cut off at the edges of the stage, and the mirror
+   moves into the drawing. On a tall stage the mirror hangs under the jaw, which leaves the whole width to the mouth. */
+.sh-mouth { flex: none; width: min(117cqw, 134cqh, 47rem); max-width: none; transform: translateX(6%); }
+.sh-mouth .mo-front { transform: translate(256px, 192px) scale(.8); }
+@container (max-aspect-ratio: 9/10) {
+  .sh-mouth { width: min(138cqw, calc((100cqh - 3.75rem) * 1.07)); transform: translate(13%, calc(1.5rem - 13%)); }
+  .sh-mouth .mo-front { transform: translate(206px, 262px) scale(.84); }
+}
+.sh-talk { font-size: min(2.25rem, 16cqh); }
+.sh-talk-reading { font-size: clamp(.75rem, 8cqh, 1.125rem); }
+@media (min-width: 1024px) {
+  .sh-hanzi { font-size: min(13rem, 46cqh, calc(88cqw / var(--sh-n, 1)), calc(16rem - 3rem * (var(--sh-n, 1) - 1))); }
+  .sh-reading { font-size: min(3.25rem, 14cqh); }
+  .sh-pieces { font-size: min(13rem, 44cqh, calc(155cqw / var(--sh-n, 1))); }
+  .sh-tune-lines { height: min(12rem, 34cqh); }
+  .sh-tune-word { font-size: min(6.5rem, 21cqh); }
+  .sh-tune-beats { font-size: min(4rem, 15cqh); }
+  .sh-character { width: min(17rem, 56cqh); height: min(17rem, 56cqh); }
+  .sh-talk { font-size: min(3rem, 17cqh); }
+}
+
+/* The answer takes the place of the speaker. */
+.sh-reveal { animation: sh-reveal 260ms cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes sh-reveal { from { opacity: 0; scale: .92; } }
+/* A part of a character lights up after the whole has been seen. */
+.sh-part { animation: sh-part 500ms ease-out 350ms backwards; }
+@keyframes sh-part { from { color: var(--color-ui-ink-strong); } }
+@media (prefers-reduced-motion: reduce) { .sh-reveal, .sh-part { animation: none; } }

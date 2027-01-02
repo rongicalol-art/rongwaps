@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SAMPLE_BOOKS } from '../../data/books';
 import {
@@ -15,7 +15,7 @@ import { BookCarousel } from './BookCarousel';
 import { LessonItem } from './LessonItem';
 import { SelectionDock } from './components/SelectionDock';
 import { useLessonSelection } from './hooks/useLessonSelection';
-import { StarterLesson } from './StarterLesson';
+import { StartHereEntryRow } from './StartHereEntryRow';
 import { CurriculumSkeleton } from './components/CurriculumSkeleton';
 import { useCourseDashboard } from './hooks/useCourseDashboard';
 import { LessonWindow, type LessonWindowTarget } from './lesson-window/LessonWindow';
@@ -32,6 +32,12 @@ import { useReviewOverview } from '../../hooks/useReviewOverview';
 import { useStudyStreak } from '../../hooks/useStudyStreak';
 import { DailyReviewRow } from './components/DailyReviewRow';
 import { HeaderStreak } from './components/HeaderStreak';
+
+const StartHereWindow = lazy(() => import('../start-here/StartHereWindow').then(
+  (module) => ({ default: module.StartHereWindow }),
+));
+/** Kept here so the Learn screen does not load the lessons; tests/content/startHereContent.test.ts checks it. */
+export const START_HERE_LESSON_COUNT = 12;
 
 interface CurriculumLibraryProps {
   activeBookId?: number;
@@ -81,9 +87,19 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
     () => getSelectedLessonIds(selectedLessonParts, activeBookId),
     [activeBookId, selectedLessonParts],
   );
+  const [startHereOpen, setStartHereOpen] = useState(false);
+  const [startHerePick, setStartHerePick] = useState<boolean | null>(null);
+  const startHereCompleted = useAppStore((state) => state.startHereCompletedLessons.length);
+  const startHerePassed = useAppStore((state) => state.startHerePassed);
+  const hasStudyHistory = useAppStore((state) => state.learnedCards.length > 0
+    || Object.keys(state.srsData).length > 0 || Object.keys(state.lastOpenedLessons).length > 0
+    || Object.keys(state.lessonDoneMarks).length > 0 || state.completedPartIds.length > 0
+    || state.readReadingIds.length > 0 || state.completedPageIds.length > 0);
+  const startHereSelected = activeBookId === 1 && (startHerePick
+    ?? (!startHerePassed && selectedLessons.length === 0 && (startHereCompleted > 0 || !hasStudyHistory)));
   const [lessonWindow, setLessonWindow] = useState<LessonWindowTarget | null>(null);
   const setIsLessonWindowOpen = useAppStore((state) => state.setIsLessonWindowOpen);
-  const isLessonOpen = lessonWindow !== null;
+  const isLessonOpen = lessonWindow !== null || (activeBookId === 1 && startHereOpen);
   useEffect(() => {
     setIsLessonWindowOpen(isLessonOpen);
     return () => setIsLessonWindowOpen(false);
@@ -135,12 +151,14 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
   const handleOpenLesson = useCallback((lessonId: number) => {
     const lesson = progress.lessons.find((item) => item.id === lessonId);
     void openWhenReady(() => (lesson ? prepareLessonWindow(activeBookId, lesson) : Promise.resolve()), () => {
+      setStartHerePick(false);
       // The progress may have caught up while the window got ready, so look again.
       openedRef.current = { lessonId, wasFinished: finishedNow(latestRef.current, lessonId) };
       setLessonWindow({ lessonId, partIds: null });
       setLastOpenedLesson(activeBookId, lessonId);
     }, lessonId);
   }, [activeBookId, openWhenReady, progress.lessons, setLastOpenedLesson]);
+  const handleCloseStartHere = useCallback(() => setStartHereOpen(false), []);
   // A public lesson page's Study button remembers its lesson; open it once the course has loaded.
   const pendingLessonRef = useRef<LessonPageRef | null>(null);
   useEffect(() => {
@@ -193,6 +211,11 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
 
   const handleLessonClick = useCallback(
     (lessonId: number, event?: React.MouseEvent) => {
+      if (startHereSelected) {
+        setStartHerePick(false);
+        selection.enter(lessonId);
+        return;
+      }
       if (event?.shiftKey) {
         const anchor = anchorLessonIdRef.current ?? selection.selectedIds[0] ?? lessonId;
         anchorLessonIdRef.current = anchor;
@@ -208,7 +231,7 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
       anchorLessonIdRef.current = lessonId;
       selection.tap(lessonId);
     },
-    [selectableLessonIds, selection],
+    [selectableLessonIds, selection, startHereSelected],
   );
 
   const setLessonDoneMark = useAppStore((state) => state.setLessonDoneMark);
@@ -223,6 +246,7 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
   const handleLongPress = useCallback(
     (lessonId: number) => {
       anchorLessonIdRef.current = lessonId;
+      setStartHerePick(false);
       selection.select(lessonId);
     },
     [selection],
@@ -233,13 +257,17 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
     ? progress.lessons.find((lesson) => lesson.id === selection.selectedIds[0]) ?? null
     : null;
   useEffect(() => {
-    if (pickedLesson) void prepareLessonWindow(activeBookId, pickedLesson).catch(() => {});
-  }, [activeBookId, pickedLesson]);
+    if (pickedLesson && !startHereSelected) void prepareLessonWindow(activeBookId, pickedLesson).catch(() => {});
+  }, [activeBookId, pickedLesson, startHereSelected]);
 
   // While a lesson opens, the button keeps its name even if another row is tapped meanwhile.
   const namedLesson = progress.lessons.find((lesson) => lesson.id === openingLessonId) ?? pickedLesson;
 
   const handleStartSelection = useCallback(() => {
+    if (startHereSelected) {
+      setStartHereOpen(true);
+      return;
+    }
     const ids = selection.selectedIds;
     if (ids.length === 1) {
       if (selection.isPicking) selection.enter(ids[0]);
@@ -251,13 +279,12 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
     if (!onStartPathPractice) return;
     void preparePracticeLaunch({ activeBookId, selectedLessons, activity: 'flashcards' }).catch(() => {});
     onStartPathPractice();
-  }, [activeBookId, handleOpenLesson, onStartPathPractice, selectedLessons, selection]);
+  }, [activeBookId, handleOpenLesson, onStartPathPractice, selectedLessons, selection, startHereSelected]);
   const handlePartChange = useCallback((partIds: number[]) => {
     setLessonWindow((current) => (current ? { ...current, partIds } : current));
   }, []);
 
-  const starterLesson = progress.lessons.find((lesson) => lesson.id === 0);
-  const regularLessons = progress.lessons.filter((lesson) => lesson.id !== 0);
+  const regularLessons = progress.lessons;
   const midIndex = Math.ceil(regularLessons.length / 2);
   const lessonColumns = [
     regularLessons.slice(0, midIndex),
@@ -268,7 +295,7 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [activeBookId]);
 
-  const isPicked = (lesson?: { id: number }) => Boolean(lesson && selection.selectedIds.includes(lesson.id));
+  const isPicked = (lesson?: { id: number }) => Boolean(!startHereSelected && lesson && selection.selectedIds.includes(lesson.id));
   const renderLessonList = (lessons: typeof regularLessons) => lessons.map((lesson, index) => (
     <div key={lesson.id}>
       <LessonItem
@@ -277,7 +304,7 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
         onLongPress={handleLongPress}
         onMarkDone={handleMarkDone}
         onToggle={handleLessonClick}
-        isSelecting={selection.isPicking}
+        isSelecting={!startHereSelected && selection.isPicking}
         isSelected={isPicked(lesson)}
         isPrevSelected={isPicked(lessons[index - 1])}
         isNextSelected={isPicked(lessons[index + 1])}
@@ -333,17 +360,15 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
                 className="flex w-full flex-col items-center"
               >
                 {onStartReview && <DailyReviewRow overview={reviewOverview} onStart={onStartReview} />}
-                {starterLesson && (
-                  <div className="w-full max-w-[400px]">
-                    <StarterLesson
-                      starterLesson={starterLesson}
-                      faces={<LessonFaces lesson={lessonKey(activeBookId, starterLesson.id)} />}
-                      activeBook={activeBook}
-                      onOpen={handleLessonClick}
-                      onLongPress={handleLongPress}
-                      onToggle={handleLessonClick}
-                      isSelecting={selection.isPicking}
-                      isSelected={isPicked(starterLesson)}
+                {activeBookId === 1 && (
+                  <div className="mb-4 w-full max-w-[400px]">
+                    <StartHereEntryRow
+                      completedCount={startHereCompleted}
+                      totalLessons={START_HERE_LESSON_COUNT}
+                      passed={startHerePassed}
+                      isSelected={startHereSelected}
+                      onSelect={() => setStartHerePick(true)}
+                      onOpen={() => setStartHereOpen(true)}
                     />
                   </div>
                 )}
@@ -364,16 +389,31 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
       </div>
 
       <SelectionDock
-        count={selection.selectedIds.length}
-        isPicking={selection.isPicking}
-        lesson={namedLesson && { id: namedLesson.id, verb: startVerb(namedLesson) }}
+        count={startHereSelected ? 1 : selection.selectedIds.length}
+        isPicking={!startHereSelected && selection.isPicking}
+        lesson={!startHereSelected && namedLesson ? { id: namedLesson.id, verb: startVerb(namedLesson) } : null}
         accentBgClassName={activeBook.accentBg}
         edgeHex={activeBook.edgeHex}
         disabled={isLoading}
         loading={openingLessonId !== null}
         onStart={handleStartSelection}
-        onCancel={selection.exit}
+        onCancel={() => {
+          setStartHerePick(false);
+          selection.exit();
+        }}
       />
+
+      {activeBookId === 1 && startHereOpen && (
+        <Suspense fallback={null}>
+          <StartHereWindow
+            onClose={handleCloseStartHere}
+            onGoToLesson1={() => {
+              selection.enter(1);
+              handleOpenLesson(1);
+            }}
+          />
+        </Suspense>
+      )}
 
       <LessonWindow
         bookId={activeBookId}

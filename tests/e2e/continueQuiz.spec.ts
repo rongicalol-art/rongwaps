@@ -4,7 +4,11 @@ import { createLearner, deviceFor, openHome, signIn } from './support/learner.ts
 
 async function startTwoLessons(page: Page) {
   await openHome(page);
-  await page.getByRole('button', { name: /^Lesson 2:/ }).click({ button: 'right' });
+  // In view first: scrolling closes an open menu.
+  const lesson2 = page.getByRole('button', { name: /^Lesson 2:/ });
+  await lesson2.evaluate((row) => row.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  await lesson2.click({ button: 'right' });
   await page.getByRole('menuitem', { name: 'Select' }).click();
   await page.getByRole('button', { name: /^Lesson 3:/ }).click();
   await page.getByRole('button', { name: /^Start 2 lessons/ }).click();
