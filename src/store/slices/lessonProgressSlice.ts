@@ -17,7 +17,7 @@ export interface LessonProgressState {
    * readings counted). Device-local: each device checks once per book, after its first sync.
    */
   legacyDoneBooks: number[];
-  /** Completed Start Here lesson numbers (1–24). Only grows (a reset clears it). */
+  /** Completed Start Here lesson numbers (1–12). Only grows (a reset clears it). */
   startHereCompletedLessons: number[];
   /** True once the learner has passed the Start Here Ready check. */
   startHerePassed: boolean;
@@ -72,7 +72,7 @@ export function createLessonProgressSlice(set: SetState): LessonProgressState {
       lessonDoneMarks: { ...state.lessonDoneMarks, [lessonKey]: { done, at: new Date().toISOString() } },
     })),
     markStartHereLessonDone: (lessonId) => set((state) => {
-      if (!Number.isSafeInteger(lessonId) || lessonId < 1 || lessonId > 24) return {};
+      if (!Number.isSafeInteger(lessonId) || lessonId < 1 || lessonId > 12) return {};
       if (state.startHereCompletedLessons.includes(lessonId)) return {};
       return {
         startHereCompletedLessons: [...state.startHereCompletedLessons, lessonId].sort((a, b) => a - b),

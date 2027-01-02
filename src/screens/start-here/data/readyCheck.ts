@@ -1,87 +1,24 @@
-import type { ReadyCheckQuestion } from './types';
+import type { RoundItem, RoundStep } from './types';
 
+/** Right on the first try for a pass. */
 export const READY_CHECK_PASS = 11;
 
-export const READY_CHECK_QUESTIONS: ReadyCheckQuestion[] = [
-  {
-    id: 'falling-tone', partId: 1, k: 'question', title: 'Which tone do you hear?', audio: ['ba4'],
-    contrast: ['ba1', 'ba4'], layout: 'two',
-    choices: [{ label: 'High and flat', tone: 1, correct: false }, { label: 'Falling', tone: 4, correct: true }],
-    feedback: { hanzi: '爸', pinyin: 'bà', meaning: 'dad. Tone 4 starts high and falls quickly.' },
-  },
-  {
-    id: 'low-tone', partId: 1, k: 'question', title: 'Rising or low?', audio: ['ma3'],
-    contrast: ['ma2', 'ma3'], layout: 'two',
-    choices: [{ label: 'Rising', tone: 2, correct: false }, { label: 'Low', tone: 3, correct: true }],
-    feedback: { hanzi: '馬', pinyin: 'mǎ', meaning: 'horse. Tone 3 goes down low.' },
-  },
-  {
-    id: 'rounded-final', partId: 1, k: 'question', title: 'Which final is inside this syllable?', audio: ['w:yu'],
-    prompt: { pinyin: 'yǔ' }, layout: 'three', isPinyinChoices: true,
-    choices: [{ label: 'ü', correct: true }, { label: 'u', correct: false }, { label: 'i', correct: false }],
-    feedback: { hanzi: '雨', pinyin: 'yǔ', meaning: 'rain. The tongue stays forward while the lips round.' },
-  },
-  {
-    id: 'gliding-final', partId: 2, k: 'question', title: 'Which final do you hear?', audio: ['bei1'],
-    layout: 'three', isPinyinChoices: true,
-    choices: [{ label: 'ai', correct: false }, { label: 'ei', correct: true }, { label: 'ou', correct: false }],
-    feedback: { hanzi: '杯', pinyin: 'bēi', meaning: 'cup. The two vowels glide together in one beat.' },
-  },
-  {
-    id: 'nasal-ending', partId: 2, k: 'question', title: 'Which ending do you hear?', audio: ['ban1'],
-    contrast: ['bang1', 'ban1'], layout: 'two', isPinyinChoices: true,
-    choices: [{ label: '-n', correct: true }, { label: '-ng', correct: false }],
-    feedback: { hanzi: '班', pinyin: 'bān', meaning: 'a class. The tongue tip rises for the -n ending.' },
-  },
-  {
-    id: 'initial-family', partId: 3, k: 'question', title: 'Which family starts this syllable?', audio: ['chi4'],
-    layout: 'three', isPinyinChoices: true,
-    choices: [{ label: 'z, c, s', correct: false }, { label: 'j, q, x', correct: false }, { label: 'zh, ch, sh', correct: true }],
-    feedback: { hanzi: '翅', pinyin: 'chì', meaning: 'wing. The tongue tip lifts back for ch.' },
-  },
-  {
-    id: 'tongue-tip', partId: 3, k: 'question', title: 'Where is your tongue tip for this initial?', audio: ['qu4'],
-    prompt: { pinyin: 'qù' },
-    choices: [{ label: 'Down behind the bottom teeth', correct: true }, { label: 'Lifted back', correct: false },
-      { label: 'Forward near the top teeth', correct: false }],
-    feedback: { hanzi: '去', pinyin: 'qù', meaning: 'to go. For q, the tongue tip stays down.' },
-  },
-  {
-    id: 'w-spelling', partId: 4, k: 'question', title: 'Which sounds make up this final?', audio: ['wen4'],
-    prompt: { pinyin: 'wèn' }, layout: 'three', isPinyinChoices: true,
-    choices: [{ label: 'u + an', correct: false }, { label: 'u + ei', correct: false }, { label: 'u + en', correct: true }],
-    feedback: { hanzi: '問', pinyin: 'wèn', meaning: 'to ask. The final is u + en. After an initial it is written un.' },
-  },
-  {
-    id: 'hidden-dots', partId: 4, k: 'question', title: 'Which pieces make up this syllable?', audio: ['xue2'],
-    prompt: { pinyin: 'xué' }, layout: 'three', isPinyinChoices: true,
-    choices: [{ label: 'x + üe', correct: true }, { label: 'x + uo', correct: false }, { label: 'x + ie', correct: false }],
-    feedback: { hanzi: '學', pinyin: 'xué', meaning: 'to study. The dots are left off after x.' },
-  },
-  {
-    id: 'two-low-tones', partId: 5, k: 'question', title: 'How does the first syllable sound?', audio: ['w:keyi'],
-    prompt: { pinyin: 'kěyǐ' }, layout: 'two',
-    choices: [{ label: 'It stays low', correct: false }, { label: 'It rises', correct: true }],
-    feedback: { hanzi: '可以', pinyin: 'kěyǐ', meaning: 'can. Two low tones together make the first one rise.' },
-  },
-  {
-    id: 'not-changes', partId: 5, k: 'question', title: 'Which tone does the first syllable have?', audio: ['w:bukeqi'],
-    prompt: { hanzi: '不客氣' }, layout: 'three',
-    choices: [{ label: 'Falling', tone: 4, correct: false }, { label: 'High and flat', tone: 1, correct: false },
-      { label: 'Rising', tone: 2, correct: true }],
-    feedback: { hanzi: '不客氣', pinyin: 'bú kèqì', meaning: 'you are welcome. Here 不 rises before a falling tone.' },
-  },
-  {
-    id: 'plural-pronoun', partId: 6, k: 'question', title: 'What does this word mean?', audio: ['w:women'],
-    prompt: { hanzi: '我們' }, layout: 'three',
-    choices: [{ label: 'They', correct: false }, { label: 'I', correct: false }, { label: 'We', correct: true }],
-    feedback: { hanzi: '我們', pinyin: 'wǒmen', meaning: 'we. The ending 們 makes it plural.' },
-  },
-  {
-    id: 'first-sentence', partId: 6, k: 'question', title: 'What does this sentence mean?', audio: ['w:wo+w:shi+w:xuesheng'],
-    prompt: { hanzi: '我是學生。' },
-    choices: [{ label: 'I am a student.', correct: true }, { label: 'I am a teacher.', correct: false },
-      { label: 'He is a student.', correct: false }],
-    feedback: { hanzi: '我是學生。', pinyin: 'Wǒ shì xuéshēng.', meaning: 'I am a student.' },
-  },
-];
+/** `lesson`: where to go back to when it was missed. */
+export const READY_CHECK: RoundStep & { items: Array<RoundItem & { lesson: number }> } = {
+  k: 'round', ask: 'Are you ready?', columns: 2,
+  items: [
+    { lesson: 1, word: 'xin', show: 'pinyin', ask: 'Which piece is the _final_?', choices: [{ label: 'x' }, { label: 'in' }], answer: 1 },
+    { lesson: 2, word: 'jiao', ask: 'Which tone do you hear?', choices: [{ label: 'High', tunes: [1] }, { label: 'Falling', tunes: [4] }], answer: 1, versions: ['jiao1', 'jiao4'] },
+    { lesson: 2, word: 'hao', ask: 'Which tone do you hear?', choices: [{ label: 'Rising', tunes: [2] }, { label: 'Dipping', tunes: [3] }], answer: 1, versions: ['hao2', 'hao3'] },
+    { lesson: 3, word: 'zhongguo', ask: 'Which tune do you hear?', tunes: [1, 2], choices: [{ tunes: [1, 2] }, { tunes: [4, 1] }], answer: 0 },
+    { lesson: 5, pinyin: 'yú', play: 'yu2', ask: 'Which one do you hear?', choices: [{ label: 'wú' }, { label: 'yú' }], answer: 1, versions: ['wu2', 'yu2'] },
+    { lesson: 6, word: 'ta', ask: 'How does it start?', choices: [{ label: 'Puff', icon: 'puff' }, { label: 'No puff', icon: 'noPuff' }], answer: 0, versions: ['ta1', 'da1'] },
+    { lesson: 7, pinyin: 'bāng', play: 'bang1', ask: 'How does it end?', choices: [{ label: '-n' }, { label: '-ng' }], answer: 1, versions: ['ban1', 'bang1'] },
+    { lesson: 8, word: 'shi', ask: 'Which one do you hear?', choices: [{ label: 'shì' }, { label: 'sì' }], answer: 0, versions: ['shi4', 'si4'] },
+    { lesson: 9, pinyin: 'xī', play: 'xi1', ask: 'Which one do you hear?', choices: [{ label: 'shī' }, { label: 'xī' }], answer: 1, versions: ['shi1', 'xi1'] },
+    { lesson: 4, word: 'ta_f', show: 'meaning', ask: 'Which one is “she”?', choices: [{ hanzi: '他' }, { hanzi: '她' }], answer: 1 },
+    { lesson: 10, word: 'shui', ask: 'Which pinyin is it?', choices: [{ label: 'shǔ' }, { label: 'shuǐ' }], answer: 1, versions: ['shu3', 'shui3'] },
+    { lesson: 11, word: 'women', ask: 'Who is it?', choices: [{ label: 'We' }, { label: 'You (plural)' }], answer: 0 },
+    { lesson: 12, word: 'laoshi', ask: 'Who is it?', choices: [{ label: 'Student' }, { label: 'Teacher' }], answer: 1 },
+  ],
+};

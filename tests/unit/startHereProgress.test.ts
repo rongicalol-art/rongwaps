@@ -11,14 +11,14 @@ test('Start Here completion is ordered, idempotent and resettable', () => {
   assert.deepEqual(actions.startHereCompletedLessons, []);
   assert.equal(actions.startHerePassed, false);
 
-  for (const id of [24, 1, 9, 9, 0, 25, 2.5, NaN, Infinity]) actions.markStartHereLessonDone(id);
-  assert.deepEqual(getState().startHereCompletedLessons, [1, 9, 24]);
+  for (const id of [12, 1, 9, 9, 0, 13, 2.5, NaN, Infinity]) actions.markStartHereLessonDone(id);
+  assert.deepEqual(getState().startHereCompletedLessons, [1, 9, 12]);
   assert.equal(getState().startHerePassed, false);
 
   actions.markStartHerePassed();
   actions.markStartHerePassed();
   assert.equal(getState().startHerePassed, true);
-  assert.deepEqual(getState().startHereCompletedLessons, [1, 9, 24]);
+  assert.deepEqual(getState().startHereCompletedLessons, [1, 9, 12]);
 
   actions.resetLessonProgress();
   assert.deepEqual(getState().startHereCompletedLessons, []);
@@ -32,9 +32,9 @@ test('Start Here completion is ordered, idempotent and resettable', () => {
 test('Start Here merges lesson completion by union and Ready check success by OR', () => {
   const base = { readReadingIds: [], lessonDoneMarks: {}, studyDays: [] };
   const local = { ...base, startHereCompletedLessons: [2, 7], startHerePassed: false };
-  const remote = { startHereCompletedLessons: [24, 2, 4, 4, 0, 25, 3.5, '6', null], startHerePassed: true };
+  const remote = { startHereCompletedLessons: [12, 2, 4, 4, 0, 13, 3.5, '6', null], startHerePassed: true };
   const merged = mergeLessonProgress(local, remote);
-  assert.deepEqual(merged, { startHereCompletedLessons: [2, 4, 7, 24], startHerePassed: true });
+  assert.deepEqual(merged, { startHereCompletedLessons: [2, 4, 7, 12], startHerePassed: true });
   assert.deepEqual(local.startHereCompletedLessons, [2, 7]);
   assert.deepEqual(mergeLessonProgress({ ...local, ...merged }, { ...remote, startHerePassed: false }), {});
   assert.deepEqual(mergeLessonProgress(local, { startHereCompletedLessons: '7', startHerePassed: 'true' }), {});

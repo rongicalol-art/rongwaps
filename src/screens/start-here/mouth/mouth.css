@@ -1,0 +1,200 @@
+/* The mouth picture. It keeps its own colours in light and dark. */
+.mo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mo-skin,
+.mo-face {
+  fill: #fbd0ab;
+}
+
+.mo-neck {
+  fill: #f0b98f;
+}
+
+.mo-crease,
+.mo-face-nose {
+  fill: none;
+  stroke: #e3a47b;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mo-blush {
+  fill: #f8b595;
+  opacity: 0.55;
+}
+
+.mo-eye {
+  fill: none;
+  stroke: #3b2b3a;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+
+.mo-nose {
+  fill: #f4c19a;
+}
+
+.mo-air-stop {
+  stop-color: #cfe7f4;
+}
+
+.mo-cave {
+  fill: #6b2f46;
+}
+
+.mo-cave-stop {
+  stop-color: #6b2f46;
+}
+
+.mo-floor-stop {
+  stop-color: #e98a85;
+}
+
+.mo-neck-stop {
+  stop-color: #f0b98f;
+}
+
+.mo-pocket {
+  fill: #b9545f;
+}
+
+.mo-roof {
+  fill: #f59d93;
+}
+
+.mo-tooth {
+  fill: #fffdf6;
+  stroke: #e6c3b4;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.mo-tongue {
+  fill: #f47c70;
+}
+
+.mo-tongue-far {
+  fill: #c9545a;
+}
+
+.mo-tongue-line {
+  fill: none;
+  stroke: #b8434f;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.mo-shine {
+  fill: none;
+  stroke: #ffb3a4;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mo-lip {
+  transition: fill 0.3s ease;
+}
+
+.mo-lip-up {
+  fill: #d9525a;
+}
+
+.mo-lip-low {
+  fill: #e66a6b;
+}
+
+.mo-lip-line {
+  fill: none;
+  stroke: #a93845;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mo-lip-shine {
+  fill: none;
+  stroke: #f79a94;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+.mo-dim {
+  fill: #6b2f46;
+}
+
+.mo-mirror {
+  fill: #a9c9dc;
+}
+
+.mo-glint {
+  fill: none;
+  stroke: #fffaf2;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.mo-air {
+  fill: #a5d5f0;
+}
+
+.mo-plume-stop {
+  stop-color: #9fd2ef;
+}
+
+.mo-air[data-kind='nose'] {
+  fill: #6db2dc;
+}
+
+/* The part the lesson talks about gets light. */
+.mo-glow {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.mo-glow-in,
+.mo-glow-mid {
+  stop-color: #ffcf87;
+}
+
+.mo-glow-mid {
+  stop-opacity: 0.92;
+}
+
+.mo-glow-out {
+  stop-color: #ffcf87;
+  stop-opacity: 0;
+}
+
+[data-focus='tip'] .mo-glow-tip,
+[data-focus='middle'] .mo-glow-middle,
+[data-focus='back'] .mo-glow-back {
+  opacity: 1;
+}
+
+[data-focus='lips'] .mo-lip-up {
+  fill: #fb8270;
+}
+
+[data-focus='lips'] .mo-lip-low {
+  fill: #ffa994;
+}
+
+[data-focus='lips'] .mo-lip-shine {
+  stroke: #ffd9cb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-glow,
+  .mo-lip {
+    transition: none;
+  }
+}

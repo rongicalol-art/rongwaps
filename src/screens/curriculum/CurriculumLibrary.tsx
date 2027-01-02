@@ -36,7 +36,8 @@ import { HeaderStreak } from './components/HeaderStreak';
 const StartHereWindow = lazy(() => import('../start-here/StartHereWindow').then(
   (module) => ({ default: module.StartHereWindow }),
 ));
-const START_HERE_LESSON_COUNT = 24;
+/** Kept here so the Learn screen does not load the lessons; tests/content/startHereContent.test.ts checks it. */
+export const START_HERE_LESSON_COUNT = 12;
 
 interface CurriculumLibraryProps {
   activeBookId?: number;

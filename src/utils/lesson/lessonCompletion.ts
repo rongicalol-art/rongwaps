@@ -115,7 +115,7 @@ export function mergeLessonProgress(
   const localStartHere = local.startHereCompletedLessons ?? [];
   const knownStartHere = new Set(localStartHere);
   const cloudStartHere = Array.isArray(cloud.startHereCompletedLessons)
-    ? cloud.startHereCompletedLessons.filter((id): id is number => Number.isSafeInteger(id) && id >= 1 && id <= 24 && !knownStartHere.has(id))
+    ? cloud.startHereCompletedLessons.filter((id): id is number => Number.isSafeInteger(id) && id >= 1 && id <= 12 && !knownStartHere.has(id))
     : [];
   if (cloudStartHere.length) {
     patch.startHereCompletedLessons = [...localStartHere, ...new Set(cloudStartHere)].sort((a, b) => a - b);

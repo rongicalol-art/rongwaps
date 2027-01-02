@@ -1,4 +1,4 @@
-/** The 29 articulations supported by the Start Here interactive mouth diagram. */
+/** The 29 mouth positions the drawing can make. */
 export type MouthSoundId =
   | 'b' | 'p' | 'm' | 'f'
   | 'd' | 't' | 'n' | 'l'
@@ -9,263 +9,131 @@ export type MouthSoundId =
   | 'a' | 'o' | 'e' | 'i' | 'u' | 'ü'
   | '-n' | '-ng';
 
-export type PartId = 1 | 2 | 3 | 4 | 5 | 6;
-export type ToneMark = 1 | 2 | 3 | 4;
+export type Tone = 1 | 2 | 3 | 4;
+/**
+ * How a beat sounds, drawn as one line: the four tones, `low` (tone 3 inside a word, which never comes back up) and
+ * `light` (a beat with no tone of its own).
+ */
+export type Tune = Tone | 'low' | 'light';
 
-export interface StartHerePartMeta {
-  id: PartId;
-  title: string;
-  subtitle: string;
-  lessonIds: number[];
-}
+/** A syllable in its three pieces. The initial is '' when there is none. `fin` is written as pinyin writes it. */
+export interface Pieces { ini: string; fin: string; tone: Tone }
 
-export interface WordTileItem {
-  pinyin: string;
+/**
+ * A recording: a word of `WORDS`, a syllable of the pronunciation pack ("ma1"), or a line of the Lesson 1 dialogue.
+ */
+export type Clip = string | { file: string; start: number; end: number };
+
+/** One thing on the stage. The other cards of a step wait as keys under it. */
+export interface StageCard {
+  /** A word of `WORDS`: its characters, pinyin, meaning and recording. */
+  word?: string;
   hanzi?: string;
-  meaning: string;
-  audio: string;
-  tone?: ToneMark | 5;
+  pinyin?: string;
+  meaning?: string;
+  play?: Clip | Clip[];
+  /** What its key says, when not the characters or the pinyin. */
+  keyLabel?: string;
+  pieces?: Pieces;
+  tunes?: Tune[];
+  /** When each beat is spoken in the recording, in ms, so its line is drawn as it is said. */
+  beats?: Array<[start: number, end: number]>;
+  sound?: MouthSoundId;
+  /** Strokes of the character to light up (from, up to but not including), e.g. the person part of 你. */
+  part?: [from: number, to: number];
 }
 
-export interface PairRow {
-  label: string;
-  cells: Array<{ text: string; audio: string; sub?: string }>;
+/** What a line points at; the rest of the card steps back. */
+export type Look = 'all' | 'hanzi' | 'pinyin' | 'pieces' | 'ini' | 'fin' | 'tone' | 'marks';
+export type Figure = 'word' | 'tune' | 'mouth' | 'character' | 'scene';
+
+/** One line of the teacher. `_word_` is set in the accent colour. */
+export interface Beat {
+  say: string;
+  /** The card that steps onto the stage with this line (default: stays). */
+  on?: number;
+  look?: Look;
+  /** `all`: every card is said in turn. `none`: the line is silent. Default: the card that steps on is said. */
+  hear?: 'all' | 'none';
 }
 
-export interface SpellingRow {
-  from: string;
-  addedPrefix?: string;
-  to: string;
-  droppedDots?: boolean;
-  example: string;
-  audio: string;
+export interface ShowStep {
+  k: 'show';
+  figure: Figure;
+  /** The illustration of a scene. */
+  picture?: 'hello' | 'classmate';
+  cards: StageCard[];
+  beats: Beat[];
 }
 
-export interface SortBin {
-  label: string;
-  icon?: 'air' | 'noair' | 'none';
+/** Pinyin that is spelled another way: `from` turns into `to`. */
+export interface SpellingRow { from: string; to: string; word: string }
+export interface SpellingStep { k: 'spelling'; rows: SpellingRow[]; beats: Beat[] }
+
+export interface Choice {
+  label?: string;
+  hanzi?: string;
+  tunes?: Tune[];
+  icon?: 'puff' | 'noPuff';
 }
 
-export interface SortItem {
-  audio?: string;
-  label: string;
-  reveal?: string;
-  bin: number;
+/** What the stage shows before the answer: only the sound, or a part of the word. */
+export type Shown = 'sound' | 'pinyin' | 'hanzi' | 'meaning';
+
+export interface RoundItem {
+  word?: string;
+  /** For what is no word of the course: a syllable, or a character of a longer word. */
+  hanzi?: string;
+  pinyin?: string;
+  meaning?: string;
+  play?: Clip | Clip[];
+  tunes?: Tune[];
+  show?: Shown;
+  ask?: string;
+  choices?: Choice[];
+  answer: number;
+  /** The same syllable said each way, in the order of the choices: a wrong pick plays both, one after the other. */
+  versions?: string[];
+  /** Why, for a wrong pick. */
+  because?: string;
 }
 
-export interface ChartHuntTarget {
-  syllable: string;
-  tone: ToneMark;
-  audio: string;
-  label: string;
+/** Quick questions on one stage. */
+export interface RoundStep {
+  k: 'round';
+  ask: string;
+  show?: Shown;
+  choices?: Choice[];
+  columns?: 1 | 2 | 3;
+  items: RoundItem[];
 }
 
-export interface CharPartEntry {
-  hanzi: string;
-  pinyin: string;
-  meaning: string;
-  audio: string;
-  highlightPart?: string;
-  breakdown?: Array<{
-    glyph: string;
-    role: 'meaning' | 'sound' | 'part';
-    hint: string;
-  }>;
+/** Put the pieces in order, one at a time. */
+export interface BuildStep {
+  k: 'build';
+  say: string;
+  word?: string;
+  play?: Clip | Clip[];
+  meaning?: string;
+  /** A syllable: initial, final and tone, each picked from its own few. */
+  syllable?: { pieces: Pieces; ini: string[]; fin: string[]; tone: Tone[] };
+  /** A sentence: its words in order, and words that do not belong. */
+  sentence?: { words: string[]; extra: string[] };
 }
 
-export interface QuestionChoice {
-  label: string;
-  tone?: ToneMark;
-  correct: boolean;
-}
+/** Say it out loud first, then hear it. Nobody is scored. */
+export interface ReadStep { k: 'read'; say: string; words: string[] }
+export interface ChartStep { k: 'chart'; beats: Beat[] }
 
-export interface QuestionScreen {
-  k: 'question';
-  title: string;
-  audio: string[];
-  prompt?: { hanzi?: string; pinyin?: string; text?: string };
-  noAuto?: boolean;
-  contrast?: [string, string];
-  layout?: 'list' | 'two' | 'three';
-  isPinyinChoices?: boolean;
-  choices: QuestionChoice[];
-  feedback: { hanzi?: string; pinyin: string; meaning: string };
-}
+export type Step = ShowStep | SpellingStep | RoundStep | BuildStep | ReadStep | ChartStep;
 
-export type StartHereScreen =
-  | {
-      k: 'word';
-      title: string;
-      talk: string[];
-      audio: string;
-      pinyin: string;
-      hanzi?: string;
-      meaning: string;
-      spotlight?: 'zh' | 'py';
-    }
-  | {
-      k: 'tiles';
-      title: string;
-      talk: string[];
-      autoPlayAll?: boolean;
-      items: WordTileItem[];
-    }
-  | {
-      k: 'toneIntro';
-      title: string;
-      talk: string[];
-      tone: ToneMark;
-      audio: string;
-      pinyin: string;
-      hanzi?: string;
-      meaning: string;
-    }
-  | {
-      k: 'trace';
-      title: string;
-      tone: ToneMark;
-      audio: string;
-      doneText: string;
-    }
-  | {
-      k: 'markCompare';
-      title: string;
-      talk: string[];
-      tones: ToneMark[];
-    }
-  | {
-      k: 'pieces';
-      title: string;
-      initial: string;
-      final: string;
-      tone: ToneMark;
-      audio: string;
-      noAuto?: boolean;
-      lines: [string, string, string, string];
-    }
-  | {
-      k: 'split';
-      title: string;
-      initial: string;
-      final: string;
-      tone: ToneMark;
-      audio: string;
-      displayPinyin?: string;
-    }
-  | {
-      k: 'build';
-      title: string;
-      audio: string;
-      /** [initial ("" when none), final, tone] */
-      target: [string, string, ToneMark];
-      inis: string[];
-      fins: string[];
-      tones: ToneMark[];
-      doneText: string;
-      displayPinyin?: string;
-      dropDots?: boolean;
-    }
-  | {
-      k: 'mouth';
-      title: string;
-      talk: string[];
-      sounds: MouthSoundId[];
-      first: MouthSoundId;
-    }
-  | {
-      k: 'mouthQuiz';
-      title?: string;
-      ask: string;
-      options: Array<{
-        label: string;
-        sound: MouthSoundId;
-        right?: boolean;
-        say: string;
-      }>;
-    }
-  | {
-      k: 'pairs';
-      title: string;
-      talk: string[];
-      headers: string[];
-      rows: PairRow[];
-    }
-  | {
-      k: 'spelling';
-      title: string;
-      talk: string[];
-      rows: SpellingRow[];
-    }
-  | {
-      k: 'join';
-      title: string;
-      talk: string[];
-      audio: string;
-      left: string;
-      right: string;
-      result: string;
-      droppedDots?: boolean;
-      caption: string;
-    }
-  | {
-      k: 'sort';
-      title: string;
-      mode?: 'audio' | 'text';
-      bins: SortBin[];
-      items: SortItem[];
-      doneText: string;
-    }
-  | {
-      k: 'chart';
-      title: string;
-      talk: string[];
-      rows: string[];
-      cols: string[];
-      fresh: string[];
-      spellOverrides?: Record<string, string>;
-      fullChart?: boolean;
-      huntTargets?: ChartHuntTarget[];
-    }
-  | {
-      k: 'flip';
-      title: string;
-      talk: string[];
-      kind: 'bu' | 'yi' | 't3t3';
-      need: number;
-    }
-  | {
-      k: 'charParts';
-      title: string;
-      talk: string[];
-      items: CharPartEntry[];
-    }
-  | {
-      k: 'sentenceBuild';
-      title: string;
-      english: string;
-      audio: string;
-      target: Array<{ hanzi: string; pinyin: string }>;
-      distractors: Array<{ hanzi: string; pinyin: string }>;
-    }
-  | {
-      k: 'vocabCards';
-      title: string;
-      talk?: string[];
-      cardIds: string[];
-      caption?: string;
-    }
-  | QuestionScreen;
-
+export type ChapterId = 1 | 2 | 3;
 export interface StartHereLesson {
   id: number;
-  partId: PartId;
+  chapter: ChapterId;
   title: string;
-  goal: string;
-  minutes: number;
-  screens: StartHereScreen[];
+  /** What its row on the path shows: a taste of the lesson itself. */
+  glyph: string;
+  steps: Step[];
 }
-
-export interface ReadyCheckQuestion extends QuestionScreen {
-  id: string;
-  partId: PartId;
-}
+export interface Chapter { id: ChapterId; title: string }

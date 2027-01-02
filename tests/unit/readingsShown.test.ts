@@ -22,6 +22,8 @@ const STAYS_PINYIN: Record<string, string> = {
   'src/features/flashcards/components/FlashcardBackFace.tsx': 'pinyin above a character; zhuyin takes the branch before it',
   'src/app/components/AppSettingsDrawer.tsx': 'the sample sentence shows the choice itself',
   'src/app/components/StudyYourWay.tsx': 'the sample word shows the choice itself',
+  ...Object.fromEntries(['PinyinChart', 'play/BuildStep', 'stage/CharacterFigure', 'stage/SceneFigure', 'stage/Syllable', 'stage/TuneFigure', 'stage/WordFigure', 'play/ShowStep']
+    .map((file) => [`src/screens/start-here/${file}.tsx`, 'Start here teaches pinyin itself'])),
 };
 /** Public pages, read before anyone can choose, and the owner's previews. */
 const PUBLIC = /\/screens\/(?:landing|word-list|grammar-page|guides|lesson-page|legal|public-doc|debug)\/|Preview\.tsx$|\/dev\//;

@@ -1,7 +1,7 @@
 import { AppIcon } from '../../lib/widgets';
 import { cn } from '../../utils/cn';
 
-const startHereHeroImg = new URL('../../assets/images/start-here-hero.webp', import.meta.url).href;
+const PICTURE = new URL('../../assets/images/lesson-thumbs/start-here.webp', import.meta.url).href;
 
 interface StartHereEntryRowProps {
   completedCount: number;
@@ -46,7 +46,7 @@ export function StartHereEntryRow({
     >
       <div className="size-16 shrink-0 overflow-hidden rounded-compact border border-ui-divider bg-ui-hover">
         <img
-          src={startHereHeroImg}
+          src={PICTURE}
           alt=""
           className={cn(
             'h-full w-full object-cover transition-[filter,opacity] duration-200',
