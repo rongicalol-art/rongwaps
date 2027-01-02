@@ -212,7 +212,7 @@ export const Mouth = forwardRef<MouthHandle, MouthProps>(function Mouth({ focus 
       )}
 
       {view !== 'side' && (
-        <g transform="translate(292 146)">
+        <g className="mo-front" transform="translate(292 146)">
           <circle className="mo-mirror" r="62" cy="-4" />
           <g clipPath={`url(#${id}mirror)`}>
             <rect className="mo-face" x="-64" y="-70" width="128" height="128" />

@@ -45,7 +45,14 @@
 .sh-tune-beats { font-size: min(2.75rem, 15cqh); }
 .sh-tune-answer { height: min(3.25rem, 16cqh); }
 .sh-character { width: min(12rem, 56cqh); height: min(12rem, 56cqh); margin-block: 2cqh; }
-.sh-mouth { width: min(100cqw, 134cqh, 40rem); }
+/* The mouth comes close: the empty rim of the drawing (360 x 264) is cut off at the edges of the stage, and the mirror
+   moves into the drawing. On a tall stage the mirror hangs under the jaw, which leaves the whole width to the mouth. */
+.sh-mouth { flex: none; width: min(117cqw, 134cqh, 47rem); max-width: none; transform: translateX(6%); }
+.sh-mouth .mo-front { transform: translate(256px, 192px) scale(.8); }
+@container (max-aspect-ratio: 9/10) {
+  .sh-mouth { width: min(138cqw, calc((100cqh - 3.75rem) * 1.07)); transform: translate(13%, calc(1.5rem - 13%)); }
+  .sh-mouth .mo-front { transform: translate(206px, 262px) scale(.84); }
+}
 .sh-talk { font-size: min(2.25rem, 16cqh); }
 .sh-talk-reading { font-size: clamp(.75rem, 8cqh, 1.125rem); }
 @media (min-width: 1024px) {

@@ -79,6 +79,16 @@ test('every recording exists and says what its name says', () => {
   }
 });
 
+test('the learner does something after at most three lines of explaining', () => {
+  for (const { id, title, steps: all } of START_HERE_LESSONS) {
+    let told = 0;
+    for (const step of all) {
+      told = 'beats' in step ? told + step.beats.length : 0;
+      assert.ok(told <= 3 || step === all.at(-1), `lesson ${id}, ${title}: ${told} lines in a row`);
+    }
+  }
+});
+
 test('a question has one right answer, and choices that differ', () => {
   for (const { where, item, choices, ask } of rounds) {
     const faces = choices.map((choice) => JSON.stringify(choice));

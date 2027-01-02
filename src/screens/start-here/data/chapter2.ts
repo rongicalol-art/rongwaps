@@ -33,6 +33,12 @@ export const CHAPTER_2: StartHereLesson[] = [
         ],
       },
       {
+        k: 'round', ask: 'Which vowel do you hear?', columns: 3, choices: [{ label: 'i' }, { label: 'u' }, { label: 'ü' }],
+        items: [
+          { word: 'nv', answer: 2 }, { pinyin: 'bù', play: 'bu4', answer: 1 }, { word: 'ni', answer: 0 },
+        ],
+      },
+      {
         k: 'spelling',
         rows: [{ from: 'i', to: 'yi', word: 'yi1' }, { from: 'u', to: 'wu', word: 'wu1' }, { from: 'ü', to: 'yu', word: 'yu1' }],
         beats: [{ say: 'Standing alone, they get a new spelling. Same sound.' }],
@@ -62,24 +68,40 @@ export const CHAPTER_2: StartHereLesson[] = [
         ],
       },
       {
-        k: 'show', figure: 'mouth', cards: [{ sound: 'd' }, { sound: 't' }, { sound: 'g' }, { sound: 'k' }],
+        k: 'round', ask: 'How does it start?', columns: 2, choices: PUFF,
+        items: [
+          { word: 'pengyou', answer: 0, versions: ['peng2', 'beng2'] },
+          { word: 'bukeqi', answer: 1, versions: ['pu2', 'bu2'] },
+          { pinyin: 'pà', play: 'pa4', answer: 0, versions: ['pa4', 'ba4'] },
+        ],
+      },
+      {
+        k: 'show', figure: 'mouth', cards: [{ sound: 'd' }, { sound: 't' }],
         beats: [
           { say: 'Tongue tip up. _d_ has no puff.', on: 0 },
           { say: 'The same place, with a puff: _t_.', on: 1 },
-          { say: 'Now the back of your tongue. _g_ has no puff.', on: 2 },
-          { say: 'And with a puff: _k_.', on: 3 },
-          { say: '_d_ and _g_ never buzz. Only the air is different.', on: 0, hear: 'none' },
         ],
       },
       {
         k: 'round', ask: 'How does it start?', columns: 2, choices: PUFF,
         items: [
-          { word: 'ta', answer: 0, versions: ['ta1', 'da1'] },
-          { word: 'guo', answer: 1 },
-          { word: 'keai', answer: 0, versions: ['ke3', 'ge3'] },
           { word: 'dajia', answer: 1, versions: ['ta4', 'da4'] },
-          { word: 'pengyou', answer: 0, versions: ['peng2', 'beng2'] },
-          { word: 'bukeqi', answer: 1, versions: ['pu2', 'bu2'] },
+          { word: 'ta', answer: 0, versions: ['ta1', 'da1'] },
+        ],
+      },
+      {
+        k: 'show', figure: 'mouth', cards: [{ sound: 'g' }, { sound: 'k' }],
+        beats: [
+          { say: 'Now the back of your tongue. _g_ has no puff.', on: 0 },
+          { say: 'And with a puff: _k_.', on: 1 },
+        ],
+      },
+      {
+        k: 'round', ask: 'How does it start?', columns: 2, choices: PUFF,
+        items: [
+          { word: 'keai', answer: 0, versions: ['ke3', 'ge3'] },
+          { word: 'guo', answer: 1 },
+          { pinyin: 'gē', play: 'ge1', answer: 1, versions: ['ke1', 'ge1'] },
         ],
       },
       {
@@ -116,6 +138,14 @@ export const CHAPTER_2: StartHereLesson[] = [
         ],
       },
       {
+        k: 'round', ask: 'Which final do you hear?', columns: 3,
+        items: [
+          { word: 'hao', answer: 0, choices: [{ label: 'ao' }, { label: 'ou' }, { label: 'ai' }] },
+          { word: 'ai', answer: 2, choices: [{ label: 'ei' }, { label: 'ao' }, { label: 'ai' }] },
+          { word: 'kou', answer: 1, choices: [{ label: 'ao' }, { label: 'ou' }, { label: 'ei' }] },
+        ],
+      },
+      {
         k: 'show', figure: 'mouth', cards: [{ sound: '-n' }, { sound: '-ng' }],
         beats: [
           { say: '_-n_: end with the tip up, and hum through your nose.', on: 0 },
@@ -139,9 +169,8 @@ export const CHAPTER_2: StartHereLesson[] = [
       {
         k: 'round', ask: 'Which final do you hear?', columns: 3,
         items: [
-          { word: 'hao', answer: 0, choices: [{ label: 'ao' }, { label: 'ou' }, { label: 'ai' }] },
-          { word: 'ai', answer: 2, choices: [{ label: 'ei' }, { label: 'an' }, { label: 'ai' }] },
-          { word: 'kou', answer: 1, choices: [{ label: 'ao' }, { label: 'ou' }, { label: 'ong' }] },
+          { hanzi: '同', pinyin: 'tóng', meaning: 'same', play: 'tong2', answer: 2, choices: [{ label: 'ou' }, { label: 'ang' }, { label: 'ong' }] },
+          { pinyin: 'máng', play: 'mang2', answer: 0, choices: [{ label: 'ang' }, { label: 'an' }, { label: 'ong' }] },
           { word: 'hen', answer: 1, choices: [{ label: 'ei' }, { label: 'en' }, { label: 'an' }] },
         ],
       },
@@ -160,12 +189,19 @@ export const CHAPTER_2: StartHereLesson[] = [
         ],
       },
       {
-        k: 'show', figure: 'mouth', cards: [{ sound: 'sh' }, { sound: 'zh' }, { sound: 'ch' }, { sound: 'r' }],
+        k: 'round', ask: 'Which one do you hear?', columns: 3, choices: [{ label: 'sì' }, { label: 'zì' }, { label: 'cì' }],
+        items: [
+          { pinyin: 'cì', play: 'ci4', answer: 2, versions: ['si4', 'zi4', 'ci4'] },
+          { pinyin: 'sì', play: 'si4', answer: 0, versions: ['si4', 'zi4', 'ci4'] },
+          { pinyin: 'zì', play: 'zi4', answer: 1, versions: ['si4', 'zi4', 'ci4'] },
+        ],
+      },
+      {
+        k: 'show', figure: 'mouth', cards: [{ sound: 'sh' }, { sound: 'zh' }, { sound: 'ch' }],
         beats: [
           { say: 'Now lift the tip and pull it back a little: _sh_.', on: 0 },
           { say: 'Tap there: _zh_. Two letters, one sound.', on: 1 },
           { say: 'With a puff: _ch_.', on: 2 },
-          { say: 'Like sh, but with your voice: _r_. Do not roll it.', on: 3 },
         ],
       },
       {
@@ -176,8 +212,11 @@ export const CHAPTER_2: StartHereLesson[] = [
           { pinyin: 'zhì', play: 'zhi4', answer: 1, versions: ['zi4', 'zhi4'] },
           { word: 'chi', answer: 1, versions: ['ci1', 'chi1'] },
           { pinyin: 'cì', play: 'ci4', answer: 0, versions: ['ci4', 'chi4'] },
-          { pinyin: 'zì', play: 'zi4', answer: 0, versions: ['zi4', 'zhi4'] },
         ],
+      },
+      {
+        k: 'show', figure: 'mouth', cards: [{ sound: 'sh' }, { sound: 'r' }],
+        beats: [{ say: 'Like sh, but with your voice: _r_. Do not roll it.', on: 1 }],
       },
       {
         k: 'show', figure: 'word',
@@ -203,6 +242,14 @@ export const CHAPTER_2: StartHereLesson[] = [
           { say: 'Tip down, behind your bottom teeth. Smile and hiss: _x_.', on: 0 },
           { say: 'The middle of your tongue touches the roof, no puff: _j_.', on: 1 },
           { say: 'The same, with a strong puff: _q_.', on: 2 },
+        ],
+      },
+      {
+        k: 'round', ask: 'Which one do you hear?', columns: 3, choices: [{ label: 'xī' }, { label: 'jī' }, { label: 'qī' }],
+        items: [
+          { pinyin: 'qī', play: 'qi1', answer: 2, versions: ['xi1', 'ji1', 'qi1'] },
+          { pinyin: 'xī', play: 'xi1', answer: 0, versions: ['xi1', 'ji1', 'qi1'] },
+          { pinyin: 'jī', play: 'ji1', answer: 1, versions: ['xi1', 'ji1', 'qi1'] },
         ],
       },
       {
@@ -246,6 +293,10 @@ export const CHAPTER_2: StartHereLesson[] = [
         ],
       },
       {
+        k: 'build', say: 'Listen, then build it.', word: 'shui',
+        syllable: { pieces: { ini: 'sh', fin: 'ui', tone: 3 }, ini: ['s', 'sh', 'x'], fin: ['uo', 'ui', 'ei'], tone: [2, 3, 4] },
+      },
+      {
         k: 'show', figure: 'word',
         cards: [
           { hanzi: '謝', pinyin: 'xiè', meaning: 'to thank', play: 'xie4', pieces: { ini: 'x', fin: 'ie', tone: 4 } },
@@ -259,16 +310,20 @@ export const CHAPTER_2: StartHereLesson[] = [
         ],
       },
       {
+        k: 'round', ask: 'Which one do you hear?', columns: 3, choices: [{ label: 'xiē' }, { label: 'xuē' }, { label: 'xiān' }],
+        items: [
+          { pinyin: 'xuē', play: 'xue1', answer: 1, versions: ['xie1', 'xue1', 'xian1'] },
+          { pinyin: 'xiān', play: 'xian1', answer: 2, versions: ['xie1', 'xue1', 'xian1'] },
+          { pinyin: 'xiē', play: 'xie1', answer: 0, versions: ['xie1', 'xue1', 'xian1'] },
+        ],
+      },
+      {
         k: 'spelling',
         rows: [{ from: 'iao', to: 'yao', word: 'yao4' }, { from: 'uo', to: 'wo', word: 'wo' }, { from: 'in', to: 'yin', word: 'yin4' }],
         beats: [
           { say: 'With no initial, _i_ turns into _y_, and _u_ into _w_.' },
           { say: 'Only _in_ and _ing_ keep their i. No new sounds here.' },
         ],
-      },
-      {
-        k: 'build', say: 'Listen, then build it.', word: 'shui',
-        syllable: { pieces: { ini: 'sh', fin: 'ui', tone: 3 }, ini: ['s', 'sh', 'x'], fin: ['uo', 'ui', 'ei'], tone: [2, 3, 4] },
       },
       {
         k: 'chart',

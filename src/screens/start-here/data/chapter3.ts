@@ -7,13 +7,24 @@ export const CHAPTER_3: StartHereLesson[] = [
     id: 11, chapter: 3, title: 'I, you, he, she', glyph: '我',
     steps: [
       {
-        k: 'show', figure: 'word', cards: [{ word: 'wo' }, { word: 'ni' }, { word: 'ta' }, { word: 'ta_f' }, { word: 'ni_f' }],
+        k: 'show', figure: 'word', cards: [{ word: 'wo' }, { word: 'ni' }, { word: 'ta' }, { word: 'ta_f' }],
         beats: [
           { say: 'This is _I_. It is also _me_.', on: 0 },
           { say: 'And this is _you_.', on: 1 },
           { say: '_He_ and _she_ sound the same.', on: 2 },
-          { say: 'To a woman, you can also write 妳. The same sound.', on: 4 },
         ],
+      },
+      {
+        k: 'round', ask: 'Who is it?', columns: 2,
+        items: [
+          { word: 'wo', answer: 1, choices: [{ label: 'You' }, { label: 'I' }] },
+          { word: 'ta', answer: 0, choices: [{ label: 'He' }, { label: 'You' }] },
+          { word: 'ni', answer: 1, choices: [{ label: 'I' }, { label: 'You' }] },
+        ],
+      },
+      {
+        k: 'show', figure: 'word', cards: [{ word: 'ni' }, { word: 'ni_f' }],
+        beats: [{ say: 'To a woman, you can also write 妳. The same sound.', on: 1 }],
       },
       {
         k: 'show', figure: 'word', cards: [{ word: 'women' }, { word: 'nimen' }, { word: 'tamen' }],
@@ -25,9 +36,7 @@ export const CHAPTER_3: StartHereLesson[] = [
       {
         k: 'round', ask: 'Who is it?', columns: 2,
         items: [
-          { word: 'wo', answer: 1, choices: [{ label: 'You' }, { label: 'I' }] },
           { word: 'women', answer: 0, choices: [{ label: 'We' }, { label: 'They' }] },
-          { word: 'ni', answer: 1, choices: [{ label: 'I' }, { label: 'You' }] },
           { word: 'tamen', answer: 0, choices: [{ label: 'They' }, { label: 'He' }] },
           { word: 'nimen', answer: 1, choices: [{ label: 'We' }, { label: 'You (plural)' }] },
         ],
@@ -60,6 +69,10 @@ export const CHAPTER_3: StartHereLesson[] = [
         beats: [{ say: 'Your _teacher_.', on: 0 }, { say: 'And you, the _student_.', on: 1 }],
       },
       {
+        k: 'build', say: 'Build your first sentence. There is no word for “a”.', meaning: 'I am a student.',
+        play: { file: 'grammar-studio/v1/fd20dc2ff147.mp3', start: 0, end: 1.7 }, sentence: { words: ['wo', 'shi', 'xuesheng'], extra: ['laoshi', 'ta'] },
+      },
+      {
         k: 'show', figure: 'word', cards: [{ word: 'xiansheng' }, { word: 'xiaojie' }, { word: 'taitai' }],
         beats: [
           { say: 'In Chinese, the _family name_ comes first.', on: 0, hear: 'none' },
@@ -78,10 +91,6 @@ export const CHAPTER_3: StartHereLesson[] = [
         ],
       },
       { k: 'read', say: 'Say it out loud, then check.', words: ['laoshi', 'xuesheng', 'xiansheng', 'xiaojie'] },
-      {
-        k: 'build', say: 'Build your first sentence. There is no word for “a”.', meaning: 'I am a student.',
-        play: { file: 'grammar-studio/v1/fd20dc2ff147.mp3', start: 0, end: 1.7 }, sentence: { words: ['wo', 'shi', 'xuesheng'], extra: ['laoshi', 'ta'] },
-      },
       {
         k: 'show', figure: 'word', cards: [{ word: 'shei' }, { word: 'xin' }, { word: 'tongxue' }],
         beats: [

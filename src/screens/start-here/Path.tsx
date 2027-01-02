@@ -29,7 +29,7 @@ export function Path({ completed, passed, onOpenLesson, onOpenCheck, onGoToLesso
   return (
     <>
       <ScreenHeader variant="window" onBack={onClose} title="Start here" social={false}
-        rightAction={<ActionButton variant="quiet" size="sm" className="normal-case tracking-normal" onClick={() => openSheet('chart')}>Pinyin chart</ActionButton>} />
+        rightAction={<ActionButton variant="secondary" size="sm" className="normal-case tracking-normal !text-sm" onClick={() => openSheet('chart')}>Pinyin chart</ActionButton>} />
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex w-full max-w-xl flex-col gap-8 px-4 pb-6 pt-2 min-[1400px]:grid min-[1400px]:max-w-6xl min-[1400px]:grid-cols-3 min-[1400px]:gap-x-8 min-[1400px]:px-10">
           {START_HERE_CHAPTERS.map((chapter) => (
@@ -63,7 +63,7 @@ export function Path({ completed, passed, onOpenLesson, onOpenCheck, onGoToLesso
         <ActionButton variant="primary" size="lg" fullWidth onClick={() => { if (next) onOpenLesson(next.id); else if (passed) onGoToLesson1(); else onOpenCheck(); }}>
           {next ? (done.size > 0 ? 'Continue' : 'Start') : passed ? 'Go to Lesson 1' : 'Ready check'}
         </ActionButton>
-        {!passed && next && <ActionButton variant="quiet" size="sm" className="normal-case tracking-normal" onClick={() => openSheet('skip')}>I know this already</ActionButton>}
+        {!passed && next && <ActionButton variant="quiet" size="md" className="normal-case tracking-normal !text-base" onClick={() => openSheet('skip')}>I know this already</ActionButton>}
       </div>
 
       <Drawer isOpen={sheet === 'skip'} onClose={() => openSheet(null)} mdPlacement="side" phoneSheet title="Already know pinyin and tones?">

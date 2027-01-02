@@ -100,7 +100,7 @@ export function ShowStep({ step, autoPlay, onBeat, onDone }: ShowStepProps) {
       teacher={<Teacher text={beat.say} look={beat.look} />}
       stage={(
         <Stage
-          bleed={step.k === 'chart' || (step.k === 'show' && step.figure === 'scene')}
+          bleed={step.k === 'chart' || isMouth || (step.k === 'show' && step.figure === 'scene')}
           onReplay={card && !(step.k === 'show' && step.figure === 'scene') ? () => sayCard(on) : undefined}
           status={clips.status}
           corner={isMouth && (

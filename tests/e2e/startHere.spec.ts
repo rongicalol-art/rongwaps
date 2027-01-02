@@ -15,7 +15,14 @@ test('a new learner finishes the first lesson of Start here, and it stays done',
   // Her line in the bubble; its highlighted word is an element of its own.
   const line = window.locator('p[aria-live]');
   const answer = (name: string) => window.getByRole('button', { name, exact: true });
-  for (let step = 0; step < 7; step += 1) await window.getByRole('button', { name: /^(Next|Continue)$/ }).click();
+  const goOn = async (lines: number) => { for (let at = 0; at < lines; at += 1) await window.getByRole('button', { name: /^(Next|Continue)$/ }).click(); };
+  await goOn(3);
+  await answer('nǐ hǎo').click();
+  await expect(line).toContainText('How many beats');
+  await answer('3').click();
+  await expect(window.getByRole('button', { name: '3', exact: true })).toBeEnabled();
+  await answer('1').click();
+  await goOn(3);
   // Build hǎo: a wrong piece first, then the right ones.
   await answer('n').click();
   for (const piece of ['h', 'ao', 'Tone 3']) await answer(piece).click();

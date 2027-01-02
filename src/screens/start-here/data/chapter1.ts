@@ -33,17 +33,24 @@ export const CHAPTER_1: StartHereLesson[] = [
         ],
       },
       {
+        k: 'round', ask: 'How many beats do you hear?', columns: 3, choices: [{ label: '1' }, { label: '2' }, { label: '3' }],
+        items: [
+          { word: 'nihao', show: 'meaning', ask: 'Which one is _pinyin_?', choices: [{ hanzi: '你好' }, { label: 'nǐ hǎo' }], answer: 1, because: 'Pinyin is the sound, in letters.' },
+          { word: 'bukeqi', answer: 2, because: 'Three characters, so three beats.' },
+          { word: 'cha', answer: 0, because: 'One character, so one beat.' },
+        ],
+      },
+      {
         k: 'show', figure: 'word',
         cards: [{ word: 'ni', pieces: { ini: 'n', fin: 'i', tone: 3 } }],
         beats: [
-          { say: 'Take the first beat. It has three pieces.', look: 'pieces' },
-          { say: 'How it starts: the _initial_.', look: 'ini', hear: 'none' },
+          { say: 'A beat has three pieces. How it starts: the _initial_.', look: 'ini' },
           { say: 'The rest of it: the _final_.', look: 'fin', hear: 'none' },
           { say: 'And how your voice moves: the _tone_.', look: 'tone' },
         ],
       },
       {
-        k: 'build', say: 'Now build the second beat. It has the same tone mark.', word: 'hao',
+        k: 'build', say: 'Now build the other beat. It has the same tone mark.', word: 'hao',
         syllable: { pieces: { ini: 'h', fin: 'ao', tone: 3 }, ini: ['n', 'h', 'l'], fin: ['ao', 'i', 'a'], tone: [1, 3] },
       },
       {
@@ -114,25 +121,37 @@ export const CHAPTER_1: StartHereLesson[] = [
         cards: [
           { word: 'xiexie', tunes: [4, 'light'], beats: [[280, 640], [740, 1010]] },
           { word: 'laoshi', tunes: ['low', 1], beats: [[140, 600], [690, 1080]] },
-          { word: 'nihao', tunes: [2, 'low'], beats: [[140, 480], [600, 1100]] },
-          { word: 'bukeqi', tunes: [2, 4, 4], beats: [[100, 430], [540, 800], [920, 1160]] },
         ],
         beats: [
           { say: 'Some beats are _light_: short, soft, and with no mark.', on: 0 },
           { say: 'In a longer word or a sentence, tone 3 just stays _low_.', on: 1 },
-          { say: 'Two tone 3s together? The first one _rises_.', on: 2 },
-          { say: 'The pinyin keeps both marks. Only your voice changes.', on: 2, hear: 'none' },
-          { say: '不 (bù) means “not”. Before tone 4 it _rises_ too: bú.', on: 3 },
         ],
       },
       {
         k: 'round', ask: 'Which tune do you hear?', columns: 3,
         items: [
           { word: 'dajia', answer: 0, tunes: [4, 1], choices: [{ tunes: [4, 1] }, { tunes: [1, 4] }, { tunes: [2, 1] }] },
-          { word: 'zhongguo', answer: 1, tunes: [1, 2], choices: [{ tunes: [4, 2] }, { tunes: [1, 2] }, { tunes: [2, 1] }] },
           { word: 'xiexie', answer: 2, tunes: [4, 'light'], choices: [{ tunes: [1, 'light'] }, { tunes: [4, 4] }, { tunes: [4, 'light'] }], because: 'The second beat is short and light.' },
-          { word: 'taiwan', answer: 0, tunes: [2, 1], choices: [{ tunes: [2, 1] }, { tunes: [4, 1] }, { tunes: [1, 2] }] },
           { word: 'zaoan', answer: 1, tunes: ['low', 1], choices: [{ tunes: [1, 'low'] }, { tunes: ['low', 1] }, { tunes: [2, 1] }], because: 'It starts low, then goes high.' },
+        ],
+      },
+      {
+        k: 'show', figure: 'tune',
+        cards: [
+          { word: 'nihao', tunes: [2, 'low'], beats: [[140, 480], [600, 1100]] },
+          { word: 'bukeqi', tunes: [2, 4, 4], beats: [[100, 430], [540, 800], [920, 1160]] },
+        ],
+        beats: [
+          { say: 'Two tone 3s together? The first one _rises_.', on: 0 },
+          { say: 'The pinyin keeps both marks. Only your voice changes.', on: 0, hear: 'none' },
+          { say: '不 (bù) means “not”. Before tone 4 it _rises_ too: bú.', on: 1 },
+        ],
+      },
+      {
+        k: 'round', ask: 'Which tune do you hear?', columns: 3,
+        items: [
+          { word: 'zhongguo', answer: 1, tunes: [1, 2], choices: [{ tunes: [4, 2] }, { tunes: [1, 2] }, { tunes: [2, 1] }] },
+          { word: 'taiwan', answer: 0, tunes: [2, 1], choices: [{ tunes: [2, 1] }, { tunes: [4, 1] }, { tunes: [1, 2] }] },
           { word: 'shuiguo', answer: 2, tunes: [2, 'low'], choices: [{ tunes: [4, 'low'] }, { tunes: [1, 1] }, { tunes: [2, 'low'] }], because: 'Two tone 3s: the first one rises.' },
         ],
       },
@@ -155,11 +174,25 @@ export const CHAPTER_1: StartHereLesson[] = [
         beats: [{ say: 'At the side, 人 becomes 亻. A clue: this is about _people_.', on: 0 }],
       },
       {
+        k: 'round', ask: 'Which one has this part?', show: 'hanzi', columns: 3,
+        items: [
+          { word: 'ren', answer: 1, choices: [{ hanzi: '馬' }, { hanzi: '他' }, { hanzi: '女' }], because: 'It is 人, squeezed to the side.' },
+          { hanzi: '們', pinyin: 'men', meaning: '(more than one)', play: 'men5', ask: 'Which part of 們 means “person”?', answer: 0, choices: [{ hanzi: '亻' }, { hanzi: '門' }, { hanzi: '女' }], because: 'It is 人, squeezed to the side.' },
+        ],
+      },
+      {
         k: 'show', figure: 'character',
         cards: [{ word: 'nv' }, { word: 'ta_f', part: [0, 3] }, { hanzi: '媽', pinyin: 'mā', meaning: 'mom', play: 'ma1', part: [0, 3] }],
         beats: [
           { say: 'This one means _woman_.', on: 0 },
           { say: '他 and 她 sound the same. The _part_ says: he, or she.', on: 1 },
+        ],
+      },
+      {
+        k: 'round', ask: 'Which one has this part?', show: 'hanzi', columns: 3,
+        items: [
+          { word: 'nv', answer: 2, choices: [{ hanzi: '們' }, { hanzi: '他' }, { hanzi: '媽' }], because: 'The woman part is on its left.' },
+          { word: 'ta_f', show: 'meaning', ask: 'Which one is “she”?', answer: 1, choices: [{ hanzi: '他' }, { hanzi: '她' }, { hanzi: '你' }], because: 'The woman part is on its left.' },
         ],
       },
       {
@@ -174,8 +207,7 @@ export const CHAPTER_1: StartHereLesson[] = [
       {
         k: 'round', ask: 'Look inside.', show: 'hanzi', columns: 3,
         items: [
-          { word: 'ta_f', show: 'meaning', ask: 'Which one is “she”?', answer: 1, choices: [{ hanzi: '他' }, { hanzi: '她' }, { hanzi: '你' }], because: 'The woman part is on its left.' },
-          { hanzi: '們', pinyin: 'men', meaning: '(more than one)', play: 'men5', ask: 'Which part of 們 means “person”?', answer: 0, choices: [{ hanzi: '亻' }, { hanzi: '門' }, { hanzi: '女' }], because: 'It is 人, squeezed to the side.' },
+          { hanzi: '媽', pinyin: 'mā', meaning: 'mom', play: 'ma1', ask: 'Which part of 媽 means “woman”?', answer: 0, choices: [{ hanzi: '女' }, { hanzi: '馬' }, { hanzi: '口' }], because: 'The woman part is on its left.' },
           { word: 'ma', ask: 'Which part tells you how 嗎 sounds?', answer: 2, choices: [{ hanzi: '口' }, { hanzi: '人' }, { hanzi: '馬' }], because: '馬 is mǎ, and 嗎 is ma.' },
         ],
       },

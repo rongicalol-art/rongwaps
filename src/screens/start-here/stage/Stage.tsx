@@ -11,7 +11,7 @@ interface StageProps {
   corner?: ReactNode;
   /** The other things of this step, one tap away. */
   keys?: ReactNode;
-  /** The picture or the chart goes to the edges. */
+  /** The picture, the mouth or the chart goes to the edges. */
   bleed?: boolean;
   /** The answer was right, or the word is built. */
   isRight?: boolean;
