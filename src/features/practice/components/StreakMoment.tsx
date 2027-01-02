@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { ActionButton, AppIcon } from '../../../lib/widgets';
+import { weekdayLetters } from '../../../utils/interfaceText';
 import { FIRE, FIRE_DROP, LOW_BURN, SETTLED_FIRE, firePaths, fireTip, track, type FireTracks } from '../streakFire';
 
 const SPRING = 'cubic-bezier(.34,1.56,.64,1)';
 const RISE = 'cubic-bezier(.16,1,.3,1)';
 const BLOCK = 'cubic-bezier(.2,.8,.2,1)';
-const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const POP: Keyframe[] = [{ opacity: 0, transform: 'translateY(14px) scale(.7)' }, { opacity: 1, transform: 'none' }];
 const PRESS: Keyframe[] = [{ transform: 'none' }, { transform: 'translateY(3px)' }, { transform: 'none' }];
@@ -361,7 +361,7 @@ export function StreakMoment({ streak, week, rests, todayIndex, onContinue, remi
           className="relative grid w-full grid-cols-7 items-center gap-1.5 overflow-hidden rounded-control border-2 border-ui-divider bg-ui-surface p-2.5"
           style={{ minHeight: 'calc(var(--bb) * .4)' }}
         >
-          {DAYS.map((letter, i) => {
+          {weekdayLetters().map((letter, i) => {
             const isToday = i === todayIndex;
             const studied = Boolean(week[i]) || isToday;
             const rested = !studied && Boolean(rests?.[i]);

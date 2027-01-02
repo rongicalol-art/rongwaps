@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ActionButton } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
+import { interfaceLocale } from '../../../utils/interfaceText';
 import { USERNAME_CHANGE_DAYS } from '../../../../shared/username';
 
 const WEEK_MS = USERNAME_CHANGE_DAYS * 24 * 3_600_000;
@@ -36,7 +37,7 @@ export function UsernameSetting() {
           <span className="mt-1 block truncate text-[13px] font-bold text-ui-muted-strong">@{mine.name}</span>
         </span>
         {waiting
-          ? <span className="shrink-0 text-right text-[13px] font-bold text-ui-muted">Change on {new Date(nextChange).toLocaleDateString('en', { month: 'short', day: 'numeric' })}</span>
+          ? <span className="shrink-0 text-right text-[13px] font-bold text-ui-muted">Change on {new Date(nextChange).toLocaleDateString(interfaceLocale(), { month: 'short', day: 'numeric' })}</span>
           : <ActionButton size="sm" variant="secondary" className="normal-case tracking-normal" onClick={() => { setDraft(mine.name); setProblem(null); }}>Change</ActionButton>}
       </div>
     );

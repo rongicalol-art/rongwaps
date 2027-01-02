@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LayoutGroup } from 'motion/react';
-import { ContextualChineseText } from '../../../lib/widgets';
+import { ContextualChineseText, useReadingText } from '../../../lib/widgets';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
 import type { PracticeLine, SlotBuildItem } from '../../../types/models';
 import { checkSlotBuild, practiceSlots, slotBuildResult } from '../../../utils/grammar/grammarPracticeCheck';
@@ -168,7 +168,8 @@ export function SlotBuildExercise({
     ? -1
     : item.lines.findIndex((line) => line.segments.some((segment) => segment.type === 'text' && segment.traditional.includes(glossed)));
   const glossLine = glossIndex >= 0 ? glossIndex : item.lines.findLastIndex((line) => !line.me);
-  const gloss = item.glossary?.map((entry) => `${textIn(entry, script)} ${entry.pinyin} · ${entry.english}`) ?? [];
+  const readingText = useReadingText();
+  const gloss = item.glossary?.map((entry) => `${textIn(entry, script)} ${readingText(entry.pinyin)} · ${entry.english}`) ?? [];
 
   const sceneNode = item.scene ? (
     <PracticeScene

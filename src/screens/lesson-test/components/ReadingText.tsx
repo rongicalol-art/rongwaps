@@ -5,6 +5,7 @@ import { ChineseText } from './ChineseText';
 import type { Script } from './ChoiceList';
 import { testRubyItems } from '../testPinyin';
 import { PinyinText, RubyRun } from './PinyinText';
+import { Reading } from '../../../lib/widgets';
 
 const text = (value: Pick<TestText, 'traditional' | 'simplified'> | undefined, script: Script) => (value ? value[script] ?? value.traditional : '');
 
@@ -28,7 +29,7 @@ function splitLine({ head, rest, line, pinyin }: { head: string; rest: string; l
       {/* min-w-0: Safari sizes a run of looked-up words as one unbreakable piece, so the value wouldn't wrap. */}
       {items ? <RubyRun items={items.slice(head.length + (line.startsWith(`${head}：`) ? 1 : 0))} /> : <ChineseText text={rest} />}
       {/* Pinyin that doesn't fit the characters (numbers spelled out) reads on its own line. */}
-      {pinyin && !items && <span className="block font-sans text-[15px] font-bold leading-snug text-ui-muted-strong">{pinyin}</span>}
+      {pinyin && !items && <span className="block font-sans text-[15px] font-bold leading-snug text-ui-muted-strong"><Reading pinyin={pinyin} /></span>}
     </span>,
   ] as const;
 }

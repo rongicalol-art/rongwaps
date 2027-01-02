@@ -3,6 +3,7 @@ import { useReducedMotion } from 'motion/react';
 import type { LottieRefCurrentProps } from 'lottie-react';
 import { ActionButton, AppIcon, LottiePlayer, PlayfulNavIcon, type AppIconName } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
+import { say } from '../../../utils/interfaceText';
 import { localDay, streakMomentDue } from '../../../utils/srs/profileStats';
 import { studyTimes } from '../../../utils/srs/studyDays';
 import type { Flashcard } from '../../../data/flashcards';
@@ -46,8 +47,8 @@ export interface SessionStats {
 export interface SessionCompleteProps {
   headline?: string;
   words: string[];
-  /** The accuracy tile's value: quiz result, or first-try result when no quiz ran. */
-  pct: number;
+  /** The accuracy tile's value: quiz result, or first-try result when no quiz ran. Null (unknown) leaves the tile out. */
+  pct: number | null;
   pctLabel: 'Quiz' | 'First try';
   seconds: number;
   onContinue: () => void;
@@ -101,12 +102,12 @@ export function StatTile({ label, icon, shown, format, frameClass, inkClass, bod
 /** Shared session end screen with a clear Continue action and optional review/restart choices. */
 export function SessionComplete({ headline: customHeadline, words, pct, pctLabel, seconds, onContinue, onReviewMissed, missedCards = [], hardOnly = false, listZIndexClassName, onStudyAllAgain, celebrateStreak = false, nextStep = null, onChallenge }: SessionCompleteProps) {
   const reduceMotion = Boolean(useReducedMotion());
-  const isPerfect = pct >= 100;
+  const isPerfect = pct !== null && pct >= 100;
   const total = words.length;
   const chips = words.slice(0, MAX_CHIPS);
-  const headline = customHeadline ? [customHeadline] : isPerfect ? ['Perfect', 'session!'] : ['Session', 'complete!'];
+  const headline = customHeadline ? [customHeadline] : say(isPerfect ? 'Perfect session!' : 'Session complete!').split(' ');
   const [wordsShown, setWordsShown] = useState(reduceMotion ? total : 0);
-  const [pctShown, setPctShown] = useState(reduceMotion ? pct : 0);
+  const [pctShown, setPctShown] = useState(reduceMotion ? pct ?? 0 : 0);
   const [secondsShown, setSecondsShown] = useState(reduceMotion ? seconds : 0);
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -281,8 +282,9 @@ export function SessionComplete({ headline: customHeadline, words, pct, pctLabel
       };
       frames.add(requestAnimationFrame(step));
     });
-    countUp(pct, landed(1), setPctShown, tiles[1]);
-    countUp(seconds, landed(2), setSecondsShown, tiles[2]);
+    if (pct !== null) countUp(pct, landed(1), setPctShown, tiles[1]);
+    const last = tiles.length - 1;
+    countUp(seconds, landed(last), setSecondsShown, tiles[last]);
 
     // One shine across the tiles once everything has landed, then Continue.
     const settled = Math.max(AT.button, pourEnd + 120, landed(2) + 700 + 120);
@@ -303,7 +305,7 @@ export function SessionComplete({ headline: customHeadline, words, pct, pctLabel
       frames.forEach(cancelAnimationFrame);
       anims.forEach((a) => a.finish());
       setWordsShown(total);
-      setPctShown(pct);
+      setPctShown(pct ?? 0);
       setSecondsShown(seconds);
       birdRef.current?.goToAndStop(BIRD_LAST_FRAME, true);
     };
@@ -376,15 +378,15 @@ export function SessionComplete({ headline: customHeadline, words, pct, pctLabel
         {headline.map((word) => <span key={word} className="inline-block max-w-full">{word}</span>)}
       </h1>
 
-      <div ref={tilesRef} className="relative z-10 mt-7 grid w-full max-w-[360px] grid-cols-3 gap-3 md:mt-8 md:max-w-[440px] md:gap-4">
+      <div ref={tilesRef} className="relative z-10 mt-7 grid w-full max-w-[360px] auto-cols-fr grid-flow-col gap-3 md:mt-8 md:max-w-[440px] md:gap-4">
         <StatTile
           label="Words" icon="cards" shown={wordsShown} format={String} bodyRef={wordsBodyRef}
           frameClass="border-brand-primary-edge bg-brand-primary" inkClass="text-brand-primary-text"
         />
-        <StatTile
+        {pct !== null && <StatTile
           label={pctLabel} icon="target" shown={pctShown} format={(v) => `${v}%`}
           frameClass="border-feedback-success-edge bg-feedback-success" inkClass="text-feedback-success-text"
-        />
+        />}
         <StatTile
           label="Time" icon="clock" shown={secondsShown} format={formatTime}
           frameClass="border-palette-purple-edge bg-palette-purple" inkClass="text-palette-purple-text"

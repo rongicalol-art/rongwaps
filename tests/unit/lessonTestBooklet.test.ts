@@ -16,6 +16,11 @@ test('pinyin goes over each character when it matches them one to one', () => {
   assert.equal(items.at(-1)?.char, '？');
 });
 
+test('a Latin word in the line keeps its place and gets no pinyin of its own', () => {
+  const items = testRubyItems('他在KTV等朋友。', 'Tā zài KTV děng péngyou.');
+  assert.deepEqual(items?.map((item) => item.char + (item.pinyin ?? '')), ['他Tā', '在zài', 'KTV', '等děng', '朋péng', '友you', '。']);
+});
+
 test('pinyin that spells numbers out is not forced onto the characters', () => {
   assert.equal(testRubyItems('時間：12月每個星期三 18:30–20:30', "Shíjiān: Shí'èr yuè měi ge xīngqísān shíbā diǎn sānshí dào èrshí diǎn sānshí"), null);
 });

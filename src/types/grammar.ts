@@ -1,5 +1,4 @@
-import type { SentenceAudio } from './grammarPractice';
-import type { GrammarPractice } from './grammarPractice';
+import type { GrammarMistake, GrammarPractice, SentenceAudio } from './grammarPractice';
 
 export interface GrammarLessonText {
   traditional: string;
@@ -272,7 +271,9 @@ export interface InteractiveGrammarPage {
   exerciseType?: 'fillBlank' | 'unscramble';
   unscrambleExercise?: GrammarUnscrambleExercise;
   questions: GrammarExerciseQuestion[];
-  /** Book exercise shown after the page (merged from content/grammar-practice). */
+  /** A mistake learners often make with this point (content/grammar-extras/, merged at export). */
+  mistake?: GrammarMistake;
+  /** Book exercise shown after the page (merged from content/grammar-practice, then the point's own items from content/grammar-extras). */
   practice?: GrammarPractice;
 }
 

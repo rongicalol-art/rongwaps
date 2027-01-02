@@ -103,7 +103,7 @@ function LessonItemBase({
       )}
     >
       {isSelected && isNextSelected && (
-        <span aria-hidden className="absolute bottom-0 left-6 right-16 h-0.5 bg-brand-primary-edge" />
+        <span aria-hidden className="absolute inset-x-3.5 bottom-0 h-0.5 bg-brand-primary-soft-edge" />
       )}
       <button
         type="button"
@@ -114,7 +114,10 @@ function LessonItemBase({
         aria-haspopup={actions.length > 0 && !isLocked ? 'menu' : undefined}
         aria-label={`${englishTitle === lesson.label ? englishTitle : `${lesson.label}: ${englishTitle}`}${isLocked ? ' (locked)' : isDone ? ' (done)' : ''}`}
         style={{ WebkitTouchCallout: 'none', touchAction: 'manipulation' }}
-        className="group flex w-full min-w-0 select-none items-center gap-3.5 p-3.5 text-left outline-none transition-colors hover:bg-ui-hover focus-ring aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent"
+        className={cn(
+          'group flex w-full min-w-0 select-none items-center gap-3.5 p-3.5 text-left outline-none transition-colors focus-ring aria-disabled:cursor-not-allowed aria-disabled:hover:bg-transparent',
+          isSelected ? 'hover:bg-brand-primary-wash' : 'hover:bg-ui-hover',
+        )}
       >
         <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-compact bg-ui-surface">
           <img

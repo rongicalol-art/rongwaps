@@ -1,14 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { Flashcard } from '../../../data/flashcards';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import { PracticeChoiceButton, type PracticeChoiceState } from '../../../features/practice';
-import { AppIcon } from '../../../lib/widgets';
+import { AppIcon, Reading, useReadingsInText } from '../../../lib/widgets';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
 import { useChineseLang } from '../../../hooks/useChineseLang';
 import { audioService } from '../../../services/audioService';
 import { useAppStore } from '../../../store/useAppStore';
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { cn } from '../../../utils/cn';
 
 interface PairMatchProps {
@@ -18,6 +17,8 @@ interface PairMatchProps {
   /** Right-column order. */
   meanings: Flashcard[];
   activeBook: (typeof SAMPLE_BOOKS)[number];
+  /** Pairs that have their answer already, from before the app was closed too. */
+  alreadyMatched?: readonly Flashcard[];
   /** A pair was matched; `firstTry` is false when either tile was in an earlier wrong pair. */
   onPair: (card: Flashcard, firstTry: boolean) => void;
   /** A wrong pair: these two words were mixed up. */
@@ -26,6 +27,7 @@ interface PairMatchProps {
 
 type Side = 'left' | 'right';
 const WRONG_FLASH_MS = 420;
+const NO_PAIRS: readonly Flashcard[] = [];
 const NO_NUMBER_OPTIONS: readonly number[] = [];
 const ignoreNumberSelection = () => {};
 
@@ -47,7 +49,7 @@ const SoundFace: React.FC<{ card: Flashcard; playing: boolean; matched: boolean 
     return (
       <span className="flex items-center justify-center gap-2.5">
         <span lang={chineseLang} className="font-chinese text-2xl font-bold text-ui-ink-strong sm:text-3xl">{card.front}</span>
-        {card.pinyin && <span className="text-sm font-extrabold text-ui-muted-strong">{numberToToneMarks(card.pinyin)}</span>}
+        {card.pinyin && <span className="text-sm font-extrabold text-ui-muted-strong"><Reading pinyin={card.pinyin} /></span>}
       </span>
     );
   }
@@ -69,13 +71,15 @@ const SoundFace: React.FC<{ card: Flashcard; playing: boolean; matched: boolean 
   );
 };
 
-export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, activeBook, onPair, onMismatch }) => {
+export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, activeBook, alreadyMatched = NO_PAIRS, onPair, onMismatch }) => {
   const chineseLang = useChineseLang();
   const reduceMotion = useReducedMotion();
   const rate = useAppStore((state) => state.pronunciationRate);
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
+  const readingsInText = useReadingsInText();
   const [picked, setPicked] = useState<{ side: Side; id: string } | null>(null);
-  const [matched, setMatched] = useState<ReadonlySet<string>>(new Set());
+  const [matchedHere, setMatched] = useState<ReadonlySet<string>>(() => new Set(alreadyMatched.map((card) => card.id)));
+  const matched = useMemo(() => new Set([...matchedHere, ...alreadyMatched.map((card) => card.id)]), [alreadyMatched, matchedHere]);
   const [flash, setFlash] = useState<{ left: string; right: string } | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const activeAudio = useRef<{ id: string; request: number } | null>(null);
@@ -132,11 +136,11 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
   useNumberKeySelection({
     items: NO_NUMBER_OPTIONS,
     onSelect: ignoreNumberSelection,
-    disabled: Boolean(flash) || matched.size === cards.length,
+    disabled: Boolean(flash) || cards.every(({ id }) => matched.has(id)),
     onDebugAnswer: () => {
       setPicked(null);
       setMatched(new Set(cards.map((card) => card.id)));
-      for (const card of cards) onPair(card, !touched.current.has(card.id));
+      for (const card of cards.filter(({ id }) => !matched.has(id))) onPair(card, !touched.current.has(card.id));
     },
   });
 
@@ -161,7 +165,7 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
               aria-pressed={matched.has(card.id) ? undefined : picked?.side === 'left' && picked.id === card.id}
               selectedClassName={selected}
               selectedEdgeColor={activeBook.accentHex}
-              className="min-h-20"
+              className="min-h-17 tall:min-h-20"
             >
               {variant === 'sound'
                 ? <SoundFace card={card} playing={playingId === card.id} matched={matched.has(card.id)} />
@@ -176,10 +180,10 @@ export const PairMatch: React.FC<PairMatchProps> = ({ variant, cards, meanings, 
                 onClick={() => tap('right', meaning)}
                 selectedClassName={selected}
                 selectedEdgeColor={activeBook.accentHex}
-                className="min-h-20"
+                className="min-h-17 tall:min-h-20"
               >
-                <span className="text-base leading-snug sm:text-lg">
-                  {(simpleDefinitions && meaning.simple) ? meaning.simple : meaning.back}
+                <span translate="no" className="text-base leading-snug sm:text-lg">
+                  {readingsInText((simpleDefinitions && meaning.simple) ? meaning.simple : meaning.back)}
                 </span>
               </PracticeChoiceButton>
             )}

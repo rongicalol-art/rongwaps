@@ -1,0 +1,2036 @@
+{
+  "B2L14-G01-P316": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "他的",
+          "pinyin": "tā de"
+        },
+        {
+          "traditional": "名字",
+          "pinyin": "míngzi"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不能想起來",
+          "simplified": "不能想起来",
+          "pinyin": "bùnéngxiǎngqǐlái"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "他的",
+          "pinyin": "tā de"
+        },
+        {
+          "traditional": "名字",
+          "pinyin": "míngzi"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "想不起來",
+          "simplified": "想不起来",
+          "pinyin": "xiǎng bù qǐlái"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 4,
+      "rightAt": 4,
+      "english": "I can't remember his name.",
+      "why": "“Can't” goes inside the verb: 想不起來, not 不能 in front."
+    },
+    "items": [
+      {
+        "id": "b2l14g1-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "考試的時候",
+            "simplified": "考试的时候",
+            "pinyin": "kǎoshì de shíhòu"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "那個字",
+            "simplified": "那个字",
+            "pinyin": "nàge zì"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "想",
+            "pinyin": "xiǎng"
+          },
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "起來",
+            "simplified": "起来",
+            "pinyin": "qǐlái"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "考試的時候",
+            "simplified": "考试的时候",
+            "pinyin": "kǎoshì de shíhòu"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "那個字",
+            "simplified": "那个字",
+            "pinyin": "nàge zì"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "想",
+            "pinyin": "xiǎng"
+          },
+          {
+            "traditional": "起來",
+            "simplified": "起来",
+            "pinyin": "qǐlái"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 4,
+        "hint": "“Didn't” comes before the verb. Only “can't” goes inside it.",
+        "result": {
+          "traditional": "考試的時候，那個字我沒想起來。",
+          "simplified": "考试的时候，那个字我没想起来。",
+          "pinyin": "Kǎoshì de shíhòu, nàge zì wǒ méi xiǎng qǐlái.",
+          "english": "During the exam, that character didn't come back to me."
+        },
+        "successNote": "沒想起來: it didn't come back to me."
+      },
+      {
+        "id": "b2l14g1-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-14-1-1.mp3",
+            "start": 37.47,
+            "end": 41.15
+          },
+          "who": "以凡"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "我"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "想起來"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "了"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "，"
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "是不是"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "中國新年"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "？"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "想起來",
+            "simplified": "想起来",
+            "pinyin": "xiǎng qǐlái"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "是不是",
+            "pinyin": "shì bú shì"
+          },
+          {
+            "traditional": "中國新年",
+            "simplified": "中国新年",
+            "pinyin": "Zhōngguó xīnnián"
+          },
+          {
+            "traditional": "想出來",
+            "simplified": "想出来",
+            "pinyin": "xiǎngchūlái"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "想出來"
+            ],
+            "mark": [
+              "想出來"
+            ],
+            "note": "You hear xiǎng qǐlái, “remember”. 想出來 is “think up” something new."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "我想起來了，是不是中國新年？",
+          "simplified": "我想起来了，是不是中国新年？",
+          "pinyin": "Wǒ xiǎng qǐlái le, shì bú shì Zhōngguó xīnnián?",
+          "english": "I remember now! Is it the Chinese New Year?",
+          "audio": {
+            "voice": "book",
+            "file": "B2-14-1-1.mp3",
+            "start": 37.47,
+            "end": 41.15
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L14-G02-P317": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "從來",
+          "simplified": "从来",
+          "pinyin": "cónglái"
+        },
+        {
+          "traditional": "去過",
+          "simplified": "去过",
+          "pinyin": "qù guò"
+        },
+        {
+          "traditional": "阿里山",
+          "pinyin": "Ālǐ Shān"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "從來",
+          "simplified": "从来",
+          "pinyin": "cónglái"
+        },
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "pinyin": "méi"
+        },
+        {
+          "traditional": "去過",
+          "simplified": "去过",
+          "pinyin": "qù guò"
+        },
+        {
+          "traditional": "阿里山",
+          "pinyin": "Ālǐ Shān"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "rightAt": 2,
+      "english": "I've never been to Alishan.",
+      "why": "從來 alone is not “never”. Add 沒 before the verb."
+    },
+    "items": [
+      {
+        "id": "b2l14g2-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "從來",
+            "simplified": "从来",
+            "pinyin": "cónglái"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "吃過",
+            "simplified": "吃过",
+            "pinyin": "chī guò"
+          },
+          {
+            "traditional": "臭豆腐",
+            "pinyin": "chòudòufǔ"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "從來",
+            "simplified": "从来",
+            "pinyin": "cónglái"
+          },
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "吃過",
+            "simplified": "吃过",
+            "pinyin": "chī guò"
+          },
+          {
+            "traditional": "臭豆腐",
+            "pinyin": "chòudòufǔ"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 2,
+        "rightAt": 2,
+        "tiles": [
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "別",
+            "simplified": "别",
+            "pinyin": "bié"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "別"
+            ],
+            "mark": [
+              "別"
+            ],
+            "note": "別 tells someone not to do something. Here you talk about yourself."
+          },
+          {
+            "placed": [
+              "都"
+            ],
+            "mark": [
+              "都"
+            ],
+            "note": "都 is “always” or “all”. The sentence still needs a “not”."
+          }
+        ],
+        "hint": "With 過, you talk about what has or hasn't happened.",
+        "result": {
+          "traditional": "我從來沒吃過臭豆腐。",
+          "simplified": "我从来没吃过臭豆腐。",
+          "pinyin": "Wǒ cónglái méi chī guò chòudòufǔ.",
+          "english": "I've never eaten stinky tofu."
+        },
+        "successNote": "從來沒 + verb + 過: have never done it."
+      },
+      {
+        "id": "b2l14g2-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-14-1-1.mp3",
+            "start": 63.82,
+            "end": 65.8
+          },
+          "who": "以凡"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "從來"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "沒"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "聽過"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "……"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "從來",
+            "simplified": "从来",
+            "pinyin": "cónglái"
+          },
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "聽過",
+            "simplified": "听过",
+            "pinyin": "tīng guò"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "不"
+            ],
+            "mark": [
+              "不"
+            ],
+            "note": "You hear méi. With 過 it is always 沒, and 不 (bù) is for habits: 從來不聽."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "從來沒聽過……",
+          "simplified": "从来没听过……",
+          "pinyin": "Cónglái méi tīng guò…",
+          "english": "I've never heard about it…",
+          "audio": {
+            "voice": "book",
+            "file": "B2-14-1-1.mp3",
+            "start": 63.82,
+            "end": 65.8
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L14-G03-P317": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "超市",
+          "pinyin": "chāoshì"
+        },
+        {
+          "traditional": "賣",
+          "simplified": "卖",
+          "pinyin": "mài"
+        },
+        {
+          "traditional": "水果",
+          "pinyin": "shuǐguǒ"
+        },
+        {
+          "traditional": "、"
+        },
+        {
+          "traditional": "牛奶",
+          "pinyin": "niúnǎi"
+        },
+        {
+          "traditional": "和",
+          "pinyin": "hé"
+        },
+        {
+          "traditional": "等等",
+          "pinyin": "děngděng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "超市",
+          "pinyin": "chāoshì"
+        },
+        {
+          "traditional": "賣",
+          "simplified": "卖",
+          "pinyin": "mài"
+        },
+        {
+          "traditional": "水果",
+          "pinyin": "shuǐguǒ"
+        },
+        {
+          "traditional": "、"
+        },
+        {
+          "traditional": "牛奶",
+          "pinyin": "niúnǎi"
+        },
+        {
+          "traditional": "等等",
+          "pinyin": "děngděng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 5,
+      "english": "The supermarket sells fruit, milk, and so on.",
+      "why": "等等 already means “and so on”. Leave out 和."
+    },
+    "items": [
+      {
+        "id": "b2l14g3-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "昨天",
+            "pinyin": "zuótiān"
+          },
+          {
+            "traditional": "媽媽",
+            "simplified": "妈妈",
+            "pinyin": "māma"
+          },
+          {
+            "traditional": "買了",
+            "simplified": "买了",
+            "pinyin": "mǎi le"
+          },
+          {
+            "traditional": "等等",
+            "pinyin": "děngděng"
+          },
+          {
+            "traditional": "麵包",
+            "simplified": "面包",
+            "pinyin": "miànbāo"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "牛奶",
+            "pinyin": "niúnǎi"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "水果",
+            "pinyin": "shuǐguǒ"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "昨天",
+            "pinyin": "zuótiān"
+          },
+          {
+            "traditional": "媽媽",
+            "simplified": "妈妈",
+            "pinyin": "māma"
+          },
+          {
+            "traditional": "買了",
+            "simplified": "买了",
+            "pinyin": "mǎi le"
+          },
+          {
+            "traditional": "麵包",
+            "simplified": "面包",
+            "pinyin": "miànbāo"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "牛奶",
+            "pinyin": "niúnǎi"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "水果",
+            "pinyin": "shuǐguǒ"
+          },
+          {
+            "traditional": "等等",
+            "pinyin": "děngděng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 8,
+        "hint": "“And so on” comes after the last thing in the list.",
+        "result": {
+          "traditional": "昨天媽媽買了麵包、牛奶、水果等等。",
+          "simplified": "昨天妈妈买了面包、牛奶、水果等等。",
+          "pinyin": "Zuótiān māma mǎi le miànbāo, niúnǎi, shuǐguǒ děngděng.",
+          "english": "Yesterday Mom bought bread, milk, fruit, and so on."
+        },
+        "successNote": "等等 closes the list: there were more things like these."
+      },
+      {
+        "id": "b2l14g3-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-14-1-1.mp3",
+            "start": 125.74,
+            "end": 129.33
+          },
+          "who": "美心"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "蘿蔔糕"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "等等"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "，"
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "也是"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "過年會吃的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "食物"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "蘿蔔糕",
+            "simplified": "萝卜糕",
+            "pinyin": "luóbogāo"
+          },
+          {
+            "traditional": "等等",
+            "pinyin": "děngděng"
+          },
+          {
+            "traditional": "也是",
+            "pinyin": "yě shì"
+          },
+          {
+            "traditional": "過年會吃的",
+            "simplified": "过年会吃的",
+            "pinyin": "guònián huì chī de"
+          },
+          {
+            "traditional": "食物",
+            "pinyin": "shíwù"
+          },
+          {
+            "traditional": "等一下",
+            "pinyin": "děngyíxià"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "等一下"
+            ],
+            "mark": [
+              "等一下"
+            ],
+            "note": "You hear děngděng, “and so on”. 等一下 is “wait a moment”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "蘿蔔糕等等，也是過年會吃的食物。",
+          "simplified": "萝卜糕等等，也是过年会吃的食物。",
+          "pinyin": "Luóbogāo děngděng, yě shì guònián huì chī de shíwù.",
+          "english": "Radish cakes and so on are also foods people eat at the Chinese New Year.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-14-1-1.mp3",
+            "start": 125.74,
+            "end": 129.33
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L14-G04-P325": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "當",
+          "simplified": "当",
+          "pinyin": "dāng"
+        },
+        {
+          "traditional": "警察",
+          "pinyin": "jǐngchá"
+        },
+        {
+          "traditional": "一出現",
+          "simplified": "一出现",
+          "pinyin": "yì chūxiàn"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "小偷",
+          "pinyin": "xiǎotōu"
+        },
+        {
+          "traditional": "跑了",
+          "pinyin": "pǎo le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "當",
+          "simplified": "当",
+          "pinyin": "dāng"
+        },
+        {
+          "traditional": "警察",
+          "pinyin": "jǐngchá"
+        },
+        {
+          "traditional": "一出現",
+          "simplified": "一出现",
+          "pinyin": "yì chūxiàn"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "小偷",
+          "pinyin": "xiǎotōu"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "跑了",
+          "pinyin": "pǎo le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 4,
+      "rightAt": 5,
+      "english": "As soon as the police appeared, the thief ran away.",
+      "why": "就 comes after the subject: 小偷就跑了."
+    },
+    "items": [
+      {
+        "id": "b2l14g4-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "當",
+            "simplified": "当",
+            "pinyin": "dāng"
+          },
+          {
+            "traditional": "的時候",
+            "simplified": "的时候",
+            "pinyin": "de shíhòu"
+          },
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "生病",
+            "pinyin": "shēngbìng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "應該",
+            "simplified": "应该",
+            "pinyin": "yīnggāi"
+          },
+          {
+            "traditional": "多",
+            "pinyin": "duō"
+          },
+          {
+            "traditional": "休息",
+            "pinyin": "xiūxí"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "當",
+            "simplified": "当",
+            "pinyin": "dāng"
+          },
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "生病",
+            "pinyin": "shēngbìng"
+          },
+          {
+            "traditional": "的時候",
+            "simplified": "的时候",
+            "pinyin": "de shíhòu"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "應該",
+            "simplified": "应该",
+            "pinyin": "yīnggāi"
+          },
+          {
+            "traditional": "多",
+            "pinyin": "duō"
+          },
+          {
+            "traditional": "休息",
+            "pinyin": "xiūxí"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 1,
+        "rightAt": 3,
+        "hint": "First say the whole situation, then close it.",
+        "result": {
+          "traditional": "當你生病的時候，就應該多休息。",
+          "simplified": "当你生病的时候，就应该多休息。",
+          "pinyin": "Dāng nǐ shēngbìng de shíhòu, jiù yīnggāi duō xiūxí.",
+          "english": "When you're sick, you should get plenty of rest."
+        },
+        "successNote": "當 opens the situation and 的時候 closes it."
+      },
+      {
+        "id": "b2l14g4-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-14-2-2.mp3",
+            "start": 29.49,
+            "end": 33.55
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "當"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "寒假一到"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "，"
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "大家就"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "準備要"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "過年了"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "當",
+            "simplified": "当",
+            "pinyin": "dāng"
+          },
+          {
+            "traditional": "寒假一到",
+            "pinyin": "hánjià yí dào"
+          },
+          {
+            "traditional": "大家就",
+            "pinyin": "dàjiā jiù"
+          },
+          {
+            "traditional": "準備要",
+            "simplified": "准备要",
+            "pinyin": "zhǔnbèi yào"
+          },
+          {
+            "traditional": "過年了",
+            "simplified": "过年了",
+            "pinyin": "guònián le"
+          },
+          {
+            "traditional": "剛",
+            "simplified": "刚",
+            "pinyin": "gāng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "剛"
+            ],
+            "mark": [
+              "剛"
+            ],
+            "note": "You hear dāng, “when”. 剛 (gāng) is “just now”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "當寒假一到，大家就準備要過年了。",
+          "simplified": "当寒假一到，大家就准备要过年了。",
+          "pinyin": "Dāng hánjià yí dào, dàjiā jiù zhǔnbèi yào guònián le.",
+          "english": "When winter vacation arrives, everyone starts getting ready for the New Year.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-14-2-2.mp3",
+            "start": 29.49,
+            "end": 33.55
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L14-G05-P325": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我的",
+          "pinyin": "wǒ de"
+        },
+        {
+          "traditional": "手機",
+          "simplified": "手机",
+          "pinyin": "shǒujī"
+        },
+        {
+          "traditional": "讓",
+          "simplified": "让",
+          "pinyin": "ràng"
+        },
+        {
+          "traditional": "弄壞了",
+          "simplified": "弄坏了",
+          "pinyin": "nòng huài le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我的",
+          "pinyin": "wǒ de"
+        },
+        {
+          "traditional": "手機",
+          "simplified": "手机",
+          "pinyin": "shǒujī"
+        },
+        {
+          "traditional": "讓",
+          "simplified": "让",
+          "pinyin": "ràng"
+        },
+        {
+          "traditional": "弟弟",
+          "pinyin": "dìdi"
+        },
+        {
+          "traditional": "弄壞了",
+          "simplified": "弄坏了",
+          "pinyin": "nòng huài le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "rightAt": 3,
+      "english": "My phone was broken by my little brother.",
+      "why": "After 讓, always say who did it. With 被 you can leave that out."
+    },
+    "items": [
+      {
+        "id": "b2l14g5-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我的",
+            "pinyin": "wǒ de"
+          },
+          {
+            "traditional": "蛋糕",
+            "pinyin": "dàngāo"
+          },
+          {
+            "traditional": "讓",
+            "simplified": "让",
+            "pinyin": "ràng"
+          },
+          {
+            "traditional": "吃了",
+            "pinyin": "chī le"
+          },
+          {
+            "traditional": "哥哥",
+            "pinyin": "gēge"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我的",
+            "pinyin": "wǒ de"
+          },
+          {
+            "traditional": "蛋糕",
+            "pinyin": "dàngāo"
+          },
+          {
+            "traditional": "讓",
+            "simplified": "让",
+            "pinyin": "ràng"
+          },
+          {
+            "traditional": "哥哥",
+            "pinyin": "gēge"
+          },
+          {
+            "traditional": "吃了",
+            "pinyin": "chī le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 3,
+        "hint": "Whoever did it comes right after “by”.",
+        "result": {
+          "traditional": "我的蛋糕讓哥哥吃了。",
+          "simplified": "我的蛋糕让哥哥吃了。",
+          "pinyin": "Wǒ de dàngāo ràng gēge chī le.",
+          "english": "My cake was eaten by my older brother."
+        },
+        "successNote": "讓 + person + action: 讓哥哥吃了, eaten by my brother."
+      },
+      {
+        "id": "b2l14g5-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-14-2-1.mp3",
+            "start": 30.11,
+            "end": 32.38
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "讓"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "大家"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "非常"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "害怕"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "讓",
+            "simplified": "让",
+            "pinyin": "ràng"
+          },
+          {
+            "traditional": "大家",
+            "pinyin": "dàjiā"
+          },
+          {
+            "traditional": "非常",
+            "pinyin": "fēicháng"
+          },
+          {
+            "traditional": "害怕",
+            "pinyin": "hàipà"
+          },
+          {
+            "traditional": "害羞",
+            "pinyin": "hàixiū"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "害羞"
+            ],
+            "mark": [
+              "害羞"
+            ],
+            "note": "You hear hàipà, “afraid”. 害羞 (hàixiū) is “shy”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "讓大家非常害怕。",
+          "simplified": "让大家非常害怕。",
+          "pinyin": "Ràng dàjiā fēicháng hàipà.",
+          "english": "It made everyone very afraid.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-14-2-1.mp3",
+            "start": 30.11,
+            "end": 32.38
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L14-G06-P327": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "吃",
+          "pinyin": "chī"
+        },
+        {
+          "traditional": "什麼",
+          "simplified": "什么",
+          "pinyin": "shénme"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bù"
+        },
+        {
+          "traditional": "無所謂",
+          "simplified": "无所谓",
+          "pinyin": "wúsuǒwèi"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "吃",
+          "pinyin": "chī"
+        },
+        {
+          "traditional": "什麼",
+          "simplified": "什么",
+          "pinyin": "shénme"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "無所謂",
+          "simplified": "无所谓",
+          "pinyin": "wúsuǒwèi"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 4,
+      "english": "I don't mind what we eat.",
+      "why": "無所謂 already means “don't mind”. Leave out 不."
+    },
+    "items": [
+      {
+        "id": "b2l14g6-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "對我來說",
+            "simplified": "对我来说",
+            "pinyin": "duì wǒ lái shuō"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "看",
+            "pinyin": "kàn"
+          },
+          {
+            "traditional": "什麼",
+            "simplified": "什么",
+            "pinyin": "shénme"
+          },
+          {
+            "traditional": "電影",
+            "simplified": "电影",
+            "pinyin": "diànyǐng"
+          },
+          {
+            "traditional": "無所謂",
+            "simplified": "无所谓",
+            "pinyin": "wúsuǒwèi"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "對我來說",
+            "simplified": "对我来说",
+            "pinyin": "duì wǒ lái shuō"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "看",
+            "pinyin": "kàn"
+          },
+          {
+            "traditional": "什麼",
+            "simplified": "什么",
+            "pinyin": "shénme"
+          },
+          {
+            "traditional": "電影",
+            "simplified": "电影",
+            "pinyin": "diànyǐng"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "無所謂",
+            "simplified": "无所谓",
+            "pinyin": "wúsuǒwèi"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 2,
+        "rightAt": 5,
+        "hint": "Say the choice first. Then say that any of them is fine.",
+        "result": {
+          "traditional": "對我來說，看什麼電影都無所謂。",
+          "simplified": "对我来说，看什么电影都无所谓。",
+          "pinyin": "Duì wǒ lái shuō, kàn shénme diànyǐng dōu wúsuǒwèi.",
+          "english": "For me, it doesn't matter which movie we watch."
+        },
+        "successNote": "看什麼電影都無所謂: whichever movie, it doesn't matter."
+      },
+      {
+        "id": "b2l14g6-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-14-2-1.mp3",
+            "start": 59.54,
+            "end": 62.29
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "讓怪獸"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "給吃了"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "也"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "無所謂"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "讓怪獸",
+            "simplified": "让怪兽",
+            "pinyin": "ràng guàishòu"
+          },
+          {
+            "traditional": "給吃了",
+            "simplified": "给吃了",
+            "pinyin": "gěi chī le"
+          },
+          {
+            "traditional": "也",
+            "pinyin": "yě"
+          },
+          {
+            "traditional": "無所謂",
+            "simplified": "无所谓",
+            "pinyin": "wúsuǒwèi"
+          },
+          {
+            "traditional": "沒關係",
+            "simplified": "没关系",
+            "pinyin": "méiguānxì"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "沒關係"
+            ],
+            "mark": [
+              "沒關係"
+            ],
+            "note": "You hear wúsuǒwèi. 沒關係 (méiguānxi) means nearly the same, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "讓怪獸給吃了也無所謂。",
+          "simplified": "让怪兽给吃了也无所谓。",
+          "pinyin": "Ràng guàishòu gěi chī le yě wúsuǒwèi.",
+          "english": "It wouldn't matter even if the monster ate them.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-14-2-1.mp3",
+            "start": 59.54,
+            "end": 62.29
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L14-G07-P328": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "這些",
+          "simplified": "这些",
+          "pinyin": "zhèxiē"
+        },
+        {
+          "traditional": "小說",
+          "simplified": "小说",
+          "pinyin": "xiǎoshuō"
+        },
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "pinyin": "méi"
+        },
+        {
+          "traditional": "帶走",
+          "simplified": "带走",
+          "pinyin": "dài zǒu"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "這些",
+          "simplified": "这些",
+          "pinyin": "zhèxiē"
+        },
+        {
+          "traditional": "小說",
+          "simplified": "小说",
+          "pinyin": "xiǎoshuō"
+        },
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "pinyin": "méi"
+        },
+        {
+          "traditional": "帶走",
+          "simplified": "带走",
+          "pinyin": "dài zǒu"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 5,
+      "english": "He didn't take these novels with him.",
+      "why": "Say 帶走了 or 沒帶走. 沒 says it didn't happen, so 帶走 takes no 了."
+    },
+    "items": [
+      {
+        "id": "b2l14g7-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "媽媽",
+            "simplified": "妈妈",
+            "pinyin": "māma"
+          },
+          {
+            "traditional": "把",
+            "pinyin": "bǎ"
+          },
+          {
+            "traditional": "蟲子",
+            "simplified": "虫子",
+            "pinyin": "chóngzi"
+          },
+          {
+            "traditional": "走",
+            "pinyin": "zǒu"
+          },
+          {
+            "traditional": "趕",
+            "simplified": "赶",
+            "pinyin": "gǎn"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "媽媽",
+            "simplified": "妈妈",
+            "pinyin": "māma"
+          },
+          {
+            "traditional": "把",
+            "pinyin": "bǎ"
+          },
+          {
+            "traditional": "蟲子",
+            "simplified": "虫子",
+            "pinyin": "chóngzi"
+          },
+          {
+            "traditional": "趕",
+            "simplified": "赶",
+            "pinyin": "gǎn"
+          },
+          {
+            "traditional": "走",
+            "pinyin": "zǒu"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 4,
+        "hint": "First the action, then “away”.",
+        "result": {
+          "traditional": "媽媽把蟲子趕走了。",
+          "simplified": "妈妈把虫子赶走了。",
+          "pinyin": "Māma bǎ chóngzi gǎn zǒu le.",
+          "english": "Mom shooed the bug away."
+        },
+        "successNote": "Verb + 走: 趕走, shoo away."
+      },
+      {
+        "id": "b2l14g7-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-14-2-1.mp3",
+            "start": 105.5,
+            "end": 107.09
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "就"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "嚇得"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "跑走"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "了"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "嚇得",
+            "simplified": "吓得",
+            "pinyin": "xià de"
+          },
+          {
+            "traditional": "跑走",
+            "pinyin": "pǎo zǒu"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "搬走",
+            "pinyin": "bānzǒu"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "搬走"
+            ],
+            "mark": [
+              "搬走"
+            ],
+            "note": "You hear pǎo zǒu, “ran away”. 搬走 (bān zǒu) is “moved out”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "就嚇得跑走了。",
+          "simplified": "就吓得跑走了。",
+          "pinyin": "Jiù xià de pǎo zǒu le.",
+          "english": "It was so scared that it ran away.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-14-2-1.mp3",
+            "start": 105.5,
+            "end": 107.09
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L14-G08-P329": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "要不是",
+          "pinyin": "yàobúshì"
+        },
+        {
+          "traditional": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "pinyin": "méi"
+        },
+        {
+          "traditional": "幫我",
+          "simplified": "帮我",
+          "pinyin": "bāng wǒ"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "遲到了",
+          "simplified": "迟到了",
+          "pinyin": "chídào le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "要不是",
+          "pinyin": "yàobúshì"
+        },
+        {
+          "traditional": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "traditional": "幫我",
+          "simplified": "帮我",
+          "pinyin": "bāng wǒ"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "遲到了",
+          "simplified": "迟到了",
+          "pinyin": "chídào le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "english": "If you hadn't helped me, I would have been late.",
+      "why": "要不是 already has the “not”. After it, say what really happened."
+    },
+    "items": [
+      {
+        "id": "b2l14g8-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "要是",
+            "pinyin": "yàoshì"
+          },
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "告訴我",
+            "simplified": "告诉我",
+            "pinyin": "gàosu wǒ"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "忘了",
+            "pinyin": "wàngle"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "要不是",
+            "pinyin": "yàobúshì"
+          },
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "告訴我",
+            "simplified": "告诉我",
+            "pinyin": "gàosu wǒ"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "忘了",
+            "pinyin": "wàngle"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 0,
+        "rightAt": 0,
+        "tiles": [
+          {
+            "traditional": "要不是",
+            "pinyin": "yàobúshì"
+          },
+          {
+            "traditional": "因為",
+            "simplified": "因为",
+            "pinyin": "yīnwèi"
+          },
+          {
+            "traditional": "雖然",
+            "simplified": "虽然",
+            "pinyin": "suīrán"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "因為"
+            ],
+            "mark": [
+              "因為"
+            ],
+            "note": "因為 gives the reason for something real. You didn't forget."
+          },
+          {
+            "placed": [
+              "雖然"
+            ],
+            "mark": [
+              "雖然"
+            ],
+            "note": "雖然 is “although”. It doesn't say what would have happened."
+          }
+        ],
+        "hint": "You did tell me, so I didn't forget.",
+        "result": {
+          "traditional": "要不是你告訴我，我就忘了。",
+          "simplified": "要不是你告诉我，我就忘了。",
+          "pinyin": "Yàobúshì nǐ gàosu wǒ, wǒ jiù wàngle.",
+          "english": "If you hadn't told me, I would have forgotten."
+        },
+        "successNote": "要不是 + what really happened, then what would have happened without it."
+      }
+    ]
+  }
+}

@@ -5,6 +5,8 @@ import { checkStoryOrder } from '../../../utils/grammar/grammarPracticeSequence'
 import { PracticeChoiceButton, type PracticeChoiceState } from '../../practice';
 import { PracticePrompt } from '../components/PracticePrompt';
 import { textIn, type PracticeExerciseProps } from '../practiceTypes';
+import { ReadingUnder, ReadText } from '../../../lib/widgets';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 /**
  * Story order: short sentences in a column; tap them in the order they happen and each
@@ -14,6 +16,7 @@ import { textIn, type PracticeExerciseProps } from '../practiceTypes';
 export function StoryOrderExercise({
   item, script, status, retryKey, showPinyin, showTranslation, onReadyChange, checkRef, onResult,
 }: PracticeExerciseProps<StoryOrderItem>) {
+  const zh = useChineseLang();
   /** Step indexes in the order they were tapped. */
   const [chosen, setChosen] = useState<number[]>([]);
   const locked = status !== 'idle';
@@ -64,8 +67,8 @@ export function StoryOrderExercise({
                   {position === -1 ? '' : position + 1}
                 </span>
                 <span className="flex flex-col">
-                  <span className="font-chinese font-semibold text-xl leading-snug text-balance">{textIn(step, script)}</span>
-                  {showPinyin && <span className="text-xs font-extrabold text-ui-muted-strong">{step.pinyin}</span>}
+                  <span lang={zh} className="font-chinese font-semibold text-xl leading-snug text-balance"><ReadText text={textIn(step, script)} pinyin={step.pinyin} show={showPinyin} /></span>
+                  <ReadingUnder text={textIn(step, script)} pinyin={step.pinyin} show={showPinyin} className="text-xs font-extrabold text-ui-muted-strong" />
                   {showTranslation && <span className="text-xs font-extrabold text-ui-muted-strong">{step.english}</span>}
                 </span>
               </span>

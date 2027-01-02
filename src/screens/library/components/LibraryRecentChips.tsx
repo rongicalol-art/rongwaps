@@ -1,4 +1,4 @@
-import { SectionEyebrow } from '../../../lib/widgets';
+import { SectionEyebrow, Reading, useReadingsInText } from '../../../lib/widgets';
 
 export interface RecentItem {
   id: string;
@@ -15,6 +15,7 @@ interface LibraryRecentChipsProps {
 
 /** Recently added words as small pressable chips; an empty rail keeps the home layout from shifting when they arrive. */
 export function LibraryRecentChips({ items, onSelectWord }: LibraryRecentChipsProps) {
+  const readingsInText = useReadingsInText();
   if (items.length === 0) {
     return (
       <section aria-label="Recently added" className="min-w-0">
@@ -36,8 +37,8 @@ export function LibraryRecentChips({ items, onSelectWord }: LibraryRecentChipsPr
             className="flex items-baseline gap-2 rounded-control border-2 tactile border-ui-divider bg-ui-surface px-3 py-1.5 transition-transform focus-ring"
           >
             <span className="font-chinese text-2xl leading-none text-ui-ink-strong">{item.hanzi}</span>
-            <span className="max-w-[9rem] truncate text-[13px] font-extrabold text-ui-muted">
-              {(item.meaning || item.pinyin || '').split(';')[0]}
+            <span translate="no" className="max-w-[9rem] truncate text-[13px] font-extrabold text-ui-muted">
+              {item.meaning ? readingsInText(item.meaning.split(';')[0]) : <Reading pinyin={item.pinyin} />}
             </span>
           </button>
         ))}

@@ -36,7 +36,7 @@
       "partId": 1,
       "traditional": "她是新同學，叫友美。她很可愛。",
       "simplified": "她是新同学，叫友美。她很可爱。",
-      "pinyin": "Tā shì xīn tóngxué, jiào Yǒuměi. Tā hěn kěài.",
+      "pinyin": "Tā shì xīn tóngxué, jiào Yǒuměi. Tā hěn kě'ài.",
       "english": "She is our new classmate. Her name is Youmei. She is cute.",
       "printedPage": 34,
       "sourceOcrId": "B1L01-D01-L02",
@@ -137,7 +137,7 @@
         "voice": "book",
         "file": "B1-01-1-2.mp3",
         "start": 13.19,
-        "end": 15.29
+        "end": 15.66
       }
     },
     {
@@ -158,8 +158,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-1-2.mp3",
-        "start": 26.64,
-        "end": 28.28
+        "start": 26.63,
+        "end": 28.43
       }
     },
     {
@@ -180,8 +180,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-1-2.mp3",
-        "start": 34.46,
-        "end": 36.86
+        "start": 34.4,
+        "end": 36.95
       }
     },
     {
@@ -202,8 +202,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-1-2.mp3",
-        "start": 40.67,
-        "end": 45.15
+        "start": 40.62,
+        "end": 45.22
       }
     },
     {
@@ -215,7 +215,7 @@
       "lessonId": 1,
       "partId": 1,
       "traditional": "新同學很可愛。",
-      "pinyin": "Xīn tóngxué hěn kěài.",
+      "pinyin": "Xīn tóngxué hěn kě'ài.",
       "english": "The new classmate is lovely.",
       "printedPage": 36,
       "sourceOcrId": "B1L01-V08",
@@ -224,8 +224,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-1-2.mp3",
-        "start": 56.72,
-        "end": 59.48
+        "start": 56.62,
+        "end": 59.49
       }
     },
     {
@@ -246,8 +246,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-1-2.mp3",
-        "start": 76.91,
-        "end": 79.23
+        "start": 76.9,
+        "end": 79.29
       }
     },
     {
@@ -268,8 +268,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-1-2.mp3",
-        "start": 95.92,
-        "end": 100.27
+        "start": 95.91,
+        "end": 100.37
       }
     },
     {
@@ -290,8 +290,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-1-2.mp3",
-        "start": 118.06,
-        "end": 123.64
+        "start": 118.05,
+        "end": 123.74
       }
     },
     {
@@ -313,7 +313,7 @@
         "voice": "book",
         "file": "B1-01-1-2.mp3",
         "start": 130.37,
-        "end": 132.09
+        "end": 132.05
       }
     },
     {
@@ -473,7 +473,7 @@
         "voice": "book",
         "file": "B1-01-2-2.mp3",
         "start": 11.77,
-        "end": 16.01
+        "end": 16.05
       }
     },
     {
@@ -494,8 +494,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-2-2.mp3",
-        "start": 24.12,
-        "end": 27.52
+        "start": 24.08,
+        "end": 27.54
       }
     },
     {
@@ -516,8 +516,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-2-2.mp3",
-        "start": 38.39,
-        "end": 43.77
+        "start": 38.34,
+        "end": 43.81
       }
     },
     {
@@ -538,8 +538,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-2-2.mp3",
-        "start": 54.47,
-        "end": 58.62
+        "start": 54.42,
+        "end": 58.64
       }
     },
     {
@@ -560,8 +560,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-2-2.mp3",
-        "start": 64.69,
-        "end": 67.47
+        "start": 64.64,
+        "end": 67.48
       }
     },
     {
@@ -583,7 +583,7 @@
         "voice": "book",
         "file": "B1-01-3-2.mp3",
         "start": 8.53,
-        "end": 13.41
+        "end": 13.54
       }
     },
     {
@@ -604,8 +604,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-3-2.mp3",
-        "start": 24.62,
-        "end": 25.82
+        "start": 24.53,
+        "end": 26.26
       }
     },
     {
@@ -626,8 +626,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-3-2.mp3",
-        "start": 38.03,
-        "end": 40.33
+        "start": 37.97,
+        "end": 40.76
       }
     },
     {
@@ -648,8 +648,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-3-2.mp3",
-        "start": 54.36,
-        "end": 56.82
+        "start": 54.29,
+        "end": 57.22
       }
     },
     {
@@ -670,8 +670,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-01-3-2.mp3",
-        "start": 66.23,
-        "end": 69.83
+        "start": 66.13,
+        "end": 69.96
       }
     },
     {
@@ -830,8 +830,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-1-2.mp3",
-        "start": 18.93,
-        "end": 21.49
+        "start": 18.83,
+        "end": 21.52
       }
     },
     {
@@ -852,8 +852,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-1-2.mp3",
-        "start": 32.84,
-        "end": 35.8
+        "start": 32.8,
+        "end": 35.81
       }
     },
     {
@@ -874,8 +874,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-1-2.mp3",
-        "start": 64.3,
-        "end": 69.56
+        "start": 64.27,
+        "end": 69.87
       }
     },
     {
@@ -896,8 +896,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-1-2.mp3",
-        "start": 94.13,
-        "end": 100.91
+        "start": 94.11,
+        "end": 101.04
       }
     },
     {
@@ -918,8 +918,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-1-2.mp3",
-        "start": 108.27,
-        "end": 110.75
+        "start": 108.23,
+        "end": 110.82
       }
     },
     {
@@ -940,8 +940,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-1-2.mp3",
-        "start": 130.14,
-        "end": 132.14
+        "start": 130.11,
+        "end": 132.19
       }
     },
     {
@@ -962,8 +962,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-1-2.mp3",
-        "start": 154.58,
-        "end": 157.42
+        "start": 154.54,
+        "end": 157.46
       }
     },
     {
@@ -984,8 +984,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-1-2.mp3",
-        "start": 169.33,
-        "end": 175.72
+        "start": 169.23,
+        "end": 175.81
       }
     },
     {
@@ -1144,8 +1144,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-2-2.mp3",
-        "start": 12.63,
-        "end": 15.23
+        "start": 12.57,
+        "end": 15.44
       }
     },
     {
@@ -1166,8 +1166,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-2-2.mp3",
-        "start": 25.59,
-        "end": 27.38
+        "start": 25.52,
+        "end": 27.08
       }
     },
     {
@@ -1188,8 +1188,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-2-2.mp3",
-        "start": 28.64,
-        "end": 31.32
+        "start": 28.57,
+        "end": 31.6
       }
     },
     {
@@ -1211,7 +1211,7 @@
         "voice": "book",
         "file": "B1-02-2-2.mp3",
         "start": 37.56,
-        "end": 40.45
+        "end": 40.52
       }
     },
     {
@@ -1232,8 +1232,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-2-2.mp3",
-        "start": 59.5,
-        "end": 66.8
+        "start": 59.41,
+        "end": 67.01
       }
     },
     {
@@ -1254,8 +1254,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-2-2.mp3",
-        "start": 78.27,
-        "end": 85.41
+        "start": 78.2,
+        "end": 85.75
       }
     },
     {
@@ -1276,8 +1276,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-3-2.mp3",
-        "start": 7.35,
-        "end": 9.75
+        "start": 7.32,
+        "end": 9.78
       }
     },
     {
@@ -1298,8 +1298,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-3-2.mp3",
-        "start": 15.51,
-        "end": 21.78
+        "start": 15.46,
+        "end": 21.81
       }
     },
     {
@@ -1320,8 +1320,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-3-2.mp3",
-        "start": 28,
-        "end": 30.93
+        "start": 27.98,
+        "end": 30.98
       }
     },
     {
@@ -1342,8 +1342,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-3-2.mp3",
-        "start": 48.82,
-        "end": 51.24
+        "start": 48.77,
+        "end": 51.19
       }
     },
     {
@@ -1364,8 +1364,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-3-2.mp3",
-        "start": 57.33,
-        "end": 60.53
+        "start": 57.29,
+        "end": 60.54
       }
     },
     {
@@ -1386,8 +1386,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-3-2.mp3",
-        "start": 66.65,
-        "end": 68.53
+        "start": 66.61,
+        "end": 68.58
       }
     },
     {
@@ -1408,8 +1408,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-02-3-2.mp3",
-        "start": 72.1,
-        "end": 74.6
+        "start": 72.07,
+        "end": 74.63
       }
     },
     {
@@ -1568,8 +1568,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 8.55,
-        "end": 11.21
+        "start": 8.52,
+        "end": 11.28
       }
     },
     {
@@ -1590,8 +1590,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 17.25,
-        "end": 19.35
+        "start": 17.21,
+        "end": 19.58
       }
     },
     {
@@ -1612,8 +1612,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 27.86,
-        "end": 30.62
+        "start": 27.81,
+        "end": 30.97
       }
     },
     {
@@ -1634,8 +1634,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 36.9,
-        "end": 43.21
+        "start": 36.88,
+        "end": 43.44
       }
     },
     {
@@ -1656,8 +1656,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 49.13,
-        "end": 52.21
+        "start": 49.1,
+        "end": 52.41
       }
     },
     {
@@ -1678,8 +1678,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 62.58,
-        "end": 64.92
+        "start": 62.59,
+        "end": 65.23
       }
     },
     {
@@ -1700,8 +1700,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 84.09,
-        "end": 90.34
+        "start": 84.03,
+        "end": 90.63
       }
     },
     {
@@ -1722,8 +1722,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 97.37,
-        "end": 99.61
+        "start": 97.31,
+        "end": 99.96
       }
     },
     {
@@ -1744,8 +1744,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 108.62,
-        "end": 111.08
+        "start": 108.56,
+        "end": 111.33
       }
     },
     {
@@ -1766,8 +1766,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 119.88,
-        "end": 123.1
+        "start": 119.89,
+        "end": 123.37
       }
     },
     {
@@ -1788,8 +1788,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 142.24,
-        "end": 148.28
+        "start": 142.2,
+        "end": 148.36
       }
     },
     {
@@ -1810,8 +1810,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 152.14,
-        "end": 153.88
+        "start": 152.09,
+        "end": 153.96
       }
     },
     {
@@ -1832,8 +1832,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 160.81,
-        "end": 164.43
+        "start": 160.78,
+        "end": 164.5
       }
     },
     {
@@ -1854,8 +1854,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-1-2.mp3",
-        "start": 170.95,
-        "end": 175.16
+        "start": 170.88,
+        "end": 175.19
       }
     },
     {
@@ -1891,7 +1891,7 @@
       "partId": 2,
       "traditional": "很可愛，友美喜歡可愛的東西。",
       "simplified": "很可爱，友美喜欢可爱的东西。",
-      "pinyin": "Hěn kěài. Yǒuměi xǐhuān kěài de dōngxi.",
+      "pinyin": "Hěn kě'ài. Yǒuměi xǐhuān kě'ài de dōngxi.",
       "english": "It’s very cute. Youmei likes cute stuff.",
       "printedPage": 76,
       "sourceOcrId": "B1L03-D02-L02",
@@ -2037,8 +2037,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 14.78,
-        "end": 20.35
+        "start": 14.73,
+        "end": 20.55
       }
     },
     {
@@ -2059,8 +2059,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 26.62,
-        "end": 29.3
+        "start": 26.58,
+        "end": 29.61
       }
     },
     {
@@ -2081,8 +2081,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 38.5,
-        "end": 44.23
+        "start": 38.44,
+        "end": 44.36
       }
     },
     {
@@ -2103,8 +2103,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 50.3,
-        "end": 54.4
+        "start": 50.28,
+        "end": 54.43
       }
     },
     {
@@ -2125,8 +2125,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 60.56,
-        "end": 63.25
+        "start": 60.52,
+        "end": 63.28
       }
     },
     {
@@ -2147,8 +2147,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 69.03,
-        "end": 71.41
+        "start": 69,
+        "end": 71.67
       }
     },
     {
@@ -2169,8 +2169,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 82.26,
-        "end": 85.02
+        "start": 82.25,
+        "end": 85.08
       }
     },
     {
@@ -2191,8 +2191,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 89.04,
-        "end": 91.97
+        "start": 89.02,
+        "end": 92.09
       }
     },
     {
@@ -2213,8 +2213,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 100.59,
-        "end": 108.56
+        "start": 100.56,
+        "end": 108.81
       }
     },
     {
@@ -2235,8 +2235,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 115.08,
-        "end": 117.48
+        "start": 115.06,
+        "end": 117.63
       }
     },
     {
@@ -2257,8 +2257,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 133.42,
-        "end": 139.66
+        "start": 133.37,
+        "end": 139.74
       }
     },
     {
@@ -2279,8 +2279,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 146.03,
-        "end": 152.69
+        "start": 146.02,
+        "end": 152.65
       }
     },
     {
@@ -2301,8 +2301,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 159.02,
-        "end": 161.59
+        "start": 158.99,
+        "end": 161.44
       }
     },
     {
@@ -2315,7 +2315,7 @@
       "partId": 2,
       "traditional": "那個學生很好看。",
       "pinyin": "Nà ge xuéshēng hěn hǎokàn.",
-      "english": "The student is very good-looking.",
+      "english": "That student is very good-looking.",
       "printedPage": 80,
       "sourceOcrId": "B1L03-V41",
       "provenance": "textbook-ocr",
@@ -2323,8 +2323,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 162.94,
-        "end": 166.39
+        "start": 162.9,
+        "end": 166.37
       }
     },
     {
@@ -2345,7 +2345,7 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 172.9,
+        "start": 172.85,
         "end": 176.59
       }
     },
@@ -2367,8 +2367,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-2-2.mp3",
-        "start": 189.64,
-        "end": 193.16
+        "start": 189.6,
+        "end": 193.14
       }
     },
     {
@@ -2389,8 +2389,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-3-2.mp3",
-        "start": 7.68,
-        "end": 10.8
+        "start": 7.67,
+        "end": 10.91
       }
     },
     {
@@ -2403,7 +2403,7 @@
       "partId": 3,
       "traditional": "我請他喝台灣茶。",
       "pinyin": "Wǒ qǐng tā hē Táiwān chá.",
-      "english": "I treated him with Taiwan tea.",
+      "english": "I treated him to Taiwanese tea.",
       "printedPage": 88,
       "sourceOcrId": "B1L03-V46",
       "provenance": "textbook-ocr",
@@ -2411,8 +2411,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-3-2.mp3",
-        "start": 12.38,
-        "end": 15.24
+        "start": 12.33,
+        "end": 15.55
       }
     },
     {
@@ -2433,8 +2433,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-3-2.mp3",
-        "start": 21.34,
-        "end": 25.8
+        "start": 21.29,
+        "end": 25.87
       }
     },
     {
@@ -2455,8 +2455,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-3-2.mp3",
-        "start": 39.82,
-        "end": 45.6
+        "start": 39.78,
+        "end": 45.8
       }
     },
     {
@@ -2477,8 +2477,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-03-3-2.mp3",
-        "start": 57.37,
-        "end": 61
+        "start": 57.35,
+        "end": 61.06
       }
     },
     {
@@ -2500,7 +2500,7 @@
         "voice": "book",
         "file": "B1-03-3-2.mp3",
         "start": 67.25,
-        "end": 70.03
+        "end": 70.16
       }
     },
     {
@@ -2705,8 +2705,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 12.23,
-        "end": 17.39
+        "start": 12.2,
+        "end": 17.75
       }
     },
     {
@@ -2727,8 +2727,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 35.5,
-        "end": 38.17
+        "start": 35.49,
+        "end": 38.44
       }
     },
     {
@@ -2749,8 +2749,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 49.43,
-        "end": 53.22
+        "start": 49.4,
+        "end": 53.27
       }
     },
     {
@@ -2771,8 +2771,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 61.58,
-        "end": 65.88
+        "start": 61.49,
+        "end": 66.19
       }
     },
     {
@@ -2793,8 +2793,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 77.65,
-        "end": 80.4
+        "start": 77.6,
+        "end": 80.38
       }
     },
     {
@@ -2815,8 +2815,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 91.62,
-        "end": 94.3
+        "start": 91.59,
+        "end": 94.34
       }
     },
     {
@@ -2837,8 +2837,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 100.39,
-        "end": 104.95
+        "start": 100.37,
+        "end": 104.99
       }
     },
     {
@@ -2859,8 +2859,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 113.58,
-        "end": 118.76
+        "start": 113.52,
+        "end": 118.79
       }
     },
     {
@@ -2881,8 +2881,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 124.91,
-        "end": 131.59
+        "start": 124.86,
+        "end": 131.62
       }
     },
     {
@@ -2903,8 +2903,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 138.36,
-        "end": 141.94
+        "start": 138.33,
+        "end": 142.19
       }
     },
     {
@@ -2925,8 +2925,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 146.24,
-        "end": 149
+        "start": 146.23,
+        "end": 149.33
       }
     },
     {
@@ -2947,8 +2947,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 155.23,
-        "end": 159.07
+        "start": 155.18,
+        "end": 159.13
       }
     },
     {
@@ -2969,8 +2969,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 165.17,
-        "end": 171.52
+        "start": 165.12,
+        "end": 171.8
       }
     },
     {
@@ -2991,8 +2991,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-1-2.mp3",
-        "start": 177.8,
-        "end": 180.58
+        "start": 177.79,
+        "end": 180.67
       }
     },
     {
@@ -3162,8 +3162,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 12.31,
-        "end": 18.73
+        "start": 12.28,
+        "end": 18.72
       }
     },
     {
@@ -3184,8 +3184,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 26.93,
-        "end": 29.79
+        "start": 26.86,
+        "end": 30.13
       }
     },
     {
@@ -3206,8 +3206,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 36.49,
-        "end": 43.75
+        "start": 36.45,
+        "end": 43.99
       }
     },
     {
@@ -3228,8 +3228,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 52.46,
-        "end": 57.58
+        "start": 52.4,
+        "end": 57.95
       }
     },
     {
@@ -3250,8 +3250,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 63.95,
-        "end": 69.63
+        "start": 63.92,
+        "end": 69.86
       }
     },
     {
@@ -3272,8 +3272,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 95.07,
-        "end": 97.73
+        "start": 95.03,
+        "end": 98.09
       }
     },
     {
@@ -3294,8 +3294,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 109.24,
-        "end": 113.2
+        "start": 109.22,
+        "end": 113.3
       }
     },
     {
@@ -3316,8 +3316,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 126.21,
-        "end": 131.83
+        "start": 126.18,
+        "end": 131.84
       }
     },
     {
@@ -3338,8 +3338,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 138.54,
-        "end": 140.9
+        "start": 138.52,
+        "end": 140.94
       }
     },
     {
@@ -3360,8 +3360,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-2-2.mp3",
-        "start": 151.83,
-        "end": 155.41
+        "start": 151.79,
+        "end": 155.46
       }
     },
     {
@@ -3382,8 +3382,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-3-2.mp3",
-        "start": 16.45,
-        "end": 22.16
+        "start": 16.4,
+        "end": 22.35
       }
     },
     {
@@ -3428,7 +3428,7 @@
         "voice": "book",
         "file": "B1-04-3-2.mp3",
         "start": 30.4,
-        "end": 33.56
+        "end": 33.83
       }
     },
     {
@@ -3449,8 +3449,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-3-2.mp3",
-        "start": 45.07,
-        "end": 48.46
+        "start": 45.03,
+        "end": 48.55
       }
     },
     {
@@ -3471,8 +3471,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-3-2.mp3",
-        "start": 54.71,
-        "end": 59.74
+        "start": 54.68,
+        "end": 59.65
       }
     },
     {
@@ -3493,8 +3493,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-3-2.mp3",
-        "start": 71.41,
-        "end": 74.65
+        "start": 71.38,
+        "end": 74.87
       }
     },
     {
@@ -3515,8 +3515,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-04-3-2.mp3",
-        "start": 80.96,
-        "end": 85.72
+        "start": 80.91,
+        "end": 85.83
       }
     },
     {
@@ -3744,8 +3744,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 7.49,
-        "end": 11.11
+        "start": 7.45,
+        "end": 11.2
       }
     },
     {
@@ -3766,8 +3766,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 16.14,
-        "end": 20.1
+        "start": 16.13,
+        "end": 20.3
       }
     },
     {
@@ -3788,8 +3788,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 21.65,
-        "end": 23.53
+        "start": 21.59,
+        "end": 23.72
       }
     },
     {
@@ -3810,8 +3810,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 31.52,
-        "end": 34.29
+        "start": 31.49,
+        "end": 34.47
       }
     },
     {
@@ -3832,8 +3832,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 44.27,
-        "end": 46.62
+        "start": 44.25,
+        "end": 46.75
       }
     },
     {
@@ -3854,8 +3854,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 56.48,
-        "end": 58.84
+        "start": 56.45,
+        "end": 58.98
       }
     },
     {
@@ -3876,8 +3876,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 64.79,
-        "end": 68.07
+        "start": 64.78,
+        "end": 68.28
       }
     },
     {
@@ -3898,8 +3898,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 76.04,
-        "end": 83.5
+        "start": 75.99,
+        "end": 83.53
       }
     },
     {
@@ -3912,7 +3912,7 @@
       "partId": 1,
       "traditional": "我在學校，你要來這裡嗎？",
       "pinyin": "Wǒ zài xuéxiào, nǐ yào lái zhèlǐ ma?",
-      "english": "I am at the school. Do you want to come here? (Are you coming?)",
+      "english": "I am at the school. Do you want to come here?",
       "printedPage": 115,
       "sourceOcrId": "B1L05-V11",
       "provenance": "textbook-ocr",
@@ -3920,8 +3920,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 89.25,
-        "end": 93.87
+        "start": 89.2,
+        "end": 93.95
       }
     },
     {
@@ -3942,8 +3942,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 100.14,
-        "end": 105.02
+        "start": 100.1,
+        "end": 105.08
       }
     },
     {
@@ -3964,8 +3964,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 110.98,
-        "end": 115.43
+        "start": 110.93,
+        "end": 115.49
       }
     },
     {
@@ -3986,7 +3986,7 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 120.91,
+        "start": 120.8,
         "end": 123.11
       }
     },
@@ -4008,8 +4008,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-1-2.mp3",
-        "start": 128.47,
-        "end": 132.86
+        "start": 128.43,
+        "end": 132.91
       }
     },
     {
@@ -4026,7 +4026,11 @@
       "printedPage": 114,
       "sourceOcrId": "B1L05-V06",
       "provenance": "textbook-ocr",
-      "confidence": "high"
+      "confidence": "high",
+      "audio": {
+        "voice": "studio",
+        "file": "grammar-studio/v1/a3c8670fc327.mp3"
+      }
     },
     {
       "id": "B1L05-2-01-D02L01",
@@ -4207,8 +4211,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 7.09,
-        "end": 12.11
+        "start": 7.08,
+        "end": 12.19
       }
     },
     {
@@ -4230,7 +4234,7 @@
         "voice": "book",
         "file": "B1-05-2-2.mp3",
         "start": 18.12,
-        "end": 23.04
+        "end": 23.1
       }
     },
     {
@@ -4250,7 +4254,7 @@
       "confidence": "high",
       "audio": {
         "voice": "studio",
-        "file": "grammar-studio/v1/efdd37b972af.mp3"
+        "file": "grammar-studio/v1/a34016dbf12f.mp3"
       }
     },
     {
@@ -4271,8 +4275,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 40.21,
-        "end": 44.44
+        "start": 40.25,
+        "end": 44.57
       }
     },
     {
@@ -4293,8 +4297,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 52.94,
-        "end": 55.6
+        "start": 52.96,
+        "end": 55.72
       }
     },
     {
@@ -4315,8 +4319,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 61.55,
-        "end": 64.25
+        "start": 61.65,
+        "end": 64.39
       }
     },
     {
@@ -4337,8 +4341,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 70.42,
-        "end": 73.12
+        "start": 70.52,
+        "end": 73.33
       }
     },
     {
@@ -4359,8 +4363,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 83.62,
-        "end": 88.5
+        "start": 83.68,
+        "end": 88.69
       }
     },
     {
@@ -4381,8 +4385,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 96.8,
-        "end": 99.88
+        "start": 96.85,
+        "end": 100.03
       }
     },
     {
@@ -4403,8 +4407,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 105.77,
-        "end": 109.07
+        "start": 105.89,
+        "end": 109.3
       }
     },
     {
@@ -4425,8 +4429,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 122.14,
-        "end": 126.83
+        "start": 122.27,
+        "end": 127.03
       }
     },
     {
@@ -4447,8 +4451,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 133.41,
-        "end": 136.77
+        "start": 133.59,
+        "end": 137.19
       }
     },
     {
@@ -4469,8 +4473,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 145.76,
-        "end": 149.38
+        "start": 145.96,
+        "end": 149.62
       }
     },
     {
@@ -4491,8 +4495,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 165.79,
-        "end": 173.65
+        "start": 165.98,
+        "end": 174.18
       }
     },
     {
@@ -4513,8 +4517,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 180.15,
-        "end": 184.75
+        "start": 180.43,
+        "end": 185.11
       }
     },
     {
@@ -4535,8 +4539,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 191.02,
-        "end": 195.98
+        "start": 191.28,
+        "end": 196.3
       }
     },
     {
@@ -4557,8 +4561,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 203.07,
-        "end": 208.97
+        "start": 203.35,
+        "end": 209.3
       }
     },
     {
@@ -4579,8 +4583,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-2-2.mp3",
-        "start": 215.26,
-        "end": 221.06
+        "start": 215.55,
+        "end": 221.58
       }
     },
     {
@@ -4601,8 +4605,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-3-2.mp3",
-        "start": 9.13,
-        "end": 12.31
+        "start": 9.12,
+        "end": 12.55
       }
     },
     {
@@ -4623,8 +4627,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-3-2.mp3",
-        "start": 16.47,
-        "end": 20.13
+        "start": 16.45,
+        "end": 20.31
       }
     },
     {
@@ -4645,8 +4649,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-3-2.mp3",
-        "start": 30.71,
-        "end": 33.21
+        "start": 30.67,
+        "end": 33.44
       }
     },
     {
@@ -4667,8 +4671,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-3-2.mp3",
-        "start": 39.59,
-        "end": 44.13
+        "start": 39.57,
+        "end": 44.09
       }
     },
     {
@@ -4689,8 +4693,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-3-2.mp3",
-        "start": 47.96,
-        "end": 50.2
+        "start": 47.94,
+        "end": 50.22
       }
     },
     {
@@ -4711,8 +4715,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-3-2.mp3",
-        "start": 63.02,
-        "end": 69.87
+        "start": 62.99,
+        "end": 69.93
       }
     },
     {
@@ -4733,8 +4737,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-05-3-2.mp3",
-        "start": 78.65,
-        "end": 83.19
+        "start": 78.59,
+        "end": 83.21
       }
     },
     {
@@ -4916,8 +4920,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 13.47,
-        "end": 19.11
+        "start": 13.44,
+        "end": 19.21
       }
     },
     {
@@ -4938,8 +4942,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 23.04,
-        "end": 27.5
+        "start": 22.99,
+        "end": 27.6
       }
     },
     {
@@ -4960,8 +4964,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 31.18,
-        "end": 37.81
+        "start": 31.16,
+        "end": 37.88
       }
     },
     {
@@ -4982,8 +4986,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 43.55,
-        "end": 47.17
+        "start": 43.52,
+        "end": 47.28
       }
     },
     {
@@ -5004,8 +5008,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 53.1,
-        "end": 58.94
+        "start": 53.07,
+        "end": 59.03
       }
     },
     {
@@ -5026,8 +5030,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 62.55,
-        "end": 67.87
+        "start": 62.53,
+        "end": 67.89
       }
     },
     {
@@ -5048,8 +5052,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 75.76,
-        "end": 81.6
+        "start": 75.71,
+        "end": 81.66
       }
     },
     {
@@ -5071,7 +5075,7 @@
         "voice": "book",
         "file": "B1-06-1-2.mp3",
         "start": 87.32,
-        "end": 93.21
+        "end": 93.25
       }
     },
     {
@@ -5092,8 +5096,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 98.43,
-        "end": 101.97
+        "start": 98.4,
+        "end": 102.07
       }
     },
     {
@@ -5114,8 +5118,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 107.16,
-        "end": 111.7
+        "start": 107.14,
+        "end": 111.76
       }
     },
     {
@@ -5136,8 +5140,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 117.33,
-        "end": 121.43
+        "start": 117.3,
+        "end": 121.58
       }
     },
     {
@@ -5158,8 +5162,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 131.26,
-        "end": 134.02
+        "start": 131.21,
+        "end": 134.01
       }
     },
     {
@@ -5181,7 +5185,7 @@
         "voice": "book",
         "file": "B1-06-1-2.mp3",
         "start": 137.24,
-        "end": 140.12
+        "end": 140.15
       }
     },
     {
@@ -5202,8 +5206,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 145.75,
-        "end": 150.77
+        "start": 145.71,
+        "end": 150.97
       }
     },
     {
@@ -5224,8 +5228,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-1-2.mp3",
-        "start": 154.53,
-        "end": 158.1
+        "start": 154.48,
+        "end": 158.25
       }
     },
     {
@@ -5236,14 +5240,20 @@
       "bookId": 1,
       "lessonId": 6,
       "partId": 2,
-      "traditional": "聽說這部電影很有趣，我們晚一起去看，好不好？",
+      "traditional": "聽說這部電影很有趣，我們晚上一起去看，好不好？",
       "simplified": "听说这部电影很有趣，我们晚上一起去看，好不好？",
       "pinyin": "Tīngshuō zhè bù diànyǐng hěn yǒuqù. Wǒmen wǎnshang yìqǐ qù kàn, hǎo bù hǎo?",
       "english": "I heard that this movie is very interesting. How about we go to see it tonight?",
       "printedPage": 141,
       "sourceOcrId": "B1L06-D02-L01",
       "provenance": "textbook-ocr",
-      "confidence": "high"
+      "confidence": "high",
+      "audio": {
+        "voice": "book",
+        "file": "B1-06-2-1.mp3",
+        "start": 0.04,
+        "end": 8.08
+      }
     },
     {
       "id": "B1L06-2-01-D02L02",
@@ -5378,8 +5388,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 9.81,
-        "end": 15.35
+        "start": 9.79,
+        "end": 15.39
       }
     },
     {
@@ -5400,8 +5410,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 19.77,
-        "end": 24.04
+        "start": 19.72,
+        "end": 24.09
       }
     },
     {
@@ -5422,8 +5432,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 30.3,
-        "end": 36.23
+        "start": 30.27,
+        "end": 36.47
       }
     },
     {
@@ -5444,8 +5454,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 42.53,
-        "end": 47.29
+        "start": 42.48,
+        "end": 47.44
       }
     },
     {
@@ -5466,8 +5476,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 61.44,
-        "end": 67.29
+        "start": 61.43,
+        "end": 67.36
       }
     },
     {
@@ -5488,8 +5498,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 74.05,
-        "end": 78.2
+        "start": 74.01,
+        "end": 78.58
       }
     },
     {
@@ -5510,8 +5520,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 85.1,
-        "end": 88.98
+        "start": 85.05,
+        "end": 89.23
       }
     },
     {
@@ -5532,8 +5542,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 95.65,
-        "end": 98.51
+        "start": 95.61,
+        "end": 98.54
       }
     },
     {
@@ -5554,8 +5564,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 104.94,
-        "end": 109.46
+        "start": 104.9,
+        "end": 109.5
       }
     },
     {
@@ -5576,8 +5586,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 118.37,
-        "end": 122.67
+        "start": 118.31,
+        "end": 122.74
       }
     },
     {
@@ -5598,8 +5608,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 129.17,
-        "end": 133.4
+        "start": 129.11,
+        "end": 133.44
       }
     },
     {
@@ -5620,8 +5630,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 140.18,
-        "end": 146.15
+        "start": 140.14,
+        "end": 146.37
       }
     },
     {
@@ -5632,16 +5642,18 @@
       "bookId": 1,
       "lessonId": 6,
       "partId": 2,
-      "traditional": "這個週末我們要去騎腳踏車／自行車。",
-      "pinyin": "Zhè ge zhōumò wǒmen yào qù qí jiǎotàchē/zìxíngchē.",
+      "traditional": "這個週末我們要去騎腳踏車。",
+      "pinyin": "Zhè ge zhōumò wǒmen yào qù qí jiǎotàchē.",
       "english": "This weekend we are going to ride bikes.",
       "printedPage": 144,
       "sourceOcrId": "B1L06-V36",
       "provenance": "textbook-ocr",
       "confidence": "high",
       "audio": {
-        "voice": "studio",
-        "file": "grammar-studio/v1/9cda9262367f.mp3"
+        "voice": "book",
+        "file": "B1-06-2-2.mp3",
+        "start": 162.96,
+        "end": 166.63
       }
     },
     {
@@ -5662,8 +5674,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 178.37,
-        "end": 182.75
+        "start": 178.33,
+        "end": 182.95
       }
     },
     {
@@ -5684,8 +5696,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 189.51,
-        "end": 196.44
+        "start": 189.45,
+        "end": 196.45
       }
     },
     {
@@ -5706,8 +5718,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-2-2.mp3",
-        "start": 200.55,
-        "end": 205.07
+        "start": 200.52,
+        "end": 205.3
       }
     },
     {
@@ -5728,8 +5740,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 7.51,
-        "end": 15.43
+        "start": 7.49,
+        "end": 15.49
       }
     },
     {
@@ -5750,8 +5762,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 21.21,
-        "end": 24.11
+        "start": 21.17,
+        "end": 24.17
       }
     },
     {
@@ -5762,8 +5774,8 @@
       "bookId": 1,
       "lessonId": 6,
       "partId": 3,
-      "traditional": "我們都喜歡學（習）中文。",
-      "pinyin": "Wǒmen dōu xǐhuān xué(xí) Zhōngwén.",
+      "traditional": "我們都喜歡學習中文。",
+      "pinyin": "Wǒmen dōu xǐhuān xuéxí Zhōngwén.",
       "english": "We all like learning Chinese.",
       "printedPage": 151,
       "sourceOcrId": "B1L06-V46",
@@ -5772,8 +5784,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 33.04,
-        "end": 36.45
+        "start": 33.02,
+        "end": 36.56
       }
     },
     {
@@ -5795,7 +5807,7 @@
         "voice": "book",
         "file": "B1-06-3-2.mp3",
         "start": 47.11,
-        "end": 50.29
+        "end": 50.41
       }
     },
     {
@@ -5816,8 +5828,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 51.8,
-        "end": 54.96
+        "start": 51.79,
+        "end": 55.19
       }
     },
     {
@@ -5838,8 +5850,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 59.24,
-        "end": 61.86
+        "start": 59.25,
+        "end": 61.9
       }
     },
     {
@@ -5860,8 +5872,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 65.95,
-        "end": 72.35
+        "start": 65.91,
+        "end": 72.42
       }
     },
     {
@@ -5882,8 +5894,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 76.15,
-        "end": 81.4
+        "start": 76.12,
+        "end": 81.49
       }
     },
     {
@@ -5904,8 +5916,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 87.68,
-        "end": 93.08
+        "start": 87.65,
+        "end": 93.1
       }
     },
     {
@@ -5916,8 +5928,8 @@
       "bookId": 1,
       "lessonId": 6,
       "partId": 3,
-      "traditional": "我平常喜歡喝茶，有（的）時候喝一點兒咖啡。",
-      "pinyin": "Wǒ píngcháng xǐhuān hē chá, yǒu (de) shíhou hē yìdiǎnr kāfēi.",
+      "traditional": "我平常喜歡喝茶，有的時候喝一點兒咖啡。",
+      "pinyin": "Wǒ píngcháng xǐhuān hē chá, yǒude shíhou hē yìdiǎnr kāfēi.",
       "english": "I usually like drinking tea. Sometimes I drink a little coffee.",
       "printedPage": 152,
       "sourceOcrId": "B1L06-V54",
@@ -5926,8 +5938,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 102.37,
-        "end": 108.78
+        "start": 102.34,
+        "end": 108.83
       }
     },
     {
@@ -5948,8 +5960,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 115.02,
-        "end": 121.28
+        "start": 115,
+        "end": 121.4
       }
     },
     {
@@ -5970,7 +5982,7 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 127.17,
+        "start": 127.12,
         "end": 129.33
       }
     },
@@ -5992,8 +6004,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-06-3-2.mp3",
-        "start": 135.61,
-        "end": 141.16
+        "start": 135.57,
+        "end": 141.15
       }
     },
     {
@@ -6676,8 +6688,8 @@
       "audio": {
         "voice": "book",
         "file": "B1-08-2-1.mp3",
-        "start": 0.08,
-        "end": 4
+        "start": 0,
+        "end": 3.69
       }
     },
     {
@@ -7356,7 +7368,7 @@
       "traditional": "老師，國安今天要請假。他發燒了，不能來上課。",
       "simplified": "老师，国安今天要请假。他发烧了，不能来上课。",
       "pinyin": "Lǎoshī, Guó'ān jīntiān yào qǐngjià. Tā fāshāo le, bù néng lái shàngkè.",
-      "english": "Teacher, Guoan has to take a leave today. He has a fever and he can’t come to school.",
+      "english": "Teacher, Guo'an has to take a leave today. He has a fever and he can’t come to school.",
       "printedPage": 222,
       "sourceOcrId": "B1L10-D01-L01",
       "provenance": "textbook-ocr",
@@ -7402,7 +7414,7 @@
       "traditional": "國安跟我說，他今天要去看醫生，他家附近有一家不錯的醫院。",
       "simplified": "国安跟我说，他今天要去看医生，他家附近有一家不错的医院。",
       "pinyin": "Guó'ān gēn wǒ shuō, tā jīntiān yào qù kàn yīshēng, tā jiā fùjìn yǒu yì jiā búcuò de yīyuàn.",
-      "english": "Guoan told me he is going to see a doctor today; there is a nice hospital near his place.",
+      "english": "Guo'an told me he is going to see a doctor today; there is a nice hospital near his place.",
       "printedPage": 222,
       "sourceOcrId": "B1L10-D01-L03",
       "provenance": "textbook-ocr",
@@ -7517,7 +7529,7 @@
       "traditional": "妳可以帶一些水果去看國安，跟他說應該多喝水，也要多休息。",
       "simplified": "妳可以带一些水果去看国安，跟他说应该多喝水，也要多休息。",
       "pinyin": "Nǐ kěyǐ dài yìxiē shuǐguǒ qù kàn Guó'ān, gēn tā shuō yīnggāi duō hē shuǐ, yě yào duō xiūxí.",
-      "english": "You can take some fruit to visit Guoan. Tell him to drink plenty of water and get much rest as well.",
+      "english": "You can take some fruit to visit Guo'an. Tell him to drink plenty of water and get much rest as well.",
       "printedPage": 222,
       "sourceOcrId": "B1L10-D01-L08",
       "provenance": "textbook-ocr",
@@ -7793,7 +7805,7 @@
       "traditional": "最近感冒的人很多，我的同學國安也感冒了，今天開始發燒了。",
       "simplified": "最近感冒的人很多，我的同学国安也感冒了，今天开始发烧了。",
       "pinyin": "Zuìjìn gǎnmào de rén hěn duō, wǒ de tóngxué Guó'ān yě gǎnmào le, jīntiān kāishǐ fāshāo le.",
-      "english": "Many people got colds lately. My classmate, Guoan, got a cold, too. He started to have a fever today.",
+      "english": "Many people got colds lately. My classmate, Guo'an, got a cold, too. He started to have a fever today.",
       "printedPage": 238,
       "sourceOcrId": "B1L10-RDG01",
       "provenance": "textbook-ocr",
@@ -8273,7 +8285,7 @@
       "lessonId": 15,
       "partId": 2,
       "traditional": "這個星期六是元宵節，妳跟友美會去看燈會嗎？",
-      "pinyin": "Zhè ge xīngqī liù shì Yuánxiāojié, nǐ gēn Yǒuměi huì qù kàn dēnghuì ma?",
+      "pinyin": "Zhè ge xīngqí liù shì Yuánxiāojié, nǐ gēn Yǒuměi huì qù kàn dēnghuì ma?",
       "english": "This Saturday is the Lantern Festival. Will you and Youmei go to see the Lantern Carnival?",
       "printedPage": 351,
       "sourceOcrId": "B1L15-D02-L06",

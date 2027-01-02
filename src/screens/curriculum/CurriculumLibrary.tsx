@@ -43,7 +43,7 @@ interface CurriculumLibraryProps {
   onActiveBookChange?: (id: number) => void;
   /** Scopes practice to one or more lesson parts and opens the activity. */
   onStartPartPractice?: (lessonId: number, partId: number | number[], activity: ActivityType) => void;
-  /** Opens the last-used activity on the lessons selected in the store (independent study). */
+  /** Opens the flashcards of the lessons selected in the store (independent study). */
   onStartPathPractice?: () => void;
   /** Opens the grammar window for a manifest part id. */
   onOpenGrammarPart?: (partId: string | string[], pageId?: string | null, onComplete?: () => void) => void;
@@ -223,17 +223,12 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
         if (fromIdx !== -1 && toIdx !== -1) {
           const start = Math.min(fromIdx, toIdx);
           const end = Math.max(fromIdx, toIdx);
-          selection.write(selectableLessonIds.slice(start, end + 1));
+          selection.selectRange(selectableLessonIds.slice(start, end + 1));
           return;
         }
       }
       anchorLessonIdRef.current = lessonId;
-      // Already picking several: a tap adds or removes. A single pick is replaced by the tapped lesson.
-      if (selection.isMultiSelecting || selection.selectedIds.includes(lessonId)) {
-        selection.toggle(lessonId);
-      } else {
-        selection.enter(lessonId);
-      }
+      selection.tap(lessonId);
     },
     [selectableLessonIds, selection, startHereSelected],
   );
@@ -255,7 +250,7 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
         selection.enter(lessonId);
         return;
       }
-      selection.toggle(lessonId);
+      selection.select(lessonId);
     },
     [selection, startHereSelected],
   );
@@ -278,6 +273,7 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
     }
     const ids = selection.selectedIds;
     if (ids.length === 1) {
+      if (selection.isPicking) selection.enter(ids[0]);
       handleOpenLesson(ids[0]);
       return;
     }
@@ -286,7 +282,7 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
     if (!onStartPathPractice) return;
     void preparePracticeLaunch({ activeBookId, selectedLessons, activity: 'flashcards' }).catch(() => {});
     onStartPathPractice();
-  }, [activeBookId, handleOpenLesson, onStartPathPractice, selectedLessons, selection.selectedIds, startHereSelected]);
+  }, [activeBookId, handleOpenLesson, onStartPathPractice, selectedLessons, selection, startHereSelected]);
   const handlePartChange = useCallback((partIds: number[]) => {
     setLessonWindow((current) => (current ? { ...current, partIds } : current));
   }, []);
@@ -311,7 +307,7 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
         onLongPress={handleLongPress}
         onMarkDone={handleMarkDone}
         onToggle={handleLessonClick}
-        isSelecting={!startHereSelected && selection.isMultiSelecting}
+        isSelecting={!startHereSelected && selection.isPicking}
         isSelected={isPicked(lesson)}
         isPrevSelected={isPicked(lessons[index - 1])}
         isNextSelected={isPicked(lessons[index + 1])}
@@ -397,6 +393,7 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
 
       <SelectionDock
         count={startHereSelected ? 1 : selection.selectedIds.length}
+        isPicking={!startHereSelected && selection.isPicking}
         lesson={!startHereSelected && namedLesson ? { id: namedLesson.id, verb: startVerb(namedLesson) } : null}
         accentBgClassName={activeBook.accentBg}
         edgeHex={activeBook.edgeHex}

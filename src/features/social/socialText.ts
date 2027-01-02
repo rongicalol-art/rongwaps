@@ -5,6 +5,7 @@ import { isNameAllowed } from '../../../shared/nameFilter';
 import { normalizeQuizTypes, socialColor } from '../../../shared/quizRace';
 import type { Person } from '../../../shared/lobby';
 import type { SavedProfile } from '../../services/friendsService';
+import { interfaceLocale } from '../../utils/interfaceText';
 
 const TYPE_LABEL: Record<RaceType, string> = {
   meaning: 'Pick meaning', listen: 'Listen', hanzi: 'Pick character', match: 'Pair match', pinyin: 'Pinyin', build: 'Build the word',
@@ -59,7 +60,7 @@ export function seenLabel(at: number | null | undefined, now = Date.now()): stri
   const days = Math.round(gap / (24 * 60 * MINUTE));
   if (days < 2) return 'Seen yesterday';
   if (days < 7) return `Seen ${days} days ago`;
-  return `Seen ${new Date(at).toLocaleDateString('en', { month: 'short', day: 'numeric' })}`;
+  return `Seen ${new Date(at).toLocaleDateString(interfaceLocale(), { month: 'short', day: 'numeric' })}`;
 }
 
 /** A conversation's time in the Chats list: "9:41 PM" today, else "Yesterday" or "Nov 2". */
@@ -68,7 +69,7 @@ export function listTime(at: number, now = Date.now()): string {
   const today = new Date(now).setHours(0, 0, 0, 0);
   if (day === today) return new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   if (today - day <= 86_400_000 * 1.5) return 'Yesterday';
-  return new Date(at).toLocaleDateString('en', { month: 'short', day: 'numeric' });
+  return new Date(at).toLocaleDateString(interfaceLocale(), { month: 'short', day: 'numeric' });
 }
 
 /** "Kai Lin" → "kai.lin": what the database makes an automatic @username from (it cleans it again). */

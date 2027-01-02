@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { PracticeText } from '../../../types/models';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 interface MonthSceneProps {
   year: number;
@@ -12,6 +13,7 @@ const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
 
 /** The book's month calendar: real weekday for day 1, highlighted days in brand colour. */
 export function MonthScene({ year, month, highlight, renderChinese }: MonthSceneProps) {
+  const zh = useChineseLang();
   const blanks = new Date(year, month - 1, 1).getDay();
   const days = new Date(year, month, 0).getDate();
   return (
@@ -25,7 +27,7 @@ export function MonthScene({ year, month, highlight, renderChinese }: MonthScene
       </p>
       <div className="grid grid-cols-7 gap-y-1 text-center tabular-nums">
         {WEEKDAYS.map((weekday) => (
-          <span key={weekday} className="font-chinese font-semibold text-xs text-ui-muted">{weekday}</span>
+          <span key={weekday} lang={zh} className="font-chinese font-semibold text-xs text-ui-muted">{weekday}</span>
         ))}
         {Array.from({ length: blanks }, (_, index) => <span key={`blank-${index}`} aria-hidden="true" />)}
         {Array.from({ length: days }, (_, index) => {

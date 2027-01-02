@@ -14,8 +14,15 @@ export interface DBDictionaryRow {
   traditional: string;
   simplified: string;
   pinyin_accented: string | null;
+  /** The Taiwan reading, when `pinyin_accented` is the mainland one (public/data/pronunciation/taiwan-words.json): this is the one to show and to say. */
+  taiwan_pinyin?: string;
   pinyin_flat: string | null;
   definitions: string[] | Record<string, string> | null;
+  /**
+   * When `definitions` are in the learner's language: the same senses in English, one for one, which every rule about a
+   * sense reads (pointers, word types, surnames). A definition that a neighbour's already says is then ''.
+   */
+  english?: string[];
   frequency_score?: number | null;
   curriculum_level?: number | null;
 }
@@ -44,6 +51,8 @@ export interface DBDictionaryEntry {
   simplified: string;
   pinyin: string[] | null;
   definitions: string[] | Record<string, string> | null;
+  /** The row's English senses when `definitions` are in the learner's language (`DBDictionaryRow`). */
+  english?: string[];
   frequency_score?: number | null;
   curriculum_level?: number | null;
 }
@@ -329,6 +338,9 @@ export interface Database {
       add_friend: { Args: { p_user: string }; Returns: string };
       /** Challenge links (20261123130000): share a lesson quiz run, read it by code, befriend its sender in one tap. */
       create_challenge: { Args: { p_code: string; p_selection: Json; p_correct: number; p_total: number; p_run: number[] }; Returns: undefined };
+      /** The learner survey (20261223120000): whether to ask, and the one way in for the answers (kept without the account). */
+      survey_due: { Args: { p_survey: string }; Returns: boolean };
+      submit_survey: { Args: { p_survey: string; p_answers: Json; p_notes?: Json; p_may_quote?: boolean | null }; Returns: boolean };
       record_lesson_test_answers: { Args: { p_lesson: string; p_answers: Json }; Returns: undefined };
       /** Called by the server for each new cloud voice clip (20261201120000); false when a daily limit is reached. */
       take_speech_allowance: { Args: { p_characters: number }; Returns: boolean };

@@ -101,7 +101,7 @@ Application-wide routing, navigation, and layout belong in `App.tsx` and, after 
 - Hooks coordinate UI lifecycle and service/store access. Complex logic should not be lifted into `App.tsx`.
 - Services in `src/services/` own Supabase, API, authentication, audio, dictionary, vocabulary, and other external access. `server/` must not import browser application infrastructure (enforced by ESLint); it owns `server/supabase.ts`.
 - Static curriculum and authored lesson content belongs in `src/data/`. Database/API contracts belong in `src/types/database.ts`; application models belong in `src/types/models.ts`.
-- Content and domain models needed by two features belong in the lowest layer both can reach — types in `src/types/` (domain splits such as `hookPieces.ts`), fetching and mapping in `src/services/`. Example: `vocabularyService.fetchExamples` owns the word-example query for the dictionary and breakdown features, so neither package has to import the other.
+- Content and domain models needed by two features belong in the lowest layer both can reach — types in `src/types/` (domain splits such as `memoryHooks.ts`), fetching and mapping in `src/services/`. Example: `vocabularyService.fetchExamples` owns the word-example query for the dictionary and breakdown features, so neither package has to import the other.
 - Pure transformations and caches belong in `src/utils/`.
 
 ## UI foundations
@@ -124,6 +124,14 @@ Ron's Mandarin is mobile-first and uses one workspace scroll container owned by 
 Character decomposition evaluation uses a private, provenance-first staging subsystem under `src/features/character-decomposition/staging/`. Source adapters feed immutable normalized records; selection, conflict resolution, diagnostics, metadata, and releases remain independent layers. The service-role writer is command-line tooling only and is not imported by screens, hooks, or learner runtime services.
 
 `character_decompositions` is a guarded release projection and is not the existing runtime `character_breakdowns_v2` table. A future static-pack publisher may read only an approved, license-cleared release. Until that separate phase is approved, the app continues using its current breakdown packs unchanged.
+
+### The learner's language
+
+The app is written in English and shown in Indonesian or Vietnamese when the learner chose it (`content/help/README.md`). The language is read once at start (`src/services/helpLanguage.ts`); changing it reloads the page, so nothing in memory mixes two languages. Three places do the work, and no screen or hook asks for the language:
+
+- Interface texts: `interfaceLanguagePlugin` in `vite.config.ts` sends the JSX of `src/` through `src/lib/interface/`, which looks up text children and spoken attributes in `src/data/interface/<language>.json`. Without a table (English, tests, prerendered pages) it returns what it was given.
+- Lesson packs: `createPackLoader`'s `prepare` step puts the help file's text in place of the English. A changed word keeps its English in `authored`, which shared quizzes and matching rules read.
+- Dictionary: the engine, the workers and the pack loaders read `dictionaryFolder(language)`. A row then carries `definitions` in that language and `english` beside it; rules read the English, screens show the other.
 
 ### Shared dictionary engine
 

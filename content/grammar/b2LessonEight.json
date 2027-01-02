@@ -317,62 +317,69 @@
                 },
                 {
                   "id": "b2l8g1-ex3-w6",
-                  "traditional": "把酒",
-                  "simplified": "把酒",
-                  "pinyin": "bǎ jiǔ",
+                  "traditional": "把",
+                  "simplified": "把",
+                  "pinyin": "bǎ",
                   "meaning": ""
                 },
                 {
                   "id": "b2l8g1-ex3-w7",
+                  "traditional": "酒",
+                  "simplified": "酒",
+                  "pinyin": "jiǔ",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l8g1-ex3-w8",
                   "traditional": "賣",
                   "simplified": "卖",
                   "pinyin": "mài",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l8g1-ex3-w8",
+                  "id": "b2l8g1-ex3-w9",
                   "traditional": "給",
                   "simplified": "给",
                   "pinyin": "gěi",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l8g1-ex3-w9",
+                  "id": "b2l8g1-ex3-w10",
                   "traditional": "沒",
                   "simplified": "没",
                   "pinyin": "méi",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l8g1-ex3-w10",
+                  "id": "b2l8g1-ex3-w11",
                   "traditional": "滿",
                   "simplified": "满",
                   "pinyin": "mǎn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l8g1-ex3-w11",
+                  "id": "b2l8g1-ex3-w12",
                   "traditional": "十八",
                   "simplified": "十八",
                   "pinyin": "shíbā",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l8g1-ex3-w12",
+                  "id": "b2l8g1-ex3-w13",
                   "traditional": "歲",
                   "simplified": "岁",
                   "pinyin": "suì",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l8g1-ex3-w13",
+                  "id": "b2l8g1-ex3-w14",
                   "traditional": "的",
                   "simplified": "的",
                   "pinyin": "de",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l8g1-ex3-w14",
+                  "id": "b2l8g1-ex3-w15",
                   "traditional": "人",
                   "simplified": "人",
                   "pinyin": "rén",
@@ -1197,7 +1204,7 @@
         "bookPageAvailable": true,
         "audioReference": "08-1",
         "explanation": "The pattern “像……這樣/那樣……的+N” shows the features of the example coming after “像”.",
-        "pattern": "像 + Example + 這樣/那樣 + 的 + Noun",
+        "pattern": "像 + Example + 這樣/那樣 (+ Adjective) + 的 + Noun",
         "patternColumns": [
           "像",
           "Example + 這樣 / 那樣",
@@ -2351,7 +2358,7 @@
             "traditional": "這是便利商店的活動，買東西只要滿八十元，就會有一張貼紙，四十張貼紙就可以換一個娃娃，而且不用錢。",
             "simplified": "这是便利商店的活动，买东西只要满八十元，就会有一张贴纸，四十张贴纸就可以换一个娃娃，而且不用钱。",
             "pinyin": "Zhè shì biànlì shāngdiàn de huódòng, mǎi dōngxi zhǐyào mǎn bāshí yuán, jiù huì yǒu yì zhāng tiēzhǐ, sìshí zhāng tiēzhǐ jiù kěyǐ huàn yíge wáwa, érqiě búyòng qián.",
-            "english": "It's a sales promotion of convenience stores. As long as the price of the products you buy exceeds $80, you can get one sticker, 40 stickers can be exchanged for a doll for free."
+            "english": "It's a sales promotion of convenience stores. As long as the price of the products you buy reaches $80, you can get one sticker. 40 stickers can be exchanged for a doll for free."
           }
         },
         {
@@ -2360,7 +2367,7 @@
           "text": {
             "traditional": "免費？真的連一塊錢都不用付，就可以得到像史努比那樣的娃娃嗎？",
             "simplified": "免费？真的连一块钱都不用付，就可以得到像史努比那样的娃娃吗？",
-            "pinyin": "Miǎnfèi? Zhēnde lián yíkuài qián dōu búyòng fù, jiù kěyǐ dédào xiàng Shǐnǔbǐ nàyàng de wáwa ma?",
+            "pinyin": "Miǎnfèi? Zhēnde lián yí kuài qián dōu búyòng fù, jiù kěyǐ dédào xiàng Shǐnǔbǐ nàyàng de wáwa ma?",
             "english": "For free? You really don't have to pay even one dollar to get a doll like Snoopy?"
           }
         },
@@ -2418,10 +2425,10 @@
           "id": "b2l08d1-l13",
           "speaker": "以凡",
           "text": {
-            "traditional": "台灣所有便利商店都有這樣的活動嗎？",
-            "simplified": "台湾所有便利商店都有这样的活动吗？",
-            "pinyin": "Táiwān suǒyǒu biànlì shāngdiàn dōu yǒu zhèyàng de huódòng ma?",
-            "english": "Do all convenience stores in Taiwan have this kind of sales promotion event?"
+            "traditional": "台灣所有的便利商店都有這樣吸引人的活動嗎？",
+            "simplified": "台湾所有的便利商店都有这样吸引人的活动吗？",
+            "pinyin": "Táiwān suǒyǒu de biànlì shāngdiàn dōu yǒu zhèyàng xīyǐn rén de huódòng ma?",
+            "english": "Do all convenience stores in Taiwan have such attractive promotions?"
           }
         },
         {
@@ -3298,27 +3305,34 @@
                 },
                 {
                   "id": "b2l8g7-ex3-w8",
-                  "traditional": "不想",
-                  "simplified": "不想",
-                  "pinyin": "bù xiǎng",
+                  "traditional": "不",
+                  "simplified": "不",
+                  "pinyin": "bù",
                   "meaning": ""
                 },
                 {
                   "id": "b2l8g7-ex3-w9",
+                  "traditional": "想",
+                  "simplified": "想",
+                  "pinyin": "xiǎng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l8g7-ex3-w10",
                   "traditional": "去",
                   "simplified": "去",
                   "pinyin": "qù",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l8g7-ex3-w10",
+                  "id": "b2l8g7-ex3-w11",
                   "traditional": "參加",
                   "simplified": "参加",
                   "pinyin": "cānjiā",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l8g7-ex3-w11",
+                  "id": "b2l8g7-ex3-w12",
                   "traditional": "舞會",
                   "simplified": "舞会",
                   "pinyin": "wǔhuì",

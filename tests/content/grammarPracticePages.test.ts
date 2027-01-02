@@ -144,11 +144,14 @@ const forms = (entry: string) => entry.split(/[/／]/).flatMap((form) => {
 });
 
 // Characters whose simplified form differs, learned from the vocabulary pack's paired forms.
-const changes = new Set(vocab.flatMap((word) => {
+// One that also stays the same in some word (像 in 好像, but 想像 → 想象) can't be judged by itself.
+const paired = vocab.flatMap((word) => {
   const t = [...word.traditional];
   const s = [...(word.simplified ?? '')];
-  return t.length === s.length ? t.filter((char, index) => char !== s[index]) : [];
-}));
+  return t.length === s.length ? t.map((char, index) => [char, s[index]] as const) : [];
+});
+const unchanged = new Set(paired.flatMap(([char, form]) => (char === form ? [char] : [])));
+const changes = new Set(paired.flatMap(([char, form]) => (char !== form && !unchanged.has(char) ? [char] : [])));
 
 test('Chinese whose simplified form differs carries it, so simplified learners never see traditional', () => {
   const missing = (text: { traditional: string; simplified?: string }, where: string) => {

@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   resolveCloudMetadataPatch,
   resolveGuestFolderMigration,
+  type CloudMetadataOptions,
 } from '../../src/utils/sync/cloudMetadata';
 
 const LOCAL = {
@@ -47,6 +48,27 @@ test('legacy flat lesson list converts to the active book parts map', () => {
     '2:2': [1],
     '2:5': [1],
   });
+});
+
+test('the parts being studied survive a pull that brings no new choice', () => {
+  const local = { activeBookId: 1, selectedLessonParts: { '1:1': [2], '1:2': [1, 2, 3] } };
+  const base = { activeBookId: 1, selectedLessons: [1, 2] };
+  const pull = (metadata: Record<string, unknown>, options: Partial<CloudMetadataOptions> = {}) =>
+    resolveCloudMetadataPatch(metadata, local, { isAccountSwitch: false, lessonChoiceBase: base, ...options });
+
+  // Reopening the app: the account still holds what this device last saved, or what it saved before a newer choice here.
+  assert.deepEqual(pull({ activeBookId: 1, selectedLessons: [2, 1] }), {});
+  assert.deepEqual(resolveCloudMetadataPatch({ activeBookId: 1, selectedLessons: [] }, local,
+    { isAccountSwitch: false, lessonChoiceBase: { activeBookId: 1, selectedLessons: [] } }), {});
+  // Another device chose again: its lessons come over, and a lesson studied here too keeps its parts.
+  assert.deepEqual(pull({ activeBookId: 1, selectedLessons: [2, 5] }), { selectedLessonParts: { '1:2': [1, 2, 3], '1:5': [1] } });
+  assert.deepEqual(pull({ activeBookId: 2, selectedLessons: [4] }),
+    { activeBookId: 2, selectedLessonParts: { ...local.selectedLessonParts, '2:4': [1] } });
+  // Not while a practice is open here, nor on a device from before the choice was remembered.
+  assert.deepEqual(pull({ activeBookId: 2, selectedLessons: [4] }, { isPractising: true }), {});
+  assert.deepEqual(pull({ activeBookId: 2, selectedLessons: [4] }, { lessonChoiceBase: 'unknown' }), {});
+  // Another account always gets its own lessons, never this one's parts.
+  assert.deepEqual(pull({ activeBookId: 1, selectedLessons: [2] }, { isAccountSwitch: true, isPractising: true }).selectedLessonParts, { '1:2': [1] });
 });
 
 test('device-local keys left in old profile rows are ignored', () => {

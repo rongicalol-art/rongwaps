@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { AppIcon, LevelTag } from '../../../../lib/widgets';
+import { AppIcon, LevelTag, Reading } from '../../../../lib/widgets';
 import { useLevels } from '../../../../hooks/useLevels';
 import { resolveLevel } from '../../../../utils/lesson/levels';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useAppStore } from '../../../../store/useAppStore';
-import { numberToToneMarks } from '../../../../utils/pinyin/pinyin';
 import { useComponentVocabRelation } from '../../../../hooks/useComponentVocabRelation';
 import { useCharBreakdown } from '../../../../hooks/useCharBreakdown';
 import { projectLegacyDecomposition } from '../../../character-decomposition';
@@ -31,7 +30,7 @@ export function CharNodeItem({
   const setDictionaryWord = useAppStore((state) => state.setDictionaryWord);
   const data = useCharBreakdown(char);
   const isUnknown = char === '？' || char === '?';
-  const py = data?.pinyin?.[0] ? numberToToneMarks(data.pinyin[0]) : null;
+  const pinyin = data?.pinyin?.[0];
   const def = data?.definition ? data.definition.split(';')[0].split(',')[0].toUpperCase() : null;
 
   const { firstLesson } = useComponentVocabRelation(char);
@@ -94,9 +93,9 @@ export function CharNodeItem({
           </div>
 
           <div className="flex flex-col min-w-0 py-1">
-             {py ? (
+             {pinyin ? (
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  <span className="text-[13px] sm:text-[14px] font-black text-ui-ink tracking-widest leading-none">{py}</span>
+                  <span className="text-[13px] sm:text-[14px] font-black text-ui-ink tracking-widest leading-none"><Reading pinyin={pinyin} /></span>
                   {firstLesson ? <LevelTag bookId={firstLesson.bookId} lessonId={firstLesson.lessonId} /> : <LevelTag level={resolveLevel(char, levels)} />}
                 </div>
               ) : (

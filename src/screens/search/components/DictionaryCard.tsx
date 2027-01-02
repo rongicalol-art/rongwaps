@@ -36,7 +36,7 @@ export const DictionaryCard = memo(function DictionaryCard({
   const meaning = searchRowMeaning(entry, simpleDefinitions);
   const pinyin = entry.coursePinyin || entry.pinyin_accented;
   // A book recording, else the word said with this row's reading (a character's recorded syllable, or the cloud voice).
-  const sound = { front: entry.traditional, pinyin: entry.pinyin_accented || undefined, audio: entry.audio ?? undefined, source: 'dictionary' as const };
+  const sound = { front: entry.traditional, pinyin: pinyin || undefined, audio: entry.audio ?? undefined, source: 'dictionary' as const };
   const canPlayAudio = canPlayCard(sound);
 
   return (
@@ -57,7 +57,9 @@ export const DictionaryCard = memo(function DictionaryCard({
               onClick={() => {
                 audioService.stop();
                 speaker.claim();
-                void audioService.playCard(sound).catch(() => undefined);
+                void audioService.playCard(sound, undefined, {
+                  onUnavailable: () => useAppStore.getState().showFeedbackToast('Sound isn’t available right now.'),
+                }).catch(() => undefined);
               }}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-compact text-ui-muted transition-colors hover:bg-ui-hover hover:text-brand-primary active:scale-95 focus-ring"
             >

@@ -18,7 +18,7 @@ export const LESSON_PART_TITLES: Record<string, string> = {
   '1-8-2': '試穿褲子 · Trying On Pants',
   '1-9-1': '這句我不懂 · I Don’t Get This',
   '1-9-2': '期中考前讀書 · Studying for Midterms',
-  '1-10-1': '國安發燒了 · Guoan Has a Fever',
+  '1-10-1': '國安發燒了 · Guo’an Has a Fever',
   '1-10-2': '看醫生 · At the Doctor',
   '1-11-1': '給新朋友的卡片 · A Card for a New Friend',
   '1-11-2': '我有點緊張 · Feeling Nervous',

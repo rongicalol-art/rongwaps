@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Skeleton } from '../../../../lib/widgets';
+import { Skeleton, Reading, useReadingsInText } from '../../../../lib/widgets';
 
 /**
  * One list row for every breakdown list (words, sound family): the word large in
@@ -16,14 +16,15 @@ export function BreakdownRow({ glyph, highlight, pinyin, meaning, loading = fals
   onClick: () => void;
   ariaLabel: string;
 }) {
+  const readingsInText = useReadingsInText();
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      className="grid w-full grid-cols-[minmax(3.5rem,auto)_minmax(0,1fr)_auto] sm:grid-cols-[minmax(4.75rem,auto)_minmax(0,1fr)_auto] items-center gap-3 border-b-2 sm:gap-4 border-ui-divider px-1 py-3 text-left transition-colors last:border-b-0 hover:bg-ui-hover focus-ring"
+      className="grid w-full grid-cols-[fit-content(50%)_minmax(0,1fr)_auto] items-center gap-3 border-b-2 sm:gap-4 border-ui-divider px-1 py-3 text-left transition-colors last:border-b-0 hover:bg-ui-hover focus-ring"
     >
-      <span className="font-chinese text-2xl leading-none sm:text-[28px] text-ui-ink-strong">
+      <span className="min-w-14 font-chinese text-2xl leading-tight sm:min-w-19 sm:text-[28px] text-ui-ink-strong">
         {Array.from(glyph).map((char, index) => (
           <span key={index} className={highlight && highlight.includes(char) ? 'text-brand-primary' : undefined}>{char}</span>
         ))}
@@ -36,8 +37,8 @@ export function BreakdownRow({ glyph, highlight, pinyin, meaning, loading = fals
           </>
         ) : (
           <>
-            {pinyin && <span className="block truncate text-[13px] font-extrabold leading-tight text-brand-primary-text">{pinyin}</span>}
-            {meaning && <span className="block line-clamp-2 text-[15px] font-extrabold leading-snug text-ui-ink-strong">{meaning}</span>}
+            {pinyin && <span className="block truncate text-[13px] font-extrabold leading-tight text-brand-primary-text"><Reading pinyin={pinyin} /></span>}
+            {meaning && <span className="line-clamp-2 text-[15px] font-extrabold leading-snug text-ui-ink-strong">{readingsInText(meaning)}</span>}
           </>
         )}
       </span>

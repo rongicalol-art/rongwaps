@@ -1,9 +1,8 @@
 import React, { useMemo } from 'react';
 import { SAMPLE_BOOKS } from '../../../../data/books';
-import { LevelTag } from '../../../../lib/widgets';
+import { LevelTag, Reading, useReadingsInText } from '../../../../lib/widgets';
 import { useLevels } from '../../../../hooks/useLevels';
 import { resolveLevel } from '../../../../utils/lesson/levels';
-import { numberToToneMarks } from '../../../../utils/pinyin/pinyin';
 import { useAppStore } from '../../../../store/useAppStore';
 import { groupWordsByBook } from '../../../../utils/vocabulary/wordOrdering';
 import type { Flashcard } from '../../../../data/flashcards';
@@ -28,6 +27,7 @@ export const RelatedWordsSection: React.FC<RelatedWordsSectionProps> = ({
   isRelatedLoading = false,
 }) => {
   const levels = useLevels();
+  const readingsInText = useReadingsInText();
   // Related words from ALL books: current book first, then 1-4, dictionary last; the compact view shows the first few.
   const relatedGroups = useMemo(
     () => capGroups(groupWordsByBook(relatedWords, { activeBookId: activeBook.id, levels }), MAX_RELATED_IN_COMPACT),
@@ -63,12 +63,12 @@ export const RelatedWordsSection: React.FC<RelatedWordsSectionProps> = ({
                 <div className="flex flex-col items-start justify-center flex-1 min-w-0 text-left overflow-hidden">
                   <div className="flex flex-row items-center justify-between gap-2 mb-0.5 w-full pr-1">
                     <span className="h-5 flex-1 truncate text-left text-xs font-bold tracking-widest text-ui-muted sm:text-sm">
-                      {numberToToneMarks(card.pinyin)}
+                      <Reading pinyin={card.pinyin} />
                     </span>
                     {card.bookId <= 0 ? <LevelTag level={resolveLevel(card.front, levels)} /> : <LevelTag bookId={card.bookId} lessonId={card.lessonId} />}
                   </div>
                   <span className="mt-0.5 h-[20px] w-full truncate text-[13px] font-bold text-ui-ink sm:text-[14px]">
-                    {card.back}
+                    {readingsInText(card.back)}
                   </span>
                 </div>
               </button>

@@ -11,6 +11,7 @@ import { groupSentencesIntoParagraphs } from '../utils/narrativeParagraphs';
 import { SAMPLE_LESSONS } from '../../../data/books';
 import { ReaderSceneIntro } from './ReaderSceneIntro';
 import { getReaderHeaderTitles } from './ReaderHeader';
+import { useReadingStyle } from '../../../lib/widgets';
 
 export function ReadingNarrativeView({
   reading,
@@ -29,6 +30,7 @@ export function ReadingNarrativeView({
   onPlayLine,
   onPlayRange,
 }: ReadingCanvasProps) {
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const sentenceRefs = useRef<Map<number, HTMLSpanElement>>(new Map());
 
   const wordInteractions = useReaderWordInteractions({
@@ -127,7 +129,7 @@ export function ReadingNarrativeView({
             <p
               className={cn(
                 'font-chinese font-bold text-ui-ink-strong select-text text-left indent-[2em]',
-                showPinyin
+                showPinyin && !zhuyin
                   ? textSize === 'extra-large'
                     ? 'text-[28px] sm:text-[32px] leading-[2.6] sm:leading-[2.8]'
                     : textSize === 'large'

@@ -53,6 +53,72 @@
       "field": "pinyin",
       "value": "mǎtou",
       "reason": "book 15-1 entry 30 (p.382, scan page_366) prints mǎtou, neutral tone on tou."
+    },
+    {
+      "id": "B3L05-1-28",
+      "field": "pinyin",
+      "value": "bò",
+      "reason": "book 5-1 entry 21 (p.126, scan page_110) prints 播 bò, as in guǎngbò above it."
+    },
+    {
+      "id": "B3L10-2-11",
+      "field": "pinyin",
+      "value": "zhǔjiǎo/zhǔjué",
+      "reason": "book 10-2 entry 11 (scan page_254) prints zhǔjiǎo/zhǔjué."
+    },
+    {
+      "id": "B3L15-1-31",
+      "field": "pinyin",
+      "value": "xìyáng",
+      "reason": "book 15-1 entry 31 (scan page_366) prints xìyáng (Taiwan reading)."
+    },
+    {
+      "id": "B3L02-1-28",
+      "field": "meaning",
+      "value": "merely, just",
+      "reason": "book 2-1 entry 28 (page 50) prints merely, just: 我們班不過十個人 is “only ten people”. “But” is the 不過 of Book 2 (B2L06-1-03)."
+    },
+    {
+      "id": "B3L10-2-29",
+      "field": "meaning",
+      "value": "unfortunate; misfortune; adversity",
+      "reason": "book 10-2 entry 29 (page 272) prints unfortunate."
+    },
+    {
+      "id": "B3L06-1-18",
+      "field": "meaning",
+      "value": "stimulating; excitement",
+      "reason": "book 6-1 entry 18 prints stimulating; excitement."
+    },
+    {
+      "id": "B3L09-1-24",
+      "field": "pos",
+      "value": "V",
+      "reason": "book 9-1 entry 26 (page 233) prints V to lead, to guide."
+    },
+    {
+      "id": "B3L08-1-06",
+      "field": "pos",
+      "value": "N/Vst",
+      "reason": "book 8-1 entry 6 (page 206) prints N/Vst; the card's sentence has the verb (大家都誤會了)."
+    },
+    {
+      "id": "B3L08-1-06",
+      "field": "meaning",
+      "value": "misunderstanding; to misunderstand",
+      "reason": "book 8-1 entry 6 prints misunderstanding; mistake for the noun and the verb."
+    },
+    {
+      "id": "B3L09-2-17",
+      "field": "pos",
+      "value": "Vst",
+      "reason": "book 9-2 entry 17 (page 245) prints Vst."
+    },
+    {
+      "id": "B3L01-2-11",
+      "field": "pos",
+      "value": "Vs",
+      "reason": "book 1-2 entry 11 (page 37) prints Vs."
     }
   ],
   "newCards": [

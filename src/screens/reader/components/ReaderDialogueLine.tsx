@@ -7,6 +7,7 @@ import { getDialogueTextClasses } from '../utils/readerTextStyles';
 import type { ReadingCanvasLine } from '../utils/readingCanvasLines';
 import { DIALOGUE_CHUNK_APPEARANCE, ReaderSegmentChunks, type ReaderWordInteractions } from './ReaderChunk';
 import { ReaderSpeakerAvatar } from './ReaderSpeakerAvatar';
+import { useReadingStyle } from '../../../lib/widgets';
 
 export interface ReaderDialogueLineProps {
   line: ReadingCanvasLine;
@@ -46,6 +47,7 @@ export function ReaderDialogueLine({
   wordInteractions,
   onLineRef,
 }: ReaderDialogueLineProps) {
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const reduceMotion = useReducedMotion();
   const chineseLang = useChineseLang();
   const { index, paragraph, speakerDotColor, speakerChar, avatarInitial, sentences, isRightAligned } = line;
@@ -119,7 +121,7 @@ export function ReaderDialogueLine({
               lang={chineseLang}
               className={cn(
                 'font-chinese font-bold text-ui-ink-strong [line-break:strict]',
-                getDialogueTextClasses(textSize, showPinyin),
+                getDialogueTextClasses(textSize, showPinyin && !zhuyin),
               )}
             >
               {sentences.map((sentence, sentenceIndex) => {

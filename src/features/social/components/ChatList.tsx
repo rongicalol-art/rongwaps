@@ -17,11 +17,12 @@ const NO_LINES: ChatMessage[] = [];
 const open = (thread: string) => useAppStore.getState().setSocial({ socialPanel: { kind: 'people', tab: 'chat', thread } });
 
 /** One row: a face (with the live dot), a name, one quiet line, and the time and count on the right. */
-function Row({ face, name, line, fresh, side, onOpen, action }: { face: ReactNode; name: string; line: ReactNode; fresh?: boolean; side?: ReactNode; onOpen?: () => void; action?: ReactNode }) {
+/** `group`: the class chat, whose name is the app's own; every other name is a person's, shown as they wrote it. */
+function Row({ face, name, line, fresh, side, onOpen, action, group }: { face: ReactNode; name: string; line: ReactNode; fresh?: boolean; side?: ReactNode; onOpen?: () => void; action?: ReactNode; group?: boolean }) {
   const body = <>
     {face}
     <span className="min-w-0 flex-1">
-      <span className="block truncate text-base font-black text-ui-ink-strong">{name}</span>
+      <span translate={group ? undefined : 'no'} className="block truncate text-base font-black text-ui-ink-strong">{name}</span>
       <span className={`block truncate text-sm ${fresh ? 'font-extrabold text-ui-ink-strong' : 'font-bold text-ui-muted'}`}>{line}</span>
     </span>
     {side && <span className="flex shrink-0 flex-col items-end gap-1 text-xs font-bold text-ui-muted">{side}</span>}
@@ -88,10 +89,10 @@ export function ChatList() {
       <div className="pb-2 pt-1">
         <ActionButton fullWidth size="sm" variant="secondary" onClick={() => open('add')}><AppIcon name="addFriend" size={18} />Add friends</ActionButton>
       </div>
-      <Row onOpen={() => open('class')} fresh={classUnread > 0}
+      <Row group onOpen={() => open('class')} fresh={classUnread > 0}
         face={<GroupFace lines={lines} />}
         name="Everyone"
-        line={last ? <><span className="font-black">{last.u === me ? 'You' : last.n}:</span> <span className="font-chinese">{last.t}</span></> : 'Say hi to everyone'}
+        line={last ? <><span className="font-black">{last.u === me ? 'You' : last.n}:</span> <span translate="no" className="font-chinese">{last.t}</span></> : 'Say hi to everyone'}
         side={<>{last && <span>{listTime(last.ts)}</span>}{classUnread > 0 && <UnreadBadge count={classUnread} />}</>} />
       {requests.length > 0 && <h3 className="pb-1 pt-4 text-xs font-black text-ui-muted-strong">Friend requests</h3>}
       {requests.map(person => (
@@ -108,7 +109,7 @@ export function ChatList() {
         const unread = row.unread;
         return <Row key={row.u} onOpen={() => open(row.u)} fresh={unread > 0}
           face={face({ ...person, i: photo(row.u) }, online.has(row.u))} name={person.n}
-          line={<span className="font-chinese">{row.lastFrom === row.u ? '' : 'You: '}{row.last}</span>}
+          line={<span className="font-chinese">{row.lastFrom === row.u ? '' : 'You: '}<span translate="no">{row.last}</span></span>}
           side={<><span>{listTime(row.at)}</span>{unread > 0 && <UnreadBadge count={unread} />}</>} />;
       })}
       {quiet.map(person => <Row key={person.u} onOpen={() => open(person.u)} face={face({ ...person, i: photo(person.u) }, online.has(person.u))} name={person.n} line={status(person.u)} />)}

@@ -7,6 +7,8 @@ import { rankExactRows } from '../utils/vocabulary/dictionarySearch';
 import { courseWordOf, linkCourseReadings, orderReadingKeys, readingKey } from '../utils/vocabulary/wordEntry';
 import { allReadings } from '../utils/pinyin/pronunciation';
 import type { DBDictionaryRow } from '../types/database';
+import { BEGINNER_DICTIONARY_TERMS } from '../data/dictionaryHome';
+import { say } from '../utils/interfaceText';
 
 const remoteSearchPromises = new Map<string, Promise<unknown[]>>();
 const searchListeners = new Map<string, Set<(results: unknown[]) => void>>();
@@ -34,28 +36,27 @@ export async function resolveTargetMeaning(
 
   // "variant of 合[he2]" means 合 hé, not 合 gě "100 ml": follow the bracketed reading when there is one.
   const target = readingKey(pinyin);
-  let targetDefs: unknown;
+  let found: Pick<DBDictionaryEntry, 'definitions' | 'english'> | undefined;
   const cached = dictionaryCache.get<DBDictionaryEntry[]>(trimmed);
   if (cached && cached.length > 0) {
-    targetDefs = ((target && cached.find((entry) => readingKey(entry.pinyin?.[0]) === target)) || cached[0]).definitions;
+    found = (target && cached.find((entry) => readingKey(entry.pinyin?.[0]) === target)) || cached[0];
   }
-  if (!targetDefs) try {
+  if (!found?.definitions) try {
     const packed = await fetchDictionaryRowsFromPacks([trimmed]);
     const rows = await orderWordRows(trimmed, packed.get(trimmed) ?? []);
     const byReading = target ? rows.filter((item) => readingKey(item.pinyin_accented) === target) : [];
-    const row = byReading.find((item) => item.traditional === trimmed) ?? byReading[0] ?? rows[0];
-    targetDefs = row?.definitions;
+    found = byReading.find((item) => item.traditional === trimmed) ?? byReading[0] ?? rows[0];
   } catch {
     // pack miss or unavailable
   }
 
-  if (!targetDefs) return null;
+  if (!found?.definitions) return null;
 
-  const sanitized = sanitizeDictionaryDefinitions(targetDefs).definitions;
+  const sanitized = sanitizeDictionaryDefinitions(found.definitions).definitions;
   if (sanitized.length === 0) return null;
 
   const firstDef = sanitized[0];
-  const ref = extractCedictReference(firstDef);
+  const ref = extractCedictReference(found.english ? sanitizeDictionaryDefinitions(found.english).definitions[0] : firstDef);
   if (ref) {
     const resolvedNext = await resolveTargetMeaning(ref.simplified || ref.traditional, visited, ref.pinyin);
     if (resolvedNext) return resolvedNext;
@@ -63,6 +64,9 @@ export async function resolveTargetMeaning(
 
   return firstDef;
 }
+
+/** A pointer sense without its markup, in the language it is in: "varian dari 令愛|令爱[ling4 ai4]" → "varian dari 令爱". */
+const pointerText = (sense: string, target: string) => sense.replace(/\p{Script=Han}+(?:\|\p{Script=Han}+)?(?:\[[^\]]*\])?/u, target).trim();
 
 /**
  * Dereferences pure variant or bound-morpheme entries into learner-friendly definitions:
@@ -73,33 +77,36 @@ export async function dereferenceEntries(entries: DBDictionaryEntry[]): Promise<
   if (!entries || entries.length === 0) return entries;
 
   return Promise.all(
-    entries.map(async (entry) => {
-      const defs = Array.isArray(entry.definitions)
-        ? entry.definitions
-        : typeof entry.definitions === 'string'
-          ? [entry.definitions]
+    entries.map(async (given) => {
+      const all = Array.isArray(given.definitions)
+        ? given.definitions
+        : typeof given.definitions === 'string'
+          ? [given.definitions]
           : [];
+      // In the learner's language a sense can be covered by its neighbour's text (`DBDictionaryRow.english`).
+      const defs = given.english ? all.filter(Boolean) : all;
+      const entry = given.english ? { ...given, definitions: defs } : given;
 
       if (defs.length === 0) return entry;
 
-      const firstDef = defs[0];
-      const ref = extractCedictReference(firstDef);
-      if (!ref) return entry;
+      const ref = extractCedictReference(given.english ? given.english[0] : defs[0]);
+      if (!ref || !all[0]) return entry;
 
       const targetWord = ref.simplified || ref.traditional;
       const targetMeaning = await resolveTargetMeaning(targetWord, undefined, ref.pinyin);
       if (!targetMeaning) return entry;
 
       const relLower = ref.relation.toLowerCase();
+      const pointer = given.english ? pointerText(defs[0], targetWord) : `${ref.relation} ${targetWord}`;
       let combined: string;
       if (relLower.includes('variant of')) {
         const cleanTarget = targetMeaning.replace(/\s*\((?:old |archaic |popular )?variant of [^)]+\)/gi, '').trim();
-        combined = `${cleanTarget} (${ref.relation} ${targetWord})`;
+        combined = `${cleanTarget} (${pointer})`;
       } else if (relLower.includes('used in')) {
         const shortTarget = targetMeaning.replace(/^\([^)]+\)\s*/, '').replace(/\s*\([^)]+\)$/, '').trim();
-        combined = `${ref.relation} ${targetWord} (${shortTarget})`;
+        combined = `${pointer} (${shortTarget})`;
       } else {
-        combined = `${targetMeaning} (${ref.relation} ${targetWord})`;
+        combined = `${targetMeaning} (${pointer})`;
       }
 
       return {
@@ -157,12 +164,13 @@ export async function executeRemoteSearch(queryNormalized: string, onResults?: (
 function mapContainingWord(row: unknown, text: string): DictionaryContainingWord | null {
   if (!row || typeof row !== 'object') return null;
   const record = row as Record<string, unknown>;
+  if (record.noisy) return null;
   const traditional = typeof record.traditional === 'string' ? record.traditional : '';
   const simplified = typeof record.simplified === 'string' ? record.simplified : traditional;
   const word = traditional.includes(text) ? traditional : simplified.includes(text) ? simplified : '';
   if (!word || word === text || Array.from(word).length < 2) return null;
 
-  const pinyin = typeof record.pinyin_accented === 'string'
+  const pinyin = typeof record.coursePinyin === 'string' ? record.coursePinyin : typeof record.pinyin_accented === 'string'
     ? record.pinyin_accented
     : typeof record.pinyin_flat === 'string'
       ? record.pinyin_flat
@@ -248,11 +256,18 @@ function mapRowToEntry(row: DBDictionaryEntryRow): DBDictionaryEntry {
   return {
     traditional: row.traditional,
     simplified: row.simplified,
-    pinyin: [(row.pinyin_accented || row.pinyin_flat || '')],
+    pinyin: [(row.taiwan_pinyin || row.pinyin_accented || row.pinyin_flat || '')],
     definitions: row.definitions,
+    ...(row.english ? { english: row.english } : {}),
     frequency_score: row.frequency_score,
     curriculum_level: row.curriculum_level,
   };
+}
+
+/** 多少錢 is saved for every new learner, but it is a phrase the dictionary has no row for. */
+function starterEntry(word: string): DBDictionaryEntry[] {
+  const term = BEGINNER_DICTIONARY_TERMS.find(({ traditional }) => traditional === word);
+  return term ? [{ traditional: word, simplified: term.simplified ?? word, pinyin: [term.pinyin], definitions: [say(term.meaning)] }] : [];
 }
 
 export async function getDictionaryEntries(word: string): Promise<DBDictionaryEntry[]> {
@@ -270,7 +285,7 @@ export async function getDictionaryEntries(word: string): Promise<DBDictionaryEn
     // 2. Prefer the static shard packs (IndexedDB-cached, zero network)
     const packed = await fetchDictionaryRowsFromPacks([trimmedWord]);
     const packedRows = await orderWordRows(trimmedWord, packed.get(trimmedWord) ?? []);
-    const results = packedRows.length > 0 ? await dereferenceEntries(packedRows.map(mapRowToEntry)) : [];
+    const results = packedRows.length > 0 ? await dereferenceEntries(packedRows.map(mapRowToEntry)) : starterEntry(trimmedWord);
     dictionaryCache.set(trimmedWord, results);
     return results;
   } catch (err) {
@@ -314,7 +329,9 @@ export async function getDictionaryEntriesBatch(words: string[], signal?: AbortS
       dictionaryCache.set(word, dereferenced);
       result.set(word, dereferenced[0]);
     } else {
-      dictionaryCache.set(word, []);
+      const starter = starterEntry(word);
+      dictionaryCache.set(word, starter);
+      if (starter[0]) result.set(word, starter[0]);
     }
   }));
 

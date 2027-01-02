@@ -31,7 +31,8 @@ export async function searchDictionary(searchQuery: string, resultLimit = 30, on
       id: row.id, traditional: row.traditional, simplified: row.simplified, pinyin_accented: row.pinyin_accented ?? '',
       ...sanitizeDictionaryDefinitions(row.definitions), match_type: 'exact', total_score: 6200 + (row.frequency_score ?? 0),
     };
-    return card ? { ...result, ...courseFields(result, card) } : result;
+    if (card) return { ...result, ...courseFields(result, card) };
+    return row.taiwan_pinyin ? { ...result, coursePinyin: row.taiwan_pinyin } : result;
   });
   if (exact.length && !settled) onResults?.(exact.slice(0, resultLimit));
   void local.then(rows => {

@@ -5,6 +5,7 @@ using MMS (torchaudio.pipelines.MMS_FA), replacing the old Whisper pipeline.
 Each line gets per-character onsets; a character's `end` is the NEXT character's
 onset (seamless karaoke — a word lights from its first char's onset to the next
 word's onset). Divergent recordings surface as low per-char/per-line scores.
+Run settleRecordingRanges.py --lines after it, so a line starts and ends in a pause.
 
 Run: output/venv/bin/python scripts/audio/align_mms.py [--book 3] [READING_ID ...]
 Writes: content/dialogueAlignment.json, output/mms_alignment_report.json
@@ -77,6 +78,10 @@ PINYIN_VARIANTS = {
     'shei': 'shui', 'zhei': 'zhe', 'nei': 'na', 'dei': 'de',
     'liao': 'le', 'zhongming': 'zhouming',
 }
+# Capital letters are read by name (KTV, 3C, A棟). Left out, the words before them slide into their place: Book 2's
+# text about KTV began after its first two words, 在台灣.
+LETTER_NAMES = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', (
+    'ei bi xi di yi efu ji eiqu ai jie kei elo emu en ou pi kiu a esi ti you wei dabuliu ekesi wai zi').split()))
 PUNCT = r'[，。？！、：；“”‘’「」『』（）《》〈〉…—～∼\s,.?!:;"\'()\-]'
 # Mean char score below this → line marked `unmatched` → client falls back to
 # TTS (the recording diverges from the authored text, e.g. number readings).
@@ -170,7 +175,7 @@ def normalize_to_syllables(line_text: str):
                     syllables.append({'charStart': i, 'charEnd': j, 'pinyin': syl})
             i = j
             continue
-        syl = pinyin_syllable(c)
+        syl = LETTER_NAMES.get(c) or pinyin_syllable(c)
         if syl:
             syllables.append({'charStart': i, 'charEnd': i + 1, 'pinyin': syl})
         i += 1
@@ -276,6 +281,10 @@ def infer_emission(model, waveform):
         if end < waveform.size(1) and idx + 1 < len(starts):
             emission = emission[:max(1, emission.size(0) - half_overlap_frames)]
         chunks.append(emission)
+        # Another window here would repeat the last second and stretch the clock: every time after it came out early
+        # (Book 2 Lesson 13's dialogue lost up to 0.6 s of its last lines).
+        if end == waveform.size(1):
+            break
     if device.type == 'mps':
         torch.mps.empty_cache()
     return torch.cat(chunks, dim=0)

@@ -29,14 +29,16 @@
                 "type": "slot",
                 "id": "s1",
                 "answers": [
-                  "不管"
+                  "不管",
+                  "課"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s2",
                 "answers": [
-                  "課"
+                  "課",
+                  "不管"
                 ]
               },
               {
@@ -109,7 +111,7 @@
             "mark": [
               "才"
             ],
-            "note": "Here 才 would say it happens late. After 不管, what stays the same takes 都."
+            "note": "After 不管, what stays the same takes 都. 才 would mean \"only then\"."
           }
         ],
         "fallbackRepair": "不管 + a question form, then 都 + what stays the same: 不管課多不多，我都要參加社團.",
@@ -119,6 +121,14 @@
           "pinyin": "Bùguǎn kè duō bù duō, wǒ dōu yào cānjiā shètuán.",
           "english": "No matter how many classes I have, I am going to join a club."
         },
+        "alternatives": [
+          {
+            "traditional": "課不管多不多，我都要參加社團。",
+            "simplified": "课不管多不多，我都要参加社团。",
+            "pinyin": "Kè bùguǎn duō bù duō, wǒ dōu yào cānjiā shètuán.",
+            "english": "No matter how many classes I have, I am going to join a club."
+          }
+        ],
         "free": true
       },
       {
@@ -235,7 +245,7 @@
             "mark": [
               "才"
             ],
-            "note": "Here 才 would say it happens late. After 不管, what stays the same takes 都."
+            "note": "After 不管, what stays the same takes 都. 才 would mean \"only then\"."
           }
         ],
         "fallbackRepair": "不管 + a question form, then 都 + what stays the same: 不管有沒有保證書，都可以修理.",
@@ -357,7 +367,7 @@
             "mark": [
               "才"
             ],
-            "note": "Here 才 would say it happens late. Every healthy food takes 都."
+            "note": "After 不管, what stays the same takes 都. 才 would mean \"only these\"."
           }
         ],
         "fallbackRepair": "不管 + a question form, then 都 + what stays the same.",
@@ -1061,7 +1071,7 @@
             "mark": [
               "得"
             ],
-            "note": "A small weak point is the quality + 了 + 點兒, with nothing in between: 累了點兒."
+            "note": "A small weak point is the quality + 了 + 點兒, with no 得: 累了點兒."
           },
           {
             "placed": [
@@ -1544,11 +1554,6 @@
             "pinyin": "hǎochī"
           },
           {
-            "traditional": "比較",
-            "simplified": "比较",
-            "pinyin": "bǐjiào"
-          },
-          {
             "traditional": "比起來",
             "simplified": "比起来",
             "pinyin": "bǐ qǐlái"
@@ -1560,15 +1565,6 @@
           }
         ],
         "repairs": [
-          {
-            "placed": [
-              "比較"
-            ],
-            "mark": [
-              "比較"
-            ],
-            "note": "比較 goes straight before a quality. Between the two things compared, it is 比."
-          },
           {
             "placed": [
               "比起來"
@@ -2246,7 +2242,7 @@
             "mark": [
               "才"
             ],
-            "note": "Here 才 would say it happens late. Work that came to nothing is 白 + verb + 了."
+            "note": "才 would mean \"only just\". Work that came to nothing is 白 + verb + 了."
           }
         ],
         "fallbackRepair": "白 before the verb, and 了 after it: 白寫了.",
@@ -2458,7 +2454,7 @@
             "mark": [
               "吃"
             ],
-            "note": "Nobody will eat the dinner. What came to nothing is her cooking: 白做了."
+            "note": "He is not going to eat it. What came to nothing is her cooking: 白做了."
           },
           {
             "placed": [
@@ -2467,7 +2463,7 @@
             "mark": [
               "才"
             ],
-            "note": "Here 才 would say it happens late. Work that came to nothing is 白 + verb + 了."
+            "note": "才 does not fit here. Work that came to nothing is 白 + verb + 了."
           }
         ],
         "fallbackRepair": "真是 first, then 白 before the verb, and 了 after it: 真是白做了.",

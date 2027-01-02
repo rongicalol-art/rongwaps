@@ -1,7 +1,8 @@
 import { GRAMMAR_USAGE_RULES } from '../../data/grammarUsageRules';
 import { validateGrammarPractice } from './validateGrammarPractice';
+import { correctedIssues } from './correctedSentence';
 import { getPatternRowGroups, grammarHeaderWeight, grammarHeaderWordCount } from './grammarPatternLayout';
-import type { ReadingRecord, InteractiveGrammarPart } from '../../types/models';
+import type { ReadingQuestion, ReadingRecord, InteractiveGrammarPart } from '../../types/models';
 
 export interface LessonValidationIssue {
   location: string;
@@ -45,6 +46,19 @@ function checkSimplified(node: unknown, location: string, issues: LessonValidati
   Object.values(record).forEach((child) => checkSimplified(child, location, issues));
 }
 
+/** A question after a reading: three different answers, and a sentence of that reading that holds the clue. */
+function questionIssues({ options, answer, proof, ...question }: ReadingQuestion, reading: ReadingRecord): string[] {
+  const problems: string[] = [];
+  const texts = [question, ...options, proof];
+  if (texts.some((text) => !text.traditional.trim() || !text.pinyin.trim())) problems.push('Every question, option and proof needs Chinese and pinyin.');
+  if (options.length !== 3 || new Set(options.map((option) => option.traditional)).size !== 3) problems.push('Offer three different answers.');
+  if (!options[answer]) problems.push(`Answer ${answer} is not one of the options.`);
+  if (!reading.paragraphs[proof.line]?.traditional.includes(proof.traditional)) problems.push(`"${proof.traditional}" is not in line ${proof.line}.`);
+  if (!proof.traditional.includes(proof.clue.traditional)) problems.push(`The clue "${proof.clue.traditional}" is not in its sentence.`);
+  if (proof.simplified && !proof.simplified.includes(proof.clue.simplified ?? proof.clue.traditional)) problems.push(`The simplified clue is not in its sentence.`);
+  return problems;
+}
+
 export function validateInteractiveLessons(
   parts: InteractiveGrammarPart[],
   readings: ReadingRecord[],
@@ -68,6 +82,11 @@ export function validateInteractiveLessons(
 
       checkSimplified(page, pageLocation, issues);
       if (page.practice) issues.push(...validateGrammarPractice(page.practice, `${pageLocation} practice`, page.bookId));
+      if (page.mistake) {
+        const { english, why } = page.mistake;
+        correctedIssues(page.mistake).forEach((message) => issues.push({ location: `${pageLocation} mistake`, message }));
+        if (!english.trim() || !why.trim()) issues.push({ location: `${pageLocation} mistake`, message: 'The meaning and the reason are required.' });
+      }
       if (page.bookId !== part.bookId || page.lessonId !== part.lessonId || page.partId !== part.partId) {
         issues.push({ location: pageLocation, message: 'Page identity does not match its parent part.' });
       }
@@ -186,6 +205,9 @@ export function validateInteractiveLessons(
   const readingsByLesson = new Map<number, ReadingRecord[]>();
   readings.forEach((reading) => {
     registerId(reading.id, `reading ${reading.id}`, topLevelIds, issues);
+    reading.questions?.forEach((question, index) => {
+      questionIssues(question, reading).forEach((message) => issues.push({ location: `${reading.id} question ${index + 1}`, message }));
+    });
     const lessonReadings = readingsByLesson.get(reading.lessonId) ?? [];
     lessonReadings.push(reading);
     readingsByLesson.set(reading.lessonId, lessonReadings);

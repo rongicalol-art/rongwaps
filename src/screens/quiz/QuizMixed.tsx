@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SAMPLE_BOOKS } from '../../data/books';
 import type { Flashcard } from '../../data/flashcards';
+import type { FeedbackWord } from '../../features/practice';
 import { useAppStore } from '../../store/useAppStore';
 import { buildMeasureWordChoices, createQuizRng, parseMeasureWord, type QuizFormat, type QuizTypeId } from '../../utils/vocabulary/quizDirector';
+import { sharedQuizText } from '../../utils/vocabulary/sharedQuiz';
 import { useQuizMixed } from './hooks/useQuizMixed';
 import { QuizShell, type QuizModeProps } from './QuizShell';
 import { MeasureWordFollowUp } from './formats/MeasureWordFollowUp';
@@ -11,7 +13,7 @@ import { PickOne, type PickChoice, type PickPrompt } from './formats/PickOne';
 import { PinyinType } from './formats/PinyinType';
 import { WordBuild } from './formats/WordBuild';
 import { useQuizAudioPreparation } from './hooks/useQuizAudioPreparation';
-import { ActionButton, AudioPreparation, EmptyState, LoadingScreen } from '../../lib/widgets';
+import { ActionButton, AudioPreparation, EmptyState, LoadingScreen, useReadingsInText } from '../../lib/widgets';
 import { useRaceQuiz, useRaceReady } from '../../features/social';
 import { numberToToneMarks } from '../../utils/pinyin/pinyin';
 
@@ -52,18 +54,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
   const audio = useQuizAudioPreparation(session.audioBeats, session.audioPreparationKey, session.completed, race?.phase === 'preparing');
   const racePlanSource = useMemo(() => {
     if (!seed || session.planning.pending || session.planning.error || !session.planning.beats.length) return '';
-    const describeCard = (card: Flashcard) => [card.id, card.bookId, card.lessonId, card.partId ?? null, card.front, card.back, card.simple ?? null, card.pinyin ?? null, card.audio ?? null, card.traditional ?? null, card.simplified ?? null];
-    return JSON.stringify({
-      seed,
-      types: types ?? [],
-      deck: [...cards].sort((a, b) => a.id.localeCompare(b.id)).map(describeCard),
-      beats: session.planning.beats.map((question) => ({
-        format: question.format,
-        cards: question.cards.map(describeCard),
-        options: question.options?.map(describeCard),
-        tiles: question.tiles ?? null,
-      })),
-    });
+    return sharedQuizText(seed, types ?? [], cards, session.planning.beats);
   }, [seed, types, cards, session.planning.beats, session.planning.pending, session.planning.error]);
   const [racePlanDigest, setRacePlanDigest] = useState<{ source: string; hash: string; error?: boolean } | null>(null);
   useEffect(() => {
@@ -95,6 +86,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
   const isMatch = matchCards.length > 0;
   const missedFeedback = status === 'wrong' && isMatch;
   const showPinyin = useAppStore((state) => state.showPinyin);
+  const readingsInText = useReadingsInText();
   const matchPairType = useAppStore((state) => seed ? 'mixed' : state.matchPairType);
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const matchVariant: 'sound' | 'hanzi' = matchPairType === 'audio'
@@ -103,6 +95,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
     ? 'hanzi'
     : beat?.format === 'sound-match' ? 'sound' : 'hanzi';
   const matchTitle = matchVariant === 'sound' ? 'Match the sounds' : 'Tap the pairs';
+  const feedbackWord = (card: Flashcard): FeedbackWord => ({ hanzi: card.front, pinyin: card.pinyin, meaning: card.back, simple: simpleDefinitions ? card.simple : undefined });
   const beatTitle = followUp === 'open' ? 'Choose the measure word' : isMatch ? matchTitle : beat ? TITLES[beat.format] : '';
   return (
     <QuizShell
@@ -119,9 +112,10 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
         : undefined}
       wide
       status={status}
-      correctAnswer={missedFeedback ? session.missedLabel : isPinyin ? numberToToneMarks(currentCard?.pinyin || '') : currentCard ? `${currentCard.front}  ${currentCard.back}` : ''}
+      correctAnswer={missedFeedback ? session.missedPairs.map((card) => `${card.front} ${readingsInText(card.back)}`).join(', ') : isPinyin ? numberToToneMarks(currentCard?.pinyin || '') : currentCard ? `${currentCard.front}  ${readingsInText(currentCard.back)}` : ''}
       pinyin={!missedFeedback && !isPinyin && showPinyin ? currentCard?.pinyin : undefined}
-      word={single && currentCard ? { hanzi: currentCard.front, pinyin: currentCard.pinyin, meaning: currentCard.back, simple: simpleDefinitions ? currentCard.simple : undefined } : undefined}
+      word={single && currentCard ? feedbackWord(currentCard) : undefined}
+      missedWords={missedFeedback ? session.missedPairs.map(feedbackWord) : undefined}
       answerGiven={answerGiven}
       isCheckDisabled={needsSubmit ? !submitReady : status === 'idle'}
       onCheck={needsSubmit && status === 'idle' ? () => submitRef.current?.() : undefined}
@@ -144,6 +138,7 @@ export const QuizMixed: React.FC<QuizModeProps & { types?: readonly QuizTypeId[]
               cards={matchCards}
               meanings={beat.options ?? matchCards}
               activeBook={activeBook}
+              alreadyMatched={session.pairsDone}
               onPair={session.resolvePair}
               onMismatch={session.resolveMismatch}
             />

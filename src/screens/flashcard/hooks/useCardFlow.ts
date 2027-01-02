@@ -2,12 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Flashcard } from '../../../data/flashcards';
 import type { PracticeFlowStatus } from '../../../types/models';
 import { audioService } from '../../../services/audioService';
+import { interruptions } from '../../../services/audio/interruptions';
 import { recordedOnly } from '../../../services/audio/recordingFile';
 import { playFlowSentence } from '../../../services/audio/sentenceAudio';
 import { unlockSpeech } from '../../../services/audio/speechEngine';
 import { fetchPackedFlashcardExtras } from '../../../services/contentPacks';
+import { helpSpeech } from '../../../services/helpLanguage';
 import { useAppStore } from '../../../store/useAppStore';
 import { getCardMeaning } from '../../../utils/vocabulary/meaningChoices';
+
+/** Safety net only: playback ends or gives up by itself. 2.8 s used to cut off a quarter of the words at half speed. */
+const MAX_WORD_MS = 20_000;
 
 interface UseCardFlowOptions {
   currentCard?: Flashcard;
@@ -98,7 +103,7 @@ export function useCardFlow({
 
       await Promise.race([
         audioService.playCard(currentCard, pronunciationRate, recordedOnly(currentCard)),
-        wait(2800),
+        wait(MAX_WORD_MS),
       ]);
       if (isCancelled()) return;
       audioService.stop();
@@ -107,7 +112,7 @@ export function useCardFlow({
 
       const definition = getCardMeaning(currentCard, simpleDefinitions);
       if (speakDefinition && definition) {
-        await audioService.speakText(definition, 'en-US', Math.min(pronunciationRate, 1.1));
+        await audioService.speakText(definition, helpSpeech, Math.min(pronunciationRate, 1.1));
       }
       if (isCancelled()) return;
 
@@ -151,6 +156,9 @@ export function useCardFlow({
   }, [characterPreference, currentCard, currentIndex, flowBackDelayMs, flowExamples, flowFrontDelayMs, flowRepeatPause, flowSpeakTranslation, flowStatus, flowStep, pronunciationRate, simpleDefinitions, speakDefinition, totalCount]);
 
   useEffect(() => () => audioService.stop(), []);
+
+  // A call or unplugged headphones: the cards wait instead of reading on, out loud, by themselves.
+  useEffect(() => interruptions.subscribe(pauseFlow), [pauseFlow]);
 
   // Note: the flow deliberately does NOT pause when the document is hidden
   // (tab switch). Timers get throttled by the browser while hidden, so the

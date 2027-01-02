@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from 'react';
 import { SmartSentence } from './SmartSentence';
 import type { GrammarWordToken } from '../../types/models';
+import type { WordSyllable } from '../../utils/pinyin/pinyinTones';
 import { cn } from '../../utils/cn';
 import {
   getGrammarSemanticRole,
@@ -13,6 +14,8 @@ export interface ContextualChineseTextProps extends Omit<HTMLAttributes<HTMLSpan
   focusTerms?: string[];
   characterPreference?: 'traditional' | 'simplified';
   onOpenWord: (word: string) => void;
+  /** One syllable per character, to show the readings with the text (SmartSentence). */
+  syllables?: (WordSyllable | null)[] | null;
   /** Override the study face when the surrounding activity uses a sentence font. */
   wordClassName?: string;
 }
@@ -26,6 +29,7 @@ export function ContextualChineseText({
   focusTerms = NO_FOCUS,
   characterPreference = 'traditional',
   onOpenWord,
+  syllables,
   wordClassName = 'font-chinese',
   className,
   ...props
@@ -40,6 +44,7 @@ export function ContextualChineseText({
         highlightClassName={(term) => cn('font-black', getSemanticRoleClasses(getGrammarSemanticRole(term)))}
         onWordClick={onOpenWord}
         wordClassName={wordClassName}
+        syllables={syllables}
       />
     </span>
   );

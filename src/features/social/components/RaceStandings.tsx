@@ -60,7 +60,7 @@ export function RaceStandings({ open, onClose, standings, me, photo, fillClassNa
                       <span className={cn('block h-full rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none', isMine ? fillClassName : 'bg-ui-muted')} style={{ width: `${progress * 100}%` }} />
                     </span>
                     <span className={cn('text-right text-sm font-black tabular-nums', !isMine && 'text-ui-muted-strong')}>
-                      {player.correct}<span className="sr-only"> right{player.total > 0 ? `, ${player.answered} of ${player.total} answered` : ''}</span>
+                      {player.correct}<span className="sr-only"> correct{player.total > 0 ? `, ${player.answered} of ${player.total} answered` : ''}</span>
                     </span>
                   </li>
                 );

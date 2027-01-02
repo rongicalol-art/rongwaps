@@ -139,7 +139,7 @@ import art132 from '../../../assets/images/grammar-practice/generated/b2l01-eati
 import art133 from '../../../assets/images/grammar-practice/generated/b2l01-coffee-chat-v1.webp';
 import art134 from '../../../assets/images/grammar-practice/generated/b2l11-living-room-v1.webp';
 import art135 from '../../../assets/images/grammar-practice/generated/b2l11-street-shops-v1.webp';
-import art136 from '../../../assets/images/grammar-practice/generated/b2l03-woman-going-out-v1.webp';
+import art136 from '../../../assets/images/grammar-practice/generated/b2l03-woman-going-in-v1.webp';
 import art137 from '../../../assets/images/grammar-practice/generated/b2l03-mother-beckons-v1.webp';
 import art138 from '../../../assets/images/grammar-practice/generated/b2l03-boy-runs-downstairs-v1.webp';
 import art139 from '../../../assets/images/grammar-practice/generated/b2l03-man-leaves-shop-v1.webp';
@@ -185,7 +185,7 @@ export const generatedPictureAssets: Record<string, { src: string; caption?: str
   'b2:110:0.125,0.4,0.245,0.16': { src: art143, alt: "A woman sings into a microphone while three listeners smile and clap." },
   'b2:110:0.392,0.4,0.24,0.16': { src: art144, alt: "In a cinema, a man and a woman are fast asleep in their seats." },
   'b2:110:0.655,0.4,0.225,0.165': { src: art145, alt: "A basketball player shoots and the ball drops through the hoop." },
-  'b2:77:0.179,0.339,0.262,0.187': { src: art136, alt: "A woman opens a door and steps out of a room." },
+  'b2:77:0.179,0.339,0.262,0.187': { src: art136, alt: "A woman outside a house walks in through the open front door." },
   'b2:77:0.584,0.372,0.268,0.156': { src: art137, alt: "A mother raises her hand and beckons a boy with a backpack toward her." },
   'b2:78:0.167,0.43,0.289,0.195': { src: art138, alt: "A boy with a backpack runs down the stairs from the second floor." },
   'b2:78:0.552,0.439,0.305,0.177': { src: art139, alt: "A man walks out of a convenience store toward the street." },

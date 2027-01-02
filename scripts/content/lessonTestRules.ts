@@ -87,6 +87,13 @@ export function scopeProblems(lesson: LessonTestLesson, ctx: LessonTestContext):
   return problems;
 }
 
+/** "The first picture", "choice B", "so D joins both". A and B alone are often the two speakers. */
+const NAMES_A_PLACE = [
+  /\b(?:first|second|third|fourth|last) (?:choice|option|picture)s?\b/i,
+  /\b(?:[Cc]hoice|[Oo]ption|[Aa]nswer|[Pp]icture)s? [A-F]\b/,
+  /(?<![\p{L}’'-])[C-F](?=[ ,.;])/u,
+];
+
 /** TOCFL shape: versions, ids, parts, choices, keys, blanks, word ids, reasons. */
 export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestContext): string[] {
   const problems: string[] = [];
@@ -163,6 +170,7 @@ export function structureProblems(lesson: LessonTestLesson, ctx: LessonTestConte
           else if (!isTaughtWord(id, lesson.bookId, lesson.lessonId)) problems.push(`${question.id}: ${id} is not taught yet`);
         }
         if (!question.why.trim() || !question.focus.zh || !question.focus.en) problems.push(`${question.id}: needs a reason and a focus`);
+        if (NAMES_A_PLACE.some((place) => place.test(question.why))) problems.push(`${question.id}: the reason names a choice by its place or letter, and the app deals the choices in a new order each run`);
       }
     }
   }
@@ -222,7 +230,7 @@ export function runProblems(lesson: LessonTestLesson, ctx: LessonTestContext): s
   return problems;
 }
 
-/** Share of the lesson's new words one version must show, and both versions together (Band B tests). */
+/** Share of the lesson's new words one version must show, and both versions together (every test from Book 2 on). */
 export const NEW_WORD_SHARE = { version: 0.7, together: 0.9 };
 
 /** How many of the lesson's new word cards appear in the first and the second version of the test, and in all versions together. */
@@ -243,9 +251,9 @@ export function newWordCoverage(lesson: LessonTestLesson, ctx: LessonTestContext
   };
 }
 
-/** A Band B test is built around its lesson's new words: each version shows most of them, both together nearly all. */
+/** From Book 2 on a test is built around its lesson's new words: each version shows most of them, both together nearly all. */
 export function wordProblems(lesson: LessonTestLesson, ctx: LessonTestContext): string[] {
-  if (lesson.band !== 'B') return [];
+  if (lesson.bookId < 2) return [];
   const { total, versions, together, unused } = newWordCoverage(lesson, ctx);
   if (total === 0) return [];
   const percent = (share: number) => `${Math.round(share * 100)}%`;

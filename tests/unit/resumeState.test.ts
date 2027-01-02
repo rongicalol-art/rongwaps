@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getFlashcardResume, getQuizResume, resumeCopy, resumeDetail } from '../../src/utils/srs/resumeState';
+import { getFlashcardResume, getQuizResume, getSavedQuiz, resumeCopy, resumeDetail } from '../../src/utils/srs/resumeState';
 
 const none = { sessionProgressIndex: {}, sessionCardOrder: {} };
 
@@ -91,4 +91,32 @@ test('first-position reviews remain resumable when the missed list covers the en
   assert.equal(quiz?.position, 1);
   assert.equal(quiz?.left, 4);
   assert.deepEqual(quiz?.quizTypes, []);
+});
+
+test('each picked set of types keeps its own quiz, and the latest one is offered', () => {
+  const saved = { ...none, sessionProgressIndex: { 'k|quiz': 60, 'k|types:listen+meaning': 4 } };
+  assert.equal(getSavedQuiz('k', [], saved)?.position, 61);
+  assert.deepEqual(getSavedQuiz('k', ['meaning', 'listen'], saved)?.keys, ['k|types:listen+meaning'], 'tapped in another order');
+  assert.equal(getSavedQuiz('k', ['listen'], saved), null);
+  const twice = { ...none, sessionProgressIndex: { 'k|types:meaning+listen': 9, 'k|types:listen': 1, 'k|types:listen+meaning': 4 } };
+  assert.equal(getSavedQuiz('k', ['listen', 'meaning'], twice)?.position, 5);
+  assert.deepEqual(getSavedQuiz('k', ['listen', 'meaning'], twice)?.keys, ['k|types:meaning+listen', 'k|types:listen+meaning'], 'an old copy in another order goes with it');
+  const latest = getQuizResume('k', saved);
+  assert.deepEqual(latest?.quizTypes, ['listen', 'meaning']);
+  assert.deepEqual(latest?.keys, ['k|quiz', 'k|types:listen+meaning']);
+});
+
+test('saving a place makes it the latest and keeps its answers; clearing it leaves the others', async () => {
+  const { useAppStore } = await import('../../src/store/useAppStore');
+  const { setSessionProgressIndex, clearSessionProgressIndex } = useAppStore.getState();
+  setSessionProgressIndex('k|quiz', 3, null, null, { a: 4, b: 2 });
+  setSessionProgressIndex('k|types:listen', 1);
+  setSessionProgressIndex('k', 7);
+  assert.deepEqual(getQuizResume('k', useAppStore.getState())?.quizTypes, ['listen']);
+  setSessionProgressIndex('k|quiz', 4, null, null, { a: 4, b: 2, c: 4 });
+  assert.deepEqual(getQuizResume('k', useAppStore.getState())?.quizTypes, []);
+  assert.deepEqual(useAppStore.getState().sessionAnswers, { 'k|quiz': { a: 4, b: 2, c: 4 } });
+  clearSessionProgressIndex('k|quiz');
+  assert.deepEqual(useAppStore.getState().sessionAnswers, {});
+  assert.deepEqual(useAppStore.getState().sessionProgressIndex, { 'k|types:listen': 1, k: 7 });
 });

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Flashcard } from '../../src/data/flashcards';
-import { prepareQuizPlan, type PlannedBeat } from '../../src/services/quizPlanner';
-import { availableQuizTypes, planQuizRound, wordsForQuizTypes } from '../../src/utils/vocabulary/quizDirector';
+import { prepareQuizPlan } from '../../src/services/quizPlanner';
+import { availableQuizTypes, planQuizIds, planQuizRound, wordsForQuizTypes } from '../../src/utils/vocabulary/quizDirector';
 
 const cards: Flashcard[] = ['老師', '學生', '學校', '朋友', '中文', '電腦'].map((front, i) => ({
   id: `preview-${i}`, front, back: `meaning ${i}`, bookId: 1, lessonId: 1, audio: `preview-${i}.mp3`,
@@ -33,12 +33,7 @@ test('worker plans preserve original card references, deterministic choices and 
     constructor() { workers.push(this); }
     postMessage(payload: FakeWorker['payload']) { this.payload = payload; }
     terminate() { this.terminated = true; }
-    complete() {
-      const beats: PlannedBeat[] = planQuizRound(this.payload.cards, this.payload.options).map((beat) => ({
-        ...beat, cards: beat.cards.map((card) => card.id), options: beat.options?.map((card) => card.id),
-      }));
-      this.onmessage?.({ data: { beats } } as MessageEvent);
-    }
+    complete() { this.onmessage?.({ data: { beats: planQuizIds(this.payload.cards, this.payload.options) } } as MessageEvent); }
   }
   Object.defineProperty(globalThis, 'Worker', { configurable: true, value: FakeWorker });
   t.after(() => { if (original) Object.defineProperty(globalThis, 'Worker', original); else Reflect.deleteProperty(globalThis, 'Worker'); });

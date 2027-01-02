@@ -1,0 +1,3762 @@
+{
+  "B2L01-R01": [
+    {
+      "traditional": "良介怎麼了？",
+      "simplified": "良介怎么了？",
+      "pinyin": "Liángjiè zěnme le?",
+      "options": [
+        {
+          "traditional": "他的頭很疼。",
+          "simplified": "他的头很疼。",
+          "pinyin": "Tā de tóu hěn téng."
+        },
+        {
+          "traditional": "他的背很疼。",
+          "pinyin": "Tā de bèi hěn téng."
+        },
+        {
+          "traditional": "他很想睡覺。",
+          "simplified": "他很想睡觉。",
+          "pinyin": "Tā hěn xiǎng shuìjiào."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "今天早上起來的時候，覺得背很疼，我想休息一下。",
+        "simplified": "今天早上起来的时候，觉得背很疼，我想休息一下。",
+        "pinyin": "Jīntiān zǎoshàng qǐlái de shíhòu, juéde bèi hěn téng, wǒ xiǎng xiūxí yíxià.",
+        "line": 2,
+        "clue": {
+          "traditional": "覺得背很疼",
+          "simplified": "觉得背很疼"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-01-1-1.mp3",
+          "start": 27.32,
+          "end": 34.13
+        }
+      }
+    },
+    {
+      "traditional": "良介怎麼認識這個女生的？",
+      "simplified": "良介怎么认识这个女生的？",
+      "pinyin": "Liángjiè zěnme rènshì zhège nǚshēng de?",
+      "options": [
+        {
+          "traditional": "在網路上認識的。",
+          "simplified": "在网路上认识的。",
+          "pinyin": "Zài wǎnglù shàng rènshì de."
+        },
+        {
+          "traditional": "在學校認識的。",
+          "simplified": "在学校认识的。",
+          "pinyin": "Zài xuéxiào rènshì de."
+        },
+        {
+          "traditional": "美心介紹的。",
+          "simplified": "美心介绍的。",
+          "pinyin": "Měixīn jièshào de."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "我最近在網路上認識了一個女生",
+        "simplified": "我最近在网路上认识了一个女生",
+        "pinyin": "Wǒ zuìjìn zài wǎnglù shàng rènshì le yíge nǚshēng",
+        "line": 4,
+        "clue": {
+          "traditional": "在網路上認識了一個女生",
+          "simplified": "在网路上认识了一个女生"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-01-1-1.mp3",
+          "start": 45.91,
+          "end": 49.7
+        }
+      }
+    },
+    {
+      "traditional": "良介跟這個女生見面了嗎？",
+      "simplified": "良介跟这个女生见面了吗？",
+      "pinyin": "Liángjiè gēn zhège nǚshēng jiànmiàn le ma?",
+      "options": [
+        {
+          "traditional": "見過一次。",
+          "simplified": "见过一次。",
+          "pinyin": "Jiàn guò yí cì."
+        },
+        {
+          "traditional": "常常見面。",
+          "simplified": "常常见面。",
+          "pinyin": "Chángcháng jiànmiàn."
+        },
+        {
+          "traditional": "還沒見過面。",
+          "simplified": "还没见过面。",
+          "pinyin": "Háiméi jiàn guò miàn."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "還沒，她說她不好意思跟我見面",
+        "simplified": "还没，她说她不好意思跟我见面",
+        "pinyin": "Háiméi, tā shuō tā bùhǎoyìsi gēn wǒ jiànmiàn",
+        "line": 8,
+        "clue": {
+          "traditional": "還沒",
+          "simplified": "还没"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-01-1-1.mp3",
+          "start": 68.31,
+          "end": 73.32
+        }
+      }
+    }
+  ],
+  "B2L01-R02": [
+    {
+      "traditional": "良介覺得在台灣的生活怎麼樣？",
+      "simplified": "良介觉得在台湾的生活怎么样？",
+      "pinyin": "Liángjiè juéde zài Táiwān de shēnghuó zěnmeyàng?",
+      "options": [
+        {
+          "traditional": "很快樂。",
+          "simplified": "很快乐。",
+          "pinyin": "Hěn kuàilè."
+        },
+        {
+          "traditional": "很累。",
+          "pinyin": "Hěn lèi."
+        },
+        {
+          "traditional": "很危險。",
+          "simplified": "很危险。",
+          "pinyin": "Hěn wéixiǎn."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "所以他覺得在台灣的生活很快樂",
+        "simplified": "所以他觉得在台湾的生活很快乐",
+        "pinyin": "suǒyǐ tā juéde zài Táiwān de shēnghuó hěn kuàilè",
+        "line": 0,
+        "clue": {
+          "traditional": "生活很快樂",
+          "simplified": "生活很快乐"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-01-2-1.mp3",
+          "start": 32.1,
+          "end": 36.83
+        }
+      }
+    },
+    {
+      "traditional": "那個女生為什麼一直不敢跟良介見面？",
+      "simplified": "那个女生为什么一直不敢跟良介见面？",
+      "pinyin": "Nàge nǚshēng wèishénme yìzhí bù gǎn gēn Liángjiè jiànmiàn?",
+      "options": [
+        {
+          "traditional": "良介的中文不好。",
+          "pinyin": "Liángjiè de Zhōngwén bù hǎo."
+        },
+        {
+          "traditional": "她跟良介還不熟。",
+          "simplified": "她跟良介还不熟。",
+          "pinyin": "Tā gēn Liángjiè hái bù shóu."
+        },
+        {
+          "traditional": "她已經有男朋友了。",
+          "simplified": "她已经有男朋友了。",
+          "pinyin": "Tā yǐjīng yǒu nánpéngyǒu le."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "因為她覺得跟不熟的男生約會很危險",
+        "simplified": "因为她觉得跟不熟的男生约会很危险",
+        "pinyin": "Yīnwèi tā juéde gēn bù shóu de nánshēng yuēhuì hěn wéixiǎn",
+        "line": 1,
+        "clue": {
+          "traditional": "跟不熟的男生約會很危險",
+          "simplified": "跟不熟的男生约会很危险"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-01-2-1.mp3",
+          "start": 49.86,
+          "end": 54.89
+        }
+      }
+    },
+    {
+      "traditional": "良介拉了那個女生的手嗎？",
+      "simplified": "良介拉了那个女生的手吗？",
+      "pinyin": "Liángjiè lā le nàge nǚshēng de shǒu ma?",
+      "options": [
+        {
+          "traditional": "拉了，他很喜歡她。",
+          "simplified": "拉了，他很喜欢她。",
+          "pinyin": "Lā le, tā hěn xǐhuān tā."
+        },
+        {
+          "traditional": "沒有，他不好意思拉。",
+          "simplified": "没有，他不好意思拉。",
+          "pinyin": "Méiyǒu, tā bùhǎoyìsi lā."
+        },
+        {
+          "traditional": "沒有，她先回家了。",
+          "simplified": "没有，她先回家了。",
+          "pinyin": "Méiyǒu, tā xiān huí jiā le."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "良介不好意思拉她的手",
+        "pinyin": "Liángjiè bùhǎoyìsi lā tā de shǒu",
+        "line": 2,
+        "clue": {
+          "traditional": "不好意思拉她的手"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-01-2-1.mp3",
+          "start": 105.56,
+          "end": 108.24
+        }
+      }
+    }
+  ],
+  "B2L02-R01": [
+    {
+      "traditional": "同學為什麼不能去看球賽？",
+      "simplified": "同学为什么不能去看球赛？",
+      "pinyin": "Tóngxué wèishénme bùnéng qù kàn qiúsài?",
+      "options": [
+        {
+          "traditional": "得回宿舍寫功課。",
+          "simplified": "得回宿舍写功课。",
+          "pinyin": "Děi huí sùshè xiě gōngkè."
+        },
+        {
+          "traditional": "得去餐廳幫忙。",
+          "simplified": "得去餐厅帮忙。",
+          "pinyin": "Děi qù cāntīng bāngmáng."
+        },
+        {
+          "traditional": "得跟朋友去旅行。",
+          "pinyin": "Děi gēn péngyǒu qù lǚxíng."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "我不能去。我得先去我父母的餐廳幫忙",
+        "simplified": "我不能去。我得先去我父母的餐厅帮忙",
+        "pinyin": "Wǒ bùnéng qù. Wǒ děi xiān qù wǒ fùmǔ de cāntīng bāngmáng",
+        "line": 1,
+        "clue": {
+          "traditional": "我父母的餐廳幫忙",
+          "simplified": "我父母的餐厅帮忙"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-02-1-1.mp3",
+          "start": 32.45,
+          "end": 37.72
+        }
+      }
+    },
+    {
+      "traditional": "同學多久沒掃地了？",
+      "simplified": "同学多久没扫地了？",
+      "pinyin": "Tóngxué duōjiǔ méi sǎodì le?",
+      "options": [
+        {
+          "traditional": "十天。",
+          "pinyin": "Shí tiān."
+        },
+        {
+          "traditional": "兩個星期。",
+          "simplified": "两个星期。",
+          "pinyin": "Liǎng ge xīngqí."
+        },
+        {
+          "traditional": "三個月。",
+          "simplified": "三个月。",
+          "pinyin": "Sān ge yuè."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "我已經三個月沒掃地了。",
+        "simplified": "我已经三个月没扫地了。",
+        "pinyin": "Wǒ yǐjīng sān ge yuè méi sǎodì le.",
+        "line": 9,
+        "clue": {
+          "traditional": "三個月沒掃地",
+          "simplified": "三个月没扫地"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-02-1-1.mp3",
+          "start": 94.31,
+          "end": 97.05
+        }
+      }
+    },
+    {
+      "traditional": "良介為什麼要去同學家？",
+      "simplified": "良介为什么要去同学家？",
+      "pinyin": "Liángjiè wèishénme yào qù tóngxué jiā?",
+      "options": [
+        {
+          "traditional": "去拿中文書。",
+          "simplified": "去拿中文书。",
+          "pinyin": "Qù ná Zhōngwén shū."
+        },
+        {
+          "traditional": "去寫功課。",
+          "simplified": "去写功课。",
+          "pinyin": "Qù xiě gōngkè."
+        },
+        {
+          "traditional": "去看球賽。",
+          "simplified": "去看球赛。",
+          "pinyin": "Qù kàn qiúsài."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "那些書對我學中文很有用。我先回宿舍把功課寫完，就去你家拿。",
+        "simplified": "那些书对我学中文很有用。我先回宿舍把功课写完，就去你家拿。",
+        "pinyin": "Nàxiē shū duì wǒ xué Zhōngwén hěn yǒuyòng. Wǒ xiān huí sùshè bǎ gōngkè xiě wán, jiù qù nǐ jiā ná.",
+        "line": 16,
+        "clue": {
+          "traditional": "就去你家拿"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-02-1-1.mp3",
+          "start": 148.35,
+          "end": 157.76
+        }
+      }
+    }
+  ],
+  "B2L02-R02": [
+    {
+      "traditional": "良介早上為什麼沒把垃圾丟到垃圾桶？",
+      "simplified": "良介早上为什么没把垃圾丢到垃圾桶？",
+      "pinyin": "Liángjiè zǎoshàng wèishénme méi bǎ lèsè diū dào lèsè tǒng?",
+      "options": [
+        {
+          "traditional": "他覺得垃圾不髒。",
+          "simplified": "他觉得垃圾不脏。",
+          "pinyin": "Tā juéde lèsè bù zāng."
+        },
+        {
+          "traditional": "他怕上課遲到。",
+          "simplified": "他怕上课迟到。",
+          "pinyin": "Tā pà shàngkè chídào."
+        },
+        {
+          "traditional": "他沒看見垃圾。",
+          "simplified": "他没看见垃圾。",
+          "pinyin": "Tā méi kànjiàn lèsè."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "可是他很急，不想在開學的第一天就遲到",
+        "simplified": "可是他很急，不想在开学的第一天就迟到",
+        "pinyin": "kěshì tā hěn jí, bù xiǎng zài kāixué de dìyī tiān jiù chídào",
+        "line": 0,
+        "clue": {
+          "traditional": "不想在開學的第一天就遲到",
+          "simplified": "不想在开学的第一天就迟到"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-02-2-1.mp3",
+          "start": 38.83,
+          "end": 43.85
+        }
+      }
+    },
+    {
+      "traditional": "宿舍裡的空氣為什麼不好？",
+      "simplified": "宿舍里的空气为什么不好？",
+      "pinyin": "Sùshè lǐ de kōngqì wèishénme bù hǎo?",
+      "options": [
+        {
+          "traditional": "垃圾太臭了。",
+          "pinyin": "Lèsè tài chòu le."
+        },
+        {
+          "traditional": "衣服太髒了。",
+          "simplified": "衣服太脏了。",
+          "pinyin": "Yīfu tài zāng le."
+        },
+        {
+          "traditional": "客人太多了。",
+          "pinyin": "Kèrén tài duō le."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "覺得宿舍裡的空氣很不好。因為垃圾的味道很臭",
+        "simplified": "觉得宿舍里的空气很不好。因为垃圾的味道很臭",
+        "pinyin": "juéde sùshè lǐ de kōngqì hěn bùhǎo. Yīnwèi lèsè de wèidào hěn chòu",
+        "line": 1,
+        "clue": {
+          "traditional": "垃圾的味道很臭"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-02-2-1.mp3",
+          "start": 51.71,
+          "end": 57.28
+        }
+      }
+    },
+    {
+      "traditional": "良介覺得，要是大家都不打掃，會怎麼樣？",
+      "simplified": "良介觉得，要是大家都不打扫，会怎么样？",
+      "pinyin": "Liángjiè juéde, yàoshì dàjiā dōu bù dǎsǎo, huì zěnmeyàng?",
+      "options": [
+        {
+          "traditional": "鄰居會來打掃。",
+          "simplified": "邻居会来打扫。",
+          "pinyin": "Línjū huì lái dǎsǎo."
+        },
+        {
+          "traditional": "大家會覺得很舒服。",
+          "simplified": "大家会觉得很舒服。",
+          "pinyin": "Dàjiā huì juéde hěn shūfu."
+        },
+        {
+          "traditional": "大家都不想住那裡。",
+          "simplified": "大家都不想住那里。",
+          "pinyin": "Dàjiā dōu bù xiǎng zhù nàlǐ."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "這個地方就會又髒又亂，沒有人想住了。",
+        "simplified": "这个地方就会又脏又乱，没有人想住了。",
+        "pinyin": "zhège dìfāng jiù huì yòu zāng yòu luàn, méiyǒu rén xiǎng zhù le.",
+        "line": 2,
+        "clue": {
+          "traditional": "沒有人想住了",
+          "simplified": "没有人想住了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-02-2-1.mp3",
+          "start": 117.18,
+          "end": 121.72
+        }
+      }
+    }
+  ],
+  "B2L03-R01": [
+    {
+      "traditional": "從公寓到便利商店要多久？",
+      "simplified": "从公寓到便利商店要多久？",
+      "pinyin": "Cóng gōngyù dào biànlì shāngdiàn yào duōjiǔ?",
+      "options": [
+        {
+          "traditional": "坐車五分鐘。",
+          "simplified": "坐车五分钟。",
+          "pinyin": "Zuò chē wǔ fēnzhōng."
+        },
+        {
+          "traditional": "走路半小時。",
+          "simplified": "走路半小时。",
+          "pinyin": "Zǒulù bàn xiǎoshí."
+        },
+        {
+          "traditional": "走路五分鐘。",
+          "simplified": "走路五分钟。",
+          "pinyin": "Zǒulù wǔ fēnzhōng."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "從這裡出去，走五分鐘就有超市和便利商店了。",
+        "simplified": "从这里出去，走五分钟就有超市和便利商店了。",
+        "pinyin": "Cóng zhèlǐ chūqù, zǒu wǔ fēnzhōng jiù yǒu chāoshì hé biànlì shāngdiàn le.",
+        "line": 8,
+        "clue": {
+          "traditional": "走五分鐘",
+          "simplified": "走五分钟"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-03-1-1.mp3",
+          "start": 83.04,
+          "end": 88.59
+        }
+      }
+    },
+    {
+      "traditional": "每個月的網路費用誰付？",
+      "simplified": "每个月的网路费用谁付？",
+      "pinyin": "Měi ge yuè de wǎnglù fèiyòng shéi fù?",
+      "options": [
+        {
+          "traditional": "良介自己付。",
+          "pinyin": "Liángjiè zìjǐ fù."
+        },
+        {
+          "traditional": "王太太付。",
+          "pinyin": "Wáng tàitai fù."
+        },
+        {
+          "traditional": "可欣付。",
+          "pinyin": "Kěxīn fù."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "我可以替你裝網路，可是每個月的費用要自己付。",
+        "simplified": "我可以替你装网路，可是每个月的费用要自己付。",
+        "pinyin": "wǒ kěyǐ tì nǐ zhuāng wǎnglù, kěshì měi ge yuè de fèiyòng yào zìjǐ fù.",
+        "line": 10,
+        "clue": {
+          "traditional": "費用要自己付",
+          "simplified": "费用要自己付"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-03-1-1.mp3",
+          "start": 93.21,
+          "end": 98.92
+        }
+      }
+    },
+    {
+      "traditional": "為什麼有些房東不願意租給良介？",
+      "simplified": "为什么有些房东不愿意租给良介？",
+      "pinyin": "Wèishénme yǒuxiē fángdōng bú yuànyì zū gěi Liángjiè?",
+      "options": [
+        {
+          "traditional": "他沒有工作。",
+          "simplified": "他没有工作。",
+          "pinyin": "Tā méiyǒu gōngzuò."
+        },
+        {
+          "traditional": "他是外國人。",
+          "simplified": "他是外国人。",
+          "pinyin": "Tā shì wàiguórén."
+        },
+        {
+          "traditional": "他只租半年。",
+          "pinyin": "Tā zhǐ zū bàn nián."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "有些房東一看我是外國人，就不願意租給我了。",
+        "simplified": "有些房东一看我是外国人，就不愿意租给我了。",
+        "pinyin": "yǒuxiē fángdōng yí kàn wǒ shì wàiguórén, jiù bú yuànyì zū gěi wǒ le.",
+        "line": 19,
+        "clue": {
+          "traditional": "看我是外國人",
+          "simplified": "看我是外国人"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-03-1-1.mp3",
+          "start": 174.08,
+          "end": 179.86
+        }
+      }
+    }
+  ],
+  "B2L03-R02": [
+    {
+      "traditional": "良介為什麼不想住宿舍了？",
+      "simplified": "良介为什么不想住宿舍了？",
+      "pinyin": "Liángjiè wèishénme bù xiǎng zhù sùshè le?",
+      "options": [
+        {
+          "traditional": "宿舍離學校太遠。",
+          "simplified": "宿舍离学校太远。",
+          "pinyin": "Sùshè lí xuéxiào tài yuǎn."
+        },
+        {
+          "traditional": "宿舍的費用太貴。",
+          "simplified": "宿舍的费用太贵。",
+          "pinyin": "Sùshè de fèiyòng tài guì."
+        },
+        {
+          "traditional": "室友半夜太吵。",
+          "pinyin": "Shìyǒu bànyè tài chǎo."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "因為室友很晚才睡覺，總是在半夜開著燈打電腦，聲音很吵。",
+        "simplified": "因为室友很晚才睡觉，总是在半夜开着灯打电脑，声音很吵。",
+        "pinyin": "yīnwèi shìyǒu hěn wǎn cái shuìjiào, zǒngshì zài bànyè kāi zhe dēng dǎ diànnǎo, shēngyīn hěn chǎo.",
+        "line": 0,
+        "clue": {
+          "traditional": "聲音很吵",
+          "simplified": "声音很吵"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-03-2-1.mp3",
+          "start": 17.71,
+          "end": 27.36
+        }
+      }
+    },
+    {
+      "traditional": "良介怎麼找房子的資料？",
+      "simplified": "良介怎么找房子的资料？",
+      "pinyin": "Liángjiè zěnme zhǎo fángzi de zīliào?",
+      "options": [
+        {
+          "traditional": "他自己上網找。",
+          "simplified": "他自己上网找。",
+          "pinyin": "Tā zìjǐ shàngwǎng zhǎo."
+        },
+        {
+          "traditional": "他請室友幫忙。",
+          "simplified": "他请室友帮忙。",
+          "pinyin": "Tā qǐng shìyǒu bāngmáng."
+        },
+        {
+          "traditional": "他去問王太太。",
+          "simplified": "他去问王太太。",
+          "pinyin": "Tā qù wèn Wáng tàitai."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "他上租屋網站找了很多資料",
+        "simplified": "他上租屋网站找了很多资料",
+        "pinyin": "Tā shàng zūwū wǎngzhàn zhǎo le hěn duō zīliào",
+        "line": 1,
+        "clue": {
+          "traditional": "上租屋網站找了很多資料",
+          "simplified": "上租屋网站找了很多资料"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-03-2-1.mp3",
+          "start": 52.49,
+          "end": 56.31
+        }
+      }
+    },
+    {
+      "traditional": "王太太為什麼收良介比較便宜的房租？",
+      "simplified": "王太太为什么收良介比较便宜的房租？",
+      "pinyin": "Wáng tàitai wèishénme shōu Liángjiè bǐjiào piányí de fángzū?",
+      "options": [
+        {
+          "traditional": "公寓離學校很遠。",
+          "simplified": "公寓离学校很远。",
+          "pinyin": "Gōngyù lí xuéxiào hěn yuǎn."
+        },
+        {
+          "traditional": "她知道留學生很辛苦。",
+          "simplified": "她知道留学生很辛苦。",
+          "pinyin": "Tā zhīdào liúxuéshēng hěn xīnkǔ."
+        },
+        {
+          "traditional": "可欣是她的學生。",
+          "simplified": "可欣是她的学生。",
+          "pinyin": "Kěxīn shì tā de xuéshēng."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "因為王太太的兒子在法國留學，她知道一個人在國外生活不容易。",
+        "simplified": "因为王太太的儿子在法国留学，她知道一个人在国外生活不容易。",
+        "pinyin": "Yīnwèi Wáng tàitai de érzi zài Fǎguó liúxué, tā zhīdào yígerén zài guówài shēnghuó bù róngyì.",
+        "line": 2,
+        "clue": {
+          "traditional": "一個人在國外生活不容易",
+          "simplified": "一个人在国外生活不容易"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-03-2-1.mp3",
+          "start": 112.68,
+          "end": 123.04
+        }
+      }
+    }
+  ],
+  "B2L04-R01": [
+    {
+      "traditional": "可欣為什麼忽然想去逛夜市？",
+      "simplified": "可欣为什么忽然想去逛夜市？",
+      "pinyin": "Kěxīn wèishénme hūrán xiǎng qù guàng yèshì?",
+      "options": [
+        {
+          "traditional": "她想去買衣服。",
+          "simplified": "她想去买衣服。",
+          "pinyin": "Tā xiǎng qù mǎi yīfu."
+        },
+        {
+          "traditional": "她很想吃臭豆腐。",
+          "pinyin": "Tā hěn xiǎng chī chòu dòufǔ."
+        },
+        {
+          "traditional": "良介請她介紹小吃。",
+          "simplified": "良介请她介绍小吃。",
+          "pinyin": "Liángjiè qǐng tā jièshào xiǎochī."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "請我給他們介紹介紹台灣的小吃。",
+        "simplified": "请我给他们介绍介绍台湾的小吃。",
+        "pinyin": "qǐng wǒ gěi tāmen jièshào jièshào Táiwān de xiǎochī.",
+        "line": 2,
+        "clue": {
+          "traditional": "請我給他們介紹介紹",
+          "simplified": "请我给他们介绍介绍"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-04-1-1.mp3",
+          "start": 32.63,
+          "end": 36.02
+        }
+      }
+    },
+    {
+      "traditional": "夜市的招牌上為什麼有英文、日文？",
+      "simplified": "夜市的招牌上为什么有英文、日文？",
+      "pinyin": "Yèshì de zhāopái shàng wèishénme yǒu Yīngwén, Rìwén?",
+      "options": [
+        {
+          "traditional": "這樣外國人也懂。",
+          "simplified": "这样外国人也懂。",
+          "pinyin": "Zhèyàng wàiguórén yě dǒng."
+        },
+        {
+          "traditional": "老闆都是外國人。",
+          "simplified": "老板都是外国人。",
+          "pinyin": "Lǎobǎn dōu shì wàiguórén."
+        },
+        {
+          "traditional": "台灣學生想學英文。",
+          "simplified": "台湾学生想学英文。",
+          "pinyin": "Táiwān xuéshēng xiǎng xué Yīngwén."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "就是希望外國遊客也看得懂。",
+        "simplified": "就是希望外国游客也看得懂。",
+        "pinyin": "jiùshì xīwàng wàiguó yóukè yě kàn de dǒng.",
+        "line": 15,
+        "clue": {
+          "traditional": "希望外國遊客也看得懂",
+          "simplified": "希望外国游客也看得懂"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-04-1-1.mp3",
+          "start": 121.25,
+          "end": 124.12
+        }
+      }
+    },
+    {
+      "traditional": "最後他們決定先去買什麼？",
+      "simplified": "最后他们决定先去买什么？",
+      "pinyin": "Zuìhòu tāmen juédìng xiān qù mǎi shénme?",
+      "options": [
+        {
+          "traditional": "珍珠奶茶。",
+          "pinyin": "Zhēnzhū nǎichá."
+        },
+        {
+          "traditional": "炸雞排。",
+          "simplified": "炸鸡排。",
+          "pinyin": "Zhá jīpái."
+        },
+        {
+          "traditional": "香蕉牛奶。",
+          "pinyin": "Xiāngjiāo niúnǎi."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "那麼我們先去買雞排",
+        "simplified": "那么我们先去买鸡排",
+        "pinyin": "nàme wǒmen xiān qù mǎi jīpái",
+        "line": 24,
+        "clue": {
+          "traditional": "先去買雞排",
+          "simplified": "先去买鸡排"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-04-1-1.mp3",
+          "start": 201.43,
+          "end": 204.16
+        }
+      }
+    }
+  ],
+  "B2L04-R02": [
+    {
+      "traditional": "要是你想去夜市，幾點去比較好？",
+      "simplified": "要是你想去夜市，几点去比较好？",
+      "pinyin": "Yàoshì nǐ xiǎng qù yèshì, jǐ diǎn qù bǐjiào hǎo?",
+      "options": [
+        {
+          "traditional": "中午十二點。",
+          "simplified": "中午十二点。",
+          "pinyin": "Zhōngwǔ shí'èr diǎn."
+        },
+        {
+          "traditional": "下午三點。",
+          "simplified": "下午三点。",
+          "pinyin": "Xiàwǔ sān diǎn."
+        },
+        {
+          "traditional": "晚上八點。",
+          "simplified": "晚上八点。",
+          "pinyin": "Wǎnshàng bā diǎn."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "一般的夜市大概從晚上六點開始",
+        "simplified": "一般的夜市大概从晚上六点开始",
+        "pinyin": "Yìbān de yèshì dàgài cóng wǎnshàng liù diǎn kāishǐ",
+        "line": 0,
+        "clue": {
+          "traditional": "從晚上六點開始",
+          "simplified": "从晚上六点开始"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-04-2-1.mp3",
+          "start": 19.98,
+          "end": 23.83
+        }
+      }
+    },
+    {
+      "traditional": "夜市的小吃，為什麼誰都吃得起？",
+      "simplified": "夜市的小吃，为什么谁都吃得起？",
+      "pinyin": "Yèshì de xiǎochī, wèishénme shéi dōu chī de qǐ?",
+      "options": [
+        {
+          "traditional": "價錢不貴。",
+          "simplified": "价钱不贵。",
+          "pinyin": "Jiàqián bú guì."
+        },
+        {
+          "traditional": "味道很香。",
+          "pinyin": "Wèidào hěn xiāng."
+        },
+        {
+          "traditional": "做法很特別。",
+          "simplified": "做法很特别。",
+          "pinyin": "Zuòfǎ hěn tèbié."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "價錢也便宜，誰都吃得起。",
+        "simplified": "价钱也便宜，谁都吃得起。",
+        "pinyin": "jiàqián yě piányí, shéi dōu chī de qǐ.",
+        "line": 1,
+        "clue": {
+          "traditional": "價錢也便宜",
+          "simplified": "价钱也便宜"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-04-2-1.mp3",
+          "start": 59.63,
+          "end": 63.36
+        }
+      }
+    },
+    {
+      "traditional": "對龍山寺有興趣的外國遊客，常常怎麼玩？",
+      "simplified": "对龙山寺有兴趣的外国游客，常常怎么玩？",
+      "pinyin": "Duì Lóngshān Sì yǒu xìngqù de wàiguó yóukè, chángcháng zěnme wán?",
+      "options": [
+        {
+          "traditional": "先逛夜市，再參觀寺廟。",
+          "simplified": "先逛夜市，再参观寺庙。",
+          "pinyin": "Xiān guàng yèshì, zài cānguān sìmiào."
+        },
+        {
+          "traditional": "先參觀寺廟，再逛夜市。",
+          "simplified": "先参观寺庙，再逛夜市。",
+          "pinyin": "Xiān cānguān sìmiào, zài guàng yèshì."
+        },
+        {
+          "traditional": "只參觀寺廟，不逛夜市。",
+          "simplified": "只参观寺庙，不逛夜市。",
+          "pinyin": "Zhǐ cānguān sìmiào, bú guàng yèshì."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "常常先去廟裡參觀，再去夜市逛逛。",
+        "simplified": "常常先去庙里参观，再去夜市逛逛。",
+        "pinyin": "chángcháng xiān qù miào lǐ cānguān, zài qù yèshì guàngguang.",
+        "line": 2,
+        "clue": {
+          "traditional": "先去廟裡參觀，再去夜市逛逛",
+          "simplified": "先去庙里参观，再去夜市逛逛"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-04-2-1.mp3",
+          "start": 120.87,
+          "end": 125.14
+        }
+      }
+    }
+  ],
+  "B2L05-R01": [
+    {
+      "traditional": "為什麼很快就找到汽車了？",
+      "simplified": "为什么很快就找到汽车了？",
+      "pinyin": "Wèishénme hěn kuài jiù zhǎodào qìchē le?",
+      "options": [
+        {
+          "traditional": "鄰居看見小偷了。",
+          "simplified": "邻居看见小偷了。",
+          "pinyin": "Línjū kànjiàn xiǎotōu le."
+        },
+        {
+          "traditional": "警察幫他們找。",
+          "simplified": "警察帮他们找。",
+          "pinyin": "Jǐngchá bāng tāmen zhǎo."
+        },
+        {
+          "traditional": "小偷把車開回來了。",
+          "simplified": "小偷把车开回来了。",
+          "pinyin": "Xiǎotōu bǎ chē kāi huílái le."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "因為警察來幫忙，所以很快就找到汽車了。",
+        "simplified": "因为警察来帮忙，所以很快就找到汽车了。",
+        "pinyin": "yīnwèi jǐngchá lái bāngmáng, suǒyǐ hěn kuài jiù zhǎodào qìchē le.",
+        "line": 3,
+        "clue": {
+          "traditional": "警察來幫忙",
+          "simplified": "警察来帮忙"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-05-1-1.mp3",
+          "start": 42.62,
+          "end": 48.2
+        }
+      }
+    },
+    {
+      "traditional": "晚上沒有雲的時候，明生和可欣在草地上做什麼？",
+      "simplified": "晚上没有云的时候，明生和可欣在草地上做什么？",
+      "pinyin": "Wǎnshàng méiyǒu yún de shíhòu, Míngshēng hé Kěxīn zài cǎodì shàng zuò shénme?",
+      "options": [
+        {
+          "traditional": "一邊唱歌，一邊跳舞。",
+          "simplified": "一边唱歌，一边跳舞。",
+          "pinyin": "Yìbiān chànggē, yìbiān tiàowǔ."
+        },
+        {
+          "traditional": "一邊野餐，一邊曬太陽。",
+          "simplified": "一边野餐，一边晒太阳。",
+          "pinyin": "Yìbiān yěcān, yìbiān shài tàiyáng."
+        },
+        {
+          "traditional": "一邊聊天，一邊看星星。",
+          "simplified": "一边聊天，一边看星星。",
+          "pinyin": "Yìbiān liáotiān, yìbiān kàn xīngxīng."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "躺在草地上聊天、看星星",
+        "pinyin": "tǎng zài cǎodì shàng liáotiān, kàn xīngxīng",
+        "line": 7,
+        "clue": {
+          "traditional": "聊天、看星星"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-05-1-1.mp3",
+          "start": 97.49,
+          "end": 100.97
+        }
+      }
+    },
+    {
+      "traditional": "明生的身體為什麼越來越健康？",
+      "simplified": "明生的身体为什么越来越健康？",
+      "pinyin": "Míngshēng de shēntǐ wèishénme yuèláiyuè jiànkāng?",
+      "options": [
+        {
+          "traditional": "他下班以後會運動。",
+          "simplified": "他下班以后会运动。",
+          "pinyin": "Tā xiàbān yǐhòu huì yùndòng."
+        },
+        {
+          "traditional": "他每天早上走路上班。",
+          "pinyin": "Tā měi tiān zǎoshàng zǒulù shàngbān."
+        },
+        {
+          "traditional": "他常常去吃牛排。",
+          "pinyin": "Tā chángcháng qù chī niúpái."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "我平常下班回來，有時候去游泳，有時候去打球",
+        "simplified": "我平常下班回来，有时候去游泳，有时候去打球",
+        "pinyin": "Wǒ píngcháng xiàbān huílái, yǒushíhòu qù yóuyǒng, yǒushíhòu qù dǎqiú",
+        "line": 13,
+        "clue": {
+          "traditional": "有時候去游泳，有時候去打球",
+          "simplified": "有时候去游泳，有时候去打球"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-05-1-1.mp3",
+          "start": 151.86,
+          "end": 158.14
+        }
+      }
+    }
+  ],
+  "B2L05-R02": [
+    {
+      "traditional": "幸福社區的人出門，為什麼要搭小巴士？",
+      "simplified": "幸福社区的人出门，为什么要搭小巴士？",
+      "pinyin": "Xìngfú Shèqū de rén chūmén, wèishénme yào dā xiǎo bāshì?",
+      "options": [
+        {
+          "traditional": "搭小巴士很便宜。",
+          "pinyin": "Dā xiǎo bāshì hěn piányí."
+        },
+        {
+          "traditional": "在山上走路很累。",
+          "pinyin": "Zài shān shàng zǒulù hěn lèi."
+        },
+        {
+          "traditional": "晚上走路很危險。",
+          "simplified": "晚上走路很危险。",
+          "pinyin": "Wǎnshàng zǒulù hěn wéixiǎn."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "可是因為在山上，走起路來很辛苦",
+        "simplified": "可是因为在山上，走起路来很辛苦",
+        "pinyin": "kěshì yīnwèi zài shān shàng, zǒu qǐ lù lái hěn xīnkǔ",
+        "line": 0,
+        "clue": {
+          "traditional": "走起路來很辛苦",
+          "simplified": "走起路来很辛苦"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-05-2-1.mp3",
+          "start": 23.67,
+          "end": 28.79
+        }
+      }
+    },
+    {
+      "traditional": "客人怎麼樣才可以進幸福社區？",
+      "simplified": "客人怎么样才可以进幸福社区？",
+      "pinyin": "Kèrén zěnmeyàng cái kěyǐ jìn Xìngfú Shèqū?",
+      "options": [
+        {
+          "traditional": "得先付停車費。",
+          "simplified": "得先付停车费。",
+          "pinyin": "Děi xiān fù tíngchē fèi."
+        },
+        {
+          "traditional": "得先打電話給鄰居。",
+          "simplified": "得先打电话给邻居。",
+          "pinyin": "Děi xiān dǎ diànhuà gěi línjū."
+        },
+        {
+          "traditional": "安全人員得先同意。",
+          "simplified": "安全人员得先同意。",
+          "pinyin": "Ānquán rényuán děi xiān tóngyì."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "門口的安全人員覺得沒有問題了，才可以進來。",
+        "simplified": "门口的安全人员觉得没有问题了，才可以进来。",
+        "pinyin": "ménkǒu de ānquán rényuán juéde méiyǒu wèntí le, cái kěyǐ jìnlái.",
+        "line": 1,
+        "clue": {
+          "traditional": "覺得沒有問題了",
+          "simplified": "觉得没有问题了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-05-2-1.mp3",
+          "start": 53.32,
+          "end": 58.87
+        }
+      }
+    },
+    {
+      "traditional": "中秋節的時候，社區的人在草地上做什麼？",
+      "simplified": "中秋节的时候，社区的人在草地上做什么？",
+      "pinyin": "Zhōngqiū Jié de shíhòu, shèqū de rén zài cǎodì shàng zuò shénme?",
+      "options": [
+        {
+          "traditional": "吃月餅、看月亮。",
+          "simplified": "吃月饼、看月亮。",
+          "pinyin": "Chī yuèbǐng, kàn yuèliàng."
+        },
+        {
+          "traditional": "烤肉、看星星。",
+          "pinyin": "Kǎo ròu, kàn xīngxīng."
+        },
+        {
+          "traditional": "踢足球、曬太陽。",
+          "simplified": "踢足球、晒太阳。",
+          "pinyin": "Tī zúqiú, shài tàiyáng."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "一邊看著又大又圓的月亮，一邊吃著又香又甜的月餅",
+        "simplified": "一边看着又大又圆的月亮，一边吃着又香又甜的月饼",
+        "pinyin": "yìbiān kàn zhe yòu dà yòu yuán de yuèliàng, yìbiān chī zhe yòu xiāng yòu tián de yuèbǐng",
+        "line": 2,
+        "clue": {
+          "traditional": "月亮，一邊吃著又香又甜的月餅",
+          "simplified": "月亮，一边吃着又香又甜的月饼"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-05-2-1.mp3",
+          "start": 98.62,
+          "end": 106.41
+        }
+      }
+    }
+  ],
+  "B2L06-R01": [
+    {
+      "traditional": "日本人唱歌的時候，一個人一次能點幾首？",
+      "simplified": "日本人唱歌的时候，一个人一次能点几首？",
+      "pinyin": "Rìběnrén chànggē de shíhòu, yígerén yí cì néng diǎn jǐ shǒu?",
+      "options": [
+        {
+          "traditional": "只能點一首。",
+          "simplified": "只能点一首。",
+          "pinyin": "Zhǐ néng diǎn yì shǒu."
+        },
+        {
+          "traditional": "可以點三首。",
+          "simplified": "可以点三首。",
+          "pinyin": "Kěyǐ diǎn sān shǒu."
+        },
+        {
+          "traditional": "想點幾首都可以。",
+          "simplified": "想点几首都可以。",
+          "pinyin": "Xiǎng diǎn jǐ shǒu dōu kěyǐ."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "每個人一次只能點一首歌",
+        "simplified": "每个人一次只能点一首歌",
+        "pinyin": "měi gè rén yí cì zhǐ néng diǎn yì shǒu gē",
+        "line": 5,
+        "clue": {
+          "traditional": "一次只能點一首歌",
+          "simplified": "一次只能点一首歌"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-06-1-1.mp3",
+          "start": 69.08,
+          "end": 72.72
+        }
+      }
+    },
+    {
+      "traditional": "良介為什麼怕唱不好？",
+      "simplified": "良介为什么怕唱不好？",
+      "pinyin": "Liángjiè wèishénme pà chàng bù hǎo?",
+      "options": [
+        {
+          "traditional": "他不喜歡唱歌。",
+          "simplified": "他不喜欢唱歌。",
+          "pinyin": "Tā bù xǐhuān chànggē."
+        },
+        {
+          "traditional": "他最近感冒了。",
+          "pinyin": "Tā zuìjìn gǎnmào le."
+        },
+        {
+          "traditional": "他常常會緊張。",
+          "simplified": "他常常会紧张。",
+          "pinyin": "Tā chángcháng huì jǐnzhāng."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "可是我很容易緊張，要是唱不好怎麼辦？",
+        "simplified": "可是我很容易紧张，要是唱不好怎么办？",
+        "pinyin": "Kěshì wǒ hěn róngyì jǐnzhāng, yàoshì chàng bùhǎo zěnmebàn?",
+        "line": 12,
+        "clue": {
+          "traditional": "我很容易緊張",
+          "simplified": "我很容易紧张"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-06-1-1.mp3",
+          "start": 129.45,
+          "end": 134.99
+        }
+      }
+    },
+    {
+      "traditional": "日本節目裡的那種機器是做什麼的？",
+      "simplified": "日本节目里的那种机器是做什么的？",
+      "pinyin": "Rìběn jiémù lǐ de nà zhǒng jīqì shì zuò shénme de?",
+      "options": [
+        {
+          "traditional": "教客人怎麼唱歌。",
+          "simplified": "教客人怎么唱歌。",
+          "pinyin": "Jiāo kèrén zěnme chànggē."
+        },
+        {
+          "traditional": "看客人唱得好不好。",
+          "pinyin": "Kàn kèrén chàng de hǎo bù hǎo."
+        },
+        {
+          "traditional": "幫客人點吃的東西。",
+          "simplified": "帮客人点吃的东西。",
+          "pinyin": "Bāng kèrén diǎn chī de dōngxi."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "用機器給唱歌的人打分數，這樣就可以知道自己唱得怎麼樣。",
+        "simplified": "用机器给唱歌的人打分数，这样就可以知道自己唱得怎么样。",
+        "pinyin": "yòng jīqì gěi chànggē de rén dǎfēnshù, zhèyàng jiù kěyǐ zhīdào zìjǐ chàng de zěnmeyàng.",
+        "line": 14,
+        "clue": {
+          "traditional": "給唱歌的人打分數",
+          "simplified": "给唱歌的人打分数"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-06-1-1.mp3",
+          "start": 158.33,
+          "end": 165.5
+        }
+      }
+    }
+  ],
+  "B2L06-R02": [
+    {
+      "traditional": "要是想省錢，幾點去唱歌最好？",
+      "simplified": "要是想省钱，几点去唱歌最好？",
+      "pinyin": "Yàoshì xiǎng shěngqián, jǐ diǎn qù chànggē zuì hǎo?",
+      "options": [
+        {
+          "traditional": "早上八點。",
+          "simplified": "早上八点。",
+          "pinyin": "Zǎoshàng bā diǎn."
+        },
+        {
+          "traditional": "下午三點。",
+          "simplified": "下午三点。",
+          "pinyin": "Xiàwǔ sān diǎn."
+        },
+        {
+          "traditional": "晚上十點。",
+          "simplified": "晚上十点。",
+          "pinyin": "Wǎnshàng shí diǎn."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "早上六點到中午十二點前最便宜",
+        "simplified": "早上六点到中午十二点前最便宜",
+        "pinyin": "zǎoshàng liù diǎn dào zhōngwǔ shí'èr diǎn qián zuì piányí",
+        "line": 1,
+        "clue": {
+          "traditional": "早上六點到中午十二點前最便宜",
+          "simplified": "早上六点到中午十二点前最便宜"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-06-2-1.mp3",
+          "start": 50.3,
+          "end": 54.09
+        }
+      }
+    },
+    {
+      "traditional": "唱歌的時候想吃到飽，要怎麼做？",
+      "simplified": "唱歌的时候想吃到饱，要怎么做？",
+      "pinyin": "Chànggē de shíhòu xiǎng chīdàobǎo, yào zěnme zuò?",
+      "options": [
+        {
+          "traditional": "早一點兒去排隊。",
+          "simplified": "早一点儿去排队。",
+          "pinyin": "Zǎo yìdiǎnr qù páiduì."
+        },
+        {
+          "traditional": "多給一些錢。",
+          "simplified": "多给一些钱。",
+          "pinyin": "Duō gěi yìxiē qián."
+        },
+        {
+          "traditional": "自己帶東西去吃。",
+          "simplified": "自己带东西去吃。",
+          "pinyin": "Zìjǐ dài dōngxi qù chī."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "只要你多付一點兒錢，就可以吃到飽",
+        "simplified": "只要你多付一点儿钱，就可以吃到饱",
+        "pinyin": "Zhǐyào nǐ duō fù yìdiǎnr qián, jiù kěyǐ chīdàobǎo",
+        "line": 2,
+        "clue": {
+          "traditional": "多付一點兒錢",
+          "simplified": "多付一点儿钱"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-06-2-1.mp3",
+          "start": 82.1,
+          "end": 86.31
+        }
+      }
+    },
+    {
+      "traditional": "為什麼有人傷心的時候會去唱歌？",
+      "simplified": "为什么有人伤心的时候会去唱歌？",
+      "pinyin": "Wèishénme yǒu rén shāngxīn de shíhòu huì qù chànggē?",
+      "options": [
+        {
+          "traditional": "那時候去比較便宜。",
+          "simplified": "那时候去比较便宜。",
+          "pinyin": "Nà shíhòu qù bǐjiào piányí."
+        },
+        {
+          "traditional": "想在那裡認識朋友。",
+          "simplified": "想在那里认识朋友。",
+          "pinyin": "Xiǎng zài nàlǐ rènshì péngyǒu."
+        },
+        {
+          "traditional": "唱完會比較開心。",
+          "simplified": "唱完会比较开心。",
+          "pinyin": "Chàng wán huì bǐjiào kāixīn."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "等唱完以後，心情就好多了。",
+        "simplified": "等唱完以后，心情就好多了。",
+        "pinyin": "děng chàng wán yǐhòu, xīnqíng jiù hǎo duō le.",
+        "line": 2,
+        "clue": {
+          "traditional": "心情就好多了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-06-2-1.mp3",
+          "start": 109.94,
+          "end": 113.45
+        }
+      }
+    }
+  ],
+  "B2L07-R01": [
+    {
+      "traditional": "可欣為什麼想讓美心請客？",
+      "simplified": "可欣为什么想让美心请客？",
+      "pinyin": "Kěxīn wèishénme xiǎng ràng Měixīn qǐngkè?",
+      "options": [
+        {
+          "traditional": "她忘了帶錢。",
+          "simplified": "她忘了带钱。",
+          "pinyin": "Tā wàngle dài qián."
+        },
+        {
+          "traditional": "她的錢被偷了。",
+          "simplified": "她的钱被偷了。",
+          "pinyin": "Tā de qián bèi tōu le."
+        },
+        {
+          "traditional": "她請過美心了。",
+          "simplified": "她请过美心了。",
+          "pinyin": "Tā qǐng guò Měixīn le."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "我今天出門時忘了帶錢包，現在一毛錢都沒有",
+        "simplified": "我今天出门时忘了带钱包，现在一毛钱都没有",
+        "pinyin": "wǒ jīntiān chūmén shí wàngle dài qiánbāo, xiànzài yì máo qián dōu méiyǒu",
+        "line": 9,
+        "clue": {
+          "traditional": "忘了帶錢包",
+          "simplified": "忘了带钱包"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-07-1-1.mp3",
+          "start": 86.55,
+          "end": 91.23
+        }
+      }
+    },
+    {
+      "traditional": "良介為什麼覺得訂票很難？",
+      "simplified": "良介为什么觉得订票很难？",
+      "pinyin": "Liángjiè wèishénme juéde dìngpiào hěn nán?",
+      "options": [
+        {
+          "traditional": "他不會用電腦。",
+          "simplified": "他不会用电脑。",
+          "pinyin": "Tā bú huì yòng diànnǎo."
+        },
+        {
+          "traditional": "他不知道網址。",
+          "simplified": "他不知道网址。",
+          "pinyin": "Tā bù zhīdào wǎngzhǐ."
+        },
+        {
+          "traditional": "他看不懂網站。",
+          "simplified": "他看不懂网站。",
+          "pinyin": "Tā kàn bù dǒng wǎngzhàn."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "可是看不懂網頁，覺得訂票很難。",
+        "simplified": "可是看不懂网页，觉得订票很难。",
+        "pinyin": "kěshì kàn bù dǒng wǎngyè, juéde dìngpiào hěn nán.",
+        "line": 16,
+        "clue": {
+          "traditional": "看不懂網頁",
+          "simplified": "看不懂网页"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-07-1-1.mp3",
+          "start": 143.42,
+          "end": 148.44
+        }
+      }
+    },
+    {
+      "traditional": "良介要怎麼拿到火車票？",
+      "simplified": "良介要怎么拿到火车票？",
+      "pinyin": "Liángjiè yào zěnme ná dào huǒchē piào?",
+      "options": [
+        {
+          "traditional": "去火車站排隊買票。",
+          "simplified": "去火车站排队买票。",
+          "pinyin": "Qù huǒchē zhàn páiduì mǎi piào."
+        },
+        {
+          "traditional": "先去便利商店付錢。",
+          "simplified": "先去便利商店付钱。",
+          "pinyin": "Xiān qù biànlì shāngdiàn fù qián."
+        },
+        {
+          "traditional": "等美心寄票給他。",
+          "simplified": "等美心寄票给他。",
+          "pinyin": "Děng Měixīn jì piào gěi tā."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "這個日期以前去便利商店付錢，就可以拿到票了。",
+        "simplified": "这个日期以前去便利商店付钱，就可以拿到票了。",
+        "pinyin": "zhège rìqí yǐqián qù biànlì shāngdiàn fù qián, jiù kěyǐ ná dào piào le.",
+        "line": 23,
+        "clue": {
+          "traditional": "去便利商店付錢",
+          "simplified": "去便利商店付钱"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-07-1-1.mp3",
+          "start": 211.87,
+          "end": 217.22
+        }
+      }
+    }
+  ],
+  "B2L07-R02": [
+    {
+      "traditional": "室友為什麼不想參加團體旅遊？",
+      "simplified": "室友为什么不想参加团体旅游？",
+      "pinyin": "Shìyǒu wèishénme bù xiǎng cānjiā tuántǐ lǚyóu?",
+      "options": [
+        {
+          "traditional": "團體旅遊太貴了。",
+          "simplified": "团体旅游太贵了。",
+          "pinyin": "Tuántǐ lǚyóu tài guì le."
+        },
+        {
+          "traditional": "他想自由一點兒。",
+          "simplified": "他想自由一点儿。",
+          "pinyin": "Tā xiǎng zìyóu yìdiǎnr."
+        },
+        {
+          "traditional": "他去過阿里山了。",
+          "simplified": "他去过阿里山了。",
+          "pinyin": "Tā qù guò Ālǐ Shān le."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "可是室友覺得自己去比較自由，也不趕時間",
+        "simplified": "可是室友觉得自己去比较自由，也不赶时间",
+        "pinyin": "kěshì shìyǒu juéde zìjǐ qù bǐjiào zìyóu, yě bù gǎn shíjiān",
+        "line": 1,
+        "clue": {
+          "traditional": "自己去比較自由",
+          "simplified": "自己去比较自由"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-07-2-1.mp3",
+          "start": 47.98,
+          "end": 54.65
+        }
+      }
+    },
+    {
+      "traditional": "他們為什麼沒訂台鐵的票？",
+      "simplified": "他们为什么没订台铁的票？",
+      "pinyin": "Tāmen wèishénme méi dìng Táitiě de piào?",
+      "options": [
+        {
+          "traditional": "那天的票賣完了。",
+          "simplified": "那天的票卖完了。",
+          "pinyin": "Nà tiān de piào mài wán le."
+        },
+        {
+          "traditional": "台鐵的網站壞了。",
+          "simplified": "台铁的网站坏了。",
+          "pinyin": "Táitiě de wǎngzhàn huài le."
+        },
+        {
+          "traditional": "室友不想搭火車。",
+          "simplified": "室友不想搭火车。",
+          "pinyin": "Shìyǒu bù xiǎng dā huǒchē."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "沒想到剛上台鐵的網站，就發現春假第一天的票都賣光了。",
+        "simplified": "没想到刚上台铁的网站，就发现春假第一天的票都卖光了。",
+        "pinyin": "Méixiǎngdào gāng shàng Táitiě de wǎngzhàn, jiù fāxiàn chūnjià dìyī tiān de piào dōu mài guāng le.",
+        "line": 1,
+        "clue": {
+          "traditional": "春假第一天的票都賣光了",
+          "simplified": "春假第一天的票都卖光了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-07-2-1.mp3",
+          "start": 72.56,
+          "end": 80.71
+        }
+      }
+    },
+    {
+      "traditional": "室友為什麼忽然大叫？",
+      "simplified": "室友为什么忽然大叫？",
+      "pinyin": "Shìyǒu wèishénme hūrán dà jiào?",
+      "options": [
+        {
+          "traditional": "他吃到雞肉飯了。",
+          "simplified": "他吃到鸡肉饭了。",
+          "pinyin": "Tā chī dào jīròu fàn le."
+        },
+        {
+          "traditional": "他的信用卡不見了。",
+          "simplified": "他的信用卡不见了。",
+          "pinyin": "Tā de xìnyòngkǎ bú jiàn le."
+        },
+        {
+          "traditional": "他訂到小火車票了。",
+          "simplified": "他订到小火车票了。",
+          "pinyin": "Tā dìng dào xiǎo huǒchē piào le."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "「成功了！阿里山小火車的票訂到了！」",
+        "simplified": "「成功了！阿里山小火车的票订到了！」",
+        "pinyin": "“Chénggōng le! Ālǐ Shān xiǎo huǒchē de piào dìng dào le!”",
+        "line": 2,
+        "clue": {
+          "traditional": "阿里山小火車的票訂到了",
+          "simplified": "阿里山小火车的票订到了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-07-2-1.mp3",
+          "start": 136.03,
+          "end": 140.62
+        }
+      }
+    }
+  ],
+  "B2L08-R01": [
+    {
+      "traditional": "美心為什麼希望以凡把貼紙給她？",
+      "simplified": "美心为什么希望以凡把贴纸给她？",
+      "pinyin": "Měixīn wèishénme xīwàng Yǐfán bǎ tiēzhǐ gěi tā?",
+      "options": [
+        {
+          "traditional": "她覺得那張貼紙很可愛。",
+          "simplified": "她觉得那张贴纸很可爱。",
+          "pinyin": "Tā juéde nà zhāng tiēzhǐ hěn kě'ài."
+        },
+        {
+          "traditional": "再一張就能換娃娃了。",
+          "simplified": "再一张就能换娃娃了。",
+          "pinyin": "Zài yì zhāng jiù néng huàn wáwa le."
+        },
+        {
+          "traditional": "她想把貼紙送給店員。",
+          "simplified": "她想把贴纸送给店员。",
+          "pinyin": "Tā xiǎng bǎ tiēzhǐ sòng gěi diànyuán."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "我只差一張",
+        "simplified": "我只差一张",
+        "pinyin": "Wǒ zhǐ chà yì zhāng",
+        "line": 3,
+        "clue": {
+          "traditional": "只差一張",
+          "simplified": "只差一张"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-08-1-1.mp3",
+          "start": 35.82,
+          "end": 37.1
+        }
+      }
+    },
+    {
+      "traditional": "怎麼做才可以得到便利商店的貼紙？",
+      "simplified": "怎么做才可以得到便利商店的贴纸？",
+      "pinyin": "Zěnme zuò cái kěyǐ dédào biànlì shāngdiàn de tiēzhǐ?",
+      "options": [
+        {
+          "traditional": "買八十塊錢的東西。",
+          "simplified": "买八十块钱的东西。",
+          "pinyin": "Mǎi bāshí kuài qián de dōngxi."
+        },
+        {
+          "traditional": "買四十塊錢的東西。",
+          "simplified": "买四十块钱的东西。",
+          "pinyin": "Mǎi sìshí kuài qián de dōngxi."
+        },
+        {
+          "traditional": "看門口貼的海報。",
+          "simplified": "看门口贴的海报。",
+          "pinyin": "Kàn ménkǒu tiē de hǎibào."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "買東西只要滿八十元，就會有一張貼紙",
+        "simplified": "买东西只要满八十元，就会有一张贴纸",
+        "pinyin": "mǎi dōngxi zhǐyào mǎn bāshí yuán, jiù huì yǒu yì zhāng tiēzhǐ",
+        "line": 5,
+        "clue": {
+          "traditional": "滿八十元",
+          "simplified": "满八十元"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-08-1-1.mp3",
+          "start": 54.72,
+          "end": 59.26
+        }
+      }
+    },
+    {
+      "traditional": "一開始，商人為什麼想出這個辦法？",
+      "simplified": "一开始，商人为什么想出这个办法？",
+      "pinyin": "Yìkāishǐ, shāngrén wèishénme xiǎng chū zhège bànfǎ?",
+      "options": [
+        {
+          "traditional": "想賣史努比娃娃。",
+          "simplified": "想卖史努比娃娃。",
+          "pinyin": "Xiǎng mài Shǐnǔbǐ wáwa."
+        },
+        {
+          "traditional": "想介紹台灣文化。",
+          "simplified": "想介绍台湾文化。",
+          "pinyin": "Xiǎng jièshào Táiwān wénhuà."
+        },
+        {
+          "traditional": "想讓更多客人來。",
+          "simplified": "想让更多客人来。",
+          "pinyin": "Xiǎng ràng gèng duō kèrén lái."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "一開始是商人為了吸引顧客，才想出這個辦法的。",
+        "simplified": "一开始是商人为了吸引顾客，才想出这个办法的。",
+        "pinyin": "Yìkāishǐ shì shāngrén wèile xīyǐn gùkè, cái xiǎng chū zhège bànfǎ de.",
+        "line": 11,
+        "clue": {
+          "traditional": "為了吸引顧客",
+          "simplified": "为了吸引顾客"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-08-1-1.mp3",
+          "start": 129.71,
+          "end": 135.07
+        }
+      }
+    }
+  ],
+  "B2L08-R02": [
+    {
+      "traditional": "靜文跟以前有什麼不一樣？",
+      "simplified": "静文跟以前有什么不一样？",
+      "pinyin": "Jìngwén gēn yǐqián yǒu shénme bù yíyàng?",
+      "options": [
+        {
+          "traditional": "她不來上課了。",
+          "simplified": "她不来上课了。",
+          "pinyin": "Tā bù lái shàngkè le."
+        },
+        {
+          "traditional": "她不寫作業了。",
+          "simplified": "她不写作业了。",
+          "pinyin": "Tā bù xiě zuòyè le."
+        },
+        {
+          "traditional": "她不看韓劇了。",
+          "simplified": "她不看韩剧了。",
+          "pinyin": "Tā bú kàn Hánjù le."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "不但上課的時候打瞌睡，連作業也不寫。",
+        "simplified": "不但上课的时候打瞌睡，连作业也不写。",
+        "pinyin": "búdàn shàngkè de shíhòu dǎ kēshuì, lián zuòyè yě bù xiě.",
+        "line": 0,
+        "clue": {
+          "traditional": "連作業也不寫",
+          "simplified": "连作业也不写"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-08-2-1.mp3",
+          "start": 9.81,
+          "end": 14.75
+        }
+      }
+    },
+    {
+      "traditional": "靜文為什麼有這些改變？",
+      "simplified": "静文为什么有这些改变？",
+      "pinyin": "Jìngwén wèishénme yǒu zhèxiē gǎibiàn?",
+      "options": [
+        {
+          "traditional": "她太喜歡看韓劇了。",
+          "simplified": "她太喜欢看韩剧了。",
+          "pinyin": "Tā tài xǐhuān kàn Hánjù le."
+        },
+        {
+          "traditional": "她最近身體不舒服。",
+          "simplified": "她最近身体不舒服。",
+          "pinyin": "Tā zuìjìn shēntǐ bù shūfu."
+        },
+        {
+          "traditional": "她最近工作太忙了。",
+          "pinyin": "Tā zuìjìn gōngzuò tài máng le."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "原來她最近愛上了韓國連續劇，每天都花很多時間看",
+        "simplified": "原来她最近爱上了韩国连续剧，每天都花很多时间看",
+        "pinyin": "Yuánlái tā zuìjìn àishàng le Hánguó liánxùjù, měitiān dōu huā hěn duō shíjiān kàn",
+        "line": 0,
+        "clue": {
+          "traditional": "愛上了韓國連續劇",
+          "simplified": "爱上了韩国连续剧"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-08-2-1.mp3",
+          "start": 22.66,
+          "end": 30.37
+        }
+      }
+    },
+    {
+      "traditional": "靜文為什麼打算去韓國？",
+      "simplified": "静文为什么打算去韩国？",
+      "pinyin": "Jìngwén wèishénme dǎsuàn qù Hánguó?",
+      "options": [
+        {
+          "traditional": "想在韓國找工作。",
+          "simplified": "想在韩国找工作。",
+          "pinyin": "Xiǎng zài Hánguó zhǎo gōngzuò."
+        },
+        {
+          "traditional": "想跟可欣去旅行。",
+          "pinyin": "Xiǎng gēn Kěxīn qù lǚxíng."
+        },
+        {
+          "traditional": "想把韓國話學好。",
+          "simplified": "想把韩国话学好。",
+          "pinyin": "Xiǎng bǎ Hánguó huà xuéhǎo."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "她還計畫後年到韓國去遊學，因為這樣不但可以學韓國話",
+        "simplified": "她还计划后年到韩国去游学，因为这样不但可以学韩国话",
+        "pinyin": "Tā hái jìhuà hòunián dào Hánguó qù yóuxué, yīnwèi zhèyàng búdàn kěyǐ xué Hánguó huà",
+        "line": 1,
+        "clue": {
+          "traditional": "可以學韓國話",
+          "simplified": "可以学韩国话"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-08-2-1.mp3",
+          "start": 63.99,
+          "end": 71.44
+        }
+      }
+    }
+  ],
+  "B2L09-R01": [
+    {
+      "traditional": "已經半夜了，可欣為什麼還不睡覺？",
+      "simplified": "已经半夜了，可欣为什么还不睡觉？",
+      "pinyin": "Yǐjīng bànyè le, Kěxīn wèishénme hái bú shuìjiào?",
+      "options": [
+        {
+          "traditional": "她的書還沒念完。",
+          "simplified": "她的书还没念完。",
+          "pinyin": "Tā de shū háiméi niàn wán."
+        },
+        {
+          "traditional": "她的報告還沒寫完。",
+          "simplified": "她的报告还没写完。",
+          "pinyin": "Tā de bàogào háiméi xiě wán."
+        },
+        {
+          "traditional": "她的衣服還沒洗完。",
+          "simplified": "她的衣服还没洗完。",
+          "pinyin": "Tā de yīfu háiméi xǐ wán."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "我還有十幾頁沒念完。",
+        "simplified": "我还有十几页没念完。",
+        "pinyin": "wǒ háiyǒu shíjǐ yè méi niàn wán.",
+        "line": 1,
+        "clue": {
+          "traditional": "還有十幾頁沒念完",
+          "simplified": "还有十几页没念完"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-09-1-1.mp3",
+          "start": 36.41,
+          "end": 38.48
+        }
+      }
+    },
+    {
+      "traditional": "可欣為什麼要修日本歷史這門課？",
+      "simplified": "可欣为什么要修日本历史这门课？",
+      "pinyin": "Kěxīn wèishénme yào xiū Rìběn lìshǐ zhè mén kè?",
+      "options": [
+        {
+          "traditional": "這門課不用考試。",
+          "simplified": "这门课不用考试。",
+          "pinyin": "Zhè mén kè búyòng kǎoshì."
+        },
+        {
+          "traditional": "美心也修這門課。",
+          "simplified": "美心也修这门课。",
+          "pinyin": "Měixīn yě xiū zhè mén kè."
+        },
+        {
+          "traditional": "那位教授教得好。",
+          "pinyin": "Nà wèi jiàoshòu jiāo de hǎo."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "因為那位教授的知識很豐富，教法也很好。",
+        "simplified": "因为那位教授的知识很丰富，教法也很好。",
+        "pinyin": "Yīnwèi nà wèi jiàoshòu de zhīshì hěn fēngfù, jiàofǎ yě hěn hǎo.",
+        "line": 5,
+        "clue": {
+          "traditional": "教法也很好"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-09-1-1.mp3",
+          "start": 63.98,
+          "end": 69.35
+        }
+      }
+    },
+    {
+      "traditional": "可欣上次為什麼考得比較差？",
+      "simplified": "可欣上次为什么考得比较差？",
+      "pinyin": "Kěxīn shàng cì wèishénme kǎo de bǐjiào chà?",
+      "options": [
+        {
+          "traditional": "她那天遲到了。",
+          "simplified": "她那天迟到了。",
+          "pinyin": "Tā nà tiān chídào le."
+        },
+        {
+          "traditional": "她那天太緊張了。",
+          "simplified": "她那天太紧张了。",
+          "pinyin": "Tā nà tiān tài jǐnzhāng le."
+        },
+        {
+          "traditional": "她那天吃不下飯。",
+          "simplified": "她那天吃不下饭。",
+          "pinyin": "Tā nà tiān chī bú xià fàn."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "上次考試我太緊張，有幾題沒寫完，考得比較差",
+        "simplified": "上次考试我太紧张，有几题没写完，考得比较差",
+        "pinyin": "Shàng cì kǎoshì wǒ tài jǐnzhāng, yǒu jǐ tí méi xiě wán, kǎo de bǐjiào chà",
+        "line": 9,
+        "clue": {
+          "traditional": "我太緊張",
+          "simplified": "我太紧张"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-09-1-1.mp3",
+          "start": 102.21,
+          "end": 107.59
+        }
+      }
+    }
+  ],
+  "B2L09-R02": [
+    {
+      "traditional": "良介還需要多練習什麼？",
+      "simplified": "良介还需要多练习什么？",
+      "pinyin": "Liángjiè hái xūyào duō liànxí shénme?",
+      "options": [
+        {
+          "traditional": "生字跟課文。",
+          "simplified": "生字跟课文。",
+          "pinyin": "Shēngzì gēn kèwén."
+        },
+        {
+          "traditional": "怎麼寫漢字。",
+          "simplified": "怎么写汉字。",
+          "pinyin": "Zěnme xiě Hànzì."
+        },
+        {
+          "traditional": "文法跟聲調。",
+          "simplified": "文法跟声调。",
+          "pinyin": "Wénfǎ gēn shēngdiào."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "但是文法跟聲調這兩個部分還需要多練習。",
+        "simplified": "但是文法跟声调这两个部分还需要多练习。",
+        "pinyin": "dànshì wénfǎ gēn shēngdiào zhè liǎng ge bùfèn hái xūyào duō liànxí.",
+        "line": 0,
+        "clue": {
+          "traditional": "文法跟聲調",
+          "simplified": "文法跟声调"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-09-2-1.mp3",
+          "start": 37.15,
+          "end": 42.78
+        }
+      }
+    },
+    {
+      "traditional": "良介平常怎麼練習說中文？",
+      "simplified": "良介平常怎么练习说中文？",
+      "pinyin": "Liángjiè píngcháng zěnme liànxí shuō Zhōngwén?",
+      "options": [
+        {
+          "traditional": "常跟朋友說中文。",
+          "simplified": "常跟朋友说中文。",
+          "pinyin": "Cháng gēn péngyǒu shuō Zhōngwén."
+        },
+        {
+          "traditional": "常去圖書館借書。",
+          "simplified": "常去图书馆借书。",
+          "pinyin": "Cháng qù túshūguǎn jiè shū."
+        },
+        {
+          "traditional": "常看台灣連續劇。",
+          "simplified": "常看台湾连续剧。",
+          "pinyin": "Cháng kàn Táiwān liánxùjù."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "良介在台灣交了不少朋友，他常跟他們練習說中文",
+        "simplified": "良介在台湾交了不少朋友，他常跟他们练习说中文",
+        "pinyin": "Liángjiè zài Táiwān jiāo le bùshǎo péngyǒu, tā cháng gēn tāmen liànxí shuō Zhōngwén",
+        "line": 2,
+        "clue": {
+          "traditional": "常跟他們練習說中文",
+          "simplified": "常跟他们练习说中文"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-09-2-1.mp3",
+          "start": 76.55,
+          "end": 82.6
+        }
+      }
+    },
+    {
+      "traditional": "良介迷路那次，為什麼很感動？",
+      "simplified": "良介迷路那次，为什么很感动？",
+      "pinyin": "Liángjiè mílù nà cì, wèishénme hěn gǎndòng?",
+      "options": [
+        {
+          "traditional": "他自己找到路了。",
+          "pinyin": "Tā zìjǐ zhǎodào lù le."
+        },
+        {
+          "traditional": "有人馬上來幫他。",
+          "simplified": "有人马上来帮他。",
+          "pinyin": "Yǒu rén mǎshàng lái bāng tā."
+        },
+        {
+          "traditional": "同學開車來找他。",
+          "simplified": "同学开车来找他。",
+          "pinyin": "Tóngxué kāichē lái zhǎo tā."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "就馬上來幫忙，告訴他怎麼走，讓良介非常感動。",
+        "simplified": "就马上来帮忙，告诉他怎么走，让良介非常感动。",
+        "pinyin": "jiù mǎshàng lái bāngmáng, gàosu tā zěnme zǒu, ràng Liángjiè fēicháng gǎndòng.",
+        "line": 2,
+        "clue": {
+          "traditional": "馬上來幫忙",
+          "simplified": "马上来帮忙"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-09-2-1.mp3",
+          "start": 101.34,
+          "end": 108.24
+        }
+      }
+    }
+  ],
+  "B2L10-R01": [
+    {
+      "traditional": "美心為什麼要去看醫生？",
+      "simplified": "美心为什么要去看医生？",
+      "pinyin": "Měixīn wèishénme yào qù kàn yīshēng?",
+      "options": [
+        {
+          "traditional": "她的腿受傷了。",
+          "simplified": "她的腿受伤了。",
+          "pinyin": "Tā de tuǐ shòushāng le."
+        },
+        {
+          "traditional": "她最近變胖了。",
+          "simplified": "她最近变胖了。",
+          "pinyin": "Tā zuìjìn biàn pàng le."
+        },
+        {
+          "traditional": "她的感冒還沒好。",
+          "simplified": "她的感冒还没好。",
+          "pinyin": "Tā de gǎnmào háiméi hǎo."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "我鼻子很不舒服，感冒一個星期了。",
+        "simplified": "我鼻子很不舒服，感冒一个星期了。",
+        "pinyin": "Wǒ bízi hěn bù shūfu, gǎnmào yíge xīngqí le.",
+        "line": 2,
+        "clue": {
+          "traditional": "感冒一個星期了",
+          "simplified": "感冒一个星期了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-10-1-1.mp3",
+          "start": 24.43,
+          "end": 28.4
+        }
+      }
+    },
+    {
+      "traditional": "良介覺得健身最重要的目的是什麼？",
+      "simplified": "良介觉得健身最重要的目的是什么？",
+      "pinyin": "Liángjiè juéde jiànshēn zuì zhòngyào de mùdì shì shénme?",
+      "options": [
+        {
+          "traditional": "讓人變瘦。",
+          "simplified": "让人变瘦。",
+          "pinyin": "Ràng rén biàn shòu."
+        },
+        {
+          "traditional": "讓身體健康。",
+          "simplified": "让身体健康。",
+          "pinyin": "Ràng shēntǐ jiànkāng."
+        },
+        {
+          "traditional": "讓人變年輕。",
+          "simplified": "让人变年轻。",
+          "pinyin": "Ràng rén biàn niánqīng."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "最重要的目的是讓妳身體健康啊！",
+        "simplified": "最重要的目的是让你身体健康啊！",
+        "pinyin": "zuì zhòngyào de mùdì shì ràng nǐ shēntǐ jiànkāng a!",
+        "line": 13,
+        "clue": {
+          "traditional": "讓妳身體健康",
+          "simplified": "让你身体健康"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-10-1-1.mp3",
+          "start": 116.29,
+          "end": 120.22
+        }
+      }
+    },
+    {
+      "traditional": "可欣的哥哥為什麼有時候沒吃早餐？",
+      "simplified": "可欣的哥哥为什么有时候没吃早餐？",
+      "pinyin": "Kěxīn de gēge wèishénme yǒushíhòu méi chī zǎocān?",
+      "options": [
+        {
+          "traditional": "他太晚起床了。",
+          "pinyin": "Tā tài wǎn qǐchuáng le."
+        },
+        {
+          "traditional": "他想要瘦一點兒。",
+          "simplified": "他想要瘦一点儿。",
+          "pinyin": "Tā xiǎng yào shòu yìdiǎnr."
+        },
+        {
+          "traditional": "他要先去健身。",
+          "pinyin": "Tā yào xiān qù jiànshēn."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "像我哥哥常開夜車，早上就起不來，有時候來不及吃早餐就去上班了。",
+        "simplified": "像我哥哥常开夜车，早上就起不来，有时候来不及吃早餐就去上班了。",
+        "pinyin": "xiàng wǒ gēge cháng kāiyèchē, zǎoshàng jiù qǐ bù lái, yǒushíhòu láibùjí chī zǎocān jiù qù shàngbān le.",
+        "line": 20,
+        "clue": {
+          "traditional": "早上就起不來",
+          "simplified": "早上就起不来"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-10-1-1.mp3",
+          "start": 187.71,
+          "end": 194.83
+        }
+      }
+    }
+  ],
+  "B2L10-R02": [
+    {
+      "traditional": "跟家人或是朋友一起運動，有什麼好處？",
+      "simplified": "跟家人或是朋友一起运动，有什么好处？",
+      "pinyin": "Gēn jiārén huòshì péngyǒu yìqǐ yùndòng, yǒu shénme hǎochù?",
+      "options": [
+        {
+          "traditional": "大家都可以省錢。",
+          "simplified": "大家都可以省钱。",
+          "pinyin": "Dàjiā dōu kěyǐ shěngqián."
+        },
+        {
+          "traditional": "大家的關係會更好。",
+          "simplified": "大家的关系会更好。",
+          "pinyin": "Dàjiā de guānxì huì gèng hǎo."
+        },
+        {
+          "traditional": "大家都不用看醫生。",
+          "simplified": "大家都不用看医生。",
+          "pinyin": "Dàjiā dōu búyòng kàn yīshēng."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "不但身體會越來越健康，也會讓大家的關係更好呢！",
+        "simplified": "不但身体会越来越健康，也会让大家的关系更好呢！",
+        "pinyin": "búdàn shēntǐ huì yuèláiyuè jiànkāng, yě huì ràng dàjiā de guānxì gèng hǎo ne!",
+        "line": 0,
+        "clue": {
+          "traditional": "讓大家的關係更好",
+          "simplified": "让大家的关系更好"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-10-2-1.mp3",
+          "start": 32.5,
+          "end": 37.71
+        }
+      }
+    },
+    {
+      "traditional": "很多學生白天上課為什麼沒有精神？",
+      "simplified": "很多学生白天上课为什么没有精神？",
+      "pinyin": "Hěn duō xuéshēng báitiān shàngkè wèishénme méiyǒu jīngshén?",
+      "options": [
+        {
+          "traditional": "他們太晚睡覺。",
+          "simplified": "他们太晚睡觉。",
+          "pinyin": "Tāmen tài wǎn shuìjiào."
+        },
+        {
+          "traditional": "他們沒吃早餐。",
+          "simplified": "他们没吃早餐。",
+          "pinyin": "Tāmen méi chī zǎocān."
+        },
+        {
+          "traditional": "他們運動得太累了。",
+          "simplified": "他们运动得太累了。",
+          "pinyin": "Tāmen yùndòng de tài lèi le."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "總是念書念到半夜才去睡覺，所以白天上課就沒有精神",
+        "simplified": "总是念书念到半夜才去睡觉，所以白天上课就没有精神",
+        "pinyin": "zǒngshì niànshū niàn dào bànyè cái qù shuìjiào, suǒyǐ báitiān shàngkè jiù méiyǒu jīngshén",
+        "line": 1,
+        "clue": {
+          "traditional": "念到半夜才去睡覺",
+          "simplified": "念到半夜才去睡觉"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-10-2-1.mp3",
+          "start": 46.65,
+          "end": 53.19
+        }
+      }
+    },
+    {
+      "traditional": "心情不好的時候，課文建議我們做什麼？",
+      "simplified": "心情不好的时候，课文建议我们做什么？",
+      "pinyin": "Xīnqíng bùhǎo de shíhòu, kèwén jiànyì wǒmen zuò shénme?",
+      "options": [
+        {
+          "traditional": "去看醫生。",
+          "simplified": "去看医生。",
+          "pinyin": "Qù kàn yīshēng."
+        },
+        {
+          "traditional": "睡午覺。",
+          "simplified": "睡午觉。",
+          "pinyin": "Shuì wǔjiào."
+        },
+        {
+          "traditional": "打掃房間。",
+          "simplified": "打扫房间。",
+          "pinyin": "Dǎsǎo fángjiān."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "就出門去散散步、游游泳，或是在家裡做做家事",
+        "simplified": "就出门去散散步、游游泳，或是在家里做做家事",
+        "pinyin": "jiù chūmén qù sàn sànbù, yóu yóuyǒng, huòshì zài jiālǐ zuò zuò jiāshì",
+        "line": 2,
+        "clue": {
+          "traditional": "在家裡做做家事",
+          "simplified": "在家里做做家事"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-10-2-1.mp3",
+          "start": 87.05,
+          "end": 92.64
+        }
+      }
+    }
+  ],
+  "B2L11-R01": [
+    {
+      "traditional": "最近校園裡為什麼有很多攤子？",
+      "simplified": "最近校园里为什么有很多摊子？",
+      "pinyin": "Zuìjìn xiàoyuán lǐ wèishénme yǒu hěn duō tānzi?",
+      "options": [
+        {
+          "traditional": "學校在辦夜市。",
+          "simplified": "学校在办夜市。",
+          "pinyin": "Xuéxiào zài bàn yèshì."
+        },
+        {
+          "traditional": "社團在介紹自己。",
+          "simplified": "社团在介绍自己。",
+          "pinyin": "Shètuán zài jièshào zìjǐ."
+        },
+        {
+          "traditional": "學生在賣舊書。",
+          "simplified": "学生在卖旧书。",
+          "pinyin": "Xuéshēng zài mài jiù shū."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "每個學期開學的時候，學生社團的社員都會給新生介紹自己的社團，讓新生知道他們有什麼活動。",
+        "simplified": "每个学期开学的时候，学生社团的社员都会给新生介绍自己的社团，让新生知道他们有什么活动。",
+        "pinyin": "Měi ge xuéqí kāixué de shíhòu, xuéshēng shètuán de shèyuán dōu huì gěi xīnshēng jièshào zìjǐ de shètuán, ràng xīnshēng zhīdào tāmen yǒu shénme huódòng.",
+        "line": 2,
+        "clue": {
+          "traditional": "給新生介紹自己的社團",
+          "simplified": "给新生介绍自己的社团"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-11-1-1.mp3",
+          "start": 30.39,
+          "end": 42.78
+        }
+      }
+    },
+    {
+      "traditional": "以凡為什麼沒辦法馬上決定參加什麼社團？",
+      "simplified": "以凡为什么没办法马上决定参加什么社团？",
+      "pinyin": "Yǐfán wèishénme méi bànfǎ mǎshàng juédìng cānjiā shénme shètuán?",
+      "options": [
+        {
+          "traditional": "他沒有時間參加社團。",
+          "simplified": "他没有时间参加社团。",
+          "pinyin": "Tā méiyǒu shíjiān cānjiā shètuán."
+        },
+        {
+          "traditional": "他對社團都不感興趣。",
+          "simplified": "他对社团都不感兴趣。",
+          "pinyin": "Tā duì shètuán dōu bù gǎnxìngqù."
+        },
+        {
+          "traditional": "他覺得每個社團都很好。",
+          "simplified": "他觉得每个社团都很好。",
+          "pinyin": "Tā juéde měi ge shètuán dōu hěn hǎo."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "每個社團看起來都很吸引人，真的很難立刻決定。",
+        "simplified": "每个社团看起来都很吸引人，真的很难立刻决定。",
+        "pinyin": "Měi ge shètuán kànqǐlái dōu hěn xīyǐn rén, zhēnde hěn nán lìkè juédìng.",
+        "line": 6,
+        "clue": {
+          "traditional": "都很吸引人"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-11-1-1.mp3",
+          "start": 54.91,
+          "end": 60.57
+        }
+      }
+    },
+    {
+      "traditional": "良介為什麼想參加吉他社？",
+      "simplified": "良介为什么想参加吉他社？",
+      "pinyin": "Liángjiè wèishénme xiǎng cānjiā jítā shè?",
+      "options": [
+        {
+          "traditional": "他想複習以前學過的。",
+          "simplified": "他想复习以前学过的。",
+          "pinyin": "Tā xiǎng fùxí yǐqián xué guò de."
+        },
+        {
+          "traditional": "他想讓自己更勇敢。",
+          "simplified": "他想让自己更勇敢。",
+          "pinyin": "Tā xiǎng ràng zìjǐ gèng yǒnggǎn."
+        },
+        {
+          "traditional": "他想跟社員談戀愛。",
+          "simplified": "他想跟社员谈恋爱。",
+          "pinyin": "Tā xiǎng gēn shèyuán tán liàn'ài."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "很多技巧都忘了，我想複習複習。",
+        "simplified": "很多技巧都忘了，我想复习复习。",
+        "pinyin": "hěn duō jìqiǎo dōu wàngle, wǒ xiǎng fùxí fùxí.",
+        "line": 13,
+        "clue": {
+          "traditional": "我想複習複習",
+          "simplified": "我想复习复习"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-11-1-1.mp3",
+          "start": 118.08,
+          "end": 122.61
+        }
+      }
+    }
+  ],
+  "B2L11-R02": [
+    {
+      "traditional": "愛心服務社什麼時候去服務？",
+      "simplified": "爱心服务社什么时候去服务？",
+      "pinyin": "Àixīn fúwù shè shénme shíhòu qù fúwù?",
+      "options": [
+        {
+          "traditional": "每天下課以後。",
+          "simplified": "每天下课以后。",
+          "pinyin": "Měitiān xiàkè yǐhòu."
+        },
+        {
+          "traditional": "星期六或星期天。",
+          "pinyin": "Xīngqíliù huò xīngqítiān."
+        },
+        {
+          "traditional": "放暑假的時候。",
+          "simplified": "放暑假的时候。",
+          "pinyin": "Fàng shǔjià de shíhòu."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "社團每個月都會安排兩次活動，利用週末到一些地方去服務。",
+        "simplified": "社团每个月都会安排两次活动，利用周末到一些地方去服务。",
+        "pinyin": "Shètuán měi ge yuè dōu huì ānpái liǎng cì huódòng, lìyòng zhōumò dào yìxiē dìfāng qù fúwù.",
+        "line": 0,
+        "clue": {
+          "traditional": "利用週末",
+          "simplified": "利用周末"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-11-2-1.mp3",
+          "start": 13.45,
+          "end": 21.83
+        }
+      }
+    },
+    {
+      "traditional": "在育幼院，社員怎麼幫助比較大的孩子？",
+      "simplified": "在育幼院，社员怎么帮助比较大的孩子？",
+      "pinyin": "Zài yùyòuyuàn, shèyuán zěnme bāngzhù bǐjiào dà de háizi?",
+      "options": [
+        {
+          "traditional": "教他們刷牙。",
+          "simplified": "教他们刷牙。",
+          "pinyin": "Jiāo tāmen shuāyá."
+        },
+        {
+          "traditional": "幫他們掛號。",
+          "simplified": "帮他们挂号。",
+          "pinyin": "Bāng tāmen guàhào."
+        },
+        {
+          "traditional": "陪他們念書。",
+          "simplified": "陪他们念书。",
+          "pinyin": "Péi tāmen niànshū."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "陪比較大的孩子讀書、做功課。",
+        "simplified": "陪比较大的孩子读书、做功课。",
+        "pinyin": "péi bǐjiào dà de háizi dúshū, zuò gōngkè.",
+        "line": 1,
+        "clue": {
+          "traditional": "陪比較大的孩子讀書",
+          "simplified": "陪比较大的孩子读书"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-11-2-1.mp3",
+          "start": 44.21,
+          "end": 47.94
+        }
+      }
+    },
+    {
+      "traditional": "以前良介為什麼極重視考試的成績？",
+      "simplified": "以前良介为什么极重视考试的成绩？",
+      "pinyin": "Yǐqián Liángjiè wèishénme jí zhòngshì kǎoshì de chéngjī?",
+      "options": [
+        {
+          "traditional": "他想有美好的未來。",
+          "simplified": "他想有美好的未来。",
+          "pinyin": "Tā xiǎng yǒu měihǎo de wèilái."
+        },
+        {
+          "traditional": "他想得到獎學金。",
+          "simplified": "他想得到奖学金。",
+          "pinyin": "Tā xiǎng dédào jiǎngxuéjīn."
+        },
+        {
+          "traditional": "他想讓父母高興。",
+          "simplified": "他想让父母高兴。",
+          "pinyin": "Tā xiǎng ràng fùmǔ gāoxìng."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "對他來說，只要成績好，就代表會有一個美好的未來。",
+        "simplified": "对他来说，只要成绩好，就代表会有一个美好的未来。",
+        "pinyin": "duì tā lái shuō, zhǐyào chéngjī hǎo, jiù dàibiǎo huì yǒu yíge měihǎo de wèilái.",
+        "line": 2,
+        "clue": {
+          "traditional": "只要成績好，就代表會有一個美好的未來",
+          "simplified": "只要成绩好，就代表会有一个美好的未来"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-11-2-1.mp3",
+          "start": 97.62,
+          "end": 104.26
+        }
+      }
+    }
+  ],
+  "B2L12-R01": [
+    {
+      "traditional": "美心的哥哥為什麼想去英國念書？",
+      "simplified": "美心的哥哥为什么想去英国念书？",
+      "pinyin": "Měixīn de gēge wèishénme xiǎng qù Yīngguó niànshū?",
+      "options": [
+        {
+          "traditional": "他想學服裝設計。",
+          "simplified": "他想学服装设计。",
+          "pinyin": "Tā xiǎng xué fúzhuāng shèjì."
+        },
+        {
+          "traditional": "那裡有他喜歡的課。",
+          "simplified": "那里有他喜欢的课。",
+          "pinyin": "Nàlǐ yǒu tā xǐhuān de kè."
+        },
+        {
+          "traditional": "他想學怎麼教日文。",
+          "simplified": "他想学怎么教日文。",
+          "pinyin": "Tā xiǎng xué zěnme jiāo Rìwén."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "他對藝術、文化很有興趣，英國的大學有很多這樣的課程",
+        "simplified": "他对艺术、文化很有兴趣，英国的大学有很多这样的课程",
+        "pinyin": "Tā duì yìshù, wénhuà hěn yǒu xìngqù, Yīngguó de dàxué yǒu hěn duō zhèyàng de kèchéng",
+        "line": 3,
+        "clue": {
+          "traditional": "英國的大學有很多這樣的課程",
+          "simplified": "英国的大学有很多这样的课程"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-12-1-1.mp3",
+          "start": 31.16,
+          "end": 38.17
+        }
+      }
+    },
+    {
+      "traditional": "可欣為什麼要去當王教授的助理？",
+      "simplified": "可欣为什么要去当王教授的助理？",
+      "pinyin": "Kěxīn wèishénme yào qù dāng Wáng jiàoshòu de zhùlǐ?",
+      "options": [
+        {
+          "traditional": "她想學教日文的方法。",
+          "simplified": "她想学教日文的方法。",
+          "pinyin": "Tā xiǎng xué jiāo Rìwén de fāngfǎ."
+        },
+        {
+          "traditional": "她想去貿易公司上班。",
+          "simplified": "她想去贸易公司上班。",
+          "pinyin": "Tā xiǎng qù màoyì gōngsī shàngbān."
+        },
+        {
+          "traditional": "她想讓翻譯課的成績更好。",
+          "simplified": "她想让翻译课的成绩更好。",
+          "pinyin": "Tā xiǎng ràng fānyì kè de chéngjī gèng hǎo."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "我就要去當王教授的助理，向他學習怎麼教日文。",
+        "simplified": "我就要去当王教授的助理，向他学习怎么教日文。",
+        "pinyin": "wǒ jiùyào qù dāng Wáng jiàoshòu de zhùlǐ, xiàng tā xuéxí zěnme jiāo Rìwén.",
+        "line": 12,
+        "clue": {
+          "traditional": "向他學習怎麼教日文",
+          "simplified": "向他学习怎么教日文"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-12-1-1.mp3",
+          "start": 113.25,
+          "end": 118.1
+        }
+      }
+    },
+    {
+      "traditional": "美心的爸爸為什麼想早一點兒退休？",
+      "simplified": "美心的爸爸为什么想早一点儿退休？",
+      "pinyin": "Měixīn de bàba wèishénme xiǎng zǎo yìdiǎnr tuìxiū?",
+      "options": [
+        {
+          "traditional": "他覺得工作很無聊。",
+          "simplified": "他觉得工作很无聊。",
+          "pinyin": "Tā juéde gōngzuò hěn wúliáo."
+        },
+        {
+          "traditional": "他想自己當老闆。",
+          "simplified": "他想自己当老板。",
+          "pinyin": "Tā xiǎng zìjǐ dāng lǎobǎn."
+        },
+        {
+          "traditional": "他的體力不夠了。",
+          "simplified": "他的体力不够了。",
+          "pinyin": "Tā de tǐlì bú gòu le."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "最近他也覺得體力越來越差，做不了那麼多事了",
+        "simplified": "最近他也觉得体力越来越差，做不了那么多事了",
+        "pinyin": "Zuìjìn tā yě juéde tǐlì yuèláiyuè chà, zuò bùliǎo nàme duō shì le",
+        "line": 17,
+        "clue": {
+          "traditional": "體力越來越差",
+          "simplified": "体力越来越差"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-12-1-1.mp3",
+          "start": 152.61,
+          "end": 157.59
+        }
+      }
+    }
+  ],
+  "B2L12-R02": [
+    {
+      "traditional": "可欣的母親在哪裡工作？",
+      "simplified": "可欣的母亲在哪里工作？",
+      "pinyin": "Kěxīn de mǔqīn zài nǎlǐ gōngzuò?",
+      "options": [
+        {
+          "traditional": "在高中。",
+          "pinyin": "Zài gāozhōng."
+        },
+        {
+          "traditional": "在鐵路局。",
+          "simplified": "在铁路局。",
+          "pinyin": "Zài Tiělùjú."
+        },
+        {
+          "traditional": "在貿易公司。",
+          "simplified": "在贸易公司。",
+          "pinyin": "Zài màoyì gōngsī."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "母親是鐵路局的員工",
+        "simplified": "母亲是铁路局的员工",
+        "pinyin": "mǔqīn shì Tiělùjú de yuángōng",
+        "line": 1,
+        "clue": {
+          "traditional": "鐵路局的員工",
+          "simplified": "铁路局的员工"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-12-2-1.mp3",
+          "start": 16.42,
+          "end": 18.76
+        }
+      }
+    },
+    {
+      "traditional": "可欣為什麼想去鄉下的花園打工？",
+      "simplified": "可欣为什么想去乡下的花园打工？",
+      "pinyin": "Kěxīn wèishénme xiǎng qù xiāngxià de huāyuán dǎgōng?",
+      "options": [
+        {
+          "traditional": "她喜歡那裡的環境。",
+          "simplified": "她喜欢那里的环境。",
+          "pinyin": "Tā xǐhuān nàlǐ de huánjìng."
+        },
+        {
+          "traditional": "她想加強日文會話。",
+          "simplified": "她想加强日文会话。",
+          "pinyin": "Tā xiǎng jiāqiáng Rìwén huìhuà."
+        },
+        {
+          "traditional": "她喜歡在辦公室做事。",
+          "simplified": "她喜欢在办公室做事。",
+          "pinyin": "Tā xǐhuān zài bàngōngshì zuòshì."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "鄉下環境好、空氣新鮮",
+        "simplified": "乡下环境好、空气新鲜",
+        "pinyin": "Xiāngxià huánjìng hǎo, kōngqì xīnxiān",
+        "line": 2,
+        "clue": {
+          "traditional": "鄉下環境好、空氣新鮮",
+          "simplified": "乡下环境好、空气新鲜"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-12-2-1.mp3",
+          "start": 45.41,
+          "end": 48.62
+        }
+      }
+    },
+    {
+      "traditional": "可欣為什麼覺得打工的經驗很重要？",
+      "simplified": "可欣为什么觉得打工的经验很重要？",
+      "pinyin": "Kěxīn wèishénme juéde dǎgōng de jīngyàn hěn zhòngyào?",
+      "options": [
+        {
+          "traditional": "可以早一點兒回家。",
+          "simplified": "可以早一点儿回家。",
+          "pinyin": "Kěyǐ zǎo yìdiǎnr huí jiā."
+        },
+        {
+          "traditional": "可以常常去日本。",
+          "pinyin": "Kěyǐ chángcháng qù Rìběn."
+        },
+        {
+          "traditional": "可以知道怎麼做事。",
+          "simplified": "可以知道怎么做事。",
+          "pinyin": "Kěyǐ zhīdào zěnme zuòshì."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "學習做事的方法",
+        "simplified": "学习做事的方法",
+        "pinyin": "xuéxí zuòshì de fāngfǎ",
+        "line": 3,
+        "clue": {
+          "traditional": "學習做事的方法",
+          "simplified": "学习做事的方法"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-12-2-1.mp3",
+          "start": 78.57,
+          "end": 80.33
+        }
+      }
+    }
+  ],
+  "B2L13-R01": [
+    {
+      "traditional": "店員說，上班族為什麼比較喜歡買平板？",
+      "simplified": "店员说，上班族为什么比较喜欢买平板？",
+      "pinyin": "Diànyuán shuō, shàngbān zú wèishénme bǐjiào xǐhuān mǎi píngbǎn?",
+      "options": [
+        {
+          "traditional": "平板的顏色比較多。",
+          "simplified": "平板的颜色比较多。",
+          "pinyin": "Píngbǎn de yánsè bǐjiào duō."
+        },
+        {
+          "traditional": "平板的功能比較多。",
+          "simplified": "平板的功能比较多。",
+          "pinyin": "Píngbǎn de gōngnéng bǐjiào duō."
+        },
+        {
+          "traditional": "平板比筆電輕。",
+          "simplified": "平板比笔电轻。",
+          "pinyin": "Píngbǎn bǐ bǐdiàn qīng."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "可是平板比較輕",
+        "simplified": "可是平板比较轻",
+        "pinyin": "kěshì píngbǎn bǐjiào qīng",
+        "line": 2,
+        "clue": {
+          "traditional": "平板比較輕",
+          "simplified": "平板比较轻"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-13-1-1.mp3",
+          "start": 34.39,
+          "end": 36.23
+        }
+      }
+    },
+    {
+      "traditional": "以後筆電有問題的話，良介可以怎麼辦？",
+      "simplified": "以后笔电有问题的话，良介可以怎么办？",
+      "pinyin": "Yǐhòu bǐdiàn yǒu wèntí dehuà, Liángjiè kěyǐ zěnme bàn?",
+      "options": [
+        {
+          "traditional": "帶保證書來修理。",
+          "simplified": "带保证书来修理。",
+          "pinyin": "Dài bǎozhèngshū lái xiūlǐ."
+        },
+        {
+          "traditional": "花錢買新的電池。",
+          "simplified": "花钱买新的电池。",
+          "pinyin": "Huā qián mǎi xīn de diànchí."
+        },
+        {
+          "traditional": "換一台新的平板。",
+          "simplified": "换一台新的平板。",
+          "pinyin": "Huàn yì tái xīn de píngbǎn."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "以後有問題的話，您就帶著保證書來，我們會幫您免費修理的。",
+        "simplified": "以后有问题的话，您就带着保证书来，我们会帮您免费修理的。",
+        "pinyin": "Yǐhòu yǒu wèntí dehuà, nín jiù dài zhe bǎozhèngshū lái, wǒmen huì bāng nín miǎnfèi xiūlǐ de.",
+        "line": 8,
+        "clue": {
+          "traditional": "帶著保證書來",
+          "simplified": "带着保证书来"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-13-1-1.mp3",
+          "start": 96.68,
+          "end": 102.38
+        }
+      }
+    },
+    {
+      "traditional": "良介為什麼說改天再來看看？",
+      "simplified": "良介为什么说改天再来看看？",
+      "pinyin": "Liángjiè wèishénme shuō gǎitiān zài lái kànkan?",
+      "options": [
+        {
+          "traditional": "店裡沒有黑色的。",
+          "simplified": "店里没有黑色的。",
+          "pinyin": "Diàn lǐ méiyǒu hēisè de."
+        },
+        {
+          "traditional": "他覺得價錢太高了。",
+          "simplified": "他觉得价钱太高了。",
+          "pinyin": "Tā juéde jiàqián tài gāo le."
+        },
+        {
+          "traditional": "他得馬上去出差。",
+          "simplified": "他得马上去出差。",
+          "pinyin": "Tā děi mǎshàng qù chūchāi."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "不過三萬六千塊貴了一點兒，恐怕我買不起。",
+        "simplified": "不过三万六千块贵了一点儿，恐怕我买不起。",
+        "pinyin": "búguò sānwànliùqiān kuài guì le yìdiǎnr, kǒngpà wǒ mǎi bù qǐ.",
+        "line": 9,
+        "clue": {
+          "traditional": "恐怕我買不起",
+          "simplified": "恐怕我买不起"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-13-1-1.mp3",
+          "start": 105.51,
+          "end": 111.3
+        }
+      }
+    }
+  ],
+  "B2L13-R02": [
+    {
+      "traditional": "買電腦以前，良介怎麼準備？",
+      "simplified": "买电脑以前，良介怎么准备？",
+      "pinyin": "Mǎi diànnǎo yǐqián, Liángjiè zěnme zhǔnbèi?",
+      "options": [
+        {
+          "traditional": "他打電話問父母。",
+          "simplified": "他打电话问父母。",
+          "pinyin": "Tā dǎ diànhuà wèn fùmǔ."
+        },
+        {
+          "traditional": "他看雜誌，也問朋友。",
+          "simplified": "他看杂志，也问朋友。",
+          "pinyin": "Tā kàn zázhì, yě wèn péngyǒu."
+        },
+        {
+          "traditional": "他先去打工存錢。",
+          "simplified": "他先去打工存钱。",
+          "pinyin": "Tā xiān qù dǎgōng cún qián."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "我看了好幾本電腦雜誌，也問了有經驗的朋友。",
+        "simplified": "我看了好几本电脑杂志，也问了有经验的朋友。",
+        "pinyin": "wǒ kàn le hǎojǐ běn diànnǎo zázhì, yě wèn le yǒu jīngyàn de péngyǒu.",
+        "line": 0,
+        "clue": {
+          "traditional": "看了好幾本電腦雜誌",
+          "simplified": "看了好几本电脑杂志"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-13-2-1.mp3",
+          "start": 13.0,
+          "end": 18.62
+        }
+      }
+    },
+    {
+      "traditional": "良介的父母為什麼不給他零用錢？",
+      "simplified": "良介的父母为什么不给他零用钱？",
+      "pinyin": "Liángjiè de fùmǔ wèishénme bù gěi tā língyòngqián?",
+      "options": [
+        {
+          "traditional": "他把手機弄丟了。",
+          "simplified": "他把手机弄丢了。",
+          "pinyin": "Tā bǎ shǒujī nòng diū le."
+        },
+        {
+          "traditional": "他買了太貴的電腦。",
+          "simplified": "他买了太贵的电脑。",
+          "pinyin": "Tā mǎi le tài guì de diànnǎo."
+        },
+        {
+          "traditional": "他的成績越來越差。",
+          "simplified": "他的成绩越来越差。",
+          "pinyin": "Tā de chéngjī yuèláiyuè chà."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "因為上次搬家的時候手機不見了，父母說我不愛惜東西，這兩個月不給我零用錢",
+        "simplified": "因为上次搬家的时候手机不见了，父母说我不爱惜东西，这两个月不给我零用钱",
+        "pinyin": "Yīnwèi shàng cì bānjiā de shíhòu shǒujī bújiànle, fùmǔ shuō wǒ bú àixí dōngxi, zhè liǎng ge yuè bù gěi wǒ língyòngqián",
+        "line": 2,
+        "clue": {
+          "traditional": "手機不見了",
+          "simplified": "手机不见了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-13-2-1.mp3",
+          "start": 83.06,
+          "end": 93.06
+        }
+      }
+    },
+    {
+      "traditional": "良介去了光華商場，為什麼很高興？",
+      "simplified": "良介去了光华商场，为什么很高兴？",
+      "pinyin": "Liángjiè qù le Guānghuá Shāngchǎng, wèishénme hěn gāoxìng?",
+      "options": [
+        {
+          "traditional": "他找到了自己的手機。",
+          "simplified": "他找到了自己的手机。",
+          "pinyin": "Tā zhǎodào le zìjǐ de shǒujī."
+        },
+        {
+          "traditional": "店員送他一台平板。",
+          "simplified": "店员送他一台平板。",
+          "pinyin": "Diànyuán sòng tā yì tái píngbǎn."
+        },
+        {
+          "traditional": "他很快就買到筆電了。",
+          "simplified": "他很快就买到笔电了。",
+          "pinyin": "Tā hěn kuài jiù mǎi dào bǐdiàn le."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "我很高興這次去光華商場沒白跑，很快就買到需要的筆電",
+        "simplified": "我很高兴这次去光华商场没白跑，很快就买到需要的笔电",
+        "pinyin": "Wǒ hěn gāoxìng zhè cì qù Guānghuá Shāngchǎng méi bái pǎo, hěn kuài jiù mǎi dào xūyào de bǐdiàn",
+        "line": 3,
+        "clue": {
+          "traditional": "很快就買到需要的筆電",
+          "simplified": "很快就买到需要的笔电"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-13-2-1.mp3",
+          "start": 124.53,
+          "end": 131.19
+        }
+      }
+    }
+  ],
+  "B2L14-R01": [
+    {
+      "traditional": "除夕是哪一天？",
+      "pinyin": "Chúxì shì nǎ yì tiān?",
+      "options": [
+        {
+          "traditional": "元宵節那天。",
+          "simplified": "元宵节那天。",
+          "pinyin": "Yuánxiāojié nà tiān."
+        },
+        {
+          "traditional": "一月一號那天。",
+          "simplified": "一月一号那天。",
+          "pinyin": "Yī yuè yī hào nà tiān."
+        },
+        {
+          "traditional": "春節的前一天。",
+          "simplified": "春节的前一天。",
+          "pinyin": "Chūnjié de qián yì tiān."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "春節的前一天是「除夕」",
+        "simplified": "春节的前一天是「除夕」",
+        "pinyin": "Chūnjié de qián yì tiān shì “Chúxì”",
+        "line": 8,
+        "clue": {
+          "traditional": "春節的前一天",
+          "simplified": "春节的前一天"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-14-1-1.mp3",
+          "start": 69.07,
+          "end": 71.45
+        }
+      }
+    },
+    {
+      "traditional": "年夜飯的魚為什麼不能吃完？",
+      "simplified": "年夜饭的鱼为什么不能吃完？",
+      "pinyin": "Niányèfàn de yú wèishénme bùnéng chī wán?",
+      "options": [
+        {
+          "traditional": "這樣明年會有很多東西吃。",
+          "simplified": "这样明年会有很多东西吃。",
+          "pinyin": "Zhèyàng míngnián huì yǒu hěn duō dōngxi chī."
+        },
+        {
+          "traditional": "要留一些給爺爺奶奶吃。",
+          "simplified": "要留一些给爷爷奶奶吃。",
+          "pinyin": "Yào liú yìxiē gěi yéye nǎinai chī."
+        },
+        {
+          "traditional": "大家都不太喜歡吃魚。",
+          "simplified": "大家都不太喜欢吃鱼。",
+          "pinyin": "Dàjiā dōu bú tài xǐhuān chī yú."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "如果年夜飯有剩下的魚，新的一年就會有很多食物。",
+        "simplified": "如果年夜饭有剩下的鱼，新的一年就会有很多食物。",
+        "pinyin": "Rúguǒ niányèfàn yǒu shèngxià de yú, xīn de yì nián jiù huì yǒu hěn duō shíwù.",
+        "line": 13,
+        "clue": {
+          "traditional": "新的一年就會有很多食物",
+          "simplified": "新的一年就会有很多食物"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-14-1-1.mp3",
+          "start": 116.19,
+          "end": 121.42
+        }
+      }
+    },
+    {
+      "traditional": "以凡看完電子郵件，為什麼很難過？",
+      "simplified": "以凡看完电子邮件，为什么很难过？",
+      "pinyin": "Yǐfán kàn wán diànzǐ yóujiàn, wèishénme hěn nánguò?",
+      "options": [
+        {
+          "traditional": "媽媽生病了。",
+          "simplified": "妈妈生病了。",
+          "pinyin": "Māma shēngbìng le."
+        },
+        {
+          "traditional": "媽媽寒假不能來。",
+          "simplified": "妈妈寒假不能来。",
+          "pinyin": "Māma hánjià bùnéng lái."
+        },
+        {
+          "traditional": "媽媽要他回國。",
+          "simplified": "妈妈要他回国。",
+          "pinyin": "Māma yào tā huíguó."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "她訂不到機票，寒假不能來看我了。",
+        "simplified": "她订不到机票，寒假不能来看我了。",
+        "pinyin": "tā dìng bú dào jīpiào, hánjià bùnéng lái kàn wǒ le.",
+        "line": 21,
+        "clue": {
+          "traditional": "寒假不能來看我了",
+          "simplified": "寒假不能来看我了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-14-1-1.mp3",
+          "start": 165.54,
+          "end": 170.17
+        }
+      }
+    }
+  ],
+  "B2L14-R02": [
+    {
+      "traditional": "「年」什麼時候會出來找東西吃？",
+      "simplified": "「年」什么时候会出来找东西吃？",
+      "pinyin": "“Nián” shénme shíhòu huì chūlái zhǎo dōngxi chī?",
+      "options": [
+        {
+          "traditional": "每天天黑以後。",
+          "simplified": "每天天黑以后。",
+          "pinyin": "Měi tiān tiān hēi yǐhòu."
+        },
+        {
+          "traditional": "除夕天黑以後。",
+          "simplified": "除夕天黑以后。",
+          "pinyin": "Chúxì tiān hēi yǐhòu."
+        },
+        {
+          "traditional": "春節那天早上。",
+          "simplified": "春节那天早上。",
+          "pinyin": "Chūnjié nà tiān zǎoshàng."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "到了除夕，當天一黑，「年」就會出來找東西吃。",
+        "simplified": "到了除夕，当天一黑，「年」就会出来找东西吃。",
+        "pinyin": "Dào le chúxì, dāngtiān yì hēi, “nián” jiù huì chūlái zhǎo dōngxi chī.",
+        "line": 0,
+        "clue": {
+          "traditional": "到了除夕"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-14-2-1.mp3",
+          "start": 19.07,
+          "end": 24.47
+        }
+      }
+    },
+    {
+      "traditional": "老太太為什麼覺得被「年」吃了也沒關係？",
+      "simplified": "老太太为什么觉得被「年」吃了也没关系？",
+      "pinyin": "Lǎotàitai wèishénme juéde bèi “nián” chī le yě méiguānxi?",
+      "options": [
+        {
+          "traditional": "她覺得自己已經很老了。",
+          "simplified": "她觉得自己已经很老了。",
+          "pinyin": "Tā juéde zìjǐ yǐjīng hěn lǎo le."
+        },
+        {
+          "traditional": "她覺得「年」很可憐。",
+          "simplified": "她觉得「年」很可怜。",
+          "pinyin": "Tā juéde “nián” hěn kělián."
+        },
+        {
+          "traditional": "她覺得自己生病了。",
+          "simplified": "她觉得自己生病了。",
+          "pinyin": "Tā juéde zìjǐ shēngbìng le."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "年紀都大了，讓怪獸給吃了也無所謂。",
+        "simplified": "年纪都大了，让怪兽给吃了也无所谓。",
+        "pinyin": "niánjì dōu dà le, ràng guàishòu gěi chī le yě wúsuǒwèi.",
+        "line": 1,
+        "clue": {
+          "traditional": "年紀都大了",
+          "simplified": "年纪都大了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-14-2-1.mp3",
+          "start": 57.64,
+          "end": 62.29
+        }
+      }
+    },
+    {
+      "traditional": "老太太是怎麼把「年」嚇走的？",
+      "simplified": "老太太是怎么把「年」吓走的？",
+      "pinyin": "Lǎotàitai shì zěnme bǎ “nián” xià zǒu de?",
+      "options": [
+        {
+          "traditional": "她煮飯給「年」吃。",
+          "simplified": "她煮饭给「年」吃。",
+          "pinyin": "Tā zhǔ fàn gěi “nián” chī."
+        },
+        {
+          "traditional": "她跟大家跑到山上。",
+          "pinyin": "Tā gēn dàjiā pǎo dào shān shàng."
+        },
+        {
+          "traditional": "她貼紅紙、燒竹子。",
+          "simplified": "她贴红纸、烧竹子。",
+          "pinyin": "Tā tiē hóng zhǐ, shāo zhúzi."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "「年」看見了門上的紅紙、地上燒竹子的火，又聽見燒竹子的時候大大的聲音",
+        "simplified": "「年」看见了门上的红纸、地上烧竹子的火，又听见烧竹子的时候大大的声音",
+        "pinyin": "“Nián” kànjiàn le mén shàng de hóng zhǐ, dì shàng shāo zhúzi de huǒ, yòu tīngjiàn shāo zhúzi de shíhòu dàdà de shēngyīn",
+        "line": 3,
+        "clue": {
+          "traditional": "門上的紅紙、地上燒竹子的火",
+          "simplified": "门上的红纸、地上烧竹子的火"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-14-2-1.mp3",
+          "start": 97.08,
+          "end": 105.01
+        }
+      }
+    }
+  ],
+  "B2L15-R01": [
+    {
+      "traditional": "九月二十八號，學校為什麼放假？",
+      "simplified": "九月二十八号，学校为什么放假？",
+      "pinyin": "Jiǔ yuè èrshíbā hào, xuéxiào wèishénme fàngjià?",
+      "options": [
+        {
+          "traditional": "那天是元宵節。",
+          "simplified": "那天是元宵节。",
+          "pinyin": "Nà tiān shì Yuánxiāojié."
+        },
+        {
+          "traditional": "那天是教師節。",
+          "simplified": "那天是教师节。",
+          "pinyin": "Nà tiān shì Jiàoshījié."
+        },
+        {
+          "traditional": "那天是中秋節。",
+          "simplified": "那天是中秋节。",
+          "pinyin": "Nà tiān shì Zhōngqiūjié."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "因為那天是孔子的生日，也是台灣的「教師節」。",
+        "simplified": "因为那天是孔子的生日，也是台湾的「教师节」。",
+        "pinyin": "Yīnwèi nà tiān shì Kǒngzǐ de shēngrì, yě shì Táiwān de “Jiàoshījié”.",
+        "line": 3,
+        "clue": {
+          "traditional": "教師節",
+          "simplified": "教师节"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-15-1-1.mp3",
+          "start": 31.03,
+          "end": 37.04
+        }
+      }
+    },
+    {
+      "traditional": "小孩B為什麼覺得早上的太陽比較近？",
+      "simplified": "小孩B为什么觉得早上的太阳比较近？",
+      "pinyin": "Xiǎohái B wèishénme juéde zǎoshàng de tàiyáng bǐjiào jìn?",
+      "options": [
+        {
+          "traditional": "因為看起來比較大。",
+          "simplified": "因为看起来比较大。",
+          "pinyin": "Yīnwèi kànqǐlái bǐjiào dà."
+        },
+        {
+          "traditional": "因為感覺比較熱。",
+          "simplified": "因为感觉比较热。",
+          "pinyin": "Yīnwèi gǎnjué bǐjiào rè."
+        },
+        {
+          "traditional": "因為溫度比較低。",
+          "simplified": "因为温度比较低。",
+          "pinyin": "Yīnwèi wēndù bǐjiào dī."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "早上太陽剛出來的時候離我們比較近，因為太陽比較大",
+        "simplified": "早上太阳刚出来的时候离我们比较近，因为太阳比较大",
+        "pinyin": "Zǎoshàng tàiyáng gāng chūlái de shíhòu lí wǒmen bǐjiào jìn, yīnwèi tàiyáng bǐjiào dà",
+        "line": 19,
+        "clue": {
+          "traditional": "太陽比較大",
+          "simplified": "太阳比较大"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-15-1-1.mp3",
+          "start": 140.87,
+          "end": 148.39
+        }
+      }
+    },
+    {
+      "traditional": "孔子為什麼說他也不知道？",
+      "simplified": "孔子为什么说他也不知道？",
+      "pinyin": "Kǒngzǐ wèishénme shuō tā yě bù zhīdào?",
+      "options": [
+        {
+          "traditional": "他聽不懂小孩的話。",
+          "simplified": "他听不懂小孩的话。",
+          "pinyin": "Tā tīng bù dǒng xiǎohái de huà."
+        },
+        {
+          "traditional": "兩個小孩都說錯了。",
+          "simplified": "两个小孩都说错了。",
+          "pinyin": "Liǎng ge xiǎohái dōu shuō cuò le."
+        },
+        {
+          "traditional": "兩個小孩都有道理。",
+          "simplified": "两个小孩都有道理。",
+          "pinyin": "Liǎng ge xiǎohái dōu yǒu dàolǐ."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "我也不知道，因為他們說的都對。",
+        "simplified": "我也不知道，因为他们说的都对。",
+        "pinyin": "Wǒ yě bù zhīdào, yīnwèi tāmen shuō de dōu duì.",
+        "line": 21,
+        "clue": {
+          "traditional": "他們說的都對",
+          "simplified": "他们说的都对"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-15-1-1.mp3",
+          "start": 162.84,
+          "end": 167.27
+        }
+      }
+    }
+  ],
+  "B2L15-R02": [
+    {
+      "traditional": "孔子為什麼去很多國家？",
+      "simplified": "孔子为什么去很多国家？",
+      "pinyin": "Kǒngzǐ wèishénme qù hěn duō guójiā?",
+      "options": [
+        {
+          "traditional": "他想看看外國的風景。",
+          "simplified": "他想看看外国的风景。",
+          "pinyin": "Tā xiǎng kànkan wàiguó de fēngjǐng."
+        },
+        {
+          "traditional": "他想讓大家懂他的理想。",
+          "simplified": "他想让大家懂他的理想。",
+          "pinyin": "Tā xiǎng ràng dàjiā dǒng tā de lǐxiǎng."
+        },
+        {
+          "traditional": "他想找更聰明的學生。",
+          "simplified": "他想找更聪明的学生。",
+          "pinyin": "Tā xiǎng zhǎo gèng cōngmíng de xuéshēng."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "孔子曾經和學生們去過很多國家，讓大家了解他的政治理想。",
+        "simplified": "孔子曾经和学生们去过很多国家，让大家了解他的政治理想。",
+        "pinyin": "Kǒngzǐ céngjīng hé xuéshēng men qù guò hěn duō guójiā, ràng dàjiā liǎojiě tā de zhèngzhì lǐxiǎng.",
+        "line": 1,
+        "clue": {
+          "traditional": "讓大家了解他的政治理想",
+          "simplified": "让大家了解他的政治理想"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-15-2-1.mp3",
+          "start": 31.84,
+          "end": 39.53
+        }
+      }
+    },
+    {
+      "traditional": "最後，孔子為什麼不得不回到自己的國家？",
+      "simplified": "最后，孔子为什么不得不回到自己的国家？",
+      "pinyin": "Zuìhòu, Kǒngzǐ wèishénme bùdébù huí dào zìjǐ de guójiā?",
+      "options": [
+        {
+          "traditional": "他的學生都離開了。",
+          "simplified": "他的学生都离开了。",
+          "pinyin": "Tā de xuéshēng dōu líkāi le."
+        },
+        {
+          "traditional": "有君王請他回去。",
+          "simplified": "有君王请他回去。",
+          "pinyin": "Yǒu jūnwáng qǐng tā huíqù."
+        },
+        {
+          "traditional": "沒有君王接受他的想法。",
+          "simplified": "没有君王接受他的想法。",
+          "pinyin": "Méiyǒu jūnwáng jiēshòu tā de xiǎngfǎ."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "都沒有任何一位君王信他的話、明白他的想法。",
+        "simplified": "都没有任何一位君王信他的话、明白他的想法。",
+        "pinyin": "dōu méiyǒu rènhé yí wèi jūnwáng xìn tā de huà, míngbái tā de xiǎngfǎ.",
+        "line": 1,
+        "clue": {
+          "traditional": "都沒有任何一位君王信他的話",
+          "simplified": "都没有任何一位君王信他的话"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-15-2-1.mp3",
+          "start": 61.75,
+          "end": 67.3
+        }
+      }
+    },
+    {
+      "traditional": "孔子是怎麼教學生的？",
+      "simplified": "孔子是怎么教学生的？",
+      "pinyin": "Kǒngzǐ shì zěnme jiāo xuéshēng de?",
+      "options": [
+        {
+          "traditional": "學生不同，方法也不同。",
+          "simplified": "学生不同，方法也不同。",
+          "pinyin": "Xuéshēng bùtóng, fāngfǎ yě bùtóng."
+        },
+        {
+          "traditional": "他只教聰明的學生。",
+          "simplified": "他只教聪明的学生。",
+          "pinyin": "Tā zhǐ jiāo cōngmíng de xuéshēng."
+        },
+        {
+          "traditional": "每個學生，他都用一樣的方法。",
+          "simplified": "每个学生，他都用一样的方法。",
+          "pinyin": "Měi ge xuéshēng, tā dōu yòng yíyàng de fāngfǎ."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "必須先看學生的個性、表現和程度等等，再用不同的方法來教他們做人做事的道理。",
+        "simplified": "必须先看学生的个性、表现和程度等等，再用不同的方法来教他们做人做事的道理。",
+        "pinyin": "bìxū xiān kàn xuéshēng de gèxìng, biǎoxiàn hé chéngdù děngděng, zài yòng bùtóng de fāngfǎ lái jiāo tāmen zuòrénzuòshì de dàolǐ.",
+        "line": 2,
+        "clue": {
+          "traditional": "用不同的方法"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-15-2-1.mp3",
+          "start": 110.93,
+          "end": 121.44
+        }
+      }
+    }
+  ],
+  "B2L16-R01": [
+    {
+      "traditional": "良介給可欣看了什麼照片？",
+      "simplified": "良介给可欣看了什么照片？",
+      "pinyin": "Liángjiè gěi Kěxīn kàn le shénme zhàopiàn?",
+      "options": [
+        {
+          "traditional": "日本學生去年的表演。",
+          "simplified": "日本学生去年的表演。",
+          "pinyin": "Rìběn xuéshēng qùnián de biǎoyǎn."
+        },
+        {
+          "traditional": "鋼琴社上次的表演。",
+          "simplified": "钢琴社上次的表演。",
+          "pinyin": "Gāngqín shè shàng cì de biǎoyǎn."
+        },
+        {
+          "traditional": "日本學生去年擺的攤子。",
+          "simplified": "日本学生去年摆的摊子。",
+          "pinyin": "Rìběn xuéshēng qùnián bǎi de tānzi."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "這張照片就是去年日本學生的攤子。",
+        "simplified": "这张照片就是去年日本学生的摊子。",
+        "pinyin": "zhè zhāng zhàopiàn jiùshì qùnián Rìběn xuéshēng de tānzi.",
+        "line": 5,
+        "clue": {
+          "traditional": "去年日本學生的攤子",
+          "simplified": "去年日本学生的摊子"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-16-1-1.mp3",
+          "start": 51.99,
+          "end": 56.34
+        }
+      }
+    },
+    {
+      "traditional": "良介為什麼不吃臭豆腐？",
+      "simplified": "良介为什么不吃臭豆腐？",
+      "pinyin": "Liángjiè wèishénme bù chī chòu dòufǔ?",
+      "options": [
+        {
+          "traditional": "他覺得味道太臭了。",
+          "simplified": "他觉得味道太臭了。",
+          "pinyin": "Tā juéde wèidào tài chòu le."
+        },
+        {
+          "traditional": "他覺得對身體不好。",
+          "simplified": "他觉得对身体不好。",
+          "pinyin": "Tā juéde duì shēntǐ bù hǎo."
+        },
+        {
+          "traditional": "他那時候已經吃飽了。",
+          "simplified": "他那时候已经吃饱了。",
+          "pinyin": "Tā nà shíhòu yǐjīng chī bǎo le."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "你說臭豆腐臭得很，連一口也不吃！",
+        "simplified": "你说臭豆腐臭得很，连一口也不吃！",
+        "pinyin": "nǐ shuō chòu dòufǔ chòu de hěn, lián yìkǒu yě bù chī!",
+        "line": 10,
+        "clue": {
+          "traditional": "臭得很"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-16-1-1.mp3",
+          "start": 96.44,
+          "end": 101.51
+        }
+      }
+    },
+    {
+      "traditional": "良介為什麼說他們像一個大家庭？",
+      "simplified": "良介为什么说他们像一个大家庭？",
+      "pinyin": "Liángjiè wèishénme shuō tāmen xiàng yíge dà jiātíng?",
+      "options": [
+        {
+          "traditional": "大家都是亞洲人。",
+          "simplified": "大家都是亚洲人。",
+          "pinyin": "Dàjiā dōu shì Yàzhōu rén."
+        },
+        {
+          "traditional": "大家會互相學習。",
+          "simplified": "大家会互相学习。",
+          "pinyin": "Dàjiā huì hùxiāng xuéxí."
+        },
+        {
+          "traditional": "大家說一樣的語言。",
+          "simplified": "大家说一样的语言。",
+          "pinyin": "Dàjiā shuō yíyàng de yǔyán."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "大家互相交流、學習，就像是一個熱鬧的大家庭。",
+        "simplified": "大家互相交流、学习，就像是一个热闹的大家庭。",
+        "pinyin": "dàjiā hùxiāng jiāoliú, xuéxí, jiù xiàng shì yíge rènao de dà jiātíng.",
+        "line": 16,
+        "clue": {
+          "traditional": "互相交流、學習",
+          "simplified": "互相交流、学习"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-16-1-1.mp3",
+          "start": 175.32,
+          "end": 181.77
+        }
+      }
+    }
+  ],
+  "B2L16-R02": [
+    {
+      "traditional": "良介怎麼準備他的表演？",
+      "simplified": "良介怎么准备他的表演？",
+      "pinyin": "Liángjiè zěnme zhǔnbèi tā de biǎoyǎn?",
+      "options": [
+        {
+          "traditional": "他請荷蘭同學教他。",
+          "simplified": "他请荷兰同学教他。",
+          "pinyin": "Tā qǐng Hélán tóngxué jiāo tā."
+        },
+        {
+          "traditional": "他在學校練習了很多次。",
+          "simplified": "他在学校练习了很多次。",
+          "pinyin": "Tā zài xuéxiào liànxí le hěn duō cì."
+        },
+        {
+          "traditional": "他看影片學跳舞。",
+          "simplified": "他看影片学跳舞。",
+          "pinyin": "Tā kàn yǐngpiàn xué tiàowǔ."
+        }
+      ],
+      "answer": 1,
+      "proof": {
+        "traditional": "常常留在學校練習",
+        "simplified": "常常留在学校练习",
+        "pinyin": "chángcháng liú zài xuéxiào liànxí",
+        "line": 1,
+        "clue": {
+          "traditional": "常常留在學校練習",
+          "simplified": "常常留在学校练习"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-16-2-1.mp3",
+          "start": 52.73,
+          "end": 54.73
+        }
+      }
+    },
+    {
+      "traditional": "大家為什麼拍手叫好？",
+      "simplified": "大家为什么拍手叫好？",
+      "pinyin": "Dàjiā wèishénme pāishǒujiàohǎo?",
+      "options": [
+        {
+          "traditional": "良介跳舞跳得很棒。",
+          "pinyin": "Liángjiè tiàowǔ tiào de hěn bàng."
+        },
+        {
+          "traditional": "校長跟大家一起照相。",
+          "simplified": "校长跟大家一起照相。",
+          "pinyin": "Xiàozhǎng gēn dàjiā yìqǐ zhàoxiàng."
+        },
+        {
+          "traditional": "學校準備的小吃很好吃。",
+          "simplified": "学校准备的小吃很好吃。",
+          "pinyin": "Xuéxiào zhǔnbèi de xiǎochī hěn hǎochī."
+        }
+      ],
+      "answer": 0,
+      "proof": {
+        "traditional": "良介跳舞跳得好極了，大家都拍手叫好呢！",
+        "simplified": "良介跳舞跳得好极了，大家都拍手叫好呢！",
+        "pinyin": "Liángjiè tiàowǔ tiào de hǎo jíle, dàjiā dōu pāishǒujiàohǎo ne!",
+        "line": 2,
+        "clue": {
+          "traditional": "跳得好極了",
+          "simplified": "跳得好极了"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-16-2-1.mp3",
+          "start": 75.59,
+          "end": 80.94
+        }
+      }
+    },
+    {
+      "traditional": "良介為什麼覺得世界文化日很有意義？",
+      "simplified": "良介为什么觉得世界文化日很有意义？",
+      "pinyin": "Liángjiè wèishénme juéde Shìjiè Wénhuàrì hěn yǒu yìyì?",
+      "options": [
+        {
+          "traditional": "他以前常常參加。",
+          "simplified": "他以前常常参加。",
+          "pinyin": "Tā yǐqián chángcháng cānjiā."
+        },
+        {
+          "traditional": "他可以教大家中文。",
+          "pinyin": "Tā kěyǐ jiāo dàjiā Zhōngwén."
+        },
+        {
+          "traditional": "他可以表現自己。",
+          "simplified": "他可以表现自己。",
+          "pinyin": "Tā kěyǐ biǎoxiàn zìjǐ."
+        }
+      ],
+      "answer": 2,
+      "proof": {
+        "traditional": "這個世界文化日極有意義。除了讓他有機會表現自己",
+        "simplified": "这个世界文化日极有意义。除了让他有机会表现自己",
+        "pinyin": "zhège Shìjiè Wénhuàrì jí yǒu yìyì. Chúle ràng tā yǒu jīhuì biǎoxiàn zìjǐ",
+        "line": 3,
+        "clue": {
+          "traditional": "有機會表現自己",
+          "simplified": "有机会表现自己"
+        },
+        "audio": {
+          "voice": "book",
+          "file": "B2-16-2-1.mp3",
+          "start": 124.07,
+          "end": 130.43
+        }
+      }
+    }
+  ]
+}

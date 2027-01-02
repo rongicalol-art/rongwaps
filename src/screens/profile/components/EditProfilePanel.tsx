@@ -44,7 +44,7 @@ export function EditProfilePanel({ editor, name, canUpload, googleAvatar }: {
     });
   };
 
-  return <Drawer.Root open={Boolean(draft)} onClose={editor.close} tone="surface" workspaceBound>
+  return <Drawer.Root open={Boolean(draft)} onClose={editor.close} tone="surface">
     <Drawer.Backdrop className="bg-ui-scrim/20" />
     <Drawer.Content size="full" mdPlacement="side" heightClassName="max-h-[88dvh] md:max-h-full" className="profile-edit-panel" dragToDismiss={false}>
       <div className="profile-panel-header"><IconActionButton variant="surface" label="Close edit profile" icon={<AppIcon name="close" size={18} />} onClick={editor.close} /><Drawer.Title>{cropTarget ? `Crop ${cropTarget.kind === 'avatar' ? 'photo' : 'cover'}` : 'Edit profile'}</Drawer.Title></div>

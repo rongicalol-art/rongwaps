@@ -18,7 +18,8 @@ type AudioEntry = {
   traditional: string;
   audio?: SentenceAudio | null;
   issue?: string;
-  alignment: {
+  /** Absent in the Introduction, whose words the book never recorded. */
+  alignment?: {
     score: number;
     alignedSyllables: number;
     syllableCount: number;
@@ -26,11 +27,15 @@ type AudioEntry = {
     trackSha256: string;
     driveFileId: string;
     locatedBy?: 'asr';
+    /** Borrowed: cut from a dialogue or text, or the sentence recorded for another word of the lesson. */
+    source?: 'dialogue' | 'card';
   };
 };
 
 const json = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
-const hanOnly = (sentence: string) => [...sentence].filter((char) => /\p{Script=Han}/u.test(char)).join('');
+const hanOnly = (sentence: string) => [...sentence.replaceAll('臺', '台')].filter((char) => /\p{Script=Han}/u.test(char)).join('');
+/** A card's second and third sentence sit under `<card id>-E02` and `-E03`. */
+const cardOf = (sourceId: string) => sourceId.replace(/-E0[23]$/, '');
 
 test('Books 1, 2 and 3 have complete example coverage and only verified recorded ranges', () => {
   const audioManifest = json<{
@@ -42,15 +47,22 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
   const book1Manifest = json<{ files: Array<{ file: string; sha256: string; durationSec: number }> }>(
     'content/audio/audio_manifest_book1.json',
   );
-  const book2Index = json<{ vocabularyTracks: Array<{ file: string; id: string }> }>(
+  const book2Index = json<Record<'vocabularyTracks' | 'dialogueTracks' | 'readingTracks', Array<{ file: string; id: string }>>>(
     'content/audio/audio_index_book2.json',
   );
-  const book3Index = json<{ vocabularyTracks: Array<{ file: string; id: string }> }>(
+  const book3Index = json<Record<'vocabularyTracks' | 'dialogueTracks', Array<{ file: string; id: string }>>>(
     'content/audio/audio_index_book3.json',
   );
   const book1Tracks = new Map(book1Manifest.files.map((track) => [track.file, track]));
-  const book2Tracks = new Map(book2Index.vocabularyTracks.map((track) => [track.file, track]));
-  const book3Tracks = new Map(book3Index.vocabularyTracks.map((track) => [track.file, track]));
+  // A word the vocabulary page gives no sentence borrows one, often from its lesson's dialogue or text.
+  const book2Tracks = new Map([...book2Index.vocabularyTracks, ...book2Index.dialogueTracks, ...book2Index.readingTracks]
+    .map((track) => [track.file, track]));
+  const book3Tracks = new Map([...book3Index.vocabularyTracks, ...book3Index.dialogueTracks].map((track) => [track.file, track]));
+  const entriesBySentence = new Map<string, AudioEntry[]>();
+  for (const entry of Object.values(audioManifest.examples)) {
+    const key = `${entry.sourceCardId}:${hanOnly(entry.traditional)}`;
+    entriesBySentence.set(key, [...(entriesBySentence.get(key) ?? []), entry]);
+  }
   let expectedCount = 0;
 
   for (const bookId of [1, 2, 3]) {
@@ -61,18 +73,18 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     const packedItems = new Map(pack.items.map((item) => [item.id, item]));
     expectedCount += Object.keys(source).length;
 
-    for (const [sourceCardId, sourceExample] of Object.entries(source)) {
+    for (const [sourceId, sourceExample] of Object.entries(source)) {
+      const sourceCardId = cardOf(sourceId);
       const sentenceKey = `${sourceCardId}:${hanOnly(sourceExample.chinese)}`;
-      const matches = Object.values(audioManifest.examples).filter((entry) => (
-        `${entry.sourceCardId}:${hanOnly(entry.traditional)}` === sentenceKey
-      ));
+      const matches = entriesBySentence.get(sentenceKey) ?? [];
       assert.equal(matches.length, 1, `expected one audio range for ${sourceCardId}`);
       const entry = matches[0];
       assert.equal(entry.bookId, bookId, `${sourceCardId} book provenance`);
-      const trackHash = audioManifest.tracks[entry.alignment.track]?.sha256;
-      assert.equal(trackHash, entry.alignment.trackSha256, `${sourceCardId} track hash provenance`);
+      if (entry.alignment) assert.equal(audioManifest.tracks[entry.alignment.track]?.sha256, entry.alignment.trackSha256, `${sourceCardId} track hash provenance`);
+      else assert.match(entry.issue ?? '', /^written for this card/, `${sourceCardId} has no track`);
 
       if (entry.audio) {
+        assert.ok(entry.alignment, `${sourceCardId} recording has its track`);
         assert.equal(entry.audio.voice, 'book', `${sourceCardId} recording source`);
         assert.ok(Number.isFinite(entry.audio.start) && entry.audio.start >= 0, `${sourceCardId} start`);
         assert.ok(Number.isFinite(entry.audio.end) && entry.audio.end > entry.audio.start, `${sourceCardId} end`);
@@ -106,20 +118,23 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
 
       const packed = packedItems.get(sourceCardId);
       assert.ok(packed, `${sourceCardId} appears in Book ${bookId} vocabulary pack`);
-      const packedExamples = typeof packed.examples === 'string' ? JSON.parse(packed.examples) as Array<{ audio?: SentenceAudio }> : [];
-      assert.equal(packedExamples.length, 1, `${sourceCardId} has one packed vocabulary example`);
-      if (!entry.audio && (bookId <= 2 || (bookId === 3 && entry.lessonId <= 5))) {
-        // The book's own recording first; Books 1–2 and Book 3 L1–5 fall back to our studio recording only without one.
-        assert.notEqual(packedExamples[0].audio?.voice, 'book', `${sourceCardId} has no book clip to pack`);
+      const packedExamples = typeof packed.examples === 'string' ? JSON.parse(packed.examples) as Array<{ chinese: string; audio?: SentenceAudio }> : [];
+      const authored = Object.keys(source).filter((id) => cardOf(id) === sourceCardId);
+      assert.equal(packedExamples.length, authored.length, `${sourceCardId} has its authored sentences and no more`);
+      const packedExample = packedExamples[sourceId === sourceCardId ? 0 : Number(sourceId.slice(-1)) - 1];
+      assert.equal(packedExample.chinese, sourceExample.chinese, `${sourceId} is packed in order`);
+      if (entry.audio) {
+        assert.deepEqual(packedExample.audio, entry.audio, `${sourceId} packed audio matches source manifest`);
       } else {
-        assert.deepEqual(packedExamples[0].audio, entry.audio || undefined, `${sourceCardId} packed audio matches source manifest`);
+        // The book's own recording first; our studio recording only without one. No card sentence is left to the device's voice.
+        assert.equal(packedExample.audio?.voice, 'studio', `${sourceId} has no book clip: it needs a studio recording`);
       }
     }
   }
 
   const book1Source = json<Record<string, SourceExample>>('content/vocabulary/book-1-examples.json');
-  const primaryBook1Keys = new Set(Object.entries(book1Source).map(([sourceCardId, example]) => (
-    `${sourceCardId}:${hanOnly(example.chinese)}`
+  const primaryBook1Keys = new Set(Object.entries(book1Source).map(([sourceId, example]) => (
+    `${cardOf(sourceId)}:${hanOnly(example.chinese)}`
   )));
   const coursePack = json<{
     records: Array<{ id: string; sourceCardId: string; traditional: string; audio?: SentenceAudio }>;
@@ -129,14 +144,12 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     !primaryBook1Keys.has(`${record.sourceCardId}:${hanOnly(record.traditional)}`)
   ));
   assert.equal(courseVocabularyExamples.length, 189, 'Book 1 vocabulary-page course examples');
-  // B1L02-1-19's card example now uses the book page's A-then-B order, so that page example is no longer extra.
-  assert.equal(extraCourseExamples.length, 25, 'additional Book 1 vocabulary-page examples');
+  // A page example that is not one of its card's own sentences (often because it lacks the word: 白色 on the page has 我喜歡白的).
+  assert.equal(extraCourseExamples.length, 15, 'additional Book 1 vocabulary-page examples');
 
   for (const record of courseVocabularyExamples) {
     const key = `${record.sourceCardId}:${hanOnly(record.traditional)}`;
-    const matches = Object.values(audioManifest.examples).filter((entry) => (
-      `${entry.sourceCardId}:${hanOnly(entry.traditional)}` === key
-    ));
+    const matches = entriesBySentence.get(key) ?? [];
     assert.equal(matches.length, 1, `${record.id} has one manifest result`);
     if (matches[0].audio) {
       assert.deepEqual(record.audio, matches[0].audio, `${record.id} course-pack audio`);
@@ -147,7 +160,7 @@ test('Books 1, 2 and 3 have complete example coverage and only verified recorded
     }
   }
 
-  assert.equal(expectedCount, 1964, 'primary vocabulary source corpus size');
+  assert.equal(expectedCount, 2957, 'authored vocabulary sentences, second and third ones included');
   assert.equal(
     Object.keys(audioManifest.examples).length,
     expectedCount + extraCourseExamples.length,

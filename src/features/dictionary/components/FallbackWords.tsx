@@ -1,6 +1,5 @@
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import type { DBDictionaryEntry } from '../../../types/database';
-import { LevelTag } from '../../../lib/widgets';
+import { LevelTag, Reading } from '../../../lib/widgets';
 import { useLevels } from '../../../hooks/useLevels';
 import { resolveLevel } from '../../../utils/lesson/levels';
 
@@ -35,7 +34,7 @@ export function FallbackWords({
               <div className="mt-1 flex flex-wrap items-center gap-1.5">
                 {(partEntries[0].pinyin || []).slice(0, 2).map((py, i) => (
                   <span key={i} className="text-xs font-bold text-brand-primary-text">
-                    {numberToToneMarks(py)}
+                    <Reading pinyin={py} />
                   </span>
                 ))}
                 <LevelTag level={resolveLevel(part, levels)} />

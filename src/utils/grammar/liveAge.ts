@@ -1,4 +1,5 @@
 import type { PracticeItem, PracticeLine, SlotBuildItem } from '../../types/grammarPractice';
+import { interfaceLocale } from '../interfaceText';
 
 const DIGITS = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
 const DIGIT_PINYIN = ['', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'];
@@ -23,7 +24,9 @@ function numberPinyin(n: number): string {
   return `${tens === 1 ? '' : DIGIT_PINYIN[tens]}shí${/^[aeoāáǎàēéěèōóǒò]/.test(after) ? "'" : ''}${after}`;
 }
 
+/** In words for an English sentence; the interface's other languages (interfaceText.ts) take the digits. */
 function englishNumber(n: number): string {
+  if (interfaceLocale() !== 'en') return String(n);
   if (n < 20) return ONES_EN[n];
   const ones = n % 10;
   return ones ? `${TENS_EN[Math.floor(n / 10)]}-${ONES_EN[ones]}` : TENS_EN[n / 10];
@@ -62,7 +65,7 @@ export function withLiveAge<T extends PracticeItem>(item: T, now: Date = new Dat
     ...[age, age + 1, age - 1].map((n) => ({ traditional: chineseNumber(n), pinyin: numberPinyin(n) })),
     ...authored.tiles.filter((tile) => !isNumber(tile.traditional)),
   ];
-  const bornText = new Date(`${item.liveAge.born}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const bornText = new Date(`${item.liveAge.born}T00:00:00`).toLocaleDateString(interfaceLocale('en-GB'), { day: 'numeric', month: 'long', year: 'numeric' });
   const en = englishNumber(age);
   const answer = `${zh}歲多`;
   const repairs = [

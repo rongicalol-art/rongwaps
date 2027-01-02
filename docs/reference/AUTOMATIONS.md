@@ -77,7 +77,7 @@ One new thread a day. It reads:
      age -d -i "$HOME/Library/Application Support/RonsMandarin/learner-report-key/identity.txt" -o report.tar learner-report.tar.age &&
      tar -xf report.tar && rm report.tar
      ```
-     That leaves `learner-report.md` (read this) and `report.json`. They stay in `output/`: no numbers from them in a PR, issue, commit or anything else on GitHub.
+     That leaves `learner-report.md` (read this), `survey-answers.md` (while the survey runs), `book-report.md` and their `.json` files. They stay in `output/`: no numbers from them in a PR, issue, commit or anything else on GitHub.
   4. "no identity matched" or "no such file" means the Mac's key is missing or isn't the one GitHub encrypts to; a run failing with "No learner report key" means the GitHub variable is missing. Either way say so, point to *Owner steps*, and skip the Learners section. Don't make or replace a key.
   5. If the run fails for another reason, use the newest successful one (`gh run list --workflow learner-report.yml --status success --limit 1 --json databaseId,createdAt`) and say how old it is.
 - `output/automations/` notes since yesterday
@@ -87,7 +87,7 @@ It writes, short and in plain words. A PR or merge is always named by what it do
 
 1. **Overnight**: what was done, with PR links, and which are ready to merge.
 2. **Waiting on you**: merges, decisions, owner steps.
-3. **Learners**: 4-6 lines from the learner report (active yesterday and this week, new accounts, came back, busiest lessons, hardest words) and one thing it suggests.
+3. **Learners**: 4-6 lines from the learner report (active yesterday and this week, new accounts, came back, busiest lessons, hardest words) and one thing it suggests. While the learner survey runs: how many answered so far and what stands out, with the full table when the owner asks.
 4. **Errors** learners hit, and what is being done.
 5. **Ideas**: 3-5 ranked suggestions (features, fixes, speed, cool stuff). Each says what learners get, what it costs, and one recommendation. A Gemini Hydrogen scout writes candidates from the learner report and the app; the lead picks and ranks them.
 6. **What's new** (only when production changed since yesterday): a 3-line note for learners the owner can post or skip.
@@ -98,9 +98,13 @@ The owner replies "do 1 and 3": the lead opens one task thread per pick, intervi
 
 `scripts/release/learner-report.sql` (read-only, inside a read-only transaction) → `scripts/release/learnerReport.mjs` → the encrypted `learner-report` artifact (`.github/workflows/learner-report.yml`), made fresh by the morning thread at 10:00 Taiwan, with a daily schedule as a fallback. The run is read-only and posts nothing, so extra runs are harmless. It counts active learners (answered at least one card) by day, week and month; new accounts; who came back; study minutes and where (daily review, quizzes, flashcards…); busiest and quietest hours, so releases go out in the quietest hours; the most studied lessons; the hardest words; and Study together and friends activity.
 
-The repo is public, so everything a run shows is too. The report leaves the runner only as `learner-report.tar.age` (`report.json` and `learner-report.md`), encrypted with [age](https://age-encryption.org) to the owner's learner-report key; nothing goes into the run's summary, and the log shows only error codes. GitHub holds the public half (`LEARNER_REPORT_AGE_RECIPIENT`, a variable: it can only encrypt, so it needn't be secret). The private half is on the Mac only, and only `age` opens it (Morning thread, step 3). Without the variable the run stops before it reads the database and uploads nothing. This is its own key, not the backup key: a daily unattended run must not be able to open backups. If it is lost, only past reports are: make a new pair (*Owner steps*) and run the report again.
+The repo is public, so everything a run shows is too. The report leaves the runner only as `learner-report.tar.age` (`learner-report.md`, `survey-answers.md`, `book-report.md` and their data), encrypted with [age](https://age-encryption.org) to the owner's learner-report key; nothing goes into the run's summary, and the log shows only error codes. GitHub holds the public half (`LEARNER_REPORT_AGE_RECIPIENT`, a variable: it can only encrypt, so it needn't be secret). The private half is on the Mac only, and only `age` opens it (Morning thread, step 3). Without the variable the run stops before it reads the database and uploads nothing. This is its own key, not the backup key: a daily unattended run must not be able to open backups. If it is lost, only past reports are: make a new pair (*Owner steps*) and run the report again.
 
 A second read-only query, `scripts/release/test-questions.sql`, adds **Test questions to check**: lesson test questions with 30+ anonymous first-run answers to their current wording that few get right, where a wrong choice beats the key, or where strong runs miss more than weak ones (`scripts/release/testQuestionStats.mjs`). Until the `20261124120000` migration is on production the workflow skips that query and the section says there's no data yet.
+
+**Survey answers** (`survey-answers.sql` → `surveyReport.mjs` → `survey-answers.md`): every question of the in-app survey (`shared/learnerSurvey.json`) with counts and shares, split by book once 5+ of a book's learners answered, and the typed words in two lists: the ones their writer allowed the book's makers to see, and the private ones. To stop asking, set `is_open = false` on the survey's row in `private.surveys`.
+
+**Book report** (`book-report.sql` → `bookReport.mjs` → `book-report.md`): totals since the app opened for the makers of the books: learners, answers, study hours, words learned, who stayed two weeks, by book and lesson (5+ learners), and the words missed most. The owner reads it first; only these combined numbers may be shown outside, never `learner-report.md`.
 
 The privacy policy allows "anonymous, combined statistics only", so the report never shows an account id, name or email. A lesson, word or group row appears only once 3 or more learners are in it, so no row can point at one person. "Online" for the whole app isn't recorded; "seen in Study together" is the closest number.
 

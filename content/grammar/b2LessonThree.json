@@ -307,16 +307,9 @@
               [
                 {
                   "id": "b2l03g1-r1-c3-w1",
-                  "traditional": "上",
-                  "simplified": "上",
-                  "pinyin": "shàng",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l03g1-r1-c3-w2",
-                  "traditional": "來",
-                  "simplified": "来",
-                  "pinyin": "lái",
+                  "traditional": "上來",
+                  "simplified": "上来",
+                  "pinyin": "shànglái",
                   "meaning": ""
                 }
               ]
@@ -570,16 +563,9 @@
               [
                 {
                   "id": "b2l03g1-r9-c3-w1",
-                  "traditional": "回",
-                  "simplified": "回",
-                  "pinyin": "huí",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l03g1-r9-c3-w2",
-                  "traditional": "來",
-                  "simplified": "来",
-                  "pinyin": "lái",
+                  "traditional": "回來",
+                  "simplified": "回来",
+                  "pinyin": "huílái",
                   "meaning": ""
                 }
               ]
@@ -1026,108 +1012,83 @@
               [
                 {
                   "id": "b2l03g2-r1-c2-w1",
-                  "traditional": "上",
-                  "simplified": "上",
-                  "pinyin": "shàng",
+                  "traditional": "上來",
+                  "simplified": "上来",
+                  "pinyin": "shànglái",
                   "meaning": ""
                 },
                 {
                   "id": "b2l03g2-r1-c2-w2",
-                  "traditional": "來",
-                  "simplified": "来",
-                  "pinyin": "lái",
-                  "meaning": "",
-                  "suffix": "/"
-                },
-                {
-                  "id": "b2l03g2-r1-c2-w3",
                   "traditional": "上去",
                   "simplified": "上去",
                   "pinyin": "shàngqù",
-                  "meaning": "",
-                  "suffix": "、"
+                  "meaning": ""
                 },
                 {
-                  "id": "b2l03g2-r1-c2-w4",
+                  "id": "b2l03g2-r1-c2-w3",
                   "traditional": "下來",
                   "simplified": "下来",
                   "pinyin": "xiàlái",
-                  "meaning": "",
-                  "suffix": "/"
+                  "meaning": ""
                 },
                 {
-                  "id": "b2l03g2-r1-c2-w5",
+                  "id": "b2l03g2-r1-c2-w4",
                   "traditional": "下去",
                   "simplified": "下去",
                   "pinyin": "xiàqù",
-                  "meaning": "",
-                  "suffix": "、"
+                  "meaning": ""
                 },
                 {
-                  "id": "b2l03g2-r1-c2-w6",
+                  "id": "b2l03g2-r1-c2-w5",
                   "traditional": "進來",
                   "simplified": "进来",
                   "pinyin": "jìnlái",
-                  "meaning": "",
-                  "suffix": "/"
+                  "meaning": ""
                 },
                 {
-                  "id": "b2l03g2-r1-c2-w7",
+                  "id": "b2l03g2-r1-c2-w6",
                   "traditional": "進去",
                   "simplified": "进去",
                   "pinyin": "jìnqù",
-                  "meaning": "",
-                  "suffix": "、"
+                  "meaning": ""
                 },
                 {
-                  "id": "b2l03g2-r1-c2-w8",
+                  "id": "b2l03g2-r1-c2-w7",
                   "traditional": "出來",
                   "simplified": "出来",
                   "pinyin": "chūlái",
-                  "meaning": "",
-                  "suffix": "/"
+                  "meaning": ""
                 },
                 {
-                  "id": "b2l03g2-r1-c2-w9",
+                  "id": "b2l03g2-r1-c2-w8",
                   "traditional": "出去",
                   "simplified": "出去",
                   "pinyin": "chūqù",
-                  "meaning": "",
-                  "suffix": "、"
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l03g2-r1-c2-w9",
+                  "traditional": "回來",
+                  "simplified": "回来",
+                  "pinyin": "huílái",
+                  "meaning": ""
                 },
                 {
                   "id": "b2l03g2-r1-c2-w10",
-                  "traditional": "回",
-                  "simplified": "回",
-                  "pinyin": "huí",
+                  "traditional": "回去",
+                  "simplified": "回去",
+                  "pinyin": "huíqù",
                   "meaning": ""
                 },
                 {
                   "id": "b2l03g2-r1-c2-w11",
-                  "traditional": "來",
-                  "simplified": "来",
-                  "pinyin": "lái",
-                  "meaning": "",
-                  "suffix": "/"
-                },
-                {
-                  "id": "b2l03g2-r1-c2-w12",
-                  "traditional": "回去",
-                  "simplified": "回去",
-                  "pinyin": "huíqù",
-                  "meaning": "",
-                  "suffix": "、"
-                },
-                {
-                  "id": "b2l03g2-r1-c2-w13",
                   "traditional": "過來",
                   "simplified": "过来",
                   "pinyin": "guòlái",
-                  "meaning": "",
-                  "suffix": "/"
+                  "meaning": ""
                 },
                 {
-                  "id": "b2l03g2-r1-c2-w14",
+                  "id": "b2l03g2-r1-c2-w12",
                   "traditional": "過去",
                   "simplified": "过去",
                   "pinyin": "guòqù",
@@ -3780,23 +3741,9 @@
               [
                 {
                   "id": "b2l03g8-r2-c1-w1",
-                  "traditional": "很",
-                  "simplified": "很",
-                  "pinyin": "hěn",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l03g8-r2-c1-w2",
-                  "traditional": "多",
-                  "simplified": "多",
-                  "pinyin": "duō",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l03g8-r2-c1-w3",
-                  "traditional": "人",
-                  "simplified": "人",
-                  "pinyin": "rén",
+                  "traditional": "這裡",
+                  "simplified": "这里",
+                  "pinyin": "zhèlǐ",
                   "meaning": ""
                 }
               ],
@@ -3891,6 +3838,20 @@
                 },
                 {
                   "id": "b2l03g8-r3-c2-w2",
+                  "traditional": "送給",
+                  "simplified": "送给",
+                  "pinyin": "sòng gěi",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l03g8-r3-c2-w3",
+                  "traditional": "她",
+                  "simplified": "她",
+                  "pinyin": "tā",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l03g8-r3-c2-w4",
                   "traditional": "皮包",
                   "simplified": "皮包",
                   "pinyin": "píbāo",

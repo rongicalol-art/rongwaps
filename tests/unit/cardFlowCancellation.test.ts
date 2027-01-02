@@ -37,6 +37,8 @@ test('pausing Flow before example playback prevents the old word task from stopp
   const flow = useCardFlow({ currentCard: { id: 'fake', bookId: 1, lessonId: 1, front: '字', back: 'character' }, currentIndex: 0, totalCount: 1, setIsFlipped: () => {}, onAdvance: () => assert.fail('paused flow cannot advance'), onReplay: () => {} });
   t.mock.timers.tick(220); await Promise.resolve();
   t.mock.timers.tick(360); await Promise.resolve();
+  t.mock.timers.tick(15_000); await new Promise(resolve => setImmediate(resolve));
+  assert.equal(stops, 0, 'a long word at half speed is heard to its end');
   flow.pauseFlow();
   releaseWord();
   await new Promise(resolve => setImmediate(resolve));

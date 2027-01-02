@@ -478,7 +478,7 @@
                   "id": "b2l09-g02-p208-ex3-w16",
                   "traditional": "過",
                   "simplified": "过",
-                  "pinyin": "guo",
+                  "pinyin": "guò",
                   "meaning": ""
                 },
                 {
@@ -533,7 +533,7 @@
                   "suffix": "？"
                 }
               ],
-              "pinyin": "A: Wǒ wǎnshàng yào kàn nà bù hěn yǒumíng de Hánguó liánxùjù. B: Nǐ búshì yǐqián kàn guo le ma? Zhídé zài kàn yí cì ma?"
+              "pinyin": "A: Wǒ wǎnshàng yào kàn nà bù hěn yǒumíng de Hánguó liánxùjù. B: Nǐ búshì yǐqián kàn guò le ma? Zhídé zài kàn yí cì ma?"
             }
           }
         ],
@@ -1210,16 +1210,16 @@
                 },
                 {
                   "id": "b2l09-g04-p209-ex3-w15",
-                  "traditional": "十分",
-                  "simplified": "十分",
-                  "pinyin": "shífēn",
+                  "traditional": "十",
+                  "simplified": "十",
+                  "pinyin": "shí",
                   "meaning": ""
                 },
                 {
                   "id": "b2l09-g04-p209-ex3-w16",
-                  "traditional": "鐘",
-                  "simplified": "钟",
-                  "pinyin": "zhōng",
+                  "traditional": "分鐘",
+                  "simplified": "分钟",
+                  "pinyin": "fēnzhōng",
                   "meaning": ""
                 },
                 {
@@ -1252,7 +1252,7 @@
                   "suffix": "。"
                 }
               ],
-              "pinyin": "A: Qǐngwèn cóng zhèlǐ zǒu dào Táiběi 101 qù yào duōjiǔ? B: Bú tài yuǎn, dàgài shífēn zhōng jiù zǒu dào le."
+              "pinyin": "A: Qǐngwèn cóng zhèlǐ zǒu dào Táiběi 101 qù yào duōjiǔ? B: Bú tài yuǎn, dàgài shí fēnzhōng jiù zǒu dào le."
             }
           },
           {
@@ -2079,12 +2079,12 @@
                   "id": "b2l09-g05-p211-ex1-w13",
                   "traditional": "過",
                   "simplified": "过",
-                  "pinyin": "guo",
+                  "pinyin": "guò",
                   "meaning": "",
                   "suffix": "。"
                 }
               ],
-              "pinyin": "Nà bù kǎtōng bù zěnme yǒumíng, hěn duō rén dōu méi kàn guo."
+              "pinyin": "Nà bù kǎtōng bù zěnme yǒumíng, hěn duō rén dōu méi kàn guò."
             }
           },
           {
@@ -2497,20 +2497,27 @@
                 },
                 {
                   "id": "b2l09-g05-p211-ex5-w8",
-                  "traditional": "不想",
-                  "simplified": "不想",
-                  "pinyin": "bù xiǎng",
+                  "traditional": "不",
+                  "simplified": "不",
+                  "pinyin": "bù",
                   "meaning": ""
                 },
                 {
                   "id": "b2l09-g05-p211-ex5-w9",
+                  "traditional": "想",
+                  "simplified": "想",
+                  "pinyin": "xiǎng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l09-g05-p211-ex5-w10",
                   "traditional": "買",
                   "simplified": "买",
                   "pinyin": "mǎi",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g05-p211-ex5-w10",
+                  "id": "b2l09-g05-p211-ex5-w11",
                   "traditional": "什麼",
                   "simplified": "什么",
                   "pinyin": "shénme",
@@ -2518,49 +2525,49 @@
                   "suffix": "，"
                 },
                 {
-                  "id": "b2l09-g05-p211-ex5-w11",
+                  "id": "b2l09-g05-p211-ex5-w12",
                   "traditional": "只",
                   "simplified": "只",
                   "pinyin": "zhǐ",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g05-p211-ex5-w12",
+                  "id": "b2l09-g05-p211-ex5-w13",
                   "traditional": "想",
                   "simplified": "想",
                   "pinyin": "xiǎng",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g05-p211-ex5-w13",
+                  "id": "b2l09-g05-p211-ex5-w14",
                   "traditional": "看看",
                   "simplified": "看看",
                   "pinyin": "kànkan",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g05-p211-ex5-w14",
+                  "id": "b2l09-g05-p211-ex5-w15",
                   "traditional": "新",
                   "simplified": "新",
                   "pinyin": "xīn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g05-p211-ex5-w15",
+                  "id": "b2l09-g05-p211-ex5-w16",
                   "traditional": "活動",
                   "simplified": "活动",
                   "pinyin": "huódòng",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g05-p211-ex5-w16",
+                  "id": "b2l09-g05-p211-ex5-w17",
                   "traditional": "的",
                   "simplified": "的",
                   "pinyin": "de",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g05-p211-ex5-w17",
+                  "id": "b2l09-g05-p211-ex5-w18",
                   "traditional": "海報",
                   "simplified": "海报",
                   "pinyin": "hǎibào",
@@ -3380,9 +3387,9 @@
           "id": "b2l09d1-l2",
           "speaker": "可欣",
           "text": {
-            "traditional": "我還不能睡。後天日本歷史考試要從第五課考到第八課，（她翻了翻書）我還有十幾頁沒念完。",
-            "simplified": "我还不能睡。后天日本历史考试要从第五课考到第八课，（她翻了翻书）我还有十几页没念完。",
-            "pinyin": "Wǒ hái bùnéng shuì. Hòutiān Rìběn lìshǐ kǎoshì yào cóng dìwǔ kè kǎo dào dì bā kè, (tā fān le fān shū) wǒ háiyǒu shíjǐ yè méi niàn wán.",
+            "traditional": "我還不能睡。後天日本歷史的考試要從第五課考到第八課，（她翻了翻書）我還有十幾頁沒念完。",
+            "simplified": "我还不能睡。后天日本历史的考试要从第五课考到第八课，（她翻了翻书）我还有十几页没念完。",
+            "pinyin": "Wǒ hái bùnéng shuì. Hòutiān Rìběn lìshǐ de kǎoshì yào cóng dìwǔ kè kǎo dào dì bā kè, (tā fān le fān shū) wǒ háiyǒu shíjǐ yè méi niàn wán.",
             "english": "I can't go to sleep yet. The Japanese history exam the day after tomorrow will cover lessons 5 to 8. (She flipped through the book.) I still have more than 10 pages to finish."
           }
         },
@@ -3402,7 +3409,7 @@
           "text": {
             "traditional": "沒辦法。這門課除了有課堂小考，期末還要考口試和寫一篇作文。要是不用功一點兒，就會被當的！",
             "simplified": "没办法。这门课除了有课堂小考，期末还要考口试和写一篇作文。要是不用功一点儿，就会被当的！",
-            "pinyin": "Méibànfǎ. Zhè mén kè chúle yǒu kètáng xiǎo kǎo, qímò háiyào kǎo kǒushì hé xiě yì piān zuòwén. Yàoshì búyòng gōng yìdiǎnr, jiù huì bèi dāng de!",
+            "pinyin": "Méibànfǎ. Zhè mén kè chúle yǒu kètáng xiǎo kǎo, qímò háiyào kǎo kǒushì hé xiě yì piān zuòwén. Yàoshì búyòng gōng yìdiǎnr, jiù huì bèi dàng de!",
             "english": "There's no other way. In this course there are classroom quizzes. Moreover, at the end of the semester, we have to take an oral exam and write a composition. If we don't study harder, we may flunk the course!"
           }
         },
@@ -3420,9 +3427,9 @@
           "id": "b2l09d1-l6",
           "speaker": "可欣",
           "text": {
-            "traditional": "因為那位教授知識很豐富，教法也很好。",
-            "simplified": "因为那位教授知识很丰富，教法也很好。",
-            "pinyin": "Yīnwèi nà wèi jiàoshòu zhīshì hěn fēngfù, jiàofǎ yě hěn hǎo.",
+            "traditional": "因為那位教授的知識很豐富，教法也很好。",
+            "simplified": "因为那位教授的知识很丰富，教法也很好。",
+            "pinyin": "Yīnwèi nà wèi jiàoshòu de zhīshì hěn fēngfù, jiàofǎ yě hěn hǎo.",
             "english": "Because the professor's knowledge is very vast, and the methods of teaching are very good, too."
           }
         },
@@ -3431,7 +3438,7 @@
           "speaker": "美心",
           "text": {
             "traditional": "我們義大利文系的課好像比較輕鬆。這學期我沒修多少課，只有一門文法課要考筆試，其他兩門課只要交報告就好了。",
-            "simplified": "我们义大利文系的课好像比较轻松。这学期我没修多少课，只有一门文法课要考笔试，其他两门课只要交报告就好了。",
+            "simplified": "我们意大利文系的课好像比较轻松。这学期我没修多少课，只有一门文法课要考笔试，其他两门课只要交报告就好了。",
             "pinyin": "Wǒmen Yìdàlì wén xì de kè hǎoxiàng bǐjiào qīngsōng. Zhè xuéqí wǒ méi xiū duōshǎo kè, zhǐyǒu yì mén wénfǎ kè yào kǎo bǐshì, qítā liǎng mén kè zhǐyào jiāo bàogào jiù hǎo le.",
             "english": "Courses of the Department of Italian Language seem more laid-back. This semester I don't take too many courses. There is only one grammar course in which I have to take a written exam. In the other two, I only need to hand in reports."
           }
@@ -3490,9 +3497,9 @@
           "id": "b2l09d1-l13",
           "speaker": "美心",
           "text": {
-            "traditional": "念書當然很重要，可是妳今天念的書已經夠多了，現在最重要是睡覺喔！",
-            "simplified": "念书当然很重要，可是你今天念的书已经够多了，现在最重要是睡觉喔！",
-            "pinyin": "Niànshū dāngrán hěn zhòngyào, kěshì nǐ jīntiān niàn de shū yǐjīng gòu duō le, xiànzài zuì zhòngyào shì shuìjiào o!",
+            "traditional": "念書當然很重要，可是妳今天念的書已經夠多了，現在最重要的是睡覺喔！",
+            "simplified": "念书当然很重要，可是你今天念的书已经够多了，现在最重要的是睡觉喔！",
+            "pinyin": "Niànshū dāngrán hěn zhòngyào, kěshì nǐ jīntiān niàn de shū yǐjīng gòu duō le, xiànzài zuì zhòngyào de shì shuìjiào o!",
             "english": "Although studying is certainly important, you have already studied enough for today. For now, the most important thing is sleep!"
           }
         },
@@ -3642,27 +3649,13 @@
                 },
                 {
                   "id": "b2l09-g01-p218-ex2-w4",
-                  "traditional": "香",
-                  "simplified": "香",
-                  "pinyin": "xiāng",
+                  "traditional": "香香甜甜",
+                  "simplified": "香香甜甜",
+                  "pinyin": "xiāngxiāngtiántián",
                   "meaning": ""
                 },
                 {
                   "id": "b2l09-g01-p218-ex2-w5",
-                  "traditional": "香甜",
-                  "simplified": "香甜",
-                  "pinyin": "xiāng tián",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex2-w6",
-                  "traditional": "甜",
-                  "simplified": "甜",
-                  "pinyin": "tián",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex2-w7",
                   "traditional": "的",
                   "simplified": "的",
                   "pinyin": "de",
@@ -3670,14 +3663,14 @@
                   "suffix": "，"
                 },
                 {
-                  "id": "b2l09-g01-p218-ex2-w8",
+                  "id": "b2l09-g01-p218-ex2-w6",
                   "traditional": "真",
                   "simplified": "真",
                   "pinyin": "zhēn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex2-w9",
+                  "id": "b2l09-g01-p218-ex2-w7",
                   "traditional": "好吃",
                   "simplified": "好吃",
                   "pinyin": "hǎochī",
@@ -3685,7 +3678,7 @@
                   "suffix": "！"
                 }
               ],
-              "pinyin": "Zhè kuài dàngāo xiāng xiāng tián tián de, zhēn hǎochī!"
+              "pinyin": "Zhè kuài dàngāo xiāngxiāngtiántián de, zhēn hǎochī!"
             }
           },
           {
@@ -3719,27 +3712,13 @@
                 },
                 {
                   "id": "b2l09-g01-p218-ex3-w4",
-                  "traditional": "乾",
-                  "simplified": "干",
-                  "pinyin": "gān",
+                  "traditional": "乾乾淨淨",
+                  "simplified": "干干净净",
+                  "pinyin": "gāngānjìngjìng",
                   "meaning": ""
                 },
                 {
                   "id": "b2l09-g01-p218-ex3-w5",
-                  "traditional": "乾淨",
-                  "simplified": "干净",
-                  "pinyin": "gānjìng",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex3-w6",
-                  "traditional": "淨",
-                  "simplified": "净",
-                  "pinyin": "jìng",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex3-w7",
                   "traditional": "的",
                   "simplified": "的",
                   "pinyin": "de",
@@ -3747,28 +3726,28 @@
                   "suffix": "，"
                 },
                 {
-                  "id": "b2l09-g01-p218-ex3-w8",
+                  "id": "b2l09-g01-p218-ex3-w6",
                   "traditional": "住",
                   "simplified": "住",
                   "pinyin": "zhù",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex3-w9",
+                  "id": "b2l09-g01-p218-ex3-w7",
                   "traditional": "起來",
                   "simplified": "起来",
                   "pinyin": "qǐlái",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex3-w10",
+                  "id": "b2l09-g01-p218-ex3-w8",
                   "traditional": "很",
                   "simplified": "很",
                   "pinyin": "hěn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex3-w11",
+                  "id": "b2l09-g01-p218-ex3-w9",
                   "traditional": "舒服",
                   "simplified": "舒服",
                   "pinyin": "shūfu",
@@ -3776,7 +3755,7 @@
                   "suffix": "。"
                 }
               ],
-              "pinyin": "Zhè jiā mínsù gān gānjìng jìng de, zhù qǐlái hěn shūfu."
+              "pinyin": "Zhè jiā mínsù gāngānjìngjìng de, zhù qǐlái hěn shūfu."
             }
           },
           {
@@ -4021,41 +4000,27 @@
                 },
                 {
                   "id": "b2l09-g01-p218-ex6-w9",
-                  "traditional": "熱",
-                  "simplified": "热",
-                  "pinyin": "rè",
+                  "traditional": "熱熱鬧鬧",
+                  "simplified": "热热闹闹",
+                  "pinyin": "rèrènàonào",
                   "meaning": ""
                 },
                 {
                   "id": "b2l09-g01-p218-ex6-w10",
-                  "traditional": "熱鬧",
-                  "simplified": "热闹",
-                  "pinyin": "rènao",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex6-w11",
-                  "traditional": "鬧",
-                  "simplified": "闹",
-                  "pinyin": "nào",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex6-w12",
                   "traditional": "的",
                   "simplified": "的",
                   "pinyin": "de",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex6-w13",
+                  "id": "b2l09-g01-p218-ex6-w11",
                   "traditional": "跨年",
                   "simplified": "跨年",
                   "pinyin": "kuànián",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex6-w14",
+                  "id": "b2l09-g01-p218-ex6-w12",
                   "traditional": "晚會",
                   "simplified": "晚会",
                   "pinyin": "wǎnhuì",
@@ -4063,7 +4028,7 @@
                   "suffix": "。"
                 }
               ],
-              "pinyin": "Míngtiān wǎnshàng wǒ yào qù Táiběi 101, cānjiā rè rènao nào de kuànián wǎnhuì."
+              "pinyin": "Míngtiān wǎnshàng wǒ yào qù Táiběi 101, cānjiā rèrènàonào de kuànián wǎnhuì."
             }
           },
           {
@@ -4223,27 +4188,13 @@
                 },
                 {
                   "id": "b2l09-g01-p218-ex8-w8",
-                  "traditional": "清",
-                  "simplified": "清",
-                  "pinyin": "qīng",
+                  "traditional": "清清楚楚",
+                  "simplified": "清清楚楚",
+                  "pinyin": "qīngqīngchǔchǔ",
                   "meaning": ""
                 },
                 {
                   "id": "b2l09-g01-p218-ex8-w9",
-                  "traditional": "清楚",
-                  "simplified": "清楚",
-                  "pinyin": "qīngchǔ",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex8-w10",
-                  "traditional": "楚",
-                  "simplified": "楚",
-                  "pinyin": "chǔ",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex8-w11",
                   "traditional": "的",
                   "simplified": "的",
                   "pinyin": "de",
@@ -4251,7 +4202,7 @@
                   "suffix": "。"
                 }
               ],
-              "pinyin": "Lǎoshī shuō, Hànzì yídìng yào xiě de qīng qīngchǔ chǔ de."
+              "pinyin": "Lǎoshī shuō, Hànzì yídìng yào xiě de qīngqīngchǔchǔ de."
             }
           },
           {
@@ -4342,27 +4293,13 @@
                 },
                 {
                   "id": "b2l09-g01-p218-ex9-w12",
-                  "traditional": "乾",
-                  "simplified": "干",
-                  "pinyin": "gān",
+                  "traditional": "乾乾淨淨",
+                  "simplified": "干干净净",
+                  "pinyin": "gāngānjìngjìng",
                   "meaning": ""
                 },
                 {
                   "id": "b2l09-g01-p218-ex9-w13",
-                  "traditional": "乾淨",
-                  "simplified": "干净",
-                  "pinyin": "gānjìng",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex9-w14",
-                  "traditional": "淨",
-                  "simplified": "净",
-                  "pinyin": "jìng",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex9-w15",
                   "traditional": "的",
                   "simplified": "的",
                   "pinyin": "de",
@@ -4370,7 +4307,7 @@
                   "suffix": "。"
                 }
               ],
-              "pinyin": "Yīnwèi yǒu kèrén yào lái, suǒyǐ tā bǎ fángjiān dǎsǎo de gān gānjìng jìng de."
+              "pinyin": "Yīnwèi yǒu kèrén yào lái, suǒyǐ tā bǎ fángjiān dǎsǎo de gāngānjìngjìng de."
             }
           },
           {
@@ -4488,62 +4425,48 @@
                 },
                 {
                   "id": "b2l09-g01-p218-ex11-w2",
-                  "traditional": "客",
-                  "simplified": "客",
-                  "pinyin": "kè",
+                  "traditional": "客客氣氣",
+                  "simplified": "客客气气",
+                  "pinyin": "kèkèqìqì",
                   "meaning": ""
                 },
                 {
                   "id": "b2l09-g01-p218-ex11-w3",
-                  "traditional": "客氣",
-                  "simplified": "客气",
-                  "pinyin": "kèqì",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex11-w4",
-                  "traditional": "氣",
-                  "simplified": "气",
-                  "pinyin": "qì",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex11-w5",
                   "traditional": "地",
                   "simplified": "地",
                   "pinyin": "de",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w6",
+                  "id": "b2l09-g01-p218-ex11-w4",
                   "traditional": "跟",
                   "simplified": "跟",
                   "pinyin": "gēn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w7",
+                  "id": "b2l09-g01-p218-ex11-w5",
                   "traditional": "顧客",
                   "simplified": "顾客",
                   "pinyin": "gùkè",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w8",
+                  "id": "b2l09-g01-p218-ex11-w6",
                   "traditional": "介紹",
                   "simplified": "介绍",
                   "pinyin": "jièshào",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w9",
+                  "id": "b2l09-g01-p218-ex11-w7",
                   "traditional": "新",
                   "simplified": "新",
                   "pinyin": "xīn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w10",
+                  "id": "b2l09-g01-p218-ex11-w8",
                   "traditional": "商品",
                   "simplified": "商品",
                   "pinyin": "shāngpǐn",
@@ -4551,35 +4474,35 @@
                   "suffix": "，"
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w11",
+                  "id": "b2l09-g01-p218-ex11-w9",
                   "traditional": "希望",
                   "simplified": "希望",
                   "pinyin": "xīwàng",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w12",
+                  "id": "b2l09-g01-p218-ex11-w10",
                   "traditional": "他們",
                   "simplified": "他们",
                   "pinyin": "tāmen",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w13",
+                  "id": "b2l09-g01-p218-ex11-w11",
                   "traditional": "多",
                   "simplified": "多",
                   "pinyin": "duō",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w14",
+                  "id": "b2l09-g01-p218-ex11-w12",
                   "traditional": "買",
                   "simplified": "买",
                   "pinyin": "mǎi",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex11-w15",
+                  "id": "b2l09-g01-p218-ex11-w13",
                   "traditional": "一些",
                   "simplified": "一些",
                   "pinyin": "yìxiē",
@@ -4587,7 +4510,7 @@
                   "suffix": "。"
                 }
               ],
-              "pinyin": "Diànyuán kè kèqì qì de gēn gùkè jièshào xīn shāngpǐn, xīwàng tāmen duō mǎi yìxiē."
+              "pinyin": "Diànyuán kèkèqìqì de gēn gùkè jièshào xīn shāngpǐn, xīwàng tāmen duō mǎi yìxiē."
             }
           },
           {
@@ -4650,41 +4573,27 @@
                 },
                 {
                   "id": "b2l09-g01-p218-ex12-w8",
-                  "traditional": "開",
-                  "simplified": "开",
-                  "pinyin": "kāi",
+                  "traditional": "開開心心",
+                  "simplified": "开开心心",
+                  "pinyin": "kāikāixīnxīn",
                   "meaning": ""
                 },
                 {
                   "id": "b2l09-g01-p218-ex12-w9",
-                  "traditional": "開心",
-                  "simplified": "开心",
-                  "pinyin": "kāixīn",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex12-w10",
-                  "traditional": "心",
-                  "simplified": "心",
-                  "pinyin": "xīn",
-                  "meaning": ""
-                },
-                {
-                  "id": "b2l09-g01-p218-ex12-w11",
                   "traditional": "地",
                   "simplified": "地",
                   "pinyin": "de",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex12-w12",
+                  "id": "b2l09-g01-p218-ex12-w10",
                   "traditional": "去",
                   "simplified": "去",
                   "pinyin": "qù",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l09-g01-p218-ex12-w13",
+                  "id": "b2l09-g01-p218-ex12-w11",
                   "traditional": "上課",
                   "simplified": "上课",
                   "pinyin": "shàngkè",
@@ -4692,7 +4601,7 @@
                   "suffix": "。"
                 }
               ],
-              "pinyin": "Tā hěn xǐhuān xué Zhōngwén, měitiān dōu kāi kāixīn xīn de qù shàngkè."
+              "pinyin": "Tā hěn xǐhuān xué Zhōngwén, měitiān dōu kāikāixīnxīn de qù shàngkè."
             }
           }
         ],
@@ -4775,7 +4684,7 @@
           "text": {
             "traditional": "山本良介的大學跟台灣的大學有交換學生的計畫，他很喜歡台灣，所以決定來台灣留學。到了台灣以後，他不但認真地上日文系的課，也在華語文中心學習中文。以前他在日本就學過漢語，他覺得寫漢字一點兒也不難，但是文法跟聲調這兩個部分還需要多練習。",
             "simplified": "山本良介的大学跟台湾的大学有交换学生的计划，他很喜欢台湾，所以决定来台湾留学。到了台湾以后，他不但认真地上日文系的课，也在华语文中心学习中文。以前他在日本就学过汉语，他觉得写汉字一点儿也不难，但是文法跟声调这两个部分还需要多练习。",
-            "pinyin": "Shānběn Liángjiè de dàxué gēn Táiwān de dàxué yǒu jiāohuàn xuéshēng de jìhuà, tā hěn xǐhuān Táiwān, suǒyǐ juédìng lái Táiwān liúxué. Dào le Táiwān yǐhòu, tā búdàn rènzhēn de shàng Rìwén xì de kè, yě zài Huáyǔwén Zhōngxīn xuéxí Zhōngwén. Yǐqián tā zài Rìběn jiù xué guo Hànyǔ, tā juéde xiě Hànzì yìdiǎnr yě bù nán, dànshì wénfǎ gēn shēngdiào zhè liǎng ge bùfèn hái xūyào duō liànxí.",
+            "pinyin": "Shānběn Liángjiè de dàxué gēn Táiwān de dàxué yǒu jiāohuàn xuéshēng de jìhuà, tā hěn xǐhuān Táiwān, suǒyǐ juédìng lái Táiwān liúxué. Dào le Táiwān yǐhòu, tā búdàn rènzhēn de shàng Rìwén xì de kè, yě zài Huáyǔwén Zhōngxīn xuéxí Zhōngwén. Yǐqián tā zài Rìběn jiù xué guò Hànyǔ, tā juéde xiě Hànzì yìdiǎnr yě bù nán, dànshì wénfǎ gēn shēngdiào zhè liǎng ge bùfèn hái xūyào duō liànxí.",
             "english": "Ryosuke Yamamoto’s university has an exchange program with a Taiwanese university. He likes Taiwan very much, so he decided to study in Taiwan. After coming to Taiwan, he not only earnestly studies the courses at the Department of Japanese Language, but also learns Chinese at the Center of Chinese Language and Culture. He has already been learning Chinese in Japan. He thinks writing Chinese characters isn’t difficult at all, but in the two aspects of grammar and tones, he still needs more practice."
           }
         },
@@ -4783,9 +4692,9 @@
           "id": "b2l09d2-l2",
           "speaker": "旁白",
           "text": {
-            "traditional": "良介的中文老師很好，總是把生字、課文意思說得清清楚楚。不但要他們用文法造句，還要用中文報告，讓他們練習表達自己意見。期末考有筆試和作文，如果文章錯字太多或是文法不對，成績就比較差。",
-            "simplified": "良介的中文老师很好，总是把生字、课文意思说得清清楚楚。不但要他们用文法造句，还要用中文报告，让他们练习表达自己意见。期末考有笔试和作文，如果文章错字太多或是文法不对，成绩就比较差。",
-            "pinyin": "Liángjiè de Zhōngwén lǎoshī hěn hǎo, zǒngshì bǎ shēngzì, kèwén yìsi shuō de qīng qīngchǔ chǔ. Búdàn yào tāmen yòng wénfǎ zàojù, háiyào yòng Zhōngwén bàogào, ràng tāmen liànxí biǎodá zìjǐ yìjiàn. Qímòkǎo yǒu bǐshì hé zuòwén, rúguǒ wénzhāng cuòzì tài duō huòshì wénfǎ búduì, chéngjī jiù bǐjiào chà.",
+            "traditional": "良介的中文老師很好，總是把生字、課文的意思說得清清楚楚的。不但要他們用文法造句，還要用中文報告，讓他們練習表達自己的意見。期末考有筆試和作文，如果文章的錯字太多或是文法不對，成績就比較差。",
+            "simplified": "良介的中文老师很好，总是把生字、课文的意思说得清清楚楚的。不但要他们用文法造句，还要用中文报告，让他们练习表达自己的意见。期末考有笔试和作文，如果文章的错字太多或是文法不对，成绩就比较差。",
+            "pinyin": "Liángjiè de Zhōngwén lǎoshī hěn hǎo, zǒngshì bǎ shēngzì, kèwén de yìsi shuō de qīngqīngchǔchǔ de. Búdàn yào tāmen yòng wénfǎ zàojù, háiyào yòng Zhōngwén bàogào, ràng tāmen liànxí biǎodá zìjǐ de yìjiàn. Qímòkǎo yǒu bǐshì hé zuòwén, rúguǒ wénzhāng de cuòzì tài duō huòshì wénfǎ búduì, chéngjī jiù bǐjiào chà.",
             "english": "Ryosuke’s Chinese teacher is very good. He always explains new vocabulary and the meaning of texts clearly. He asks them not only to build sentences with grammar, but also to make presentations in Chinese, letting them practice expressing their own opinions. On the final exam, they have to write a composition and take a written test. However, if too many characters are written incorrectly in the essay or if the grammar is incorrect, the score will be lower."
           }
         },

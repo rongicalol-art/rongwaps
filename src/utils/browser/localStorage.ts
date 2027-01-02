@@ -61,3 +61,16 @@ export function remove(key: string): void {
     debugLogger.warn('App', `localStorage remove failed for "${key}"`, error);
   }
 }
+
+/** The keys saved on this device that start with `prefix`. */
+export function keysStartingWith(prefix: string): string[] {
+  const storage = getStorage();
+  if (!storage) return [];
+  try {
+    return Array.from({ length: storage.length }, (_, index) => storage.key(index)).filter((key): key is string => key?.startsWith(prefix) ?? false);
+  } catch (error) {
+    // Graceful degradation: storage read access denied
+    debugLogger.warn('App', `localStorage keys unavailable for "${prefix}"`, error);
+    return [];
+  }
+}

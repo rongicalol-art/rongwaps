@@ -10,6 +10,8 @@ export interface Flashcard {
   back: string;
   /** Concise single-sense definition without synonym padding. */
   simple?: string;
+  /** On a card whose meaning was translated (`utils/helpText.ts`): the English it was written with. */
+  authored?: { back: string; simple?: string };
   /** Raw traditional form as authored (may contain / alternatives and （） optionals). */
   traditional?: string;
   /** Raw simplified form as authored (may contain / alternatives and （） optionals). */

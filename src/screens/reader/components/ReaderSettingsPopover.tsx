@@ -4,6 +4,7 @@ import {
   SettingsDropdownPicker,
   SettingsPopover,
   SwitchRow,
+  useReadingStyle,
 } from '../../../lib/widgets';
 import type { ReaderTextSize } from '../../../types/models';
 import type { CharacterFont } from '../../../store/useAppStore';
@@ -41,6 +42,7 @@ export function ReaderSettingsPopover({
   size = 'lg',
   iconSize = 25,
 }: ReaderSettingsPopoverProps) {
+  const zhuyin = useReadingStyle() === 'zhuyin';
   return (
     <SettingsPopover
       size={size}
@@ -90,7 +92,7 @@ export function ReaderSettingsPopover({
       <div role="menu" aria-label="Reading aids" className="flex flex-col gap-1.5">
         <SwitchRow label="Translation" checked={showMeaning} onToggle={onToggleMeaning} />
 
-        <SwitchRow label="Pinyin" checked={showPinyin} onToggle={onTogglePinyin} />
+        <SwitchRow label={zhuyin ? 'Zhuyin' : 'Pinyin'} checked={showPinyin} onToggle={onTogglePinyin} />
 
         <SwitchRow label="Slow audio" checked={isSlowAudio} onToggle={onToggleSlowAudio} />
 

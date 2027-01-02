@@ -16,13 +16,15 @@ export interface TopToastProps {
   onAction?: () => void;
   /** Flow in place instead of floating at the top (DEV previews). */
   inline?: boolean;
+  /** The language of the title, message and action, when it isn't the page's. */
+  lang?: string;
 }
 
 /**
  * A notice card that drops in from the top, the same card, spring and corner as the quiz-invite
  * toast: an icon with the title and message, then a quiet dismiss and the one primary action.
  */
-export function TopToast({ open, title, message, icon = 'bell', dismissLabel = 'Not now', onDismiss, actionLabel, onAction, inline = false }: TopToastProps) {
+export function TopToast({ open, title, message, icon = 'bell', dismissLabel = 'Not now', onDismiss, actionLabel, onAction, inline = false, lang }: TopToastProps) {
   const reduce = useReducedMotion();
   return (
     <AnimatePresence>
@@ -44,14 +46,14 @@ export function TopToast({ open, title, message, icon = 'bell', dismissLabel = '
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-compact bg-brand-primary-soft text-brand-primary">
               <AppIcon name={icon} size={20} />
             </span>
-            <span className="min-w-0">
+            <span lang={lang} className="min-w-0">
               <span className="block text-base font-black text-ui-ink-strong">{title}</span>
               {message && <span className="mt-0.5 block text-sm font-bold leading-snug text-ui-muted-strong">{message}</span>}
             </span>
           </div>
           <div className="flex gap-2.5">
             <ActionButton variant="secondary" size="md" fullWidth onClick={onDismiss}>{dismissLabel}</ActionButton>
-            {actionLabel && <ActionButton variant="primary" size="md" fullWidth onClick={onAction}>{actionLabel}</ActionButton>}
+            {actionLabel && <ActionButton lang={lang} variant="primary" size="md" fullWidth onClick={onAction}>{actionLabel}</ActionButton>}
           </div>
         </motion.div>
       )}

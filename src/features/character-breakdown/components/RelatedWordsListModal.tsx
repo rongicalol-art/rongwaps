@@ -1,12 +1,11 @@
 import React from 'react';
-import { EmptyState, LevelTag, ReferenceRow, SectionEyebrow, DetailShell } from '../../../lib/widgets';
+import { EmptyState, LevelTag, ReferenceRow, SectionEyebrow, DetailShell, Reading, useReadingsInText } from '../../../lib/widgets';
 import { RAIL_CARD_CLASSES } from './v3/railStyles';
 import { groupWordsByBook } from '../../../utils/vocabulary/wordOrdering';
 import { useLevels } from '../../../hooks/useLevels';
 import { resolveLevel } from '../../../utils/lesson/levels';
 import { useAppStore } from '../../../store/useAppStore';
 import { SAMPLE_BOOKS } from '../../../data/books';
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import type { Flashcard } from '../../../data/flashcards';
 
 type CourseBook = (typeof SAMPLE_BOOKS)[number];
@@ -21,6 +20,7 @@ interface RelatedWordsListModalProps {
 
 export function RelatedWordsListModal({ initialChar, relatedWords, activeBook, onClose, onWordClick }: RelatedWordsListModalProps) {
   const levels = useLevels();
+  const readingsInText = useReadingsInText();
   const setDictionaryWord = useAppStore((state) => state.setDictionaryWord);
   const groups = React.useMemo(
     () => groupWordsByBook(relatedWords, { activeBookId: activeBook.id, levels }),
@@ -59,8 +59,8 @@ export function RelatedWordsListModal({ initialChar, relatedWords, activeBook, o
                     key={card.id || idx}
                     glyph={card.front}
                     accentClassName={activeBook.accent}
-                    primary={numberToToneMarks(card.pinyin)}
-                    secondary={card.back}
+                    primary={<Reading pinyin={card.pinyin} />}
+                    secondary={readingsInText(card.back)}
                     onClick={() => (onWordClick ? onWordClick(card.front) : setDictionaryWord(card.front))}
                     actionLabel="Open in the dictionary"
                     trailing={isCourse

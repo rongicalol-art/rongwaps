@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LayoutGroup } from 'motion/react';
-import { ContextualChineseText } from '../../../lib/widgets';
+import { ContextualChineseText, useReadingText, useSyllablesBeside } from '../../../lib/widgets';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
 import type { ChatBuildItem, PracticeSentence } from '../../../types/models';
 import { chatAnswerLength, checkChatBuild } from '../../../utils/grammar/grammarPracticeCheck';
@@ -12,6 +12,21 @@ import { PracticeTileButton } from '../components/PracticeTileButton';
 import { textIn, type PracticeExerciseProps } from '../practiceTypes';
 
 const END_PUNCTUATION = /[。？！]$/;
+
+/** One message from the friend, with its reading and its English when they are on. */
+function FriendBubble({ sentence, script, showPinyin, showTranslation, contextTokens, onOpenWord, className }: {
+  sentence: PracticeSentence; className?: string;
+} & Pick<PracticeExerciseProps<ChatBuildItem>, 'script' | 'showPinyin' | 'showTranslation' | 'contextTokens' | 'onOpenWord'>) {
+  const readingText = useReadingText();
+  const text = textIn(sentence, script);
+  const syllables = useSyllablesBeside(text, sentence.pinyin, showPinyin);
+  const notes = [showPinyin && !syllables && readingText(sentence.pinyin), showTranslation && sentence.english];
+  return (
+    <PracticeBubble side="them" className={className} notes={notes.filter((note): note is string => Boolean(note))}>
+      <ContextualChineseText wordClassName="font-chinese font-semibold" text={text} syllables={syllables} tokens={contextTokens} characterPreference={script} onOpenWord={onOpenWord} />
+    </PracticeBubble>
+  );
+}
 
 /**
  * The book's "rearrange the sentences" as one chat turn: the friend writes, and
@@ -56,8 +71,7 @@ export function ChatBuildExercise({
   const remove = (tile: number) => { if (!locked) setDraft((previous) => previous.filter((placed) => placed !== tile)); };
   useNumberKeySelection({ items: bank, onSelect: add, disabled: locked || shortcutsDisabled });
 
-  const notes = (sentence: PracticeSentence) => [showPinyin && sentence.pinyin, showTranslation && sentence.english].filter((note): note is string => Boolean(note));
-  const say = (sentence: PracticeSentence) => <ContextualChineseText wordClassName="font-chinese font-semibold" text={textIn(sentence, script)} tokens={contextTokens} characterPreference={script} onOpenWord={onOpenWord} />;
+  const friend = { script, showPinyin, showTranslation, contextTokens, onOpenWord };
 
   return (
     <LayoutGroup id={`chat-${item.id}`}>
@@ -66,14 +80,16 @@ export function ChatBuildExercise({
           <PracticeCharacterPrompt status={status} waiting={draft.length > 0}>
             <div className="flex flex-col items-start gap-2">
               {item.before.map((sentence, index) => (
-                <PracticeBubble key={sentence.traditional} side="them" className={index === 0 ? BUBBLE_TAIL : undefined} notes={notes(sentence)}>{say(sentence)}</PracticeBubble>
+                <FriendBubble key={sentence.traditional} sentence={sentence} className={index === 0 ? BUBBLE_TAIL : undefined} {...friend} />
               ))}
             </div>
           </PracticeCharacterPrompt>
         )}
         <span className="h-2" aria-hidden="true" />
         <PracticeBubble side="me">
-          {sent ? say(sent) : (
+          {sent ? (
+            <ContextualChineseText wordClassName="font-chinese font-semibold" text={textIn(sent, script)} tokens={contextTokens} characterPreference={script} onOpenWord={onOpenWord} />
+          ) : (
             <>
               {Array.from({ length }, (_, index) => {
                 const tile = draft[index];
@@ -94,7 +110,7 @@ export function ChatBuildExercise({
           )}
         </PracticeBubble>
         {sent && item.after?.map((sentence) => (
-          <PracticeBubble key={sentence.traditional} side="them" notes={notes(sentence)}>{say(sentence)}</PracticeBubble>
+          <FriendBubble key={sentence.traditional} sentence={sentence} {...friend} />
         ))}
       </div>
       {trayHost && createPortal(

@@ -10,12 +10,14 @@ import { pronunciationKey } from '../pinyin/pronunciationMatching';
 import { characterReadings } from '../pinyin/characterReadings';
 import { numberToToneMarks } from '../pinyin/pinyin';
 import { cleanVocabText } from './vocabCleaner';
+import { englishMeaning } from './meaningChoices';
 import { splitCourseMeasureWords } from './measureWords';
 import {
   definitionStrings,
   extractCedictReference,
   isReferenceOnlyDefinitions,
   sanitizeDictionaryDefinitions,
+  SURNAME_SENSE_RE,
   taiwanPronunciationOf,
   TAIWAN_PRONUNCIATION_PREFIX,
   withoutBoundForm,
@@ -33,8 +35,14 @@ export interface DictionaryRowLike {
   traditional: string;
   simplified?: string;
   pinyin_accented?: string | null;
+  taiwan_pinyin?: string;
   definitions?: unknown;
+  /** The English senses when `definitions` are in the learner's language (`DBDictionaryRow`). */
+  english?: string[];
 }
+
+/** The senses the rules read: which are pointers, surnames or notes, and which the book already teaches. */
+const englishSenses = (row: DictionaryRowLike): unknown => row.english ?? row.definitions;
 
 /** Reading identity: "zhang3", "ren2 jia5"; non-pinyin readings (letters, names) lowercased. */
 export function readingKey(pinyin: string | null | undefined): string {
@@ -67,7 +75,7 @@ const byLesson = (a: Flashcard, b: Flashcard) => a.bookId - b.bookId || a.lesson
 export function linkCourseReadings(rows: readonly DictionaryRowLike[], cards: readonly Flashcard[]): Map<string, Flashcard[]> {
   const keys = [...new Set(rows.map((row) => readingKey(row.pinyin_accented)).filter(Boolean))];
   const contentKeys = [...new Set(rows
-    .filter((row) => !isReferenceOnlyDefinitions(row.definitions))
+    .filter((row) => !isReferenceOnlyDefinitions(englishSenses(row)))
     .map((row) => readingKey(row.pinyin_accented))
     .filter(Boolean))];
   const links = new Map<string, Flashcard[]>();
@@ -110,7 +118,7 @@ export function orderReadingKeys(
   const taiwan = taiwanReadings.map(readingKey);
   const stub = new Set(keys.filter((key) => rows
     .filter((row) => readingKey(row.pinyin_accented) === key)
-    .every((row) => isReferenceOnlyDefinitions(row.definitions))));
+    .every((row) => isReferenceOnlyDefinitions(englishSenses(row)))));
   const lessonRank = (key: string) => {
     const first = links.get(key)?.[0];
     return first ? first.bookId * 100 + first.lessonId : Number.POSITIVE_INFINITY;
@@ -182,7 +190,10 @@ function attachExamples(groups: EntrySenseGroup[], rows: readonly SenseExampleRo
 }
 
 export interface EntrySense {
+  /** The meaning in English, which also names the sense: word types and examples are filed under it. */
   text: string;
+  /** The meaning in the learner's language, when that is not English (`senseText` shows it). */
+  translated?: string;
   /** The course's everyday gloss, for learners who chose simple definitions. */
   simple?: string;
   /** The lesson that teaches this sense. */
@@ -206,7 +217,7 @@ export interface EntrySenseGroup {
 
 export interface EntryReading {
   key: string;
-  /** Display reading: the course's (Taiwan) reading when a lesson teaches it. */
+  /** Display reading: the Taiwan one, the course's when a lesson teaches it. */
   pinyin: string;
   /** The dictionary's own spelling of this reading (Mainland tones: 行李 "xíng li" where the book says xínglǐ). */
   dictionaryPinyin: string;
@@ -305,6 +316,8 @@ function exampleOf(card: Flashcard): EntryExample | undefined {
 
 export interface DictionarySense {
   text: string;
+  /** The sense in the learner's language; '' when another sense's translation already says it. */
+  translated?: string;
   /** A pointer sense ("variant of 和"): the word it points to. */
   ref?: { word: string; pinyin?: string };
 }
@@ -318,9 +331,10 @@ export function readingDictionarySenses(rows: readonly DictionaryRowLike[]): { s
   const senses: DictionarySense[] = [];
   const measureWords: MeasureWordDetail[] = [];
   for (const row of rows) {
-    for (const raw of definitionStrings(row.definitions)) {
+    const translations = row.english ? definitionStrings(row.definitions) : null;
+    for (const [place, raw] of definitionStrings(englishSenses(row)).entries()) {
       // Surnames mean nothing to a learner (the cleaner drops them from whole lists too).
-      if (/^surname\b/i.test(raw.trim())) continue;
+      if (SURNAME_SENSE_RE.test(raw.trim())) continue;
       const sanitized = sanitizeDictionaryDefinitions([raw], { preferredScript: 'traditional' });
       for (const detail of sanitized.measure_word_details) {
         if (!measureWords.some((item) => item.char === detail.char)) measureWords.push(detail);
@@ -331,7 +345,8 @@ export function readingDictionarySenses(rows: readonly DictionaryRowLike[]): { s
       if (!text || senses.some((sense) => sense.text === text)) continue;
       const reference = extractCedictReference(raw.trim());
       const isPointer = Boolean(reference && raw.trim().length <= reference.raw.length + 2);
-      senses.push(isPointer && reference ? { text, ref: { word: reference.traditional, pinyin: reference.pinyin } } : { text });
+      const translated = translations && translations[place] !== raw ? sanitizeDictionaryDefinitions([translations[place]], { preferredScript: 'traditional' }).definitions[0] ?? '' : undefined;
+      senses.push({ text, ...(translated === undefined ? {} : { translated }), ...(isPointer && reference ? { ref: { word: reference.traditional, pinyin: reference.pinyin } } : {}) });
     }
   }
   return { senses, measureWords };
@@ -382,33 +397,43 @@ function buildReading(key: string, rows: readonly DictionaryRowLike[], cards: re
   };
 
   const taught = new Set<string>();
+  const shown = new Set<string>();
   for (const card of cards) {
     const split = splitCourseMeasureWords(card.back.trim());
     split.measureWords.forEach(addMeasure);
-    glossParts(split.meaning).forEach((part) => taught.add(part));
+    const { meaning } = splitCourseMeasureWords(englishMeaning(card));
+    glossParts(meaning).forEach((part) => taught.add(part));
+    glossParts(split.meaning).forEach((part) => shown.add(part));
     const pos = card.pos?.trim() || null;
     const group = groups.find((item) => item.pos === pos) ?? (() => {
       const created: EntrySenseGroup = { pos, senses: [] };
       groups.push(created);
       return created;
     })();
-    if (group.senses.some((sense) => sense.text === split.meaning)) continue;
+    if (group.senses.some((sense) => sense.text === meaning)) continue;
     const simple = card.simple?.trim() ? splitCourseMeasureWords(card.simple.trim()).meaning : undefined;
-    group.senses.push({ text: split.meaning, ...(simple ? { simple } : {}), course: { bookId: card.bookId, lessonId: card.lessonId }, example: exampleOf(card) });
+    group.senses.push({ text: meaning, ...(split.meaning === meaning ? {} : { translated: split.meaning }), ...(simple ? { simple } : {}), course: { bookId: card.bookId, lessonId: card.lessonId }, example: exampleOf(card) });
   }
 
-  const referenceOnly = rows.length > 0 && rows.every((row) => isReferenceOnlyDefinitions(row.definitions));
+  const referenceOnly = rows.length > 0 && rows.every((row) => isReferenceOnlyDefinitions(englishSenses(row)));
   // Word types are keyed on the full sense list; senses the book already teaches are then left out.
   const lookupKey = posTagsKey(rows[0]?.traditional ?? '', rows[0]?.pinyin_accented);
   const tags = senseTags(posTags?.(lookupKey), allSenses);
   // A Taiwan-reading note is not a meaning: it becomes `otherReading` below.
-  const taiwan = allSenses.map((sense) => taiwanPronunciationOf(sense.text)).find(Boolean) ?? null;
+  const taiwanPinyin = rows.find((row) => row.taiwan_pinyin)?.taiwan_pinyin;
+  const taiwan = taiwanPinyin ?? allSenses.map((sense) => taiwanPronunciationOf(sense.text)).find(Boolean) ?? null;
   const dictionarySenses = allSenses
     .map((sense, index) => ({ sense: sense as EntrySense, tag: tags?.[index] ?? null }))
-    .filter(({ sense }) => !taiwanPronunciationOf(sense.text))
+    .filter(({ sense }) => !taiwanPronunciationOf(sense.text) && sense.translated !== '')
     .filter(({ sense }) => {
       const parts = glossParts(sense.text, true);
-      return !(parts.length > 0 && parts.every((part) => taught.has(part)));
+      if (parts.length > 0 && parts.every((part) => taught.has(part))) return false;
+      if (!sense.translated) return true;
+      // Two English senses can have one word in the learner's language ("age", "era"): it is listed once.
+      const translated = glossParts(sense.translated, true);
+      const isNew = translated.length === 0 || translated.some((part) => !shown.has(part));
+      translated.forEach((part) => shown.add(part));
+      return isNew;
     });
   groupBySenseType(groups, dictionarySenses);
   attachExamples(groups, senseExamples?.(lookupKey) ?? []);
@@ -417,8 +442,9 @@ function buildReading(key: string, rows: readonly DictionaryRowLike[], cards: re
   const rowPinyin = rows.find((row) => row.pinyin_accented)?.pinyin_accented ?? '';
   const pinyin = firstCard?.pinyin
     ? firstCard.pinyin.split('/').find((reading) => readingKey(reading) === key) ?? firstCard.pinyin.split('/')[0]
-    : rowPinyin;
-  const headline = groups[0]?.senses.find((sense) => !sense.ref)?.text ?? groups[0]?.senses[0]?.text ?? '';
+    : taiwanPinyin ?? rowPinyin;
+  const headSense = groups[0]?.senses.find((sense) => !sense.ref) ?? groups[0]?.senses[0];
+  const headline = headSense?.translated ?? headSense?.text ?? '';
   const display = pinyin.trim();
   const otherReading: EntryReading['otherReading'] = !taiwan ? undefined
     : readingKey(taiwan) === readingKey(display)
@@ -443,7 +469,7 @@ export function buildWordEntry(
 ): WordEntry | null {
   const own = rows.filter((row) => row.traditional === word);
   // A simplified spelling ("长") opens its traditional word.
-  const traditional = own.length > 0 ? word : rows.find((row) => !isReferenceOnlyDefinitions(row.definitions))?.traditional ?? rows[0]?.traditional;
+  const traditional = own.length > 0 ? word : rows.find((row) => !isReferenceOnlyDefinitions(englishSenses(row)))?.traditional ?? rows[0]?.traditional;
   if (!traditional) return null;
   const wordRows = rows.filter((row) => row.traditional === traditional);
   const wordCards = cards.filter((card) => courseWordOf(card) === traditional);
@@ -459,7 +485,7 @@ export function buildWordEntry(
  * definitions, and without the dictionary's "(bound form)" jargon (see `isBoundForm`).
  */
 export function senseText(sense: EntrySense, simple = false): string {
-  return withoutBoundForm((simple && sense.simple) || sense.text).text;
+  return withoutBoundForm((simple && sense.simple) || sense.translated || sense.text).text;
 }
 
 /** A dictionary sense that only lives inside longer words (行 "to walk" in 旅行): the page marks it "only in words". */
@@ -488,14 +514,14 @@ export function searchRowMeaning(row: { courseDefinition?: string; courseSimple?
 }
 
 /**
- * The books' (Taiwan) reading of a word page's word when it differs from the
+ * The Taiwan reading of a word page's word when it differs from the
  * dictionary's spelling of the same reading: 垃圾 lèsè (dictionary lājī),
  * 行李 xínglǐ (dictionary xíng li); null otherwise, so 東西 dōngxi, which the
  * dictionary spells the same, changes nothing. Lists of longer words on that
  * page use it (`withTaiwanReading`).
  */
 export function taiwanReadingOf(entry: WordEntry, reading: EntryReading | undefined): { word: string; pinyin: string } | null {
-  if (!reading || reading.cards.length === 0 || Array.from(entry.word).length < 2 || !reading.dictionaryPinyin) return null;
+  if (!reading || Array.from(entry.word).length < 2 || !reading.dictionaryPinyin) return null;
   return readingKey(reading.pinyin) !== readingKey(reading.dictionaryPinyin) ? { word: entry.word, pinyin: reading.pinyin } : null;
 }
 

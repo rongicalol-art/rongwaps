@@ -30,6 +30,7 @@ export function PracticeHeader({
   onShuffleClick,
   onFlowClick,
   onRestartClick,
+  onChangeQuizClick,
   isShuffled,
   flowStatus = 'idle',
   settings,
@@ -193,6 +194,17 @@ export function PracticeHeader({
                     }}
                   >
                     Restart
+                  </DropdownMenuItem>
+                )}
+                {onChangeQuizClick && (
+                  <DropdownMenuItem
+                    icon={<AppIcon name="quiz" size={19} />}
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      onChangeQuizClick();
+                    }}
+                  >
+                    Change quiz
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem

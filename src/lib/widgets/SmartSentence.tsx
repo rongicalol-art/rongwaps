@@ -9,11 +9,19 @@ export { useSentenceSegments, useSentenceWordHover, sentenceLookupHandlers } fro
 export type { HoveredWordState } from './useSentenceLookup';
 import { calculateTooltipPlacement, type TooltipPlacement } from '../../utils/browser/tooltipPosition';
 import { AppIcon } from './AppIcon';
+import { CLOSING_MARK, Reading, useReadingsInText, useReadingStyle, WithZhuyin } from './Reading';
 import type { WordSyllable } from '../../utils/pinyin/pinyinTones';
 import { splitDialogueTurns } from '../../utils/lesson/dialogueTurns';
+import { splitWordRanges } from '../../utils/vocabulary/wordForms';
 
-/** Punctuation that must stay on the same line as the word before it. */
-const CLOSING_MARK = /^[，。、；：？！」』）,.;:?!)]+$/;
+/** The end of a clause or sentence, with any closing quote after the mark. 、 lists things inside a clause (碗筷、刀叉), so it is none. */
+const CLAUSE_END = /[，；：。？！,;?!][」』）)]*$/;
+/** Characters that fit on a phone's flashcard line: beside the play button (first line), and on the lines below it. */
+const FIRST_LINE = 12;
+const FULL_LINE = 15;
+/** The same with zhuyin beside each character. */
+const FIRST_LINE_ZHUYIN = 6;
+const FULL_LINE_ZHUYIN = 7;
 
 export interface SmartSentenceProps {
   text: string;
@@ -24,9 +32,12 @@ export interface SmartSentenceProps {
   tokens?: Array<{ traditional: string; simplified?: string; pinyin?: string; meaning?: string }>;
   characterPreference?: 'traditional' | 'simplified';
   wordClassName?: string;
-  /** One syllable per character of `text` (see alignWordSyllables): each hanzi shows its pinyin above it. */
+  /** One syllable per character of `text` (see alignWordSyllables): each word shows its pinyin above it, or each hanzi its zhuyin beside it. */
   syllables?: (WordSyllable | null)[] | null;
-  /** Course examples: each "A："/"B：" turn on its own line with a hanging label, and long lines wrap at the commas. */
+  /**
+   * Course examples: each "A："/"B：" turn on its own line with a hanging label, and long lines wrap at the commas.
+   * An example always uses its word, so a word the sentence splits (生他的氣) is highlighted in its two parts.
+   */
   exampleLayout?: boolean;
 }
 
@@ -36,7 +47,7 @@ interface HighlightRange {
   className?: string;
 }
 
-function findHighlightRanges(text: string, highlightTerms: string[], highlightClassName?: (term: string) => string): HighlightRange[] {
+function findHighlightRanges(text: string, highlightTerms: string[], highlightClassName: ((term: string) => string) | undefined, splitWords: boolean): HighlightRange[] {
   const terms = Array.from(new Set(highlightTerms.filter(Boolean)))
     .sort((a, b) => b.length - a.length);
   const ranges: HighlightRange[] = [];
@@ -49,10 +60,34 @@ function findHighlightRanges(text: string, highlightTerms: string[], highlightCl
     }
   });
 
+  if (ranges.length === 0 && splitWords) return splitWordRanges(text, terms).map(([start, end]) => ({ start, end }));
   return ranges;
 }
 
-function renderHighlightedText(text: string, startIndex: number, ranges: HighlightRange[], syllables?: (WordSyllable | null)[] | null): ReactNode {
+/** The classes of the highlight a character is in, if any. */
+function highlightAt(ranges: HighlightRange[], index: number): string | undefined {
+  const range = ranges.find(({ start, end }) => index >= start && index < end);
+  return range && (range.className || 'font-black text-brand-primary-text');
+}
+
+function renderHighlightedText(text: string, startIndex: number, ranges: HighlightRange[], syllables?: (WordSyllable | null)[] | null, zhuyin = false, beforeMark = false): ReactNode {
+  if (syllables && zhuyin) {
+    const chars = Array.from(text);
+    // The highlight goes on the character and its column, so a marked phrase is marked without gaps.
+    return chars.map((char, offset) => {
+      const at = startIndex + offset;
+      return (
+        <WithZhuyin
+          key={offset}
+          syllable={syllables[at]?.text}
+          beforeMark={beforeMark && offset === chars.length - 1}
+          className={highlightAt(ranges, at)}
+        >
+          {char}
+        </WithZhuyin>
+      );
+    });
+  }
   if (syllables) {
     // One reading per word (xiànzài over 現在): characters keep their natural spacing.
     const reading = Array.from(text).map((_, offset) => syllables[startIndex + offset]?.text ?? '').join('');
@@ -70,15 +105,10 @@ function renderHighlightedText(text: string, startIndex: number, ranges: Highlig
   let index = 0;
 
   while (index < text.length) {
-    const highlighted = ranges.find((range) => (
-      startIndex + index >= range.start && startIndex + index < range.end
-    ));
+    const className = highlightAt(ranges, startIndex + index);
     const previous = parts.at(-1);
-    if (previous && previous.className === (highlighted ? highlighted.className || 'font-black text-brand-primary-text' : undefined)) {
-      previous.text += text[index];
-    } else {
-      parts.push({ text: text[index], className: highlighted ? highlighted.className || 'font-black text-brand-primary-text' : undefined });
-    }
+    if (previous && previous.className === className) previous.text += text[index];
+    else parts.push({ text: text[index], className });
     index += 1;
   }
 
@@ -104,15 +134,20 @@ export function SmartSentence({
   syllables,
   exampleLayout = false,
 }: SmartSentenceProps) {
-  const authoredWords = useMemo(() => tokens.map(token =>
+  // An example's own word (豆花) is one word in it, however the browser would cut the line.
+  const authoredWords = useMemo(() => [...tokens.map(token =>
     characterPreference === 'simplified' && token.simplified ? token.simplified : token.traditional,
-  ), [tokens, characterPreference]);
+  ), ...(exampleLayout ? highlightTerms : [])], [tokens, characterPreference, exampleLayout, highlightTerms]);
   const displaySegments = useSentenceSegments(text, authoredWords);
+  const zhuyin = useReadingStyle() === 'zhuyin' && Boolean(syllables);
   const { hoveredWord, activeWordKey, enter, leave, keepOpen, closeTooltip } = useSentenceWordHover();
   const activePlayAudio = sentenceLookupHandlers.playAudio;
   const reduceMotion = useReducedMotion();
   const turns = useMemo(() => (exampleLayout ? splitDialogueTurns(text) : null), [exampleLayout, text]);
-  const highlightRanges = useMemo(() => findHighlightRanges(text, highlightTerms, highlightClassName), [highlightTerms, text, highlightClassName]);
+  const highlightRanges = useMemo(
+    () => findHighlightRanges(text, highlightTerms, highlightClassName, exampleLayout),
+    [highlightTerms, text, highlightClassName, exampleLayout],
+  );
   useEffect(() => { closeTooltip(); }, [text, characterPreference, closeTooltip]);
   const contextFor = (word: string) => tokens.find(token => (
     characterPreference === 'simplified' && token.simplified ? token.simplified : token.traditional
@@ -121,6 +156,7 @@ export function SmartSentence({
   const renderSegment = (seg: (typeof displaySegments)[number], idx: number) => {
     const isClickable = seg.isWordLike && /\p{Script=Han}/u.test(seg.segment);
     const wordKey = `${idx}-${seg.segment}`;
+    const content = renderHighlightedText(seg.segment, seg.index, highlightRanges, syllables, zhuyin, CLOSING_MARK.test(displaySegments[idx + 1]?.segment ?? ''));
     const isCurrentWordActive = activeWordKey === wordKey || hoveredWord?.word === seg.segment;
 
     if (isClickable) {
@@ -153,35 +189,49 @@ export function SmartSentence({
               : 'hover:bg-brand-primary/10 hover:text-brand-primary-text focus-visible:bg-brand-primary/10 focus-visible:text-brand-primary-text active:bg-brand-primary/20',
           )}
         >
-          {renderHighlightedText(seg.segment, seg.index, highlightRanges, syllables)}
+          {content}
         </button>
       );
     }
     return (
       <span key={wordKey} className="align-baseline">
-        {renderHighlightedText(seg.segment, seg.index, highlightRanges, syllables)}
+        {content}
       </span>
     );
   };
 
-  // Wrap at clause punctuation: a clause moves to the next line whole (comma attached), so punctuation never starts a line.
-  const renderRange = (start: number, end: number) => {
+  // Closing marks never start a line: they ride with the word before them.
+  const renderGlued = (segments: typeof displaySegments) => segments.map((seg, i) => {
+    if (i > 0 && CLOSING_MARK.test(seg.segment)) return null;
+    let end = i + 1;
+    while (end < segments.length && CLOSING_MARK.test(segments[end].segment)) end += 1;
+    return end > i + 1
+      ? <span key={`glue-${seg.index}`} className="whitespace-nowrap">{segments.slice(i, end).map((part) => renderSegment(part, displaySegments.indexOf(part)))}</span>
+      : renderSegment(seg, displaySegments.indexOf(seg));
+  });
+
+  // Wrap at clause punctuation: a clause moves to the next line whole. A long one flows like plain text, so it can
+  // share a phone's line with the play button instead of leaving the button on a line of its own.
+  const [firstLine, fullLine] = zhuyin ? [FIRST_LINE_ZHUYIN, FULL_LINE_ZHUYIN] : [FIRST_LINE, FULL_LINE];
+  const textStart = turns?.[0].start ?? 0;
+  /** `labelEm`: the width a hanging speaker label takes from each of the turn's lines. */
+  const renderRange = (start: number, end: number, labelEm = 0) => {
+    const taken = Math.ceil((labelEm * fullLine) / FULL_LINE);
     const clauses: (typeof displaySegments)[] = [[]];
     displaySegments.forEach((seg) => {
       if (seg.index < start || seg.index >= end) return;
-      clauses.at(-1)!.push(seg);
-      if (/[，、；：,;]/.test(seg.segment.at(-1) ?? '')) clauses.push([]);
+      const clause = clauses.at(-1)!;
+      const ended = CLAUSE_END.test(clause.map((part) => part.segment).join(''));
+      if (ended && !CLOSING_MARK.test(seg.segment)) clauses.push([seg]); else clause.push(seg);
     });
-    return clauses.filter((c) => c.length > 0).map((clause, i) => (
-      <span key={i} className="inline-block max-w-full">
-        {clause.map((seg) => renderSegment(seg, displaySegments.indexOf(seg)))}
-      </span>
-    ));
+    return clauses.filter((c) => c.length > 0).map((clause, i) => {
+      const last = clause.at(-1)!;
+      const fits = last.index + last.segment.length - clause[0].index <= (clause[0].index === textStart ? firstLine : fullLine) - taken;
+      return <span key={i} className={fits ? 'inline-block max-w-full' : undefined}>{renderGlued(clause)}</span>;
+    });
   };
 
-  return (
-    <span lang={chineseLang(characterPreference)} className={cn(exampleLayout ? 'block' : 'inline', className)}>
-      {exampleLayout
+  const sentence = exampleLayout
         ? (turns ?? [{ speaker: null, start: 0, end: text.length }]).map((turn) => {
             const wideLabel = (turn.speaker?.length ?? 0) > 1;
             return (
@@ -203,19 +253,15 @@ export function SmartSentence({
                     <span className="text-[0.6em] font-black text-ui-muted">{turn.speaker}</span>
                   </span>
                 )}
-                {renderRange(turn.start, turn.end)}
+                {renderRange(turn.start, turn.end, turn.speaker ? (wideLabel ? 2.2 : 1.2) : 0)}
               </span>
             );
           })
-        : displaySegments.map((seg, i) => {
-            // Closing marks never start a line: they ride with the word before them.
-            if (i > 0 && CLOSING_MARK.test(seg.segment)) return null;
-            let end = i + 1;
-            while (end < displaySegments.length && CLOSING_MARK.test(displaySegments[end].segment)) end += 1;
-            return end > i + 1
-              ? <span key={`glue-${i}`} className="whitespace-nowrap">{displaySegments.slice(i, end).map((part, at) => renderSegment(part, i + at))}</span>
-              : renderSegment(seg, i);
-          })}
+        : renderGlued(displaySegments);
+
+  return (
+    <span lang={chineseLang(characterPreference)} className={cn(exampleLayout ? 'block' : 'inline', className)}>
+      {zhuyin ? <span className={cn('zy-text', exampleLayout && 'block')}>{sentence}</span> : sentence}
 
       {hoveredWord && typeof document !== 'undefined' && (
         <SentenceWordTooltipPortal
@@ -246,6 +292,7 @@ export function SentenceWordTooltipPortal({
   actions?: ReactNode;
 }) {
   const tooltipRef = useRef<HTMLDivElement>(null);
+  const readingsInText = useReadingsInText();
   const [placement, setPlacement] = useState<TooltipPlacement>(() =>
     calculateTooltipPlacement(data.anchor, { width: 260, height: 90 }),
   );
@@ -298,7 +345,7 @@ export function SentenceWordTooltipPortal({
             </span>
             {pinyin && (
               <span className="font-sans text-xs font-black tracking-wide text-ui-on-inverse/70">
-                {pinyin}
+                <Reading pinyin={pinyin} both />
               </span>
             )}
           </div>
@@ -339,7 +386,7 @@ export function SentenceWordTooltipPortal({
                 {definitions.length > 1 && (
                   <span className="mr-1 text-ui-on-inverse/40">{idx + 1}.</span>
                 )}
-                {def}
+                {readingsInText(def)}
               </p>
             ))}
           </div>
@@ -353,10 +400,10 @@ export function SentenceWordTooltipPortal({
                 <div key={idx} className="flex min-w-0 items-baseline gap-1.5 text-xs">
                   <span lang="zh-Hant" className="font-chinese font-black text-ui-on-inverse">{part.word}</span>
                   {part.pinyin && (
-                    <span className="font-sans font-bold text-ui-on-inverse/55">{part.pinyin}</span>
+                    <span className="font-sans font-bold text-ui-on-inverse/55"><Reading pinyin={part.pinyin} /></span>
                   )}
                   {part.definition && (
-                    <span className="truncate text-ui-on-inverse/75">{part.definition}</span>
+                    <span className="truncate text-ui-on-inverse/75">{readingsInText(part.definition)}</span>
                   )}
                 </div>
               ))}

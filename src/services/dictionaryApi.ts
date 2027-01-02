@@ -1,5 +1,6 @@
 import type { Flashcard } from '../data/flashcards';
 import type { WordExample } from '../types/models';
+import { helpLanguage } from './helpLanguage';
 import { fetchContentOrSavedCopy } from './staticContentService';
 import { createDictionaryEngine, type DictionaryEngine } from './dictionaryEngine';
 import type { DictionaryJob } from './dictionary.worker';
@@ -58,7 +59,7 @@ function startWorker(): Worker {
 
 async function runLocally<T>(job: DictionaryJob): Promise<T> {
   // No worker support (tests, prerender): the same engine on this thread.
-  local ??= createDictionaryEngine(async <P>(path: string) => await (await loadPack(path)).json() as P);
+  local ??= createDictionaryEngine(async <P>(path: string) => await (await loadPack(path)).json() as P, helpLanguage);
   const result = job.kind === 'search' ? local.search(job.query, job.limit)
     : job.kind === 'lookup' ? local.lookup(job.words)
     : job.kind === 'course' ? local.course(job.words)
@@ -83,7 +84,7 @@ async function request<T>(job: DictionaryJob, signal?: AbortSignal): Promise<T> 
     worker ??= startWorker();
     id = ++sequence;
     pending.set(id, { resolve: result => { finish(); resolve(result as T); }, reject: fail });
-    worker.postMessage({ ...job, id });
+    worker.postMessage({ ...job, id, language: helpLanguage });
   });
 }
 export const searchDictionaryApi = (query: string, limit = 30) => request<SearchResult[]>({ kind: 'search', query, limit });

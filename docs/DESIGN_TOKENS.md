@@ -90,7 +90,7 @@ Overlay stacking has one owner: the `--z-index-*` scale in `src/index.css` `@the
 | `z-activity-header` | 150 | Sticky header strip of the activity surface (`ActivityModals`) |
 | `z-activity` | 200 | The activity modal shell (`ActivityModalWrapper`) |
 | `z-dock` | 250 | Floating docks and their scrims (`PracticeModeDock`, `SearchModeDock`, `WritingDock`, the mobile nav scrim) |
-| `z-overlay` | 300 | Overlay-host container inside an activity/column (`activity-overlays-root`, `character-breakdown-overlay-container`) |
+| `z-overlay` | 300 | Overlay-host container inside an activity/column (`activity-overlays-root`, `character-breakdown-overlay-container`); the quiz's right-answer tile, which passes in front of the dock (`QuizWordPop`) |
 | `z-detail` | 400 | Workspace-bounded detail window (`DetailShell`) |
 | `z-detail-raised` | 450 | Detail window stacked above another detail window (`V3TreeScreen`) |
 | `z-window` | 500 | Full-viewport study windows (`WorkspaceWindow`: `ReaderScreen`, `GrammarLessonScreen`, their loaders; Grammar renders after Reader so it stacks on top), full-screen loading (`LoadingScreen fullScreen`), drawer base layer (`Drawer`) |
@@ -180,5 +180,6 @@ equivalent to the default book's primary wash/edge. Ink uses UI strong ink/surfa
 `--color-streak` (`#ef8f3c`) / `--color-streak-edge` (`#d2732a`) own the flame,
 week marks and streak number. The streak moment's fire adds `--color-streak-glow`
 (`#f7c64f`) and `--color-streak-core` (`#fdebb3`), the same in both themes like the
-app's pictures; `--color-streak-text` is the number as text (edge in light, `--color-streak` in dark). Topic progress and editor selection use the active
+app's pictures; `--color-streak-text` is the number as text (edge in light, `--color-streak` in dark). `--color-survey-sky`, `--color-survey-sun` and
+`--color-survey-cloud` draw the learner survey's picture and nothing else. Topic progress and editor selection use the active
 book's brand tokens.

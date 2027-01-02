@@ -62,6 +62,11 @@ export function useCardSession(
     useAppStore.getState().sessionProgressIndex[sessionKey] || 0
   ));
   const [sessionResults, setSessionResults] = useState<Record<string, number>>({});
+  const sessionResultsRef = useRef(sessionResults);
+  sessionResultsRef.current = sessionResults;
+  /** Rounds whose misses come back afterwards keep their answers with the saved place. */
+  const keepsAnswersRef = useRef(false);
+  keepsAnswersRef.current = !requeueMissed && !daily;
   /** A manual replay of missed cards is practice only; it must not rewrite SRS history. */
   const practiceOnlyRef = useRef(false);
   const [completed, setCompleted] = useState(false);
@@ -101,11 +106,14 @@ export function useCardSession(
   // Where the session stopped, plus the card order when it was shuffled, so leaving and
   // coming back resumes on the same card in the same order.
   const persistProgress = useCallback((key: string) => {
+    // Replaying missed words after the end is not the deck's place: saving it would offer a finished round again.
+    if (practiceOnlyRef.current) return;
     useAppStore.getState().setSessionProgressIndex(
       key,
       currentIndexRef.current,
       isShuffledRef.current ? activeCardsRef.current.map((card) => card.id) : null,
       reviewSubsetRef.current ? canonicalOrderRef.current.map((card) => card.id) : null,
+      keepsAnswersRef.current ? sessionResultsRef.current : null,
     );
   }, []);
 
@@ -187,6 +195,14 @@ export function useCardSession(
     fullDeckRef.current = cards;
     sessionInitializedRef.current = true;
     if (plan.clearPendingCard) pendingSessionCardIdRef.current = null;
+    if (!wasInitialized && !carriesCard && keepsAnswersRef.current) {
+      const ids = new Set(nextCards.map((card) => card.id));
+      const answers = Object.entries(useAppStore.getState().sessionAnswers[sessionKey] ?? {}).filter(([id]) => ids.has(id));
+      firstAttemptMissedRef.current = new Set(answers.filter(([, quality]) => quality <= missedQuality).map(([id]) => id));
+      // The save effects below run before the next render: they must already see these.
+      sessionResultsRef.current = Object.fromEntries(answers);
+      setSessionResults(sessionResultsRef.current);
+    }
     if (daily) {
       const plan = useAppStore.getState().dailyReviewPlan;
       // Only this deck's words: today's answers also hold extra rounds and other devices' words, whose misses
@@ -199,7 +215,7 @@ export function useCardSession(
       : keptReview
       ? retainCurrentCardIndex(keptReview, currentCardIdRef.current, currentIndexRef.current)
       : plan.index);
-  }, [cards, daily, sessionKey, persistProgress]);
+  }, [cards, daily, missedQuality, sessionKey, persistProgress]);
 
   useEffect(() => {
     if (activeCards.length > 0 && currentIndex >= activeCards.length) {
@@ -279,7 +295,13 @@ export function useCardSession(
       setSessionResults(previous => ({ ...previous, [card.id]: quality }));
       return;
     }
-    if (!wasMissed) setSessionResults(previous => ({ ...previous, [card.id]: quality }));
+    if (!wasMissed) {
+      sessionResultsRef.current = { ...sessionResultsRef.current, [card.id]: quality };
+      setSessionResults(previous => ({ ...previous, [card.id]: quality }));
+      // Saved at once, so closing the app on the wrong-answer bar keeps the miss. Here and not in an effect: a last
+      // answer that moves on by itself finishes the round first, and a later save would offer the finished quiz again.
+      if (keepsAnswersRef.current) persistProgress(sessionKeyRef.current);
+    }
     // Below Got it (flashcards' Hard is 3) the card stays in this round.
     if (quality <= missedQuality) {
       firstAttemptMissedRef.current.add(card.id);
@@ -289,7 +311,7 @@ export function useCardSession(
         setActiveCards(next);
       }
     }
-  }, [clock, markCardReviewed, missedQuality, options.observeOnly, options.source, repeatMistakes]);
+  }, [clock, markCardReviewed, missedQuality, options.observeOnly, options.source, persistProgress, repeatMistakes]);
 
   const advanceOrComplete = useCallback((): 'advanced' | 'completed' => {
     const current = currentIndexRef.current;

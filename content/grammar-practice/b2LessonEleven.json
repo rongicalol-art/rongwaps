@@ -1522,7 +1522,7 @@
               {
                 "type": "text",
                 "traditional": "這是義大利菜，裡面放了一點兒酒。",
-                "simplified": "这是义大利菜，里面放了一点儿酒。"
+                "simplified": "这是意大利菜，里面放了一点儿酒。"
               }
             ]
           },
@@ -2713,7 +2713,7 @@
         "result": {
           "traditional": "臭豆腐、雞排、蚵仔煎等小吃，我都吃過。",
           "simplified": "臭豆腐、鸡排、蚵仔煎等小吃，我都吃过。",
-          "pinyin": "Chòu dòufǔ, jīpái, ézǐjiān děng xiǎochī, wǒ dōu chīguo.",
+          "pinyin": "Chòu dòufǔ, jīpái, ézǐjiān děng xiǎochī, wǒ dōu chīguò.",
           "english": "Stinky tofu, chicken cutlet, oyster omelet and other such snacks, I've had them all."
         },
         "free": true
@@ -2941,7 +2941,7 @@
             "mark": [
               "才"
             ],
-            "note": "Here 才 would say it happens late. Everything on the list takes 都."
+            "note": "才 does not sum up a list. Everything on the list has to be prepared: 都要準備."
           }
         ],
         "fallbackRepair": "等 closes the list, and 都 sums it up: …等，都要準備.",

@@ -3,17 +3,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import type { DialogueClip, GrammarPractice, PracticeItem } from '../../src/types/models';
-import { checkReplyPick, checkMatchPair, checkSameMeaning, checkSortCard, checkSpotFix } from '../../src/utils/grammar/grammarPracticePicks';
+import { checkReplyPick, checkMatchPair, checkSameMeaning, checkSortCard } from '../../src/utils/grammar/grammarPracticePicks';
 import { checkOrderBuild, checkStoryOrder } from '../../src/utils/grammar/grammarPracticeSequence';
 import { readJson } from '../acceptance_helpers';
 
-/** The kinds beyond fill-the-blank: build the sentence, listen then build, spot the mistake, match, sort, story order. */
+/** The kinds beyond fill-the-blank: build the sentence, listen then build, match, sort, story order. */
 const dir = path.resolve('content/grammar-practice');
 const pages = fs.readdirSync(dir).filter((file) => file.endsWith('.json')).flatMap((file) => {
   const lesson = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as Record<string, GrammarPractice>;
   return Object.entries(lesson).map(([key, page]) => ({ key, items: page.items }));
 });
-const isNewKind = (item: PracticeItem) => ['reply-pick', 'order-build', 'listen-build', 'listen-pick', 'same-meaning', 'spot-fix', 'match-pairs', 'sort-groups', 'story-order'].includes(item.kind);
+const isNewKind = (item: PracticeItem) => ['reply-pick', 'order-build', 'listen-build', 'listen-pick', 'same-meaning', 'match-pairs', 'sort-groups', 'story-order'].includes(item.kind);
 const newItems = pages.flatMap(({ key, items }) => items.filter(isNewKind).map((item) => ({ key, item })));
 
 test('every new-kind item is titled by its own task', () => {
@@ -38,7 +38,6 @@ test('every new-kind item is solved by its own answer key', () => {
         case 'reply-pick': return item.options.every((option, index) => checkReplyPick(item, index).correct === Boolean(option.ok));
         case 'order-build':
         case 'listen-build': return item.accepted.every((answer) => checkOrderBuild(item, answer.order).correct);
-        case 'spot-fix': return checkSpotFix(item, item.wrong, item.fix ?? null).correct;
         case 'match-pairs': return item.replies.every((reply, index) => reply.answers === undefined || checkMatchPair(item, reply.answers, index).correct);
         case 'sort-groups': return item.cards.every((card, index) => checkSortCard(item, index, card.group).correct);
         case 'story-order': return checkStoryOrder(item, item.answer).correct;
@@ -58,11 +57,6 @@ test('a wrong word explains itself wherever it lands (build the sentence)', () =
     const explained = new Set((item.repairs ?? []).flatMap((repair) => repair.placed ?? []));
     return [...new Set(item.tiles.map((tile) => tile.traditional))].filter((tile) => !right.has(tile) && !explained.has(tile)).map((tile) => `${key} ${item.id} ${tile}`);
   });
-  assert.deepEqual(found, []);
-});
-
-test('a sentence to fix is titled by what it means, so exactly one fix is right', () => {
-  const found = newItems.filter(({ item }) => item.kind === 'spot-fix' && (!item.prompt?.trim() || /\b(tap|wrong|wrote)\b/i.test(item.prompt))).map(({ key, item }) => `${key} ${item.id}`);
   assert.deepEqual(found, []);
 });
 

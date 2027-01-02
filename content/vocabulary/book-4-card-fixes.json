@@ -1,0 +1,89 @@
+{
+  "fixes": [
+    {
+      "id": "B4L09-1-45",
+      "field": "pinyin",
+      "value": "qiǎngpò",
+      "reason": "強迫 is qiǎngpò in the Ministry of Education's 重編國語辭典修訂本 and in CC-CEDICT; no dictionary has qiángpò."
+    },
+    {
+      "id": "B4L03-1-39",
+      "field": "pinyin",
+      "value": "nǎlǐ/nǎr",
+      "reason": "哪兒 is one syllable, as the same word's card in Book 1 (B1L05-1-03) has it."
+    },
+    {
+      "id": "B4L01-2-18",
+      "field": "traditional",
+      "value": "必需",
+      "reason": "Vs-attr “necessary” is 必需; 必須 is the adverb “must” of Book 2 (B2L15-2-01). The card's own sentence prints 必需的."
+    },
+    {
+      "id": "B4L01-2-18",
+      "field": "simplified",
+      "value": "必需",
+      "reason": "the same."
+    },
+    {
+      "id": "B4L11-1-36",
+      "field": "pinyin",
+      "value": "zhī",
+      "reason": "the card's own recording speaks a level tone; the Ministry of Education's 重編國語辭典修訂本 has zhī for the measure word 只."
+    },
+    {
+      "id": "B4L06-2-09",
+      "field": "pinyin",
+      "value": "níngyuàn",
+      "reason": "the card's own recording rises on 寧, like its neighbour 寧可 níngkě; the Ministry has níngyuàn."
+    },
+    {
+      "id": "B4L13-1-48",
+      "field": "pinyin",
+      "value": "yìjǔ liǎngdé",
+      "reason": "一 falls before a third tone, as recorded, and as the book writes its other 一 words (yìshǒu, yìkǒuqì)."
+    },
+    {
+      "id": "B4L15-1-44",
+      "field": "pinyin",
+      "value": "yìyán jiǔdǐng",
+      "reason": "一 falls before a second tone, as recorded, and as the book writes its other 一 words."
+    },
+    {
+      "id": "B4L13-1-49",
+      "field": "pinyin",
+      "value": "sōngle yì kǒuqì",
+      "reason": "一 falls before a third tone, as in 一口氣 yìkǒuqì (B4L16-1-31)."
+    },
+    {
+      "id": "B4L10-2-14",
+      "field": "meaning",
+      "value": "smoke; cigarette, tobacco",
+      "reason": "煙 is smoke first, as in the card's own sentence (工廠排出的黑煙); 菸 is tobacco."
+    },
+    {
+      "id": "B4L15-2-11",
+      "field": "meaning",
+      "value": "regular, regularly; for a fixed term",
+      "reason": "the card's own sentence is about 定期健康保險, insurance for a fixed term."
+    },
+    {
+      "id": "B4L05-1-08",
+      "field": "meaning",
+      "value": "jar, can",
+      "reason": "the 罐子 left over from a 罐頭 in the card's own sentence is a can."
+    },
+    {
+      "id": "B4L07-1-28",
+      "field": "meaning",
+      "value": "sand, granules; (bean) paste",
+      "reason": "the card's own sentence has 紅豆沙, red bean paste."
+    },
+    {
+      "id": "B4L11-1-57",
+      "field": "meaning",
+      "value": "how could it be that …?",
+      "reason": "the gap of the pattern was missing (“how could it be that ?”)."
+    }
+  ],
+  "newCards": []
+}

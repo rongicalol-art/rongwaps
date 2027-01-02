@@ -21,7 +21,7 @@ export function ResumeLaunch({ pending, onContinue, onStartOver, onClose }: Resu
       title={copy.title}
       detail={resumeDetail(resume, total)}
       continueLabel={copy.continueLabel}
-      startOverLabel={pending.activity === 'quiz' ? 'Restart quiz' : 'Study again'}
+      startOverLabel={pending.startOverLabel}
       icon={RESUME_ICON[resume.kind]}
       tone={resume.kind === 'review' ? 'review' : undefined}
       progress={resumeProgress(resume, total)}

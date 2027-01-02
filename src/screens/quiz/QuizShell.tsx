@@ -2,7 +2,7 @@ import React, { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useR
 import { SAMPLE_BOOKS } from '../../data/books';
 import { audioService } from '../../services/audioService';
 import type { Flashcard } from '../../data/flashcards';
-import { FeedbackBottomBar, PracticeFormatMenu, SessionComplete, useSessionNextStep, type SessionStats } from '../../features/practice';
+import { BarRoom, FeedbackBottomBar, PracticeFormatMenu, SessionComplete, useBarCover, useSessionNextStep, type FeedbackWord, type SessionStats } from '../../features/practice';
 import { CharacterBreakdownOverlay } from '../../features/character-breakdown';
 import { MemoryHookCharacter } from '../../features/character-memory-hooks';
 import { usePracticeHeaderRegistration } from '../../hooks/usePracticeHeaderRegistration';
@@ -24,6 +24,8 @@ export interface QuizModeProps {
   cards: Flashcard[];
   onEnd: () => void;
   onContinue?: () => void;
+  /** Back to the type picker, keeping this quiz's place. */
+  onChangeQuiz?: () => void;
   continueLabel?: string;
   activeBookId: number;
   sessionKey: string;
@@ -111,7 +113,9 @@ interface QuizShellProps extends Omit<QuizModeProps, 'cards' | 'sessionKey'> {
   correctAnswer: string;
   pinyin?: string;
   /** The answered word shown with feedback so its replay stays visually attached to it. */
-  word?: { hanzi: string; pinyin?: string; meaning: string; simple?: string };
+  word?: FeedbackWord;
+  /** The words a match round mixed up, listed with feedback. */
+  missedWords?: FeedbackWord[];
   /** What the learner answered (the picked choice, typed pinyin, built word), sent with a Report this word. */
   answerGiven?: string;
   isCheckDisabled: boolean;
@@ -141,8 +145,8 @@ interface QuizShellProps extends Omit<QuizModeProps, 'cards' | 'sessionKey'> {
 
 /** Shared quiz chrome: header registration, completion, title, feedback bar and breakdown overlay. */
 export const QuizShell: React.FC<QuizShellProps> = ({
-  session, mode, title, wide, preparation, status, correctAnswer, pinyin, word, answerGiven, isCheckDisabled, onCheck, rise, hideBreakdown, isMatchPair = false, holdAutoAdvance, landsReviewGhost, children,
-  activeBookId, onEnd, onContinue, sessionStats, daily = false, challengeTypes = null,
+  session, mode, title, wide, preparation, status, correctAnswer, pinyin, word, missedWords, answerGiven, isCheckDisabled, onCheck, rise, hideBreakdown, isMatchPair = false, holdAutoAdvance, landsReviewGhost, children,
+  activeBookId, onEnd, onContinue, onChangeQuiz, sessionStats, daily = false, challengeTypes = null,
 }) => {
   const [activeBreakdown, setActiveBreakdown] = useState<string | null>(null);
   const [breakdownIndex, setBreakdownIndex] = useState(0);
@@ -259,6 +263,7 @@ export const QuizShell: React.FC<QuizShellProps> = ({
     // The deck is fixed while the review intro plays.
     onShuffleClick: () => { if (!introActive) toggleShuffle(); },
     onRestartClick: restart,
+    onChangeQuizClick: onChangeQuiz,
     isShuffled,
   });
 
@@ -267,6 +272,10 @@ export const QuizShell: React.FC<QuizShellProps> = ({
   const finishedAtRef = useRef<number | null>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const questionRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  // An answer that moves on by itself skips the bar, so its question stays where it is.
+  const showsResult = status !== 'idle' && !autoAdvance;
+  const barRef = useBarCover(scrollerRef, showsResult);
   const risenFor = useRef<unknown>(null);
   const hasCard = Boolean(currentCard);
   // The run's clock starts when the first question is on screen (after its recordings are ready).
@@ -295,6 +304,8 @@ export const QuizShell: React.FC<QuizShellProps> = ({
   const reviewIntroCards = useMemo(() => introActive && currentCard
     ? [currentCard, ...activeCards.filter((card) => card.id !== currentCard.id)]
     : activeCards, [activeCards, currentCard, introActive]);
+  // Every question starts at its top, however far the one before it was scrolled.
+  useLayoutEffect(() => { scrollerRef.current?.scrollTo({ top: 0 }); }, [currentIndex, resetNonce, reviewPass]);
   const riseKey = entrance ?? (rise ? 'first' : null);
   useLayoutEffect(() => {
     if (preparation || !riseKey || risenFor.current === riseKey || !titleRef.current) return;
@@ -356,7 +367,8 @@ export const QuizShell: React.FC<QuizShellProps> = ({
       <SessionComplete
         words={words}
         headline={session.practiceOnly ? 'Practice complete' : daily ? 'Today’s review complete' : undefined}
-        pct={Math.round((first.correct / Math.max(1, first.total)) * 100)}
+        // A review reopened later has no first pass to report: its words alone would read as a perfect quiz.
+        pct={!firstPassRef.current && resumedReview ? null : Math.round((first.correct / Math.max(1, first.total)) * 100)}
         pctLabel="Quiz"
         seconds={Math.max(1, Math.round((finishedAtRef.current - (sessionStats?.startedAt ?? startedAtRef.current)) / 1000))}
         onContinue={onContinue ?? onEnd}
@@ -370,20 +382,21 @@ export const QuizShell: React.FC<QuizShellProps> = ({
     );
   }
 
+  // Pairs and typing have a choice of their own (what stands on the left, what is shown); so does the classic quiz.
+  const hasFormatMenu = isMatchPair || !(mode === 'quiz-choices' && quizFormat === 'mixed');
+
   // `completed` with misses is one transient render: the review starts in the effect above.
   if (completed || (!currentCard && !introActive && !preparation)) return null;
 
   return (
     <div className="relative flex-1 flex flex-col bg-transparent overflow-hidden text-ui-ink font-sans pt-[72px]">
-      {preparation && showContent ? preparation : <div className={`flex-1 flex flex-col ${wide ? 'max-w-xl md:max-w-[640px]' : 'max-w-lg'} mx-auto w-full px-4 sm:px-6 pb-[260px] md:pb-[250px] lg:pb-[150px] overscroll-none overflow-y-auto`}>
+      {preparation && showContent ? preparation : <div ref={scrollerRef} className={`flex min-h-0 flex-1 flex-col ${wide ? 'max-w-xl md:max-w-[640px]' : 'max-w-lg'} mx-auto w-full px-4 sm:px-6 overscroll-none overflow-y-auto`}>
         {/* One exercise group: instruction aligned with the card, then the answers. */}
         {showContent && currentCard && (
-          <div ref={questionRef} className="my-auto flex w-full flex-col items-center gap-5 pt-4">
-            <div ref={titleRef} className="flex w-full items-center justify-center gap-3">
-              {(isMatchPair || !(mode === 'quiz-choices' && quizFormat === 'mixed')) && (
-                <PracticeFormatMenu mode={mode} isMatchPair={isMatchPair} />
-              )}
+          <div ref={questionRef} className="my-auto flex w-full shrink-0 flex-col items-center gap-4 pt-1 tall:gap-5 tall:pt-4">
+            <div ref={titleRef} className={`relative flex w-full items-center justify-center ${isMatchPair ? 'max-w-md' : ''} ${hasFormatMenu ? 'px-10' : ''}`}>
               <h2 className="text-balance text-center text-2xl font-black leading-tight text-ui-ink-strong md:text-3xl">{title}</h2>
+              {hasFormatMenu && <PracticeFormatMenu mode={mode} isMatchPair={isMatchPair} className="absolute right-0 top-1/2 -translate-y-1/2" />}
             </div>
 
             <Fragment key={`${currentIndex}:${currentCard.id}:${resetNonce}`}>
@@ -391,6 +404,7 @@ export const QuizShell: React.FC<QuizShellProps> = ({
             </Fragment>
           </div>
         )}
+        <BarRoom isBarUp={showsResult || Boolean(onCheck && !isCheckDisabled)} />
       </div>}
 
       {introActive && (
@@ -416,10 +430,12 @@ export const QuizShell: React.FC<QuizShellProps> = ({
       />
 
       {!preparation && <FeedbackBottomBar
+        barRef={barRef}
         status={status}
         correctAnswer={correctAnswer}
         pinyin={pinyin}
         word={word}
+        words={missedWords}
         onContinue={() => advance(true)}
         onCheck={onCheck}
         showCheck={Boolean(onCheck)}

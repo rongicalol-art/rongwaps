@@ -7,6 +7,7 @@ import { forgetStudyTogether } from '../../features/social';
 import { useAppStore } from '../../store/useAppStore';
 import { downloadJsonFile } from '../../utils/browser/downloadFile';
 import { debugLogger } from '../../utils/debug/debugLogger';
+import { forgetSurveyRecords } from '../../utils/survey/surveyRecord';
 
 /** Local calendar date as YYYY-MM-DD (en-CA), so the filename matches the user's day. */
 function localDateStamp(): string {
@@ -48,6 +49,7 @@ export function useAccountActions() {
       debugLogger.warn('Auth', 'Local sign-out after account deletion failed:', error);
     }
 
+    if (userId) forgetSurveyRecords(userId);
     useAppStore.getState().resetAccountScopedState();
     useAppStore.setState({ lastActiveUserId: null, localFlashcards: [], progressResetSeen: {}, currentUser: null });
     await useAppStore.persist.clearStorage();

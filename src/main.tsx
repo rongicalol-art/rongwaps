@@ -5,6 +5,7 @@ import {MotionConfig} from 'motion/react';
 import App from './App.tsx';
 import {ErrorBoundary} from './lib/widgets/ErrorBoundary';
 import { initializeErrorReporting, reportReactError } from './services/errorReporting';
+import { loadInterfaceLanguage } from './services/helpLanguage';
 import './index.css';
 // The default Chinese face: the course's glyphs ship with the first paint, rarer glyphs follow right after.
 import './styles/fonts.generated.css?family=Huninn&slices=core';
@@ -15,7 +16,7 @@ if (import.meta.env.DEV) startLayoutShiftMonitor();
 initializeErrorReporting();
 startStaleBuildRecovery();
 
-createRoot(document.getElementById('root')!, {
+void loadInterfaceLanguage().then(() => createRoot(document.getElementById('root')!, {
   onCaughtError: reportReactError,
   onUncaughtError: reportReactError,
   onRecoverableError: reportReactError,
@@ -32,7 +33,7 @@ createRoot(document.getElementById('root')!, {
       </MotionConfig>
     </ErrorBoundary>
   </StrictMode>,
-);
+));
 
 // Glyphs outside the course text (dictionary searches, rare names): declared after the first paint so the
 // first stylesheet stays small. Their font files load only when such a glyph shows up, as before.

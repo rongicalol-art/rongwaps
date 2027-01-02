@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AppIcon, IconActionButton } from '../../../lib/widgets';
+import { AppIcon, IconActionButton, Reading, useReadingsInText } from '../../../lib/widgets';
 import { cn } from '../../../utils/cn';
 import { ModeIcon } from '../../curriculum';
 import type { ReadingRecord } from '../../../types/models';
@@ -32,6 +32,7 @@ function WordRow({
   script: CharacterPreference;
   onLocate: () => void;
 }) {
+  const readingsInText = useReadingsInText();
   return (
     <li className="flex items-center gap-3 border-t-2 border-ui-divider py-3">
       <button
@@ -42,8 +43,8 @@ function WordRow({
       >
         <span className="min-w-16 font-chinese text-2xl font-semibold text-ui-ink-strong">{studyWordText(word, script)}</span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-bold text-ui-ink">{word.pinyin}</span>
-          <span className="block truncate text-sm font-bold text-ui-muted-strong">{word.english}</span>
+          <span className="block truncate text-sm font-bold text-ui-ink"><Reading pinyin={word.pinyin} /></span>
+          <span className="block truncate text-sm font-bold text-ui-muted-strong">{readingsInText(word.english)}</span>
         </span>
       </button>
       <IconActionButton

@@ -99,7 +99,7 @@ export function SourcesContent() {
               notices ship with it, and the derivation tooling is available on request.
             </>,
             <>
-              Sound parts (the part of a character that gives its sound) and the pieces named in memory hooks draw on the{' '}
+              Sound parts (the part of a character that gives its sound) draw on the{' '}
               <Ext href="https://github.com/peterolson/chinese-lexicon">Chinese Lexicon</Ext> by Peter Olson, the data
               behind <Ext href="https://www.dong-chinese.com/wiki">Dong Chinese</Ext> (ISC license, as stated in the
               project's package file), and on the analysis file of the CJKVI IDS project above.
@@ -123,6 +123,17 @@ export function SourcesContent() {
               <Ext href="https://cc-cedict.org/wiki/">CC-CEDICT</Ext> (MDBG and contributors), licensed under{' '}
               <Ext href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Ext>. Our dictionary pack and
               the pronunciation data derived from it are shared under the same license.
+            </>,
+            <>
+              Taiwan readings of dictionary words were checked against the Ministry of Education’s{' '}
+              <Ext href="https://dict.revised.moe.edu.tw/">重編國語辭典修訂本</Ext> (中華民國教育部). Nothing of that dictionary is in the app.
+            </>,
+            <>
+              Dictionary in Indonesian and Vietnamese: the meanings come from{' '}
+              <Ext href="https://cidict.org/">CC-CIDICT</Ext> (Harmony Mandarin, published by MDBG) and{' '}
+              <Ext href="https://github.com/ph0ngp/CVDICT">CVDICT</Ext> (Phong Phan), both made from CC-CEDICT and licensed under{' '}
+              <Ext href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Ext>. We matched them to our entries,
+              corrected some and translated what was missing; the result is shared under the same license.
             </>,
             <>
               Word types on dictionary meanings (noun, verb…) were assigned with AI help and checked against English{' '}

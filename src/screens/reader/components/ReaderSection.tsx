@@ -9,6 +9,7 @@ import { useReaderStudyData } from '../hooks/useReaderStudyData';
 import { isEssayReading } from '../../../utils/lesson/readingKind';
 import type { ReaderStudyTargetWord } from '../utils/readerStudyTargets';
 import { ReaderSummary } from './ReaderSummary';
+import { ReadingQuestions } from './ReadingQuestions';
 import { ReadingEndMarker } from './ReadingEndMarker';
 
 
@@ -57,14 +58,19 @@ export function ReaderSection({ reading, index, grouped, first, onPlay, onOpenGr
   const isEssay = isEssayReading(reading);
   const canvas = usePreloadedModule(readingCanvasModule, !isEssay);
   const narrative = usePreloadedModule(readingNarrativeModule, isEssay);
+  const questions = reading.questions ?? [];
   const props = {
     ...viewProps, reading, alignment, newWords, compactTop: grouped,
     onPlayLine: playLine, onPlayRange: playRange,
     footer: (
       <>
         <ReadingEndMarker readingId={reading.id} hasFinished={viewProps.hasFinished} />
+        {questions.length > 0 && (
+          <ReadingQuestions reading={reading} questions={questions} characterPreference={viewProps.characterPreference}
+            showPinyin={viewProps.showPinyin} hasFinished={viewProps.hasFinished} />
+        )}
         <ReaderSummary reading={reading} characterPreference={viewProps.characterPreference}
-          hasFinished={viewProps.hasFinished} words={newWords} grammarPoints={partGrammarPoints}
+          hasFinished={viewProps.hasFinished && questions.length === 0} words={newWords} grammarPoints={partGrammarPoints}
           onPlayLine={playLineOnly} onOpenGrammar={onOpenGrammar} onLocateWord={locateWord} />
       </>
     ),

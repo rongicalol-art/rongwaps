@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LevelTag, levelExplanation, shownLevel } from '../../../lib/widgets';
+import { LevelTag, levelExplanation, shownLevel, useReadingsInText } from '../../../lib/widgets';
 import type { ResolvedLevel } from '../../../utils/lesson/levels';
 import { DefinitionsReveal, ExtendedDefinitionsPanel, MoreDefinitionsToggle, type ExtendedDefinitionsData } from './ExtendedDefinitions';
 import { SummaryQuickActions } from './SummaryQuickActions';
@@ -25,6 +25,7 @@ interface HeroDetailsProps {
 
 /** A word or character hero's meaning (extra definitions one tap away), lesson and level tags, and wide-screen actions. */
 export function HeroDetails({ subject, meaning, more, wide, courseCard, level, actions }: HeroDetailsProps) {
+  const readingsInText = useReadingsInText();
   const [moreOpen, setMoreOpen] = useState(false);
   const [levelOpen, setLevelOpen] = useState(false);
   useEffect(() => { setMoreOpen(false); setLevelOpen(false); }, [subject]);
@@ -34,7 +35,7 @@ export function HeroDetails({ subject, meaning, more, wide, courseCard, level, a
     <>
       {meaning && (
         <div className="flex min-w-0 items-start gap-0.5 sm:gap-1">
-          <p className="line-clamp-3 min-w-0 max-w-2xl text-pretty text-[18px] font-black leading-snug text-ui-ink-strong sm:line-clamp-2 sm:text-[22px] sm:leading-tight">{meaning}</p>
+          <p className="line-clamp-3 min-w-0 max-w-2xl text-pretty text-[18px] font-black leading-snug text-ui-ink-strong sm:line-clamp-2 sm:text-[22px] sm:leading-tight">{readingsInText(meaning)}</p>
           {more?.hasExtra && (
             <MoreDefinitionsToggle
               open={moreOpen}

@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useAddCard } from './hooks/useAddCard';
-import { ActionButton, AppIcon, ScreenHeader } from '../../lib/widgets';
+import { ActionButton, AppIcon, ScreenHeader, Reading } from '../../lib/widgets';
 import { cn } from '../../utils/cn';
+import { say } from '../../utils/interfaceText';
 import { DictionaryRow } from '../search';
 
 interface AddCardScreenProps {
@@ -22,6 +23,7 @@ function backWordSize(length: number) {
 export function AddCardScreen({ onClose }: AddCardScreenProps) {
   const {
     folderName,
+    folderWritten,
     folderAccent,
     view,
     cardData,
@@ -94,7 +96,7 @@ export function AddCardScreen({ onClose }: AddCardScreenProps) {
               <li key={s.id}>
                 <DictionaryRow
                   glyph={word}
-                  pinyin={s.pinyin_accented}
+                  pinyin={s.coursePinyin || s.pinyin_accented}
                   meaning={Array.isArray(s.definitions) ? s.definitions[0] : ''}
                   onOpen={() => handleSelectSuggestion(s)}
                   actionLabel="Use this word"
@@ -115,7 +117,7 @@ export function AddCardScreen({ onClose }: AddCardScreenProps) {
       className={cn(faceBase, 'flip-face-back', faceTone)}
     >
       <div className="flex flex-1 flex-col items-center justify-center gap-1.5 text-center">
-        {cardData.pinyin && <span className="text-xl font-black tracking-wide text-brand-primary-text">{cardData.pinyin}</span>}
+        {cardData.pinyin && <span className="text-xl font-black tracking-wide text-brand-primary-text"><Reading pinyin={cardData.pinyin} /></span>}
         <span className={cn('font-chinese font-black leading-tight text-ui-ink-strong', backWordSize(Array.from(cardData.front).length))}>
           {cardData.front}
         </span>
@@ -161,7 +163,7 @@ export function AddCardScreen({ onClose }: AddCardScreenProps) {
         leftContent={(
           <span className="flex min-w-0 items-center gap-2 text-sm font-black text-ui-ink-strong sm:text-base">
             <AppIcon name="folder" size={22} className={folderAccent} />
-            <span className="truncate max-w-40">{folderName}</span>
+            <span translate={folderWritten ? 'no' : undefined} className="truncate max-w-40">{folderName}</span>
           </span>
         )}
         progress={isBack ? 100 : 50}
@@ -175,7 +177,7 @@ export function AddCardScreen({ onClose }: AddCardScreenProps) {
           <p className="mb-5 text-center text-xl font-black tracking-tight text-ui-ink-strong sm:text-2xl">
             {isBack
               ? <>What does it <span className="text-brand-primary">mean</span>?</>
-              : <>Type <span className="text-brand-primary">Chinese</span>, <span className="text-brand-primary">pinyin</span> or <span className="text-brand-primary">English</span></>}
+              : <>Type <span className="text-brand-primary">Chinese</span>, <span className="text-brand-primary">pinyin</span> or <span className="text-brand-primary">{say('English', 'to type')}</span></>}
           </p>
           {/* The lift sits on the wrapper: the flipping card owns `transform`. */}
           <div className={cn(CARD_SIZE, 'transition-transform duration-200', isFocused && '-translate-y-1')}>

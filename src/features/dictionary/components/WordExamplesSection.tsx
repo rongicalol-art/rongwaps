@@ -1,7 +1,6 @@
-import { SmartSentence, Skeleton, LevelTag, ToggleSwitch, SpeakerIcon, TranslationLines } from '../../../lib/widgets';
+import { SmartSentence, Skeleton, LevelTag, ToggleSwitch, SpeakerIcon, TranslationLines, Reading, useReadingStyle } from '../../../lib/widgets';
 import { playSentence } from '../../../services/audio/sentenceAudio';
 import { useAppStore } from '../../../store/useAppStore';
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { alignSentenceSyllables } from '../../../utils/pinyin/pinyinTones';
 import type { WordExample } from '../../../types/models';
 import { useAudioPending } from '../../../hooks/useAudioPending';
@@ -23,6 +22,7 @@ export function WordExamplesSection({
   const hideExamplePinyin = useAppStore((state) => state.hideExamplePinyin);
   const updatePreferences = useAppStore((state) => state.updatePreferences);
   const speaker = useAudioPending();
+  const zhuyin = useReadingStyle() === 'zhuyin';
 
   if (isLoading) {
     return (
@@ -44,7 +44,7 @@ export function WordExamplesSection({
         onClick={() => updatePreferences({ hideExamplePinyin: !hideExamplePinyin })}
         className="mb-1 flex items-center gap-2 self-end rounded-compact py-1 pl-2 text-sm font-extrabold text-ui-muted-strong outline-none focus-ring"
       >
-        Pinyin
+        {zhuyin ? 'Zhuyin' : 'Pinyin'}
         <ToggleSwitch checked={!hideExamplePinyin} />
       </button>
       {examples.map((ex, idx) => (
@@ -71,7 +71,7 @@ export function WordExamplesSection({
           </div>
           {!hideExamplePinyin && ex.pinyin && !alignSentenceSyllables(ex.chinese, ex.pinyin) && (
             <p className="text-[13px] font-extrabold leading-tight text-brand-primary-text sm:text-sm">
-              {numberToToneMarks(ex.pinyin)}
+              <Reading pinyin={ex.pinyin} />
             </p>
           )}
           {ex.english && (

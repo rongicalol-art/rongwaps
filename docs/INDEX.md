@@ -12,6 +12,8 @@ Single routing table. Read only the row that matches the task. `../AGENTS.md` (c
 | UI styling & tokens | `DESIGN_TOKENS.md`, `src/index.css` |
 | Grammar lessons | `GRAMMAR_LESSON_TEMPLATE.md`, `DECISIONS.md`, `src/screens/grammar-lesson/` |
 | Grammar book exercises (Practice) | `GRAMMAR_LESSON_TEMPLATE.md` → Book exercises, `content/grammar-practice/`, `src/features/grammar-practice/` |
+| Common mistakes, own exercises, questions after a reading | `../content/grammar-extras/README.md`, `GRAMMAR_LESSON_TEMPLATE.md` → Beyond the printed page |
+| Indonesian and Vietnamese: buttons and menus, dictionary, lesson texts | `../content/help/README.md`, `ARCHITECTURE.md` → The learner's language |
 | Lesson tests (TOCFL-style end-of-lesson test) | `../content/lesson-tests/README.md`, `src/screens/lesson-test/`; the exam itself: `reference/TOCFL.md` |
 | Public pages for search (landing, guides, lesson pages, grammar pages, TOCFL word lists) | `scripts/build/prerender.ts`, `src/screens/lesson-page/` (`npm run lesson-pages:export`), `src/screens/grammar-page/` (`npm run grammar-pages:export`; sentences and rules for writing them: `content/grammar-pages/`), `src/screens/word-list/` (`npm run word-lists:export`, then `word-lists:pdf`; meanings for words the books don't teach: `content/word-lists/glosses.json`), `public/sitemap.xml` |
 | Data model or Supabase RPC | `DATABASE_SCHEMA.md`, `src/services/`, `src/types/database.ts` |
@@ -52,5 +54,5 @@ Single routing table. Read only the row that matches the task. `../AGENTS.md` (c
 
 ## Generated Artifacts & Scratch Policy
 
-- **Committed packs (`public/data/`)**: `course-examples/`, `decomposition/`, `dictionary/`, `hook-pieces/`, `lesson-tests/`, `relations/`, `word-hooks/`, `vocabulary/`, with hash-versioned `manifest.json`. Regenerate via npm scripts; never hand-edit.
+- **Committed packs (`public/data/`)**: `course-examples/`, `decomposition/`, `dictionary/`, `lesson-tests/`, `memory-hooks/`, `relations/`, `vocabulary/`, with hash-versioned `manifest.json`. Regenerate via npm scripts; never hand-edit.
 - **Gitignored scratch**: `output/`, `.audit/`, `materials/`, `.agents/`, `dist/`, `.vite/`. Clean with `npm run clean:local`. Never depend on them in code.

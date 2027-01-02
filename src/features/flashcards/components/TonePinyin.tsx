@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { segmentPinyinTones, type PinyinTone } from '../../../utils/pinyin/pinyinTones';
-import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
+import { zhuyinLine } from '../../../utils/pinyin/zhuyin';
+import { Reading, useReadingStyle } from '../../../lib/widgets';
 
 /** Tone → text color. Shared by the pinyin row and the matching characters. */
 export const TONE_TEXT_CLASS: Record<PinyinTone, string> = {
@@ -16,15 +17,16 @@ interface TonePinyinProps {
   colored: boolean;
 }
 
-/** Pinyin with each syllable in its tone color; separators and unknown runs stay plain. */
+/** The word's reading on one line, with each syllable in its tone color; separators and unknown runs stay plain. */
 export function TonePinyin({ pinyin, colored }: TonePinyinProps) {
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const segments = useMemo(() => (colored ? segmentPinyinTones(pinyin) : null), [pinyin, colored]);
-  if (!segments) return <>{numberToToneMarks(pinyin)}</>;
+  if (!segments) return <Reading pinyin={pinyin} />;
   return (
     <>
       {segments.map((segment, i) => (
         <span key={i} className={segment.tone ? TONE_TEXT_CLASS[segment.tone] : undefined}>
-          {segment.text}
+          {zhuyin && segment.tone ? `${zhuyinLine(segment.text)} ` : segment.text}
         </span>
       ))}
     </>

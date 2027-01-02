@@ -1,4 +1,4 @@
-import { LevelTag } from '../../../lib/widgets';
+import { LevelTag, Reading, useReadingsInText } from '../../../lib/widgets';
 import React from 'react';
 import { numberToToneMarks } from '../../../utils/pinyin/pinyin';
 import { DESIGN_TOKENS } from '../../../data/designTokens';
@@ -9,7 +9,7 @@ import { DBCharacterBreakdown } from '../../../types/database';
 import { BreakdownComponentCard } from './breakdown/BreakdownComponentCard';
 import { ExtendedDefinitions } from './ExtendedDefinitions';
 import { SummaryQuickActions } from './SummaryQuickActions';
-import { TeachHookCard, useTeachHook } from '../../character-memory-hooks';
+import { V3MemoryHook } from './v3/V3MemoryHook';
 import { UsedAsComponentSection } from './breakdown/UsedAsComponentSection';
 import { RelatedWordsSection } from './breakdown/RelatedWordsSection';
 import { useCharDictionaryEntry } from '../hooks/useCharDictionaryEntry';
@@ -72,8 +72,8 @@ export const BreakdownWordInfo: React.FC<BreakdownWordInfoProps> = ({
   const rawMeaning = (isReferenceDefinition && dictDef)
     ? dictDef
     : (charData?.definition || charCardsInfo?.[0]?.back || dictDef);
+  const readingsInText = useReadingsInText();
   const characterPreference = useAppStore((state) => state.characterPreference);
-  const { hook: teachHook } = useTeachHook(activeChar);
   const meaning = rawMeaning
     ? sanitizeDictionaryDefinitions(rawMeaning, { preferredScript: characterPreference }).definitions[0] || rawMeaning
     : undefined;
@@ -92,7 +92,7 @@ export const BreakdownWordInfo: React.FC<BreakdownWordInfoProps> = ({
            {/* Big Character focus */}
            <div className="flex flex-col items-center">
              <div className="mb-3 text-[14px] font-extrabold tracking-[0.2em] text-ui-muted sm:text-[16px]">
-               {pinyin ? numberToToneMarks(pinyin) : ' '}
+               {pinyin ? <Reading pinyin={pinyin} both /> : ' '}
              </div>
              <div className="mb-5">
                <StrokeOrderBox char={activeChar} size={140} accentHex={activeBook.accentHex || DESIGN_TOKENS.color.brand.primary} />
@@ -107,7 +107,7 @@ export const BreakdownWordInfo: React.FC<BreakdownWordInfoProps> = ({
                    Dictionary
                  </div>
                  <p className="w-full text-left text-[17px] font-bold leading-snug text-ui-ink sm:text-[19px]">
-                   {meaning || 'No definition recorded'}
+                   {meaning ? readingsInText(meaning) : 'No definition recorded'}
                  </p>
              </div>
 
@@ -126,7 +126,7 @@ export const BreakdownWordInfo: React.FC<BreakdownWordInfoProps> = ({
                            <div key={idx} className="flex flex-row gap-3 items-baseline text-left w-full justify-start">
                               <LevelTag bookId={card.bookId} lessonId={card.lessonId} />
                               <p className="break-words text-left text-[15px] font-bold leading-snug text-ui-ink sm:text-[16px]">
-                                {card.back}
+                                {readingsInText(card.back)}
                               </p>
                            </div>
                          );
@@ -143,7 +143,7 @@ export const BreakdownWordInfo: React.FC<BreakdownWordInfoProps> = ({
       </section>
 
       {/* Same hook card the new breakdown and the dictionary word view use (its own data, not the decomposition pack). */}
-      {teachHook && <TeachHookCard hook={teachHook} />}
+      <V3MemoryHook character={activeChar} pinyin={pinyin} />
 
       {/* Component Breakdown Section */}
       {components.length > 0 && (

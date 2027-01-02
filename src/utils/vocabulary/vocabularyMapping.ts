@@ -27,6 +27,7 @@ export interface VocabularySourceRow extends Partial<Omit<DBVocabularyRow, 'exam
   note?: string;
   pos?: string;
   simple?: string;
+  authored?: Flashcard['authored'];
 }
 
 export function parseExamples(value: unknown): Flashcard['examples'] {
@@ -74,6 +75,7 @@ export function mapVocabularyRows(items: readonly unknown[]): Flashcard[] {
       front: cleanVocabText(item.traditional || item.simplified || item.character || item.hanzi || item.word || ''),
       back: (item.meaning || item.english || item.definition || '').trim(),
       simple: item.simple?.trim() || undefined,
+      ...(item.authored ? { authored: { back: item.authored.back.trim(), simple: item.authored.simple?.trim() || undefined } } : {}),
       traditional: item.traditional?.trim() || undefined,
       simplified: item.simplified?.trim() || undefined,
       pinyin: (item.pinyin || item.pronunciation || '').trim(),

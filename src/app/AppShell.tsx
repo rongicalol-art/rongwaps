@@ -1,12 +1,19 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { HeaderSocialProvider, LoadingScreen, preloadPlayfulNavIcons } from '../lib/widgets';
+import { HeaderSocialProvider, LoadingScreen, ReadingStyleProvider, preloadPlayfulNavIcons } from '../lib/widgets';
 import { AppWorkspace } from './components/AppWorkspace';
 import { AppOverlays } from './components/AppOverlays';
 import { LegalUpdateNotice } from './components/LegalUpdateNotice';
+import { StudyYourWayLauncher } from './components/StudyYourWayLauncher';
+import { UpdatePopupLauncher } from './components/UpdatePopupLauncher';
 import { LocalSaveNotice } from './components/LocalSaveNotice';
 import { PwaUpdatePrompt } from './components/PwaUpdatePrompt';
+import { SurveyLauncher } from './components/SurveyLauncher';
 import { ResumeLaunch } from '../features/practice';
+import { isStudyYourWaySeen } from './studyYourWay';
+import { isUpdatePopupDue } from './updatePopup';
+import { useIsPlainLearn } from './hooks/useIsPlainLearn';
 import { useAppShell } from './hooks/useAppShell';
+import { useAppStore } from '../store/useAppStore';
 import { LazyLandingPage } from '../screens/landing/LazyLandingPage';
 import { dismissPrerender } from '../utils/browser/prerender';
 import { registerShellServices } from './registerShellServices';
@@ -36,9 +43,15 @@ export default function AppShell() {
 
   const { isLoading, isSignedOut, nav, reader, grammar, activity, settings, overlays } = useAppShell();
 
+  const readingStyle = useAppStore((state) => state.readingStyle);
+
   const ready = !isLoading && !isSignedOut;
   useEffect(() => { if (ready) dismissPrerender(); }, [ready]);
   const [socialReady, setSocialReady] = useState(false);
+  // Language and reading come first: another language starts the app again, with the other notices in it.
+  const [isChoiceDue, setIsChoiceDue] = useState(() => !isStudyYourWaySeen());
+  const [isUpdateDue, setIsUpdateDue] = useState(isUpdatePopupDue);
+  const isPlainLearn = useIsPlainLearn(nav.activeTab !== 'path' || Boolean(activity.activeActivity) || overlays.isOverlayActive || settings.isOpen || Boolean(activity.resumeLaunch.pending));
   useEffect(() => {
     if (!ready) return;
     const run = () => {
@@ -72,6 +85,7 @@ export default function AppShell() {
   }
 
   return (
+    <ReadingStyleProvider value={readingStyle}>
     <HeaderSocialProvider value={headerSocial}>
       <AppWorkspace
         shell={{
@@ -151,9 +165,13 @@ export default function AppShell() {
         </Suspense>
       )}
 
+      {isChoiceDue && <StudyYourWayLauncher isHome={isPlainLearn} onAnswered={() => setIsChoiceDue(false)} />}
+      {isUpdateDue && <UpdatePopupLauncher isHome={isPlainLearn} onSeen={() => setIsUpdateDue(false)} />}
+      <SurveyLauncher isHome={isPlainLearn && !isChoiceDue && !isUpdateDue} />
       <PwaUpdatePrompt />
-      <LegalUpdateNotice />
+      {!((isChoiceDue || isUpdateDue) && isPlainLearn) && <LegalUpdateNotice />}
       <LocalSaveNotice />
     </HeaderSocialProvider>
+    </ReadingStyleProvider>
   );
 }

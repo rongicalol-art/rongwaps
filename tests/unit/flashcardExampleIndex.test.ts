@@ -75,3 +75,18 @@ test('borrows pos from vocabulary so separable verbs still match', () => {
   const bare = { id: 'B2L05-1-01', front: '放假', back: 'take a holiday', bookId: 2, lessonId: 5, partId: 1 } as Flashcard;
   assert.equal(index.lookup(bare).length, 1);
 });
+
+test("a card's own sentence stays when richer sentences exist and it has no recording", () => {
+  const record = {
+    id: 'B1L01-1-01-E01', bookId: 1, lessonId: 1, partId: 1, blockId: 1, sourceCardId: 'B1L01-1-01', sourceFront: '老師',
+    sourceMeaning: 'teacher', wordTraditional: '老師', wordSimplified: '老师', traditional: '他是老師。', simplified: '他是老师。', pinyin: 'Tā shì lǎoshī.',
+    english: 'He is a teacher.', sourceOcrId: 'ocr-1', provenance: 'textbook-ocr', confidence: 'high',
+  } as const;
+  const own = {
+    id: 'B4L01-1-16', front: '老師', back: 'teacher', bookId: 4, lessonId: 1, partId: 1,
+    examples: [{ chinese: '當老師很辛苦。', pinyin: 'Dāng lǎoshī hěn xīnkǔ.', english: 'Being a teacher is hard work.' }],
+  } as Flashcard;
+  const other = { ...own, id: 'B4L01-1-17', front: '辛苦', back: 'hard' } as Flashcard;
+  const index = buildExampleIndex([record], [own, other]);
+  assert.deepEqual(index.lookup(own).map((example) => [example.rank, example.sourceCardId]), [[1, 'B4L01-1-16'], [4, 'B1L01-1-01']]);
+});

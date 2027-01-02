@@ -509,8 +509,8 @@
             "pinyin": "yě"
           },
           {
-            "traditional": "很少",
-            "pinyin": "hěn shǎo"
+            "traditional": "常常",
+            "pinyin": "chángcháng"
           }
         ],
         "repairs": [
@@ -525,12 +525,12 @@
           },
           {
             "placed": [
-              "很少"
+              "常常"
             ],
             "mark": [
-              "很少"
+              "常常"
             ],
-            "note": "很少不 would mean B almost always shops online, but B is afraid of bad products: 從來不."
+            "note": "從來 goes with 不 or 沒. B never shops online: 從來不."
           }
         ],
         "fallbackRepair": "從來 first, then 不 before the action: 從來不在網路上買東西.",
@@ -657,7 +657,7 @@
         "result": {
           "traditional": "我一直住在家裡，從來沒租過房子，所以不知道。",
           "simplified": "我一直住在家里，从来没租过房子，所以不知道。",
-          "pinyin": "Wǒ yìzhí zhù zài jiā lǐ, cónglái méi zūguo fángzi, suǒyǐ bù zhīdào.",
+          "pinyin": "Wǒ yìzhí zhù zài jiā lǐ, cónglái méi zūguò fángzi, suǒyǐ bù zhīdào.",
           "english": "I've always lived at home and have never rented a place, so I don't know."
         },
         "free": true
@@ -779,7 +779,7 @@
         "result": {
           "traditional": "因為我的課很多，也有很多考試，所以我從來沒參加過社團。",
           "simplified": "因为我的课很多，也有很多考试，所以我从来没参加过社团。",
-          "pinyin": "Yīnwèi wǒ de kè hěn duō, yě yǒu hěn duō kǎoshì, suǒyǐ wǒ cónglái méi cānjiāguo shètuán.",
+          "pinyin": "Yīnwèi wǒ de kè hěn duō, yě yǒu hěn duō kǎoshì, suǒyǐ wǒ cónglái méi cānjiāguò shètuán.",
           "english": "Because I had a lot of classes and a lot of exams, I never joined a club."
         },
         "free": true
@@ -1083,11 +1083,6 @@
           {
             "traditional": "等一下",
             "pinyin": "děng yíxià"
-          },
-          {
-            "traditional": "還是",
-            "simplified": "还是",
-            "pinyin": "háishì"
           }
         ],
         "repairs": [
@@ -1108,15 +1103,6 @@
               "等一下"
             ],
             "note": "等一下 means \"in a moment\". \"And so on\" after a list is 等等."
-          },
-          {
-            "placed": [
-              "還是"
-            ],
-            "mark": [
-              "還是"
-            ],
-            "note": "Here 還是 would mean \"or\" or \"still\". All the furniture listed takes 都."
           }
         ],
         "fallbackRepair": "等等 closes the list, and 都 sums it up: …等等，都是新的.",
@@ -3516,7 +3502,7 @@
             "mark": [
               "吃"
             ],
-            "note": "Away goes with a verb of carrying: 拿走. 吃 does not take 走."
+            "note": "走 goes after a verb that moves something away: 拿走, 帶走. 吃 does not take 走."
           }
         ],
         "fallbackRepair": "The verb, then 走, then 了: 拿走了.",
@@ -3674,7 +3660,7 @@
               {
                 "type": "text",
                 "traditional": "你的想像力太豐富了。人死了，什麼",
-                "simplified": "你的想像力太丰富了。人死了，什么"
+                "simplified": "你的想象力太丰富了。人死了，什么"
               },
               {
                 "type": "slot",
@@ -3762,7 +3748,7 @@
         "fallbackRepair": "都 after 什麼, then the verb, then 不, then 走: 什麼都帶不走.",
         "result": {
           "traditional": "你的想像力太豐富了。人死了，什麼都帶不走。",
-          "simplified": "你的想像力太丰富了。人死了，什么都带不走。",
+          "simplified": "你的想象力太丰富了。人死了，什么都带不走。",
           "pinyin": "Nǐ de xiǎngxiànglì tài fēngfù le. Rén sǐ le, shénme dōu dàibùzǒu.",
           "english": "You have too much imagination. When a person dies, nothing can be taken along."
         },

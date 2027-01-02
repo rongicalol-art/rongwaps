@@ -1,7 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { AppIcon, CharacterGlyph, SectionEyebrow, Skeleton } from '../../../../lib/widgets';
-import { numberToToneMarks } from '../../../../utils/pinyin/pinyin';
+import { AppIcon, CharacterGlyph, SectionEyebrow, Skeleton, Reading } from '../../../../lib/widgets';
 import { formatCompactMeaning } from '../../../../utils/vocabulary/dictionaryDefinitions';
 import type { RuntimeVisibleChild } from '../../../character-decomposition';
 import { useRuntimeCharacterMetadata, type RuntimeCharacterMetadata } from '../../hooks/useRuntimeCharacterMetadata';
@@ -84,9 +83,8 @@ function RuntimeTreeNode({ child, nodes, expanded, metadata, ancestry, depth, re
   const result = nodeState?.result;
   const useShapeMark = usesShapeFallback(presentation);
   const isSound = Boolean(soundGlyph && target === soundGlyph);
-  const primaryLine = (isSound && soundShift)
-    ? soundShift
-    : (presentation.pinyin ? numberToToneMarks(presentation.pinyin) : undefined);
+  const reading = (isSound && soundShift) ? soundShift : presentation.pinyin;
+  const primaryLine = reading ? <Reading pinyin={reading} /> : undefined;
   const soundDepth = depth > 0 ? 'var(--depth-sm)' : 'var(--depth-md)';
   const soundStyle = isSound && edgeHex
     ? {
@@ -126,7 +124,7 @@ function RuntimeTreeNode({ child, nodes, expanded, metadata, ancestry, depth, re
                       <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
                         {primaryLine && (
                           <span className={`break-words text-xs font-extrabold text-brand-primary-text leading-tight ${canExpand ? 'pr-6' : ''}`}>
-                            {isSound ? `Sound · ${primaryLine}` : primaryLine}
+                            {isSound && <><span>Sound</span> · </>}{primaryLine}
                           </span>
                         )}
                         <span className="line-clamp-2 text-[11px] font-bold leading-snug text-ui-muted-strong">
@@ -153,7 +151,7 @@ function RuntimeTreeNode({ child, nodes, expanded, metadata, ancestry, depth, re
               <div className={`pointer-events-none relative z-1 flex h-full min-w-0 max-w-full flex-col justify-center text-left`}>
                 {useShapeMark ? <span className="flex items-center gap-2 text-ui-muted-strong"><AppIcon name="breakdown" size={depth > 0 ? 21 : 25} /><span className="text-xs font-extrabold">Shape</span></span> : <CharacterGlyph character={presentation.title} className={`leading-none text-ui-ink-strong ${depth > 0 ? 'text-[34px]' : 'text-[40px]'}`} />}
                 {primaryLine || presentation.meaning ? <span className="mt-1 flex min-w-0 items-baseline gap-1.5">
-                {primaryLine && <span className="shrink-0 text-[11px] font-extrabold text-brand-primary-text">{isSound ? `Sound · ${primaryLine}` : primaryLine}</span>}
+                {primaryLine && <span className="shrink-0 text-[11px] font-extrabold text-brand-primary-text">{isSound && <><span>Sound</span> · </>}{primaryLine}</span>}
                 {presentation.meaning && <span className="line-clamp-2 text-[11px] font-bold text-ui-muted-strong">{presentation.meaning}</span>}
                 </span> : <span className="mt-1 text-[11px] font-bold text-ui-muted-strong">No meaning recorded</span>}
               </div>

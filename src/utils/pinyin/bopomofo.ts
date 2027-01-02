@@ -23,7 +23,8 @@ const WHOLE: Record<string, string> = {
 };
 const TONES = ['', '', 'ˊ', 'ˇ', 'ˋ', '˙'];
 
-function syllableToBopomofo(syllable: string): string | null {
+/** One syllable for the cloud voice, tone mark last. To show zhuyin on screen use `toZhuyin` (zhuyin.ts). */
+export function syllableToBopomofo(syllable: string): string | null {
   const base = stripTones(syllable).toLowerCase().replace(/ü/g, 'v').replace(/u:/g, 'v');
   const tone = TONES[getPinyinTone(syllable)];
   if (WHOLE[base]) return WHOLE[base] + tone;

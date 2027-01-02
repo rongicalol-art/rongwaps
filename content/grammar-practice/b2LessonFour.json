@@ -32,28 +32,32 @@
                 "type": "slot",
                 "id": "s1",
                 "answers": [
-                  "就"
+                  "就",
+                  "那輛"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s2",
                 "answers": [
-                  "是"
+                  "是",
+                  "紅色的英國車"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s3",
                 "answers": [
-                  "那輛"
+                  "那輛",
+                  "就"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s4",
                 "answers": [
-                  "紅色的英國車"
+                  "紅色的英國車",
+                  "是"
                 ]
               },
               {
@@ -118,6 +122,28 @@
           "pinyin": "Jiùshì nà liàng hóngsè de Yīngguó chē.",
           "english": "It's that red British car right there."
         },
+        "alternatives": [
+          {
+            "traditional": "那輛紅色的英國車就是。",
+            "simplified": "那辆红色的英国车就是。",
+            "pinyin": "Nà liàng hóngsè de Yīngguó chē jiùshì.",
+            "english": "That red British car is the one."
+          }
+        ],
+        "solutions": [
+          {
+            "s1": "就",
+            "s2": "是",
+            "s3": "那輛",
+            "s4": "紅色的英國車"
+          },
+          {
+            "s1": "那輛",
+            "s2": "紅色的英國車",
+            "s3": "就",
+            "s4": "是"
+          }
+        ],
         "free": true
       },
       {
@@ -264,28 +290,32 @@
                 "type": "slot",
                 "id": "s1",
                 "answers": [
-                  "就"
+                  "就",
+                  "那位"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s2",
                 "answers": [
-                  "是"
+                  "是",
+                  "長頭髮的小姐"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s3",
                 "answers": [
-                  "那位"
+                  "那位",
+                  "就"
                 ]
               },
               {
                 "type": "slot",
                 "id": "s4",
                 "answers": [
-                  "長頭髮的小姐"
+                  "長頭髮的小姐",
+                  "是"
                 ]
               },
               {
@@ -349,6 +379,28 @@
           "pinyin": "Jiùshì nà wèi cháng tóufǎ de xiǎojiě.",
           "english": "She is that young lady with long hair right there."
         },
+        "alternatives": [
+          {
+            "traditional": "那位長頭髮的小姐就是。",
+            "simplified": "那位长头发的小姐就是。",
+            "pinyin": "Nà wèi cháng tóufǎ de xiǎojiě jiùshì.",
+            "english": "That young lady with long hair is the one."
+          }
+        ],
+        "solutions": [
+          {
+            "s1": "就",
+            "s2": "是",
+            "s3": "那位",
+            "s4": "長頭髮的小姐"
+          },
+          {
+            "s1": "那位",
+            "s2": "長頭髮的小姐",
+            "s3": "就",
+            "s4": "是"
+          }
+        ],
         "free": true
       }
     ]

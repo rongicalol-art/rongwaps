@@ -1,0 +1,1932 @@
+{
+  "B2L08-G01-P188": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "買東西",
+          "simplified": "买东西",
+          "pinyin": "mǎi dōngxi"
+        },
+        {
+          "traditional": "兩千塊",
+          "simplified": "两千块",
+          "pinyin": "liǎngqiān kuài"
+        },
+        {
+          "traditional": "滿",
+          "simplified": "满",
+          "pinyin": "mǎn"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "就送",
+          "pinyin": "jiù sòng"
+        },
+        {
+          "traditional": "一盒",
+          "pinyin": "yì hé"
+        },
+        {
+          "traditional": "巧克力",
+          "pinyin": "qiǎokèlì"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "買東西",
+          "simplified": "买东西",
+          "pinyin": "mǎi dōngxi"
+        },
+        {
+          "traditional": "滿",
+          "simplified": "满",
+          "pinyin": "mǎn"
+        },
+        {
+          "traditional": "兩千塊",
+          "simplified": "两千块",
+          "pinyin": "liǎngqiān kuài"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "就送",
+          "pinyin": "jiù sòng"
+        },
+        {
+          "traditional": "一盒",
+          "pinyin": "yì hé"
+        },
+        {
+          "traditional": "巧克力",
+          "pinyin": "qiǎokèlì"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 1,
+      "english": "Spend two thousand dollars and they give you a box of chocolates.",
+      "why": "滿 comes before the number: 滿兩千塊."
+    },
+    "items": [
+      {
+        "id": "b2l8g1-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "弟弟",
+            "pinyin": "dìdi"
+          },
+          {
+            "traditional": "下個月",
+            "simplified": "下个月",
+            "pinyin": "xià ge yuè"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "十八歲",
+            "simplified": "十八岁",
+            "pinyin": "shíbā suì"
+          },
+          {
+            "traditional": "滿",
+            "simplified": "满",
+            "pinyin": "mǎn"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "弟弟",
+            "pinyin": "dìdi"
+          },
+          {
+            "traditional": "下個月",
+            "simplified": "下个月",
+            "pinyin": "xià ge yuè"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "滿",
+            "simplified": "满",
+            "pinyin": "mǎn"
+          },
+          {
+            "traditional": "十八歲",
+            "simplified": "十八岁",
+            "pinyin": "shíbā suì"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 3,
+        "hint": "The amount comes right after the word for “reach”.",
+        "result": {
+          "traditional": "弟弟下個月就滿十八歲了。",
+          "simplified": "弟弟下个月就满十八岁了。",
+          "pinyin": "Dìdi xià ge yuè jiù mǎn shíbā suì le.",
+          "english": "My little brother will turn eighteen next month."
+        },
+        "successNote": "滿 comes before the amount: 滿十八歲, reach the age of eighteen."
+      },
+      {
+        "id": "b2l8g1-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-08-1-1.mp3",
+            "start": 54.72,
+            "end": 57.46
+          },
+          "who": "美心"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "買東西"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "只要"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "滿"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "八十元"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "買東西",
+            "simplified": "买东西",
+            "pinyin": "mǎi dōngxi"
+          },
+          {
+            "traditional": "只要",
+            "pinyin": "zhǐyào"
+          },
+          {
+            "traditional": "滿",
+            "simplified": "满",
+            "pinyin": "mǎn"
+          },
+          {
+            "traditional": "八十元",
+            "pinyin": "bāshí yuán"
+          },
+          {
+            "traditional": "十八元",
+            "pinyin": "shíbāyuán"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "十八元"
+            ],
+            "mark": [
+              "十八元"
+            ],
+            "note": "You hear bāshí, “eighty”. 十八 (shíbā) is “eighteen”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "買東西只要滿八十元。",
+          "simplified": "买东西只要满八十元。",
+          "pinyin": "Mǎi dōngxi zhǐyào mǎn bāshí yuán.",
+          "english": "You only need to spend eighty dollars.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-08-1-1.mp3",
+            "start": 54.72,
+            "end": 57.46
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L08-G02-P188": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "連",
+          "simplified": "连",
+          "pinyin": "lián"
+        },
+        {
+          "traditional": "一句",
+          "pinyin": "yí jù"
+        },
+        {
+          "traditional": "中文",
+          "pinyin": "Zhōngwén"
+        },
+        {
+          "traditional": "不會說",
+          "simplified": "不会说",
+          "pinyin": "bú huì shuō"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "連",
+          "simplified": "连",
+          "pinyin": "lián"
+        },
+        {
+          "traditional": "一句",
+          "pinyin": "yí jù"
+        },
+        {
+          "traditional": "中文",
+          "pinyin": "Zhōngwén"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "不會說",
+          "simplified": "不会说",
+          "pinyin": "bú huì shuō"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "rightAt": 4,
+      "english": "He can't even say one sentence in Chinese.",
+      "why": "English says only “even”. Chinese needs 連 and then 都 or 也."
+    },
+    "items": [
+      {
+        "id": "b2l8g2-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "這首歌",
+            "simplified": "这首歌",
+            "pinyin": "zhè shǒu gē"
+          },
+          {
+            "traditional": "很有名",
+            "pinyin": "hěn yǒumíng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "小孩",
+            "pinyin": "xiǎohái"
+          },
+          {
+            "traditional": "連",
+            "simplified": "连",
+            "pinyin": "lián"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "會唱",
+            "simplified": "会唱",
+            "pinyin": "huì chàng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "這首歌",
+            "simplified": "这首歌",
+            "pinyin": "zhè shǒu gē"
+          },
+          {
+            "traditional": "很有名",
+            "pinyin": "hěn yǒumíng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "連",
+            "simplified": "连",
+            "pinyin": "lián"
+          },
+          {
+            "traditional": "小孩",
+            "pinyin": "xiǎohái"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "會唱",
+            "simplified": "会唱",
+            "pinyin": "huì chàng"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 3,
+        "hint": "“Even” comes before the surprising example.",
+        "result": {
+          "traditional": "這首歌很有名，連小孩都會唱。",
+          "simplified": "这首歌很有名，连小孩都会唱。",
+          "pinyin": "Zhè shǒu gē hěn yǒumíng, lián xiǎohái dōu huì chàng.",
+          "english": "This song is famous. Even children can sing it."
+        },
+        "successNote": "連 comes before the example, 都 after it: 連小孩都會唱."
+      },
+      {
+        "id": "b2l8g2-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-08-1-1.mp3",
+            "start": 66.53,
+            "end": 68.88
+          },
+          "who": "以凡"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "真的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "連"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "一塊錢"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "都"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "不用付"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "真的",
+            "pinyin": "zhēnde"
+          },
+          {
+            "traditional": "連",
+            "simplified": "连",
+            "pinyin": "lián"
+          },
+          {
+            "traditional": "一塊錢",
+            "simplified": "一块钱",
+            "pinyin": "yí kuài qián"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "不用付",
+            "pinyin": "búyòng fù"
+          },
+          {
+            "traditional": "也",
+            "pinyin": "yě"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "也"
+            ],
+            "mark": [
+              "也"
+            ],
+            "note": "You hear dōu. 也 (yě) would mean the same here, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "真的連一塊錢都不用付。",
+          "simplified": "真的连一块钱都不用付。",
+          "pinyin": "Zhēnde lián yí kuài qián dōu búyòng fù.",
+          "english": "You really don't have to pay even one dollar.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-08-1-1.mp3",
+            "start": 66.53,
+            "end": 68.88
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L08-G03-P189": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "像",
+          "pinyin": "xiàng"
+        },
+        {
+          "traditional": "夜市",
+          "pinyin": "yèshì"
+        },
+        {
+          "traditional": "那樣",
+          "simplified": "那样",
+          "pinyin": "nàyàng"
+        },
+        {
+          "traditional": "地方",
+          "pinyin": "dìfāng"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "喜歡",
+          "simplified": "喜欢",
+          "pinyin": "xǐhuān"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "像",
+          "pinyin": "xiàng"
+        },
+        {
+          "traditional": "夜市",
+          "pinyin": "yèshì"
+        },
+        {
+          "traditional": "那樣",
+          "simplified": "那样",
+          "pinyin": "nàyàng"
+        },
+        {
+          "traditional": "的",
+          "pinyin": "de"
+        },
+        {
+          "traditional": "地方",
+          "pinyin": "dìfāng"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "喜歡",
+          "simplified": "喜欢",
+          "pinyin": "xǐhuān"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "rightAt": 3,
+      "english": "I like all places like night markets.",
+      "why": "Put 的 between 那樣 and the noun: 那樣的地方."
+    },
+    "items": [
+      {
+        "id": "b2l8g3-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "像",
+            "pinyin": "xiàng"
+          },
+          {
+            "traditional": "臭豆腐",
+            "pinyin": "chòudòufǔ"
+          },
+          {
+            "traditional": "這麼",
+            "simplified": "这么",
+            "pinyin": "zhème"
+          },
+          {
+            "traditional": "的",
+            "pinyin": "de"
+          },
+          {
+            "traditional": "小吃",
+            "pinyin": "xiǎochī"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "很多外國人",
+            "simplified": "很多外国人",
+            "pinyin": "hěn duō wàiguó rén"
+          },
+          {
+            "traditional": "不敢吃",
+            "pinyin": "bù gǎn chī"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "像",
+            "pinyin": "xiàng"
+          },
+          {
+            "traditional": "臭豆腐",
+            "pinyin": "chòudòufǔ"
+          },
+          {
+            "traditional": "這樣",
+            "simplified": "这样",
+            "pinyin": "zhèyàng"
+          },
+          {
+            "traditional": "的",
+            "pinyin": "de"
+          },
+          {
+            "traditional": "小吃",
+            "pinyin": "xiǎochī"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "很多外國人",
+            "simplified": "很多外国人",
+            "pinyin": "hěn duō wàiguó rén"
+          },
+          {
+            "traditional": "不敢吃",
+            "pinyin": "bù gǎn chī"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 2,
+        "rightAt": 2,
+        "tiles": [
+          {
+            "traditional": "這樣",
+            "simplified": "这样",
+            "pinyin": "zhèyàng"
+          },
+          {
+            "traditional": "怎麼樣",
+            "simplified": "怎么样",
+            "pinyin": "zěnmeyàng"
+          },
+          {
+            "traditional": "這裡",
+            "simplified": "这里",
+            "pinyin": "zhèlǐ"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "怎麼樣"
+            ],
+            "mark": [
+              "怎麼樣"
+            ],
+            "note": "怎麼樣 asks “how is it?”. This sentence doesn't ask."
+          },
+          {
+            "placed": [
+              "這裡"
+            ],
+            "mark": [
+              "這裡"
+            ],
+            "note": "這裡 is “here”, a place. You want “like this”."
+          }
+        ],
+        "hint": "After the example you need the word for “like this”.",
+        "result": {
+          "traditional": "像臭豆腐這樣的小吃，很多外國人不敢吃。",
+          "simplified": "像臭豆腐这样的小吃，很多外国人不敢吃。",
+          "pinyin": "Xiàng chòudòufǔ zhèyàng de xiǎochī, hěn duō wàiguó rén bù gǎn chī.",
+          "english": "Many foreigners don't dare to eat snacks like stinky tofu."
+        },
+        "successNote": "像 + example + 這樣的 + the kind of thing: snacks like stinky tofu."
+      },
+      {
+        "id": "b2l8g3-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-08-1-1.mp3",
+            "start": 108.07,
+            "end": 111.48
+          },
+          "who": "美心"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "杯子"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "、"
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "盤子"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "這樣的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "小禮物"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "杯子",
+            "pinyin": "bēizi"
+          },
+          {
+            "traditional": "盤子",
+            "simplified": "盘子",
+            "pinyin": "pánzi"
+          },
+          {
+            "traditional": "這樣的",
+            "simplified": "这样的",
+            "pinyin": "zhèyàng de"
+          },
+          {
+            "traditional": "小禮物",
+            "simplified": "小礼物",
+            "pinyin": "xiǎo lǐwù"
+          },
+          {
+            "traditional": "那樣的",
+            "simplified": "那样的",
+            "pinyin": "nàyàngde"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "那樣的"
+            ],
+            "mark": [
+              "那樣的"
+            ],
+            "note": "You hear zhèyàng de, “like this”. 那樣的 (nàyàng de) is “like that”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "杯子、盤子這樣的小禮物。",
+          "simplified": "杯子、盘子这样的小礼物。",
+          "pinyin": "Bēizi, pánzi zhèyàng de xiǎo lǐwù.",
+          "english": "small gifts like cups and plates",
+          "audio": {
+            "voice": "book",
+            "file": "B2-08-1-1.mp3",
+            "start": 108.07,
+            "end": 111.48
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L08-G04-P190": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "票",
+          "pinyin": "piào"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "賣光了",
+          "simplified": "卖光了",
+          "pinyin": "mài guāng le"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bú"
+        },
+        {
+          "traditional": "只好",
+          "pinyin": "zhǐhǎo"
+        },
+        {
+          "traditional": "去了",
+          "pinyin": "qù le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "票",
+          "pinyin": "piào"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "賣光了",
+          "simplified": "卖光了",
+          "pinyin": "mài guāng le"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "只好",
+          "pinyin": "zhǐhǎo"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bú"
+        },
+        {
+          "traditional": "去了",
+          "pinyin": "qù le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 5,
+      "rightAt": 6,
+      "english": "The tickets are sold out, so I have no choice but to skip it.",
+      "why": "只好 comes first, then all of what you have to do: 不去."
+    },
+    "items": [
+      {
+        "id": "b2l8g4-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我的錢包",
+            "simplified": "我的钱包",
+            "pinyin": "wǒ de qiánbāo"
+          },
+          {
+            "traditional": "丟了",
+            "simplified": "丢了",
+            "pinyin": "diū le"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "走路",
+            "pinyin": "zǒulù"
+          },
+          {
+            "traditional": "只好",
+            "pinyin": "zhǐhǎo"
+          },
+          {
+            "traditional": "回家",
+            "pinyin": "huí jiā"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我的錢包",
+            "simplified": "我的钱包",
+            "pinyin": "wǒ de qiánbāo"
+          },
+          {
+            "traditional": "丟了",
+            "simplified": "丢了",
+            "pinyin": "diū le"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "只好",
+            "pinyin": "zhǐhǎo"
+          },
+          {
+            "traditional": "走路",
+            "pinyin": "zǒulù"
+          },
+          {
+            "traditional": "回家",
+            "pinyin": "huí jiā"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 3,
+        "hint": "“No choice but to” comes before the whole action.",
+        "result": {
+          "traditional": "我的錢包丟了，只好走路回家。",
+          "simplified": "我的钱包丢了，只好走路回家。",
+          "pinyin": "Wǒ de qiánbāo diū le, zhǐhǎo zǒulù huí jiā.",
+          "english": "I lost my wallet, so I had no choice but to walk home."
+        },
+        "successNote": "只好 comes before the whole action: 只好走路回家."
+      }
+    ]
+  },
+  "B2L08-G05-P191": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "因為",
+          "simplified": "因为",
+          "pinyin": "yīnwèi"
+        },
+        {
+          "traditional": "學好",
+          "simplified": "学好",
+          "pinyin": "xuéhǎo"
+        },
+        {
+          "traditional": "英文",
+          "pinyin": "Yīngwén"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "要去",
+          "pinyin": "yào qù"
+        },
+        {
+          "traditional": "英國",
+          "simplified": "英国",
+          "pinyin": "Yīngguó"
+        },
+        {
+          "traditional": "留學",
+          "simplified": "留学",
+          "pinyin": "liúxué"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "為了",
+          "simplified": "为了",
+          "pinyin": "wèile"
+        },
+        {
+          "traditional": "學好",
+          "simplified": "学好",
+          "pinyin": "xuéhǎo"
+        },
+        {
+          "traditional": "英文",
+          "pinyin": "Yīngwén"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "要去",
+          "pinyin": "yào qù"
+        },
+        {
+          "traditional": "英國",
+          "simplified": "英国",
+          "pinyin": "Yīngguó"
+        },
+        {
+          "traditional": "留學",
+          "simplified": "留学",
+          "pinyin": "liúxué"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 0,
+      "rightAt": 0,
+      "english": "I'm going to study in the UK in order to learn English well.",
+      "why": "For a goal you want to reach, use 為了. 因為 gives a cause."
+    },
+    "items": [
+      {
+        "id": "b2l8g5-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "給",
+            "simplified": "给",
+            "pinyin": "gěi"
+          },
+          {
+            "traditional": "明天的",
+            "pinyin": "míngtiān de"
+          },
+          {
+            "traditional": "考試",
+            "simplified": "考试",
+            "pinyin": "kǎoshì"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "今天晚上",
+            "pinyin": "jīntiān wǎnshàng"
+          },
+          {
+            "traditional": "不出門",
+            "simplified": "不出门",
+            "pinyin": "bù chūmén"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "為了",
+            "simplified": "为了",
+            "pinyin": "wèile"
+          },
+          {
+            "traditional": "明天的",
+            "pinyin": "míngtiān de"
+          },
+          {
+            "traditional": "考試",
+            "simplified": "考试",
+            "pinyin": "kǎoshì"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "今天晚上",
+            "pinyin": "jīntiān wǎnshàng"
+          },
+          {
+            "traditional": "不出門",
+            "simplified": "不出门",
+            "pinyin": "bù chūmén"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 0,
+        "rightAt": 0,
+        "tiles": [
+          {
+            "traditional": "為了",
+            "simplified": "为了",
+            "pinyin": "wèile"
+          },
+          {
+            "traditional": "替",
+            "pinyin": "tì"
+          },
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "替"
+            ],
+            "mark": [
+              "替"
+            ],
+            "note": "替 is doing something in someone's place. A test is not a person."
+          },
+          {
+            "placed": [
+              "對"
+            ],
+            "mark": [
+              "對"
+            ],
+            "note": "對 is “to” or “toward”. It doesn't give a purpose."
+          }
+        ],
+        "hint": "The test is his purpose. Which “for” gives a purpose?",
+        "result": {
+          "traditional": "為了明天的考試，他今天晚上不出門。",
+          "simplified": "为了明天的考试，他今天晚上不出门。",
+          "pinyin": "Wèile míngtiān de kǎoshì, tā jīntiān wǎnshàng bù chūmén.",
+          "english": "For tomorrow's test, he is staying home tonight."
+        },
+        "successNote": "為了 + the purpose, then what you do for it."
+      },
+      {
+        "id": "b2l8g5-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-08-1-2.mp3",
+            "start": 213.21,
+            "end": 217.34
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "為了"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "身體健康"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "，"
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "你應該"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "常常"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "運動"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "為了",
+            "simplified": "为了",
+            "pinyin": "wèile"
+          },
+          {
+            "traditional": "身體健康",
+            "simplified": "身体健康",
+            "pinyin": "shēntǐ jiànkāng"
+          },
+          {
+            "traditional": "你應該",
+            "simplified": "你应该",
+            "pinyin": "nǐ yīnggāi"
+          },
+          {
+            "traditional": "常常",
+            "pinyin": "chángcháng"
+          },
+          {
+            "traditional": "運動",
+            "simplified": "运动",
+            "pinyin": "yùndòng"
+          },
+          {
+            "traditional": "因為",
+            "simplified": "因为",
+            "pinyin": "yīnwèi"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "因為"
+            ],
+            "mark": [
+              "因為"
+            ],
+            "note": "You hear wèile, “for”. 因為 (yīnwèi) is “because”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "為了身體健康，你應該常常運動。",
+          "simplified": "为了身体健康，你应该常常运动。",
+          "pinyin": "Wèile shēntǐ jiànkāng, nǐ yīnggāi chángcháng yùndòng.",
+          "english": "For your health, you should exercise often.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-08-1-2.mp3",
+            "start": 213.21,
+            "end": 217.34
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L08-G06-P197": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "爸爸",
+          "pinyin": "bàba"
+        },
+        {
+          "traditional": "走得",
+          "pinyin": "zǒu de"
+        },
+        {
+          "traditional": "太快",
+          "pinyin": "tài kuài"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不跟上",
+          "pinyin": "bùgēnshàng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "爸爸",
+          "pinyin": "bàba"
+        },
+        {
+          "traditional": "走得",
+          "pinyin": "zǒu de"
+        },
+        {
+          "traditional": "太快",
+          "pinyin": "tài kuài"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "跟不上",
+          "pinyin": "gēn bú shàng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 5,
+      "rightAt": 5,
+      "english": "Dad walks too fast. I can't keep up.",
+      "why": "For “can't”, put 不 between the verb and 上: 跟不上."
+    },
+    "items": [
+      {
+        "id": "b2l8g6-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "太晚",
+            "pinyin": "tài wǎn"
+          },
+          {
+            "traditional": "起床",
+            "pinyin": "qǐchuáng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "趕上",
+            "simplified": "赶上",
+            "pinyin": "gǎnshàng"
+          },
+          {
+            "traditional": "火車",
+            "simplified": "火车",
+            "pinyin": "huǒchē"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "太晚",
+            "pinyin": "tài wǎn"
+          },
+          {
+            "traditional": "起床",
+            "pinyin": "qǐchuáng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "趕上",
+            "simplified": "赶上",
+            "pinyin": "gǎnshàng"
+          },
+          {
+            "traditional": "火車",
+            "simplified": "火车",
+            "pinyin": "huǒchē"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 4,
+        "tiles": [
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "別",
+            "simplified": "别",
+            "pinyin": "bié"
+          },
+          {
+            "traditional": "不是",
+            "pinyin": "búshì"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "別"
+            ],
+            "mark": [
+              "別"
+            ],
+            "note": "別 tells someone not to do something. Here you say what happened."
+          },
+          {
+            "placed": [
+              "不是"
+            ],
+            "mark": [
+              "不是"
+            ],
+            "note": "不是 is “is not”. It can't say that something didn't happen."
+          }
+        ],
+        "hint": "This already happened, so say “didn't”.",
+        "result": {
+          "traditional": "我太晚起床，沒趕上火車。",
+          "simplified": "我太晚起床，没赶上火车。",
+          "pinyin": "Wǒ tài wǎn qǐchuáng, méi gǎnshàng huǒchē.",
+          "english": "I got up too late and didn't catch the train."
+        },
+        "successNote": "沒 + verb + 上: 沒趕上, didn't catch it."
+      },
+      {
+        "id": "b2l8g6-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-08-2-1.mp3",
+            "start": 78.03,
+            "end": 81.37
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "很多台灣人"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "為了"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "跟上"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "流行"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "很多台灣人",
+            "simplified": "很多台湾人",
+            "pinyin": "hěn duō Táiwān rén"
+          },
+          {
+            "traditional": "為了",
+            "simplified": "为了",
+            "pinyin": "wèile"
+          },
+          {
+            "traditional": "跟上",
+            "pinyin": "gēnshàng"
+          },
+          {
+            "traditional": "流行",
+            "pinyin": "liúxíng"
+          },
+          {
+            "traditional": "趕上",
+            "simplified": "赶上",
+            "pinyin": "gǎnshàng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "趕上"
+            ],
+            "mark": [
+              "趕上"
+            ],
+            "note": "You hear gēnshàng, “keep up with”. 趕上 (gǎnshàng) is “catch in time”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "很多台灣人為了跟上流行。",
+          "simplified": "很多台湾人为了跟上流行。",
+          "pinyin": "Hěn duō Táiwān rén wèile gēnshàng liúxíng.",
+          "english": "Many Taiwanese people, in order to keep up with the trends",
+          "audio": {
+            "voice": "book",
+            "file": "B2-08-2-1.mp3",
+            "start": 78.03,
+            "end": 81.37
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L08-G07-P198": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "因為",
+          "simplified": "因为",
+          "pinyin": "yīnwèi"
+        },
+        {
+          "traditional": "的關係",
+          "simplified": "的关系",
+          "pinyin": "de guānxì"
+        },
+        {
+          "traditional": "天氣",
+          "simplified": "天气",
+          "pinyin": "tiānqì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "飛機",
+          "simplified": "飞机",
+          "pinyin": "fēijī"
+        },
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "pinyin": "méi"
+        },
+        {
+          "traditional": "起飛",
+          "simplified": "起飞",
+          "pinyin": "qǐfēi"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "因為",
+          "simplified": "因为",
+          "pinyin": "yīnwèi"
+        },
+        {
+          "traditional": "天氣",
+          "simplified": "天气",
+          "pinyin": "tiānqì"
+        },
+        {
+          "traditional": "的關係",
+          "simplified": "的关系",
+          "pinyin": "de guānxì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "飛機",
+          "simplified": "飞机",
+          "pinyin": "fēijī"
+        },
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "pinyin": "méi"
+        },
+        {
+          "traditional": "起飛",
+          "simplified": "起飞",
+          "pinyin": "qǐfēi"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 1,
+      "rightAt": 2,
+      "english": "Because of the weather, the plane didn't take off.",
+      "why": "The cause goes between 因為 and 的關係."
+    },
+    "items": [
+      {
+        "id": "b2l8g7-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "為了",
+            "simplified": "为了",
+            "pinyin": "wèile"
+          },
+          {
+            "traditional": "感冒",
+            "pinyin": "gǎnmào"
+          },
+          {
+            "traditional": "的關係",
+            "simplified": "的关系",
+            "pinyin": "de guānxì"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "沒來",
+            "simplified": "没来",
+            "pinyin": "méi lái"
+          },
+          {
+            "traditional": "上課",
+            "simplified": "上课",
+            "pinyin": "shàngkè"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "因為",
+            "simplified": "因为",
+            "pinyin": "yīnwèi"
+          },
+          {
+            "traditional": "感冒",
+            "pinyin": "gǎnmào"
+          },
+          {
+            "traditional": "的關係",
+            "simplified": "的关系",
+            "pinyin": "de guānxì"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "沒來",
+            "simplified": "没来",
+            "pinyin": "méi lái"
+          },
+          {
+            "traditional": "上課",
+            "simplified": "上课",
+            "pinyin": "shàngkè"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 0,
+        "rightAt": 0,
+        "tiles": [
+          {
+            "traditional": "因為",
+            "simplified": "因为",
+            "pinyin": "yīnwèi"
+          },
+          {
+            "traditional": "所以",
+            "pinyin": "suǒyǐ"
+          },
+          {
+            "traditional": "除了",
+            "pinyin": "chúle"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "所以"
+            ],
+            "mark": [
+              "所以"
+            ],
+            "note": "所以 is “so”. It starts the result, not the cause."
+          },
+          {
+            "placed": [
+              "除了"
+            ],
+            "mark": [
+              "除了"
+            ],
+            "note": "除了 is “besides” or “except”. It doesn't give a cause."
+          }
+        ],
+        "hint": "A cold is a cause, not a goal.",
+        "result": {
+          "traditional": "因為感冒的關係，他今天沒來上課。",
+          "simplified": "因为感冒的关系，他今天没来上课。",
+          "pinyin": "Yīnwèi gǎnmào de guānxì, tā jīntiān méi lái shàngkè.",
+          "english": "Because of a cold, he didn't come to class today."
+        },
+        "successNote": "因為 + cause + 的關係: because of a cold."
+      },
+      {
+        "id": "b2l8g7-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-08-2-1.mp3",
+            "start": 38.61,
+            "end": 40.22
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "因為"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "韓劇"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "的關係"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "因為",
+            "simplified": "因为",
+            "pinyin": "yīnwèi"
+          },
+          {
+            "traditional": "韓劇",
+            "simplified": "韩剧",
+            "pinyin": "Hánjù"
+          },
+          {
+            "traditional": "的關係",
+            "simplified": "的关系",
+            "pinyin": "de guānxì"
+          },
+          {
+            "traditional": "日劇",
+            "simplified": "日剧",
+            "pinyin": "rìjù"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "日劇"
+            ],
+            "mark": [
+              "日劇"
+            ],
+            "note": "You hear Hánjù, “Korean dramas”. 日劇 (Rìjù) is “Japanese dramas”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "因為韓劇的關係。",
+          "simplified": "因为韩剧的关系。",
+          "pinyin": "Yīnwèi Hánjù de guānxì.",
+          "english": "because of Korean dramas",
+          "audio": {
+            "voice": "book",
+            "file": "B2-08-2-1.mp3",
+            "start": 38.61,
+            "end": 40.22
+          }
+        },
+        "free": true
+      }
+    ]
+  }
+}

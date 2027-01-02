@@ -62,7 +62,8 @@ Each slot holds **2–3 interchangeable versions** (same kind, same number of qu
 shows different questions. A `review` slot's versions practise earlier lessons.
 
 Every question has: `id`, `key` (index of the right choice), `why` (one plain-English line, shown in the
-Fix round), `focus: { zh, en }` (the "to fix" row), `lesson` (the lesson it practises), `wordIds`
+Fix round; it never names a choice by its letter or place, because the app deals the choices in a new order
+each run), `focus: { zh, en }` (the "to fix" row), `lesson` (the lesson it practises), `wordIds`
 (vocabulary card ids it tests; missed ones go back to review) and optional `grammarIds`. Chinese text is
 always `{ traditional, simplified, pinyin, english }` with tone-mark pinyin.
 
@@ -217,7 +218,7 @@ needed, keep every run at 15–45%. Lesson 1 has no earlier lessons: its review 
   with the lesson and the sentence it would have gone in. That list is what a native speaker would say; how
   learners get to see it is still to be decided.
 - **Every grammar point** of the lesson appears in every possible run; the review share is 15–45%.
-- **The lesson's new words** (Band B tests, Book 2 Lesson 9 onward): the first and the second version each
+- **The lesson's new words** (every test from Book 2 Lesson 1 on): the first and the second version each
   show at least 70% of the lesson's new word cards, and all versions together at least 90%. A word that will
   not sit naturally stays out; the rule leaves room for those.
 - **One right answer, decided by the context.** Wrong answers are real taught words or facts from the

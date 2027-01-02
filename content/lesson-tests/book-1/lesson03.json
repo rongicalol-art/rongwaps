@@ -197,7 +197,7 @@
                 }
               ],
               "key": 0,
-              "why": "宜文的 is white and 中明的 is red. In the third picture the colors are the other way round.",
+              "why": "宜文的 is white and 中明的 is red. One of the other pictures has the colors the other way round.",
               "focus": {
                 "zh": "中明的是紅色的",
                 "en": "whose is which (的)"
@@ -293,7 +293,7 @@
                 }
               ],
               "key": 2,
-              "why": "宜文 wears red and 中明 white. In the first picture the colors are the other way round. 白色的 keeps 的 and drops 衣服.",
+              "why": "宜文 wears red and 中明 white. One of the other pictures has the colors the other way round. 白色的 keeps 的 and drops 衣服.",
               "focus": {
                 "zh": "白色的",
                 "en": "the white one (的)"
@@ -1429,7 +1429,7 @@
                 }
               ],
               "key": 1,
-              "why": "有兩朵是白色的: two of the three are white, so one is red. The first picture has only one white flower, the third none.",
+              "why": "有兩朵是白色的: two of the three are white, so one is red. The other pictures have only one white flower, or none.",
               "focus": {
                 "zh": "有兩朵是白色的",
                 "en": "two are white"

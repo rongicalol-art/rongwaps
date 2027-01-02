@@ -1,4 +1,5 @@
 import { debugLogger } from '../../utils/debug/debugLogger';
+import { interruptions } from './interruptions';
 
 export interface PlayRangeOptions {
   rate?: number;
@@ -9,8 +10,11 @@ export interface PlayRangeOptions {
   cacheOnComplete?: boolean;
 }
 
-const AUDIO_START_TIMEOUT_MS = 2500;
-const AUDIO_STALL_TIMEOUT_MS = 2500;
+/** A clip already on the device starts at once or not at all. */
+const LOCAL_WAIT_MS = 2500;
+/** A clip still downloading: on a weak signal 2.5 s gave up on most words, and threw away what had arrived. */
+const DOWNLOAD_WAIT_MS = 8000;
+const waitFor = (src: string) => (/^(?:blob|data):/.test(src) ? LOCAL_WAIT_MS : DOWNLOAD_WAIT_MS);
 
 function recordingError(audio: HTMLAudioElement): DOMException {
   const code = audio.error?.code;
@@ -54,17 +58,18 @@ interface AudioProgressWatch {
   stop: () => void;
 }
 
-/** Give remote audio a short chance to start, then release the caller to fallback audio. */
+/** Give audio a bounded chance to start, then release the caller to fallback audio. */
 function watchAudioProgress(
   audio: HTMLAudioElement,
   onTimeout: () => void,
-  startTimeoutMs = AUDIO_START_TIMEOUT_MS,
-  stallTimeoutMs = AUDIO_STALL_TIMEOUT_MS,
+  startTimeoutMs: number,
+  stallTimeoutMs: number,
 ): AudioProgressWatch {
   let started = false;
   let waiting = false;
   let stopped = false;
   let timer: ReturnType<typeof setTimeout> | null = null;
+  let stalledAt = 0;
 
   const clearTimer = () => {
     if (timer !== null) clearTimeout(timer);
@@ -80,15 +85,25 @@ function watchAudioProgress(
     if (stopped) return;
     started = true;
     clearTimer();
-    if (waiting) {
-      timer = setTimeout(timeout, stallTimeoutMs);
-    }
+    if (waiting) watchStall();
   }
   function markWaiting() {
     if (stopped) return;
     waiting = true;
     if (!started || timer !== null) return;
-    timer = setTimeout(timeout, stallTimeoutMs);
+    watchStall();
+  }
+  /**
+   * `stalled` only says the download paused: Safari fires it while buffered sound plays on, and `playing` doesn't
+   * follow then. So the clip is given up only when it hasn't moved since.
+   */
+  function watchStall() {
+    stalledAt = audio.currentTime;
+    timer = setTimeout(() => {
+      if (audio.currentTime === stalledAt) { timeout(); return; }
+      timer = null;
+      waiting = false;
+    }, stallTimeoutMs);
   }
   function detach() {
     if (typeof audio.removeEventListener !== 'function') return;
@@ -114,6 +129,33 @@ function watchAudioProgress(
   }
   timer = setTimeout(timeout, startTimeoutMs);
   return { markStarted, stop };
+}
+
+/** The phone stopped the sound itself (a call, unplugged headphones): the clip neither finished nor failed to load. */
+export const interruptedError = () => new DOMException('Playback was interrupted', 'AbortError');
+
+/** Calls back once when something other than the app pauses a clip. Stop watching before the app pauses it. */
+function watchInterruption(audio: HTMLAudioElement, onInterrupted: () => void): () => void {
+  let atEnd: ReturnType<typeof setTimeout> | undefined;
+  const paused = () => {
+    clearTimeout(atEnd);
+    // Playing again: the event belongs to the clip before this one. A clip that reached its end pauses too.
+    if (!audio.paused || audio.ended) return;
+    // A browser can pause a hair before `ended`: give that a moment to come.
+    if (audio.currentTime >= audio.duration - 0.1) { atEnd = setTimeout(interrupted, 500); return; }
+    interrupted();
+  };
+  const interrupted = () => {
+    if (!audio.paused || audio.ended) return;
+    stop();
+    // Some phones start the sound again after the call; by then no button would show it.
+    try { audio.load?.(); } catch (err) { debugLogger.warn('Audio', 'Could not reset an interrupted clip', err); }
+    interruptions.notify();
+    onInterrupted();
+  };
+  const stop = () => { clearTimeout(atEnd); audio.removeEventListener?.('pause', paused); };
+  audio.addEventListener?.('pause', paused);
+  return stop;
 }
 
 function playbackTimeoutError(): Error {
@@ -156,10 +198,12 @@ export function playHtmlAudio(
   let settled = false;
   let progressWatch: AudioProgressWatch | null = null;
   let metadataSeek: (() => void) | null = null;
+  let stopInterruptionWatch: (() => void) | null = null;
   const cleanup = () => {
     if (settled) return;
     settled = true;
     progressWatch?.stop();
+    stopInterruptionWatch?.();
     if (metadataSeek) audio.removeEventListener?.('loadedmetadata', metadataSeek);
     metadataSeek = null;
     audio.onended = null;
@@ -215,7 +259,8 @@ export function playHtmlAudio(
     // Replacing src queues abort/emptied for the previous resource. Those
     // events are not failures of this play; actual cancellation rejects play().
 
-    progressWatch = watchAudioProgress(audio, () => fail(playbackTimeoutError()));
+    progressWatch = watchAudioProgress(audio, () => fail(playbackTimeoutError()), waitFor(src), waitFor(src));
+    stopInterruptionWatch = watchInterruption(audio, () => fail(interruptedError()));
 
     const playPromise = audio.play();
     playPromise?.then(() => progressWatch?.markStarted()).catch((err: unknown) => {
@@ -246,11 +291,13 @@ export function playRangeOnAudioElement(
   let rafHandle: number | null = null;
   let progressWatch: AudioProgressWatch | null = null;
   let loadedMetadataListener: (() => void) | null = null;
+  let stopInterruptionWatch: (() => void) | null = null;
 
   const cleanup = (ended = false) => {
     if (settled) return;
     settled = true;
     progressWatch?.stop();
+    stopInterruptionWatch?.();
     if (loadedMetadataListener) {
       audio.removeEventListener?.('loadedmetadata', loadedMetadataListener);
       loadedMetadataListener = null;
@@ -333,8 +380,7 @@ export function playRangeOnAudioElement(
     audio.onerror = fail;
     audio.onended = () => cleanup(true);
 
-    // Long official book tracks may have a slow first byte over CDN/mobile
-    // networks; vocabulary clips keep the shorter fallback deadline.
+    // Long official book tracks may have a slow first byte over CDN/mobile networks.
     progressWatch = watchAudioProgress(audio, () => {
       try {
         audio.pause();
@@ -345,6 +391,8 @@ export function playRangeOnAudioElement(
       }
       fail();
     }, 10_000, 10_000);
+    // Stopped where it was, like a pause: the recording itself is fine.
+    stopInterruptionWatch = watchInterruption(audio, () => cleanup());
 
     const raf = typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function'
       ? window.requestAnimationFrame.bind(window)

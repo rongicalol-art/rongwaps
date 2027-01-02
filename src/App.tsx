@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
 import { LoadingScreen } from './lib/widgets/LoadingScreen';
 import { useAuth } from './hooks/useAuth';
 import { TAB_ROUTES, grammarPageSlugFromPathname, guidePageFromPathname, legalPageFromPathname, lessonPageFromPathname, wordListFromPathname } from './app/routes';
 import { LazyLandingPage } from './screens/landing/LazyLandingPage';
+import { offeredLanguage } from './services/helpLanguage';
 import { hasLessonReturn } from './utils/browser/lessonReturn';
 import { hasWordListReturn } from './utils/browser/wordListReturn';
 import { takeLinkReturn } from './utils/browser/shareLink';
@@ -18,6 +19,7 @@ const WordListScreen = lazy(() => import('./screens/word-list').then((m) => ({ d
 const LegalScreen = lazy(() => import('./screens/legal').then((m) => ({ default: m.LegalScreen })));
 const AgeCheck = lazy(() => import('./screens/auth').then((m) => ({ default: m.AgeCheck })));
 const JoinFolderSignIn = lazy(() => import('./screens/join-folder/JoinFolderSignIn').then((m) => ({ default: m.JoinFolderSignIn })));
+const HelpLanguageOffer = lazy(() => import('./app/components/HelpLanguageOffer').then((m) => ({ default: m.HelpLanguageOffer })));
 const ChallengeSignIn = lazy(() => import('./screens/challenge/ChallengeSignIn').then((m) => ({ default: m.ChallengeSignIn })));
 
 /** Auth and legal pages never load the study workspace or start cloud sync. */
@@ -73,9 +75,18 @@ function AuthenticatedWorkspace({ pathname }: { pathname: string }) {
   if (isLoading) return <LoadingScreen message="Loading Ron's Mandarin…" fullScreen />;
   if (!currentUser && !import.meta.env.DEV) {
     const challenge = parseChallengePath(pathname);
-    return challenge ? <ChallengeSignIn address={challenge} /> : <LazyLandingPage />;
+    return challenge ? <ChallengeSignIn address={challenge} /> : <Landing />;
   }
   return <SignedInApp />;
+}
+
+/** Signed out: the landing page. A visitor whose device is set to Indonesian or Vietnamese is asked here, once, instead of after sign-in. */
+function Landing() {
+  const [isAsking, setIsAsking] = useState(offeredLanguage !== null);
+  return <>
+    <LazyLandingPage />
+    {isAsking && <HelpLanguageOffer isBusy={false} onAnswered={() => setIsAsking(false)} />}
+  </>;
 }
 
 /** A new public account answers the age step before the workspace (or cloud sync) starts. */

@@ -1,4 +1,4 @@
-import { studyPartKey, type LoadedStudyPack } from '../utils/vocabulary/studyPack';
+import { studyPartBook, studyPartKey, type LoadedStudyPack } from '../utils/vocabulary/studyPack';
 import { lookupDictionaryApi } from './dictionaryApi';
 import { flashcardExtrasKey, flashcardExtrasShard, lessonExtras, type FlashcardExtras } from '../utils/vocabulary/flashcardExtrasPack';
 import { debugLogger } from '../utils/debug/debugLogger';
@@ -7,6 +7,8 @@ import type { Flashcard } from '../data/flashcards';
 import type { CourseExampleRecord, ReadingRecord, InteractiveGrammarPart, DialogueAlignment } from '../types/models';
 import type { LessonTestFile, LessonTestPack } from '../types/lessonTest';
 import { createPackLoader, type PackLoader } from './packLoader';
+import { dictionaryFolder, HELP_BOOKS, helpFileKey, TEST_FIELDS } from '../utils/helpText';
+import { helpLanguage, toLearnerLanguage } from './helpLanguage';
 import { fetchContent, fetchStaticJson } from './staticContentService';
 import {
   type ContentPackKind,
@@ -14,14 +16,15 @@ import {
   type CharacterStrokes,
   getBreakdownShard,
   vocabularyPackBook,
+  lessonTestPartBook,
   lessonTestPartKey,
   recordsToExampleCards,
+  resolveMnemonicFromMap,
   type LevelIndex,
   type SenseExampleRow,
   type WordUsage,
 } from '../utils/packValidators';
 import type { PartsIndex } from '../utils/characters/parts';
-import type { TeachHookIndex, WordHookIndex } from '../types/hookPieces';
 import type { ReadingsIndex } from '../utils/pinyin/pronunciation';
 import { PACK_CONFIGS } from './contentPackConfigs';
 import { getDictionaryShard } from '../utils/vocabulary/dictionaryShard';
@@ -29,13 +32,30 @@ import { getDictionaryShard } from '../utils/vocabulary/dictionaryShard';
 export * from '../utils/packValidators';
 
 const loaders = new Map<ContentPackKind, PackLoader<GenericContentManifest, unknown>>();
+/** Part of the dictionary, which has files of its own in every language (`dictionaryFolder`). */
+const DICTIONARY_PACKS = new Set<ContentPackKind>(['dictionary', 'dictionary-examples', 'dictionary-usage']);
+const cardsOf = (book: number) => [helpFileKey('cards', book)];
+const lessonsOf = (book: number) => [helpFileKey('cards', book), helpFileKey('lessons', book)];
+const testsOf = (book: number) => [helpFileKey('tests', book)];
+/** Packs with meanings and explanations a learner reads, shown in the language they chose (`helpLanguage.ts`), and the help files that hold them. */
+const EXPLAINED_PACKS: Partial<Record<ContentPackKind, (key: number) => number[]>> = {
+  study: (key) => cardsOf(studyPartBook(key)), vocabulary: cardsOf, 'course-examples': cardsOf,
+  // A card's sentences come from every book.
+  'flashcard-extras': () => HELP_BOOKS.flatMap(cardsOf),
+  readings: lessonsOf, grammar: lessonsOf, 'lesson-tests': testsOf, 'lesson-test': (key) => testsOf(lessonTestPartBook(key)),
+};
 
 function getLoader<TLoaded = unknown>(kind: ContentPackKind): PackLoader<GenericContentManifest, TLoaded> {
   let loader = loaders.get(kind);
   if (!loader) {
-    loader = createPackLoader<GenericContentManifest, unknown, TLoaded>(
-      PACK_CONFIGS[kind] as unknown as Parameters<typeof createPackLoader<GenericContentManifest, unknown, TLoaded>>[0],
-    );
+    const config = PACK_CONFIGS[kind] as unknown as Parameters<typeof createPackLoader<GenericContentManifest, unknown, TLoaded>>[0];
+    const inFolder = (path: string) => path.replace(/^\/data/, dictionaryFolder(helpLanguage));
+    const helpFiles = EXPLAINED_PACKS[kind];
+    loader = createPackLoader<GenericContentManifest, unknown, TLoaded>({
+      ...config,
+      ...(DICTIONARY_PACKS.has(kind) ? { manifestPath: inFolder(config.manifestPath), partPathPrefix: inFolder(config.partPathPrefix) } : {}),
+      ...(helpFiles ? { prepare: (pack: unknown, key: number) => toLearnerLanguage(pack, helpFiles(key), kind.startsWith('lesson-test') ? TEST_FIELDS : undefined) } : {}),
+    });
     loaders.set(kind, loader);
   }
   return loader as PackLoader<GenericContentManifest, TLoaded>;
@@ -200,10 +220,22 @@ export function fetchAllVocabularyPacks(): Promise<DBVocabularyRow[] | null> {
   return allVocabRowsPromise;
 }
 
+let characterMeanings: Promise<Record<string, string>> | null = null;
+/** Short character meanings in the learner's language, for the English of a breakdown; none without the file. */
+function fetchCharacterMeanings(): Promise<Record<string, string>> {
+  if (helpLanguage === 'en') return Promise.resolve({});
+  characterMeanings ??= fetchStaticJson<Record<string, string>>(`${dictionaryFolder(helpLanguage)}/characters.json`, 'Character meanings').catch(error => {
+    debugLogger.warn('Cache', 'Character meanings unavailable; showing English.', error);
+    characterMeanings = null;
+    return {};
+  });
+  return characterMeanings;
+}
+
 export async function fetchBreakdownsFromPacks(characters: string[]): Promise<Record<string, DBCharacterBreakdown>> {
   const results: Record<string, DBCharacterBreakdown> = {};
   try {
-    const manifest = await getPackManifest('breakdowns');
+    const [manifest, meanings] = await Promise.all([getPackManifest('breakdowns'), fetchCharacterMeanings()]);
     const shardCount = manifest.shardCount || 1;
     const charactersByShard = new Map<number, Set<string>>();
     const uniqueCharacters = [...new Set(characters.filter(Boolean))];
@@ -222,7 +254,7 @@ export async function fetchBreakdownsFromPacks(characters: string[]): Promise<Re
       if (!indexed) return;
       for (const character of shardCharacters) {
         const breakdown = indexed.get(character);
-        if (breakdown) results[character] = breakdown;
+        if (breakdown) results[character] = meanings[character] ? { ...breakdown, definition: meanings[character] } : breakdown;
       }
     }));
   } catch (error) {
@@ -231,9 +263,24 @@ export async function fetchBreakdownsFromPacks(characters: string[]): Promise<Re
   return results;
 }
 
-/** Exact lesson definitions resolve locally; other words return only matching rows from the API. */
+/**
+ * Exact lesson definitions resolve locally; other words return only matching rows from the API. A lesson pack carries
+ * its rows in English: in another language they only stand in when the dictionary cannot be reached.
+ */
 export async function fetchDictionaryRowsFromPacks(words: string[], signal?: AbortSignal): Promise<Map<string, DBDictionaryRow[]>> {
   signal?.throwIfAborted();
+  if (helpLanguage !== 'en') {
+    const asked = [...new Set(words.map(word => word.trim()).filter(Boolean))];
+    try {
+      return new Map(asked.length ? await lookupDictionaryApi(asked, signal) : []);
+    } catch (error) {
+      signal?.throwIfAborted();
+      const packs = [...getLoader<LoadedStudyPack>('study').loadedParts()];
+      const known = asked.flatMap(word => { const rows = packs.map(pack => pack.dictionary.get(word)).find(Boolean); return rows ? [[word, rows] as const] : []; });
+      if (!known.length) throw error;
+      return new Map(known);
+    }
+  }
   const results = new Map<string, DBDictionaryRow[]>();
   const missing: string[] = [];
   for (const word of new Set(words.map(word => word.trim()).filter(Boolean))) {
@@ -268,28 +315,30 @@ export async function fetchCourseExampleCards(searchTerms: string[], pos?: strin
   return recordsToExampleCards(await fetchCourseExampleRecords(), searchTerms, pos);
 }
 
-let teachHooksPromise: Promise<TeachHookIndex | null> | null = null;
+let hookMapPromise: Promise<Map<string, string>> | null = null;
 
-/** Character memory hooks (pieces by stroke + one explanation), by character; null when unavailable. */
-export async function fetchTeachHookIndex(): Promise<TeachHookIndex | null> {
-  teachHooksPromise ??= loadPack<TeachHookIndex>('hook-pieces', 0).catch((error) => {
-    debugLogger.warn('Cache', 'Character hooks pack unavailable.', error);
-    teachHooksPromise = null;
+export async function fetchMemoryHooksMap(): Promise<Map<string, string> | null> {
+  try {
+    hookMapPromise ??= (async () => {
+      const parts = await loadAllParts<Map<string, string>>('memory-hooks');
+      const map = new Map<string, string>();
+      for (const part of parts) {
+        for (const [key, value] of part) map.set(key, value);
+      }
+      return map;
+    })();
+    return await hookMapPromise;
+  } catch (error) {
+    debugLogger.warn('Cache', 'Static memory hook pack unavailable.', error);
+    hookMapPromise = null;
     return null;
-  });
-  return teachHooksPromise;
+  }
 }
 
-let wordHooksPromise: Promise<WordHookIndex | null> | null = null;
-
-/** Word hooks (the characters added up, or a plain explanation), by word; null when unavailable. */
-export async function fetchWordHookIndex(): Promise<WordHookIndex | null> {
-  wordHooksPromise ??= loadPack<WordHookIndex>('word-hooks', 0).catch((error) => {
-    debugLogger.warn('Cache', 'Word hooks pack unavailable.', error);
-    wordHooksPromise = null;
-    return null;
-  });
-  return wordHooksPromise;
+export async function lookupPackMnemonic(cacheKey: string): Promise<string | null> {
+  const map = await fetchMemoryHooksMap();
+  if (!map) return null;
+  return resolveMnemonicFromMap(map, cacheKey);
 }
 
 let levelIndexPromise: Promise<LevelIndex | null> | null = null;

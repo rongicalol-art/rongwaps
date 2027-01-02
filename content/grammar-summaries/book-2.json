@@ -8,30 +8,30 @@
   "B2L01-G02-P31": [
     "Put 最好 before a verb to give advice about what someone should do, like 最好休息.",
     "For advice not to do something, use 最好不要.",
-    "Here 最好 gives advice and doesn't mean the best one. A noun can't follow it."
+    "Here 最好 gives advice. It doesn't mean \"the best one\"."
   ],
   "B2L01-G03-P32": [
     "不但……也…… says two things are both true.",
     "If both parts share one subject, put 不但 after the subject, not before it.",
     "Put 也 right before the second point.",
-    "If the parts describe different sides of one topic, put 也 before the second side: 風景美，交通也很方便."
+    "If the two parts are sides of one topic, the second side comes before 也: 風景美，交通也很方便."
   ],
   "B2L01-G04-P32": [
     "Put 完 right after a verb to show the action is finished.",
     "Say V完了 for done and 還沒V完 for not finished yet.",
     "完 says the action is all done. 了 only shows something is complete or has changed.",
-    "Put 了 at the end, after 完: 吃完飯了, not 吃了完飯."
+    "Put 了 after 完, never between the verb and 完: 吃完飯了, not 吃了完飯."
   ],
   "B2L01-G05-P38": [
     "Put 在 after the verb and before the place to say where a person or thing ends up.",
     "Common verbs here are 住, 坐 and 站. 放 is used too.",
     "Pick a verb that fits: 住在 is for living, while things use 放在 or 寫在.",
-    "In this pattern 在 comes after the verb. You can't say 在坐."
+    "Here the verb comes first, then 在: say 坐在椅子上, not 在坐."
   ],
   "B2L01-G06-P38": [
     "Put 給 after a verb and before the receiver to show who gets the thing.",
     "Common ones are 送給, 賣給, 拿給 and 打給.",
-    "給 must come right after a verb, and the receiver comes after 給: 送給朋友."
+    "給 comes right after the verb, then the receiver: 送給朋友."
   ],
   "B2L01-G07-P39": [
     "Use 一邊 before each of two actions to say they happen at the same time, not one after the other.",
@@ -41,8 +41,8 @@
   ],
   "B2L01-G08-P40": [
     "雖然 admits a fact, then 可是 gives something unexpected or opposite.",
-    "Both the 雖然 part and the 可是 part must appear, and 可是 carries the contrast.",
-    "Don't use 所以 here, because 可是 shows contrast while 所以 shows a result.",
+    "雖然 and 可是 work as a pair. 可是 carries the contrast, so don't leave it out.",
+    "Don't use 所以 in place of 可是: 可是 shows contrast, 所以 shows a result.",
     "Use 可是 or 但是 for the second part. 也 only adds and doesn't show contrast."
   ],
   "B2L01-G09-P41": [
@@ -69,7 +69,7 @@
   "B2L02-G04-P53": [
     "Put 給 after the verb in a 把 sentence to say who receives the object.",
     "Say the thing first, then the verb with 給, then the receiver: 把舊車賣給你.",
-    "Don't put 給 before the verb. Common verbs are 送, 賣, 拿 and 寄."
+    "Here 給 comes right after the verb. Common verbs are 送, 賣, 拿 and 寄."
   ],
   "B2L02-G05-P54": [
     "Put 多 before 大, 長, 高 or 遠 to ask how big, long, tall or far something is.",
@@ -83,8 +83,8 @@
     "多久沒 asks how long since the last time, not how many times."
   ],
   "B2L02-G07-P55": [
-    "Put 都 or 也 after a question word to mean everything, everyone or everywhere.",
-    "In a positive sentence it includes all. In a negative sentence it means none.",
+    "A question word before 都 or 也 means everything, everyone or everywhere.",
+    "Use 都 in positive sentences (all). Use 都 or 也 in negative ones (none).",
     "The question word comes first, then 都 or 也: 誰也不認識."
   ],
   "B2L02-G08-P56": [
@@ -142,7 +142,7 @@
   "B2L03-G07-P81": [
     "替 means doing something in place of someone who can't do it themselves.",
     "Put 替 and the person before the verb: 替我裝網路.",
-    "Always say what is done. You can't stop after 替他."
+    "Say what is done after 替 and the person: 替他上課."
   ],
   "B2L03-G08-P86": [
     "Say one thing first, then add another, more important thing.",
@@ -158,7 +158,7 @@
   "B2L04-G01-P99": [
     "Use 就 before 在 or 是 to say it is right here, or exactly this one.",
     "Don't use 才 for this. 才 means late, slow, or only that much.",
-    "When someone asks who is there or if you are home, answer 我就是, not 我就在."
+    "When someone asks for you by name, for example on the phone, answer 我就是."
   ],
   "B2L04-G02-P100": [
     "到 after a verb means the action reached its result.",
@@ -178,7 +178,7 @@
   ],
   "B2L04-G05-P110": [
     "越來越 says a degree or amount keeps getting bigger or smaller over time.",
-    "Put it after the subject and before the verb or adjective: 朋友越來越少了.",
+    "Put it before a state word like 少, or a verb like 了解, not before a plain action.",
     "Don't add 很 after it."
   ],
   "B2L04-G06-P111": [
@@ -215,7 +215,7 @@
   ],
   "B2L05-G04-P124": [
     "有時候 goes before two actions or situations to say how often each one happens.",
-    "Put 有時候 before the verb, and use it twice.",
+    "Put 有時候 before each action, so you use it twice.",
     "The two parts can be different actions, or one action with different things."
   ],
   "B2L05-G05-P130": [
@@ -233,18 +233,18 @@
     "Say how often something happens: 每, a time unit, the action, then the number of times.",
     "Put the number of times after the verb: 考一次, not before it.",
     "Put 每 before the amount: 每三天.",
-    "Add 就 to show it happens even more often."
+    "Add 就 to stress that it happens often."
   ],
   "B2L05-G08-P132": [
     "A像B一樣 says A is like B.",
     "Put the way they are alike after 一樣: 像蘋果一樣紅. Don't put 一樣 after the adjective.",
-    "A and B can be nouns, verbs, or whole sentences, not only adjectives.",
+    "A and B can be nouns, actions, or whole sentences.",
     "比 compares higher or lower. 像……一樣 shows things are alike."
   ],
   "B2L06-G01-P143": [
     "好 after a verb means the action is done and the result is as it should be.",
     "V好了 means finished and ready. 沒V好 means not finished yet.",
-    "V得好 and V不好 say whether you do it well or badly.",
+    "V得好 means you can do it well. V不好 means you can't.",
     "To say the result is bad, put 不 right before 好: 學不好. 不學好 means something different."
   ],
   "B2L06-G02-P144": [
@@ -297,7 +297,7 @@
   ],
   "B2L07-G03-P166": [
     "讓 plus a person plus a verb means let or allow someone to do something.",
-    "It is a polite way to ask someone to act. It sounds softer than 叫 or 要 and is not an order.",
+    "It is a polite way to ask someone to act, softer than 叫 or 要.",
     "Put the person right after 讓. Put 了 at the end or after the verb, not after 讓.",
     "讓 can also mean make, as in 讓客人唱得更開心 from Lesson 6."
   ],
@@ -320,7 +320,7 @@
   "B2L07-G07-P176": [
     "剛 gives the first thing, and 就 gives the second thing that happens right after.",
     "If the second part has a different subject, put it before 就.",
-    "Don't add 了 right after the first action. Go straight to 就."
+    "You don't need 了 after the first action. Go straight to 就."
   ],
   "B2L07-G08-P176": [
     "趁 means using a chance, a time, or good weather to do something that helps you.",
@@ -355,13 +355,13 @@
     "For a cause, use 因為. 為了 gives the goal, not the reason."
   ],
   "B2L08-G06-P197": [
-    "上 after a verb can mean putting something on, reaching a goal, or entering a new state.",
+    "上 after a verb can mean adding or putting something on, reaching a goal, or entering a new state.",
     "The verb and the sentence show which meaning it is, as with 穿上 for putting on.",
     "Forms: V上了 means done, 沒V上 not done, V得上 can, and V不上 can't."
   ],
   "B2L08-G07-P198": [
     "因為……的關係 gives a short reason. Use a noun or short phrase, not a full sentence, in the middle.",
-    "The reason can come before or after the result.",
+    "The reason usually comes first. To put it last, use 是: 她到韓國留學是因為男朋友的關係.",
     "Don't swap in 為了. 因為 gives the cause, and 為了 gives the purpose."
   ],
   "B2L09-G01-P208": [
@@ -370,13 +370,13 @@
   ],
   "B2L09-G01-P218": [
     "Some state words can be doubled to show a high degree: AA for one syllable, AABB for two.",
-    "Use 的 when the doubled word describes the subject or a noun after it. Use 地 when it describes a verb.",
+    "Use 的 after the doubled word, also after 得: 寫得清清楚楚的. Before a verb, use 地: 慢慢地看.",
     "Doubling already means a high degree, so don't add 很 or 非常.",
     "Not every state word can be doubled."
   ],
   "B2L09-G02-P209": [
     "Put 快 before a verb to tell someone to hurry up.",
-    "Put 慢 before a verb to ask someone to slow down.",
+    "Put 慢 before a verb to ask someone to slow down, or to say there's no hurry.",
     "You can add 一 before 點兒 or leave it out."
   ],
   "B2L09-G03-P209": [
@@ -393,7 +393,7 @@
     "The speaker is not always waiting for an answer."
   ],
   "B2L09-G06-P212": [
-    "V得下 and V不下 say whether there is enough room, or enough ability, to fit or finish something.",
+    "V得下 and V不下 say whether there is enough room for something: 住得下, 吃不下.",
     "In this meaning, 下 is used only in these two forms."
   ],
   "B2L10-G01-P231": [
@@ -412,7 +412,7 @@
   ],
   "B2L10-G02-P240": [
     "的話 means if, like 如果 and 要是, but it goes at the end of the first part.",
-    "如果 and 要是 go at the start. They can be used with 的話, and either one can be left out.",
+    "如果 and 要是 go at the start or right after the subject. With 的話, you can leave them out.",
     "要是 can sound stronger, even threatening, and 的話 is less formal."
   ],
   "B2L10-G03-P232": [
@@ -421,8 +421,8 @@
     "With two subjects, the second subject's state changes as the first subject does something more."
   ],
   "B2L10-G03-P241": [
-    "Says the subject, often a thing, helps, influences, or benefits someone or something.",
-    "Put 對 and the person or thing first, then 有 or 沒 plus 幫助, 影響 or 好處."
+    "對 ... 有幫助 / 影響 / 好處 says that something helps, affects, or is good for someone or something.",
+    "The subject comes first, then 對 and the person or thing, then 有 or 沒有 and 幫助, 影響 or 好處."
   ],
   "B2L10-G04-P233": [
     "到底 pushes for an answer and shows the speaker is eager to know.",
@@ -473,7 +473,7 @@
   "B2L12-G03-P273": [
     "This pattern says something starts from a certain time or action. 起 means begin.",
     "從 often goes before a time word or verb phrase, and it can be left out.",
-    "就 often starts the second part. The subject can go at the start or in the second part."
+    "就 often comes in the second part, after its subject: 從明天起，他就要天天早起."
   ],
   "B2L12-G04-P273": [
     "向 can show the direction of an action. Before a person, it shows who the action is aimed at.",
@@ -494,8 +494,8 @@
     "Words made of a verb and its object often use this form, such as 喝個茶."
   ],
   "B2L12-G08-P283": [
-    "來 stands in for an action that is already clear from the context, often a specific one.",
-    "自己來 is a polite way to say you don't want to trouble someone else."
+    "來 can stand in for an action that is clear from the context. Before another verb, it says who will do it.",
+    "Said to a guest, 自己來 means \"help yourself\". As a reply to an offer, it politely says you'll do it yourself."
   ],
   "B2L13-G01-P293": [
     "不管 ... 都 says that in every possible condition, the result stays the same.",
@@ -513,7 +513,7 @@
   ],
   "B2L13-G04-P301": [
     "比 means than. The thing you compare with goes after it: 我比你高.",
-    "比較 means more. The subject goes before it and the state verb goes after it.",
+    "比較 means more. The subject goes before it, and a state word or a verb like 想 goes after it.",
     "比起來 gives a remark about one thing compared with another, often as 跟 B 比起來."
   ],
   "B2L13-G05-P302": [
@@ -522,15 +522,15 @@
   ],
   "B2L13-G06-P303": [
     "白 plus a verb, often a one-syllable one, says an action was done but did not have the effect it should have.",
-    "With verbs like 吃, 喝 and 住, it means not willing to pay money or make effort."
+    "With verbs like 吃, 喝 and 住, it can mean getting something free, without paying or helping."
   ],
   "B2L14-G01-P316": [
-    "想起來 is used when someone suddenly remembers something almost forgotten, or remembers it with great effort.",
+    "想起來了 means something you almost forgot comes back to you. 沒想起來 means it did not come back.",
     "想得起來 and 想不起來 say whether someone can remember something almost forgotten or from long ago."
   ],
   "B2L14-G02-P317": [
     "從來 plus 沒 or 不 says someone has never done something, or never does it.",
-    "Put 從來 and 沒 or 不 before the verb."
+    "Say 從來沒 + verb + 過 (從來沒去過), or 從來不 + verb for a habit (從來不運動)."
   ],
   "B2L14-G03-P317": [
     "等等 at the end of a list shows there are more items of the same kind that are not listed.",
@@ -566,12 +566,12 @@
   "B2L15-G02-P342": [
     "A measure word for actions counts how many times an action happens.",
     "Examples of these measure words are 拳, 眼, 口, 次 and 遍.",
-    "Put 一 and the measure word after the verb."
+    "Put 一 and the measure word after the verb. A person goes in between: 看了我一眼."
   ],
   "B2L15-G03-P343": [
     "下來 after a verb can show an action moving downward.",
-    "It can also mean writing something down or buying something, such as 記下來.",
-    "It can also mean stopping a movement and staying."
+    "It can also mean writing something down (寫下來, 記下來) or buying something (買下來).",
+    "It can also mean coming to a stop (停下來) or staying (住下來)."
   ],
   "B2L15-G04-P343": [
     "說 V 就 V says you do something right away, without much hesitation or thought.",
@@ -595,7 +595,7 @@
   ],
   "B2L16-G04-P364": [
     "V 來 V 去 shows an action repeated many times in a short time.",
-    "It is used when someone is waiting or walking around.",
+    "It is often used for waiting or walking around, but fits other actions too: 看來看去.",
     "The two verbs are often the same."
   ],
   "B2L16-G05-P370": [

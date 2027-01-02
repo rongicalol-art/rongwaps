@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { documentTitleFor } from '../utils/browser/documentTitle';
+import { say } from '../utils/interfaceText';
 
 /**
  * Titles the current view and hands the title back when the view closes.
@@ -19,7 +20,7 @@ export function useDocumentTitle(view: string | null | undefined) {
   useEffect(() => {
     if (!view?.trim()) return;
     const previous = document.title;
-    document.title = documentTitleFor(view);
+    document.title = documentTitleFor(say(view));
     return () => {
       document.title = previous;
     };

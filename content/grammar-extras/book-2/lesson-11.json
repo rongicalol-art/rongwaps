@@ -1,0 +1,1974 @@
+{
+  "B2L11-G01-P250": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "掛著",
+          "simplified": "挂着",
+          "pinyin": "guà zhe"
+        },
+        {
+          "traditional": "牆上",
+          "simplified": "墙上",
+          "pinyin": "qiáng shàng"
+        },
+        {
+          "traditional": "一張",
+          "simplified": "一张",
+          "pinyin": "yì zhāng"
+        },
+        {
+          "traditional": "地圖",
+          "simplified": "地图",
+          "pinyin": "dìtú"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "牆上",
+          "simplified": "墙上",
+          "pinyin": "qiáng shàng"
+        },
+        {
+          "traditional": "掛著",
+          "simplified": "挂着",
+          "pinyin": "guà zhe"
+        },
+        {
+          "traditional": "一張",
+          "simplified": "一张",
+          "pinyin": "yì zhāng"
+        },
+        {
+          "traditional": "地圖",
+          "simplified": "地图",
+          "pinyin": "dìtú"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 0,
+      "rightAt": 1,
+      "english": "There's a map hanging on the wall.",
+      "why": "Start with the place. Then comes the verb with 著, then the thing."
+    },
+    "items": [
+      {
+        "id": "b2l11g1-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "教室",
+            "pinyin": "jiàoshì"
+          },
+          {
+            "traditional": "門口",
+            "simplified": "门口",
+            "pinyin": "ménkǒu"
+          },
+          {
+            "traditional": "站",
+            "pinyin": "zhàn"
+          },
+          {
+            "traditional": "在",
+            "pinyin": "zài"
+          },
+          {
+            "traditional": "兩位",
+            "simplified": "两位",
+            "pinyin": "liǎng wèi"
+          },
+          {
+            "traditional": "老師",
+            "simplified": "老师",
+            "pinyin": "lǎoshī"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "教室",
+            "pinyin": "jiàoshì"
+          },
+          {
+            "traditional": "門口",
+            "simplified": "门口",
+            "pinyin": "ménkǒu"
+          },
+          {
+            "traditional": "站",
+            "pinyin": "zhàn"
+          },
+          {
+            "traditional": "著",
+            "simplified": "着",
+            "pinyin": "zhe"
+          },
+          {
+            "traditional": "兩位",
+            "simplified": "两位",
+            "pinyin": "liǎng wèi"
+          },
+          {
+            "traditional": "老師",
+            "simplified": "老师",
+            "pinyin": "lǎoshī"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 3,
+        "tiles": [
+          {
+            "traditional": "著",
+            "simplified": "着",
+            "pinyin": "zhe"
+          },
+          {
+            "traditional": "過",
+            "simplified": "过",
+            "pinyin": "guò"
+          },
+          {
+            "traditional": "到",
+            "pinyin": "dào"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "過"
+            ],
+            "mark": [
+              "過"
+            ],
+            "note": "過 says it happened some time before. These two are there now."
+          },
+          {
+            "placed": [
+              "到"
+            ],
+            "mark": [
+              "到"
+            ],
+            "note": "到 is “to” or “until”. The teachers are not a place or a time."
+          }
+        ],
+        "hint": "The place already came first. Now say that someone is there, standing.",
+        "result": {
+          "traditional": "教室門口站著兩位老師。",
+          "simplified": "教室门口站着两位老师。",
+          "pinyin": "Jiàoshì ménkǒu zhàn zhe liǎng wèi lǎoshī.",
+          "english": "There are two teachers standing at the classroom door."
+        },
+        "successNote": "Place + verb + 著 + who: 門口站著兩位老師."
+      },
+      {
+        "id": "b2l11g1-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-11-1-1.mp3",
+            "start": 24.29,
+            "end": 26.87
+          },
+          "who": "以凡"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "攤子"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "前面"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "站了"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "不少"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "學生"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "攤子",
+            "simplified": "摊子",
+            "pinyin": "tānzi"
+          },
+          {
+            "traditional": "前面",
+            "pinyin": "qiánmiàn"
+          },
+          {
+            "traditional": "站了",
+            "pinyin": "zhàn le"
+          },
+          {
+            "traditional": "不少",
+            "pinyin": "bùshǎo"
+          },
+          {
+            "traditional": "學生",
+            "simplified": "学生",
+            "pinyin": "xuéshēng"
+          },
+          {
+            "traditional": "站著",
+            "simplified": "站着",
+            "pinyin": "zhànzhù"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "站著"
+            ],
+            "mark": [
+              "站著"
+            ],
+            "note": "You hear zhàn le. 站著 (zhàn zhe) means nearly the same here, but it isn't what was said."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "攤子前面站了不少學生。",
+          "simplified": "摊子前面站了不少学生。",
+          "pinyin": "Tānzi qiánmiàn zhàn le bùshǎo xuéshēng.",
+          "english": "Quite a few students are standing in front of the stalls.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-11-1-1.mp3",
+            "start": 24.29,
+            "end": 26.87
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L11-G02-P252": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "她",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "在",
+          "pinyin": "zài"
+        },
+        {
+          "traditional": "化妝品",
+          "simplified": "化妆品",
+          "pinyin": "huàzhuāngpǐn"
+        },
+        {
+          "traditional": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "traditional": "感興趣",
+          "simplified": "感兴趣",
+          "pinyin": "gǎnxìngqù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "她",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "對",
+          "simplified": "对",
+          "pinyin": "duì"
+        },
+        {
+          "traditional": "化妝品",
+          "simplified": "化妆品",
+          "pinyin": "huàzhuāngpǐn"
+        },
+        {
+          "traditional": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "traditional": "感興趣",
+          "simplified": "感兴趣",
+          "pinyin": "gǎnxìngqù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 1,
+      "rightAt": 1,
+      "english": "She is very interested in cosmetics.",
+      "why": "English says interested “in”. Chinese uses 對, not 在."
+    },
+    "items": [
+      {
+        "id": "b2l11g2-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "台灣的",
+            "simplified": "台湾的",
+            "pinyin": "Táiwān de"
+          },
+          {
+            "traditional": "歷史",
+            "simplified": "历史",
+            "pinyin": "lìshǐ"
+          },
+          {
+            "traditional": "非常",
+            "pinyin": "fēicháng"
+          },
+          {
+            "traditional": "有趣",
+            "pinyin": "yǒuqù"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "台灣的",
+            "simplified": "台湾的",
+            "pinyin": "Táiwān de"
+          },
+          {
+            "traditional": "歷史",
+            "simplified": "历史",
+            "pinyin": "lìshǐ"
+          },
+          {
+            "traditional": "非常",
+            "pinyin": "fēicháng"
+          },
+          {
+            "traditional": "感興趣",
+            "simplified": "感兴趣",
+            "pinyin": "gǎnxìngqù"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "感興趣",
+            "simplified": "感兴趣",
+            "pinyin": "gǎnxìngqù"
+          },
+          {
+            "traditional": "興趣",
+            "simplified": "兴趣",
+            "pinyin": "xìngqù"
+          },
+          {
+            "traditional": "好玩",
+            "pinyin": "hǎowán"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "興趣"
+            ],
+            "mark": [
+              "興趣"
+            ],
+            "note": "興趣 alone is “an interest”. It needs 感 or 有 in front of it."
+          },
+          {
+            "placed": [
+              "好玩"
+            ],
+            "mark": [
+              "好玩"
+            ],
+            "note": "好玩 is “fun”. It describes the thing, not how he feels about it."
+          }
+        ],
+        "hint": "He is interested. He isn't interesting.",
+        "result": {
+          "traditional": "他對台灣的歷史非常感興趣。",
+          "simplified": "他对台湾的历史非常感兴趣。",
+          "pinyin": "Tā duì Táiwān de lìshǐ fēicháng gǎnxìngqù.",
+          "english": "He is very interested in Taiwan's history."
+        },
+        "successNote": "對 + thing + 感興趣: interested in it. 有趣 is “interesting”."
+      },
+      {
+        "id": "b2l11g2-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-11-2-1.mp3",
+            "start": 83.79,
+            "end": 86.71
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "對"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "很多事情"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "都"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "不"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "感興趣"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "很多事情",
+            "pinyin": "hěn duō shìqíng"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "感興趣",
+            "simplified": "感兴趣",
+            "pinyin": "gǎnxìngqù"
+          },
+          {
+            "traditional": "很多東西",
+            "simplified": "很多东西",
+            "pinyin": "hěnduōdōngxī"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "很多東西"
+            ],
+            "mark": [
+              "很多東西"
+            ],
+            "note": "You hear shìqíng, “matters”. 東西 (dōngxi) is “things”, like objects."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "對很多事情都不感興趣。",
+          "simplified": "对很多事情都不感兴趣。",
+          "pinyin": "Duì hěn duō shìqíng dōu bù gǎnxìngqù.",
+          "english": "Not interested in a lot of things",
+          "audio": {
+            "voice": "book",
+            "file": "B2-11-2-1.mp3",
+            "start": 83.79,
+            "end": 86.71
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L11-G03-P252": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "他的",
+          "pinyin": "tā de"
+        },
+        {
+          "traditional": "聲音",
+          "simplified": "声音",
+          "pinyin": "shēngyīn"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bù"
+        },
+        {
+          "traditional": "聽",
+          "simplified": "听",
+          "pinyin": "tīng"
+        },
+        {
+          "traditional": "出來",
+          "simplified": "出来",
+          "pinyin": "chūlái"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "他的",
+          "pinyin": "tā de"
+        },
+        {
+          "traditional": "聲音",
+          "simplified": "声音",
+          "pinyin": "shēngyīn"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "聽",
+          "simplified": "听",
+          "pinyin": "tīng"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bù"
+        },
+        {
+          "traditional": "出來",
+          "simplified": "出来",
+          "pinyin": "chūlái"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 4,
+      "rightAt": 5,
+      "english": "I can't recognize his voice.",
+      "why": "“Can't” goes in the middle: verb + 不 + 出來."
+    },
+    "items": [
+      {
+        "id": "b2l11g3-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "大家",
+            "pinyin": "dàjiā"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "看",
+            "pinyin": "kàn"
+          },
+          {
+            "traditional": "得",
+            "pinyin": "de"
+          },
+          {
+            "traditional": "起來",
+            "simplified": "起来",
+            "pinyin": "qǐlái"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "很生氣",
+            "simplified": "很生气",
+            "pinyin": "hěn shēngqì"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "大家",
+            "pinyin": "dàjiā"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "看",
+            "pinyin": "kàn"
+          },
+          {
+            "traditional": "得",
+            "pinyin": "de"
+          },
+          {
+            "traditional": "出來",
+            "simplified": "出来",
+            "pinyin": "chūlái"
+          },
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "很生氣",
+            "simplified": "很生气",
+            "pinyin": "hěn shēngqì"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 4,
+        "tiles": [
+          {
+            "traditional": "出來",
+            "simplified": "出来",
+            "pinyin": "chūlái"
+          },
+          {
+            "traditional": "過來",
+            "simplified": "过来",
+            "pinyin": "guòlái"
+          },
+          {
+            "traditional": "進來",
+            "simplified": "进来",
+            "pinyin": "jìnlái"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "過來"
+            ],
+            "mark": [
+              "過來"
+            ],
+            "note": "過來 is “come over here”. Nobody moves here."
+          },
+          {
+            "placed": [
+              "進來"
+            ],
+            "mark": [
+              "進來"
+            ],
+            "note": "進來 is “come in”. Here something becomes clear."
+          }
+        ],
+        "hint": "You make something out by looking, so it comes “out”.",
+        "result": {
+          "traditional": "大家都看得出來他很生氣。",
+          "simplified": "大家都看得出来他很生气。",
+          "pinyin": "Dàjiā dōu kàn de chūlái tā hěn shēngqì.",
+          "english": "Everyone can tell that he is angry."
+        },
+        "successNote": "Verb + 得 + 出來: 看得出來, can tell by looking."
+      }
+    ]
+  },
+  "B2L11-G04-P253": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "嘛",
+          "pinyin": "ma"
+        },
+        {
+          "traditional": "臭豆腐",
+          "pinyin": "chòu dòufǔ"
+        },
+        {
+          "traditional": "…"
+        },
+        {
+          "traditional": "…"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不敢",
+          "pinyin": "bù gǎn"
+        },
+        {
+          "traditional": "吃",
+          "pinyin": "chī"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "臭豆腐",
+          "pinyin": "chòu dòufǔ"
+        },
+        {
+          "traditional": "嘛",
+          "pinyin": "ma"
+        },
+        {
+          "traditional": "…"
+        },
+        {
+          "traditional": "…"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不敢",
+          "pinyin": "bù gǎn"
+        },
+        {
+          "traditional": "吃",
+          "pinyin": "chī"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 0,
+      "rightAt": 1,
+      "english": "As for stinky tofu… I don't dare to eat it.",
+      "why": "“As for” comes before the topic. 嘛 comes right after it."
+    },
+    "items": [
+      {
+        "id": "b2l11g4-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "平日",
+            "pinyin": "píngrì"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "很忙",
+            "pinyin": "hěn máng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "假日",
+            "pinyin": "jiàrì"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "…"
+          },
+          {
+            "traditional": "…"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "都在",
+            "pinyin": "dōu zài"
+          },
+          {
+            "traditional": "睡覺",
+            "simplified": "睡觉",
+            "pinyin": "shuìjiào"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "平日",
+            "pinyin": "píngrì"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "很忙",
+            "pinyin": "hěn máng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "假日",
+            "pinyin": "jiàrì"
+          },
+          {
+            "traditional": "嘛",
+            "pinyin": "ma"
+          },
+          {
+            "traditional": "…"
+          },
+          {
+            "traditional": "…"
+          },
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "都在",
+            "pinyin": "dōu zài"
+          },
+          {
+            "traditional": "睡覺",
+            "simplified": "睡觉",
+            "pinyin": "shuìjiào"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "嘛",
+            "pinyin": "ma"
+          },
+          {
+            "traditional": "的",
+            "pinyin": "de"
+          },
+          {
+            "traditional": "過",
+            "simplified": "过",
+            "pinyin": "guò"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "的"
+            ],
+            "mark": [
+              "的"
+            ],
+            "note": "的 ties a word to the next one. Here you need a pause."
+          },
+          {
+            "placed": [
+              "過"
+            ],
+            "mark": [
+              "過"
+            ],
+            "note": "過 goes after a verb, like 去過. 假日 is not a verb."
+          }
+        ],
+        "hint": "You name a topic and stop to think. Nothing has changed.",
+        "result": {
+          "traditional": "平日我很忙，假日嘛……我都在睡覺。",
+          "simplified": "平日我很忙，假日嘛……我都在睡觉。",
+          "pinyin": "Píngrì wǒ hěn máng, jiàrì ma… wǒ dōu zài shuìjiào.",
+          "english": "On weekdays I'm busy. As for days off… I just sleep."
+        },
+        "successNote": "Topic + 嘛, a pause, then what you think about it."
+      },
+      {
+        "id": "b2l11g4-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-11-1-1.mp3",
+            "start": 85.6,
+            "end": 87.65
+          },
+          "who": "以凡"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "中國"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "功夫社"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "嘛"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "……"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "中國",
+            "simplified": "中国",
+            "pinyin": "zhōngguó"
+          },
+          {
+            "traditional": "功夫社",
+            "pinyin": "gōngfu shè"
+          },
+          {
+            "traditional": "嘛",
+            "pinyin": "ma"
+          },
+          {
+            "traditional": "呢",
+            "pinyin": "ne"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "呢"
+            ],
+            "mark": [
+              "呢"
+            ],
+            "note": "You hear ma: the speaker stops to think. 呢 (ne) would ask “what about it?”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "中國功夫社嘛……",
+          "simplified": "中国功夫社嘛……",
+          "pinyin": "Zhōngguó gōngfu shè ma…",
+          "english": "As for the Chinese kung fu club…",
+          "audio": {
+            "voice": "book",
+            "file": "B2-11-1-1.mp3",
+            "start": 85.6,
+            "end": 87.65
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L11-G05-P254": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我們",
+          "simplified": "我们",
+          "pinyin": "wǒmen"
+        },
+        {
+          "traditional": "住在",
+          "pinyin": "zhù zài"
+        },
+        {
+          "traditional": "一樣",
+          "simplified": "一样",
+          "pinyin": "yíyàng"
+        },
+        {
+          "traditional": "棟",
+          "simplified": "栋",
+          "pinyin": "dòng"
+        },
+        {
+          "traditional": "公寓",
+          "pinyin": "gōngyù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我們",
+          "simplified": "我们",
+          "pinyin": "wǒmen"
+        },
+        {
+          "traditional": "住在",
+          "pinyin": "zhù zài"
+        },
+        {
+          "traditional": "同一",
+          "pinyin": "tóng yí"
+        },
+        {
+          "traditional": "棟",
+          "simplified": "栋",
+          "pinyin": "dòng"
+        },
+        {
+          "traditional": "公寓",
+          "pinyin": "gōngyù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 2,
+      "english": "We live in the same apartment building.",
+      "why": "Before a measure word like 棟, “the same” is 同一, not 一樣."
+    },
+    "items": [
+      {
+        "id": "b2l11g5-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我們",
+            "simplified": "我们",
+            "pinyin": "wǒmen"
+          },
+          {
+            "traditional": "在",
+            "pinyin": "zài"
+          },
+          {
+            "traditional": "同一",
+            "pinyin": "tóng yì"
+          },
+          {
+            "traditional": "的",
+            "pinyin": "de"
+          },
+          {
+            "traditional": "家",
+            "pinyin": "jiā"
+          },
+          {
+            "traditional": "公司",
+            "pinyin": "gōngsī"
+          },
+          {
+            "traditional": "上班",
+            "pinyin": "shàngbān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我們",
+            "simplified": "我们",
+            "pinyin": "wǒmen"
+          },
+          {
+            "traditional": "在",
+            "pinyin": "zài"
+          },
+          {
+            "traditional": "同一",
+            "pinyin": "tóng yì"
+          },
+          {
+            "traditional": "家",
+            "pinyin": "jiā"
+          },
+          {
+            "traditional": "公司",
+            "pinyin": "gōngsī"
+          },
+          {
+            "traditional": "上班",
+            "pinyin": "shàngbān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "hint": "Nothing stands between “the same” and the measure word.",
+        "result": {
+          "traditional": "我們在同一家公司上班。",
+          "simplified": "我们在同一家公司上班。",
+          "pinyin": "Wǒmen zài tóng yì jiā gōngsī shàngbān.",
+          "english": "We work at the same company."
+        },
+        "successNote": "同一 + measure word + noun: 同一家公司, the same company."
+      },
+      {
+        "id": "b2l11g5-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-11-1-1.mp3",
+            "start": 132.3,
+            "end": 135.69
+          },
+          "who": "良介"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "我們"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "都"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "生活在"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "同一個"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "地球上"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "我們",
+            "simplified": "我们",
+            "pinyin": "wǒmen"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "生活在",
+            "pinyin": "shēnghuó zài"
+          },
+          {
+            "traditional": "同一個",
+            "simplified": "同一个",
+            "pinyin": "tóng yíge"
+          },
+          {
+            "traditional": "地球上",
+            "pinyin": "dìqiú shàng"
+          },
+          {
+            "traditional": "每一個",
+            "simplified": "每一个",
+            "pinyin": "měiyígè"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "每一個"
+            ],
+            "mark": [
+              "每一個"
+            ],
+            "note": "You hear tóng yí ge, “the same”. 每一個 (měi yí ge) is “every”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "我們都生活在同一個地球上。",
+          "simplified": "我们都生活在同一个地球上。",
+          "pinyin": "Wǒmen dōu shēnghuó zài tóng yíge dìqiú shàng.",
+          "english": "We all live on the same planet.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-11-1-1.mp3",
+            "start": 132.3,
+            "end": 135.69
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L11-G06-P260": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "等",
+          "pinyin": "děng"
+        },
+        {
+          "traditional": "日本",
+          "pinyin": "Rìběn"
+        },
+        {
+          "traditional": "、"
+        },
+        {
+          "traditional": "英國",
+          "simplified": "英国",
+          "pinyin": "Yīngguó"
+        },
+        {
+          "traditional": "、"
+        },
+        {
+          "traditional": "法國",
+          "simplified": "法国",
+          "pinyin": "Fǎguó"
+        },
+        {
+          "traditional": "國家",
+          "simplified": "国家",
+          "pinyin": "guójiā"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "去過",
+          "simplified": "去过",
+          "pinyin": "qù guò"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "日本",
+          "pinyin": "Rìběn"
+        },
+        {
+          "traditional": "、"
+        },
+        {
+          "traditional": "英國",
+          "simplified": "英国",
+          "pinyin": "Yīngguó"
+        },
+        {
+          "traditional": "、"
+        },
+        {
+          "traditional": "法國",
+          "simplified": "法国",
+          "pinyin": "Fǎguó"
+        },
+        {
+          "traditional": "等",
+          "pinyin": "děng"
+        },
+        {
+          "traditional": "國家",
+          "simplified": "国家",
+          "pinyin": "guójiā"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "traditional": "去過",
+          "simplified": "去过",
+          "pinyin": "qù guò"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 0,
+      "rightAt": 5,
+      "english": "He has been to Japan, the UK, France and other countries.",
+      "why": "“Such as” comes before the examples. 等 comes after them."
+    },
+    "items": [
+      {
+        "id": "b2l11g6-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "大衣",
+            "pinyin": "dàyī"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "毛衣",
+            "pinyin": "máoyī"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "外套",
+            "pinyin": "wàitào"
+          },
+          {
+            "traditional": "比如",
+            "pinyin": "bǐrú"
+          },
+          {
+            "traditional": "服裝",
+            "simplified": "服装",
+            "pinyin": "fúzhuāng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "這家店",
+            "simplified": "这家店",
+            "pinyin": "zhè jiā diàn"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "賣",
+            "simplified": "卖",
+            "pinyin": "mài"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "大衣",
+            "pinyin": "dàyī"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "毛衣",
+            "pinyin": "máoyī"
+          },
+          {
+            "traditional": "、"
+          },
+          {
+            "traditional": "外套",
+            "pinyin": "wàitào"
+          },
+          {
+            "traditional": "等",
+            "pinyin": "děng"
+          },
+          {
+            "traditional": "服裝",
+            "simplified": "服装",
+            "pinyin": "fúzhuāng"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "這家店",
+            "simplified": "这家店",
+            "pinyin": "zhè jiā diàn"
+          },
+          {
+            "traditional": "都",
+            "pinyin": "dōu"
+          },
+          {
+            "traditional": "賣",
+            "simplified": "卖",
+            "pinyin": "mài"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 5,
+        "rightAt": 5,
+        "tiles": [
+          {
+            "traditional": "等",
+            "pinyin": "děng"
+          },
+          {
+            "traditional": "和",
+            "pinyin": "hé"
+          },
+          {
+            "traditional": "像",
+            "pinyin": "xiàng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "和"
+            ],
+            "mark": [
+              "和"
+            ],
+            "note": "和 would make 服裝 one more thing on the list. It is the name for all of them."
+          },
+          {
+            "placed": [
+              "像"
+            ],
+            "mark": [
+              "像"
+            ],
+            "note": "像 goes before the examples. Here they have already been said."
+          }
+        ],
+        "hint": "The examples came first. Now sum them up.",
+        "result": {
+          "traditional": "大衣、毛衣、外套等服裝，這家店都賣。",
+          "simplified": "大衣、毛衣、外套等服装，这家店都卖。",
+          "pinyin": "Dàyī, máoyī, wàitào děng fúzhuāng, zhè jiā diàn dōu mài.",
+          "english": "This shop sells coats, sweaters, jackets and other clothing.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-11-2-2.mp3",
+            "start": 108.44,
+            "end": 113.4
+          }
+        },
+        "successNote": "Examples + 等 + what they all are: 大衣、毛衣、外套等服裝."
+      },
+      {
+        "id": "b2l11g6-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-11-2-1.mp3",
+            "start": 66.18,
+            "end": 68.94
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "住院"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "、"
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "出院"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "等"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "問題"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "住院",
+            "pinyin": "zhùyuàn"
+          },
+          {
+            "traditional": "出院",
+            "pinyin": "chūyuàn"
+          },
+          {
+            "traditional": "等",
+            "pinyin": "děng"
+          },
+          {
+            "traditional": "問題",
+            "simplified": "问题",
+            "pinyin": "wèntí"
+          },
+          {
+            "traditional": "醫院",
+            "simplified": "医院",
+            "pinyin": "yīyuàn"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "醫院"
+            ],
+            "mark": [
+              "醫院"
+            ],
+            "note": "You hear zhùyuàn and chūyuàn, going into and leaving the hospital. 醫院 (yīyuàn) is the hospital itself."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "住院、出院等問題。",
+          "simplified": "住院、出院等问题。",
+          "pinyin": "Zhùyuàn, chūyuàn děng wèntí.",
+          "english": "Matters such as being admitted to the hospital and being discharged",
+          "audio": {
+            "voice": "book",
+            "file": "B2-11-2-1.mp3",
+            "start": 66.18,
+            "end": 68.94
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L11-G07-P260": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "學到",
+          "simplified": "学到",
+          "pinyin": "xué dào"
+        },
+        {
+          "traditional": "很多",
+          "pinyin": "hěn duō"
+        },
+        {
+          "traditional": "從工作中",
+          "simplified": "从工作中",
+          "pinyin": "cóng gōngzuò zhōng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "從工作中",
+          "simplified": "从工作中",
+          "pinyin": "cóng gōngzuò zhōng"
+        },
+        {
+          "traditional": "學到",
+          "simplified": "学到",
+          "pinyin": "xué dào"
+        },
+        {
+          "traditional": "很多",
+          "pinyin": "hěn duō"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 3,
+      "rightAt": 1,
+      "english": "I learn a lot from my work.",
+      "why": "Say where it comes from first, then the verb."
+    },
+    "items": [
+      {
+        "id": "b2l11g7-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我們",
+            "simplified": "我们",
+            "pinyin": "wǒmen"
+          },
+          {
+            "traditional": "從",
+            "simplified": "从",
+            "pinyin": "cóng"
+          },
+          {
+            "traditional": "中",
+            "pinyin": "zhōng"
+          },
+          {
+            "traditional": "課本",
+            "simplified": "课本",
+            "pinyin": "kèběn"
+          },
+          {
+            "traditional": "學到",
+            "simplified": "学到",
+            "pinyin": "xué dào"
+          },
+          {
+            "traditional": "很多",
+            "pinyin": "hěn duō"
+          },
+          {
+            "traditional": "知識",
+            "simplified": "知识",
+            "pinyin": "zhīshì"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我們",
+            "simplified": "我们",
+            "pinyin": "wǒmen"
+          },
+          {
+            "traditional": "從",
+            "simplified": "从",
+            "pinyin": "cóng"
+          },
+          {
+            "traditional": "課本",
+            "simplified": "课本",
+            "pinyin": "kèběn"
+          },
+          {
+            "traditional": "中",
+            "pinyin": "zhōng"
+          },
+          {
+            "traditional": "學到",
+            "simplified": "学到",
+            "pinyin": "xué dào"
+          },
+          {
+            "traditional": "很多",
+            "pinyin": "hěn duō"
+          },
+          {
+            "traditional": "知識",
+            "simplified": "知识",
+            "pinyin": "zhīshì"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 2,
+        "rightAt": 3,
+        "hint": "“Inside” comes right after the thing you learn from.",
+        "result": {
+          "traditional": "我們從課本中學到很多知識。",
+          "simplified": "我们从课本中学到很多知识。",
+          "pinyin": "Wǒmen cóng kèběn zhōng xué dào hěn duō zhīshì.",
+          "english": "We gain a lot of knowledge from textbooks."
+        },
+        "successNote": "從 + source + 中: 從課本中, from textbooks."
+      },
+      {
+        "id": "b2l11g7-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-11-2-1.mp3",
+            "start": 113.4,
+            "end": 115.77
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "從"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "服務"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "中"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "得到的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "經驗"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "從",
+            "simplified": "从",
+            "pinyin": "cóng"
+          },
+          {
+            "traditional": "服務",
+            "simplified": "服务",
+            "pinyin": "fúwù"
+          },
+          {
+            "traditional": "中",
+            "pinyin": "zhōng"
+          },
+          {
+            "traditional": "得到的",
+            "pinyin": "dédào de"
+          },
+          {
+            "traditional": "經驗",
+            "simplified": "经验",
+            "pinyin": "jīngyàn"
+          },
+          {
+            "traditional": "學到的",
+            "simplified": "学到的",
+            "pinyin": "xuédàode"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "學到的"
+            ],
+            "mark": [
+              "學到的"
+            ],
+            "note": "You hear dédào de, “gained”. 學到的 (xué dào de) is “learned”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "從服務中得到的經驗。",
+          "simplified": "从服务中得到的经验。",
+          "pinyin": "Cóng fúwù zhōng dédào de jīngyàn.",
+          "english": "The experience gained from service",
+          "audio": {
+            "voice": "book",
+            "file": "B2-11-2-1.mp3",
+            "start": 113.4,
+            "end": 115.77
+          }
+        },
+        "free": true
+      }
+    ]
+  }
+}

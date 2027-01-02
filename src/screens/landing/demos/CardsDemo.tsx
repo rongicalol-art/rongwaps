@@ -3,6 +3,7 @@ import { ActionButton } from '../../../lib/widgets';
 import { TonePinyin, TONE_TEXT_CLASS } from '../../../features/flashcards';
 import { alignWordSyllables } from '../../../utils/pinyin/pinyinTones';
 import { cn } from '../../../utils/cn';
+import { say } from '../../../utils/interfaceText';
 import { SAMPLE_WORDS } from '../sampleWords';
 import { playWord, shuffle } from './demoUtils';
 
@@ -65,13 +66,13 @@ export function CardsDemo() {
         {flipped ? (
           <div className="grid grid-cols-3 gap-2">
             <ActionButton variant="secondary" size="md" onClick={next} edgeColor="var(--color-feedback-danger)" frontClassName="text-feedback-danger-text">
-              Again
+              {say('Again', 'card')}
             </ActionButton>
             <ActionButton variant="secondary" size="md" onClick={next} edgeColor="var(--color-feedback-warning-edge)" frontClassName="text-feedback-warning-text">
               Hard
             </ActionButton>
             <ActionButton variant="secondary" size="md" onClick={next} edgeColor="var(--color-feedback-success)" frontClassName="text-feedback-success-text">
-              Got it
+              {say('Got it', 'card')}
             </ActionButton>
           </div>
         ) : (

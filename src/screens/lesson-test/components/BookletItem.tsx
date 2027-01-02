@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ActionButton, AppIcon, SpeakerIcon } from '../../../lib/widgets';
+import { ActionButton, AppIcon, SpeakerIcon, Reading } from '../../../lib/widgets';
 import type { ClozeItem, LessonTestItem, LessonTestQuestion, ParagraphBankItem, TestChoice, TestText } from '../../../types/lessonTest';
 import type { PlannedItem } from '../../../utils/lesson/lessonTestPlan';
 import { cn } from '../../../utils/cn';
@@ -57,7 +57,7 @@ function Said({ value, view, className }: { value: Shown; view: BookletView; cla
       <span className={cn('text-pretty font-chinese text-ui-ink-strong', view.pinyin ? 'leading-[1.8]' : 'leading-snug', className)}>
         <PinyinText text={zhOf(value, view.script)} pinyin={value.pinyin} show={view.pinyin} />
       </span>
-      {view.english && value.english && <span className="text-[15px] font-bold leading-snug text-ui-muted">{value.english}</span>}
+      {view.english && value.english && <span translate="no" lang="en" className="text-[15px] font-bold leading-snug text-ui-muted">{value.english}</span>}
     </span>
   );
 }
@@ -103,7 +103,7 @@ function Line({ clip, value, badge, view, tone, number }: LineProps) {
           <PinyinText text={zh} pinyin={value.pinyin} show={view.pinyin} />
           {clip.audio && <LinePlay text={zh} speaking={speaking} tinted={Boolean(tone)} onPress={play} />}
         </span>
-        {view.english && value.english && <span className="text-[15px] font-bold leading-snug text-ui-muted">{value.english}</span>}
+        {view.english && value.english && <span translate="no" lang="en" className="text-[15px] font-bold leading-snug text-ui-muted">{value.english}</span>}
       </span>
       {number !== undefined && (
         <span className="grid h-6.5 min-w-6.5 shrink-0 place-items-center self-start rounded-xs bg-feedback-success px-1.5 text-[13px] font-black tabular-nums text-ui-on-solid">
@@ -148,7 +148,7 @@ function Choices({ question, order, picked, view }: { question: LessonTestQuesti
                 <PinyinText text={choiceText(choice, view.script)} pinyin={choice.pinyin} show={view.pinyin} />
               </span>
               {/* Beside short Chinese; under it once pinyin makes the lines tall. */}
-              {view.english && choice.english && <span className={cn('text-sm font-bold text-ui-muted', view.pinyin ? 'block leading-snug' : 'ml-2')}>{choice.english}</span>}
+              {view.english && choice.english && <span translate="no" lang="en" className={cn('text-sm font-bold text-ui-muted', view.pinyin ? 'block leading-snug' : 'ml-2')}>{choice.english}</span>}
             </span>
           </div>
         );
@@ -160,7 +160,7 @@ function Choices({ question, order, picked, view }: { question: LessonTestQuesti
 /** Words to pick from, in the order shown: the right one green, a wrong pick crossed out red. */
 function WordChips({ words, order, right, picked, view }: { words: TestChoice[]; order: number[]; right: number; picked: number | undefined; view: BookletView }) {
   return (
-    <span className="flex flex-wrap gap-1.5">
+    <span className="flex flex-wrap items-center gap-1.5">
       {order.map((index) => (
         <span
           key={index}
@@ -254,7 +254,7 @@ function FilledPassage({ item, answers, firstNumber, view }: { item: ClozeItem |
           );
         })}
       </p>
-      {!ruby && view.pinyin && <p className="mt-2 font-sans text-[15px] font-bold leading-snug text-ui-muted-strong">{item.passage.pinyin}</p>}
+      {!ruby && view.pinyin && <p className="mt-2 font-sans text-[15px] font-bold leading-snug text-ui-muted-strong"><Reading pinyin={item.passage.pinyin} /></p>}
     </div>
   );
 }
@@ -303,7 +303,7 @@ export function BookletItem({ item, planned, answers, firstNumber, view }: Bookl
   const orderOf = (question: LessonTestQuestion) => planned.orders[question.id] ?? (question.choices ?? []).map((_, index) => index);
   const numberOf = (question: LessonTestQuestion) => firstNumber + item.questions.indexOf(question);
   const rightOf = (question: LessonTestQuestion) => answers[question.id] === question.key;
-  const english = (value?: string) => (view.english && value ? <p className="text-[15px] font-bold leading-relaxed text-ui-muted">{value}</p> : null);
+  const english = (value?: string) => (view.english && value ? <p translate="no" lang="en" className="text-[15px] font-bold leading-relaxed text-ui-muted">{value}</p> : null);
   const lineClips = (lines: Array<{ audio?: TestChoice['audio'] }>) => lines.map((line, index) => ({ key: `${item.id}:${index}`, audio: line.audio }));
 
   // A question whose answers are only heard: its choices are lines to replay, with the letters the narrator read.
@@ -428,7 +428,7 @@ export function BookletItem({ item, planned, answers, firstNumber, view }: Bookl
           <QuestionHead question={question} number={numberOf(question)} right={rightOf(question)} view={view}>
             <span className="flex min-w-0 flex-col gap-0.5">
               <FilledGap question={question} picked={answers[question.id]} view={view} />
-              {view.english && question.answer?.english && <span className="text-[15px] font-bold leading-snug text-ui-muted">{question.answer.english}</span>}
+              {view.english && question.answer?.english && <span translate="no" lang="en" className="text-[15px] font-bold leading-snug text-ui-muted">{question.answer.english}</span>}
             </span>
           </QuestionHead>
           <Why text={question.why} />
@@ -452,7 +452,7 @@ export function BookletItem({ item, planned, answers, firstNumber, view }: Bookl
           {view.english && (
             <div className="flex flex-col gap-2">
               {[item.title?.english, ...item.text.english.split('\n')].filter(Boolean).map((paragraph, index) => (
-                <p key={index} className="text-[15px] font-bold leading-relaxed text-ui-muted">{paragraph}</p>
+                <p key={index} translate="no" lang="en" className="text-[15px] font-bold leading-relaxed text-ui-muted">{paragraph}</p>
               ))}
             </div>
           )}

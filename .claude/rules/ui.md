@@ -11,6 +11,12 @@ paths:
 
 How the look is built. The look itself (taste, motion, pictures) is `.claude/OWNER_PREFERENCES.md`: read it before design work. Token values: `docs/DESIGN_TOKENS.md`. Widget catalog: `docs/WIDGETS.md` (add a row when you add a shared widget).
 
+## Text
+- Write interface text in English, as plain JSX text or a literal prop. It is shown in Indonesian and Vietnamese by itself, once it is in both `src/data/interface/id.json` and `vi.json`; `npm test` lists what is missing. How to write a key, and when to use `say()` or `translate="no"`: `content/help/README.md`.
+- Build a sentence whole ("{count} words left" in one element), never from words glued together, because the other languages order them differently. Leave room: Indonesian and Vietnamese run about a third longer.
+
+- A reading is never printed as stored (`{card.pinyin}`): the learner may read zhuyin. Use `Reading` and its relatives (`docs/WIDGETS.md`); a test fails otherwise. Answers are compared in the stored pinyin.
+
 ## Components and tokens
 - Shared widgets first: `ActionButton`, `IconActionButton`, `SegmentedControl`, `KeyChip` (key hints), `AppIcon` (Phosphor only; `PlayfulNavIcon` for navigation and modes), `CountryFlag` (no flag emoji). One dominant primary action per surface.
 - Colour only through tokens (`ui-*`, `brand-*`, `feedback-*`; text on fills: `brand-on-primary`, `ui-on-solid`, `ui-on-inverse`), because literals don't follow dark mode. A test rejects hex, `text-white` and `bg-white`; Tailwind palette classes (`bg-amber-500`) slip past it, so watch for them. A new token is defined in both the light and dark blocks of `src/index.css` (`docs/DESIGN_TOKENS.md` §5a).
@@ -29,4 +35,5 @@ How the look is built. The look itself (taste, motion, pictures) is `.claude/OWN
 - Shell `main` is the single screen scroller; bounded overlays manage their own scrolling.
 - Top-level workspace headers use the canonical sticky fade (`StickyWorkspaceHeader`): `sticky top-0 z-40 bg-gradient-to-b from-ui-canvas from-85% to-transparent`, solid behind the title row and back button so scrolled text never shows through them, fading only along the bottom edge. They span edge to edge (`maxWidth="none"`), back/close far left, utilities far right, `px-4 sm:px-6 lg:px-10`; only content below is width-constrained.
 - Multi-tab dialogs and settings: segmented tabs in the header bar, stable height with internal scroll, so switching tabs doesn't shift the layout.
+- Room for the practice result bar is measured, never a fixed bottom padding: `BarRoom` and `useBarCover` (`src/features/practice`). A guessed padding covered the answers in a phone browser with its toolbars showing.
 - A change to the shared practice header is checked across flashcards, quiz, listening and writing together.

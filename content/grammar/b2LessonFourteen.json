@@ -15,7 +15,7 @@
         "lessonTitleEnglish": "Fish on the Dish, Abundance Year after Year",
         "grammarNumber": 1,
         "titleTraditional": "想起來：想起來了／沒想起來／想得起來／想不起來",
-        "titleEnglish": "Now Remember / Can or Can’t Remember",
+        "titleEnglish": "Remembered / Didn’t Remember / Can or Can’t Remember",
         "learnerPromise": "Recall something you nearly forgot.",
         "printedPages": [
           316
@@ -742,7 +742,7 @@
             "text": {
               "traditional": "A：這個週末我們一起去 KTV 唱歌，怎麼樣？B：太好了！我從來沒去過 KTV，一定很好玩。",
               "simplified": "A：这个周末我们一起去 KTV 唱歌，怎么样？B：太好了！我从来没去过 KTV，一定很好玩。",
-              "pinyin": "A: Zhège zhōumò wǒmen yìqǐ qù KTV chànggē, zěnmeyàng? B: Tài hǎo le! Wǒ cónglái méi qù guo KTV, yídìng hěn hǎowán.",
+              "pinyin": "A: Zhège zhōumò wǒmen yìqǐ qù KTV chànggē, zěnmeyàng? B: Tài hǎo le! Wǒ cónglái méi qù guò KTV, yídìng hěn hǎowán.",
               "english": "A: How about going to KTV to sing together this weekend? B: Great! I’ve never been to KTV; it must be fun.",
               "words": [
                 {
@@ -847,7 +847,7 @@
                   "id": "b2l14-g02-ex1-w14",
                   "traditional": "過",
                   "simplified": "过",
-                  "pinyin": "guo",
+                  "pinyin": "guò",
                   "meaning": "",
                   "suffix": " "
                 },
@@ -1034,7 +1034,7 @@
             "text": {
               "traditional": "A：我從來沒去過阿里山，聽說那裡的日出很美，是真的嗎？B：阿里山的日出是很美，夜裡看星星也不錯喔！",
               "simplified": "A：我从来没去过阿里山，听说那里的日出很美，是真的吗？B：阿里山的日出是很美，夜里看星星也不错喔！",
-              "pinyin": "A: Wǒ cónglái méi qù guo Ālǐ Shān, tīngshuō nàlǐ de rìchū hěn měi, shì zhēnde ma? B: Ālǐ Shān de rìchū shì hěn měi, yèlǐ kàn xīngxīng yě búcuò o!",
+              "pinyin": "A: Wǒ cónglái méi qù guò Ālǐ Shān, tīngshuō nàlǐ de rìchū hěn měi, shì zhēnde ma? B: Ālǐ Shān de rìchū shì hěn měi, yèlǐ kàn xīngxīng yě búcuò o!",
               "english": "A: I’ve never been to Alishan. I heard the sunrise there is beautiful. Is that true? B: The sunrise at Alishan is beautiful, and stargazing at night is nice too!",
               "words": [
                 {
@@ -1070,7 +1070,7 @@
                   "id": "b2l14-g02-ex3-w5",
                   "traditional": "過",
                   "simplified": "过",
-                  "pinyin": "guo",
+                  "pinyin": "guò",
                   "meaning": ""
                 },
                 {
@@ -1634,7 +1634,7 @@
           "speaker": "可欣",
           "text": {
             "traditional": "對，就是中國新年，也叫春節。義大利人不過年嗎？",
-            "simplified": "对，就是中国新年，也叫春节。义大利人不过年吗？",
+            "simplified": "对，就是中国新年，也叫春节。意大利人不过年吗？",
             "pinyin": "Duì, jiùshì Zhōngguó xīnnián, yě jiào Chūnjié. Yìdàlì rén búguò nián ma?",
             "english": "Yes, it is exactly the Chinese New Year, also called the Spring Festival. Don’t the Italians celebrate the New Year?"
           }
@@ -1665,7 +1665,7 @@
           "text": {
             "traditional": "從來沒聽過……妳們給我介紹一下吧！",
             "simplified": "从来没听过……你们给我介绍一下吧！",
-            "pinyin": "Cónglái méi tīng guo… nǐ men gěi wǒ jièshào yíxià ba!",
+            "pinyin": "Cónglái méi tīng guò… nǐ men gěi wǒ jièshào yíxià ba!",
             "english": "I’ve never heard about it... Please give me a short introduction!"
           }
         },
@@ -1675,7 +1675,7 @@
           "text": {
             "traditional": "春節的前一天是「除夕」，除夕前幾天，得把房子打掃乾淨……",
             "simplified": "春节的前一天是「除夕」，除夕前几天，得把房子打扫干净……",
-            "pinyin": "Chūnjié de qián yì tiān shì “Chúxī”, chúxī qián jǐ tiān, děi bǎ fángzi dǎsǎo gānjìng…",
+            "pinyin": "Chūnjié de qián yì tiān shì “Chúxì”, chúxì qián jǐ tiān, děi bǎ fángzi dǎsǎo gānjìng…",
             "english": "The day before the Spring Festival is Chinese New Year’s Eve. A few days before the Chinese New Year’s Eve, we need to clean up the house…"
           }
         },
@@ -1685,7 +1685,7 @@
           "text": {
             "traditional": "（美心接著說）除夕那天下午，我們回到爺爺、奶奶家以後，要先拜拜；等拜完了祖先，家人就聚在一起吃「年夜飯」。",
             "simplified": "（美心接着说）除夕那天下午，我们回到爷爷、奶奶家以后，要先拜拜；等拜完了祖先，家人就聚在一起吃「年夜饭」。",
-            "pinyin": "(Měixīn jiēzhe shuō) Chúxī nà tiān xiàwǔ, wǒmen huí dào yéye, nǎinai jiā yǐhòu, yào xiān bàibài; děng bài wán le zǔxiān, jiārén jiù jù zài yìqǐ chī “niányèfàn”.",
+            "pinyin": "(Měixīn jiēzhe shuō) Chúxì nà tiān xiàwǔ, wǒmen huí dào yéye, nǎinai jiā yǐhòu, yào xiān bàibài; děng bài wán le zǔxiān, jiārén jiù jù zài yìqǐ chī “niányèfàn”.",
             "english": "(Continues to speak.) On the afternoon of Chinese New Year’s Eve, after we return to grandpa and grandma’s house, we worship together first. After worshiping the ancestors, the whole family gathers to eat “family reunion dinner” together."
           }
         },
@@ -1765,7 +1765,7 @@
           "text": {
             "traditional": "還要準備「平平安安」的蘋果跟「大吉大利」的橘子。",
             "simplified": "还要准备「平平安安」的苹果跟「大吉大利」的橘子。",
-            "pinyin": "Háiyào zhǔnbèi “píngpíng ān'ān” de píngguǒ gēn “dàjídàlì” de júzi.",
+            "pinyin": "Háiyào zhǔnbèi “píngpíng'ān'ān” de píngguǒ gēn “dàjídàlì” de júzi.",
             "english": "Also, we still have apples symbolizing peace, and tangerines symbolizing great fortune and great favor."
           }
         },
@@ -1785,7 +1785,7 @@
           "text": {
             "traditional": "如果你跟我去爺爺奶奶家過年，今年的除夕就更加熱鬧了！",
             "simplified": "如果你跟我去爷爷奶奶家过年，今年的除夕就更加热闹了！",
-            "pinyin": "Rúguǒ nǐ gēn wǒ qù yéye nǎinai jiā guònián, jīnnián de chúxī jiù gèngjiā rènao le!",
+            "pinyin": "Rúguǒ nǐ gēn wǒ qù yéye nǎinai jiā guònián, jīnnián de chúxì jiù gèngjiā rènao le!",
             "english": "If you go to my grandparents’ house with me, this Chinese New Year’s Eve will be even more lively!"
           }
         },
@@ -1805,7 +1805,7 @@
           "text": {
             "traditional": "我媽媽說，她訂不到機票，寒假不能來看我了。",
             "simplified": "我妈妈说，她订不到机票，寒假不能来看我了。",
-            "pinyin": "Wǒ māma shuō, tā dìng búdào jīpiào, hánjià bùnéng lái kàn wǒ le.",
+            "pinyin": "Wǒ māma shuō, tā dìng bú dào jīpiào, hánjià bùnéng lái kàn wǒ le.",
             "english": "My mom said that she couldn’t book the ticket so that she couldn’t come to see me during winter vacation."
           }
         },
@@ -1814,8 +1814,8 @@
           "speaker": "可欣",
           "text": {
             "traditional": "沒關係，等過完年，我帶你去找我舅舅、舅媽，他們很親切，而且舅媽會做義大利麵，你可以吃吃看。",
-            "simplified": "没关系，等过完年，我带你去找我舅舅、舅妈，他们很亲切，而且舅妈会做义大利面，你可以吃吃看。",
-            "pinyin": "Méiguānxi, děng guò wán nián, wǒ dài nǐ qù zhǎo wǒ jiùjiu, jiùmā, tāmen hěn qīnqiè, érqiě jiùmā huì zuò Yìdàlì miàn, nǐ kěyǐ chīchi kàn.",
+            "simplified": "没关系，等过完年，我带你去找我舅舅、舅妈，他们很亲切，而且舅妈会做意大利面，你可以吃吃看。",
+            "pinyin": "Méiguānxi, děng guò wán nián, wǒ dài nǐ qù zhǎo wǒ jiùjiu, jiùmā, tāmen hěn qīnqiè, érqiě jiùmā huì zuò Yìdàlì miàn, nǐ kěyǐ chīchikàn.",
             "english": "It’s ok. After the Chinese New Year, I’ll take you to visit my uncle and aunt. They are very kind to people. Besides, my aunt can make pasta. You can try it."
           }
         },
@@ -2523,7 +2523,7 @@
             "text": {
               "traditional": "媽媽讓孩子把臥室打掃好了以後，才能玩遊戲。",
               "simplified": "妈妈让孩子把卧室打扫好了以后，才能玩游戏。",
-              "pinyin": "Māma ràng háizi bǎ wòshì dǎsǎo hǎo le yǐhòu, cáinéng wán yóuxì.",
+              "pinyin": "Māma ràng háizi bǎ wòshì dǎsǎo hǎo le yǐhòu, cái néng wán yóuxì.",
               "english": "Mom had the child finish cleaning the bedroom first; only then could the child play games.",
               "words": [
                 {
@@ -2585,20 +2585,27 @@
                 },
                 {
                   "id": "b2l14-g05-ex4-w9",
-                  "traditional": "才能",
-                  "simplified": "才能",
-                  "pinyin": "cáinéng",
+                  "traditional": "才",
+                  "simplified": "才",
+                  "pinyin": "cái",
                   "meaning": ""
                 },
                 {
                   "id": "b2l14-g05-ex4-w10",
+                  "traditional": "能",
+                  "simplified": "能",
+                  "pinyin": "néng",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l14-g05-ex4-w11",
                   "traditional": "玩",
                   "simplified": "玩",
                   "pinyin": "wán",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g05-ex4-w11",
+                  "id": "b2l14-g05-ex4-w12",
                   "traditional": "遊戲",
                   "simplified": "游戏",
                   "pinyin": "yóuxì",
@@ -3645,7 +3652,7 @@
             "text": {
               "traditional": "把錢存在銀行很安全，誰偷得走呢？",
               "simplified": "把钱存在银行很安全，谁偷得走呢？",
-              "pinyin": "Bǎ qián cúnzài yínháng hěn ānquán, shéi tōu de zǒu ne?",
+              "pinyin": "Bǎ qián cún zài yínháng hěn ānquán, shéi tōu de zǒu ne?",
               "english": "It’s safe to keep money in the bank. Who could steal it?",
               "words": [
                 {
@@ -3664,27 +3671,34 @@
                 },
                 {
                   "id": "b2l14-g07-ex4-w3",
-                  "traditional": "存在",
-                  "simplified": "存在",
-                  "pinyin": "cúnzài",
+                  "traditional": "存",
+                  "simplified": "存",
+                  "pinyin": "cún",
                   "meaning": ""
                 },
                 {
                   "id": "b2l14-g07-ex4-w4",
+                  "traditional": "在",
+                  "simplified": "在",
+                  "pinyin": "zài",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l14-g07-ex4-w5",
                   "traditional": "銀行",
                   "simplified": "银行",
                   "pinyin": "yínháng",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g07-ex4-w5",
+                  "id": "b2l14-g07-ex4-w6",
                   "traditional": "很",
                   "simplified": "很",
                   "pinyin": "hěn",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g07-ex4-w6",
+                  "id": "b2l14-g07-ex4-w7",
                   "traditional": "安全",
                   "simplified": "安全",
                   "pinyin": "ānquán",
@@ -3692,35 +3706,35 @@
                   "suffix": "，"
                 },
                 {
-                  "id": "b2l14-g07-ex4-w7",
+                  "id": "b2l14-g07-ex4-w8",
                   "traditional": "誰",
                   "simplified": "谁",
                   "pinyin": "shéi",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g07-ex4-w8",
+                  "id": "b2l14-g07-ex4-w9",
                   "traditional": "偷",
                   "simplified": "偷",
                   "pinyin": "tōu",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g07-ex4-w9",
+                  "id": "b2l14-g07-ex4-w10",
                   "traditional": "得",
                   "simplified": "得",
                   "pinyin": "de",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g07-ex4-w10",
+                  "id": "b2l14-g07-ex4-w11",
                   "traditional": "走",
                   "simplified": "走",
                   "pinyin": "zǒu",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g07-ex4-w11",
+                  "id": "b2l14-g07-ex4-w12",
                   "traditional": "呢",
                   "simplified": "呢",
                   "pinyin": "ne",
@@ -3892,7 +3906,7 @@
             "text": {
               "traditional": "要不是春假去了阿里山，我就看不到那麼美麗的日出了。",
               "simplified": "要不是春假去了阿里山，我就看不到那么美丽的日出了。",
-              "pinyin": "Yàobúshì chūnjià qù le Ālǐ Shān, wǒ jiù kàn búdào nàme měilì de rìchū le.",
+              "pinyin": "Yàobúshì chūnjià qù le Ālǐ Shān, wǒ jiù kàn bú dào nàme měilì de rìchū le.",
               "english": "If I hadn’t gone to Alishan during spring break, I wouldn’t have seen such a beautiful sunrise.",
               "words": [
                 {
@@ -3954,41 +3968,48 @@
                 },
                 {
                   "id": "b2l14-g08-ex1-w9",
-                  "traditional": "不到",
-                  "simplified": "不到",
-                  "pinyin": "búdào",
+                  "traditional": "不",
+                  "simplified": "不",
+                  "pinyin": "bú",
                   "meaning": ""
                 },
                 {
                   "id": "b2l14-g08-ex1-w10",
+                  "traditional": "到",
+                  "simplified": "到",
+                  "pinyin": "dào",
+                  "meaning": ""
+                },
+                {
+                  "id": "b2l14-g08-ex1-w11",
                   "traditional": "那麼",
                   "simplified": "那么",
                   "pinyin": "nàme",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g08-ex1-w11",
+                  "id": "b2l14-g08-ex1-w12",
                   "traditional": "美麗",
                   "simplified": "美丽",
                   "pinyin": "měilì",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g08-ex1-w12",
+                  "id": "b2l14-g08-ex1-w13",
                   "traditional": "的",
                   "simplified": "的",
                   "pinyin": "de",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g08-ex1-w13",
+                  "id": "b2l14-g08-ex1-w14",
                   "traditional": "日出",
                   "simplified": "日出",
                   "pinyin": "rìchū",
                   "meaning": ""
                 },
                 {
-                  "id": "b2l14-g08-ex1-w14",
+                  "id": "b2l14-g08-ex1-w15",
                   "traditional": "了",
                   "simplified": "了",
                   "pinyin": "le",
@@ -4116,7 +4137,7 @@
             "text": {
               "traditional": "要不是住過民宿，我就不知道有些民宿比飯店更舒服呢！",
               "simplified": "要不是住过民宿，我就不知道有些民宿比饭店更舒服呢！",
-              "pinyin": "Yàobúshì zhù guo mínsù, wǒ jiù bù zhīdào yǒuxiē mínsù bǐ fàndiàn gèng shūfu ne!",
+              "pinyin": "Yàobúshì zhù guò mínsù, wǒ jiù bù zhīdào yǒuxiē mínsù bǐ fàndiàn gèng shūfu ne!",
               "english": "If I hadn’t stayed at a homestay, I wouldn’t know that some homestays are more comfortable than hotels!",
               "words": [
                 {
@@ -4137,7 +4158,7 @@
                   "id": "b2l14-g08-ex3-w3",
                   "traditional": "過",
                   "simplified": "过",
-                  "pinyin": "guo",
+                  "pinyin": "guò",
                   "meaning": ""
                 },
                 {
@@ -4259,7 +4280,7 @@
           "text": {
             "traditional": "從前，有一隻住在海裡的怪獸，名字叫「年」。從一月到十二月，「年」都在睡覺，什麼東西都不吃。到了除夕，當天一黑，「年」就會出來找東西吃。雞、鴨、人等動物，「年」都吃，讓大家非常害怕，不能好好地過日子，只好帶著一些食物，趕快跑到山上去。",
             "simplified": "从前，有一只住在海里的怪兽，名字叫「年」。从一月到十二月，「年」都在睡觉，什么东西都不吃。到了除夕，当天一黑，「年」就会出来找东西吃。鸡、鸭、人等动物，「年」都吃，让大家非常害怕，不能好好地过日子，只好带着一些食物，赶快跑到山上去。",
-            "pinyin": "Cóngqián, yǒu yì zhī zhù zài hǎi lǐ de guàishòu, míngzi jiào “nián”. Cóng yī yuè dào shí'èr yuè, “nián” dōu zài shuìjiào, shénme dōngxi dōu bù chī. Dào le chúxī, dāngtiān yì hēi, “nián” jiù huì chūlái zhǎo dōngxi chī. Jī, yā, rén děng dòngwù, “nián” dōu chī, ràng dàjiā fēicháng hàipà, bùnéng hǎohǎo de guòrìzi, zhǐhǎo dài zhe yìxiē shíwù, gǎnkuài pǎo dào shān shàngqù.",
+            "pinyin": "Cóngqián, yǒu yì zhī zhù zài hǎi lǐ de guàishòu, míngzi jiào “nián”. Cóng yī yuè dào shí'èr yuè, “nián” dōu zài shuìjiào, shénme dōngxi dōu bù chī. Dào le chúxì, dāngtiān yì hēi, “nián” jiù huì chūlái zhǎo dōngxi chī. Jī, yā, rén děng dòngwù, “nián” dōu chī, ràng dàjiā fēicháng hàipà, bùnéng hǎohǎo de guòrìzi, zhǐhǎo dài zhe yìxiē shíwù, gǎnkuài pǎo dào shān shàngqù.",
             "english": "Once upon a time, there was a monster living in the sea. It was called “Nian”. Nian slept all the time from January to December without eating anything. On the Chinese New Year’s Eve, as soon as the sky went dark, Nian went out to search for food. Nian ate animals, such as chickens, ducks, people, and so on. This made everyone very frightened and unable to live a normal life. They had no choice but to take some food and rush to the mountains."
           }
         },
@@ -4269,7 +4290,7 @@
           "text": {
             "traditional": "有一年除夕，一個老太太和她先生不願意離開家。他們家很窮，只有一點米，什麼食物都沒有。而且老太太覺得他們家只有兩口人，年紀都大了，讓怪獸給吃了也無所謂。",
             "simplified": "有一年除夕，一个老太太和她先生不愿意离开家。他们家很穷，只有一点米，什么食物都没有。而且老太太觉得他们家只有两口人，年纪都大了，让怪兽给吃了也无所谓。",
-            "pinyin": "Yǒu yì nián chúxī, yíge lǎotàitai hé tā xiānshēng bú yuànyì líkāi jiā. Tāmen jiā hěn qióng, zhǐyǒu yìdiǎn mǐ, shénme shíwù dōu méiyǒu. Érqiě lǎotàitai juéde tāmen jiā zhǐyǒu liǎng kǒu rén, niánjì dōu dà le, ràng guàishòu gěi chī le yě wúsuǒwèi.",
+            "pinyin": "Yǒu yì nián chúxì, yíge lǎotàitai hé tā xiānshēng bú yuànyì líkāi jiā. Tāmen jiā hěn qióng, zhǐyǒu yìdiǎn mǐ, shénme shíwù dōu méiyǒu. Érqiě lǎotàitai juéde tāmen jiā zhǐyǒu liǎng kǒu rén, niánjì dōu dà le, ràng guàishòu gěi chī le yě wúsuǒwèi.",
             "english": "On one Chinese New Year’s Eve, an old lady and her husband didn’t want to leave their home. They were very poor. They had no food except for a little rice. Furthermore, the old lady thought there were only two people in the family, and both were in old age, so they did not care if they were eaten."
           }
         },
@@ -4309,7 +4330,7 @@
           "text": {
             "traditional": "從那個時候起，每年的除夕，大家都會在門口貼紅紙、燒竹子。這就是為什麼中國人在過年的時候，要貼春聯、放鞭炮了。",
             "simplified": "从那个时候起，每年的除夕，大家都会在门口贴红纸、烧竹子。这就是为什么中国人在过年的时候，要贴春联、放鞭炮了。",
-            "pinyin": "Cóng nà ge shíhòu qǐ, měi nián de chúxī, dàjiā dōu huì zài ménkǒu tiē hóng zhǐ, shāo zhúzi. Zhè jiù shì wèishénme Zhōngguó rén zài guònián de shíhòu, yào tiē chūnlián, fàng biānpào le.",
+            "pinyin": "Cóng nà ge shíhòu qǐ, měi nián de chúxì, dàjiā dōu huì zài ménkǒu tiē hóng zhǐ, shāo zhúzi. Zhè jiù shì wèishénme Zhōngguó rén zài guònián de shíhòu, yào tiē chūnlián, fàng biānpào le.",
             "english": "From then on, every Chinese New Year’s Eve, everyone pastes red paper on their door and burns bamboo. This is also the very reason why the Chinese paste spring couplets and set off firecrackers during the Chinese New Year."
           }
         }

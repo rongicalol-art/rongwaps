@@ -1,0 +1,2119 @@
+{
+  "B2L04-G01-P99": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "你的",
+          "pinyin": "nǐ de"
+        },
+        {
+          "traditional": "筆",
+          "simplified": "笔",
+          "pinyin": "bǐ"
+        },
+        {
+          "traditional": "在",
+          "pinyin": "zài"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "桌上",
+          "pinyin": "zhuō shàng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "你的",
+          "pinyin": "nǐ de"
+        },
+        {
+          "traditional": "筆",
+          "simplified": "笔",
+          "pinyin": "bǐ"
+        },
+        {
+          "traditional": "就",
+          "pinyin": "jiù"
+        },
+        {
+          "traditional": "在",
+          "pinyin": "zài"
+        },
+        {
+          "traditional": "桌上",
+          "pinyin": "zhuō shàng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 3,
+      "rightAt": 2,
+      "english": "Your pen is right there on the desk.",
+      "why": "“Right there” goes before 在: 就在桌上."
+    },
+    "items": [
+      {
+        "id": "b2l4g1-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "這",
+            "simplified": "这",
+            "pinyin": "zhè"
+          },
+          {
+            "traditional": "是",
+            "pinyin": "shì"
+          },
+          {
+            "traditional": "臭豆腐的",
+            "pinyin": "chòu dòufǔ de"
+          },
+          {
+            "traditional": "味道",
+            "pinyin": "wèidào"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "這",
+            "simplified": "这",
+            "pinyin": "zhè"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "是",
+            "pinyin": "shì"
+          },
+          {
+            "traditional": "臭豆腐的",
+            "pinyin": "chòu dòufǔ de"
+          },
+          {
+            "traditional": "味道",
+            "pinyin": "wèidào"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 0,
+        "rightAt": 1,
+        "hint": "“Exactly” stands between the subject and “is”.",
+        "result": {
+          "traditional": "這就是臭豆腐的味道。",
+          "simplified": "这就是臭豆腐的味道。",
+          "pinyin": "Zhè jiù shì chòu dòufǔ de wèidào.",
+          "english": "This is exactly what stinky tofu smells like.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-04-1-1.mp3",
+            "start": 177.87,
+            "end": 179.8
+          }
+        },
+        "successNote": "就 comes right before 是: 這就是, this is exactly it."
+      },
+      {
+        "id": "b2l4g1-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-04-1-1.mp3",
+            "start": 94.86,
+            "end": 96.61
+          },
+          "who": "可欣"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "夜市"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "就"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "在"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "前面"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "夜市",
+            "pinyin": "yèshì"
+          },
+          {
+            "traditional": "就",
+            "pinyin": "jiù"
+          },
+          {
+            "traditional": "在",
+            "pinyin": "zài"
+          },
+          {
+            "traditional": "前面",
+            "pinyin": "qiánmiàn"
+          },
+          {
+            "traditional": "才",
+            "pinyin": "cái"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "才"
+            ],
+            "mark": [
+              "才"
+            ],
+            "note": "You hear jiù, “right there”. 才 (cái) means late, slow, or only that much."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "夜市就在前面。",
+          "pinyin": "Yèshì jiù zài qiánmiàn.",
+          "english": "The night market is right ahead.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-04-1-1.mp3",
+            "start": 94.86,
+            "end": 96.61
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L04-G02-P100": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bú"
+        },
+        {
+          "traditional": "找",
+          "pinyin": "zhǎo"
+        },
+        {
+          "traditional": "到",
+          "pinyin": "dào"
+        },
+        {
+          "traditional": "我的",
+          "pinyin": "wǒ de"
+        },
+        {
+          "traditional": "錢包",
+          "simplified": "钱包",
+          "pinyin": "qiánbāo"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "找",
+          "pinyin": "zhǎo"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bú"
+        },
+        {
+          "traditional": "到",
+          "pinyin": "dào"
+        },
+        {
+          "traditional": "我的",
+          "pinyin": "wǒ de"
+        },
+        {
+          "traditional": "錢包",
+          "simplified": "钱包",
+          "pinyin": "qiánbāo"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 1,
+      "rightAt": 2,
+      "english": "I can't find my wallet.",
+      "why": "“Can't” goes inside: put 不 between the verb and 到."
+    },
+    "items": [
+      {
+        "id": "b2l4g2-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "已經",
+            "simplified": "已经",
+            "pinyin": "yǐjīng"
+          },
+          {
+            "traditional": "找",
+            "pinyin": "zhǎo"
+          },
+          {
+            "traditional": "鑰匙",
+            "simplified": "钥匙",
+            "pinyin": "yàoshi"
+          },
+          {
+            "traditional": "到",
+            "pinyin": "dào"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "已經",
+            "simplified": "已经",
+            "pinyin": "yǐjīng"
+          },
+          {
+            "traditional": "找",
+            "pinyin": "zhǎo"
+          },
+          {
+            "traditional": "到",
+            "pinyin": "dào"
+          },
+          {
+            "traditional": "鑰匙",
+            "simplified": "钥匙",
+            "pinyin": "yàoshi"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 4,
+        "rightAt": 3,
+        "hint": "The result stays with its verb.",
+        "result": {
+          "traditional": "我已經找到鑰匙了。",
+          "simplified": "我已经找到钥匙了。",
+          "pinyin": "Wǒ yǐjīng zhǎo dào yàoshi le.",
+          "english": "I've already found the keys."
+        },
+        "successNote": "到 stays with its verb: 找 is look for, 找到 is find."
+      },
+      {
+        "id": "b2l4g2-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-04-2-1.mp3",
+            "start": 91.11,
+            "end": 93.24
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "也"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "買得到"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "流行的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "衣服"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "也",
+            "pinyin": "yě"
+          },
+          {
+            "traditional": "買得到",
+            "simplified": "买得到",
+            "pinyin": "mǎi de dào"
+          },
+          {
+            "traditional": "流行的",
+            "pinyin": "liúxíng de"
+          },
+          {
+            "traditional": "衣服",
+            "pinyin": "yīfu"
+          },
+          {
+            "traditional": "買不到",
+            "simplified": "买不到",
+            "pinyin": "mǎibúdào"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "買不到"
+            ],
+            "mark": [
+              "買不到"
+            ],
+            "note": "You hear mǎi de dào, “can buy”. 買不到 is “can't buy”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "也買得到流行的衣服。",
+          "simplified": "也买得到流行的衣服。",
+          "pinyin": "Yě mǎi de dào liúxíng de yīfu.",
+          "english": "You can buy trendy clothes too.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-04-2-1.mp3",
+            "start": 91.11,
+            "end": 93.24
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L04-G03-P101": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "老師",
+          "simplified": "老师",
+          "pinyin": "lǎoshī"
+        },
+        {
+          "traditional": "說的",
+          "simplified": "说的",
+          "pinyin": "shuō de"
+        },
+        {
+          "traditional": "話",
+          "simplified": "话",
+          "pinyin": "huà"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bù"
+        },
+        {
+          "traditional": "聽懂",
+          "simplified": "听懂",
+          "pinyin": "tīng dǒng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "老師",
+          "simplified": "老师",
+          "pinyin": "lǎoshī"
+        },
+        {
+          "traditional": "說的",
+          "simplified": "说的",
+          "pinyin": "shuō de"
+        },
+        {
+          "traditional": "話",
+          "simplified": "话",
+          "pinyin": "huà"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "沒",
+          "simplified": "没",
+          "pinyin": "méi"
+        },
+        {
+          "traditional": "聽懂",
+          "simplified": "听懂",
+          "pinyin": "tīng dǒng"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 5,
+      "rightAt": 5,
+      "english": "I didn't understand what the teacher said.",
+      "why": "You listened but didn't understand: say 沒聽懂, with 沒."
+    },
+    "items": [
+      {
+        "id": "b2l4g3-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "看",
+            "pinyin": "kàn"
+          },
+          {
+            "traditional": "懂",
+            "pinyin": "dǒng"
+          },
+          {
+            "traditional": "中文",
+            "pinyin": "Zhōngwén"
+          },
+          {
+            "traditional": "菜單",
+            "simplified": "菜单",
+            "pinyin": "càidān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "看",
+            "pinyin": "kàn"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "懂",
+            "pinyin": "dǒng"
+          },
+          {
+            "traditional": "中文",
+            "pinyin": "Zhōngwén"
+          },
+          {
+            "traditional": "菜單",
+            "simplified": "菜单",
+            "pinyin": "càidān"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 1,
+        "rightAt": 2,
+        "hint": "“Can't” goes between the verb and “understand”.",
+        "result": {
+          "traditional": "我看不懂中文菜單。",
+          "simplified": "我看不懂中文菜单。",
+          "pinyin": "Wǒ kàn bù dǒng Zhōngwén càidān.",
+          "english": "I can't read Chinese menus."
+        },
+        "successNote": "看不懂: you look, but you are not able to understand."
+      },
+      {
+        "id": "b2l4g3-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-04-1-1.mp3",
+            "start": 121.25,
+            "end": 124.12
+          },
+          "who": "可欣"
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "就是"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "希望"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "外國遊客"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "也"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "看得懂"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "就是",
+            "pinyin": "jiùshì"
+          },
+          {
+            "traditional": "希望",
+            "pinyin": "xīwàng"
+          },
+          {
+            "traditional": "外國遊客",
+            "simplified": "外国游客",
+            "pinyin": "wàiguó yóukè"
+          },
+          {
+            "traditional": "也",
+            "pinyin": "yě"
+          },
+          {
+            "traditional": "看得懂",
+            "pinyin": "kàn de dǒng"
+          },
+          {
+            "traditional": "看得到",
+            "pinyin": "kàndedào"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "看得到"
+            ],
+            "mark": [
+              "看得到"
+            ],
+            "note": "You hear kàn de dǒng, “can read and understand”. 看得到 is “can see”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "就是希望外國遊客也看得懂。",
+          "simplified": "就是希望外国游客也看得懂。",
+          "pinyin": "Jiùshì xīwàng wàiguó yóukè yě kàn de dǒng.",
+          "english": "That's because they hope foreign tourists can read it too.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-04-1-1.mp3",
+            "start": 121.25,
+            "end": 124.12
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L04-G04-P108": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "traditional": "累",
+          "pinyin": "lèi"
+        },
+        {
+          "traditional": "得",
+          "pinyin": "de"
+        },
+        {
+          "traditional": "不得了",
+          "pinyin": "bùdéliǎo"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "他",
+          "pinyin": "tā"
+        },
+        {
+          "traditional": "累",
+          "pinyin": "lèi"
+        },
+        {
+          "traditional": "得",
+          "pinyin": "de"
+        },
+        {
+          "traditional": "不得了",
+          "pinyin": "bùdéliǎo"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 1,
+      "english": "He is extremely tired.",
+      "why": "得不得了 already means “extremely”, so leave out 很."
+    },
+    "items": [
+      {
+        "id": "b2l4g4-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "媽媽",
+            "simplified": "妈妈",
+            "pinyin": "māma"
+          },
+          {
+            "traditional": "做的",
+            "pinyin": "zuò de"
+          },
+          {
+            "traditional": "菜",
+            "pinyin": "cài"
+          },
+          {
+            "traditional": "極了",
+            "simplified": "极了",
+            "pinyin": "jíle"
+          },
+          {
+            "traditional": "好吃",
+            "pinyin": "hǎochī"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "媽媽",
+            "simplified": "妈妈",
+            "pinyin": "māma"
+          },
+          {
+            "traditional": "做的",
+            "pinyin": "zuò de"
+          },
+          {
+            "traditional": "菜",
+            "pinyin": "cài"
+          },
+          {
+            "traditional": "好吃",
+            "pinyin": "hǎochī"
+          },
+          {
+            "traditional": "極了",
+            "simplified": "极了",
+            "pinyin": "jíle"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 3,
+        "rightAt": 4,
+        "hint": "This “extremely” comes after the word it makes stronger.",
+        "result": {
+          "traditional": "媽媽做的菜好吃極了。",
+          "simplified": "妈妈做的菜好吃极了。",
+          "pinyin": "Māma zuò de cài hǎochī jíle.",
+          "english": "The food Mom makes is extremely delicious."
+        },
+        "successNote": "極了 follows the state word: 好吃極了, extremely delicious."
+      },
+      {
+        "id": "b2l4g4-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-04-2-2.mp3",
+            "start": 58.6,
+            "end": 62.16
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "台灣的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "夏天"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "熱"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "得"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "不得了"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "！"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "台灣的",
+            "simplified": "台湾的",
+            "pinyin": "Táiwān de"
+          },
+          {
+            "traditional": "夏天",
+            "pinyin": "xiàtiān"
+          },
+          {
+            "traditional": "熱",
+            "simplified": "热",
+            "pinyin": "rè"
+          },
+          {
+            "traditional": "得",
+            "pinyin": "de"
+          },
+          {
+            "traditional": "不得了",
+            "pinyin": "bùdéliǎo"
+          },
+          {
+            "traditional": "極了",
+            "simplified": "极了",
+            "pinyin": "jíle"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "極了"
+            ],
+            "mark": [
+              "極了"
+            ],
+            "note": "You hear de bùdéliǎo. 極了 (jíle) also means “extremely”, but it never follows 得."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "台灣的夏天熱得不得了！",
+          "simplified": "台湾的夏天热得不得了！",
+          "pinyin": "Táiwān de xiàtiān rè de bùdéliǎo!",
+          "english": "Taiwan's summers are incredibly hot!",
+          "audio": {
+            "voice": "book",
+            "file": "B2-04-2-2.mp3",
+            "start": 58.6,
+            "end": 62.16
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L04-G05-P110": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "越來越",
+          "simplified": "越来越",
+          "pinyin": "yuèláiyuè"
+        },
+        {
+          "traditional": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "traditional": "喜歡",
+          "simplified": "喜欢",
+          "pinyin": "xǐhuān"
+        },
+        {
+          "traditional": "台灣",
+          "simplified": "台湾",
+          "pinyin": "Táiwān"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "越來越",
+          "simplified": "越来越",
+          "pinyin": "yuèláiyuè"
+        },
+        {
+          "traditional": "喜歡",
+          "simplified": "喜欢",
+          "pinyin": "xǐhuān"
+        },
+        {
+          "traditional": "台灣",
+          "simplified": "台湾",
+          "pinyin": "Táiwān"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "english": "I like Taiwan more and more.",
+      "why": "越來越 goes right before the word it makes stronger, with no 很."
+    },
+    "items": [
+      {
+        "id": "b2l4g5-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "越來越",
+            "simplified": "越来越",
+            "pinyin": "yuèláiyuè"
+          },
+          {
+            "traditional": "他的",
+            "pinyin": "tā de"
+          },
+          {
+            "traditional": "中文",
+            "pinyin": "Zhōngwén"
+          },
+          {
+            "traditional": "好",
+            "pinyin": "hǎo"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "他的",
+            "pinyin": "tā de"
+          },
+          {
+            "traditional": "中文",
+            "pinyin": "Zhōngwén"
+          },
+          {
+            "traditional": "越來越",
+            "simplified": "越来越",
+            "pinyin": "yuèláiyuè"
+          },
+          {
+            "traditional": "好",
+            "pinyin": "hǎo"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 0,
+        "rightAt": 2,
+        "hint": "“More and more” goes right before the state word.",
+        "result": {
+          "traditional": "他的中文越來越好了。",
+          "simplified": "他的中文越来越好了。",
+          "pinyin": "Tā de Zhōngwén yuèláiyuè hǎo le.",
+          "english": "His Chinese is getting better and better."
+        },
+        "successNote": "越來越 goes right before the state word: 越來越好, better and better."
+      },
+      {
+        "id": "b2l4g5-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-04-2-2.mp3",
+            "start": 85.54,
+            "end": 88.47
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "最近"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "天氣"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "越來越"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "熱"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "了"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "！"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "最近",
+            "pinyin": "zuìjìn"
+          },
+          {
+            "traditional": "天氣",
+            "simplified": "天气",
+            "pinyin": "tiānqì"
+          },
+          {
+            "traditional": "越來越",
+            "simplified": "越来越",
+            "pinyin": "yuè lái yuè"
+          },
+          {
+            "traditional": "熱",
+            "simplified": "热",
+            "pinyin": "rè"
+          },
+          {
+            "traditional": "了",
+            "pinyin": "le"
+          },
+          {
+            "traditional": "更",
+            "pinyin": "gèng"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "更"
+            ],
+            "mark": [
+              "更"
+            ],
+            "note": "You hear yuèláiyuè, “more and more”. 更 (gèng) is “even more”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "最近天氣越來越熱了！",
+          "simplified": "最近天气越来越热了！",
+          "pinyin": "Zuìjìn tiānqì yuè lái yuè rè le!",
+          "english": "The weather has been getting hotter and hotter recently!",
+          "audio": {
+            "voice": "book",
+            "file": "B2-04-2-2.mp3",
+            "start": 85.54,
+            "end": 88.47
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L04-G06-P111": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "那輛",
+          "simplified": "那辆",
+          "pinyin": "nà liàng"
+        },
+        {
+          "traditional": "車",
+          "simplified": "车",
+          "pinyin": "chē"
+        },
+        {
+          "traditional": "太貴",
+          "simplified": "太贵",
+          "pinyin": "tài guì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "買",
+          "simplified": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "traditional": "得",
+          "pinyin": "dé"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bù"
+        },
+        {
+          "traditional": "起",
+          "pinyin": "qǐ"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "那輛",
+          "simplified": "那辆",
+          "pinyin": "nà liàng"
+        },
+        {
+          "traditional": "車",
+          "simplified": "车",
+          "pinyin": "chē"
+        },
+        {
+          "traditional": "太貴",
+          "simplified": "太贵",
+          "pinyin": "tài guì"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "買",
+          "simplified": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "traditional": "不",
+          "pinyin": "bù"
+        },
+        {
+          "traditional": "起",
+          "pinyin": "qǐ"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 6,
+      "english": "That car is too expensive. I can't afford it.",
+      "why": "Use 得 or 不, never both: 買得起 is can, 買不起 is can't."
+    },
+    "items": [
+      {
+        "id": "b2l4g6-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我們",
+            "simplified": "我们",
+            "pinyin": "wǒmen"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "住",
+            "pinyin": "zhù"
+          },
+          {
+            "traditional": "起",
+            "pinyin": "qǐ"
+          },
+          {
+            "traditional": "這麼貴的",
+            "simplified": "这么贵的",
+            "pinyin": "zhème guì de"
+          },
+          {
+            "traditional": "飯店",
+            "simplified": "饭店",
+            "pinyin": "fàndiàn"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我們",
+            "simplified": "我们",
+            "pinyin": "wǒmen"
+          },
+          {
+            "traditional": "住",
+            "pinyin": "zhù"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "起",
+            "pinyin": "qǐ"
+          },
+          {
+            "traditional": "這麼貴的",
+            "simplified": "这么贵的",
+            "pinyin": "zhème guì de"
+          },
+          {
+            "traditional": "飯店",
+            "simplified": "饭店",
+            "pinyin": "fàndiàn"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 1,
+        "rightAt": 2,
+        "hint": "“Can't” goes between the verb and “afford”.",
+        "result": {
+          "traditional": "我們住不起這麼貴的飯店。",
+          "simplified": "我们住不起这么贵的饭店。",
+          "pinyin": "Wǒmen zhù bù qǐ zhème guì de fàndiàn.",
+          "english": "We can't afford to stay at such an expensive hotel."
+        },
+        "successNote": "住不起: the stay costs more than you can pay."
+      },
+      {
+        "id": "b2l4g6-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-04-2-1.mp3",
+            "start": 59.63,
+            "end": 63.36
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "價錢"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "也"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "便宜"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "，"
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "誰都"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "吃得起"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "價錢",
+            "simplified": "价钱",
+            "pinyin": "jiàqián"
+          },
+          {
+            "traditional": "也",
+            "pinyin": "yě"
+          },
+          {
+            "traditional": "便宜",
+            "pinyin": "piányí"
+          },
+          {
+            "traditional": "誰都",
+            "simplified": "谁都",
+            "pinyin": "shéi dōu"
+          },
+          {
+            "traditional": "吃得起",
+            "pinyin": "chī de qǐ"
+          },
+          {
+            "traditional": "吃得飽",
+            "simplified": "吃得饱",
+            "pinyin": "chīdebǎo"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "吃得飽"
+            ],
+            "mark": [
+              "吃得飽"
+            ],
+            "note": "You hear chī de qǐ, “can afford to eat”. 吃得飽 is “can eat until full”."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "價錢也便宜，誰都吃得起。",
+          "simplified": "价钱也便宜，谁都吃得起。",
+          "pinyin": "Jiàqián yě piányí, shéi dōu chī de qǐ.",
+          "english": "The prices are low too, so anyone can afford to eat them.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-04-2-1.mp3",
+            "start": 59.63,
+            "end": 63.36
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L04-G07-P112": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "睡",
+          "pinyin": "shuì"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "飽",
+          "simplified": "饱",
+          "pinyin": "bǎo"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "心情",
+          "pinyin": "xīnqíng"
+        },
+        {
+          "traditional": "很好",
+          "pinyin": "hěn hǎo"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "睡",
+          "pinyin": "shuì"
+        },
+        {
+          "traditional": "飽",
+          "simplified": "饱",
+          "pinyin": "bǎo"
+        },
+        {
+          "traditional": "了",
+          "pinyin": "le"
+        },
+        {
+          "traditional": "，"
+        },
+        {
+          "traditional": "心情",
+          "pinyin": "xīnqíng"
+        },
+        {
+          "traditional": "很好",
+          "pinyin": "hěn hǎo"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 3,
+      "english": "I got enough sleep, and I'm in a good mood.",
+      "why": "飽 goes right after the verb, and 了 comes after both."
+    },
+    "items": [
+      {
+        "id": "b2l4g7-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "昨天晚上",
+            "pinyin": "zuótiān wǎnshàng"
+          },
+          {
+            "traditional": "不",
+            "pinyin": "bù"
+          },
+          {
+            "traditional": "睡飽",
+            "simplified": "睡饱",
+            "pinyin": "shuì bǎo"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "很",
+            "pinyin": "hěn"
+          },
+          {
+            "traditional": "累",
+            "pinyin": "lèi"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "我",
+            "pinyin": "wǒ"
+          },
+          {
+            "traditional": "昨天晚上",
+            "pinyin": "zuótiān wǎnshàng"
+          },
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "睡飽",
+            "simplified": "睡饱",
+            "pinyin": "shuì bǎo"
+          },
+          {
+            "traditional": "，"
+          },
+          {
+            "traditional": "今天",
+            "pinyin": "jīntiān"
+          },
+          {
+            "traditional": "很",
+            "pinyin": "hěn"
+          },
+          {
+            "traditional": "累",
+            "pinyin": "lèi"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 2,
+        "rightAt": 2,
+        "tiles": [
+          {
+            "traditional": "沒",
+            "simplified": "没",
+            "pinyin": "méi"
+          },
+          {
+            "traditional": "不要",
+            "pinyin": "búyào"
+          },
+          {
+            "traditional": "不會",
+            "simplified": "不会",
+            "pinyin": "búhuì"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "不要"
+            ],
+            "mark": [
+              "不要"
+            ],
+            "note": "不要 tells someone not to do it. This is about what happened last night."
+          },
+          {
+            "placed": [
+              "不會"
+            ],
+            "mark": [
+              "不會"
+            ],
+            "note": "不會 says it won't happen. Last night is already over."
+          }
+        ],
+        "hint": "Last night is over. Say that it didn't happen.",
+        "result": {
+          "traditional": "我昨天晚上沒睡飽，今天很累。",
+          "simplified": "我昨天晚上没睡饱，今天很累。",
+          "pinyin": "Wǒ zuótiān wǎnshàng méi shuì bǎo, jīntiān hěn lèi.",
+          "english": "I didn't get enough sleep last night, so I'm tired today."
+        },
+        "successNote": "沒睡飽: you slept, but you didn't get enough."
+      },
+      {
+        "id": "b2l4g7-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-04-2-2.mp3",
+            "start": 193.56,
+            "end": 198.45
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "你"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "只買了"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "一份雞排"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "，"
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "吃得飽"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "嗎"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "？"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "你",
+            "pinyin": "nǐ"
+          },
+          {
+            "traditional": "只買了",
+            "simplified": "只买了",
+            "pinyin": "zhǐ mǎi le"
+          },
+          {
+            "traditional": "一份雞排",
+            "simplified": "一份鸡排",
+            "pinyin": "yí fèn jīpái"
+          },
+          {
+            "traditional": "吃得飽",
+            "simplified": "吃得饱",
+            "pinyin": "chī de bǎo"
+          },
+          {
+            "traditional": "嗎",
+            "simplified": "吗",
+            "pinyin": "ma"
+          },
+          {
+            "traditional": "吃飽了",
+            "simplified": "吃饱了",
+            "pinyin": "chībǎole"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "吃飽了"
+            ],
+            "mark": [
+              "吃飽了"
+            ],
+            "note": "You hear chī de bǎo, “can get full”. 吃飽了 means you are full already."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "你只買了一份雞排，吃得飽嗎？",
+          "simplified": "你只买了一份鸡排，吃得饱吗？",
+          "pinyin": "Nǐ zhǐ mǎi le yí fèn jīpái, chī de bǎo ma?",
+          "english": "You only bought one chicken cutlet. Will that be enough to fill you up?",
+          "audio": {
+            "voice": "book",
+            "file": "B2-04-2-2.mp3",
+            "start": 193.56,
+            "end": 198.45
+          }
+        },
+        "free": true
+      }
+    ]
+  },
+  "B2L04-G08-P113": {
+    "mistake": {
+      "wrong": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "很有興趣",
+          "simplified": "很有兴趣",
+          "pinyin": "hěn yǒu xìngqù"
+        },
+        {
+          "traditional": "對歷史",
+          "simplified": "对历史",
+          "pinyin": "duì lìshǐ"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "right": [
+        {
+          "traditional": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "traditional": "對歷史",
+          "simplified": "对历史",
+          "pinyin": "duì lìshǐ"
+        },
+        {
+          "traditional": "很有興趣",
+          "simplified": "很有兴趣",
+          "pinyin": "hěn yǒu xìngqù"
+        },
+        {
+          "traditional": "。"
+        }
+      ],
+      "wrongAt": 2,
+      "rightAt": 1,
+      "english": "I'm very interested in history.",
+      "why": "Say 對 and the thing first, then 有興趣."
+    },
+    "items": [
+      {
+        "id": "b2l4g8-fix",
+        "source": "own",
+        "kind": "fix",
+        "wrong": [
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "在",
+            "pinyin": "zài"
+          },
+          {
+            "traditional": "台灣的",
+            "simplified": "台湾的",
+            "pinyin": "Táiwān de"
+          },
+          {
+            "traditional": "文化",
+            "pinyin": "wénhuà"
+          },
+          {
+            "traditional": "很",
+            "pinyin": "hěn"
+          },
+          {
+            "traditional": "有興趣",
+            "simplified": "有兴趣",
+            "pinyin": "yǒu xìngqù"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "right": [
+          {
+            "traditional": "他",
+            "pinyin": "tā"
+          },
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "台灣的",
+            "simplified": "台湾的",
+            "pinyin": "Táiwān de"
+          },
+          {
+            "traditional": "文化",
+            "pinyin": "wénhuà"
+          },
+          {
+            "traditional": "很",
+            "pinyin": "hěn"
+          },
+          {
+            "traditional": "有興趣",
+            "simplified": "有兴趣",
+            "pinyin": "yǒu xìngqù"
+          },
+          {
+            "traditional": "。"
+          }
+        ],
+        "wrongAt": 1,
+        "rightAt": 1,
+        "tiles": [
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "跟",
+            "pinyin": "gēn"
+          },
+          {
+            "traditional": "給",
+            "simplified": "给",
+            "pinyin": "gěi"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "跟"
+            ],
+            "mark": [
+              "跟"
+            ],
+            "note": "跟 is “with”, for doing something together. Interest goes toward a thing."
+          },
+          {
+            "placed": [
+              "給"
+            ],
+            "mark": [
+              "給"
+            ],
+            "note": "給 is for someone who gets something. The culture gets nothing here."
+          }
+        ],
+        "hint": "English says “interested in”, but Chinese uses another word here.",
+        "result": {
+          "traditional": "他對台灣的文化很有興趣。",
+          "simplified": "他对台湾的文化很有兴趣。",
+          "pinyin": "Tā duì Táiwān de wénhuà hěn yǒu xìngqù.",
+          "english": "He is very interested in Taiwanese culture."
+        },
+        "successNote": "對 points to the thing: 對文化有興趣, interested in the culture."
+      },
+      {
+        "id": "b2l4g8-listen",
+        "source": "own",
+        "kind": "slot-build",
+        "prompt": "Play it, then tap what you hear.",
+        "listen": {
+          "clip": {
+            "file": "B2-04-2-1.mp3",
+            "start": 117.39,
+            "end": 120.44
+          }
+        },
+        "lines": [
+          {
+            "segments": [
+              {
+                "type": "slot",
+                "id": "s1",
+                "answers": [
+                  "對"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s2",
+                "answers": [
+                  "龍山寺"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s3",
+                "answers": [
+                  "有興趣的"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s4",
+                "answers": [
+                  "外國"
+                ]
+              },
+              {
+                "type": "slot",
+                "id": "s5",
+                "answers": [
+                  "遊客"
+                ]
+              },
+              {
+                "type": "text",
+                "traditional": "。"
+              }
+            ]
+          }
+        ],
+        "tiles": [
+          {
+            "traditional": "對",
+            "simplified": "对",
+            "pinyin": "duì"
+          },
+          {
+            "traditional": "龍山寺",
+            "simplified": "龙山寺",
+            "pinyin": "Lóngshān Sì"
+          },
+          {
+            "traditional": "有興趣的",
+            "simplified": "有兴趣的",
+            "pinyin": "yǒu xìngqù de"
+          },
+          {
+            "traditional": "外國",
+            "simplified": "外国",
+            "pinyin": "wàiguó"
+          },
+          {
+            "traditional": "遊客",
+            "simplified": "游客",
+            "pinyin": "yóukè"
+          },
+          {
+            "traditional": "跟",
+            "pinyin": "gēn"
+          }
+        ],
+        "repairs": [
+          {
+            "placed": [
+              "跟"
+            ],
+            "mark": [
+              "跟"
+            ],
+            "note": "You hear duì. 跟 (gēn) is “with”, and it doesn't go with 有興趣."
+          }
+        ],
+        "fallbackRepair": "Listen again. The words go in the order you hear them.",
+        "result": {
+          "traditional": "對龍山寺有興趣的外國遊客。",
+          "simplified": "对龙山寺有兴趣的外国游客。",
+          "pinyin": "Duì Lóngshān Sì yǒu xìngqù de wàiguó yóukè.",
+          "english": "Foreign tourists who are interested in Longshan Temple.",
+          "audio": {
+            "voice": "book",
+            "file": "B2-04-2-1.mp3",
+            "start": 117.39,
+            "end": 120.44
+          }
+        },
+        "free": true
+      }
+    ]
+  }
+}

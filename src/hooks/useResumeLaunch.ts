@@ -3,15 +3,17 @@ import { useAppStore } from '../store/useAppStore';
 import type { PracticeContext } from '../store/slices/navigationSlice';
 import type { ActivityType } from '../types/models';
 import { getDeckIdentityKey, getSelectedLessonIds } from '../utils/lesson/lessonPartSelection';
-import { clearQuizSnapshot, getFlashcardResume, getQuizResume, stashQuizTypes, type ResumeState } from '../utils/srs/resumeState';
+import { clearQuizSnapshot, getFlashcardResume, getQuizResume, getSavedQuiz, quizSessionKey, stashQuizTypes, type ResumeState } from '../utils/srs/resumeState';
 
 export interface PendingResume {
   /** What the learner tapped; Continue opens the saved session's own screen instead when it differs. */
   activity: NonNullable<ActivityType>;
   resume: ResumeState;
   context?: PracticeContext;
-  /** Every saved place for this deck (cards and quiz): Start over clears them all. */
+  /** What starting over clears: only the session it restarts, so the deck's other modes keep their place. */
   clearKeys: string[];
+  /** The second button: begin this session again, or open the flashcards and leave the quiz saved. */
+  startOverLabel: string;
   /** The deck the saved session belongs to, so the dialog can read its size. */
   deck: { bookId: number; lessons: number[]; isReview: boolean; isLibrary: boolean };
 }
@@ -36,6 +38,8 @@ export function useResumeLaunch(open: (activity: ActivityType, context?: Practic
       isReview: state.isReviewMode || activity === 'flashcards-review',
       isLibrary: activity === 'flashcards-library' || state.activeTab === 'library',
     };
+    // The quiz picker asks Continue or New quiz itself, per quiz type. A daily review has one quiz only.
+    if (activity === 'quiz' && state.quizFormat === 'mixed' && !deck.isReview) return false;
     const sessionKey = getDeckIdentityKey({
       activeBookId: deck.bookId,
       selectedLessons: deck.lessons,
@@ -51,8 +55,12 @@ export function useResumeLaunch(open: (activity: ActivityType, context?: Practic
       ? (state.lastActivity === 'quiz' && quiz) || cards || quiz
       : quiz;
     if (!resume) return false;
-    const clearKeys = [...(cards?.keys ?? []), ...(quiz?.keys ?? [])];
-    setPending({ activity, resume, clearKeys, deck, context });
+    const opensCardsInstead = isFlashcards && resume.mode === 'quiz' && !deck.isReview;
+    // Restart quiz clears the quiz it asks about and the place it opens at, not the learner's quizzes of other types.
+    const restarted = () => [...(getSavedQuiz(sessionKey, resume.quizTypes ?? [], state)?.keys ?? []), quizSessionKey(sessionKey)];
+    const clearKeys = deck.isReview ? [...(cards?.keys ?? []), ...(quiz?.keys ?? [])] : opensCardsInstead ? [] : isFlashcards ? resume.keys : restarted();
+    const startOverLabel = !isFlashcards ? 'Restart quiz' : opensCardsInstead ? 'Flashcards' : 'Study again';
+    setPending({ activity, resume, clearKeys, startOverLabel, deck, context });
     return true;
   }, []);
 

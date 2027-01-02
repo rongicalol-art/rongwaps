@@ -27,6 +27,7 @@ const EXPECTED_PERSISTED_KEYS = [
   'learnedCards',
   'sessionProgressIndex',
   'sessionCardOrder',
+  'sessionAnswers',
   'deckExclusions',
   'progressResetSeen',
   'streakCelebratedDay',
@@ -50,6 +51,7 @@ const EXPECTED_PERSISTED_KEYS = [
   'completedPartIds',
   // Lesson progress (readings read, lessons marked done, study days, old-rule check per book, Start Here)
   'readReadingIds',
+  'readingStyle',
   'lessonDoneMarks',
   'studyDays',
   'legacyDoneBooks',
@@ -125,6 +127,7 @@ const ACCOUNT_SWITCH_RESET_KEYS = [
   'sessionProgress',
   'sessionProgressIndex',
   'sessionCardOrder',
+  'sessionAnswers',
   'deckExclusions',
   'streakCelebratedDay',
   'wordConfusions',

@@ -100,7 +100,8 @@ export function createUiSlice(set: SetState): UiState {
     swipeFeedback: null,
     setSwipeFeedback: (feedback) => set({ swipeFeedback: feedback }),
     feedbackToast: null,
-    showFeedbackToast: (text, type = 'neutral', durationMs = 1200) => {
+    // Long enough to read: a word or two is gone in a moment, a sentence stays.
+    showFeedbackToast: (text, type = 'neutral', durationMs = Math.max(1200, text.length * 70)) => {
       if (feedbackToastTimer) clearTimeout(feedbackToastTimer);
       set({ feedbackToast: { text, type } });
       feedbackToastTimer = setTimeout(() => {

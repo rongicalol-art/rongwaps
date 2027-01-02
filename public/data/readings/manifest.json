@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "version": "085ff91ed88883b4",
-  "generatedAt": "2026-11-26T15:08:24.900Z",
+  "version": "5c9b947acb958920",
+  "generatedAt": "2026-12-26T17:04:19.527Z",
   "totalCount": 112,
   "books": [
     {
       "bookId": 1,
       "count": 48,
       "path": "/data/readings/book-1.json",
-      "sha256": "6220588dab002a8697b44c382664b647db90aac2a3cbf1ad948c7401b884f8bc",
-      "bytes": 172650
+      "sha256": "d16e7dfc511799a98e3648de954d15666515f4a3dc8464b331e99d87e47865e0",
+      "bytes": 139001
     },
     {
       "bookId": 2,
       "count": 32,
       "path": "/data/readings/book-2.json",
-      "sha256": "238f5bd54c9bbe2614173db74f2531ac5e636038817873aac99673a315c033ae",
-      "bytes": 364207
+      "sha256": "10ed2af46a97b878e0d36a0bd6317b08be88e2e478b538d6b646aa53426ce469",
+      "bytes": 390258
     },
     {
       "bookId": 3,
       "count": 32,
       "path": "/data/readings/book-3.json",
-      "sha256": "085ff91ed88883b4acebe9dd0dbf47ff04f0a8540421366cf81264d1db186ac0",
-      "bytes": 404695
+      "sha256": "5c9b947acb958920858bb9da1ae6eaeaaafe1624ec0585db56627f015bdc8758",
+      "bytes": 345797
     }
   ]
 }

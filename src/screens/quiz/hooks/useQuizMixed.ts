@@ -22,11 +22,11 @@ interface RoundSnapshot extends SavedRoundStrength {
 /** The round's seed, frozen at its start so a reload resumes the same plan. */
 function readSnapshot(sessionKey: string): RoundSnapshot {
   try {
-    const saved = JSON.parse(window.sessionStorage.getItem(quizSnapshotKey(sessionKey)) ?? 'null') as RoundSnapshot | null;
+    const saved = JSON.parse(window.localStorage.getItem(quizSnapshotKey(sessionKey)) ?? 'null') as RoundSnapshot | null;
     if (saved?.nonce) return saved;
   } catch { /* storage unavailable: the plan just isn't resumable */ }
   const fresh: RoundSnapshot = { nonce: Math.random().toString(36).slice(2, 10) };
-  try { window.sessionStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify(fresh)); } catch { /* ignore */ }
+  try { window.localStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify(fresh)); } catch { /* ignore */ }
   return fresh;
 }
 
@@ -42,14 +42,14 @@ function strengthsFor(sessionKey: string, snapshot: RoundSnapshot, cards: readon
     { owner: currentUser?.id ?? null, ready, srsData, events: reviewEvents });
   if (!next) return strength;
   try {
-    window.sessionStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify({ ...snapshot, ...next }));
+    window.localStorage.setItem(quizSnapshotKey(sessionKey), JSON.stringify({ ...snapshot, ...next }));
   } catch { return undefined; }
   Object.assign(snapshot, next);
   return strength;
 }
 
 function clearSnapshot(sessionKey: string) {
-  try { window.sessionStorage.removeItem(quizSnapshotKey(sessionKey)); } catch { /* ignore */ }
+  try { window.localStorage.removeItem(quizSnapshotKey(sessionKey)); } catch { /* ignore */ }
 }
 
 /**
@@ -62,7 +62,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
 
   const [status, setStatus] = useState<BeatStatus>('idle');
   const { answerAudioPlaying, playWord, stopAnswerAudio } = useQuizAnswerAudio();
-  const [missedLabel, setMissedLabel] = useState('');
+  const [missedPairs, setMissedPairs] = useState<Flashcard[]>([]);
   const [followUp, setFollowUp] = useState<FollowUpState>('closed');
   const [inBeatDone, setInBeatDone] = useState(0);
   const [pass, setPass] = useState(0);
@@ -75,7 +75,7 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   const resetBeat = useCallback(() => {
     stopAnswerAudio();
     setStatus('idle');
-    setMissedLabel('');
+    setMissedPairs([]);
     setFollowUp('closed');
     setInBeatDone(0);
     matchRef.current = { done: new Set(), missed: [] };
@@ -109,10 +109,12 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
   // and picked types keep every format equally likely.
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the round key freezes the plan's inputs
   const strength = useMemo(() => seed || typesKey ? undefined : strengthsFor(sessionKey, snapshotRef.current!.value, activeCards), [planKey]);
+  // A review reopened later counts its passes from 0 again: every review pass shares one order, so the saved place still fits.
+  const round = seed ? pass : Number(isReviewPass);
   const planning = useQuizPlan(activeCards, {
-    seed: `${sessionKey}|${snapshotRef.current.value.nonce}|${pass}`,
+    seed: `${sessionKey}|${snapshotRef.current.value.nonce}|${round}`,
     reviewPass: isReviewPass, extraCards: review.extraCards?.length ? [...orderedCards, ...review.extraCards] : orderedCards, confusions: seed ? {} : useAppStore.getState().wordConfusions,
-    types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType, strength,
+    types, matchPairType: seed ? 'mixed' : planConfigRef.current.matchPairType, strength, shared: Boolean(seed),
   }, planKey, !completed);
   const { beats } = planning;
 
@@ -153,6 +155,31 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     }
   }, [beat, isReviewPass, playWord, session]);
 
+  /**
+   * Pairs of this question that already have their answer: after closing the app halfway through, they come back
+   * matched instead of being asked, and counted, again. A daily review with every word answered starts over instead.
+   */
+  const { sessionResults } = session;
+  const pairsDone = useMemo(() => (
+    beat && beat.cards.length > 1 && !(review.daily && activeCards.every((card) => card.id in sessionResults))
+      ? beat.cards.filter((card) => card.id in sessionResults)
+      : []
+  ), [activeCards, beat, review.daily, sessionResults]);
+
+  const finishMatch = useCallback(() => {
+    const { missed } = matchRef.current;
+    setMissedPairs(missed);
+    setStatus(missed.length === 0 ? 'correct' : 'wrong');
+  }, []);
+
+  useEffect(() => {
+    // Also after a deck change mid-question planned the round again: the pairs noted before belong to the old question.
+    if (!beat || completed || status !== 'idle' || pairsDone.every((card) => matchRef.current.done.has(card.id))) return;
+    matchRef.current = { done: new Set(pairsDone.map((card) => card.id)), missed: pairsDone.filter((card) => sessionResults[card.id] <= 2) };
+    setInBeatDone(pairsDone.length);
+    if (pairsDone.length === beat.cards.length) finishMatch();
+  }, [beat, completed, finishMatch, pairsDone, sessionResults, status]);
+
   /** A match pair resolved: the word is recorded now, the beat ends when every pair is matched. */
   const resolvePair = useCallback((card: Flashcard, firstTry: boolean) => {
     if (!beat) return;
@@ -160,15 +187,14 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     if (match.done.has(card.id)) return;
     match.done.add(card.id);
     // Each matched pair moves the bar; Continue's advance lands on the same count.
-    setInBeatDone(match.done.size);
+    const matched = beat.cards.filter(({ id }) => match.done.has(id)).length;
+    setInBeatDone(matched);
     // PairMatch plays the word when its left tile is selected. Replaying it here
     // interrupts the clip that is already playing when the right tile matches.
     if (!firstTry) match.missed.push(card);
     session.recordAnswer(card, firstTry ? 4 : 2);
-    if (match.done.size < beat.cards.length) return;
-    setMissedLabel(match.missed.map((c) => `${c.front} ${c.back}`).join('  ·  '));
-    setStatus(match.missed.length === 0 ? 'correct' : 'wrong');
-  }, [beat, session]);
+    if (matched === beat.cards.length) finishMatch();
+  }, [beat, finishMatch, session]);
 
   /** A wrong match pair: the two words were mixed up. */
   const resolveMismatch = useCallback((cardId: string, otherId: string) => {
@@ -215,7 +241,8 @@ export function useQuizMixed(cards: Flashcard[], sessionKey: string, types?: rea
     isReviewPass,
     status,
     answerAudioPlaying,
-    missedLabel,
+    missedPairs,
+    pairsDone,
     followUp,
     closeFollowUp: useCallback(() => setFollowUp('done'), []),
     resolveSingle,

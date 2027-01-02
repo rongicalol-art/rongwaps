@@ -60,3 +60,11 @@ test('character font defaults to kai and accepts the rounded (huninn) option', (
     'kai',
   );
 });
+
+test('readings are pinyin until the learner picks zhuyin, and the choice is kept', () => {
+  const { updatePreferences } = useAppStore.getState();
+  assert.equal(DEFAULT_PREFERENCES.readingStyle, 'pinyin');
+  updatePreferences({ readingStyle: 'zhuyin' });
+  assert.equal(selectPracticePreferences(useAppStore.getState()).readingStyle, 'zhuyin');
+  updatePreferences({ readingStyle: 'pinyin' });
+});

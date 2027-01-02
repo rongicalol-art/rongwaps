@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ContextualChineseText } from '../../../lib/widgets';
+import { ContextualChineseText, Reading } from '../../../lib/widgets';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
 import type { ReplyPickItem } from '../../../types/models';
 import { checkReplyPick, fillReplyOption, replyFills, replySlotCompletion } from '../../../utils/grammar/grammarPracticePicks';
@@ -10,12 +10,14 @@ import { PracticeBubble } from '../components/PracticeBubble';
 import { PracticePrompt } from '../components/PracticePrompt';
 import { SituationCard } from '../components/SituationCard';
 import { LEADING_CLOSING, textIn, type PracticeExerciseProps } from '../practiceTypes';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 /** The book's write-in blank (" ______ ") without the spaces around it, so a comma after it never wraps alone. */
 const tightBlanks = (text: string) => text.replace(/\s*(_{2,})\s*/g, '$1');
 
 /** Select a reply, then check it; the dialogue slot mirrors the current choice. */
 export function ReplyPickExercise({ item, script, status, retryKey, contextTokens, onOpenWord, showPinyin, shortcutsDisabled, trayHost, onReadyChange, checkRef, onResult }: PracticeExerciseProps<ReplyPickItem>) {
+  const zh = useChineseLang();
   const [selected, setSelected] = useState<number | null>(null);
   const locked = status !== 'idle';
   const ready = selected !== null && !locked;
@@ -65,10 +67,10 @@ export function ReplyPickExercise({ item, script, status, retryKey, contextToken
         <PracticeChoiceButton key={choice.traditional} index={index} disabled={locked} aria-pressed={selected === index}
           state={selected === index ? status === 'idle' ? 'selected' : status : 'idle'} onClick={() => choose(index)} className="w-full">
           <span className="flex flex-col items-start">
-            <span className="font-chinese font-semibold text-xl leading-snug">
+            <span lang={zh} className="font-chinese font-semibold text-xl leading-snug">
               {tightBlanks(textIn(choice, script)).split('～').map((part, at) => <span key={at}>{at > 0 && <span className="text-brand-primary-text">～</span>}{part}</span>)}
             </span>
-            {showPinyin && choice.pinyin && <span className="text-xs font-extrabold text-ui-muted-strong">{choice.pinyin}</span>}
+            {showPinyin && choice.pinyin && <span className="text-xs font-extrabold text-ui-muted-strong"><Reading pinyin={choice.pinyin} /></span>}
           </span>
         </PracticeChoiceButton>
       )), trayHost)}

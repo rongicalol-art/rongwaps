@@ -15,6 +15,9 @@ export interface GrammarFocusTextProps extends Omit<HTMLAttributes<HTMLSpanEleme
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const CJK_REGEX = /[\u3400-\u9FFF\uF900-\uFAFF]/;
+/** Chinese quoted in an explanation. A short quote stays on one line; a whole sentence may break. */
+const QUOTED_CHINESE = /(\p{Script=Han}[\p{Script=Han}，、…]*)/u;
+const SHORT_QUOTE = 10;
 
 export function GrammarFocusText({
   text,
@@ -37,15 +40,19 @@ export function GrammarFocusText({
 
   if (onOpenWord) {
     return (
-      <ContextualChineseText
-        text={text}
-        tokens={contextTokens}
-        focusTerms={terms}
-        characterPreference={characterPreference}
-        onOpenWord={onOpenWord}
-        className={className}
-        {...props}
-      />
+      <span className={className} {...props}>
+        {text.split(QUOTED_CHINESE).map((part, index) => (index % 2 === 0 ? part : (
+          <ContextualChineseText
+            key={index}
+            text={part}
+            tokens={contextTokens}
+            focusTerms={terms}
+            characterPreference={characterPreference}
+            onOpenWord={onOpenWord}
+            className={part.length <= SHORT_QUOTE ? 'whitespace-nowrap' : undefined}
+          />
+        )))}
+      </span>
     );
   }
   if (!focusSet || !parts) return <span className={className} {...props}>{text}</span>;

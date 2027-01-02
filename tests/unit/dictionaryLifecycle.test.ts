@@ -23,7 +23,9 @@ async function fixture() {
     define: { 'import.meta.url': JSON.stringify(import.meta.url) },
     plugins: [{ name: 'client-fixture', setup(plugin) {
       plugin.onResolve({ filter: /staticContentService$/ }, () => ({ path: 'content', namespace: 'fixture' }));
-      plugin.onLoad({ filter: /.*/, namespace: 'fixture' }, () => ({ contents: `export const fetchContent = (...args) => globalThis[${JSON.stringify(key)}].fetchContent(...args); export const fetchContentOrSavedCopy = fetchContent;` }));
+      plugin.onResolve({ filter: /helpLanguage$/ }, () => ({ path: 'language', namespace: 'fixture' }));
+      plugin.onLoad({ filter: /language/, namespace: 'fixture' }, () => ({ contents: "export const helpLanguage = 'id';" }));
+      plugin.onLoad({ filter: /content/, namespace: 'fixture' }, () => ({ contents: `export const fetchContent = (...args) => globalThis[${JSON.stringify(key)}].fetchContent(...args); export const fetchContentOrSavedCopy = fetchContent;` }));
     } }],
   });
   const hadWorker = 'Worker' in globals;
@@ -42,7 +44,7 @@ test('requests share one worker; the page fetches the packs it asks for, with th
     const examples = service.lookupExamplesApi('同學', 2);
     assert.equal(instances.length, 1);
     const [worker] = instances;
-    assert.deepEqual(worker.messages.map(({ kind }) => kind), ['search', 'examples']);
+    assert.deepEqual(worker.messages.map(({ kind, language }) => [kind, language]), [['search', 'id'], ['examples', 'id']], 'every job names the learner’s language');
     worker.emit({ load: 1, path: '/data/search/dictionary-search-index.json' });
     worker.emit({ load: 2, path: '/data/missing.json' });
     await flush(); await flush();

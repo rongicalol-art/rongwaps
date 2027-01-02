@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import type { Flashcard } from '../../../data/flashcards';
 import { SAMPLE_BOOKS } from '../../../data/books';
 import { PracticeChoiceButton, getPracticeChoiceState } from '../../../features/practice';
-import { ActionButton, SpeakerIcon } from '../../../lib/widgets';
+import { ActionButton, SpeakerIcon, useReadingsInText } from '../../../lib/widgets';
 import { useAudioPending } from '../../../hooks/useAudioPending';
 import { audioService } from '../../../services/audioService';
 import { useAppStore } from '../../../store/useAppStore';
@@ -18,6 +18,9 @@ export type PickPrompt = 'hanzi' | 'audio' | 'meaning';
 export type PickChoice = 'meaning' | 'hanzi';
 
 type Book = (typeof SAMPLE_BOOKS)[number];
+
+/** The prompt's card gives a short screen (a phone browser with its toolbars) its height back, so the answers and the result bar fit. */
+export const PROMPT_CARD_HEIGHT = 'h-[clamp(6.25rem,calc(100dvh-35.5rem),11rem)] sm:h-[clamp(8rem,calc(100dvh-33rem),13.75rem)] [@media(min-height:960px)]:md:h-65';
 
 /** Plays the word's audio; a tap is a user gesture, so it works in Safari. */
 export const PromptAudioButton: React.FC<{ card: Flashcard; className?: string }> = ({ card, className }) => {
@@ -44,14 +47,14 @@ const ListenPrompt: React.FC<{ card: Flashcard }> = ({ card }) => {
   const rate = useAppStore((state) => state.pronunciationRate);
   const speaker = useAudioPending();
   return (
-    <div className="flex justify-center py-4">
+    <div className="flex justify-center py-1 tall:py-4">
       <ActionButton
         aria-label="Play audio"
         data-quiz-launch-target
         size="lg"
         radius="feature"
         onClick={() => { speaker.claim(); void audioService.playCard(card, rate); }}
-        className="h-32 w-32 !p-0 md:h-36 md:w-36"
+        className="h-24 w-24 !p-0 tall:h-32 tall:w-32 tall:md:h-36 tall:md:w-36"
       >
         <SpeakerIcon status={speaker.status()} size={64} className="text-brand-on-primary" />
       </ActionButton>
@@ -94,6 +97,7 @@ export const PickOne: React.FC<PickOneProps> = ({
   const simpleDefinitions = useAppStore((state) => state.simpleDefinitions);
   const reduceMotion = useReducedMotion();
   const chineseLang = useChineseLang();
+  const readingsInText = useReadingsInText();
   const gridRef = useRef<HTMLDivElement>(null);
   const promptRef = useRef<HTMLDivElement>(null);
   const landing = useQuizShuffle(handoff, gridRef, promptRef);
@@ -122,7 +126,7 @@ export const PickOne: React.FC<PickOneProps> = ({
         <div
           ref={promptRef}
           data-quiz-card
-          className={cn(CARD_SURFACE_CLASS, 'relative flex h-44 w-full flex-col items-center justify-center sm:h-55 [@media(min-height:960px)]:md:h-65')}
+          className={cn(CARD_SURFACE_CLASS, PROMPT_CARD_HEIGHT, 'relative flex w-full flex-col items-center justify-center')}
         >
           {prompt === 'hanzi' && (
             <>
@@ -131,8 +135,8 @@ export const PickOne: React.FC<PickOneProps> = ({
             </>
           )}
           {prompt === 'meaning' && (
-            <span className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
-              {(simpleDefinitions && card.simple) ? card.simple : card.back}
+            <span translate="no" className="px-6 text-center text-2xl font-extrabold leading-snug text-ui-ink sm:text-3xl">
+              {readingsInText((simpleDefinitions && card.simple) ? card.simple : card.back)}
             </span>
           )}
         </div>
@@ -151,8 +155,8 @@ export const PickOne: React.FC<PickOneProps> = ({
               selectedClassName={`${activeBook.bg} ${activeBook.accentBorder} ${activeBook.accent}`}
               selectedEdgeColor={activeBook.accentHex}
             >
-              <span lang={choice === 'hanzi' ? chineseLang : undefined} className={choice === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
-                {choice === 'hanzi' ? option.front : ((simpleDefinitions && option.simple) ? option.simple : option.back)}
+              <span lang={choice === 'hanzi' ? chineseLang : undefined} translate="no" className={choice === 'hanzi' ? 'font-chinese text-2xl font-bold sm:text-3xl' : ''}>
+                {choice === 'hanzi' ? option.front : readingsInText((simpleDefinitions && option.simple) ? option.simple : option.back)}
               </span>
             </PracticeChoiceButton>
           ))}

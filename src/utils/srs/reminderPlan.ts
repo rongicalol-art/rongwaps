@@ -1,4 +1,5 @@
 import type { ReminderMessage } from '../../types/reminders';
+import { interfaceLocale, say } from '../interfaceText';
 import { computeStreak } from './profileStats';
 import type { ReviewEvent } from './reviewEvents';
 import { isSrsDue } from './reviewOverview';
@@ -17,6 +18,7 @@ export const DEFAULT_REMINDER_HOUR = 20;
 export const REMINDER_DAYS = 7;
 
 export function reminderHourLabel(hour: number): string {
+  if (interfaceLocale() !== 'en') return `${hour}:00`;
   return `${hour > 12 ? hour - 12 : hour}:00 ${hour >= 12 ? 'pm' : 'am'}`;
 }
 
@@ -72,15 +74,15 @@ export function buildReminderPlan({ now, hour, studyTimes, srsData, capacity, mi
       const id = order.find((candidate) => words.has(candidate) && !named.has(candidate));
       if (id) {
         named.add(id);
-        plan.push({ at, title: `What does ${words.get(id)} mean?`, body: `Your ${count === 1 ? 'review word is' : `${count} review words are`} ready. About ${minutes}.` });
+        plan.push({ at, title: say(`What does ${words.get(id)} mean?`), body: say(`Your ${count === 1 ? 'review word is' : `${count} review words are`} ready. About ${minutes}.`) });
       } else {
-        plan.push({ at, title: 'Your review is ready', body: `${plural(count, 'word', 'words')}, about ${minutes}.` });
+        plan.push({ at, title: say('Your review is ready'), body: say(`${plural(count, 'word', 'words')}, about ${minutes}.`) });
       }
       continue;
     }
     // No study between now and then: the streak as it will stand that evening (a rest day may still hold it).
     const { streak } = computeStreak(studyTimes, at);
-    if (streak > 0) plan.push({ at, title: `Keep your ${streak}-day streak`, body: 'One short review keeps it going.' });
+    if (streak > 0) plan.push({ at, title: say(`Keep your ${streak}-day streak`), body: say('One short review keeps it going.') });
   }
   return plan;
 }

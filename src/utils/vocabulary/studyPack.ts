@@ -4,6 +4,7 @@ import type { RankedExample } from './courseExamples';
 import { isValidFlashcardExtrasRow, type FlashcardExtras } from './flashcardExtrasPack';
 
 export const studyPartKey = (bookId: number, lessonId: number, partId: number) => bookId * 1_000_000 + lessonId * 1000 + partId;
+export const studyPartBook = (key: number) => Math.floor(key / 1_000_000);
 export interface StudyPart {
   key: number; bookId: number; lessonId: number; partId: number;
   count: number; ids: string[]; path: string; bytes: number; sha256: string;
@@ -11,7 +12,7 @@ export interface StudyPart {
 export interface StudyPack {
   schemaVersion: 1; key: number; count: number; cards: Flashcard[];
   sentences: Omit<RankedExample, 'rank'>[];
-  extras: Array<{ key: string; examples: [number, number][]; more?: number }>;
+  extras: Array<{ key: string; examples: [number, number][]; wordHook: string | null; more?: number }>;
   dictionary: DBDictionaryRow[];
 }
 export interface LoadedStudyPack {
@@ -20,7 +21,7 @@ export interface LoadedStudyPack {
 export function decodeStudyPack(pack: StudyPack): LoadedStudyPack {
   const examples = new Map<number, RankedExample>();
   const extras = new Map(pack.extras.map(row => [row.key, {
-    ...(row.more ? { more: row.more } : {}), examples: row.examples.map(([id, rank]) => {
+    wordHook: row.wordHook, ...(row.more ? { more: row.more } : {}), examples: row.examples.map(([id, rank]) => {
       const key = id * 8 + rank;
       let example = examples.get(key);
       if (!example) { example = { ...pack.sentences[id], rank }; examples.set(key, example); }

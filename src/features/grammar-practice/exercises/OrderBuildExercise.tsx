@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { LayoutGroup, motion } from 'motion/react';
-import { ContextualChineseText } from '../../../lib/widgets';
+import { ContextualChineseText, ReadingUnder, ReadText } from '../../../lib/widgets';
 import { useNumberKeySelection } from '../../../hooks/useNumberKeySelection';
 import type { ListenBuildItem, OrderBuildItem } from '../../../types/models';
 import { cn } from '../../../utils/cn';
@@ -16,6 +16,7 @@ import { TileGhost } from '../components/TileGhost';
 import { useTileDrag, type DragSource } from '../useTileDrag';
 import { WORD_FLIGHT } from '../practiceMotion';
 import { textIn, type PracticeExerciseProps } from '../practiceTypes';
+import { useChineseLang } from '../../../hooks/useChineseLang';
 
 const END_PUNCTUATION = /[。？！]$/;
 const INNER_PUNCTUATION = /^[，、；：]/;
@@ -85,6 +86,7 @@ function parseDialogue(sub?: string, prompt?: string): ParsedDialogue | null {
 export function OrderBuildExercise({
   item, script, status, retryKey, showPinyin, contextTokens, onOpenWord, shortcutsDisabled, trayHost, onReadyChange, checkRef, onResult, children,
 }: PracticeExerciseProps<OrderBuildItem | ListenBuildItem> & { children?: ReactNode }) {
+  const zh = useChineseLang();
   /** Tile indexes on the line, in order. */
   const [line, setLine] = useState<number[]>([]);
   const [byHand, setByHand] = useState<ReadonlySet<number>>(new Set());
@@ -151,7 +153,7 @@ export function OrderBuildExercise({
       )}
     >
       {item.kind === 'order-build' && item.lead && (
-        <span className="py-0.5 font-chinese font-semibold text-2xl leading-[1.3] text-ui-ink-strong sm:text-3xl">{textIn(item.lead, script)}</span>
+        <span lang={zh} className="py-0.5 font-chinese font-semibold text-2xl leading-[1.3] text-ui-ink-strong sm:text-3xl">{textIn(item.lead, script)}</span>
       )}
       {line.map((tile, position) => (
         <Fragment key={tile}>
@@ -173,8 +175,8 @@ export function OrderBuildExercise({
             drag?.over === String(tile) && 'border-l-2 border-brand-primary bg-brand-primary-soft',
           )}
         >
-          <span className="font-chinese font-semibold text-2xl leading-[1.3] sm:text-3xl">{textIn(item.tiles[tile], script)}</span>
-          {showPinyin && <span className="text-xs font-extrabold text-ui-muted-strong">{item.tiles[tile].pinyin}</span>}
+          <span lang={zh} className="font-chinese font-semibold text-2xl leading-[1.3] sm:text-3xl"><ReadText text={textIn(item.tiles[tile], script)} pinyin={item.tiles[tile].pinyin} show={showPinyin} /></span>
+          <ReadingUnder text={textIn(item.tiles[tile], script)} pinyin={item.tiles[tile].pinyin} show={showPinyin} className="text-xs font-extrabold text-ui-muted-strong" />
         </motion.button>
         {commas.has(position) && (
           <span className={cn('-ml-1.5 py-0.5 font-chinese font-semibold text-2xl leading-[1.3] sm:text-3xl', status === 'correct' ? 'text-feedback-success-text' : 'text-brand-primary-deep')} aria-hidden="true">，</span>

@@ -23,7 +23,7 @@
         "speaker": "宜文",
         "traditional": "她是新同學，叫友美。她很可愛。",
         "simplified": "她是新同学，叫友美。她很可爱。",
-        "pinyin": "Tā shì xīn tóngxué, jiào Yǒuměi. Tā hěn kěài.",
+        "pinyin": "Tā shì xīn tóngxué, jiào Yǒuměi. Tā hěn kě'ài.",
         "english": "She is our new classmate. Her name is Youmei. She is cute."
       },
       {
@@ -873,7 +873,7 @@
         "speaker": "narrator",
         "traditional": "我房間的窗戶很大。我的貓喜歡在窗戶旁邊曬太陽。",
         "simplified": "我房间的窗户很大。我的猫喜欢在窗户旁边晒太阳。",
-        "pinyin": "Wǒ fángjiān de chuānghù hěn dà. Wǒ de māo xǐhuān zài chuānghù pángbiān shàitàyáng.",
+        "pinyin": "Wǒ fángjiān de chuānghù hěn dà. Wǒ de māo xǐhuān zài chuānghù pángbiān shàitàiyáng.",
         "english": "The window in my room is very large. My cat likes to sunbathe next to the window."
       }
     ]
@@ -1647,7 +1647,7 @@
         "speaker": "narrator",
         "traditional": "下個星期華語課有期中考，我有一點緊張，所以每天晚上都讀書，也練習寫字，希望下個星期的考試能考得很好。",
         "simplified": "下个星期华语课有期中考，我有一点紧张，所以每天晚上都读书，也练习写字，希望下个星期的考试能考得很好。",
-        "pinyin": "Xià ge xīngqí Huáyǔ kè yǒu qīzhōngkǎo, wǒ yǒu yìdiǎn jǐnzhāng, suǒyǐ měi tiān wǎnshang dōu dúshū, yě liànxí xiězì, xīwàng xià ge xīngqí de kǎoshì néng kǎo de hěn hǎo.",
+        "pinyin": "Xià ge xīngqí Huáyǔ kè yǒu qízhōngkǎo, wǒ yǒu yìdiǎn jǐnzhāng, suǒyǐ měi tiān wǎnshang dōu dúshū, yě liànxí xiězì, xīwàng xià ge xīngqí de kǎoshì néng kǎo de hěn hǎo.",
         "english": "Next week there is a midterm exam in Chinese class; I am a bit nervous, so every evening I study and practice characters, hoping to do very well."
       }
     ]
@@ -1671,7 +1671,7 @@
         "traditional": "老師，國安今天要請假。他發燒了，不能來上課。",
         "simplified": "老师，国安今天要请假。他发烧了，不能来上课。",
         "pinyin": "Lǎoshī, Guó’ān jīntiān yào qǐngjià. Tā fāshāo le, bù néng lái shàngkè.",
-        "english": "Teacher, Guoan has to take a leave today. He has a fever and he can’t come to school."
+        "english": "Teacher, Guo'an has to take a leave today. He has a fever and he can’t come to school."
       },
       {
         "speaker": "老師",
@@ -1685,7 +1685,7 @@
         "traditional": "國安跟我說，他今天要去看醫生，他家附近有一家不錯的醫院。",
         "simplified": "国安跟我说，他今天要去看医生，他家附近有一家不错的医院。",
         "pinyin": "Guó’ān gēn wǒ shuō, tā jīntiān yào qù kàn yīshēng, tā jiā fùjìn yǒu yì jiā búcuò de yīyuàn.",
-        "english": "Guoan told me he is going to see a doctor today; there is a nice hospital near his place."
+        "english": "Guo'an told me he is going to see a doctor today; there is a nice hospital near his place."
       },
       {
         "speaker": "老師",
@@ -1720,7 +1720,7 @@
         "traditional": "妳可以帶一些水果去看國安，跟他說應該多喝水，也要多休息。",
         "simplified": "你可以带一些水果去看国安，跟他说应该多喝水，也要多休息。",
         "pinyin": "Nǐ kěyǐ dài yìxiē shuǐguǒ qù kàn Guó’ān, gēn tā shuō yīnggāi duō hē shuǐ, yě yào duō xiūxi.",
-        "english": "You can take some fruit to visit Guoan. Tell him to drink plenty of water and get much rest as well."
+        "english": "You can take some fruit to visit Guo'an. Tell him to drink plenty of water and get much rest as well."
       },
       {
         "speaker": "元真",
@@ -2180,7 +2180,7 @@
         "traditional": "國安，你每天下課以後都要去麵包店工作，辛苦嗎？",
         "simplified": "国安，你每天下课以后都要去面包店工作，辛苦吗？",
         "pinyin": "Guó’ān, nǐ měitiān xiàkè yǐhòu dōu yào qù miànbāodiàn gōngzuò, xīnkǔ ma?",
-        "english": "Guoan, you work at the bakery everyday after school. Is it tiring?"
+        "english": "Guo'an, you work at the bakery everyday after school. Is it tiring?"
       },
       {
         "speaker": "國安",
@@ -2193,7 +2193,7 @@
         "speaker": "中明",
         "traditional": "這樣你在學校的成績，不會有問題嗎？",
         "simplified": "这样你在学校的成绩，不会有问题吗？",
-        "pinyin": "Zhèyàng nǐ zài xuéxiào de chéngjì, bú huì yǒu wèntí ma?",
+        "pinyin": "Zhèyàng nǐ zài xuéxiào de chéngjī, bú huì yǒu wèntí ma?",
         "english": "Does it affect your studies?"
       },
       {
@@ -2310,7 +2310,7 @@
     "lessonId": 13,
     "dialogueNumber": 1,
     "title": "對話一 · Dialogue 1",
-    "setting": "國安給中明打電話 · Guoan calls Zhongming",
+    "setting": "國安給中明打電話 · Guo'an calls Zhongming",
     "printedPages": [
       290,
       291,
@@ -2371,7 +2371,7 @@
         "speaker": "中明",
         "traditional": "我們上個星期六去運動的時候，我到得太晚，真不好意思。下個星期我一定會準時。",
         "simplified": "我们上个星期六去运动的时候，我到得太晚，真不好意思。下个星期我一定会准时。",
-        "pinyin": "Wǒmen shàng ge xīngqīliù qù yùndòng de shíhou, wǒ dào de tài wǎn, zhēn bù hǎoyìsi. Xià ge xīngqī wǒ yídìng huì zhǔnshí.",
+        "pinyin": "Wǒmen shàng ge xīngqíliù qù yùndòng de shíhou, wǒ dào de tài wǎn, zhēn bù hǎoyìsi. Xià ge xīngqí wǒ yídìng huì zhǔnshí.",
         "english": "I am sorry for being late when we went exercising last Saturday. I’ll definitely be on time next week."
       }
     ]

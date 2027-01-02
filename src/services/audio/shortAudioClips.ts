@@ -1,3 +1,6 @@
+import { interruptions } from './interruptions';
+import { soundThroughSilentSwitch, webAudioFollowsSilentSwitch } from './silentSwitch';
+
 /** Short recordings decode off the tap path; long tracks and speed changes keep native media playback. */
 const MAX_CLIPS = 16;
 const MAX_DECODED_BYTES = 8 * 1024 * 1024;
@@ -13,7 +16,7 @@ export class ShortAudioClips {
 
   private getContext(): AudioContext | null {
     if (this.context?.state === 'closed') this.context = null;
-    if (!this.context && typeof window !== 'undefined') {
+    if (!this.context && typeof window !== 'undefined' && !webAudioFollowsSilentSwitch()) {
       const Context = window.AudioContext
         ?? (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       try { if (Context) { this.context = new Context(); this.idle(); } }
@@ -26,6 +29,7 @@ export class ShortAudioClips {
     clearTimeout(this.idleTimer);
     if (!this.activeSources) this.idleTimer = setTimeout(() => {
       void this.context?.suspend().catch(() => {});
+      soundThroughSilentSwitch(false);
     }, 15_000);
   }
 
@@ -76,13 +80,14 @@ export class ShortAudioClips {
     return this.buffers.has(src);
   }
 
-  /** Buffer playback at other rates changes Mandarin pitch, so those rates use preservesPitch media. */
-  public play(src: string, rate: number, startTime: number, onEnd: () => void, onUnavailable: () => void = onEnd): (() => void) | undefined {
+  /** `onInterrupted`: the phone stopped the sound part way (a call), so the clip wasn't heard to its end. Buffer playback at other rates changes Mandarin pitch, so those rates use preservesPitch media. */
+  public play(src: string, rate: number, startTime: number, onEnd: () => void, onUnavailable: () => void = onEnd, onInterrupted: () => void = onEnd): (() => void) | undefined {
     const context = this.context;
     const buffer = this.buffers.get(src);
     if (!context || !buffer || rate !== 1 || startTime !== 0) return;
     this.buffers.delete(src);
     this.buffers.set(src, buffer);
+    soundThroughSilentSwitch(true);
     let source: AudioBufferSourceNode;
     try {
       source = context.createBufferSource();
@@ -105,7 +110,7 @@ export class ShortAudioClips {
       this.idle();
     };
     const ended = () => { if (!settled) { cleanup(); onEnd(); } };
-    const interrupted = () => { if (started && context.state !== 'running') ended(); };
+    const interrupted = () => { if (started && !settled && context.state !== 'running') { cleanup(); interruptions.notify(); onInterrupted(); } };
     source.onended = ended;
     context.addEventListener('statechange', interrupted);
     const fail = () => { if (!settled) { cleanup(); onUnavailable(); } };

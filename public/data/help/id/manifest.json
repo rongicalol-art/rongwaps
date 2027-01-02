@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "version": "7f409a2aa58e9e64",
+  "totalCount": 21030,
+  "books": [
+    {
+      "bookId": 1,
+      "count": 1748,
+      "path": "/data/help/id/cards-1.json",
+      "sha256": "3c8bdd6fb9a2c199e81cabe0f2fb571235a3ae3a58d9776a6bc124ce031711d5",
+      "bytes": 89237
+    },
+    {
+      "bookId": 11,
+      "count": 3104,
+      "path": "/data/help/id/lessons-1.json",
+      "sha256": "3d2989de42ad82a308d659f87c387b605dc3bfb95ef358860993dd5730250894",
+      "bytes": 253802
+    },
+    {
+      "bookId": 21,
+      "count": 1350,
+      "path": "/data/help/id/tests-1.json",
+      "sha256": "bfa8b9d61c8fdf3555e9cfe4d6b70aaf698d9c3a4a32bc06fe901b3bdcabaefa",
+      "bytes": 121185
+    },
+    {
+      "bookId": 2,
+      "count": 1821,
+      "path": "/data/help/id/cards-2.json",
+      "sha256": "43be12143be05669d3abae14a76a9aa22b88352b16251ab4e2ff8daea6ffa13b",
+      "bytes": 110705
+    },
+    {
+      "bookId": 12,
+      "count": 4490,
+      "path": "/data/help/id/lessons-2.json",
+      "sha256": "083f7c16431f59946246f9efb78a340d1a49859e3abdb9d49a9f7a71a96fd554",
+      "bytes": 446358
+    },
+    {
+      "bookId": 22,
+      "count": 1221,
+      "path": "/data/help/id/tests-2.json",
+      "sha256": "c848f9b921d9562ce95f3464b7c8472e0f7ccd6877d0625b5d935a60af16c811",
+      "bytes": 174247
+    },
+    {
+      "bookId": 3,
+      "count": 2085,
+      "path": "/data/help/id/cards-3.json",
+      "sha256": "adf3a79f7b5b4c87a735fcdf016aa8847678c7b969fc8841332d5ae50f4fc460",
+      "bytes": 170187
+    },
+    {
+      "bookId": 13,
+      "count": 1515,
+      "path": "/data/help/id/lessons-3.json",
+      "sha256": "b4c322cba4e6eea194f5c7a55475160cff66c24ff73a976f0d8b7ee5a91981e9",
+      "bytes": 222323
+    },
+    {
+      "bookId": 23,
+      "count": 1242,
+      "path": "/data/help/id/tests-3.json",
+      "sha256": "4c71a63bf9db26d6f4ab1e1c54de5c4e4d1bf64e164505e9235c616c06b90ec3",
+      "bytes": 235650
+    },
+    {
+      "bookId": 4,
+      "count": 2454,
+      "path": "/data/help/id/cards-4.json",
+      "sha256": "b41d179d5f2d5a682fd75d9182eb8b4c33b92cf0abfcfeb67971f020ce3ffb46",
+      "bytes": 185412
+    }
+  ]
+}

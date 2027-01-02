@@ -11,13 +11,18 @@ const SILENCE = path.resolve(import.meta.dirname, '../fixtures/silence.mp3');
  * A browser "device" already signed in as `session`, the way Supabase JS
  * restores a session on load. Recordings come from a local silent clip: these
  * journeys test saving and access, not the audio CDN (which only allows the
- * real site's origin).
+ * real site's origin). `popup`: which one-time pop-up may open, the one about language and zhuyin or the one about the latest update.
  */
-export async function deviceFor(browser: Browser, session: Session, options: Parameters<Browser['newContext']>[0] = {}): Promise<BrowserContext> {
+export async function deviceFor(browser: Browser, session: Session, { popup, ...options }: Parameters<Browser['newContext']>[0] & { popup?: 'language' | 'update' } = {}): Promise<BrowserContext> {
   const context = await browser.newContext(options);
-  await context.addInitScript(([key, value]) => {
-    try { localStorage.setItem(key, value); } catch { /* storage blocked */ }
-  }, [sessionStorageKey(), JSON.stringify(session)] as const);
+  await context.addInitScript(([key, value, popup]) => {
+    try {
+      localStorage.setItem(key, value);
+      // The one-time pop-ups have their own journeys (studyYourWay.spec.ts, updatePopup.spec.ts).
+      if (popup !== 'language') localStorage.setItem('rongwaps:study-your-way', '1');
+      if (!popup) localStorage.setItem('rongwaps:update-popup', 'several-lessons|1');
+    } catch { /* storage blocked */ }
+  }, [sessionStorageKey(), JSON.stringify(session), popup ?? ''] as const);
   await context.route(/\.(?:mp3|m4a|opus)(?:\?|$)/, (route) => route.fulfill({
     status: 200,
     path: SILENCE,

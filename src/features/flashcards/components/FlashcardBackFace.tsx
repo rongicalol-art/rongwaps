@@ -1,14 +1,16 @@
 import React, { useEffect, useMemo, useState } from "react";
 import type { Flashcard } from "../../../data/flashcards";
-import { MemoryHookCharacter, TeachHookCard, WordHookCard } from "../../character-memory-hooks";
-import type { TeachHook, WordHook } from "../../../types/hookPieces";
+import {
+  MemoryHookCharacter,
+  renderHookText,
+} from "../../character-memory-hooks";
 import {
   groupRankedExamples,
   type RankedExample,
 } from "../../../utils/vocabulary/courseExamples";
 import { extractWordVariants } from "../../../utils/vocabulary/wordForms";
 import { isHanziChar } from "../../../utils/characters/hanzi";
-import { ActionButton, PosBadge } from "../../../lib/widgets";
+import { ActionButton, AppIcon, PosBadge, Reading, useReadingsInText, useReadingStyle, ZhuyinColumn } from "../../../lib/widgets";
 import { formatPosLabel } from "../../../utils/vocabulary/posLabels";
 import { FlashcardExamples } from "./FlashcardExamples";
 import { alignWordSyllables } from "../../../utils/pinyin/pinyinTones";
@@ -48,8 +50,8 @@ export interface FlashcardBackFaceProps {
   onScroll?: () => void;
   scrollRef?: React.RefObject<HTMLDivElement | null>;
   showHook?: boolean;
-  /** The word's hook, or the character's when the word is one character. */
-  hook?: { word: WordHook | null; char: TeachHook | null } | null;
+  hook?: string | null;
+  hookLoaded?: boolean;
   /** Question side: everything but the word is out of reach of the keyboard and screen readers. */
   answerHidden?: boolean;
   /** Word in plain ink; flipping it off eases the word into its tone colour. */
@@ -70,6 +72,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
   scrollRef,
   showHook = false,
   hook,
+  hookLoaded = false,
   answerHidden = false,
   wordInk = false,
 }: FlashcardBackFaceProps) {
@@ -119,13 +122,15 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
     [card.front, card.traditional, card.simplified],
   );
 
-  // Each syllable sits over its own character when the pairing is certain;
+  // Each syllable sits with its own character when the pairing is certain;
   // otherwise pinyin stays one line above the word.
   const syllables = useMemo(
     () => alignWordSyllables(card.front, card.pinyin, card.traditional),
     [card.front, card.pinyin, card.traditional],
   );
   const stacked = showPinyin && syllables !== null;
+  const zhuyin = useReadingStyle() === "zhuyin";
+  const readingsInText = useReadingsInText();
   const pinyinTextClass = cn(
     "font-extrabold tracking-wide text-ui-ink",
     showHook
@@ -174,7 +179,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
             ? "px-2 sm:px-4 pt-12 pb-1 sm:pb-2"
             : cn(
                 "px-4 sm:px-8",
-                withExample ? "pt-10" : "pt-12",
+                withExample ? "pt-6" : "pt-12",
                 // No example under the word: mirror the top inset so it sits dead centre.
                 primaryExamples.length > 0 || resolvedLoading ? "pb-3" : "pb-14 sm:pb-15",
               ),
@@ -198,7 +203,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
             data-fc-word
             className={cn(
               "flex flex-row justify-center flex-wrap",
-              stacked ? "items-end gap-x-1" : "items-center",
+              stacked ? cn("items-end", !zhuyin && "gap-x-1") : "items-center",
               showHook ? "mb-1" : "mb-3",
             )}
           >
@@ -239,6 +244,24 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
 
               if (!stacked)
                 return <React.Fragment key={i}>{glyph}</React.Fragment>;
+              if (zhuyin)
+                return (
+                  <div key={i} className="relative flex items-center">
+                    {glyph}
+                    {syllable && (
+                      <span
+                        inert={answerHidden}
+                        className={cn(
+                          getBackFrontFontSize(frontLength),
+                          "zy zy-word rw-rise rw-rise-1 -ml-[0.07em] self-stretch",
+                          toneClass,
+                        )}
+                      >
+                        <ZhuyinColumn syllable={syllable.text} />
+                      </span>
+                    )}
+                  </div>
+                );
               return (
                 <div key={i} className="flex flex-col items-center">
                   <span
@@ -266,6 +289,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
               )}
             >
               <h2
+                translate="no"
                 className={cn(
                   "min-w-0 break-words text-center text-ui-ink",
                   showHook
@@ -280,7 +304,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
                       ),
                 )}
               >
-                {primaryMeaning}
+                {readingsInText(primaryMeaning)}
               </h2>
               {formatPosLabel(card.pos) && (
                 <PosBadge
@@ -322,7 +346,7 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
                       <span lang={chineseLang} className="font-chinese text-ui-ink">
                         {mw.char}
                       </span>
-                      <span>{mw.pinyin}</span>
+                      <span><Reading pinyin={mw.pinyin} /></span>
                     </span>
                   ))}
                 </p>
@@ -351,16 +375,30 @@ export const FlashcardBackFace = React.memo(function FlashcardBackFace({
               {showMoreSenses && (
                 <ol className="w-full max-w-md list-decimal space-y-1 pl-6 pr-2 text-left text-sm font-bold leading-snug text-ui-muted-strong marker:text-ui-muted">
                   {moreSenses.map((sense, i) => (
-                    <li key={i}>{sense}</li>
+                    <li key={i} translate="no">{readingsInText(sense)}</li>
                   ))}
                 </ol>
               )}
             </div>
           )}
 
-          {showHook && hook && (
+          {showHook && hookLoaded && hook && (
             <div inert={answerHidden} className="rw-rise rw-rise-3 w-full max-w-md sm:max-w-lg pt-2 sm:pt-2.5 pb-0.5 flex flex-col items-center">
-              {hook.word ? <WordHookCard hook={hook.word} compact /> : hook.char ? <TeachHookCard hook={hook.char} compact /> : null}
+              <div className="relative w-full rounded-feature border-2 border-feedback-warning-edge border-b-[length:var(--depth-md)] bg-feedback-warning-surface px-3.5 py-3 sm:px-4.5 sm:py-3.5 text-left shadow-ambient-sm">
+                <div className="flex items-center gap-1.5 mb-1.5">
+                  <AppIcon
+                    name="sparkles"
+                    size={12}
+                    className="text-feedback-warning-text"
+                  />
+                  <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-feedback-warning-text">
+                    Memory hook
+                  </span>
+                </div>
+                <p className="text-[13px] sm:text-[14px] md:text-[15px] font-bold leading-snug sm:leading-relaxed text-ui-ink">
+                  {renderHookText(readingsInText(hook))}
+                </p>
+              </div>
             </div>
           )}
           {(resolvedLoading || primaryExamples.length > 0) && (

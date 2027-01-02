@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import type { GrammarPatternRow, GrammarWordToken, InteractiveGrammarPage } from '../../../types/models';
-import { AppIcon, IconActionButton } from '../../../lib/widgets';
+import { AppIcon, IconActionButton, Reading, useReadingStyle, WithZhuyin } from '../../../lib/widgets';
 import { audioService } from '../../../services/audioService';
 import { useAppStore } from '../../../store/useAppStore';
 import { cn } from '../../../utils/cn';
@@ -75,6 +75,7 @@ function DigitCell({ token }: { token?: GrammarWordToken }) {
  * never scrolling sideways.
  */
 export function PlaceValueTable({ page, characterPreference, showPinyin, columns, rows }: PlaceValueTableProps) {
+  const zhuyin = useReadingStyle() === 'zhuyin' && showPinyin;
   const [openId, setOpenId] = useState<string | null>(rows[0]?.id ?? null);
   const columnCount = columns.length;
   const half = Math.ceil(columnCount / 2);
@@ -177,11 +178,11 @@ export function PlaceValueTable({ page, characterPreference, showPinyin, columns
                                           unit.optional && 'opacity-50',
                                         )}
                                       >
-                                        {unit.optional ? `（${unit.char}）` : unit.char}
+                                        {unit.optional && '（'}{zhuyin ? <WithZhuyin syllable={unit.pinyin}>{unit.char}</WithZhuyin> : unit.char}{unit.optional && '）'}
                                       </span>
-                                      {showPinyin && (
+                                      {showPinyin && !zhuyin && (
                                         <span className="mt-0.5 whitespace-nowrap text-[11px] font-extrabold leading-none text-ui-muted-strong sm:text-xs">
-                                          {unit.optional ? `(${unit.pinyin})` : unit.pinyin}
+                                          {unit.optional && '('}<Reading pinyin={unit.pinyin} />{unit.optional && ')'}
                                         </span>
                                       )}
                                     </span>

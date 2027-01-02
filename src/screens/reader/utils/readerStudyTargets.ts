@@ -155,7 +155,8 @@ export function buildReaderStudyTargets({
         titleTraditional: page.titleTraditional,
         titleEnglish: page.titleEnglish,
         pattern: page.pattern,
-        explanation: page.explanation,
+        // The same short explanation the grammar page opens with.
+        explanation: page.summary?.[0] ?? page.explanation,
         usage: entry?.status ?? 'none',
         usageEvidence: entry?.evidence,
         matches:

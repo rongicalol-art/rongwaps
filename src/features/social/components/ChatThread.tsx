@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ActionButton, AppIcon, Avatar, PlayfulNavIcon, SmartSentence } from '../../../lib/widgets';
+import { ActionButton, AppIcon, Avatar, PlayfulNavIcon, SmartSentence, useReadingStyle } from '../../../lib/widgets';
 import { useAppStore } from '../../../store/useAppStore';
 import { CHAT_MAX, chatText, nextChatRate, type ChatRate, type ChatMessage, type MentionNotice } from '../../../../shared/lobby';
 import { maskChat } from '../../../../shared/nameFilter';
@@ -111,6 +111,7 @@ function MessageThread({ chat, ready, candidates, place = 'chat', everyone = fal
   /** false: not connected (nothing sent). A private message answers later; if it's refused the text comes back. */
   send: (text: string, mentions: string[], all: boolean) => boolean | Promise<boolean>; report: (id: number) => void; onTop?: () => void; empty?: string;
 }) {
+  const zhuyin = useReadingStyle() === 'zhuyin';
   const party = place === 'party';
   const classChat = place === 'chat';
   const me = useAppStore((state) => state.socialMe);
@@ -333,6 +334,7 @@ function MessageThread({ chat, ready, candidates, place = 'chat', everyone = fal
                         {mine ? time : face}
                         <button
                           type="button"
+                          translate="no"
                           onClick={() => setOpen(isOpen ? null : line.id)}
                           className={`min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere] text-left focus-ring font-chinese ${emoji ? 'px-0.5 text-4xl leading-tight' : `rounded-control ${tuck} border-2 border-b-4 px-3.5 py-1.5 text-base font-semibold leading-snug ${mine ? 'border-brand-primary-edge bg-brand-primary text-brand-on-primary' : 'border-ui-border bg-ui-surface text-ui-ink-strong'}`} ${targetLine?.id === line.id || flash === line.id ? 'rounded-control outline-2 outline-offset-2 outline-brand-primary' : 'outline-none'}`}
                         >
@@ -342,7 +344,7 @@ function MessageThread({ chat, ready, candidates, place = 'chat', everyone = fal
                       </div>
                       {isOpen && !mine && (
                         <div className="mb-1 ml-14 mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs font-extrabold text-ui-muted [&>*]:whitespace-nowrap">
-                          {HAN.test(line.t) && <span>Tap a word for pinyin</span>}
+                          {HAN.test(line.t) && <span>{zhuyin ? 'Tap a word for zhuyin' : 'Tap a word for pinyin'}</span>}
                           <button type="button" className="outline-none hover:text-ui-ink focus-ring-inline" onClick={() => { report(line.id); setOpen(null); openSafety({ kind: 'report', person: { u: line.u, n: line.n, c: line.c }, place, message: line.t, messageId: line.id, photo: line.i }); }}>Report</button>
                           <button type="button" className="outline-none hover:text-ui-ink focus-ring-inline" onClick={() => { setOpen(null); openSafety({ kind: 'block', person: { u: line.u, n: line.n, c: line.c }, place }); }}>Block</button>
                         </div>
