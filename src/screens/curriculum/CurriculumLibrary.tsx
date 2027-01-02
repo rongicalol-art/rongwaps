@@ -246,14 +246,10 @@ export const CurriculumLibrary = memo(function CurriculumLibrary({
   const handleLongPress = useCallback(
     (lessonId: number) => {
       anchorLessonIdRef.current = lessonId;
-      if (startHereSelected) {
-        setStartHerePick(false);
-        selection.enter(lessonId);
-        return;
-      }
+      setStartHerePick(false);
       selection.select(lessonId);
     },
-    [selection, startHereSelected],
+    [selection],
   );
 
   // Picking one lesson is intent to open it: get its window ready while the learner reaches for Start.

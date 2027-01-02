@@ -15,7 +15,9 @@ test('Select picks lessons, taps add and take out, and Start opens their flashca
     await page.getByRole('menuitem', { name: 'Select' }).click();
   };
 
-  // Lesson 1 is the one the app has picked: Select keeps it.
+  // A new learner has Start here picked; a tap moves to Lesson 1, and Select keeps it.
+  await expect(page.getByRole('button', { name: /^Start here/i })).toHaveAttribute('aria-pressed', 'true');
+  await lesson(1).click();
   await expect(start).toHaveText('Start lesson 1');
   await select(1);
   await expect(start).toHaveText('Start lesson 1');
