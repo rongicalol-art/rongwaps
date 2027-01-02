@@ -31,7 +31,7 @@ export function Path({ completed, passed, onOpenLesson, onOpenCheck, onGoToLesso
       <ScreenHeader variant="window" onBack={onClose} title="Start here" social={false}
         rightAction={<ActionButton variant="quiet" size="sm" className="normal-case tracking-normal" onClick={() => openSheet('chart')}>Pinyin chart</ActionButton>} />
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto flex w-full max-w-xl flex-col gap-8 px-4 pb-6 pt-2 lg:grid lg:max-w-6xl lg:grid-cols-3 lg:gap-x-8 lg:px-10">
+        <div className="mx-auto flex w-full max-w-xl flex-col gap-8 px-4 pb-6 pt-2 min-[1400px]:grid min-[1400px]:max-w-6xl min-[1400px]:grid-cols-3 min-[1400px]:gap-x-8 min-[1400px]:px-10">
           {START_HERE_CHAPTERS.map((chapter) => (
             <section key={chapter.id} className="flex flex-col gap-3">
               <h2 className="text-xl font-black text-ui-ink-strong">{chapter.title}</h2>
