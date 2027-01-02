@@ -52,10 +52,14 @@ test('after a wrong answer, the right-answer word still shows in front of the do
   const device = await deviceFor(browser, await signIn(learner), { viewport: { width: 390, height: 664 } });
   const page = await device.newPage();
   await openHome(page);
-  await page.getByRole('button', { name: /^Lesson 2:/ }).click({ button: 'right' });
+  // In view first: scrolling closes an open menu.
+  const lesson2 = page.getByRole('button', { name: /^Lesson 2:/ });
+  await lesson2.evaluate((row) => row.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  await lesson2.click({ button: 'right' });
   await page.getByRole('menuitem', { name: 'Select' }).click();
   await page.getByRole('button', { name: /^Lesson 3:/ }).click();
-  await page.getByRole('button', { name: /^Start/ }).click();
+  await page.getByRole('button', { name: 'Start 2 lessons' }).click();
   await page.getByRole('dialog', { name: 'Flashcards practice' }).getByRole('button', { name: /^Quiz/ }).click();
   const quiz = page.getByRole('dialog', { name: 'Quiz practice' });
   await quiz.getByText('Meaning', { exact: true }).click();
