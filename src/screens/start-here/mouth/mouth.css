@@ -24,6 +24,21 @@
   stroke-linejoin: round;
 }
 
+.mo-hair {
+  fill: #322c46;
+}
+
+.mo-hair-shine {
+  fill: none;
+  stroke: #544c70;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.mo-ear {
+  fill: #f6c49c;
+}
+
 .mo-blush {
   fill: #f8b595;
   opacity: 0.55;

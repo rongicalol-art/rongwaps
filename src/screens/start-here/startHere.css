@@ -45,7 +45,7 @@
 .sh-tune-beats { font-size: min(2.75rem, 15cqh); }
 .sh-tune-answer { height: min(3.25rem, 16cqh); }
 .sh-character { width: min(12rem, 56cqh); height: min(12rem, 56cqh); margin-block: 2cqh; }
-.sh-mouth { width: min(100cqw, 150cqh, 40rem); }
+.sh-mouth { width: min(100cqw, 134cqh, 40rem); }
 .sh-talk { font-size: min(2.25rem, 16cqh); }
 .sh-talk-reading { font-size: clamp(.75rem, 8cqh, 1.125rem); }
 @media (min-width: 1024px) {

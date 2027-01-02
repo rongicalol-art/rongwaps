@@ -25,7 +25,7 @@ interface MouthProps {
 }
 
 const CALM = drawMouth(toNumbers(REST));
-const FRAME = { both: '0 12 360 232', side: '0 12 288 232', front: '226 74 132 132' } as const;
+const FRAME = { both: '0 -22 360 264', side: '0 -22 292 264', front: '226 74 132 132' } as const;
 const LABEL = {
   both: 'A mouth from the side, cut open to show the tongue, the teeth and the roof of the mouth. Next to it, the same lips in a mirror.',
   side: 'A mouth from the side, cut open to show the tongue, the teeth and the roof of the mouth.',
@@ -145,7 +145,7 @@ export const Mouth = forwardRef<MouthHandle, MouthProps>(function Mouth({ focus 
         </radialGradient>
         <clipPath id={`${id}tongue`}>{path('tongueClip', '')}</clipPath>
         <clipPath id={`${id}hole`}>{path('fHoleClip', '')}</clipPath>
-        <clipPath id={`${id}head`}><path d="M0 16H244A38 38 0 0 1 282 54V202A38 38 0 0 1 244 240H0Z" /></clipPath>
+        <clipPath id={`${id}head`}><path d="M0 0H244C272 24 282 62 282 104V202A38 38 0 0 1 244 240H0Z" /></clipPath>
         <clipPath id={`${id}noseTop`}><path d="M50 70H240V122H50Z" /></clipPath>
         <clipPath id={`${id}mirror`}><circle r="57" cy="-4" /></clipPath>
         <linearGradient id={`${id}cave`} gradientUnits="userSpaceOnUse" x1="0" y1="192" x2="0" y2="238">
@@ -199,6 +199,11 @@ export const Mouth = forwardRef<MouthHandle, MouthProps>(function Mouth({ focus 
             {path('lowLip', 'mo-lip mo-lip-low')}
             {path('lipShine', 'mo-lip-shine')}
           </g>
+          {/* hair and ear: enough to be someone, and nothing near the mouth */}
+          <path className="mo-hair" d="M77 33C69 15 82 -6 112 -14C152 -24 214 -20 250 8C280 32 288 66 288 104V158C288 172 268 174 259 164C247 150 248 122 240 98C237 88 231 84 222 84C208 84 201 70 199 54C196 37 180 31 160 35C132 41 104 43 77 33Z" />
+          <path className="mo-hair-shine" d="M118 2C146 -6 186 -5 214 10" />
+          <path className="mo-ear" d="M205 60C205 47 215 42 224 45C234 49 235 62 230 72C226 81 218 87 212 82C207 77 205 70 205 60Z" />
+          <path className="mo-crease" d="M212 60C213 52 221 50 225 56C228 62 224 69 219 71" />
           <g data-mo="air" className="mo-air">
             <path data-mo="plume" fill={`url(#${id}plume)`} d="" />
             {Array.from({ length: MAX_DOTS }, (_, i) => <circle key={i} r="0" />)}
