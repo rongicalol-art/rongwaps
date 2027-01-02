@@ -1,6 +1,6 @@
 import type { Choice, StartHereLesson } from './types';
 
-const PEOPLE: Choice[] = [{ label: 'Teacher' }, { label: 'Student' }, { label: 'Mr.' }, { label: 'Miss' }, { label: 'Mrs.' }];
+const PEOPLE: Choice[] = [{ label: 'teacher' }, { label: 'student' }, { label: 'Mr.' }, { label: 'Miss' }, { label: 'Mrs.' }];
 
 export const CHAPTER_3: StartHereLesson[] = [
   {

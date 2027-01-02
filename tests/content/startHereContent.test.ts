@@ -7,6 +7,7 @@ import { fullCard, splitSyllables } from '../../src/screens/start-here/data/card
 import { MOUTH_SOUNDS } from '../../src/screens/start-here/mouth/mouthSounds';
 import type { Clip, RoundItem, StageCard, Step } from '../../src/screens/start-here/data/types';
 import { WORDS } from '../../src/screens/start-here/data/words';
+import { interfaceKey } from '../../src/utils/interfaceText';
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const audioManifest = read('public/data/pronunciation-audio/manifest.json');
@@ -18,6 +19,8 @@ const steps: Array<{ where: string; step: Step }> = [
   ...START_HERE_LESSONS.flatMap((lesson) => lesson.steps.map((step, index) => ({ where: `lesson ${lesson.id}, step ${index + 1}`, step }))),
   { where: 'ready check', step: READY_CHECK },
 ];
+/** An answer in pinyin or a list of initials: the same in every language. */
+const isPinyin = (text: string) => !text || !/^(?:[A-Z]|is$|he$|we$|they$|you$|person$|teacher$|student$)/.test(text);
 const cardsOf = (step: Step): StageCard[] => (step.k === 'show' ? step.cards : step.k === 'round' ? step.items : step.k === 'build' ? [step] : step.k === 'read' ? step.words.map((word) => ({ word })) : []);
 const rounds = steps.flatMap(({ where, step }) => (step.k === 'round' ? step.items.map((item) => ({ where, item, choices: item.choices ?? step.choices ?? [], ask: item.ask ?? step.ask })) : []));
 const lines = steps.flatMap(({ where, step }) => [
@@ -122,6 +125,24 @@ test('the teacher’s lines fit her bubble: two lines on a phone', () => {
   for (const { where, line } of lines) {
     assert.ok(line.replaceAll('_', '').length <= 64, `${where}: ${line}`);
     assert.equal((line.match(/_/g) ?? []).length % 2, 0, `${where}: ${line}`);
+  }
+});
+
+test('every line, question, answer and meaning is in Indonesian and Vietnamese', () => {
+  const marks = (text: string) => (text.match(/_/g) ?? []).length;
+  const answers = rounds.flatMap(({ where, choices }) => choices.map(({ label }) => ({ where, line: label ?? '' }))).filter(({ line }) => !isPinyin(line));
+  const meanings = steps.flatMap(({ where, step }) => cardsOf(step).map((card) => ({ where, line: fullCard(card).meaning }))).filter(({ line }) => line);
+  const titles = [...START_HERE_LESSONS, ...START_HERE_CHAPTERS].map(({ title }) => ({ where: 'path', line: title }));
+  for (const language of ['id', 'vi']) {
+    const table: Record<string, string> = read(`src/data/interface/${language}.json`);
+    const missing = [...lines, ...answers, ...meanings, ...titles].filter(({ line }) => !(interfaceKey(line).key in table));
+    assert.deepEqual([...new Set(missing.map(({ where, line }) => `${where}: ${line}`))], [], `Add these to src/data/interface/${language}.json`);
+    for (const { where, line } of lines) assert.equal(marks(table[interfaceKey(line).key]), marks(line), `${language}, ${where}: ${line}`);
+    // Two answers of one question never read the same.
+    for (const { where, choices, ask } of rounds) {
+      const shown = choices.map(({ label, ...face }) => JSON.stringify([label && (table[interfaceKey(label).key] ?? label), face]));
+      assert.equal(new Set(shown).size, shown.length, `${language}, ${where}: ${ask}`);
+    }
   }
 });
 

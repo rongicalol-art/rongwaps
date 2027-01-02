@@ -19,6 +19,6 @@ export const READY_CHECK: RoundStep & { items: Array<RoundItem & { lesson: numbe
     { lesson: 4, word: 'ta_f', show: 'meaning', ask: 'Which one is “she”?', choices: [{ hanzi: '他' }, { hanzi: '她' }], answer: 1 },
     { lesson: 10, word: 'shui', ask: 'Which pinyin is it?', choices: [{ label: 'shǔ' }, { label: 'shuǐ' }], answer: 1, versions: ['shu3', 'shui3'] },
     { lesson: 11, word: 'women', ask: 'Who is it?', choices: [{ label: 'We' }, { label: 'You (plural)' }], answer: 0 },
-    { lesson: 12, word: 'laoshi', ask: 'Who is it?', choices: [{ label: 'Student' }, { label: 'Teacher' }], answer: 1 },
+    { lesson: 12, word: 'laoshi', ask: 'Who is it?', choices: [{ label: 'student' }, { label: 'teacher' }], answer: 1 },
   ],
 };
